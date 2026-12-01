@@ -1654,6 +1654,14 @@ closed | idc/ps4libdoc | none | library data organised by firmware version | 202
 closed | peterlemon/psx | none | tested on a console; results usable | 2026-11-19 | README
 closed | hrydgard/pspautotests | placeholder only | "preferably from a real PSP"; results usable | 2026-11-19 | README
 
+# Sources first cited by R1-52, the Flycast study (2026-11-30).
+# The two hosts behind flyinghead.github.io's pages: published test results, used; and build downloads, not opened.
+open | flycast-tests.s3.fr-par.scw.cloud | none stated | Flycast test results; no screenshots | 2026-11-30 | script
+closed | flycast-builds.s3.fr-par.scw.cloud | none | Flycast build downloads; unopened | 2026-11-30 | builds page script
+# Two repositories the guard blocked as unregistered; evaluated from licence metadata, and not opened further.
+other | pond3r/ggpo | MIT | rollback netcode library, not console code | 2026-11-30 | licence metadata, README
+open | libretro/docs | MIT | source of docs.libretro.com; pages hold BIOS checksums | 2026-11-30 | licence metadata
+
 # Sources first cited by R1-23, the Sega Saturn and Dreamcast survey (2026-11-26).
 walled | libretro/beetle-saturn-libretro | bare GPL-2.0 text | fork of Mednafen Saturn | 2026-11-26 | COPYING
 walled | libretro/yabause | bare GPL-2.0; no root licence | Kronos, YabaSanshiro branches | 2026-11-26 | COPYING
