@@ -402,6 +402,28 @@ open | tikevin83.github.io/gsr-automation-site | none stated | personal page on 
 open | wiki.pokemonspeedruns.com | none stated | speedrunning community wiki; rules pages | 2026-11-27 | two pages
 other | repology.org | not stated on the page | packaging metadata; versions, licence fields | 2026-11-27 | API response
 
+# Sources first cited by R1-50, the bsnes study (2026-11-28).
+# Paths inside the open-tier bsnes, closed before its code was read; one line closes a path in every form and ref.
+# High-level coprocessor emulation and built-in coprocessor data stand in for a chip's firmware (ADR 0006).
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/dsp1 | GPL-3.0+ | DSP-1 HLE | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/dsp2 | GPL-3.0+ | DSP-2 HLE | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/dsp4 | GPL-3.0+ | DSP-4 HLE | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/st0010 | GPL-3.0+ | ST-010 HLE and its data | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/cx4 | GPL-3.0+ | Cx4 HLE and its data | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/hitachidsp/data-rom | GPL-3.0+ | Cx4 data | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/sfc/coprocessor/icd/boot-roms | GPL-3.0+ | SGB boot ROMs | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/target-bsnes/resource/system/ipl | GPL-3.0+ | S-SMP IPL | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/target-bsnes/resource/resource.c | GPL-3.0+ | embeds it | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/target-libretro/resources | GPL-3.0+ | embeds it; libretro | 2026-11-28 | listing
+# Precautions: the game database may hold board data taken from dumps, and its folder holds the cheat tables;
+# the bundled SameBoy carries the boot ROMs and Super Game Boy model that R1-30 closed upstream.
+closed | bsnes-emu/bsnes/master/bsnes/database | GPL-3.0+ | game data, cheats; precaution | 2026-11-28 | listing
+closed | bsnes-emu/bsnes/master/bsnes/gb | Expat | bundled SameBoy; boot ROMs, SGB; precaution | 2026-11-28 | listing
+# Sites named in bsnes's prose and not opened; unevaluated, so walled.
+walled | bsnes.dev | none read | former bsnes site; lapsed per a 2025 commit message | 2026-11-30 | not opened
+walled | byuu.org | none read | author's site; linked by bsnes's manifest guide | 2026-11-30 | not opened
+walled | byuu.net | none read | author's site; linked by bsnes's manifest guide | 2026-11-30 | not opened
+
 # Sources first cited by R1-15, the NES and SNES survey (2026-11-22).
 # Some lines record sources that the survey's research read and evaluated but the note does not cite.
 # Emulators and frontends: read from prose and metadata only by the survey; tiers by ADR 0006.
