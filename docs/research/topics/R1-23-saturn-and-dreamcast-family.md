@@ -162,6 +162,8 @@ and lr name hosts and libretro.
 Sources by row: each project's README, licence file, site, store listing, or release metadata,
 cited in its paragraph below; tiers from the register or this note's new lines.
 "Bare GPL-2.0" means a GPL-2.0 text with neither "only" nor "or later" stated.
+Flycast's v2.7 was tagged on 2026-08-14 and published on 2026-08-19
+([R1-52, "Scope"](../emulators/R1-52-flycast.md#scope); corrected 2026-11-30).
 
 ### Saturn: Mednafen and its descendants
 
@@ -310,12 +312,25 @@ cited in its paragraph below; tiers from the register or this note's new lines.
   or "Per-Pixel (accurate, but slowest)" ([libretro, "Flycast"][lr-flycast]).
   The BIOS is optional; the table no longer names a flash file, which [R1-07][r107-home] recorded (same).
 - Its techniques are not in prose the survey could read: its wiki is closed and its releases blocked.
+  The Flycast study has since read the releases list and all thirteen release notes;
+  they are lists of features and of games fixed, and none names an interpreter or a recompiler
+  ([R1-52, "What the prose can and cannot show"](../emulators/R1-52-flycast.md#what-the-prose-can-and-cannot-show);
+  corrected 2026-11-30).
   SH-4 recompilers for x86-64 and Arm, an interpreter, and OpenGL, Vulkan, and Direct3D renderers are from memory.
+  Commit titles now support the interpreter and the recompilers, and add 32-bit x86 and 32-bit Arm back ends;
+  no code was read
+  ([R1-52, "How the processors are executed"](../emulators/R1-52-flycast.md#how-the-processors-are-executed); corrected
+  2026-11-30).
 - iOS support ended: "Due to persistent harassment from an iOS user, support
-  for this platform has been dropped" ([README][flycast]).
+  for this platform has been dropped" ([README][flycast]). iOS support was added in v1.2;
+  a commit titled "dropping iOS support" is dated 2025-06-06, and v2.6, of January 2026,
+  says "iOS is no longer supported"
+  ([R1-52, "History and maintenance"](../emulators/R1-52-flycast.md#history-and-maintenance); corrected 2026-11-30).
   Its online service DCNet redirects to the closed wiki (research log).
 - [parallel-dc][pdc] "started life as libretro's own fork of Flycast ... and has
   since been developed independently" (README); `libretro/flycast` redirects to it.
+  GitHub's metadata marks it as a fork of Reicast created on 2016-12-04, before Flycast's repository of 2018-04-27
+  ([R1-52, "Parts, lineage, and hosts"](../emulators/R1-52-flycast.md#parts-lineage-and-hosts); corrected 2026-11-30).
   It says "**No BIOS required.**" because its BIOS routines are reimplemented,
   adds an optional "cycle-accurate timing model", SH-4 fixes "from an audit against upstream and the hardware
   (DIV1, FTRC, FIPR/FTRV and more)",
@@ -551,6 +566,13 @@ It is not legal advice.
   and 226 of 227 Japanese Dreamcast games, and 211 of 216 arcade games, as passing
   ([test results][fc-tests]; counted from the data, research log);
   it records a screenshot and log per game and compares nothing with hardware (inference).
+  The table's "boot and screenshot" is completed by the Flycast study:
+  a test replays recorded input and fails on a fatal error or a time-out,
+  and nothing read shows the screenshot compared with a reference.
+  A later run, 83757b3 of 2026-11-27, passes 905 of 907, with all 691 Dreamcast games.
+  Unit tests exist by commit titles, for the SH-4 and other parts, with no published results
+  ([R1-52, "Tests and published results"](../emulators/R1-52-flycast.md#tests-and-published-results);
+  corrected 2026-11-30).
 - No SH-2 test vectors, no public suite that states a hardware oracle,
   and no published per-emulator table against one were found for either console
   (register; [R1-02, tests][r102-tests]; GitHub repository-name searches, 2026-11-26).
@@ -561,8 +583,8 @@ The options answer four questions, and the recommendation takes one answer to ea
 
 ### Which emulators the roadmap studies
 
-- **What:** [R1-52][studies] already plans a study of [Flycast][flycast]; add a study of [Ymir][ymir],
-  of [Mednafen][mdf-ss]'s Saturn module, or of the old open [Redream][redream-gh] code.
+- **What:** [R1-52](../emulators/R1-52-flycast.md) already plans a study of [Flycast][flycast];
+  add a study of [Ymir][ymir], of [Mednafen][mdf-ss]'s Saturn module, or of the old open [Redream][redream-gh] code.
 - **Costs:** Mednafen and Flycast are walled and need reader sessions; Ymir's CD block notes, its high-level CD block,
   and every project's high-level BIOS must be skipped;
   the open Redream code was last pushed in 2023 (metadata) and its BIOS is closed.
@@ -609,7 +631,7 @@ The options answer four questions, and the recommendation takes one answer to ea
 The owner decides each of these; the pull request lists them.
 
 - **Studies:** add a Ymir study by direct reading, skipping its CD block notes and its high-level CD block;
-  keep Flycast's study ([R1-52][studies]) as a reader session;
+  keep Flycast's study ([R1-52](../emulators/R1-52-flycast.md)) as a reader session;
   read Mednafen's Saturn module only through its prose unless a reader session is wanted.
 - **Oracles:** adopt the 240p suite for both consoles, SingleStepTests sh4 as a regression aid only,
   saturn-tests and dctest as candidates to be run on consoles before they are trusted,
@@ -734,7 +756,6 @@ Law, press, and wikis (secondary, or leads):
 [adr6-refs]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#sources-that-are-not-emulators
 [guide]: ../README.md#claim-status
 [roadmap]: ../../roadmap/research.md
-[studies]: ../../roadmap/research.md#emulator-studies
 [phase2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [phase5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [register]: ../../../.claude/hooks/source-register.txt

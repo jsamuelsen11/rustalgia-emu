@@ -611,7 +611,7 @@ The options answer four separate questions, and the recommendation takes one ans
 - **Gains:** xemu is the only original Xbox emulator with published comparisons against hardware captures;
   Xenia and its forks are the only Xbox 360 emulators that run games, and Xenia is open tier,
   with a documented ban on Microsoft's kit; Cxbx-Reloaded shows library recognition, and hakuX a kernel boundary on Arm.
-- **Used by:** the roadmap's practice for other families, such as [R1-53][studies] for Dolphin.
+- **Used by:** the roadmap's practice for other families, such as [R1-53](../emulators/R1-53-dolphin.md) for Dolphin.
 
 ### Which oracles the family's cores are tested against
 
