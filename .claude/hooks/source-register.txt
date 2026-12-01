@@ -1973,6 +1973,13 @@ closed | finalburnneo/fbneo | own non-commercial licence plus old MAME terms | -
 closed | srg320/saturn_mister | none | - | 2026-11-19 | README
 closed | mister-devel/saturn_mister | none | - | 2026-11-19 | README
 
+# Sources first cited by R1-54, the MAME study (2026-11-30).
+other | scan.coverity.com | none stated | static-analysis service; MAME summary page | 2026-11-30 | project page
+walled | git.redump.net/mame | see mamedev/mame | second copy of the walled code; unopened | 2026-11-30 | home page link
+# A documentation page that prints repository code outside code-block markup, so a prose filter does not drop it.
+# R1-54 used its introduction only; closed as a precaution. No other note cites it.
+closed | docs.mamedev.org/techspecs/m6502 | see mamedev/mame | walled code in a prose page | 2026-11-30 | R1-54 Scope
+
 # Sources first cited by R1-25, the arcade hardware survey (2026-11-25).
 # The block also holds sources the survey evaluated but does not cite, so that the guard knows them.
 # The survey read every emulator from its prose and repository metadata only, whatever its tier.
