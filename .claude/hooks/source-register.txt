@@ -984,6 +984,54 @@ closed | azahar-emu/azahar/tree/master/src/tests/audio_core/lle | GPL-3.0+ | pre
 closed | azahar-emu/azahar/blob/master/src/tests/audio_core/lle | GPL-3.0+ | same | 2026-11-27 | study
 closed | azahar-emu/azahar/master/src/tests/audio_core/lle | GPL-3.0+ | same, raw | 2026-11-27 | study
 
+# Sources first cited by R1-53, the Dolphin study (2026-11-28).
+# Paths inside the open-tier Dolphin, closed before its code was read; one line closes a path in every form and ref.
+# System software reimplemented at a high level: IOS, the GameCube boot, OS hooks, and DSP programs (ADR 0006).
+closed | dolphin-emu/dolphin/master/source/core/core/ios | GPL-2.0+ | high-level IOS; keys | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hle | GPL-2.0+ | high-level OS hooks | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | emulated IPL | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | titles | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/boot/ancasttypes | GPL-2.0+ | keys | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/dsphle | GPL-2.0+ | DSP HLE | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | IPL ROM | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/wiiutils | GPL-2.0+ | titles; precaution | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/docs/dsp | GPL-2.0+ | DSP program notes, listings, ROM | 2026-11-28 | listing
+open | dolphin-emu/dolphin/master/docs/dsp/gamecube_dsp_users_manual | GPL-2.0+ | DSP manual | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/dspspy/util | GPL-2.0+ | DSP ROM dumping tool | 2026-11-28 | listing
+# Keys and certificates: disc and title decryption, NAND and save handling, accessory encryption.
+closed | dolphin-emu/dolphin/master/source/core/discio/volumewii | GPL-2.0+ | disc decryption | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/discio/volumewad | GPL-2.0+ | title decryption | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | disc keys | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/discio/nandimporter | GPL-2.0+ | NAND keys | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/discio/nfsblob | GPL-2.0+ | keys; precaution | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/wiisave | GPL-2.0+ | save encryption | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | keys | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/common/crypto/ec | GPL-2.0+ | keys; precaution | 2026-11-28 | listing
+# Bundled fonts, system files, and binaries under Data/Sys and docs.
+closed | dolphin-emu/dolphin/master/data/sys/gc | mixed | fonts, DSP ROM | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/data/sys/wii | not stated | system files, title lists | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/data/sys/totaldb | not stated | signatures of SDK functions | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/docs/wiimote | not stated | device dumps, archive | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/docs/gc-font-tool | GPL-2.0+ | font tool; precaution | 2026-11-28 | listing
+# Triforce arcade code and data.
+closed | dolphin-emu/dolphin/master/source/core/core/hw/triforce | GPL-2.0+ | Triforce arcade | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/magcard | GPL-2.0+ | Triforce | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | Triforce | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | arcade | 2026-11-28 | tree
+closed | dolphin-emu/dolphin/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | arcade | 2026-11-28 | tree
+closed | dolphin-emu/dolphin/master/data/sys/triforcetdb | not stated | Triforce title list | 2026-11-28 | listing
+# Game patches and cheat tables, the cheat device's seed tables, and the code handler.
+closed | dolphin-emu/dolphin/master/data/sys/gamesettings | GPL-2.0+ | patches, cheat codes | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/data/sys/codehandler | not stated | cheat code handler binary | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/docs/codehandler | not stated | its source; precaution | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/docs/actionreplay | not stated | cheat guides; precaution | 2026-11-28 | listing
+closed | dolphin-emu/dolphin/master/source/core/core/ardecrypt | GPL-2.0+ | seed tables | 2026-11-28 | listing
+# Lazuli: its IPL replacement, its IPL handling, and its bundled DSP ROM images.
+closed | vxpm/lazuli/main/crates/ipl-hle | GPL-3.0 or MIT by README | IPL replacement | 2026-11-28 | listing, R1-17
+closed | vxpm/lazuli/main/crates/lazuli/src/system/ipl | GPL-3.0 or MIT | IPL; precaution | 2026-11-28 | listing
+closed | vxpm/lazuli/main/resources/dsp_ | not stated | DSP ROM images | 2026-11-28 | listing
+closed | vxpm/lazuli/main/crates/lazuli/src/system/os | GPL-3.0 | console OS data; precaution | 2026-11-30 | listing
+
 # Sources first cited by R1-17, the GameCube, Wii, and Wii U survey (2026-11-25).
 open | tinob/ishiiruka | GPL-2.0-or-later by README | Dolphin fork; async shaders | 2026-11-25 | licence, README
 open | project-slippi/ishiiruka | GPL-2.0-or-later by README | Slippi's Melee fork | 2026-11-25 | licence, README
