@@ -533,6 +533,15 @@ closed | mgba-emu/mgba/master/include/mgba/internal/gba/cart/ereader | MPL-2.0 |
 closed | mgba-emu/suite/blob/master/src/bios-math | MIT | expected results of BIOS routines | 2026-11-27 | study
 closed | mgba-emu/suite/master/src/bios-math | MIT | same, raw | 2026-11-27 | study
 
+# Sources first cited by R1-51, the Snes9x study (2026-11-30).
+# Met while reading Snes9x's prose and not opened: a fork, which inherits the non-commercial licence, its archive
+# folder on an open site, and two download mirrors that the emulator's downloads page names. No note cites them.
+closed | tasemulators/snes9x-rr | not read; Snes9x fork | re-recording builds 1.43-1.52 | 2026-11-30 | TASVideos page
+closed | files.tasvideos.org/emulatordownloads/snes9x-rr | not read | Snes9x fork archives | 2026-11-30 | TASVideos page
+closed | s9x-w32.de | not read | Snes9x download mirror | 2026-11-30 | snes9x.com downloads page
+closed | www.s9x-w32.de | not read | the same, www prefix | 2026-11-30 | snes9x.com downloads page
+closed | ipherswipsite.com | not read | Snes9x download mirror | 2026-11-30 | snes9x.com downloads page
+
 # Sources first cited by R1-16, the Nintendo 64 survey (2026-11-25).
 walled | project64/project64 | GPL-2.0, version unstated | bare licence text; Windows | 2026-11-25 | license.md, README
 walled | mupen64plus/mupen64plus-core | GPL-2.0, version unstated | holds a lock-out chip file | 2026-11-25 | LICENSES
