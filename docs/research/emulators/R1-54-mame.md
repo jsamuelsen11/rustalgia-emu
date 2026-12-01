@@ -2,7 +2,7 @@
 title: MAME
 subject: MAME
 roadmap_item: R1-54
-status: draft
+status: approved
 date: 2026-11-30
 ---
 

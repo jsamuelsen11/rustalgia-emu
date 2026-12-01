@@ -2,7 +2,7 @@
 title: Snes9x
 subject: Snes9x
 roadmap_item: R1-51
-status: draft
+status: approved
 date: 2026-11-30
 ---
 

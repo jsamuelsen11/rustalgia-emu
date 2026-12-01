@@ -161,11 +161,11 @@ PlayStation:
 
 Other systems:
 
-- [ ] **R1-50** bsnes.
-- [ ] **R1-51** Snes9x.
-- [ ] **R1-52** Flycast.
-- [ ] **R1-53** Dolphin.
-- [ ] **R1-54** MAME.
+- [x] **R1-50** bsnes.
+- [x] **R1-51** Snes9x.
+- [x] **R1-52** Flycast.
+- [x] **R1-53** Dolphin.
+- [x] **R1-54** MAME.
 
 Multi-system projects and mobile apps:
 
