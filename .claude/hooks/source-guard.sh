@@ -44,7 +44,10 @@ list="$(dirname "$0")/source-register.txt"
 [ -r "$list" ] || refuse "the source register cannot be read ($list)."
 
 role=${RUSTALGIA_SOURCE_ROLE:-writer}
-input=$(tr '[:upper:]' '[:lower:]')
+# A tool call is JSON, so a line break or a tab inside a command arrives as the escape "\n", "\r", or "\t".
+# Each becomes a space, so that a program at the start of a later line is still seen as a word of its own:
+# without this, "\ncurl" read as the word "ncurl" and a multi-line command was not checked at all.
+input=$(tr '[:upper:]' '[:lower:]' | sed -e 's/\\[nrt]/ /g')
 
 # A tool call arrives as one JSON object that names its tool.
 case "$input" in
