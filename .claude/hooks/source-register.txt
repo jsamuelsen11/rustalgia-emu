@@ -1063,9 +1063,8 @@ open | cemu.info | none stated | site of an open-tier emulator | 2026-11-25 | ho
 open | compat.cemu.info | none stated | Cemu compatibility list | 2026-11-25 | list page
 other | videogameschronicle.com | press | news site, secondary | 2026-11-25 | one article
 # Closed system software inside open repositories (ADR 0006): Cemu's high-level Cafe OS, at the path R1-03 listed.
-# Also closed by rule, paths not yet known: Dolphin's high-level IOS, its emulated GameCube boot, and its embedded
-# Wii common key; decaf-emu's high-level Cafe OS; Gecko's IPL and Starlet replacements and its copy of the DSP ROM;
-# and Lazuli's IPL replacement.
+# Also closed by rule, paths not yet known: decaf-emu's high-level Cafe OS; and Gecko's IPL and Starlet
+# replacements and its copy of the DSP ROM. R1-53 found and closed the paths in Dolphin and Lazuli once listed here.
 closed | cemu-project/cemu/tree/main/src/cafe/os | MPL-2.0 | high-level Cafe OS | 2026-11-25 | R1-03 path
 closed | cemu-project/cemu/blob/main/src/cafe/os | MPL-2.0 | the same | 2026-11-25 | R1-03 path
 closed | cemu-project/cemu/main/src/cafe/os | MPL-2.0 | the same, as raw files | 2026-11-25 | R1-03 path
@@ -1205,6 +1204,343 @@ closed | wheremyfoodat/panda3ds/blob/master/src/core/audio/null_core | GPL-3.0 |
 closed | wheremyfoodat/panda3ds/master/src/core/audio/null_core | GPL-3.0 | same, raw | 2026-11-27 | study
 closed | burhanr13/tanuki3ds/blob/master/src/3ds.c | GPL-3.0 | process set-up; system software | 2026-11-27 | study
 closed | burhanr13/tanuki3ds/master/src/3ds.c | GPL-3.0 | same, raw | 2026-11-27 | study
+
+# Further paths flagged by the emulator studies R1-50 to R1-54 and closed on 2026-11-30; none was opened by a study
+# unless its note's Scope says so. A page or file that an approved note links is not closed here.
+# bsnes: an issue whose body attaches a game image.
+closed | bsnes-emu/bsnes/issues/373 | - | issue page that attaches a game image | 2026-11-30 | R1-50 Scope
+# Dolphin: fixtures of DSP programs, tests of the closed high-level IOS and of key handling, a console memory dump.
+closed | dolphin-emu/dolphin/master/source/unittests/core/dsp/dsptest | GPL-2.0+ | DSP fixtures | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/source/unittests/core/dsp/hermes | GPL-2.0+ | DSP fixtures | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/source/unittests/core/ios | GPL-2.0+ | tests of the closed IOS | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/source/unittests/common/crypto | GPL-2.0+ | key handling tests | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/source/dspspy/mem_dump | not stated | DSP memory dump | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/source/dspspy/gba | not stated | unread; precaution | 2026-11-30 | R1-53
+closed | dolphin-emu/dolphin/master/tools/update-wiitdb | GPL-2.0+ | fetches the closed title lists | 2026-11-30 | R1-53
+# Lazuli: files that stand in for the IPL or read the console OS's structures, and test binaries of unstated origin.
+closed | vxpm/lazuli/main/crates/disks/src/apploader | GPL-3.0 or MIT | apploader; precaution | 2026-11-30 | R1-53
+closed | vxpm/lazuli/main/crates/lazuli/src/system/exi | GPL-3.0 or MIT | IPL; precaution | 2026-11-30 | R1-53
+closed | vxpm/lazuli/main/crates/app/src/windows/threads | GPL-3.0 or MIT | OS data; precaution | 2026-11-30 | R1-53
+closed | vxpm/lazuli/main/crates/dspint/zayd-tests/tests | not stated | test binaries | 2026-11-30 | R1-53
+closed | vxpm/lazuli/main/crates/dspint/zayd-tests/file | not stated | their loader; precaution | 2026-11-30 | R1-53
+# Snes9x: a download mirror's page on a host registered "other".
+closed | zophar.net/snes/snes9x | not read | Snes9x download mirror | 2026-11-30 | snes9x.com downloads page
+closed | www.zophar.net/snes/snes9x | not read | the same, www prefix | 2026-11-30 | snes9x.com downloads page
+# MAME: set lists in the repository, bug pages that name sets, and wiki pages on ROMs, games, and dumping.
+closed | mamedev/mame/master/hash | CC0 by COPYING | software lists: set and hash data | 2026-11-30 | R1-54, R1-25
+closed | mametesters.org/view | none stated | bug pages; name games and sets | 2026-11-30 | rules page
+closed | www.mametesters.org/view | none stated | the same, www prefix | 2026-11-30 | rules page
+closed | wiki.mamedev.org/index.php/faq:rom | none stated | ROM questions; unread | 2026-11-30 | wiki title list
+closed | wiki.mamedev.org/index.php/faq:game | none stated | game questions; unread | 2026-11-30 | wiki title list
+closed | wiki.mamedev.org/index.php/faq:general_game | none stated | the same; unread | 2026-11-30 | wiki title list
+closed | wiki.mamedev.org/index.php/dumping_rom | none stated | dumping guide; unread | 2026-11-30 | wiki title list
+# Dolphin's forks: the paths R1-53 closed upstream, at each fork's branch; inferred from upstream, trees not listed.
+closed | libretro/dolphin/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | libretro/dolphin/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | oatmealdome/dolphin-ios/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | sternxd/dolphin/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/boot/ancasttypes | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/discio/wiiencryptioncache | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/exi/exi_devicebaseboar | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/hw/si/si_deviceambaseboar | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | shiiion/dolphin/primehack-master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | tinob/ishiiruka/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/discio/wiiencryptioncache | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/ishiiruka/slippi/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/discio/wiiencryptioncache | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | project-slippi/dolphin/slippi/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | weihuoya/dolphin/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/boot/boot_bs2emu | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/boot/boot_wiiwad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/boot/ancasttypes | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/dsphle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/exi/exi_deviceipl | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/wiiutils | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/docs/dsp | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/dspspy/util | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/discio/volumewii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/discio/volumewad | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/discio/wiiencryptioncache | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/discio/nandimporter | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/discio/nfsblob | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/wiisave | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/wiimoteemu/encryption | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/common/crypto/ec | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/gc | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/wii | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/totaldb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/docs/wiimote | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/docs/gc-font-tool | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/triforce | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/magcard | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/dvd/ammediaboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/exi/exi_devicebaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/hw/si/si_deviceambaseboard | GPL-2.0+ | - | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/triforcetdb | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/gamesettings | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/data/sys/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/docs/codehandler | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/docs/actionreplay | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
+closed | mato00kan/dolphin-mmjr2/master/source/core/core/ardecrypt | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
 
 # Sources first cited by R1-21, the PlayStation 3, 4, and 5 survey (2026-11-25).
 # The survey read every emulator from its prose and repository metadata only, whatever its tier.
@@ -2792,6 +3128,8 @@ walled | stella-emu.github.io | manual: GPL-2.0 text, or later unstated | Stella
 other | jackchuka/mdschema | MIT | structure checker used here | 2026-11-19 | README, licence file
 other | lycheeverse/lychee | Apache-2.0 OR MIT | link checker used here | 2026-11-19 | README
 open | n64recomp/n64recomp | MIT | static recompiler; takes a disassembly as input | 2026-11-19 | README, licence file
+# Core pages of docs.libretro.com hold firmware tables with checksums in their "BIOS" sections. Approved notes link
+# the pages for their prose, so they stay open; a reader skips those sections and records nothing from them.
 open | docs.libretro.com | MIT | documentation of RetroArch and libretro | 2026-11-19 | licence file of its repository
 closed | emulation.gametechwiki.com/index.php/emulator_files | - | links to firmware downloads | 2026-11-19 | page index
 walled | maz/aarchmrs | BSD-style notice | Arm package mirrored at kernel.googlesource.com | 2026-11-19 | README, notice
