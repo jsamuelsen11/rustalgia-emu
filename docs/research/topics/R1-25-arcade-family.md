@@ -80,6 +80,9 @@ and treating PC-based boards as out of scope for emulation.
   MAME's home page now says only "GNU General Public License, 2 (GPL-2.0)",
   a fourth wording beside the three that the register's line records, so the line stands as walled
   ([MAME home page][mame-home]).
+  The MAME study counts twelve passages, six with "or later" and six without,
+  and finds that the README and the legal page each contradict themselves
+  ([R1-54, "Licence and provenance"](../emulators/R1-54-mame.md#licence-and-provenance); corrected 2026-11-30).
   FinalBurn Neo's licence endpoint still returns LICENSE.md, a pointer to the full text, which the guard blocks;
   it stays closed on the register's earlier reading (observed).
   [Flycast][flycast], [Dolphin][dolphin], [Play!][play], [PCSX2][pcsx2], [PCEE2][pcee2], [jtcores][jtcores],
@@ -179,6 +182,10 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
   Its latest release is 0.289 of 31 July 2026, after 0.288 of 29 May 2026
   ([MAME, release page][mame-rel]; [home page][mame-home]);
   the "what's new" files for 0.290 to 0.292 return HTTP 404 (observed).
+  The MAME study adds that on 7 April 2026 the project announced the end of a release nearly every month,
+  and that none had followed 0.289 by 2026-11-28
+  ([R1-54, "Status, review, and releases"](../emulators/R1-54-mame.md#status-review-and-releases); corrected
+  2026-11-30).
 - It began with "MAME 0.1 released" on 5 February 1997 ([MAME, history][mame-hist]).
   The history page dates FD1094 decryption to release 0.88 (2004), "CPS2 decryption fully implemented" to 0.112 (2007),
   CPS-3 decryption to 0.116u2 (2007), its recompiler engine to 0.126, and the MESS merger to 0.162 (2015).
@@ -195,6 +202,9 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
 - Scheduling is by timeslice: a CPU that defers a bus access "eats all the remaining cycles of the timeslice"
   and retries after the next global synchronisation event ([MAME docs, "CPU devices"][mame-cpu]).
   That finer interleave can be requested per driver is from memory.
+  The MAME study confirms it in part: release texts set, reduce, or remove a scheduling quantum for single systems,
+  while a temporary finer interleave stays unconfirmed
+  ([R1-54, "How time advances"](../emulators/R1-54-mame.md#how-time-advances); corrected 2026-11-30).
 - MAME has a recompiler framework: a front end
   and recompiler specific to the emulated device emit an intermediate language,
   which back ends independent of that device, but possibly "specific to the host system", translate
@@ -203,6 +213,11 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
   ([MAME docs, command line][mame-cli]);
   libretro says it has native back ends for x86 and, "since 0.274", arm64 ([libretro arcade guide][lr-arcade]).
   Which processors it recompiles is from memory (MIPS III, PowerPC, SH-2, SH-4, among others).
+  The MAME study confirms the 64-bit ARM back end of 0.274 from the release text itself
+  ([R1-54, "How processors are executed"](../emulators/R1-54-mame.md#how-processors-are-executed); corrected
+  2026-11-30).
+  Which processors have recompilers it could not learn from prose, so that stays from memory
+  ([R1-54, "Not learnable from prose"](../emulators/R1-54-mame.md#not-learnable-from-prose); corrected 2026-11-30).
 - It requires sets: parent and clone sets, BIOS sets "such as the Neo-Geo arcade hardware",
   device sets for chips such as "the Namco 51xx custom I/O chip", and CHDs for "hard disks, CD-ROMs, DVDs,
   and LaserDiscs"; "MAME will change sets as needed to keep things as accurate as possible"
@@ -216,6 +231,9 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
 - It has an interactive debugger ([MAME docs, debugger][mame-dbg]), and its command line offers a GDB stub, Lua scripts,
   and the bgfx renderer with its screen chains ([MAME docs, command line][mame-cli]); user bugs go to MAME Testers
   ([MAME docs, contributing][mame-contrib]).
+  Since 0.289 the contributing guide also requires AI assistance to be declared
+  ([R1-54, "Status, review, and releases"](../emulators/R1-54-mame.md#status-review-and-releases); corrected
+  2026-11-30).
   Official binaries are for Windows on x64 and Arm64; other systems build it from the source packages
   ([MAME, release page][mame-rel]).
 
@@ -345,7 +363,13 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
   and System SP per its store listing; it has 2,676 stars and was pushed on 2026-11-24 (README; metadata).
   Flathub shows v2.7 of 2026-08-14 and 537,245 installs ([Flathub][fh-flycast]); Google Play shows "100K+ Downloads"
   ([Google Play][gp-flycast]).
+  The Flycast study gives 2026-08-14 as the tag's date and 2026-08-19 as the release's publication
+  ([R1-52, "Scope"](../emulators/R1-52-flycast.md#scope); corrected 2026-11-30).
   Its licence file is the bare GPL version 2 text, so it is walled, as its register line says.
+  The study adds that the README states no licence,
+  and that section 9 of the text lets a recipient choose any version where the program names none,
+  which only the per-file notices, not read, can settle
+  ([R1-52, "Licence and provenance"](../emulators/R1-52-flycast.md#licence-and-provenance); corrected 2026-11-30).
 - Hosts are Windows, Linux, macOS, Android, Xbox, and Nintendo Switch; iOS was dropped (README).
   It also runs as a libretro core, and libretro lists NAOMI and Atomiswave BIOS sets as optional
   and a "HLE BIOS" option, and loads NAOMI GD-ROM games as "MAME zip + chd" ([libretro, Flycast][lr-flycast]).
@@ -354,7 +378,7 @@ Sources by row: each project's README, licence file, site, or Flathub entry, as 
 - Its parent [Reicast][reicast] is archived and points users to Flycast; its `LICENSE` grants the 3-Clause BSD licence,
   but bare GPL-2.0 and LGPL-2.1 texts sit beside it, so [R1-23](R1-23-saturn-and-dreamcast-family.md) walls it.
   Its predecessor nullDC (`skmp/nullDC-v1`) is labelled "gpl2" with no version, so R1-23 walls it too.
-  The roadmap's [R1-52][studies] covers Flycast.
+  The roadmap's [R1-52](../emulators/R1-52-flycast.md) covers Flycast.
 
 ### Dolphin's Triforce support
 
@@ -583,14 +607,18 @@ It is not legal advice.
   and the 68000 single-step tests were "Generated using the microcoded core in MAME"
   ([SingleStepTests m68000 README][sst-m68000]; [R1-01, "Tests and their oracles"][r101-tests]).
   MAME marks each machine's status green, amber, or red ([MAME docs, UI][mame-ui]).
+  The MAME study found no regression-test results published by the project,
+  and no prose that says what `-validate` checks or that CI runs it
+  ([R1-54, "Tests and published results"](../emulators/R1-54-mame.md#tests-and-published-results); corrected
+  2026-11-30).
 - Games' own service menus and power-on tests are an oracle any board owner can run (inference).
 
 ## Options and trade-offs
 
 ### Which emulators the arcade studies cover
 
-- **What:** the roadmap's [R1-54][studies] studies [MAME][mame-gh] and [R1-52][studies] [Flycast][flycast];
-  both are walled.
+- **What:** the roadmap's [R1-54](../emulators/R1-54-mame.md) studies [MAME][mame-gh]
+  and [R1-52](../emulators/R1-52-flycast.md) [Flycast][flycast]; both are walled.
   The open choices are [Supermodel][supermodel], [jtcores][jtcores], [Dolphin][dolphin]'s Triforce code,
   and the PCSX2 forks.
 - **Costs:** a walled study reads prose only, unless the owner starts a reader session,
@@ -643,8 +671,12 @@ It is not legal advice.
 
 The owner decides each of these; the pull request lists them.
 
-- **Studies:** keep R1-54 for MAME as a reader-session study, briefed to skip key data and set lists;
-  keep R1-52 for Flycast; read Supermodel and jtcores as open references when a board needs them.
+- **Studies:** keep [R1-54](../emulators/R1-54-mame.md) for MAME as a reader-session study,
+  briefed to skip key data and set lists; keep [R1-52](../emulators/R1-52-flycast.md) for Flycast;
+  read Supermodel and jtcores as open references when a board needs them.
+  The MAME study recommends a narrow session, for the scheduler and timers, state registration, and the device model,
+  opened by a census of licence headers; the owner decides
+  ([R1-54, "Implications for Rustalgia"](../emulators/R1-54-mame.md#implications-for-rustalgia); corrected 2026-11-30).
 - **Oracles:** adopt real-board recordings, game test modes, and the 240p Suite's Neo Geo port,
   plan a measurement spike like [R5-12][phase5] before any arcade accuracy target, and use MAME for regression only.
 - **Encryption:** take up encrypted boards only after [R6-01][phase6], under option 3's first variant, with no keys,
@@ -764,7 +796,6 @@ closed addresses are in code spans, with the reason.
 [adr6-context]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#context
 [guide]: ../README.md#claim-status
 [roadmap]: ../../roadmap/research.md
-[studies]: ../../roadmap/research.md#emulator-studies
 [phase2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [phase5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [phase6]: ../../roadmap/research.md#phase-6-synthesis

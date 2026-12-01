@@ -42,8 +42,9 @@ This note is not legal advice.
   no evidence on its emulation was gathered, and it is left to [`R1-26`][fam] if no emulator for it is found.
 - Left to other items: how the hardware works to [`R1-01`][r1-01] and the list of models to [`R1-05`][r1-05];
   the Super Game Boy's Game Boy side to [`R1-10`][fam]; each emulator's internals to its study
-  ([`R1-50`, `R1-51`, `R1-60`, `R1-61`, `R1-64`, `R1-67`][studies]);
-  frontends as projects to [`R1-63`][studies], [`R1-65`][studies], and [`R1-66`][studies]; the law to [`R0-02`][r0-02].
+  ([`R1-50`](../emulators/R1-50-bsnes.md), [`R1-51`](../emulators/R1-51-snes9x.md),
+  [`R1-60`, `R1-61`, `R1-64`, `R1-67`][studies]); frontends as projects to [`R1-63`][studies], [`R1-65`][studies],
+  and [`R1-66`][studies]; the law to [`R0-02`][r0-02].
 - Researched on 2026-11-22.
   Status comes from the GitHub REST API
   (repository, licence, and releases endpoints) on that date, and stars are a rough sign of popularity.
@@ -96,6 +97,9 @@ Process calls settled here, and listed in the pull request:
   and Nintendulator among popular ones, and puNES, TetaNES, and BeesNES as under development.
 - [TASVideos][tas-res] prefers BizHawk and FCEUX for NES and FDS movies, and BizHawk and lsnes for the SNES;
   it accepts no movies from Snes9x or ZSNES.
+  It deprecated every version of Snes9x on 2022-01-29 and gives no reason
+  ([R1-51, "Tests and published results"](../emulators/R1-51-snes9x.md#tests-and-published-results);
+  corrected 2026-11-30).
 - Flathub install totals on 2026-11-22: RetroArch 5,737,544; Snes9x 487,746; Nestopia 118,929; bsnes 118,421;
   ZSNES 2 105,134; ares 64,231; puNES 38,144
   ([Flathub statistics API][flathub-stats], one record for each app ID: `org.libretro.RetroArch`, `com.snes9x.Snes9x`,
@@ -280,6 +284,13 @@ and names Famtasia as the "First emulator to be supported by TASVideos" ([NESdev
 | [Super ZSNES][zsnes-site] | none stated; closed | v0.321, 2026 | — |
 | no$sns | none; closed | v1.6, 2016-03-21 | — |
 
+Two cells are out of date or a day off.
+The latest bsnes nightly read is of 2026-11-25
+([R1-50, "Project history and governance"](../emulators/R1-50-bsnes.md#project-history-and-governance);
+corrected 2026-11-30).
+GitHub's releases list gives Snes9x 1.63 as published on 2024-07-09, a day before Wikipedia's date
+([R1-51, "Scope"](../emulators/R1-51-snes9x.md#scope); corrected 2026-11-30).
+
 **bsnes, higan, and ares.**
 The project began on 2004-10-14 as bsnes, became higan in 2012,
 and was revived as bsnes "as a spin-off of higan" on 2019-02-22; ares forked from higan on 2020-03-25
@@ -301,6 +312,9 @@ The sole exception is the PPUs", and bsnes keeps "unsatisfying per-game hacks" f
 ([Ars Technica, 2021][ars2021]).
 The method he describes is hardware test programs that align to exact clock cycles with the H and V counters
 (same article).
+As shipped, bsnes has its three fast modes on by default, so the statement describes what it can do when they are off
+([R1-50, "Games, options, and per-game rules"](../emulators/R1-50-bsnes.md#games-options-and-per-game-rules);
+corrected 2026-11-30).
 
 **bsnes forks.** [bsnes-hd][bsnes-hd] adds HD Mode 7, widescreen, and 24-bit colour maths,
 a fork that "focuses on HD and visual output". [bsnes-mercury][mercury] restores optional HLE of coprocessors,
@@ -311,6 +325,10 @@ removes "accuracy-reducing hacks", and needs firmware "for DSP3, ST011, and ST01
 **Snes9x.**
 Snes9x began in 1997 from Snes96 and Snes97, and Wikipedia lists official ports from MS-DOS to Android
 (Wikipedia, ["Snes9x"][wp-snes9x]).
+The project's own wiki counts only Windows, GTK, macOS, libretro,
+and Unix as official and does not support the console and mobile ports;
+a Qt front end has been in the commit list since 2023-08-25, in no release yet
+([R1-51, "Parts and ports"](../emulators/R1-51-snes9x.md#parts-and-ports); corrected 2026-11-30).
 Its licence permits use "for non-commercial purposes", and says "Commercial use includes, but is not limited to,
 charging money for Snes9x or software derived from Snes9x"
 (`LICENSE` of the libretro fork, `github.com/libretro/snes9x`, read as the licence file of a closed repository).
@@ -608,8 +626,8 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
 
 ### Emulator studies as the roadmap lists them
 
-- **What:** keep [`R1-50`][studies] bsnes, `R1-51` Snes9x, `R1-60` ares, `R1-61` Mesen, `R1-64` BizHawk,
-  and `R1-67` TetaNES as written.
+- **What:** keep [`R1-50`](../emulators/R1-50-bsnes.md) bsnes, [`R1-51`](../emulators/R1-51-snes9x.md) Snes9x,
+  [`R1-60`][studies] ares, `R1-61` Mesen, `R1-64` BizHawk, and `R1-67` TetaNES as written.
 - **Costs:** Snes9x is closed, so `R1-51` cannot read code; BizHawk is walled and needs a reader session; Nestopia JG,
   among the open-tier NES cores with the highest reported results, has no study.
 - **Gains:** no roadmap change.
@@ -617,7 +635,7 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
 
 ### Emulator studies with two changes
 
-- **What:** mark [`R1-51`][studies] as documentation and behaviour only, as `R1-40` DuckStation is,
+- **What:** mark [`R1-51`][r1-51] as documentation and behaviour only, as `R1-40` DuckStation is,
   and add a study of Nestopia JG.
 - **Costs:** one more study; Nestopia's history lies in walled repositories, so the study reads the open libretro port,
   or the upstream once its own licence file confirms the port's statement.
@@ -714,11 +732,19 @@ The owner decides each of these; the pull request lists them.
 
 - Which folders of [bsnes][bsnes], [higan][higan], [ares][ares], and [Mesen][mesen2] hold coprocessor HLE,
   and do Mesen 2 and ares fall back to HLE?
-  The studies [`R1-50`, `R1-60`, and `R1-61`][studies], from a file listing.
+  The studies [`R1-50`](../emulators/R1-50-bsnes.md) and [`R1-60` and `R1-61`][studies], from a file listing.
+  Answered for bsnes: five folders, for the DSP-1, DSP-2, DSP-4, ST010, and Cx4,
+  used only where the chip's files are missing unless the user prefers HLE; the DSP-3, ST011, and ST018 have none
+  ([R1-50, "Coprocessors, HLE, and built-in firmware"][r1-50-hle]; corrected 2026-11-30).
+  Both parts stay open for higan, ares, and Mesen.
 - How do the open-tier SNES emulators score on [gilyon][gilyon]'s and [undisbeliever][undis]'s suites today?
   A spike that runs them ([phase 5][ph5]).
 - Do bsnes and Snes9x carry a copy of the sound unit's 64-byte boot ROM, or a replacement?
   The emulator studies.
+  Answered for bsnes: a built-in copy of the original, by its maintainer's statement of 2021-07-09
+  ([R1-50, "Coprocessors, HLE, and built-in firmware"][r1-50-hle]; corrected 2026-11-30).
+  It stays open for Snes9x, where no permitted reading can answer it
+  ([R1-51, "Not learnable from prose"](../emulators/R1-51-snes9x.md#not-learnable-from-prose); corrected 2026-11-30).
 
 ## Sources
 
@@ -856,6 +882,8 @@ Project documents:
 [roadmap]: ../../roadmap/research.md
 [fam]: ../../roadmap/research.md#system-family-surveys
 [studies]: ../../roadmap/research.md#emulator-studies
+[r1-50-hle]: ../emulators/R1-50-bsnes.md#coprocessors-hle-and-built-in-firmware
+[r1-51]: ../emulators/R1-51-snes9x.md
 [synth]: ../../roadmap/research.md#landscape-synthesis
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms

@@ -832,7 +832,7 @@ The owner decides.
   anything on coprocessor firmware or the boot ROM; the bundled cheat database.
 - **No further study of Snes9x is recommended.**
   Its prose has been read as far as it goes, and no session may read its code.
-  The open-tier SNES emulators, studied under [R1-50][roadmap] and later items, can be read in full.
+  The open-tier SNES emulators, studied under [R1-50](R1-50-bsnes.md) and later items, can be read in full.
   Register lines for the re-recording fork, its download folder,
   and the two download mirrors not yet registered are proposed to the owner with this note;
   the two mirrors already in the [register][register] keep their lines.

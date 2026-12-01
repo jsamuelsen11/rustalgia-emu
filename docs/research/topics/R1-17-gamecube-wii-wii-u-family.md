@@ -122,6 +122,9 @@ not a ROM of the console ([R1-03, audio](R1-03-primer-sixth-generation.md#gamecu
 as [R1-13](R1-13-nintendo-3ds-family.md#the-emulators-at-a-glance) decided for 3DS audio.
 Only Cemu's path is known (`src/Cafe/OS`, from R1-03's listing), so it alone gets register lines;
 the others are named in a register comment until a study finds their paths.
+The Dolphin study has since found and closed the paths in Dolphin and Lazuli,
+and closed Lazuli's bundled DSP ROM images too
+([R1-53, "Scope"](../emulators/R1-53-dolphin.md#scope); corrected 2026-11-30).
 
 Popularity, as one rough sign (observed, 2026-11-25): Dolphin has 15,898 GitHub stars, Cemu 10,256, decaf-emu 1,280,
 the Cemu Android port 1,254, PrimeHack 631, DolphiniOS 598, Gecko 435, Slippi's Ishiiruka 381, Ishiiruka 373,
@@ -162,11 +165,15 @@ From the [README][dolphin] (blob `4180d136`), the [libretro documentation][lr-do
 - CPU: an interpreter, a cached interpreter, and recompilers for x86-64 and ARM64 hosts, the recompiler by default
   (libretro core options name "JIT64/JITARM64").
   The FAQ says the demanding tasks that run in parallel are the CPU, GPU, and DSP, so Dolphin "only runs on 3 cores".
+  The Dolphin study adds that the third thread serves only the low-level DSP and is optional
+  ([R1-53, "Threads and determinism"](../emulators/R1-53-dolphin.md#threads-and-determinism); corrected 2026-11-30).
   Release 5.0-540 booted the last unbootable GameCube game,
   which needed full emulation of the CPU's block address translation; full MMU emulation is an option, "Enable MMU"
   ([Dolphin blog, "Booting the Final GameCube Game"][dolphin-final-gc], 2016-09-06).
 - DSP: "HLE is faster but less accurate whereas LLE is slower but close to perfect",
   and LLE has interpreter and recompiler submodes (README).
+  The study adds that the DSP recompiler exists for x86-64 hosts only
+  ([R1-53, "Audio and pacing"](../emulators/R1-53-dolphin.md#audio-and-pacing); corrected 2026-11-30).
   The wiki says high-level emulation needs no files,
   and that since 3.5-1031 a "developer-created DSP ROM" lets low-level emulation run without dumps,
   with "errors that a DSP ROM from a console does not have"
@@ -175,11 +182,15 @@ From the [README][dolphin] (blob `4180d136`), the [libretro documentation][lr-do
 - Graphics: Direct3D 11 and 12 (Windows only), OpenGL, Vulkan, a null backend,
   and a software renderer "intended for debugging purposes only" (README); a Metal backend is recalled, not read
   (from memory).
+  The study confirms the Metal back end
+  ([R1-53, "Parts and ownership"](../emulators/R1-53-dolphin.md#parts-and-ownership); corrected 2026-11-30).
   The hybrid mode renders a new configuration at once with a general shader while the specialised one compiles
   ([Dolphin blog, "Ubershaders"][dolphin-ubershaders], 2017).
 - System software: Dolphin's emulation of Wii IOS was good enough by 2017 to use the Wii Shop Channel,
   which needed "a proper console ID and keys from a Wii"
   ([progress report, March 2017][dolphin-pr-2017-03]); that it emulates IOS at a high level is recalled (from memory).
+  The study confirms it from the file listing: a closed folder of 135 files holds high-level IOS
+  ([R1-53, "Parts and ownership"](../emulators/R1-53-dolphin.md#parts-and-ownership); corrected 2026-11-30).
   The IPL is skipped by default, and a "Load GameCube BIOS" option to boot a dumped IPL came in 5.0-3902
   ([progress report, May 2017][dolphin-pr-2017-05]).
   Some Wii games need files from a full NAND dump
@@ -323,6 +334,9 @@ which makes its study a key hazard; it holds no key, and it is dormant since Oct
   and an IPL replacement, and says "No dolphin code is reused";
   since 2026-09-16 its author is "not working on Lazuli actively", and names solstice, Gecko,
   and beanwii as sister projects.
+  The Dolphin study found the claim incomplete: by the README of Lazuli's resources folder,
+  its bundled DSP ROM images are copies of Dolphin's replacement, and they are closed
+  ([R1-53, "Comparison: Lazuli"](../emulators/R1-53-dolphin.md#comparison-lazuli); corrected 2026-11-30).
 - **[pureikyubu][pureikyubu]** (CC0-1.0), formerly Dolwin,
   aims "to research the hardware features of GameCube and reverse engineer the technologies used to develop games",
   and released five builds between 2026-09-11 and 2026-10-07.
@@ -384,6 +398,9 @@ What exists:
 
 - hwtests' README says tests are run "by sending their ELFs one-by-one over the network to a Wii running the Homebrew
   Channel", reports results over TCP port 16784, needs libogc, which is closed, and is "Released under GPLv2."
+  The Dolphin study adds, from the same README, that a test can also run on an emulator
+  ([R1-53, "Tests and published results"](../emulators/R1-53-dolphin.md#tests-and-published-results);
+  corrected 2026-11-30).
 - The ioncodes README records hardware results: on a Wii under IOS58, two IPC flags "stay set in every trial";
   in a depth test from two Mario sports games, "The wider bands above match the hardware result",
   while a Wii test "supports wrapping into a signed 27-bit range
@@ -399,6 +416,10 @@ What exists:
   before merge ([Dolphin blog, "Making developers more productive"][dolphin-infra]).
   So its oracle detects regressions, not agreement with hardware (inference); by the 2609 report,
   a Mac hosted by MacStadium runs it with ARM64 unit tests.
+  The study completes the oracle: FifoCI compares frame hashes with the nearest known parent's, with no tolerance,
+  and none of the 15 commit statuses of the last merged pull request is a FifoCI status
+  ([R1-53, "Tests and published results"](../emulators/R1-53-dolphin.md#tests-and-published-results);
+  corrected 2026-11-30).
 - No Wii U hardware test suite was found,
   as [R0-05](R0-05-source-map.md#gamecube-wii-wii-u-switch-and-switch-2) records.
 
@@ -563,7 +584,7 @@ This section builds on [R0-02](R0-02-legal-baseline.md) and is not legal advice.
 
 ### Which emulators the emulator studies cover
 
-- **What:** keep the roadmap's one study, of [Dolphin][dolphin] ([R1-53](../../roadmap/research.md#emulator-studies));
+- **What:** keep the roadmap's one study, of [Dolphin][dolphin] ([R1-53](../emulators/R1-53-dolphin.md));
   add a [Cemu][cemu] study for the Wii U;
   or add [Gecko][gecko] or [Lazuli][lazuli] as a Rust comparison inside the Dolphin study.
 - **Costs:** in Dolphin and Cemu the system software, the replacement DSP ROM, and Dolphin's key are closed,
@@ -624,10 +645,12 @@ This section builds on [R0-02](R0-02-legal-baseline.md) and is not legal advice.
 
 These are recommendations for the owner, who decides; the pull request lists them.
 
-- **Studies:** keep [R1-53](../../roadmap/research.md#emulator-studies) ([Dolphin][dolphin]),
+- **Studies:** keep [R1-53](../emulators/R1-53-dolphin.md) ([Dolphin][dolphin]),
   reading around the closed parts named above, with [Lazuli][lazuli] as a comparison inside it;
   add a [Cemu][cemu] study only if [R6-01](../../roadmap/research.md#phase-6-synthesis) takes up the Wii U. Dolphin is
   the reference for both older consoles, and Lazuli is the one Rust design that says it is independent of Dolphin.
+  The study qualifies that: Lazuli bundles copies of Dolphin's replacement DSP ROM
+  ([R1-53, "Comparison: Lazuli"](../emulators/R1-53-dolphin.md#comparison-lazuli); corrected 2026-11-30).
 - **Oracles:** the project's own tests on a Wii,
   with the ioncodes results and [FifoCI][fifoci]-style stream replays as supplements;
   compatibility lists only for play coverage.
@@ -660,7 +683,9 @@ These are recommendations for the owner, who decides; the pull request lists the
 
 - Where [Dolphin][dolphin] keeps its Wii common key, its high-level IOS, and its boot replacement,
   so that closed lines can name the paths: a tree listing at the start of the Dolphin study
-  ([R1-53](../../roadmap/research.md#emulator-studies)).
+  ([R1-53](../emulators/R1-53-dolphin.md)).
+  Answered: the study's Scope lists the closed paths for system software, the emulated boot, and key handling
+  ([R1-53, "Scope"](../emulators/R1-53-dolphin.md#scope); corrected 2026-11-30).
 - Which [WiiBrew][wb-ios] IOS facts hold on a console: tests on an owned Wii,
   in the Wii counterpart of [R5-12](../../roadmap/research.md#phase-5-hands-on-spikes) proposed above.
 - How the Wii U's [GX2][wub-gx2] registers behave where no maker document matches: tests on a Wii U,
