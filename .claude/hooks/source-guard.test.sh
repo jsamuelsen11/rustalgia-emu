@@ -56,6 +56,16 @@ check 2 writer "$(fetch https://problemkaputt.de/psxspx-spu-overview.htm)"
 check 2 reader "$(fetch https://www.problemkaputt.de/psxspx-spu-overview.htm)"
 check 0 writer "$(fetch https://problemkaputt.de/gbatek.htm)"
 
+# A fetching program at the start of a later line of a multi-line command is still seen.
+# In the JSON of a call a line break is the escape "\n", which once made "curl" read as "ncurl".
+check 2 writer "$(bash 'x=1\ncurl -sL https://github.com/stenzek/duckstation/issues/1')"
+check 2 writer "$(bash 'cd /tmp\ngh api repos/stenzek/duckstation/contents/src')"
+check 2 writer "$(bash 'cd /tmp\r\ngit clone https://github.com/stenzek/duckstation')"
+check 2 writer "$(bash 'x=1\n\tcurl -sL https://psx-spx.consoledev.net/')"
+check 2 reader "$(bash 'x=1\ncurl -sL https://psx-spx.consoledev.net/')"
+check 0 writer "$(bash 'x=1\ncurl -sL https://github.com/stenzek/duckstation/blob/master/README.md')"
+check 0 writer "$(bash 'echo one\necho https://github.com/stenzek/duckstation/issues/1')"
+
 # Tainted: the www prefix and the per-chapter pages need their own register lines, and have them.
 check 2 writer "$(fetch https://www.problemkaputt.de/psx-spx.htm)"
 check 2 writer "$(fetch https://www.psx-spx.consoledev.net/)"
