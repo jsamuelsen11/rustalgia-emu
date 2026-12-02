@@ -175,7 +175,7 @@ Multi-system projects and mobile apps:
 - [x] **R1-63** RetroArch and the libretro API.
 - [x] **R1-64** BizHawk.
 - [x] **R1-65** Delta.
-- [ ] **R1-66** Provenance.
+- [x] **R1-66** Provenance.
 - [ ] **R1-67** Single-system emulators written in Rust: dust, gopher64, rustboyadvance-ng, TetaNES, MartyPC.
 
 #### Landscape synthesis
