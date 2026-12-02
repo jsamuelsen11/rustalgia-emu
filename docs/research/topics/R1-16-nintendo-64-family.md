@@ -19,7 +19,9 @@ are the base of most builds people install
 Mupen64Plus reaches users through libretro cores and Android apps such as [M64Plus FZ][play-fz],
 which has ten million or more installs.
 A newer group runs the processors at the low level: [ares][ares-gh] and [CEN64][cen64] by their own pages,
-and [gopher64][gopher64], written in Rust, by inference, with no per-game hacks by a user wiki (lead).
+and [gopher64][gopher64], written in Rust, by inference,
+with no per-game hacks by a user wiki (lead)
+until v1.2.4 added per-game ROM patches ([R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1)).
 Most of the low-level emulators render with [paraLLEl-RDP][prdp]. ares and CEN64 are open tier; gopher64 is walled,
 because it adapts Mupen64Plus code whose licence is unresolved.
 Only ares and one closed-tier web emulator publish results, both against n64-systemtest,
@@ -85,7 +87,7 @@ Each row's sources are in the paragraph that follows the table.
 | [Mupen64Plus-Next][lr-m64p] | walled | none; 2026-11-24 | 3 modes | HLE or LLE | no firmware | libretro |
 | [ParaLLEl N64][lr-paralleln64] | walled | none; 2026-11-25 | 3 modes | HLE or LLE | no firmware | libretro |
 | [ares][ares-gh] | open | v148, 2026-05-30; 2026-11-25 | recompiler | LLE; paraLLEl-RDP | bundled | Win/Mac/Lin |
-| [gopher64][gopher64] | walled | v1.2.2, 2026-11-20; 2026-11-25 | unstated | unstated | unstated | Win/Mac/Lin/And |
+| [gopher64][gopher64] | walled | v1.2.4, 2026-11-28; 2026-11-25 | unstated | unstated | unstated | Win/Mac/Lin/And |
 | [simple64][simple64-cap] | walled | ended 2025; gone | lead: no recompiler | LLE; paraLLEl | "Fully LLE" | Win/Lin |
 | [CEN64][cen64] | open | v0.3, 2017-02-11; 2025-10-26 | lead: no recompiler | LLE | PIF dump | Win/Lin |
 | `dillonb/n64` | closed | nightly builds; not re-checked | both | LLE; paraLLEl-RDP | PIF optional | Win/Lin |
@@ -150,7 +152,8 @@ ares is open tier (ISC, with MAME-derived parts under BSD-3-Clause) and has an e
 [R1-60](../emulators/R1-60-ares.md).
 
 **gopher64** is written in Rust and is the newest of the group ([repository][gopher64]).
-Its README lists rollback netplay, upscaling, cheats, and RetroAchievements.
+Its README lists rollback netplay, upscaling, cheats, and RetroAchievements; rollback came in v1.2.0, on 2026-11-12,
+and v1.2.4 of 2026-11-28 is the latest release ([R1-67, "gopher64"](../emulators/R1-67-rust-emulators.md#gopher64)).
 It says it is "licensed under the GPLv3 license" and
 that "Many portions of gopher64 have been adapted from mupen64plus and/or ares", which makes it walled
 (see "Register re-check and tier calls").
@@ -162,9 +165,14 @@ the voice recognition unit, and a Transfer Pak fed a Game Boy image and its save
 A wiki for emulation users says it is by simple64's maintainer, written from scratch as simple64's successor,
 uses no per-game hacks and no plugins, and supports 64DD saves through the cartridge port
 ([Emulation General Wiki, "Gopher64"][egw-gopher64] and ["Simple64"][egw-simple64]; leads).
-That it runs the processors at the low level on paraLLEl-RDP is an inference from its Vulkan requirement.
+Its own Flathub description also calls it simple64's successor, written from scratch, with no plugins,
+but v1.2.4 adds per-game ROM patches for timing
+([R1-67, "Hindsight and gaps"](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1)).
+That it runs the processors at the low level is an inference from its Vulkan requirement;
+its release notes state that it renders with paraLLEl-RDP
+([R1-67, "Video and audio"](../emulators/R1-67-rust-emulators.md#video-and-audio-1)).
 It has 237,550 installs on Flathub and 500 or more on Google Play
-([Flathub][flathub-gopher64]; [Google Play][play-gopher64]); [R1-67][studies] studies it.
+([Flathub][flathub-gopher64]; [Google Play][play-gopher64]); [R1-67](../emulators/R1-67-rust-emulators.md) studies it.
 
 **simple64** (formerly m64p) was "based on a heavily modified version of mupen64plus-core, and ParaLLEl RSP/RDP"
 ([site capture][simple64-cap], 2025-01-23).
@@ -321,7 +329,8 @@ Its licence file is the bare GPL version 2 text, so it is walled.
   which its page says the accurate path now matches in speed on desktop-class hosts
   ([ParaLLEl N64][lr-paralleln64]), and a per-game graphics fallback in Delta ([release notes][delta-notes]).
   The newer line removed them: simple64 did so in 2022 by a user wiki, and gopher64 uses none
-  ([Emulation General Wiki][egw-simple64] and [its Gopher64 page][egw-gopher64]; leads).
+  ([Emulation General Wiki][egw-simple64] and [its Gopher64 page][egw-gopher64]; leads),
+  though its v1.2.4 adds per-game ROM patches ([R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1)).
 - **Timing**: Mupen64Plus-derived cores fix a count of cycles per instruction,
   which simple64 dropped for "Much more accurate CPU, RSP and interrupt cycle timing" ([capture][simple64-cap]).
   No emulator read states its scheduling granularity in clock cycles.
@@ -538,7 +547,8 @@ Process calls settled and applied:
 ### Study ares, and gopher64 under walled rules
 
 - **What:** keep [R1-60](../emulators/R1-60-ares.md) on [ares][ares-gh] as an open study,
-  and read [gopher64][gopher64] in [R1-67][studies] from prose, or in a reader session, until its licence is settled.
+  and read [gopher64][gopher64] in [R1-67](../emulators/R1-67-rust-emulators.md) from prose, or in a reader session,
+  until its licence is settled.
 - **Costs:** a walled study learns less from code.
 - **Gains:** ares is open, publishes a test result, and is BizHawk's accuracy core; gopher64 is the Rust emulator.
 - **Used by:** [BizHawk][bizhawk] and TASVideos accept Ares64 alone for N64 records.
@@ -611,7 +621,8 @@ Process calls settled and applied:
 - **What:** low-level signal and display processors with cycle timing.
 - **Costs:** a GPU renderer or much host time, and careful CPU and GPU synchronisation.
 - **Gains:** runs homebrew and unusual microcode.
-- **Used by:** ares, simple64, CEN64, and gopher64 (inference).
+- **Used by:** ares, simple64, CEN64, and gopher64 before v1.2.4
+  (inference; [R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1)).
 
 ### High-level microcode with per-game settings
 
@@ -662,7 +673,8 @@ Process calls settled and applied:
   and which version do the parts adapted into [gopher64][gopher64], [RMG][rmg], and [Mupen64Plus AE][m64pae] carry?
   This decides the tier of Mupen64Plus and of gopher64.
   A reader session ([ADR 0006, "Walled tier"][adr6-walled]) on the Mupen64Plus core, or a statement from either project,
-  would answer it; RMG and Mupen64Plus AE are open, so R1-67 or a later study can read their headers directly.
+  would answer it; RMG and Mupen64Plus AE are open,
+  so [R1-67](../emulators/R1-67-rust-emulators.md) or a later study can read their headers directly.
 - Can the iQue Player run any title without its per-console keys?
   No source read says, and no emulator claims iQue support; a hardware spike on an iQue Player, in phase 5,
   would answer it, and [R0-02][r002] holds the exposure.
