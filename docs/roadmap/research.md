@@ -193,7 +193,7 @@ Topic studies.
 Done when all are done.
 Each depends on R1-90.
 
-- [ ] **R2-01** CPU execution: interpreters, cached interpreters, and dynamic recompilation.
+- [x] **R2-01** CPU execution: interpreters, cached interpreters, and dynamic recompilation.
 - [ ] **R2-02** Memory: buses, address maps, and fast memory access.
 - [ ] **R2-03** Timing and scheduling.
 - [ ] **R2-04** Video: tile and sprite hardware, and software rendering.
