@@ -1398,7 +1398,9 @@ The owner decides; each recommendation below rests on the findings above.
 - Does a specification written by a reader agent carry expression from its source?
   - What was tried: no reader notes exist yet, and no study measuring it was found.
   - What would answer it: a spike after the first walled study that uses the reader role
-    ([R1-35, R1-41, R1-52, R1-54, R1-64 to R1-66](../../roadmap/research.md)),
+    ([R1-35](../emulators/R1-35-desmume.md), [R1-41](../emulators/R1-41-pcsx-redux.md),
+    [R1-52](../emulators/R1-52-flycast.md), [R1-54](../emulators/R1-54-mame.md), [R1-64](../emulators/R1-64-bizhawk.md),
+    [R1-65](../emulators/R1-65-delta.md), and [R1-66](../emulators/R1-66-provenance.md)),
     comparing the note with its source by JPlag's text mode and by a reviewer.
     A pilot on an open-tier emulator could run sooner, but it is itself a spike, not a check this note can run:
     it needs a chosen emulator area, a session that writes a functional description, a reviewer,

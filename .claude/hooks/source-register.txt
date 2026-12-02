@@ -600,6 +600,20 @@ closed | provenance-emu/duckstation | CC BY-NC-ND 4.0 | fork of stenzek/duckstat
 closed | wiki.provenance-emu.com/platforms-and-performance/system-reference | none | from code | 2026-12-01 | index
 closed | wiki.provenance-emu.com/using-provenance/cheats | none stated | cheat-code guide | 2026-12-01 | index
 closed | wiki.provenance-emu.com/advanced/launch-roms-via-url | none stated | game hash example | 2026-12-01 | page
+
+# Flagged by the studies R1-64 to R1-66 (2026-12-01); none was opened. Guides to importing games, dumping, and restoring
+# files, and machine endpoints that serve a whole site in one file, banned pages included.
+closed | faq.deltaemulator.com/getting-started/importing-games | none stated | game import guide | 2026-12-01 | index
+closed | faq.deltaemulator.com/using-delta/controller-skins/additional-skins | none stated | skins | 2026-12-01 | index
+closed | faq.deltaemulator.com/~gitbook | none stated | machine endpoints | 2026-12-01 | page footer
+closed | faq.deltaemulator.com/llms-full | none stated | whole site in one file | 2026-12-01 | index
+closed | wiki.provenance-emu.com/using-provenance/importing-roms | none stated | game import guide | 2026-12-01 | index
+closed | wiki.provenance-emu.com/using-provenance/roms | none stated | ripping and ROM guides | 2026-12-01 | index
+closed | wiki.provenance-emu.com/advanced/restoring-files | none stated | file restore guide | 2026-12-01 | index
+closed | wiki.provenance-emu.com/~gitbook | none stated | machine endpoints | 2026-12-01 | page footer
+closed | wiki.provenance-emu.com/llms-full | none stated | whole site in one file | 2026-12-01 | index
+closed | provenance-emu/pvlookup | not evaluated | dated game-hash database releases | 2026-12-01 | wiki link
+
 closed | wiki.provenance-emu.com/platforms-and-performance/system-guides/3ds | none | key placement | 2026-12-01 | page
 closed | eduo.info/pvl | none stated | system and BIOS data parsed from walled code | 2026-12-01 | wiki link
 closed | openvgdb/openvgdb | not read | ROM hash catalogue | 2026-12-01 | README link
@@ -2584,7 +2598,7 @@ closed | trapexit/portfolio_os | not read | described by a README as 3DO system 
 # The survey read every emulator from its prose and repository metadata only, whatever its tier.
 # Every replacement or high-level BIOS or boot code is closed inside any repository below; the paths are not known.
 # ares's MAME-derived ROM decryption code is closed by the rule R1-25 applied; its path is not known either.
-# BizHawk's Genplus-gx and PicoDrive32x cores are closed inside it, being non-commercial; paths not read.
+# BizHawk's Genplus-gx, PicoDrive, Snes9x, and Opera cores are closed inside it, as their origins are; paths not read.
 open | drhelius/gearsystem | GPL-3.0 | Sega 8-bit emulator and debugger; optional BIOS | 2026-11-26 | LICENSE, README
 open | www.geardome.com | none stated | Gearsystem author's host; test screenshots | 2026-11-26 | README images
 walled | ocornut/meka | "BSD-like" by its site; no licence file | altered BIOS, by a lead | 2026-11-26 | README, site
