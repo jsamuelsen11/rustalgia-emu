@@ -3705,6 +3705,15 @@ other | f-droid.org | none stated on the pages | free-software app store; policy
 other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 | page
 open | provenance-emu.com | none stated | website of a walled project; prose only, no code | 2026-11-20 | page
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
+
+# Sources first cited by R2-13, the input study (2026-12-02). wiki.libsdl.org is registered by R2-06.
+open | libsdl-org/sdl | zlib | SDL library; console-pad HID drivers | 2026-12-02 | LICENSE.txt, README
+open | mdqinc/sdl_gamecontrollerdb | zlib | community controller mappings for SDL | 2026-12-02 | LICENSE, README
+open | libretro/retroarch-joypad-autoconfig | MIT | RetroArch controller profiles | 2026-12-02 | COPYING
+open | swordfish90/radialgamepad | GPL-3.0 | Android pad overlay library behind Lemuroid | 2026-12-02 | LICENSE, README
+other | www.w3.org | W3C document licence | W3C standards: Gamepad draft, WCAG 2.2 pages | 2026-12-02 | status section
+open | learn.microsoft.com/en-us/windows/uwp/gaming | maker's terms | Windows.Gaming.Input guide | 2026-12-02 | page
+
 other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-11-20 | page
 
 # Sources first cited by R2-01, the CPU execution study (2026-12-02). doc.rust-lang.org is registered by R2-04.
