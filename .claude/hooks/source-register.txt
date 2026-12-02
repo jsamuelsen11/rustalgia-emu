@@ -3706,6 +3706,14 @@ other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 |
 open | provenance-emu.com | none stated | website of a walled project; prose only, no code | 2026-11-20 | page
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
 other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-11-20 | page
+
+# Sources first cited by R2-03, the timing study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | amanieu/corosensei | MIT OR Apache-2.0 | Rust stackful coroutine crate; README only | 2026-12-02 | README
+other | xudong-huang/generator-rs | MIT OR Apache-2.0 | Rust stackful generator crate; README only | 2026-12-02 | README
+other | webassembly/proposals | not stated in README | wasm proposal phase list | 2026-12-02 | README
+other | webassembly/stack-switching | not stated in README | wasm stack-switching proposal | 2026-12-02 | README
+other | blog.rust-lang.org | none stated | Rust project blog | 2026-12-02 | page
+
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page

@@ -195,7 +195,7 @@ Each depends on R1-90.
 
 - [ ] **R2-01** CPU execution: interpreters, cached interpreters, and dynamic recompilation.
 - [ ] **R2-02** Memory: buses, address maps, and fast memory access.
-- [ ] **R2-03** Timing and scheduling.
+- [x] **R2-03** Timing and scheduling.
 - [ ] **R2-04** Video: tile and sprite hardware, and software rendering.
 - [ ] **R2-05** Video: 3D hardware, GPU-backed rendering, and shader compilation.
 - [ ] **R2-06** Audio: synthesis and resampling.
