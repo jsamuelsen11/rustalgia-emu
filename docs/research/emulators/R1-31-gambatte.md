@@ -318,6 +318,8 @@ The tests are believed to carry their expected result and the consoles it holds 
   36 from the console's input logs and 5 from the original BizHawk movies,
   and argues that such replays catch regressions that test ROMs miss ([GSR automation page][gsr-auto])
   (lead: a personal page, undated).
+  TASVideos lists 684 console-verified publications, 203 of them for the Game Boy family
+  ([R1-64, "Tests and published results"](R1-64-bizhawk.md#tests-and-published-results)).
 - **Evidence a verifier can read from a recording.**
   Gambatte-Speedrun shows its version and the game's identity after a hard reset, and disables cheats, turbo,
   and frame-rate changes ([Gambatte-Speedrun README][gsr-readme], "Speedrun features").

@@ -640,7 +640,7 @@ It is not legal advice.
 ### Which emulators the roadmap's studies cover
 
 - **What:** no single-system [emulator study][studies] covers a home computer, though MAME (R1-54), BizHawk
-  (R1-64: C64, Spectrum, MSX, and Apple II cores, by [its README][bizhawk]),
+  ([R1-64](../emulators/R1-64-bizhawk.md): C64, Spectrum, MSX, and Apple II cores, by [its README][bizhawk]),
   and ares ([R1-60](../emulators/R1-60-ares.md): MSX, by [its README][ares]) touch it.
   Add one study of [VICE][vice], open and the [testbench][testbench]'s host;
   or of an open single-system reference per family, such as [vAmiga][vamiga], [Fuse][fuse], [Hatari][hatari],

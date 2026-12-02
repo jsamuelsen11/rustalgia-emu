@@ -312,7 +312,7 @@ This note is not legal advice.
 |---|---|---|---|---|
 | PPSSPP | GPL-2.0 or later | [App Store](https://apps.apple.com/us/app/id6496972903) | Play, F-Droid | none shown |
 | RetroArch | GPL-3.0 | [App Store](https://apps.apple.com/us/app/id6499539433) | Play, F-Droid | not checked |
-| Delta | AGPL-3.0 | App Store, AltStore PAL | not checked | Delta's own terms of use |
+| Delta | AGPL-3.0 | App Store, AltStore PAL | not checked | none; the linked terms cover purchases only |
 | Provenance | BSD-style | [App Store](https://apps.apple.com/us/app/id1596862805) | not checked | Apple's Standard EULA, by the listing |
 | Dolphin | GPL-2.0 or later | none | [Play](https://play.google.com/store/apps/details?id=org.dolphinemu.dolphinemu), F-Droid | "GNU GPL v3+" |
 
@@ -323,6 +323,11 @@ This note is not legal advice.
   and [Dolphin's FAQ](https://dolphin-emu.org/docs/faq/)).
   Provenance bundles cores under GPL-2.0-or-later and GPL-3.0-or-later and sells optional features
   ([Provenance licences](https://provenance-emu.com/licenses/)) (observed).
+  Its inventory also holds GPL-2.0-only rows and rows it calls non-commercial,
+  and its README also offers an AltStore source and IPA files
+  ([R1-66, "Corrections to approved notes"](../emulators/R1-66-provenance.md#corrections-to-approved-notes)).
+  Delta's listing links only AltStore's purchase terms
+  ([R1-65, "Corrections to the surveys"](../emulators/R1-65-delta.md#corrections-to-the-surveys)).
 - No complaint or takedown under the GPL against any of these was found
   (searched: the web, for "GPL emulator App Store takedown complaint", from 2024 on).
   The search found Apple's removal of iGBA in April 2024 under its copyright guideline, as a copy of another app,
