@@ -288,6 +288,16 @@ open | blastrock/meteor | GPL-3.0 | Meteor emulator | 2026-11-22 | licence metad
 open | libretro/meteor-libretro | GPL-3.0 | libretro port of Meteor | 2026-11-22 | COPYING
 open | jsmolka/eggvance | GPL-3.0 | its bundled replacement BIOS is closed | 2026-11-22 | metadata, README
 walled | alyosha-tas/gbahawk | unresolved mix | BizHawk fork; console-verified research | 2026-11-22 | licence file
+
+# Sources first cited by R1-64, the BizHawk study (2026-12-01). Prose only; the four repositories were not opened.
+closed | tasvideos.org/bizhawk/3ds | CC BY 2.0 | names key files and where to set them | 2026-12-01 | page read
+closed | tasvideos.org/bizhawk/codedatalogger | CC BY 2.0 | embeds flag tables as code; precaution | 2026-12-01 | R1-64
+walled | gitlab.com/tasvideos/bizhawk | see tasemulators/bizhawk | CI mirror of walled code | 2026-12-01 | README
+walled | sappharad/bizhawk | see tasemulators/bizhawk | macOS fork; unopened | 2026-12-01 | README link
+walled | tasemulators/bizhawk-externaltools | not read | tool templates; wiki unread | 2026-12-01 | README link
+walled | tasemulators/bizhawk-prereqs | not read | Windows prerequisite installer | 2026-12-01 | README link
+other | www.bestpractices.dev/projects/5365 | not read | OpenSSF badge page for BizHawk | 2026-12-01 | README badge
+
 open | mesen.ca | none stated | site of an open-tier emulator; prose | 2026-11-22 | home page
 open | www.mesen.ca | none stated | same site, www prefix | 2026-11-22 | home page
 open | higan.readthedocs.io | none stated | documentation of an open-tier emulator | 2026-11-22 | import guide
@@ -731,6 +741,22 @@ walled | openemu/desmume-core | GPL-2.0 by licence metadata | OpenEmu's DeSmuME 
 walled | libretro/desmume2015 | GPLv2 by libretro docs | DeSmuME port of 2015; no licence file | 2026-11-25 | docs
 closed | rileytestut/melondsdeltacore | none found | Delta's melonDS core | 2026-11-25 | metadata; licence 404
 closed | rileytestut/dsdeltacore | none found | Delta's earlier DS core | 2026-11-25 | metadata; licence 404
+
+# Sources first cited by R1-65, the Delta study (2026-12-01). Prose and metadata only were read.
+closed | rileytestut/deltacore | none shown | Delta's core framework; no README | 2026-12-01 | README 404; gatherers
+closed | rileytestut/harmony | none shown | Delta's sync framework; no README | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/nesdeltacore | none shown | Delta's NES core; wraps Nestopia | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/snesdeltacore | none shown | Delta's SNES core; wraps Snes9x | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/gbadeltacore | none shown | Delta's GBA core; wraps VBA-M | 2026-12-01 | gatherers: licence 404
+other | rileytestut/roxas | MIT | iOS utility framework by Delta's author; no README | 2026-12-01 | gatherer: LICENSE
+other | altstoreio/altstore | AGPL-3.0 | iOS marketplace client; no console code | 2026-12-01 | gatherer: README
+other | rileytestut/altstore | AGPL-3.0 | old address of altstoreio/altstore | 2026-12-01 | Delta README link
+walled | noah978.gitbook.io/delta-docs | none stated | skin tutorial; examples, skin links | 2026-12-01 | FAQ link
+other | faq.altstore.io | none stated | AltStore's user guide; prose | 2026-12-01 | FAQ link; not read
+other | patreon.com | none stated | funding pages; posts are leads | 2026-12-01 | README links; not read
+closed | faq.deltaemulator.com/using-delta/nintendo-ds/nintendo-ds-bios | none stated | BIOS guide | 2026-12-01 | index
+closed | faq.deltaemulator.com/using-delta/cheat-codes | none stated | cheat code page | 2026-12-01 | index
+
 closed | inds-team/inds | none found | iOS DeSmuME port; unmaintained | 2026-11-25 | metadata; licence 404
 closed | desperateprogrammer/dsmemorycyclecounter | none | DS timing test; no oracle stated | 2026-11-25 | readme 404
 open | desmume.org | none stated | site of a walled emulator; prose | 2026-11-25 | home and download pages
