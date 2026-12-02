@@ -419,6 +419,42 @@ closed | bsnes-emu/bsnes/master/bsnes/target-libretro/resources | GPL-3.0+ | emb
 # the bundled SameBoy carries the boot ROMs and Super Game Boy model that R1-30 closed upstream.
 closed | bsnes-emu/bsnes/master/bsnes/database | GPL-3.0+ | game data, cheats; precaution | 2026-11-28 | listing
 closed | bsnes-emu/bsnes/master/bsnes/gb | Expat | bundled SameBoy; boot ROMs, SGB; precaution | 2026-11-28 | listing
+
+# Sources first cited by R1-60, the ares study (2026-12-01).
+# Paths inside the open-tier ares, closed before its code was read; one line closes a path in every form and ref.
+# MAME-derived arcade decryption and protection (LICENSE: BSD-3-Clause section); files chosen by name.
+closed | ares-emulator/ares/master/ares/ng/cartridge/board | BSD-3; MAME | decryption, key tables | 2026-12-01 | listing
+open | ares-emulator/ares/master/ares/ng/cartridge/board/board | ISC | board base class | 2026-12-01 | listing
+open | ares-emulator/ares/master/ares/ng/cartridge/board/rom. | ISC | plain ROM board | 2026-12-01 | listing
+closed | ares-emulator/ares/master/ares/fc/cartridge/board/vs/prot | ISC | protection; precaution | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/medium/mame. | BSD-3; MAME | set loader; precaution | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/medium/arcade. | BSD-3; MAME | set loader; precaution | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/medium/neo-geo. | BSD-3; MAME | may decrypt; precaution | 2026-12-01 | listing
+# Arcade set data and its generator ("generated from MAME machine data", LICENSE); per-game tables.
+closed | ares-emulator/ares/master/tools/mamedb | BSD-3; MAME | set-data generator, overrides | 2026-12-01 | listing
+closed | ares-emulator/ares/master/scripts/update-arcade | ISC | runs that generator; precaution | 2026-12-01 | listing
+closed | ares-emulator/ares/master/ares/n64/aleck64/game-config | ISC | per-game data; precaution | 2026-12-01 | listing
+# Game databases built from dumps, and loaders that may hold per-game tables.
+closed | ares-emulator/ares/master/mia/database | ISC; MAME data | game databases, hash-keyed | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/medium/nintendo-64. | ISC | per-game data, CIC; precaution | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/medium/mega-drive. | ISC | per-game table; precaution | 2026-12-01 | listing
+# Bundled boot ROM, BIOS, coprocessor, and lock-out chip images (binary), and files beside them.
+closed | ares-emulator/ares/master/ares/system | none stated | bundled firmware images | 2026-12-01 | listing
+closed | ares-emulator/ares/master/mia/firmware | none stated | bundled firmware images | 2026-12-01 | listing
+# High-level emulation of the N64 PIF boot ROM, and the lock-out chip.
+closed | ares-emulator/ares/master/ares/n64/pif/hle | ISC | PIF HLE | 2026-12-01 | listing
+closed | ares-emulator/ares/master/ares/n64/cic | ISC | CIC model, seeds; precaution | 2026-12-01 | listing
+# Frontend files that may list firmware by hash, or per-game arcade settings.
+closed | ares-emulator/ares/master/desktop-ui/emulator | ISC | firmware hash lists; precaution | 2026-12-01 | listing
+open | ares-emulator/ares/master/desktop-ui/emulator/emulator | ISC | frontend base, system list | 2026-12-01 | listing
+closed | ares-emulator/ares/master/desktop-ui/settings/firmware | ISC | firmware list; precaution | 2026-12-01 | listing
+# Bundled libraries whose origin is walled (libchdr) or not in the register (the rest).
+closed | ares-emulator/ares/master/thirdparty | mixed | unevaluated; libchdr walled; precaution | 2026-12-01 | listing
+
+# Repositories the ares tree names; not read.
+walled | ares-emulator/ares-deps | not read | prebuilt dependencies of ares; unevaluated | 2026-12-01 | deps.json
+walled | themaister/parallel-rdp-standalone | not read | subtree origin in ares; unevaluated | 2026-12-01 | script
+
 # Sites named in bsnes's prose and not opened; unevaluated, so walled.
 walled | bsnes.dev | none read | former bsnes site; lapsed per a 2025 commit message | 2026-11-30 | not opened
 walled | byuu.org | none read | author's site; linked by bsnes's manifest guide | 2026-11-30 | not opened
