@@ -169,7 +169,7 @@ Other systems:
 
 Multi-system projects and mobile apps:
 
-- [ ] **R1-60** ares.
+- [x] **R1-60** ares.
 - [x] **R1-61** Mesen.
 - [ ] **R1-62** jgenesis.
 - [ ] **R1-63** RetroArch and the libretro API.
