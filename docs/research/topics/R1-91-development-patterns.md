@@ -464,11 +464,11 @@ Each row cites its note; the lesson is this note's (inference).
 | Play! [R1-43](../emulators/R1-43-play.md#what-works-poorly) | The HLE kernel "brings its share of problems" | High-level only | Keep a low-level path |
 | Vita3K [R1-20](R1-20-psp-and-vita-family.md#vita3k-and-its-forks) | High-level libc "failed miserably" | Wrong boundary | Choose HLE edges by test |
 | Azahar [R1-36](../emulators/R1-36-azahar.md#what-works-poorly) | Global state work unfinished after seven years | Globals from the start | No globals |
-| rustboyadvance-ng [R1-67](../../roadmap/research.md) | "my ownership design sucks" | Shared devices | Settle ownership first |
-| MartyPC [R1-67](../../roadmap/research.md) | Bus unit written three times | Device model | Settle ownership first |
-| gopher64 [R1-67](../../roadmap/research.md) | Netplay released "a little prematurely" | No gate | Release on a gate |
+| rustboyadvance-ng [R1-67](../emulators/R1-67-rust-emulators.md#buses-and-devices-2) | "my ownership design sucks" | Shared devices | Settle ownership first |
+| MartyPC [R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-4) | Bus unit written three times | Device model | Settle ownership first |
+| gopher64 [R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1) | Netplay released "a little prematurely" | No gate | Release on a gate |
 | jgenesis [R1-62](../emulators/R1-62-jgenesis.md#rust-design-choices-in-summary) | No sub-instruction timing in the 68000 | Coarse grain | Fix the grain first |
-| TetaNES [R1-67](../../roadmap/research.md) | Six hand-kept lists "each fail differently" | Duplicated tables | One table, generated |
+| TetaNES [R1-67](../emulators/R1-67-rust-emulators.md#buses-and-devices-3) | Six hand-kept lists "each fail differently" | Duplicated tables | One table, generated |
 | Delta [R1-65](../emulators/R1-65-delta.md#what-works-poorly) | A core update made all DS states unloadable | States tied to core | Version states apart |
 
 Across the rows, timing grain (mGBA, melonDS, ares, jgenesis), state layout (bsnes, SameBoy, Delta), ownership
@@ -780,24 +780,24 @@ read from its open pull request at commit `1d94d86`.
 [pv-lic]: ../emulators/R1-66-provenance.md#licence-position
 [pv-good]: ../emulators/R1-66-provenance.md#what-works-well
 [pv-poor]: ../emulators/R1-66-provenance.md#what-works-poorly
-[ru]: ../../roadmap/research.md
-[ru-proj]: ../../roadmap/research.md
-[ru-bus2]: ../../roadmap/research.md
-[ru-state2]: ../../roadmap/research.md
-[ru-tests3]: ../../roadmap/research.md
-[ru-tests4]: ../../roadmap/research.md
-[ru-deps3]: ../../roadmap/research.md
-[ru-hind1]: ../../roadmap/research.md
-[ru-hind3]: ../../roadmap/research.md
-[ru-hind4]: ../../roadmap/research.md
-[ru-cmp]: ../../roadmap/research.md
-[ru-good]: ../../roadmap/research.md
-[ru-poor]: ../../roadmap/research.md
-[ru-proj1]: ../../roadmap/research.md
-[ru-proj2]: ../../roadmap/research.md
-[ru-proj3]: ../../roadmap/research.md
-[ru-proj4]: ../../roadmap/research.md
-[ru-state3]: ../../roadmap/research.md
+[ru]: ../emulators/R1-67-rust-emulators.md
+[ru-proj]: ../emulators/R1-67-rust-emulators.md#project-and-licence
+[ru-bus2]: ../emulators/R1-67-rust-emulators.md#buses-and-devices-2
+[ru-state2]: ../emulators/R1-67-rust-emulators.md#state-2
+[ru-tests3]: ../emulators/R1-67-rust-emulators.md#tests-and-ci-3
+[ru-tests4]: ../emulators/R1-67-rust-emulators.md#tests-and-ci-4
+[ru-deps3]: ../emulators/R1-67-rust-emulators.md#dependencies-3
+[ru-hind1]: ../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-1
+[ru-hind3]: ../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-3
+[ru-hind4]: ../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-4
+[ru-cmp]: ../emulators/R1-67-rust-emulators.md#comparison
+[ru-good]: ../emulators/R1-67-rust-emulators.md#what-works-well
+[ru-poor]: ../emulators/R1-67-rust-emulators.md#what-works-poorly
+[ru-proj1]: ../emulators/R1-67-rust-emulators.md#project-and-licence-1
+[ru-proj2]: ../emulators/R1-67-rust-emulators.md#project-and-licence-2
+[ru-proj3]: ../emulators/R1-67-rust-emulators.md#project-and-licence-3
+[ru-proj4]: ../emulators/R1-67-rust-emulators.md#project-and-licence-4
+[ru-state3]: ../emulators/R1-67-rust-emulators.md#state-3
 [p2-arm]: ../emulators/R1-42-pcsx2.md#comparison-the-arm64-recompilers-of-armsx2-and-lrps2
 [p2-impl]: ../emulators/R1-42-pcsx2.md#implications-for-rustalgia
 [pa-tanuki]: ../emulators/R1-37-panda3ds.md#comparison-with-tanuki3ds
