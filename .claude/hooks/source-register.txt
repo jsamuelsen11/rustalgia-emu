@@ -431,6 +431,32 @@ open | sourmesen/mesen | GPL-3.0-or-later | archived Mesen 0.9.9; parent of a li
 open | libretro/mesen | GPL-3.0-or-later | fork of Mesen 0.9.9; libretro core | 2026-11-22 | README, metadata
 open | libretro/mesence | GPL-3.0 | libretro port of MesenCE | 2026-11-22 | licence metadata, libretro docs
 open | sourmesen/mesen-s | GPL-3.0-or-later | archived; merged into Mesen 2 | 2026-11-22 | README
+
+# Sources first cited by R1-61, the Mesen study (2026-12-01).
+# Paths inside the open-tier MesenCE and Mesen 2, closed before their code was read.
+# An embedded boot ROM image is closed by ADR 0006 whatever its origin.
+closed | nesdev-org/mesence/master/core/gameboy/gbbootrom | GPL-3.0+ | GB boot ROMs; precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/core/gameboy/gbbootrom | GPL-3.0+ | GB boot ROMs; precaution | 2026-12-01 | listing
+# Cheat tables, checksum-keyed game data, firmware hash lists, broadcast data.
+closed | nesdev-org/mesence/master/ui/dependencies | GPL-3.0+ | cheat DBs, NES game DB, BS-X data | 2026-12-01 | listing
+closed | nesdev-org/mesence/master/ui/utilities/dipswitchdefinitions | GPL-3.0+ | precaution | 2026-12-01 | listing
+closed | nesdev-org/mesence/master/ui/interop/firmwaretypeextensions | GPL-3.0+ | precaution | 2026-12-01 | listing
+closed | nesdev-org/mesence/master/ui/utilities/firmwarehelper | GPL-3.0+ | hashes; precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/ui/dependencies | GPL-3.0+ | cheat DBs, NES game DB, BS-X data | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/ui/utilities/dipswitchdefinitions | GPL-3.0+ | precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/ui/interop/firmwaretypeextensions | GPL-3.0+ | precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/ui/utilities/firmwarehelper | GPL-3.0+ | hashes; precaution | 2026-12-01 | listing
+# Bundled sound cores, origin not in the register; ymfm is the standalone form of MAME's FM cores.
+closed | nesdev-org/mesence/master/utilities/audio/ymfm | BSD-3-Clause | ymfm; precaution | 2026-12-01 | listing
+closed | nesdev-org/mesence/master/core/shared/utilities/emu2413 | MIT | chip data; precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/utilities/audio/ymfm | BSD-3-Clause | ymfm; precaution | 2026-12-01 | listing
+closed | sourmesen/mesen2/master/core/shared/utilities/emu2413 | MIT | chip data; precaution | 2026-12-01 | listing
+
+# Repositories and hosts the Mesen prose names; no licence shown, so closed. Prose and metadata only were read.
+closed | nesdev-org/mesentests | none | MesenCE recorded tests; bundle test ROMs | 2026-12-01 | README, metadata
+closed | nesdev-org/mesenautoupdate | none | MesenCE update files; changelog prose | 2026-12-01 | metadata
+closed | nightly.link | not read | build download links; binaries | 2026-12-01 | MesenCE README
+
 open | libretro/nestopia | GPL-2.0-or-later | port of Nestopia JG; nes_ntsc LGPL-2.1+ | 2026-11-22 | README
 # The two jgemu lines: own prose not yet read (the guard blocked it); the libretro READMEs say GPL-2.0+ and GPL-3.0+.
 walled | jgemu/nestopia | GPL-2.0-or-later, by its port's README | Nestopia JG on GitLab | 2026-11-22 | libretro README
