@@ -64,7 +64,10 @@ and catch-up exact to the bus cycle.
   (tested accuracy claims, or use as a reference by other projects), or history (it shaped the family).
 - Status is the archived flag, last push, and latest release from GitHub metadata, read on 2026-11-26.
   The guard blocked the releases of Genesis Plus GX, which is closed, and of [BizHawk][bizhawk], which is walled,
-  so BizHawk's dates come from [TASVideos][tv-history] and Genesis Plus GX has no release recorded (research log).
+  so BizHawk's dates come from [TASVideos][tv-history] and Genesis Plus GX has no release recorded
+  (research log);
+  BizHawk's releases passed the guard on 2026-12-01
+  ([R1-64, "Corrections to the surveys"](../emulators/R1-64-bizhawk.md#corrections-to-the-surveys)).
 - Each tier was checked against the [register][register] ([ADR 0006, "Evaluating a new source"][adr6-eval]).
   No licence on an existing line changed: `ekeeke/Genesis-Plus-GX` keeps its non-commercial text,
   BizHawk its mixed licences, [ares][ares] ISC, [jgenesis][jgenesis] GPL-3.0, BlastEm "version 3
@@ -78,8 +81,10 @@ and catch-up exact to the bus cycle.
 - Process calls settled for this survey:
   - Non-commercial licences are closed, so `ekeeke/Genesis-Plus-GX`, its two libretro forks,
     the three [PicoDrive][lr-pico] repositories, and OpenEmu's and Delta's wrappers of them are closed.
-  - BizHawk stays walled; its Genplus-gx and PicoDrive32x cores are closed inside it
-    (inference from its core table and those cores' licences; the paths were not read).
+  - BizHawk stays walled; its Genplus-gx and PicoDrive cores are closed inside it
+    (inference from its core table and those cores' licences; the paths were not read),
+    and so are its Snes9x and Opera cores
+    ([R1-64, "Corrections to the surveys"](../emulators/R1-64-bizhawk.md#corrections-to-the-surveys)).
   - [ClownMDEmu][clown-core] is walled because ADR 0006 names AGPL-3.0 as walled,
     though the GNU list lets AGPL-3.0 code be combined with GPL-3.0 code (from memory); the ADR governs.
   - [Meka][meka] is walled, not closed: its site states a "BSD-like" licence, but no licence file was found at the root,
@@ -293,7 +298,7 @@ or this note's new lines. "none" in the tier column means no repository was foun
   Its Master System and Game Gear modules are "based off of SMS Plus" and "a low-priority system" for maintenance
   ([Mednafen, "Sega Master System"][mdfn-sms]; ["Game Gear"][mdfn-gg]).
 - BizHawk, 2831 stars, lists "Genesis + 32X + CD" ([README][bizhawk]) and runs its Genesis titles through the Genplus-gx
-  and PicoDrive32x cores; its notes add TMSS as an enhancement and wire GPGX in for the Master System, Game Gear,
+  and PicoDrive cores; its notes add TMSS as an enhancement and wire GPGX in for the Master System, Game Gear,
   and SG-1000 in 2.10 ([TASVideos, release history][tv-history]).
   TASVideos lists three Mega CD BIOS images for it and says the files "are not distributed with BizHawk"
   ([TASVideos, "Firmwares"][tv-fw]).
@@ -368,8 +373,10 @@ or this note's new lines. "none" in the tier column means no repository was foun
   ([release notes][delta-notes])
   through `rileytestut/GPGXDeltaCore`, which has no licence;
   [Lemuroid][lemuroid] uses Genesis Plus GX alone and has "5M+" installs ([Google Play][lemuroid-play]).
-- Provenance began as a Genesis emulator for iOS in 2016 and sells a "Provenance Plus ($3.99/mo)" subscription (README);
-  its App Store listing is free with in-app purchases ([App Store][prov-app]).
+- Provenance began as a Genesis emulator for iOS, in 2016 by its README, though its first commit is of 2013-08-07
+  ([R1-66, "History and maintenance"](../emulators/R1-66-provenance.md#history-and-maintenance)),
+  and sells a "Provenance Plus ($3.99/mo)" subscription (README); its App Store listing is free with in-app purchases
+  ([App Store][prov-app]).
 - MD.emu, by Robert Broglia, sells for $4.99 with "100K+" installs and describes itself
   as "based on portions of Genesis Plus/Gens/Picodrive/Mednafen", with Sega CD in beta needing a regional BIOS
   ([Google Play][mdemu-play]); its site calls it "a highly modified fork of Genesis Plus" ([MD.emu page][mdemu-site]).
@@ -544,7 +551,7 @@ The options answer four separate questions, and the recommendation takes one ans
 - **What:** keep [R1-62](../emulators/R1-62-jgenesis.md) for [jgenesis][jgenesis],
   and add studies of [BlastEm][blastem-site], [Gearsystem][gearsystem], [Exodus][exodus],
   or none; [ares][ares] ([R1-60](../emulators/R1-60-ares.md))
-  and [BizHawk][bizhawk] ([R1-64][studies]) are already on the roadmap.
+  and [BizHawk][bizhawk] ([R1-64](../emulators/R1-64-bizhawk.md)) are already on the roadmap.
 - **Costs:** each study is a session's work; Exodus needs Windows (inference) and has had no release since 2018;
   BlastEm's code is under Mercurial at its own host, which refuses CI runners (link checker configuration).
 - **Gains:** all four are open tier; jgenesis is Rust and covers every add-on;
@@ -743,7 +750,6 @@ Not opened, and closed in the register:
 [guide]: ../README.md#claim-status
 [roadmap]: ../../roadmap/research.md
 [surveys]: ../../roadmap/research.md#system-family-surveys
-[studies]: ../../roadmap/research.md#emulator-studies
 [phase2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [register]: ../../../.claude/hooks/source-register.txt
 [r002]: R0-02-legal-baseline.md

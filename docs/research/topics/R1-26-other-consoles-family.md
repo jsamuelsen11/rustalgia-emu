@@ -627,7 +627,7 @@ It is not legal advice.
 
 - **What:** rely on the existing [studies][studies] of [ares][ares-gh] ([R1-60](../emulators/R1-60-ares.md)),
   [Mesen][mesence] ([R1-61](../emulators/R1-61-mesen.md)), [MAME][mame-gh] (R1-54),
-  and [BizHawk][bizhawk] (R1-64) for this family,
+  and [BizHawk][bizhawk] ([R1-64](../emulators/R1-64-bizhawk.md)) for this family,
   or add a study of an open single-system emulator such as [Geargrafx][ggx], [Gearlynx][glx], [Gopher2600][gopher],
   or [Geolith][geolith].
 - **Costs:** a new study adds a roadmap item; MAME and BizHawk are walled, and BizHawk's 3DO core is closed.

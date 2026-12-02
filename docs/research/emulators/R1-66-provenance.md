@@ -745,7 +745,7 @@ The owner decides.
   It would open the Swift glue and the Metal renderer, where the unknowns on the core contract, threading,
   and the audio and video paths sit.
   Against it: Rustalgia does not host other projects' C and C++ cores;
-  the libretro contract can be read in full in open-tier RetroArch under [R1-63][roadmap];
+  the libretro contract can be read in full in open-tier RetroArch under [R1-63][s-retroarch];
   Metal back ends are already described from open code in [R1-37][s-panda] and [R1-44][s-ppsspp]; eight closed origins,
   the seven named above and FBNeo, sit in the same tree and would have to be steered around file by file;
   and the product lessons above needed no code.
@@ -822,6 +822,7 @@ Other sources:
 [s-mgba]: R1-32-mgba.md
 [s-melonds]: R1-34-melonds.md
 [s-panda]: R1-37-panda3ds.md
+[s-retroarch]: R1-63-retroarch-and-libretro.md
 [s-duck]: R1-40-duckstation.md#history-and-maintenance
 [s-play]: R1-43-play.md
 [s-ppsspp]: R1-44-ppsspp.md
