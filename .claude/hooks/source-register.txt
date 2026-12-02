@@ -3707,6 +3707,19 @@ open | provenance-emu.com | none stated | website of a walled project; prose onl
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
 other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-11-20 | page
 
+# Sources first cited by R2-01, the CPU execution study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | bytecodealliance/wasmtime | Apache-2.0 WITH LLVM-exception | holds Cranelift | 2026-12-02 | LICENSE, README
+other | wasm3/wasm3 | MIT | WebAssembly interpreter; not a console source | 2026-12-02 | README
+other | censoredusername/dynasm-rs | MPL-2.0 | run-time assembler crate for Rust | 2026-12-02 | licence, README
+other | icedland/iced | MIT | x86 decoder and assembler | 2026-12-02 | licence, README
+other | thedan64/inkwell | Apache-2.0 | Rust wrapper for LLVM | 2026-12-02 | licence, README
+other | rust-lang/rustc_codegen_cranelift | Apache-2.0 | Rust compiler back end | 2026-12-02 | licence, README
+other | arxiv.org | per paper | preprint server; copy-and-patch abstract | 2026-12-02 | abstract page
+other | www.jilp.org | none stated | journal hosting Ertl and Gregg 2003 | 2026-12-02 | paper
+other | inria.hal.science/hal-01100647 | HAL terms | CGO 2015 paper on interpreter dispatch | 2026-12-02 | abstract
+open | www.qemu.org/docs | none stated | documentation of walled QEMU; prose | 2026-12-02 | two pages
+walled | bochs.sourceforge.io/virtualization_without_hardware | none | paper; prints closed code | 2026-12-02 | PDF
+
 # Sources first cited by R2-02, the memory study (2026-12-02). doc.rust-lang.org is registered by R2-04.
 other | rust-lang/miri | Apache-2.0 by metadata | Rust UB interpreter; README read | 2026-12-02 | metadata, README
 other | rust-lang/rust | Apache-2.0 by metadata | Rust compiler and std; not opened | 2026-12-02 | metadata
