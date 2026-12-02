@@ -3722,6 +3722,15 @@ walled | bochs.sourceforge.io/virtualization_without_hardware | none | paper; pr
 
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
+
+# Sources first cited by R2-05, the 3D video study (2026-12-02). gfx-rs/wgpu is registered by R2-04.
+other | ash-rs/ash | MIT OR Apache-2.0 | Vulkan bindings for Rust | 2026-12-02 | README, crates.io
+other | vulkano-rs/vulkano | MIT OR Apache-2.0 | safe Vulkan wrapper for Rust | 2026-12-02 | README, crates.io
+other | gfx-rs/metal-rs | MIT OR Apache-2.0 | Metal bindings; deprecated for objc2-metal | 2026-12-02 | README
+other | khronosgroup/moltenvk | Apache-2.0 | Vulkan on Metal; user guide read | 2026-12-02 | LICENSE, user guide
+other | valvesoftware/fossilize | MIT | Vulkan pipeline record and replay library | 2026-12-02 | licence, README
+other | www.w3.org/tr/webgpu | W3C permissive document licence | WebGPU specification | 2026-12-02 | page
+
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
 open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
