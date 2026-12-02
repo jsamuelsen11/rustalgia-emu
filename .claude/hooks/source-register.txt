@@ -3218,6 +3218,44 @@ open | n64recomp/n64recomp | MIT | static recompiler; takes a disassembly as inp
 # Core pages of docs.libretro.com hold firmware tables with checksums in their "BIOS" sections. Approved notes link
 # the pages for their prose, so they stay open; a reader skips those sections and records nothing from them.
 open | docs.libretro.com | MIT | documentation of RetroArch and libretro | 2026-11-19 | licence file of its repository
+
+# Sources first cited by R1-63, the study of RetroArch and the libretro API (2026-12-01).
+# Paths inside the open-tier RetroArch, closed before its code was read.
+# Decryption of protected media for achievement hashing (key handling). Closed on names.
+closed | libretro/retroarch/master/deps/rcheevos/src/rhash/hash_encrypted | MIT | precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/deps/rcheevos/src/rhash/aes | MIT | its cipher; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/cheevos/cheevos_aes | GPL-3.0 | key callback; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/samples/cheevos/aes_shim | GPL-3.0 | its test; precaution | 2026-12-01 | listing
+# Console package tools and maker package material (SFO, logo, disc and update stubs, package crypto).
+closed | libretro/retroarch/master/tools/ps3/ps3py | MIT | PS3 package crypto; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/pkg/ps3 | - | SFO, logo, disc, update stubs; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/pkg/psl1ght | - | SFO; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/pkg/ctr/tools | none shown | makerom binaries, RSF; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/pkg/vita/launcher/builder | - | SFO, VPK packers; precaution | 2026-12-01 | listing
+# Console system kits, system-call stubs, homebrew loaders, and exploits. Not frontend architecture.
+closed | libretro/retroarch/master/os/gekko | GPL-3.0 | GameCube, Wii system kit; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/os/ctr | GPL-3.0 | svchax, 3dsx loaders, crt0; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/os/wiiu | GPL-3.0 | SDK headers, iosuhax, HBL; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/os/psp1/kernel_functions_prx | GPL-3.0 | precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/os/lakka/reboot2payload | GPL-3.0 | Switch; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/tools/platform_stubs | GPL-3.0 | SDK stand-ins; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/samples/input/xdk_joypad/xdk/ | GPL-3.0 | XDK; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/samples/input/joypad_bridge_checked/xdk_sdk | - | precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/gfx/drivers_context/vita_pib | GPL-3.0 | patches; precaution | 2026-12-01 | listing
+# Key and certificate bytes (the project's own and web PKI; no study value).
+closed | libretro/retroarch/master/core_signing_keys | GPL-3.0 | core signing keys; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/samples/tasks/core_signature/core_signature_f | - | precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/libretro-common/net/cacert | - | CA certificates; precaution | 2026-12-01 | listing
+closed | libretro/retroarch/master/libretro-common/test/fuzz/corpus_x509 | - | precaution | 2026-12-01 | listing
+# Bundled third-party code with no licence shown; game_ai_lib also holds per-game data.
+closed | libretro/retroarch/master/deps/game_ai_lib | none shown | per-game data; unevaluated | 2026-12-01 | listing
+closed | libretro/retroarch/master/deps/libfat | none shown | devkitPro libfat; not evaluated | 2026-12-01 | listing
+# Other libretro repositories the study names; prose and metadata only were read.
+walled | libretro/libretro-common | none detected | no README or licence file; "permissive" | 2026-12-01 | metadata
+open | libretro/libretro-super | MIT | build scripts; source of the core info files | 2026-12-01 | metadata, README
+open | libretro/libretro-samples | MIT | sample cores for the API; no README | 2026-12-01 | licence metadata
+walled | libretro/slang-shaders | none detected | README is the shader spec; licence per shader | 2026-12-01 | metadata
+
 closed | emulation.gametechwiki.com/index.php/emulator_files | - | links to firmware downloads | 2026-11-19 | page index
 walled | maz/aarchmrs | BSD-style notice | Arm package mirrored at kernel.googlesource.com | 2026-11-19 | README, notice
 # Added by the rework of R0-04 on 2026-11-20.
