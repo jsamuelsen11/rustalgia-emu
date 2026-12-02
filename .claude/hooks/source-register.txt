@@ -2594,6 +2594,27 @@ other | www.vice.com | press | news site, secondary | 2026-11-26 | article
 closed | smspower.org/maxim/document | none | hosted maker manuals (Yamaha YM2413) | 2026-11-26 | jgenesis README link
 closed | www.smspower.org/maxim/document | none | same folder, www prefix | 2026-11-26 | jgenesis README link
 
+# Flagged by the studies R1-60 to R1-63 (2026-12-01); none was opened. Maker documents on third-party hosts.
+closed | segaretro.org/mega_drive_official_documentation | none | Sega developer documents | 2026-12-01 | jgenesis
+closed | www.segaretro.org/mega_drive_official_documentation | none | same page, www prefix | 2026-12-01 | jgenesis
+closed | segaretro.org/mega-cd_official_documentation | none | index of Sega developer documents | 2026-12-01 | jgenesis
+closed | www.segaretro.org/mega-cd_official_documentation | none | same page, www prefix | 2026-12-01 | jgenesis
+closed | segaretro.org/32x_official_documentation | none | index of Sega developer documents | 2026-12-01 | jgenesis
+closed | www.segaretro.org/32x_official_documentation | none | same page, www prefix | 2026-12-01 | jgenesis
+closed | archive.org/details/pcedev | not read | PC Engine developer documents | 2026-12-01 | jgenesis README link
+closed | www.archive.org/details/pcedev | not read | same item, www prefix | 2026-12-01 | jgenesis README link
+closed | archive.org/download/pcedev | not read | the same item's files | 2026-12-01 | jgenesis README link
+closed | csd.uoc.gr/~hy428/reading/arm7tdmi | none | Arm manual on a university host | 2026-12-01 | jgenesis README link
+closed | www.csd.uoc.gr/~hy428/reading/arm7tdmi | none | same file, www prefix | 2026-12-01 | jgenesis README link
+closed | archive.6502.org/datasheets | none | makers' datasheets | 2026-12-01 | jgenesis README link
+# Paths inside open repositories, and pages, closed as precautions after the studies.
+closed | nesdev-org/mesence/master/core/nes/bisqwitntscfilter | unstated | third party; precaution | 2026-12-01 | list
+closed | sourmesen/mesen2/master/core/nes/bisqwitntscfilter | unstated | third party; precaution | 2026-12-01 | listing
+closed | buildbot.libretro.com/stable | none stated | release builds; downloads | 2026-12-01 | platforms page
+closed | ares-emulator/ares/master/tests/i8080/tests | none | third-party binaries; precaution | 2026-12-01 | listing
+closed | jsgroth/jgenesis/master/frontend/jgenesis-renderer/src/glsl/mmpx_e | unstated | precaution | 2026-12-01 | head
+closed | jsgroth.dev/blog/posts/ps1- | CC BY-NC-SA 4.0 | may cite tainted PS1 sources; precaution | 2026-12-01 | titles
+
 # Sources first cited by R1-62, the jgenesis study (2026-12-01).
 # Paths inside the open-tier jgenesis, closed before its code was read.
 # 32X boot ROM images in the tree and the file that embeds them.

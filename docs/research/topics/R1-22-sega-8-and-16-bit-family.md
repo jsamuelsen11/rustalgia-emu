@@ -90,6 +90,8 @@ and catch-up exact to the bus cycle.
   - The MAME-derived ROM decryption code
     that ares's licence file names is closed by the rule [R1-25][r125] applied to decryption code;
     its path is not known, so the written rule applies and ares otherwise stays open.
+    The same section of that file says that the arcade database is generated from MAME machine data
+    ([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
   - [Sega Retro][sr-gens] answers curl's default agent with the article page,
     though it shows a bot check to browser agents
     (tested locally with curl 7.81.0),
@@ -110,7 +112,7 @@ else the last push.
 |---|---|---|---|---|---|---|
 | Genesis Plus GX | 8-bit, MD, CD, Pico | closed | non-commercial | push 2026-11-11 | CD dump only | GC, Wii, lr |
 | BlastEm | all | open | GPL-3.0-or-later | 1.0.0, 2026-09-11 | not stated | Win, Mac, Lin, web, lr |
-| jgenesis | all but Pico | open | GPL-3.0 | v0.15.1, 2026-11-23 | CD dump; 32X not stated | Win, Lin, web |
+| jgenesis | all but Pico | open | GPL-3.0 | v0.15.1, 2026-11-23 | CD dump; 32X bundled | Win, Lin, web |
 | ares | all but Pico | open | ISC | v148, 2026-05-30 | not stated | Win, Mac, Lin |
 | Exodus | MD | open | MIT | 2.1, 2018-08-30 | not stated | Win |
 | PicoDrive | all | closed | non-commercial | v2.05, 2025-05-31 | CD dump; no 32X file | lr, handhelds |
@@ -169,14 +171,20 @@ or this note's new lines. "none" in the tier column means no repository was foun
 - [jgenesis][jgenesis], in Rust, 418 stars, has made 39 releases since 2023-09-04 ([release metadata][jg-releases]).
   It covers the SVP, both Overdrive demos, the Master System's FM unit, and, from v0.14.0, the Genesis, Sega CD,
   and 32X together (README; release notes).
+  Beyond Sega's systems it holds cores for the NES, SNES, Game Boy family, GBA, and PC Engine with CD
+  ([R1-62, "Corrections to the family survey, and provenance findings"][r162-corr]).
   Its notes record a region-matched Sega CD BIOS as required (v0.4.0),
   a pure-interpreter SH-2 with cache and basic memory timing (v0.8.0),
   a full pass of VDPFIFOTesting and fixes for most SMSVDPTest tests (v0.10.0),
-  and fixes from the `testpico` ROM (v0.11.0), whose author and host were not found ([release notes][jg-releases]).
+  and fixes from the `testpico` ROM (v0.11.0)
+  ([release notes][jg-releases]);
+  the author of jgenesis attributes that ROM to notaz, whose repository for it has no licence ([R1-62][r162-corr]).
   No release note states a 32X BIOS rule (searched "BIOS", "boot", "firmware", "security").
+  The tree holds three 32X boot ROM files, the user is never asked for one,
+  and no prose states their origin ([R1-62][r162-corr]).
 - Its wiki page ["Tricky-to-Emulate Games"][jg-tricky], last edited 2026-08-04,
   is the family's best list of game-level difficulty; "How hard the family is to emulate" uses it.
-  The roadmap already holds a study of jgenesis ([R1-62][studies]).
+  The roadmap already holds a study of jgenesis ([R1-62](../emulators/R1-62-jgenesis.md)).
 - [ares][ares], 1870 stars, is "an open-source multi-system emulator with a focus on accuracy and preservation",
   forked from higan on 25 March 2020 ([ares, "About"][ares-about]).
   It lists every system here but the Pico as supported, and the LaserActive's Mega LD as experimental.
@@ -187,6 +195,8 @@ or this note's new lines. "none" in the tier column means no repository was foun
   and 63 of 67 32X entries completable, most of them marked "Unverified",
   which the site defines as expected but not played to completion.
   Its firmware rule was not found in prose (release notes searched for "bios" and "firmware").
+  Its official binaries are for Windows and macOS only, and Linux is left to packagers
+  ([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
 - [Exodus][exodus], MIT since 23 January 2024, was released as 2.1 on 30 August 2018 and no later release was found
   ([Exodus, 2.1][exodus-21]; [MIT post][exodus-mit])
   and covers the Mega Drive; it needs the Visual C++ 2017 x64 runtime, so it runs on Windows (inference).
@@ -462,7 +472,9 @@ This section builds on [R0-02][r002] and repeats none of it; it is not legal adv
 - Projects choose different granularity: Exodus checks bus requests between instructions; BlastEm syncs on demand,
   with a forced full sync at least once a line; PicoDrive puts speed first with recompilers;
   and Kega offers "Perfect Sync" (sources above).
-  The prose read does not describe the scheduling of ares or ClownMDEmu.
+  The prose read does not describe the scheduling of ares or ClownMDEmu;
+  the study of ares describes its two timing models from code
+  ([R1-60, "Time and synchronisation"](../emulators/R1-60-ares.md#time-and-synchronisation)).
 - Revisions matter: TAS writes back on the Model 3 VA2; VSRAM grew from 40 to 64 words from Model 2 VA4;
   YM2612 status bits and stereo outputs differ by model; AtGames clones lack SSG-EG;
   and the Nomad has a faster I/O pull-up that breaks Decap Attack ([Plutiedev, "Hardware issues"][pl-issues]; lead).
@@ -499,7 +511,9 @@ This section builds on [R0-02][r002] and repeats none of it; it is not legal adv
   Genesis Plus, Kega Fusion, PicoDrive, and Regen among those failing ([README][bcd]; undated).
 - VDPFIFOTesting's author says "a couple of the tests fail intermittently on the real hardware",
   that Exodus scored 121 of 122, and that "Most other Mega Drive emulators will only score around 20 or so" in 2015
-  ([Exodus 2.0][exodus-20]); jgenesis "now fully passes" it ([v0.10.0][jg-releases]).
+  ([Exodus 2.0][exodus-20]);
+  jgenesis "now fully passes" it ([v0.10.0][jg-releases]), 122 of 122 by its author's count
+  ([R1-62, "Tests and published results"](../emulators/R1-62-jgenesis.md#tests-and-published-results)).
   It is served from `nemesis.exodusemulator.com`, not opened, whose licence was not read.
 - Nemesis's sprite test page has an empty hardware-results section ([Sega Retro][sr-sprite]).
 - ZEXALL-SMS's maintainer ran it "on a real SMS and noted the results",
@@ -527,8 +541,9 @@ The options answer four separate questions, and the recommendation takes one ans
 
 ### Which emulators the roadmap studies
 
-- **What:** keep [R1-62][studies] for [jgenesis][jgenesis], and add studies of [BlastEm][blastem-site],
-  [Gearsystem][gearsystem], [Exodus][exodus], or none; [ares][ares] ([R1-60][studies])
+- **What:** keep [R1-62](../emulators/R1-62-jgenesis.md) for [jgenesis][jgenesis],
+  and add studies of [BlastEm][blastem-site], [Gearsystem][gearsystem], [Exodus][exodus],
+  or none; [ares][ares] ([R1-60](../emulators/R1-60-ares.md))
   and [BizHawk][bizhawk] ([R1-64][studies]) are already on the roadmap.
 - **Costs:** each study is a session's work; Exodus needs Windows (inference) and has had no release since 2018;
   BlastEm's code is under Mercurial at its own host, which refuses CI runners (link checker configuration).
@@ -579,8 +594,9 @@ The options answer four separate questions, and the recommendation takes one ans
 
 The owner decides each of these; the pull request lists them.
 
-- **Studies:** keep jgenesis's study, R1-62, as the family's main study, and add BlastEm and Gearsystem,
-  read directly as open-tier sources; read Exodus's prose when video timing is designed in [R2-04][phase2].
+- **Studies:** keep jgenesis's study, [R1-62](../emulators/R1-62-jgenesis.md), as the family's main study,
+  and add BlastEm and Gearsystem, read directly as open-tier sources;
+  read Exodus's prose when video timing is designed in [R2-04][phase2].
 - **Oracles:** adopt the BCD verifier, ZEXALL-SMS run as a binary, z80test,
   and VDPFIFOTesting within its author's caveat as acceptance tests, run as binaries, which ADR 0006 allows,
   though the host's licence is unread; SingleStepTests as a development check; ares's lists as regression aids;
@@ -767,6 +783,7 @@ Not opened, and closed in the register:
 [jgenesis]: https://github.com/jsgroth/jgenesis
 [jg-releases]: https://github.com/jsgroth/jgenesis/releases
 [jg-tricky]: https://github.com/jsgroth/jgenesis/wiki/Tricky%E2%80%90to%E2%80%90Emulate-Games
+[r162-corr]: ../emulators/R1-62-jgenesis.md#corrections-to-the-family-survey-and-provenance-findings
 [ares]: https://github.com/ares-emulator/ares
 [ares-site]: https://ares-emu.net/
 [ares-about]: https://ares-emu.net/about

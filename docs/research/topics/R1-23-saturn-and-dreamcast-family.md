@@ -296,7 +296,10 @@ Flycast's v2.7 was tagged on 2026-08-14 and published on 2026-08-19
   (high-level emulation) BIOS boots the game" (README); "Compatibility is not formally tracked yet" (same).
   It patches the BIOS's region check, so a US BIOS plays Japanese games and the reverse (same), and renders with Metal,
   Direct3D 12, or Vulkan 1.3 on macOS, Windows, and Linux (same).
-- MAME's Saturn driver is marked not working (lead); [ares][ares] has no Saturn (site; README).
+- MAME's Saturn driver is marked not working (lead); [ares][ares] lists no Saturn
+  (site; README),
+  and its tree holds only a stub of five files with an empty run step
+  ([R1-60, "Corrections and additions to the surveys"][r160-corr]).
   The Saturn MiSTer core is closed (register).
 
 ### Dreamcast: Flycast and its forks
@@ -820,6 +823,7 @@ Law, press, and wikis (secondary, or leads):
 [saturnin]: https://github.com/rtoumazet/saturnin
 [erings]: https://github.com/user-none/erings
 [ares]: https://ares-emu.net/
+[r160-corr]: ../emulators/R1-60-ares.md#corrections-and-additions-to-the-surveys
 [flycast]: https://github.com/flyinghead/flycast
 [fh-flycast]: https://flathub.org/apps/org.flycast.Flycast
 [gp-flycast]: https://play.google.com/store/apps/details?id=com.flycast.emulator

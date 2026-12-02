@@ -287,6 +287,9 @@ The original repository is archived, after a last push on 2026-06-04 (observed),
 and development continues as [MesenCE][mesence], "a community-managed fork", with 2.2.1 on 2026-06-05 for Windows,
 Linux, and macOS ([site][mesen-site]).
 Its GBA firmware handling was not found in prose.
+In MesenCE's code the user's 16 KiB BIOS is required in practice:
+without it an error is shown and the region is filled with zeros, and no replacement BIOS exists
+([R1-61, "Coprocessors and firmware"](../emulators/R1-61-mesen.md#coprocessors-and-firmware)).
 
 **Mednafen.**
 Its GBA emulation "is based off of VisualBoy Advance", and "Built-in high-level BIOS emulation is used by default;
