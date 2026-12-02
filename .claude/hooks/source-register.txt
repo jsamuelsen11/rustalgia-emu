@@ -60,6 +60,53 @@ walled | gopher64/gopher64 | GPL-3.0 with adapted GPL-2.0 parts | unresolved mix
 open | michelhe/rustboyadvance-ng | MIT | - | 2026-11-17 | licence file
 open | lukexor/tetanes | MIT OR Apache-2.0 | - | 2026-11-17 | README
 open | dbalsom/martypc | MIT | - | 2026-11-17 | licence file
+
+# Sources first cited by R1-67, the study of five Rust emulators (2026-12-01).
+# Paths inside the open-tier dust, closed before its code was read; one line closes a path in every form and ref.
+closed | kelpsyberry/dust/main/core/src/cpu/hle_bios | GPL-3.0 | HLE of both DS BIOSes | 2026-12-01 | listing
+closed | kelpsyberry/dust/main/core/src/ds_slot/rom/key1 | GPL-3.0 | KEY1 cipher, key setup | 2026-12-01 | listing
+closed | kelpsyberry/dust/main/core/src/spi/firmware/default | GPL-3.0 | firmware; precaution | 2026-12-01 | listing
+closed | kelpsyberry/dust/main/game_db.json | GPL-3.0 | per-game save types, from melonDS | 2026-12-01 | README
+closed | dust-ds.netlify.app | GPL-3.0 build | web build; HLE BIOS inside; precaution | 2026-12-01 | README
+# Paths inside the open-tier rustboyadvance-ng: a bundled replacement GBA BIOS image and a per-game table.
+closed | michelhe/rustboyadvance-ng/master/core/benches/roms/normatt | none | replacement BIOS | 2026-12-01 | listing
+closed | michelhe/rustboyadvance-ng/master/core/overrides | MIT | per-game table; precaution | 2026-12-01 | listing
+closed | michelhe/rustboyadvance-ng/master/core/src/overrides | MIT | its loader; precaution | 2026-12-01 | listing
+# Paths inside the open-tier TetaNES: a game database built from dumps, third-party reference texts, a cheat list.
+closed | lukexor/tetanes/main/tetanes-core/game_d | MIT/Apache-2.0 | game database, both forms | 2026-12-01 | listing
+closed | lukexor/tetanes/main/tetanes-utils/src/bin/generate-db | MIT/Apache-2.0 | precaution | 2026-12-01 | listing
+closed | lukexor/tetanes/main/docs | not stated | third-party texts, code lists; precaution | 2026-12-01 | listing
+closed | lukexor/tetanes/main/tetanes/shaders/crt-easymode | unknown | shader port; precaution | 2026-12-01 | listing
+closed | lukexor/tetanes/main/vendored | not evaluated | linuxdeploy binaries; precaution | 2026-12-01 | listing
+# Paths inside the open-tier MartyPC: bundled BIOS and option ROM images, ROM hash lists, character ROMs,
+# DOS boot sectors and a DOS disk image, and the processor's microcode and decode ROM contents.
+closed | dbalsom/martypc/main/install/media/roms | mixed | GLaBIOS, XUB, Bochs VGA BIOS images | 2026-12-01 | listing
+open | dbalsom/martypc/main/install/media/roms/readme.md | MIT | prose guide | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/bin/martypc_eframe/assets/ide_xtl | GPL | XT-IDE option ROM | 2026-12-01 | listing
+closed | dbalsom/martypc/main/install/configs/rom_definitions | MIT | ROM hash lists and patches | 2026-12-01 | listing
+closed | dbalsom/martypc/main/assets/cga_8 | none stated | character ROM image | 2026-12-01 | listing
+closed | dbalsom/martypc/main/assets/ega_8 | none stated | character ROM images | 2026-12-01 | listing
+closed | dbalsom/martypc/main/assets/mda_8 | none stated | character ROM image | 2026-12-01 | listing
+closed | dbalsom/martypc/main/assets/tga_8 | none stated | character ROM image | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_core/assets | none stated | character ROM images | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_vhd/assets | none | DOS boot sector, MBR images | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_vhd/src/bios | MIT | precaution; named bios | 2026-12-01 | listing
+closed | dbalsom/martypc/main/install/media/hdds/default_xtide | mixed | DOS disk; precaution | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_808x/microcode | MIT | precaution | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_vx0/microcode | MIT | precaution | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_808x/gdr | MIT | GDR; precaution | 2026-12-01 | listing
+closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_vx0/gdr | MIT | GDR; precaution | 2026-12-01 | listing
+closed | dbalsom/martypc/wiki/roms | none stated | ROM set page; precaution | 2026-12-01 | README link
+closed | martypc.net | not stated | web build; serves ROM and disk images; precaution | 2026-12-01 | README link
+# Repositories and pages the five Rust emulators name; prose and metadata only were read.
+walled | kelpsyberry/emu-utils | none stated | dust's utility crate; no licence, no README | 2026-12-01 | metadata
+walled | kelpsyberry/arm-decoder | none stated | dust's build-time ARM decoder; no licence | 2026-12-01 | metadata
+other | kelpsyberry/imgui-wgpu | none stated | GUI binding dust's desktop needs; unopened | 2026-12-01 | metadata
+other | kelpsyberry/imgui-rs | Apache-2.0 | fork of imgui-rs/imgui-rs; GUI binding; unopened | 2026-12-01 | metadata
+open | loganmc10.itch.io/gopher64 | none stated | walled emulator's store page; comments are leads | 2026-12-01 | page
+walled | dbalsom/arduinox86 | unclear from metadata | 8088 harness; MartyPC's oracle; prose read | 2026-12-01 | README
+other | gschup/ggrs | not read | rollback netcode library named by gopher64; unopened | 2026-12-01 | release note
+
 open | liji32/sameboy | Expat | iOS and HexFiend folders under other terms; boot ROMs closed | 2026-11-22 | licence file
 
 # A folder under its own terms inside an open-tier emulator.
