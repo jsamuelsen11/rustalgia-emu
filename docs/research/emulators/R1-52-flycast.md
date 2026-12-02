@@ -2,7 +2,7 @@
 title: Flycast
 subject: Flycast
 roadmap_item: R1-52
-status: draft
+status: approved
 date: 2026-11-30
 ---
 

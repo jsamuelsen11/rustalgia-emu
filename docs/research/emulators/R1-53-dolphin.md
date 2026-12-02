@@ -2,7 +2,7 @@
 title: Dolphin
 subject: Dolphin
 roadmap_item: R1-53
-status: draft
+status: approved
 date: 2026-11-30
 ---
 
