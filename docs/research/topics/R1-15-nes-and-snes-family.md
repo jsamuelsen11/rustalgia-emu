@@ -43,9 +43,10 @@ This note is not legal advice.
 - Left to other items: how the hardware works to [`R1-01`][r1-01] and the list of models to [`R1-05`][r1-05];
   the Super Game Boy's Game Boy side to [`R1-10`][fam]; each emulator's internals to its study
   ([`R1-50`](../emulators/R1-50-bsnes.md), [`R1-51`](../emulators/R1-51-snes9x.md),
-  [`R1-60`](../emulators/R1-60-ares.md), [`R1-61`](../emulators/R1-61-mesen.md), [`R1-64`, `R1-67`][studies]);
-  frontends as projects to [`R1-63`](../emulators/R1-63-retroarch-and-libretro.md), [`R1-65`][studies],
-  and [`R1-66`][studies]; the law to [`R0-02`][r0-02].
+  [`R1-60`](../emulators/R1-60-ares.md), [`R1-61`](../emulators/R1-61-mesen.md),
+  [`R1-64`](../emulators/R1-64-bizhawk.md), [`R1-67`][studies]);
+  frontends as projects to [`R1-63`](../emulators/R1-63-retroarch-and-libretro.md),
+  [`R1-65`](../emulators/R1-65-delta.md), and [`R1-66`](../emulators/R1-66-provenance.md); the law to [`R0-02`][r0-02].
 - Researched on 2026-11-22.
   Status comes from the GitHub REST API
   (repository, licence, and releases endpoints) on that date, and stars are a rough sign of popularity.
@@ -217,7 +218,10 @@ so it is closed.
 
 **BizHawk.**
 Its README calls NesHawk one of its "bespoke emulation cores written in C#" and marks it as accuracy-focused
-and "acceptable on TASVideos"; quickerNES is its fast core ([BizHawk README][bizhawk]).
+and "acceptable on TASVideos"; quickerNES, its second NES core, is not so marked
+([BizHawk README][bizhawk]),
+and that it is the fast one is inference
+([R1-64, "Corrections to the surveys"](../emulators/R1-64-bizhawk.md#corrections-to-the-surveys)).
 Its own code is MIT, and "anything outside /src isn't ours" (same README), which the register records as walled.
 2.11.1 fixed DMC DMA conflicts with controllers, and 2.10 replaced QuickNES with quickerNES
 ([BizHawk release history][tas-bizhawk]).
@@ -395,9 +399,10 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
   (GPL-3.0, open),
   with FCEUmm for the NES ([Lemuroid][lemuroid]) and "5M+" downloads ([Google Play][play-lemuroid]); Delta
   (AGPL-3.0, walled),
-  which uses Nestopia and Snes9x (Wikipedia, ["Delta"][wp-delta]) and has Patreon benefits
-  ([Delta release notes][delta-notes]);
-  Provenance (walled), whose optional subscription costs "$3.99 per month"
+  which uses Nestopia and Snes9x, as its README states
+  ([R1-65, "Cores and their versions"](../emulators/R1-65-delta.md#cores-and-their-versions)),
+  and has Patreon benefits ([Delta release notes][delta-notes]); Provenance (walled),
+  whose optional subscription costs "$3.99 per month"
   ([Provenance FAQ][prov-faq])
   and whose wiki lists "LicenseRef-Snes9x" and calls Provenance BSD-3-Clause
   ([Provenance licences][prov-lic]);
@@ -607,12 +612,15 @@ Test suites and their oracles:
   MesenCE 143, NintendulatorNRS 133, BizHawk NesHawk 130, ares 123, Nintendulator 109, puNES 102, FCEUX 84;
   and against 144: the NES MiSTer core 144 (`emulation.gametechwiki.com`, NES emulators page, revision 152124; lead).
 - [TASVideos's NES table][tas-nes] says it "may contain out of date information"; Nestopia 1.53.1, Mesen,
-  and BizHawk score 156 of 156, puNES 153, Nintendulator 133, QuickNES 108, and FCEUX 75 to 84.
+  and BizHawk score 156 of 156, puNES 153, Nintendulator 133, QuickNES 108, and FCEUX 75 to 84;
+  the BizHawk tested is 2.3, of 2018
+  ([R1-64, "Tests and published results"](../emulators/R1-64-bizhawk.md#tests-and-published-results)).
   Real consoles with flash carts score 123 to 132, so a full score means agreement with the tests' expectations,
   not with one console (inference).
-- [TASVideos's SNES table][tas-snes] of 2014 scores higan v094 and lsnes 59 of 59, BizHawk 55, Snes9x 1.53 53,
-  and ZSNES 1.51 42; 30 of its tests are Nintendo's own programs, which [`R0-05`][r0-05] says must not be used,
-  so only the reported results are cited.
+- [TASVideos's SNES table][tas-snes] of 2014 scores higan v094 and lsnes 59 of 59, BizHawk 55
+  (no version given),
+  Snes9x 1.53 53, and ZSNES 1.51 42; 30 of its tests are Nintendo's own programs,
+  which [`R0-05`][r0-05] says must not be used, so only the reported results are cited.
 - gilyon's CPU test does "not test" cycle counts, interrupts, or registers ([gilyon cputest][gilyon-cpu]).
   No current per-emulator SNES result table was found (one web search, and the hubs' test pages).
 
@@ -625,7 +633,8 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
   Delta, the NES MiSTer core (`mister-devel/`), the Nintendulator site, RetroArch, Mednafen's site, AccuracyCoin,
   gilyon, undisbeliever, and the SingleStepTests sets.
   The guard blocked GitHub metadata for BizHawk, Delta, and Snes9x during verification,
-  so their lines rest on the research pass and their prose.
+  so their lines rest on the research pass and their prose; BizHawk's metadata passed on 2026-12-01
+  ([R1-64, "Corrections to the surveys"](../emulators/R1-64-bizhawk.md#corrections-to-the-surveys)).
 - Mednafen still says only "GNU GPLv2" ([Mednafen][mednafen]), while Debian reads GPL-2+ ([Debian][deb-mednafen]);
   it stays walled under the process call above.
 - Provenance's licence file, read again through GitHub's licence endpoint,
@@ -640,9 +649,10 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
 ### Emulator studies as the roadmap lists them
 
 - **What:** keep [`R1-50`](../emulators/R1-50-bsnes.md) bsnes, [`R1-51`](../emulators/R1-51-snes9x.md) Snes9x,
-  [`R1-60`](../emulators/R1-60-ares.md) ares, [`R1-61`](../emulators/R1-61-mesen.md) Mesen, `R1-64` BizHawk,
-  and [`R1-67`][studies] TetaNES as written.
-- **Costs:** Snes9x is closed, so `R1-51` cannot read code; BizHawk is walled and needs a reader session; Nestopia JG,
+  [`R1-60`](../emulators/R1-60-ares.md) ares, [`R1-61`](../emulators/R1-61-mesen.md) Mesen,
+  [`R1-64`](../emulators/R1-64-bizhawk.md) BizHawk, and [`R1-67`][studies] TetaNES as written.
+- **Costs:** Snes9x is closed, so `R1-51` cannot read code; BizHawk is walled,
+  though [`R1-64`](../emulators/R1-64-bizhawk.md#implications-for-rustalgia) recommends no reader session; Nestopia JG,
   among the open-tier NES cores with the highest reported results, has no study.
 - **Gains:** no roadmap change.
 - **Used by:** the roadmap as approved.
