@@ -174,11 +174,17 @@ Its README also states that no AI-generated code is accepted, which bears on pro
 
 **rustboyadvance-ng.**
 A GBA emulator and debugger in Rust, with separate crates for the core and the ARM7TDMI, and frontends for SDL2,
-WebAssembly, a terminal, and an Android proof of concept ([README][rbang]).
+WebAssembly, a terminal, and an Android proof of concept ([README][rbang]),
+and a libretro core and the Android app's JNI crate beside them
+([R1-67, "Workspace and crates"](../emulators/R1-67-rust-emulators.md#workspace-and-crates-2)).
 It has no real releases, and its last push was 2026-08-27 (observed).
 It asks for a BIOS dump or a replacement, makes no accuracy claims, and credits NanoBoyAdvance for debugging.
-It is the Rust precedent most relevant to Rustalgia,
-and is already in the [study item](../../roadmap/research.md#emulator-studies) for Rust emulators.
+The author's open issues of 2020 report failing the mGBA suite's timing, memory, and I/O read tests
+([R1-67, "Hindsight and gaps"](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-2)),
+and the tree bundles a replacement BIOS image and a per-game table, both closed
+([R1-67, "Corrections to the family surveys"](../emulators/R1-67-rust-emulators.md#corrections-to-the-family-surveys)).
+It is the Rust precedent most relevant to Rustalgia, and is studied in [R1-67](../emulators/R1-67-rust-emulators.md),
+the study of Rust emulators.
 
 **NooDS, eggvance, and Meteor.**
 [NooDS][noods] is a DS and GBA emulator whose README stresses speed and portability, takes a GBA BIOS optionally,
