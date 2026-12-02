@@ -752,7 +752,7 @@ The owner decides.
   and it keeps [ADR 0002][adr2]'s single licence.
   The second buys breadth and costs licence cleanliness, upstream tracking, and orphaned code.
   If an outside core is ever hosted, a licence inventory shipped with each build is the control that the README shows
-  as not yet done; [R1-63][roadmap] studies an open hosting contract.
+  as not yet done; [R1-63][r1-63] studies an open hosting contract.
 - **Three smaller points.**
   Memory views free of side effects are recommended for [R2-14][roadmap];
   the [MAME study][mame] reaches the same point from MAME's debugger.
@@ -780,7 +780,7 @@ The owner decides.
 
 - What does the core contract require, how does the sandbox capture a core's state,
   and what is the decay rule of the state history?
-  Only a reading of the code would answer; R1-63, R2-08,
+  Only a reading of the code would answer; [R1-63][r1-63], R2-08,
   and R2-10 on the [roadmap][roadmap] show whether Rustalgia needs the answers.
 - What licence does the sandbox host carry?
   Its folder's README may say; the guard blocks it until the owner allows an evaluation.
@@ -850,6 +850,7 @@ Other sources:
 [mgba]: R1-32-mgba.md
 [bsnes]: R1-50-bsnes.md#save-states-rewind-run-ahead-and-movies
 [mame]: R1-54-mame.md
+[r1-63]: R1-63-retroarch-and-libretro.md
 [guide]: ../README.md#claim-status
 [roadmap]: ../../roadmap/research.md
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md

@@ -625,8 +625,9 @@ It is not legal advice.
 
 ### Which emulators the roadmap's studies cover
 
-- **What:** rely on the existing [studies][studies] of [ares][ares-gh] (R1-60), [Mesen][mesence] (R1-61),
-  [MAME][mame-gh] (R1-54), and [BizHawk][bizhawk] (R1-64) for this family,
+- **What:** rely on the existing [studies][studies] of [ares][ares-gh] ([R1-60](../emulators/R1-60-ares.md)),
+  [Mesen][mesence] ([R1-61](../emulators/R1-61-mesen.md)), [MAME][mame-gh] (R1-54),
+  and [BizHawk][bizhawk] (R1-64) for this family,
   or add a study of an open single-system emulator such as [Geargrafx][ggx], [Gearlynx][glx], [Gopher2600][gopher],
   or [Geolith][geolith].
 - **Costs:** a new study adds a roadmap item; MAME and BizHawk are walled, and BizHawk's 3DO core is closed.
@@ -678,8 +679,9 @@ It is not legal advice.
 The owner decides each of these; the pull request lists them.
 
 - **Depth:** keep these rows at catalogue depth, as R1-06 and R1-07 recommend, and let [R6-01][phase6] pull in a system.
-- **Studies:** add no study; read ares and Mesen as the open references for this family in R1-60 and R1-61,
-  and read Geargrafx, Gearlynx, Gopher2600, and Geolith as open references when a system is taken up.
+- **Studies:** add no study; read ares and Mesen as the open references
+  for this family in [R1-60](../emulators/R1-60-ares.md) and [R1-61](../emulators/R1-61-mesen.md), and read Geargrafx,
+  Gearlynx, Gopher2600, and Geolith as open references when a system is taken up.
   Brief any MAME or BizHawk study to skip their closed parts and the 3DO.
 - **Oracles:** adopt the Lynx Hardware Tests and Covell's test,
   and use the 240p suite as a display check against an owned console;

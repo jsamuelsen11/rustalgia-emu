@@ -43,7 +43,8 @@ This note is not legal advice.
 - Left to other items: how the hardware works to [`R1-01`][r1-01] and the list of models to [`R1-05`][r1-05];
   the Super Game Boy's Game Boy side to [`R1-10`][fam]; each emulator's internals to its study
   ([`R1-50`](../emulators/R1-50-bsnes.md), [`R1-51`](../emulators/R1-51-snes9x.md),
-  [`R1-60`, `R1-61`, `R1-64`, `R1-67`][studies]); frontends as projects to [`R1-63`][studies], [`R1-65`][studies],
+  [`R1-60`](../emulators/R1-60-ares.md), [`R1-61`](../emulators/R1-61-mesen.md), [`R1-64`, `R1-67`][studies]);
+  frontends as projects to [`R1-63`](../emulators/R1-63-retroarch-and-libretro.md), [`R1-65`][studies],
   and [`R1-66`][studies]; the law to [`R0-02`][r0-02].
 - Researched on 2026-11-22.
   Status comes from the GitHub REST API
@@ -163,7 +164,9 @@ whose README says "Using version 0.9.9 of Mesen is not recommended", and "A port
 under GPL-3.0 ([libretro Mesen2][lr-mesen2]).
 
 **MesenCE's contribution terms.**
-Its CONTRIBUTING file says that contributions are licensed under MIT and "may not be based on GPL code",
+Its CONTRIBUTING file, which dates from 2026-05-13
+([R1-61, "Project history and practice"](../emulators/R1-61-mesen.md#project-history-and-practice)),
+says that contributions are licensed under MIT and "may not be based on GPL code",
 that the project may relicense "under a more permissive license, such as MIT",
 and that "AI-generated code is prohibited." ([MesenCE][mesence], `CONTRIBUTING.md`).
 The tier stays open, because the code is GPL-3.0-or-later today (inference from [ADR 0006][adr6]'s open test).
@@ -223,8 +226,12 @@ Its own code is MIT, and "anything outside /src isn't ours" (same README), which
 ([ares README][ares]).
 Its compatibility list rates 2,212 of 2,243 NES and Famicom titles and 226 of 237 FDS titles completable
 ([ares compatibility][ares-compat]), a game-completion record and not a test result.
-No ares page read says how it handles the FDS BIOS
-(README, site, and wiki page list). [higan][higan] is dormant: last push 2025-09-01.
+No ares page read says how it handles the FDS BIOS (README, site, and wiki page list).
+The study of ares finds no FDS BIOS among its bundled images and none supplied by its loader, so the user supplies it
+(inference; [R1-60, "Games, firmware, and storage"](../emulators/R1-60-ares.md#games-firmware-and-storage)).
+Its official binaries are for Windows and macOS only
+([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
+[higan][higan] is dormant: last push 2025-09-01.
 
 **TetaNES.**
 A Rust emulator on wgpu that "is a fairly accurate emulator that can play most NES titles",
@@ -343,8 +350,12 @@ Mesen-S, its predecessor, "has been merged into Mesen" and "has stability and ac
 Mesen 2.1.0 added the ST018 ([Mesen 2.1.0][mesen2-210]).
 The SNESdev wiki's ["Tricky-to-emulate games"][sd-tricky] is "a list of various emulation bugs encountered during the
 development of Mesen-S".
-Whether Mesen 2 falls back to HLE without coprocessor files is not stated in the prose read
-(from memory, it asks for the file).
+Whether Mesen 2 falls back to HLE without coprocessor files is not stated in the prose read.
+MesenCE does not fall back to HLE, and none of its coprocessor folders is HLE of a chip's program.
+For the NEC-based chips it takes the firmware from the end of the game image, then from the user's file,
+then asks the frontend; if all fail, the cartridge loads with no coprocessor, and the Cx4 asks for no file
+([R1-61, "Coprocessors and firmware"](../emulators/R1-61-mesen.md#coprocessors-and-firmware); the absence of HLE,
+and that the game then starts and cannot work, are that note's inferences).
 
 **Mednafen.**
 Its "snes" module "is a fork of bsnes v0.059"
@@ -377,7 +388,9 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
 - libretro's licence page says non-commercial cores "MAY NOT BE SOLD,
   NOR MAY THEY BE USED IN A COMMERCIAL PRODUCT OR ACTIVITY WITHOUT COPYRIGHT HOLDERS' APPROVAL",
   and lists every Snes9x core among them ([libretro][lr-licences]).
-  The Snes9x core is free DLC for RetroArch on Steam ([Steam][steam-ra]).
+  The Snes9x core is free DLC for RetroArch on Steam ([Steam][steam-ra]);
+  the Steam build has no core updater and offers its cores through Steam itself
+  ([R1-63, "Project history and practice"](../emulators/R1-63-retroarch-and-libretro.md#project-history-and-practice)).
 - Free apps that ship a Snes9x core: Lemuroid
   (GPL-3.0, open),
   with FCEUmm for the NES ([Lemuroid][lemuroid]) and "5M+" downloads ([Google Play][play-lemuroid]); Delta
@@ -429,7 +442,7 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
 | FDS BIOS, 8 KiB | every FDS game | every one read needs the user's dump |
 | S-SMP boot ROM (IPL), 64 bytes | every SNES game | no file asked for (bsnes, Snes9x) |
 | DSP-n, ST010, ST011, ST018 ROMs; Cx4 data ROM | about two dozen games | LLE with user files, or HLE |
-| Super Game Boy SNES program | Super Game Boy | user's file (bsnes, Mesen-S) |
+| Super Game Boy SNES program | Super Game Boy | user's file (bsnes, Mesen-S, MesenCE) |
 | BS-X; SuFami Turbo BIOS | Satellaview; SuFami Turbo | user's file, optional in Snes9x |
 
 - The FDS BIOS "controls the Famicom at power-on and reset, dispatches the NMI and IRQ,
@@ -627,7 +640,8 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
 ### Emulator studies as the roadmap lists them
 
 - **What:** keep [`R1-50`](../emulators/R1-50-bsnes.md) bsnes, [`R1-51`](../emulators/R1-51-snes9x.md) Snes9x,
-  [`R1-60`][studies] ares, `R1-61` Mesen, `R1-64` BizHawk, and `R1-67` TetaNES as written.
+  [`R1-60`](../emulators/R1-60-ares.md) ares, [`R1-61`](../emulators/R1-61-mesen.md) Mesen, `R1-64` BizHawk,
+  and [`R1-67`][studies] TetaNES as written.
 - **Costs:** Snes9x is closed, so `R1-51` cannot read code; BizHawk is walled and needs a reader session; Nestopia JG,
   among the open-tier NES cores with the highest reported results, has no study.
 - **Gains:** no roadmap change.
@@ -732,11 +746,17 @@ The owner decides each of these; the pull request lists them.
 
 - Which folders of [bsnes][bsnes], [higan][higan], [ares][ares], and [Mesen][mesen2] hold coprocessor HLE,
   and do Mesen 2 and ares fall back to HLE?
-  The studies [`R1-50`](../emulators/R1-50-bsnes.md) and [`R1-60` and `R1-61`][studies], from a file listing.
+  The studies [`R1-50`](../emulators/R1-50-bsnes.md), [`R1-60`](../emulators/R1-60-ares.md),
+  and [`R1-61`](../emulators/R1-61-mesen.md), from a file listing.
   Answered for bsnes: five folders, for the DSP-1, DSP-2, DSP-4, ST010, and Cx4,
   used only where the chip's files are missing unless the user prefers HLE; the DSP-3, ST011, and ST018 have none
   ([R1-50, "Coprocessors, HLE, and built-in firmware"][r1-50-hle]; corrected 2026-11-30).
-  Both parts stay open for higan, ares, and Mesen.
+  Answered for ares: it has no HLE folders and bundles the chip images,
+  so it neither asks the user for chip firmware nor falls back to HLE
+  ([R1-60, "Games, firmware, and storage"](../emulators/R1-60-ares.md#games-firmware-and-storage)).
+  Answered for MesenCE: one folder with twelve subfolders, none of them HLE (an inference there), and no fallback
+  ([R1-61, "Coprocessors and firmware"](../emulators/R1-61-mesen.md#coprocessors-and-firmware)).
+  Both parts stay open for higan.
 - How do the open-tier SNES emulators score on [gilyon][gilyon]'s and [undisbeliever][undis]'s suites today?
   A spike that runs them ([phase 5][ph5]).
 - Do bsnes and Snes9x carry a copy of the sound unit's 64-byte boot ROM, or a replacement?

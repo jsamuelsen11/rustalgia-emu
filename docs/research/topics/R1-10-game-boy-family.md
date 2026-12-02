@@ -256,7 +256,10 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   ([higan README][higan]).
   ares forked higan in 2020 to add newer systems, and focuses "on accuracy and preservation"
   ([ares README][ares]; [ares site][ares-site]);
-  it loads the Super Game Boy from the user's SNES cartridge image (from memory; no page read says so).
+  the user loads the Super Game Boy's SNES cartridge image together with a Game Boy game, by the ares README
+  ([R1-60, "Games, firmware, and storage"](../emulators/R1-60-ares.md#games-firmware-and-storage)).
+  Its official binaries are for Windows and macOS only
+  ([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
   Its compatibility list runs to 81 pages for the Game Boy and 70 for the Color; on the first page of each,
   all 20 Game Boy titles are completable, and of 20 Color titles 3 are completable, 10 completable but unverified,
   and 7 in-game (counted, same site).
@@ -272,7 +275,9 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   Its libretro port handles the Super Game Boy
   ([libretro, Mesen2][lr-mesen2]),
   and the older Mesen-S core lists every boot ROM and SGB cartridge file as optional ([libretro, Mesen-S][lr-mesens]).
-  Whether Mesen runs the Super Game Boy with no user file was not established.
+  MesenCE does not run the Super Game Boy without the user's file for the SNES-side program;
+  the Game Boy side's boot ROMs are optional user files, with built-in images used when one is absent
+  ([R1-61, "Coprocessors and firmware"](../emulators/R1-61-mesen.md#coprocessors-and-firmware)).
 - BizHawk offers Gambatte, its own C# core GBHawk, and SameBoy for Game Boy and Color,
   with BSNES and Gambatte for the Super Game Boy ([BizHawk README][bizhawk]).
   TASVideos calls its frontend "the preferred emulator for submissions to TASVideos in most cases",
@@ -310,6 +315,8 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   RetroArch's site says its Play build has not been updated in over a year,
   but the listing shows an update on 2026-10-30
   ([RetroArch platforms][retroarch]; [Google Play, RetroArch][play-retroarch]).
+  RetroArch's security policy also describes the Play build as years behind, so the statements disagree
+  ([R1-63, "Project history and practice"](../emulators/R1-63-retroarch-and-libretro.md#project-history-and-practice)).
 - Delta calls itself "the spiritual successor to GBA4iOS" ([Delta README][delta]).
   Version 2.0 added custom palettes for original Game Boy games and experimental support for a cartridge reader
   ([Delta release notes][delta-notes]); its store listing gives 2.0.1 on 2026-11-05 ([App Store, Delta][as-delta]).
@@ -384,8 +391,10 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   ([libretro, Gearboy][lr-gearboy]).
   bsnes runs the SNES program from the user's cartridge image and pairs it with SameBoy
   ([libretro, bsnes][lr-bsnes]);
-  higan and ares do the same (from memory). mGBA's `sgb_bios.bin`, "Super Game Boy BIOS",
-  is the Game Boy side's 256-byte boot ROM, not the SNES program
+  higan does the same (from memory). ares also runs the user's cartridge image,
+  but with its own Game Boy core in place of SameBoy
+  ([R1-60, "Games, firmware, and storage"](../emulators/R1-60-ares.md#games-firmware-and-storage)).
+  mGBA's `sgb_bios.bin`, "Super Game Boy BIOS", is the Game Boy side's 256-byte boot ROM, not the SNES program
   (inference from the hash on [libretro, mGBA][lr-mgba] matching the SGB boot ROM's in
   [GB: Complete Technical Reference][gbctr], table 8.1; neither hash is recorded here).
 - Revisions: Beaten Dying Moon lists 14 models, SameBoy lets the user switch revisions, BGB detects Pocket and SGB2,

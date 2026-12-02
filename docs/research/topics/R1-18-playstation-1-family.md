@@ -150,6 +150,8 @@ GPL-2.0 means GPL-2.0 with neither "only" nor "or later" stated, as the register
   Its compatibility list marks titles completable, in-game, starts, nothing, or unknown, by version
   ([ares, PlayStation list][ares-compat]).
   The pages read do not say whether it needs a BIOS.
+  Its official binaries are for Windows and macOS only, and Linux is left to packagers
+  ([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
 - Avocado calls itself "A Modern PlayStation 1 emulator", requires a BIOS from a console, and lists its own faults:
   sound hard-synced to 60 Hz and a timer that can stop games booting ([Avocado README][avocado]).
   Its author also wrote [ps1-tests][ps1tests]; its changelog ends on 16 November 2021, and its last push was in 2023.
@@ -501,7 +503,7 @@ The options answer four separate questions, and the recommendation takes one ans
 
 - **What:** keep the roadmap's two studies, DuckStation ([R1-40](../emulators/R1-40-duckstation.md))
   and PCSX-Redux ([R1-41](../emulators/R1-41-pcsx-redux.md)); add a study of [Mednafen's module][mdf-psx];
-  or replace PCSX-Redux with it. [ares][ares-site]'s core falls to [R1-60][studies] either way.
+  or replace PCSX-Redux with it. [ares][ares-site]'s core falls to [R1-60](../emulators/R1-60-ares.md) either way.
 - **Costs:** DuckStation can be studied only from prose and behaviour; [PCSX-Redux][redux] and Mednafen are walled,
   so their code needs a reader session unless Mednafen's "or later" is confirmed; a third study adds one item.
 - **Gains:** DuckStation is the most used and PCSX-Redux has the best tools;

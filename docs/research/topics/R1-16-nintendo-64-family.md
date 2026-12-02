@@ -84,7 +84,7 @@ Each row's sources are in the paragraph that follows the table.
 | [Mupen64Plus][m64p-core] | walled | 2.6.0, 2024-07-15; 2026-11-11 | 3 modes | plugins | none (memory) | Win/Mac/Lin |
 | [Mupen64Plus-Next][lr-m64p] | walled | none; 2026-11-24 | 3 modes | HLE or LLE | no firmware | libretro |
 | [ParaLLEl N64][lr-paralleln64] | walled | none; 2026-11-25 | 3 modes | HLE or LLE | no firmware | libretro |
-| [ares][ares-gh] | open | v148, 2026-05-30; 2026-11-25 | recompiler | LLE; paraLLEl-RDP | none (memory) | Win/Mac/Lin |
+| [ares][ares-gh] | open | v148, 2026-05-30; 2026-11-25 | recompiler | LLE; paraLLEl-RDP | bundled | Win/Mac/Lin |
 | [gopher64][gopher64] | walled | v1.2.2, 2026-11-20; 2026-11-25 | unstated | unstated | unstated | Win/Mac/Lin/And |
 | [simple64][simple64-cap] | walled | ended 2025; gone | lead: no recompiler | LLE; paraLLEl | "Fully LLE" | Win/Lin |
 | [CEN64][cen64] | open | v0.3, 2017-02-11; 2025-10-26 | lead: no recompiler | LLE | PIF dump | Win/Lin |
@@ -128,16 +128,26 @@ which this note closes (see "Register re-check and tier calls").
 **ares**, the multi-system emulator, rated its Nintendo 64 core at three stars in v124,
 meaning "at least 80% of the game library is working" ([v124 notes][ares-v124]).
 It added the 64DD in v130 ("Implement Nintendo 64DD emulation [Luigiblood]"),
-and in the same release paraLLEl-RDP on macOS through MoltenVK ([v130 notes][ares-v130]).
+and in the same release paraLLEl-RDP on macOS through MoltenVK
+([v130 notes][ares-v130]).
+paraLLEl-RDP is its only renderer for the display processor: without Vulkan no drawing command is carried out
+([R1-60, "Video"](../emulators/R1-60-ares.md#video)).
 It recompiles both the CPU and the signal processor
 ("rewrites to the N64 CPU & RSP JITs", [v148][ares-v148]),
 and its site lists a debugger with trace logging, run-ahead, and rewind ([site][ares-site]).
+It keeps an interpreter, selected on hosts that its recompiler does not support and offered as a run-time option
+([R1-60, "Processor execution"](../emulators/R1-60-ares.md#processor-execution)).
 In 2022 it reported passing 560 of 563 n64-systemtest tests
 ([v128 notes][ares-v128]; see "Tests and published results").
 BizHawk calls its N64 core, Ares64, "accuracy-focused and acceptable on TASVideos" ([README][bizhawk]).
 Its 64DD compatibility page lists the F-Zero X expansion as completable ([compatibility][ares-compat-dd]).
-That ares boots cartridges without firmware and asks for the 64DD IPL is from memory. ares is open tier
-(ISC, with MAME-derived parts under BSD-3-Clause) and has an emulator study, [R1-60][studies].
+Cartridges boot from images bundled with ares, which asks the user for none,
+and its 64DD loader fails unless the user supplies the drive's boot ROM
+([R1-60, "Games, firmware, and storage"](../emulators/R1-60-ares.md#games-firmware-and-storage)).
+Its official binaries are for Windows and macOS only, and Linux is left to packagers
+([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice)).
+ares is open tier (ISC, with MAME-derived parts under BSD-3-Clause) and has an emulator study,
+[R1-60](../emulators/R1-60-ares.md).
 
 **gopher64** is written in Rust and is the newest of the group ([repository][gopher64]).
 Its README lists rollback netplay, upscaling, cheats, and RetroAchievements.
@@ -360,6 +370,9 @@ Its licence file is the bare GPL version 2 text, so it is walled.
   Failed: 3" on [n64-systemtest][n64systemtest], in results dated 08/05/2022 on the page, and,
   prefaced as the author's belief, claimed to be "the most accurate Nintendo 64 emulator at the time of publication"
   ([v128 notes][ares-v128]; self-reported, pinned to v128 only). n64js claims over 95% of the same suite, with no count.
+  A user's report of 2025-05-08 gives 1 failure in 3,650 base tests of n64-systemtest 2.1.0 for a release build of ares
+  and 40 for a debug build
+  ([R1-60, "Tests and published results"](../emulators/R1-60-ares.md#tests-and-published-results); secondary).
   No result was found for the other emulators (searched: their READMEs, sites, wikis, and the user wiki pages).
   A user wiki page that lists ares, gopher64, and dgb-n64 for testing has an empty results section
   (Emulation General Wiki, `User:Sczther/N64_Tests`, lead; not linked, see Sources).
@@ -524,7 +537,7 @@ Process calls settled and applied:
 
 ### Study ares, and gopher64 under walled rules
 
-- **What:** keep [R1-60][studies] on [ares][ares-gh] as an open study,
+- **What:** keep [R1-60](../emulators/R1-60-ares.md) on [ares][ares-gh] as an open study,
   and read [gopher64][gopher64] in [R1-67][studies] from prose, or in a reader session, until its licence is settled.
 - **Costs:** a walled study learns less from code.
 - **Gains:** ares is open, publishes a test result, and is BizHawk's accuracy core; gopher64 is the Rust emulator.

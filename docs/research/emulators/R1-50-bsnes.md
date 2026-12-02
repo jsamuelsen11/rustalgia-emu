@@ -58,7 +58,7 @@ The maintainer says the boot ROM images were included on the assumption that the
 - Licence and tier: the [family survey][s-snes] and the [register][register] record them, and bsnes is open tier,
   so its code was read.
   Nothing is copied or ported, and every description here was written after reading the implementation.
-  No code file of higan or ares was opened; ares has its own study, [R1-60][studies].
+  No code file of higan or ares was opened; ares has its own study, [R1-60][r1-60].
 - Not examined, because the register closes them, and described here only from prose and from names in a file listing:
   the folders `bsnes/sfc/coprocessor/dsp1`, `dsp2`, `dsp4`, `st0010`, and `cx4`;
   `bsnes/sfc/coprocessor/hitachidsp/data-rom.cpp`; `bsnes/sfc/coprocessor/icd/boot-roms.cpp`;
@@ -735,7 +735,7 @@ These are recommendations; the owner decides, and they feed the [phase 2][phase2
 - What does a switch between cooperative threads cost on ARM64 hosts?
   The library's notes give no figure for them; a measurement in [phase 5][phase5] would answer it.
 - Do the transistor-level simulations of the PPU chips close the gap that Near described?
-  Nothing read applies them to bsnes; the studies [R1-60 and R1-61][studies] and [R2-04][phase2] would answer it.
+  Nothing read applies them to bsnes; the studies [R1-60][r1-60] and [R1-61][r1-61] and [R2-04][phase2] would answer it.
 
 ## Sources
 
@@ -801,10 +801,11 @@ Press, lineage, and results:
 [guide]: ../README.md#claim-status
 [register]: ../../../.claude/hooks/source-register.txt
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
-[studies]: ../../roadmap/research.md#emulator-studies
 [phase2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [phase5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r1-30]: R1-30-sameboy.md
+[r1-60]: R1-60-ares.md
+[r1-61]: R1-61-mesen.md
 [s-snes]: ../topics/R1-15-nes-and-snes-family.md#snes-and-super-famicom-emulators
 [s-firmware]: ../topics/R1-15-nes-and-snes-family.md#firmware
 [s-tests]: ../topics/R1-15-nes-and-snes-family.md#difficulty-and-tests
