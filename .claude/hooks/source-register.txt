@@ -288,6 +288,16 @@ open | blastrock/meteor | GPL-3.0 | Meteor emulator | 2026-11-22 | licence metad
 open | libretro/meteor-libretro | GPL-3.0 | libretro port of Meteor | 2026-11-22 | COPYING
 open | jsmolka/eggvance | GPL-3.0 | its bundled replacement BIOS is closed | 2026-11-22 | metadata, README
 walled | alyosha-tas/gbahawk | unresolved mix | BizHawk fork; console-verified research | 2026-11-22 | licence file
+
+# Sources first cited by R1-64, the BizHawk study (2026-12-01). Prose only; the four repositories were not opened.
+closed | tasvideos.org/bizhawk/3ds | CC BY 2.0 | names key files and where to set them | 2026-12-01 | page read
+closed | tasvideos.org/bizhawk/codedatalogger | CC BY 2.0 | embeds flag tables as code; precaution | 2026-12-01 | R1-64
+walled | gitlab.com/tasvideos/bizhawk | see tasemulators/bizhawk | CI mirror of walled code | 2026-12-01 | README
+walled | sappharad/bizhawk | see tasemulators/bizhawk | macOS fork; unopened | 2026-12-01 | README link
+walled | tasemulators/bizhawk-externaltools | not read | tool templates; wiki unread | 2026-12-01 | README link
+walled | tasemulators/bizhawk-prereqs | not read | Windows prerequisite installer | 2026-12-01 | README link
+other | www.bestpractices.dev/projects/5365 | not read | OpenSSF badge page for BizHawk | 2026-12-01 | README badge
+
 open | mesen.ca | none stated | site of an open-tier emulator; prose | 2026-11-22 | home page
 open | www.mesen.ca | none stated | same site, www prefix | 2026-11-22 | home page
 open | higan.readthedocs.io | none stated | documentation of an open-tier emulator | 2026-11-22 | import guide
