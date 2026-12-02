@@ -172,7 +172,7 @@ Multi-system projects and mobile apps:
 - [ ] **R1-60** ares.
 - [ ] **R1-61** Mesen.
 - [ ] **R1-62** jgenesis.
-- [ ] **R1-63** RetroArch and the libretro API.
+- [x] **R1-63** RetroArch and the libretro API.
 - [ ] **R1-64** BizHawk.
 - [ ] **R1-65** Delta.
 - [ ] **R1-66** Provenance.
