@@ -3706,6 +3706,12 @@ other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 |
 open | provenance-emu.com | none stated | website of a walled project; prose only, no code | 2026-11-20 | page
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
 other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-11-20 | page
+
+# Sources first cited by R2-02, the memory study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | rust-lang/miri | Apache-2.0 by metadata | Rust UB interpreter; README read | 2026-12-02 | metadata, README
+other | rust-lang/rust | Apache-2.0 by metadata | Rust compiler and std; not opened | 2026-12-02 | metadata
+walled | jabberwocky.ca | not stated | moa author's blog; prose only | 2026-12-02 | one post read
+
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
