@@ -1049,7 +1049,7 @@ No repository named in a notice was opened, and none is linked here.
 | 2024-03 | Pizza Boy emulators leave Google Play | Voluntary | No notice reported (secondary) | Press |
 | 2024-04 | Nintendo against yuzu copies | § 1201 notice | 8,535 repositories disabled | GitHub |
 | 2024-04 | Apple removes iGBA | Store rules | Copy of another app (secondary) | Press |
-| 2024-05 | Adobe against Delta's icon | Trade mark | Icon changed (secondary) | Press |
+| 2024-05 | Adobe against Delta's icon | Trade mark | Icon changed (release notes) | Press |
 | 2024-10 | Ryujinx removed by its creator | Private contact | Terms not public (secondary) | Press |
 | 2025-02 | Nintendo against Ryujinx copies | § 1201 notices | 4,238 repositories in one notice | GitHub |
 | 2025-02 | DraStic leaves Google Play | Voluntary or unexplained | No notice reported (secondary) | Press |
@@ -1572,6 +1572,8 @@ Statuses of patents not named here were not checked again.
   in July 2024, after a complaint from Adobe that press reports say was also sent to Apple
   ([TechCrunch](https://techcrunch.com/2024/05/17/adobe-comes-after-indie-game-emulator-delta-for-copying-its-logo),
   secondary).
+  The notes for 1.5.4 name Adobe themselves: "Updated app icon to avoid legal trouble with Adobe"
+  ([R1-65, "Store rules as a design constraint"](../emulators/R1-65-delta.md#store-rules-as-a-design-constraint)).
 - Existing emulators name the console in plain words and mostly disclaim affiliation.
   Of ten projects whose README or site was read, six state that they are not affiliated with the maker,
   for example "Dolphin is not affiliated with Nintendo in any way" and "Azahar is not affiliated with

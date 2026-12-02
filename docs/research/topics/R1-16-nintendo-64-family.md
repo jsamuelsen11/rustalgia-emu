@@ -249,7 +249,8 @@ Its licence file is the bare GPL version 2 text, so it is walled.
 - **BizHawk** runs Ares64 and Mupen64Plus; its 64DD support is Ares64's,
   and it emulates the Controller Pak and an installed Expansion Pak,
   with Rumble and Transfer Paks not yet fully supported ([TASVideos, "Bizhawk/N64"][tasv-n64], last edited 2023-09-22).
-  Its README says Mupen64Plus is missing from the Linux build ([README][bizhawk]); it has a study, [R1-64][studies].
+  Its README says Mupen64Plus is missing from the Linux build ([README][bizhawk]); it has a study,
+  [R1-64](../emulators/R1-64-bizhawk.md).
 - **RetroArch** carries both libretro cores,
   with 5M+ Google Play installs and an App Store listing that names the Nintendo 64
   ([Google Play][play-ra]; [App Store][appstore-ra]).
@@ -259,12 +260,11 @@ Its licence file is the bare GPL version 2 text, so it is walled.
   ([Google Play][play-fz]);
   Mupen64Plus AE itself is GPL-3.0, and its README offers it through F-Droid ([repository][m64pae]);
   Lemuroid uses Mupen64Plus-Next and has 5M+ installs ([README][lemuroid]; [Google Play][play-lemuroid]).
-- **Apple platforms**: Delta runs Mupen64Plus through `rileytestut/n64deltacore` (closed: no licence)
-  ([release notes][delta-notes]);
-  Provenance ships Mupen64Plus-Next and ParaLLEl ([README][provenance]); OpenEmu
-  (`openemu/openemu`, closed)
-  uses Mupen64Plus ([site][openemu]). iOS apps lack a JIT, by an App Store review (lead),
-  so they likely run interpreters (inference).
+- **Apple platforms**: Delta runs Mupen64Plus through `rileytestut/n64deltacore`
+  (closed: no licence), as its README and FAQ state
+  ([R1-65, "Cores and their versions"](../emulators/R1-65-delta.md#cores-and-their-versions)); Provenance ships
+  Mupen64Plus-Next and ParaLLEl ([README][provenance]); OpenEmu (`openemu/openemu`, closed) uses Mupen64Plus
+  ([site][openemu]). iOS apps lack a JIT, by an App Store review (lead), so they likely run interpreters (inference).
 - **Web**: EmulatorJS uses Mupen64Plus-Next, and ParaLLEl N64 on iOS
   ([N64 page][ejs-n64]);
   its FAQ says a browser that disables WebAssembly JIT "switches to an interpreter,
@@ -541,7 +541,9 @@ Process calls settled and applied:
   and read [gopher64][gopher64] in [R1-67][studies] from prose, or in a reader session, until its licence is settled.
 - **Costs:** a walled study learns less from code.
 - **Gains:** ares is open, publishes a test result, and is BizHawk's accuracy core; gopher64 is the Rust emulator.
-- **Used by:** [BizHawk][bizhawk] and TASVideos accept Ares64 alone for N64 records.
+- **Used by:** [BizHawk][bizhawk] and TASVideos accept Ares64 for N64 records,
+  though TASVideos prefers another emulator for one game
+  ([R1-64, "The standard: acceptable on TASVideos"](../emulators/R1-64-bizhawk.md#the-standard-acceptable-on-tasvideos)).
 
 ### Add a study of paraLLEl-RDP and paraLLEl-RSP
 

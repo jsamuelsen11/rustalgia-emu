@@ -705,6 +705,8 @@ The owner decides.
   No staff statement was found on the pages read,
   and the verification list at `tasvideos.org/ConsoleVerification/Movies` returned HTTP 404
   (research log); [R2-15][roadmap] can look again.
+  The list has moved to a legacy page, and none of its lists covers the DS
+  ([R1-64, "Tests and published results"](R1-64-bizhawk.md#tests-and-published-results)).
 - How far has the libretro fork drifted from upstream?
   One comparison call would answer it, once the guard allows it for a walled repository.
 
