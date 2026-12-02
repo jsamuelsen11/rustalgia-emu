@@ -537,6 +537,22 @@ open | www.snes9x.com | none stated | site of a closed emulator; prose | 2026-11
 open | www.zsnes.com | none stated | site of Super ZSNES, a closed emulator; prose | 2026-11-22 | home page
 open | zsnes.com | none stated | same site without www | 2026-11-22 | home page
 open | wiki.provenance-emu.com | none stated | wiki of a walled project; prose | 2026-11-22 | two pages
+
+# Sources first cited by R1-66, the Provenance study (2026-12-01). Prose only was read; no repository was opened.
+closed | provenance-emu/duckstation | CC BY-NC-ND 4.0 | fork of stenzek/duckstation | 2026-12-01 | licence, metadata
+closed | wiki.provenance-emu.com/platforms-and-performance/system-reference | none | from code | 2026-12-01 | index
+closed | wiki.provenance-emu.com/using-provenance/cheats | none stated | cheat-code guide | 2026-12-01 | index
+closed | wiki.provenance-emu.com/advanced/launch-roms-via-url | none stated | game hash example | 2026-12-01 | page
+closed | wiki.provenance-emu.com/platforms-and-performance/system-guides/3ds | none | key placement | 2026-12-01 | page
+closed | eduo.info/pvl | none stated | system and BIOS data parsed from walled code | 2026-12-01 | wiki link
+closed | openvgdb/openvgdb | not read | ROM hash catalogue | 2026-12-01 | README link
+walled | provenance-emu/skinkit | not evaluated | skin package and format 2.0 spec; unopened | 2026-12-01 | wiki link
+walled | emuskins.com | none stated | Provenance skin catalogue and format docs; unopened | 2026-12-01 | wiki link
+walled | provenance-emu/wiki | not evaluated | source of the documentation site | 2026-12-01 | contribute page
+walled | provenance-emu/icube | not evaluated | sibling app; Dolphin row's address | 2026-12-01 | LICENSES.md link
+walled | provenance-emu/ppsspp | not evaluated | Provenance's PPSSPP repository | 2026-12-01 | LICENSES.md link
+other | opencollective.com | none stated | funding pages | 2026-12-01 | README link
+
 open | sites.google.com/site/johnemulators | none stated | pages for closed apps; prose | 2026-11-22 | two pages
 open | byuunews.blogspot.com | none stated | byuu's news posts; personal blog, a lead | 2026-11-22 | one post
 open | www.nerd.nintendo.com | maker's pages | Nintendo European R&D articles | 2026-11-22 | four pages
