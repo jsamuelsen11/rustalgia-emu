@@ -725,6 +725,22 @@ walled | openemu/desmume-core | GPL-2.0 by licence metadata | OpenEmu's DeSmuME 
 walled | libretro/desmume2015 | GPLv2 by libretro docs | DeSmuME port of 2015; no licence file | 2026-11-25 | docs
 closed | rileytestut/melondsdeltacore | none found | Delta's melonDS core | 2026-11-25 | metadata; licence 404
 closed | rileytestut/dsdeltacore | none found | Delta's earlier DS core | 2026-11-25 | metadata; licence 404
+
+# Sources first cited by R1-65, the Delta study (2026-12-01). Prose and metadata only were read.
+closed | rileytestut/deltacore | none shown | Delta's core framework; no README | 2026-12-01 | README 404; gatherers
+closed | rileytestut/harmony | none shown | Delta's sync framework; no README | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/nesdeltacore | none shown | Delta's NES core; wraps Nestopia | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/snesdeltacore | none shown | Delta's SNES core; wraps Snes9x | 2026-12-01 | gatherers: licence 404
+closed | rileytestut/gbadeltacore | none shown | Delta's GBA core; wraps VBA-M | 2026-12-01 | gatherers: licence 404
+other | rileytestut/roxas | MIT | iOS utility framework by Delta's author; no README | 2026-12-01 | gatherer: LICENSE
+other | altstoreio/altstore | AGPL-3.0 | iOS marketplace client; no console code | 2026-12-01 | gatherer: README
+other | rileytestut/altstore | AGPL-3.0 | old address of altstoreio/altstore | 2026-12-01 | Delta README link
+walled | noah978.gitbook.io/delta-docs | none stated | skin tutorial; examples, skin links | 2026-12-01 | FAQ link
+other | faq.altstore.io | none stated | AltStore's user guide; prose | 2026-12-01 | FAQ link; not read
+other | patreon.com | none stated | funding pages; posts are leads | 2026-12-01 | README links; not read
+closed | faq.deltaemulator.com/using-delta/nintendo-ds/nintendo-ds-bios | none stated | BIOS guide | 2026-12-01 | index
+closed | faq.deltaemulator.com/using-delta/cheat-codes | none stated | cheat code page | 2026-12-01 | index
+
 closed | inds-team/inds | none found | iOS DeSmuME port; unmaintained | 2026-11-25 | metadata; licence 404
 closed | desperateprogrammer/dsmemorycyclecounter | none | DS timing test; no oracle stated | 2026-11-25 | readme 404
 open | desmume.org | none stated | site of a walled emulator; prose | 2026-11-25 | home and download pages
