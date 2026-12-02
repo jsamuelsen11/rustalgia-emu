@@ -185,7 +185,7 @@ Each depends on every survey and study above.
 
 - [x] **R1-90** Functional-area map: what every emulator has, what is shared across systems, what is not.
 - [x] **R1-91** Development patterns: what authors do, what went wrong, and what they regret.
-- [ ] **R1-92** Feature baseline: what users of the popular emulators expect.
+- [x] **R1-92** Feature baseline: what users of the popular emulators expect.
 
 ### Phase 2: cross-cutting engineering
 
