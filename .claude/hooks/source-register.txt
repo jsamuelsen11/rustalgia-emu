@@ -3770,6 +3770,15 @@ other | valvesoftware/fossilize | MIT | Vulkan pipeline record and replay librar
 other | www.w3.org/tr/webgpu | W3C permissive document licence | WebGPU specification | 2026-12-02 | page
 
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
+
+# Sources first cited by R2-08, the save-state study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | serde.rs | not stated | serde documentation site; field attributes page | 2026-12-02 | page
+other | postcard.jamesmunns.com | not stated | postcard wire-format specification | 2026-12-02 | page
+other | rkyv.org | not stated | rkyv book; FAQ read | 2026-12-02 | page
+other | firecracker-microvm/firecracker | Apache-2.0 | microVM monitor; snapshot doc | 2026-12-02 | licence metadata
+other | djkoloski/rust_serialization_benchmark | none stated | serialisation benchmarks | 2026-12-02 | README
+open | www.libretro.com | none stated | libretro's project blog, www prefix | 2026-12-02 | post read
+
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
 open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
 
