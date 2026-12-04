@@ -478,7 +478,8 @@ Costs and gains are the author's inference unless a source is named.
 ### Which of the family's emulators the roadmap studies
 
 - **What:** add no study for the family; add a study of Eden's parts outside its HLE;
-  or treat oboromi and ruzu as Rust precedents within [`R1-67`][roadmap-studies] or [`R4-08`][roadmap].
+  or treat oboromi and ruzu as Rust precedents within [`R1-67`](../emulators/R1-67-rust-emulators.md)
+  or [`R4-08`][roadmap].
 - **Costs:** no study leaves the family's architecture known only from this note; an Eden study may read its GPU,
   shader recompiler, and [dynarmic][dynarmic], which are open, but not its HLE code, which is closed,
   and its handbook is thin; oboromi runs no games yet, and ruzu's port raises provenance questions.
@@ -537,8 +538,8 @@ a recompiler with native execution on Arm64 hosts, and the Switch before the Swi
 Add no emulator study for the family now,
 because the systems are not taken up and a study costs effort that the earlier systems need; if the owner takes them up,
 a study of Eden's GPU, shader recompiler, and dynarmic, the readable parts outside its closed HLE, is the one to add.
-Point [`R1-67`][roadmap-studies] and [`R4-08`][roadmap] at oboromi as a Rust precedent for a Switch 2 design,
-with ruzu recorded only as a provenance risk.
+Point [`R1-67`](../emulators/R1-67-rust-emulators.md) and [`R4-08`][roadmap] at oboromi as a Rust precedent
+for a Switch 2 design, with ruzu recorded only as a provenance risk.
 
 Take no hardware oracle for now; the owner decides in [`R6-01`][roadmap-synthesis]
 whether a modified console is acceptable, because the HLE facts whose sources state firmware analysis,
