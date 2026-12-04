@@ -98,6 +98,20 @@ closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_808x/gdr | MIT | GDR
 closed | dbalsom/martypc/main/crates/lib/marty_core/src/cpu_vx0/gdr | MIT | GDR; precaution | 2026-12-01 | listing
 closed | dbalsom/martypc/wiki/roms | none stated | ROM set page; precaution | 2026-12-01 | README link
 closed | martypc.net | not stated | web build; serves ROM and disk images; precaution | 2026-12-01 | README link
+
+# Flagged by the study R1-67 (2026-12-01); none was opened. Web builds, a dump database, and precautions in open trees.
+closed | lukeworks.tech/tetanes-web | not stated | TetaNES web build; bundled ROMs; precaution | 2026-12-01 | homepage
+closed | nescartdb.com | not stated | cartridge database built from dumps | 2026-12-01 | TetaNES README link
+closed | bootgod.dyndns.org | not stated | old NesCartDB host; precaution | 2026-12-01 | TetaNES README link
+closed | michelhe.github.io/rustboyadvance-ng | MIT build | web demo; may serve a BIOS | 2026-12-01 | homepage
+closed | michelhe/rustboyadvance-ng/master/core/src/bios | MIT | holds a BIOS-derived constant | 2026-12-01 | R1-67
+closed | lukexor/tetanes/main/tetanes/assets/roms | unknown | 18 homebrew ROMs, terms unknown | 2026-12-01 | listing
+closed | lukexor/tetanes/main/tetanes-core/test_roms/save_states/v3 | MIT/Apache-2.0 | ROM data? | 2026-12-01 | R1-67
+walled | dbalsom/martypc/main/crates/lib/marty_videocard_renderer/src/composite | none | third-party | 2026-12-01 | list
+walled | martypc.blogspot.com | none stated | MartyPC author's blog; microcode posts | 2026-12-01 | flagged
+closed | siliconprawn.org | none stated | die photos; ROM arrays readable; precaution | 2026-12-01 | 6845 file header
+closed | www.siliconprawn.org | none stated | the same, www prefix | 2026-12-01 | 6845 file header
+
 # Repositories and pages the five Rust emulators name; prose and metadata only were read.
 walled | kelpsyberry/emu-utils | none stated | dust's utility crate; no licence, no README | 2026-12-01 | metadata
 walled | kelpsyberry/arm-decoder | none stated | dust's build-time ARM decoder; no licence | 2026-12-01 | metadata
@@ -299,6 +313,18 @@ walled | shonumi/gbe-plus | GPL-2.0, or later not determined | emulator behind D
 walled | msinger/dmg-sim | CC-BY-SA-4.0 | code; licence not on the open list | 2026-11-19 | licence metadata
 closed | gbadev-org/tonc | CC-BY-NC-SA-4.0 | Tonc; licence bars commercial use | 2026-11-19 | licence file
 open | mgba-emu/gbatek | none | copy of all GBATEK, a reference, open like the single page | 2026-11-19 | metadata
+
+# Sources first cited by R2-04, the 2D video study (2026-12-02).
+open | snowflakepowered/librashader | MPL-2.0, or GPL-3.0 at user's choice | slang runtime in Rust | 2026-12-02 | README
+other | gfx-rs/wgpu | Apache-2.0 OR MIT (from memory) | Rust graphics API, no console code | 2026-12-02 | README
+walled | libretro/common-shaders | none detected | Cg shaders; licence per shader | 2026-12-02 | metadata
+other | rreverser/wasm-bindgen-rayon | Apache-2.0 | Rayon adapter for wasm threads | 2026-12-02 | README
+other | doc.rust-lang.org | MIT OR Apache-2.0 (from memory) | Rust std, Reference, rustc book | 2026-12-02 | pages
+closed | vitorvilela7/wide-snes | not read | widescreen game ROM patches; precaution | 2026-12-02 | bsnes-hd README
+closed | michelhe/rustboyadvance-ng/master/core/benches/roms/readme | MIT | names a BIOS download | 2026-12-02 | file
+walled | bisqwit.iki.fi | not read | author's site; TetaNES, Mesen NTSC filters cite its code | 2026-12-02 | not opened
+closed | mgba-emu/gbatek/gh-pages/ds | none | DSi chapters with key material; precaution | 2026-12-02 | R2-04 flag
+
 open | rust-console/gbatek-gbaonly | none | Markdown copy of GBATEK's GBA part, a reference | 2026-11-19 | metadata
 walled | gbdk-2020/gbdk-2020 | mix, one part unread | - | 2026-11-19 | licence file
 walled | devkitpro/libgba | Library GPL v2 with exceptions | or later not established | 2026-11-19 | licence file
@@ -3720,6 +3746,18 @@ other | inria.hal.science/hal-01100647 | HAL terms | CGO 2015 paper on interpret
 open | www.qemu.org/docs | none stated | documentation of walled QEMU; prose | 2026-12-02 | two pages
 walled | bochs.sourceforge.io/virtualization_without_hardware | none | paper; prints closed code | 2026-12-02 | PDF
 
+# Sources first cited by R2-02, the memory study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | rust-lang/miri | Apache-2.0 by metadata | Rust UB interpreter; README read | 2026-12-02 | metadata, README
+other | rust-lang/rust | Apache-2.0 by metadata | Rust compiler and std; not opened | 2026-12-02 | metadata
+walled | jabberwocky.ca | not stated | moa author's blog; prose only | 2026-12-02 | one post read
+
+# Sources first cited by R2-03, the timing study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | amanieu/corosensei | MIT OR Apache-2.0 | Rust stackful coroutine crate; README only | 2026-12-02 | README
+other | xudong-huang/generator-rs | MIT OR Apache-2.0 | Rust stackful generator crate; README only | 2026-12-02 | README
+other | webassembly/proposals | not stated in README | wasm proposal phase list | 2026-12-02 | README
+other | webassembly/stack-switching | not stated in README | wasm stack-switching proposal | 2026-12-02 | README
+other | blog.rust-lang.org | none stated | Rust project blog | 2026-12-02 | page
+
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 
@@ -3734,5 +3772,25 @@ other | www.w3.org/tr/webgpu | W3C permissive document licence | WebGPU specific
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
 open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
+
+# Sources first cited by R2-11, the media and storage formats study (2026-12-02).
+open | alcaro/flips | GPL-3.0-or-later | IPS and BPS patcher; README and COPYING only | 2026-12-02 | README, COPYING
+open | sir-walrus/flips | GPL-3.0-or-later | where alcaro/flips now redirects | 2026-12-02 | COPYING via redirect
+other | jmacd/xdelta | Apache-2.0 per xdelta3/LICENSE | VCDIFF delta tool | 2026-12-02 | README, licence
+other | www.rfc-editor.org | IETF Trust; code parts BSD | Internet standards documents | 2026-12-02 | RFC 8878 notice
+other | pkware.cachefly.net/webdocs | PKWARE notice | ZIP specification APPNOTE | 2026-12-02 | APPNOTE 1.4
+other | www.7-zip.org | LGPL-2.1+; BSD parts; unRAR term | archiver site | 2026-12-02 | license.txt
+other | hasenbanck/lzma-rust2 | Apache-2.0 | LZMA crate, port of XZ for Java; used by chd-rs | 2026-12-02 | README
+other | hasenbanck/sevenz-rust | Apache-2.0 | 7z crate, fork of dyz1990/sevenz-rust | 2026-12-02 | README
+other | paddor/zrip | MIT | pure Rust zstd codec used by chd-rs | 2026-12-02 | README
+other | facebook/zstd | BSD-3-Clause OR GPL-2.0 | Zstandard C library | 2026-12-02 | README
+other | muja/unrar.rs | MIT OR Apache-2.0; bundled UnRAR has own licence | RAR crate | 2026-12-02 | README
+other | rustsec.org | CC0-1.0 | Rust security advisory database | 2026-12-02 | advisory page
+open | exzap/zarchive | MIT-0; two SHA-256 files public domain | .wua format by Cemu's author | 2026-12-02 | README
+walled | powzix/ooz | none stated in README | Oodle-format decoder; origin unstated | 2026-12-02 | README
+walled | radgametools.com | notice only, Epic Games | Oodle and Bink maker; SDK on request | 2026-12-02 | Oodle page
+walled | www.radgametools.com | the same | www prefix | 2026-12-02 | Oodle page
+other | developer.mozilla.org | CC-BY-SA 2.5 or later | MDN web platform docs; prose | 2026-12-02 | licence page
+
 walled | rtissera/libchdr | BSD-3-Clause | based on old MAME code; its relicensing unchecked | 2026-11-20 | README
 other | signal.org/cla | none stated | Signal's contributor licence agreement | 2026-11-20 | page
