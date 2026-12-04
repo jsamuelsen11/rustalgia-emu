@@ -807,7 +807,6 @@ Project documents: the [research roadmap][roadmap]; [R0-02][r002]; [R0-05][r005-
 [adr6-every]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#in-every-tier
 [roadmap]: ../../roadmap/research.md
 [surveys]: ../../roadmap/research.md#system-family-surveys
-[studies]: ../../roadmap/research.md#emulator-studies
 [phase2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [phase3]: ../../roadmap/research.md#phase-3-host-platforms
 [phase5]: ../../roadmap/research.md#phase-5-hands-on-spikes
