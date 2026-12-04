@@ -451,7 +451,10 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   MESS 0.140, NO$GMB 2.5b, and VBA-M 1.8.0
   ([gbdev wiki, "Test ROMs"][gg8-tests]),
   and TASVideos' blargg table, last edited 2023-07-11, gives BGB 1.5.3, Gambatte,
-  and BizHawk 42 of 47 and Gearboy 0.5 38 ([TASVideos, "GBAccuracyTests"][tv-gbacc]).
+  and BizHawk 42 of 47 and Gearboy 0.5 38
+  ([TASVideos, "GBAccuracyTests"][tv-gbacc]);
+  the BizHawk tested is 1.1.0, of 2012
+  ([R1-64, "Tests and published results"](../emulators/R1-64-bizhawk.md#tests-and-published-results)).
 
 ### Register re-check
 

@@ -276,9 +276,12 @@ The NDS page also says DS firmware boot code is encrypted and
 that DraStic's free BIOS "lacks the code to boot to firmware".
 
 **Delta** runs melonDS through a core repository with no licence file, so closed.
-Its [README][delta] says Apple had earlier refused it, which led its author to create AltStore.
+Its [README][delta] says Apple "later changed their minds" about allowing it, which led its author to create AltStore
+([R1-65, "Corrections to the surveys"](../emulators/R1-65-delta.md#corrections-to-the-surveys)).
 It reached the App Store on 2024-04-17, and release 1.6 added iPadOS and Apple Silicon Macs
-([release notes][delta-rn]); EU users get it through AltStore PAL ([Get Delta][delta-get]).
+([release notes][delta-rn]);
+EU users get it through AltStore PAL ([Get Delta][delta-get]), which AltStore's site now offers in Japan and Brazil too
+([R1-65, "Distribution and build variants"](../emulators/R1-65-delta.md#distribution-and-build-variants)).
 Release 1.6 also moved to melonDS 0.9.5 and made BIOS files no longer required,
 so Delta now relies on melonDS's replacement (inference);
 a separate Delta Legacy app keeps the pre-1.6 core for old save states ([incompatible save states][delta-legacy]).
@@ -286,7 +289,8 @@ Release 1.7 opened online DS play through community Wi-Fi Connection servers to 
 the feature was for patrons.
 
 **Provenance** lists DeSmuME and melonDS for the DS among more than 60 bundled cores,
-and records each core's licence in the app and in a separate table ([README][provenance]); the table was not read.
+and records each core's licence in the app and in a separate file, LICENSES.md, of 148 rows ([README][provenance];
+[R1-66, "Corrections to approved notes"](../emulators/R1-66-provenance.md#corrections-to-approved-notes)).
 Its [BIOS requirements page][prov-bios] has no DS section, so DS runs on the cores' replacements (inference).
 Its README says the Play!
 core plays only with a JIT, on jailbroken devices or older OS versions, which App Store builds otherwise lack.
@@ -351,6 +355,8 @@ are among the most-rated DS-capable apps on the App Store
   NooDS and SkyEmu offer iOS builds outside the store (READMEs; no store listing found).
   Apple grants no JIT to App Store apps, so DS emulation there runs interpreters
   (inference; the entitlement rule is from memory, and the Provenance README notes an exception on older OS versions).
+  Delta's commit titles show its recompiler hidden and disabled outside beta builds since February 2023
+  ([R1-65, "Processor execution"](../emulators/R1-65-delta.md#processor-execution)).
 - **Web:** SkyEmu, dust, and EmulatorJS.
 - **Consoles:** NooDS on Switch, Wii U, and Vita; RetroArch's Switch cores; Nintendo's Wii U Virtual Console.
 
