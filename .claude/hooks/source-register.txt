@@ -3780,6 +3780,11 @@ other | djkoloski/rust_serialization_benchmark | none stated | serialisation ben
 open | www.libretro.com | none stated | libretro's project blog, www prefix | 2026-12-02 | post read
 
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
+
+# Sources first cited by R2-07, the sync and latency study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | wayland.app | MIT texts of wayland-protocols | renders protocol XML | 2026-12-02 | 4 pages
+open | learn.microsoft.com/en-us/windows-hardware/drivers/audio | Microsoft terms | maker docs | 2026-12-02 | page
+
 open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
 
 # Sources first cited by R2-11, the media and storage formats study (2026-12-02).
