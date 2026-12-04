@@ -194,10 +194,10 @@ Done when all are done.
 Each depends on R1-90.
 
 - [x] **R2-01** CPU execution: interpreters, cached interpreters, and dynamic recompilation.
-- [ ] **R2-02** Memory: buses, address maps, and fast memory access.
-- [ ] **R2-03** Timing and scheduling.
-- [ ] **R2-04** Video: tile and sprite hardware, and software rendering.
-- [ ] **R2-05** Video: 3D hardware, GPU-backed rendering, and shader compilation.
+- [x] **R2-02** Memory: buses, address maps, and fast memory access.
+- [x] **R2-03** Timing and scheduling.
+- [x] **R2-04** Video: tile and sprite hardware, and software rendering.
+- [x] **R2-05** Video: 3D hardware, GPU-backed rendering, and shader compilation.
 - [ ] **R2-06** Audio: synthesis and resampling.
 - [ ] **R2-07** Sync: frame pacing, audio and video sync, and latency.
 - [x] **R2-08** Save states, determinism, rewind, and run-ahead.
@@ -205,7 +205,7 @@ Each depends on R1-90.
       Depends on R2-08.
 - [ ] **R2-10** The boundary between core and frontend.
       Depends on R1-63.
-- [ ] **R2-11** Media and storage formats.
+- [x] **R2-11** Media and storage formats.
       Depends on R0-02.
 - [ ] **R2-12** Firmware: boot ROMs, replacements, and emulating a console's operating system.
       Depends on R0-02, R0-06.
