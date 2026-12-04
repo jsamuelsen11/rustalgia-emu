@@ -3759,6 +3759,36 @@ other | webassembly/stack-switching | not stated in README | wasm stack-switchin
 other | blog.rust-lang.org | none stated | Rust project blog | 2026-12-02 | page
 
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
+
+# Sources first cited by R2-06, the audio study (2026-12-02), and chip ROM tables inside open sound cores, closed
+# as precautions (instrument patches and interpolation tables read from chip ROMs). doc.rust-lang.org: see R2-04.
+open | aaronsgiles/ymfm | BSD-3-Clause | MAME's Yamaha FM cores; OPLL patches unchecked | 2026-12-02 | LICENSE, README
+closed | digital-sound-antiques/emu2413 | MIT | YM2413, VRC7 ROM patches; precaution | 2026-12-02 | README, LICENSE
+closed | jsgroth/jgenesis/master/backend/ym-opll/src | GPL-3.0 | OPLL ROM patches; precaution | 2026-12-02 | README
+closed | ares-emulator/ares/master/ares/component/audio/ym2413/constants | ISC | OPLL patches | 2026-12-02 | listing
+closed | ares-emulator/ares/master/ares/component/audio/ym2612/constants | ISC | precaution | 2026-12-02 | listing
+closed | jsgroth/jgenesis/master/backend/snes-core/src/apu/dsp/tables | GPL-3.0 | S-DSP table | 2026-12-02 | listing
+closed | nesdev-org/mesence/master/core/snes/dsp/dspinterpolation | GPL-3.0+ | S-DSP table | 2026-12-02 | listing
+closed | sourmesen/mesen2/master/core/snes/dsp/dspinterpolation | GPL-3.0+ | S-DSP table | 2026-12-02 | listing
+closed | pcsx2/pcsx2/master/pcsx2/spu2/interpolate_table | GPL-3.0 | SPU2 table; precaution | 2026-12-02 | include line
+other | ccrma.stanford.edu/~jos | (c) J. O. Smith III | DSP text pages; jgenesis cites | 2026-12-02 | footer
+other | yehar.com | paper: distribute and use freely | Niemitalo DSP papers; jgenesis cites | 2026-12-02 | deip.pdf p1
+other | libsndfile.github.io/libsamplerate | BSD-2-Clause | docs of a resampling library | 2026-12-02 | license page
+other | henquist/rubato | MIT OR Apache-2.0 | Rust resampling crate | 2026-12-02 | crates.io metadata
+other | rustaudio/cpal | Apache-2.0 | Rust audio I/O crate; ASIO SDK fetched at build | 2026-12-02 | LICENSE, README
+other | rustaudio/dasp | MIT OR Apache-2.0 | Rust audio DSP crates; last release 2020 | 2026-12-02 | crates.io metadata
+other | mgeier/rtrb | MIT OR Apache-2.0 | wait-free SPSC ring buffer crate | 2026-12-02 | crates.io README
+other | agerasev/ringbuf | MIT OR Apache-2.0 | lock-free SPSC ring buffer crate | 2026-12-02 | crates.io README
+other | windfisch/rust-assert-no-alloc | BSD-1-Clause | allocation guard crate | 2026-12-02 | crates.io
+other | calebzulawski/multiversion | MIT OR Apache-2.0 | multiversioning crate | 2026-12-02 | crates.io metadata
+other | wiki.libsdl.org | CC BY 4.0 | SDL documentation wiki | 2026-12-02 | page footer
+other | docs.pipewire.org | none stated on page; project MIT (from memory) | PipeWire docs | 2026-12-02 | page
+other | www.w3.org/tr/webaudio | W3C document licence, not read | Web Audio API specification | 2026-12-02 | page
+other | www.steinberg.net | not read | ASIO SDK maker; /asiosdk redirects to an SDK zip | 2026-12-02 | redirect only
+other | www.rossbencina.com | none stated | audio programmer's blog, a lead; real-time rules | 2026-12-02 | article page
+open | junkerhq.net/mdfourier | GPL-2.0-or-later | audio comparison tool | 2026-12-02 | manual appendix R
+walled | artemiourbina/mdfourier | no licence file; manual: GPL-2.0+ | MDFourier source | 2026-12-02 | licence API
+
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 
 # Sources first cited by R2-05, the 3D video study (2026-12-02). gfx-rs/wgpu is registered by R2-04.
