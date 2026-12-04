@@ -123,7 +123,7 @@ Status and licence, with the tier checked against [the register][register]:
 | NintendulatorNRS | none found; closed | build of 2026-11-06 | — |
 | [BizHawk][bizhawk] | MIT own code, mixed repository; walled | active; 2.11.1, 2026-05-01 | 2,826 |
 | [ares][ares] | ISC; open | active; v148, 2026-05-30 | 1,868 |
-| [TetaNES][tetanes] | MIT or Apache-2.0; open | active; 0.18.0, 2026-11-20 | 277 |
+| [TetaNES][tetanes] | MIT or Apache-2.0; open | active; 1.0.0, 2026-11-24 | 277 |
 | [BeesNES][beesnes] | MIT; open | active; no releases | 116 |
 | [TriCNES][tricnes] | MIT; open | 1.0.1, 2025-04-01 | 575 |
 | [RustyNES][rustynes] | GPL-3.0-or-later, derived code; walled | 3.7.1, 2026-11-16 | 10 |
@@ -142,7 +142,7 @@ Techniques and hosts, as each project states them:
 | Nintendulator | hardware quirks; mappers as DLLs | Windows |
 | BizHawk NesHawk | accuracy-focused C# core | Windows, Linux |
 | ares | "trade speed for code clarity" | Windows, macOS, Linux, BSD |
-| TetaNES | NTSC, PAL, Dendy; 30-odd mappers | Windows, macOS, Linux, web |
+| TetaNES | NTSC, PAL, Dendy; 50 boards | Windows, macOS, Linux, web |
 | BeesNES | sub-cycle CPU and APU | Windows ([NESdev][nes-emus]); macOS (lead) |
 | TriCNES | NTSC only; no audio | Windows (.NET) |
 | RustyNES | master clock, PPU per half CPU cycle | desktop, web, Android, iOS, libretro |
@@ -241,6 +241,8 @@ Its official binaries are for Windows and macOS only
 A Rust emulator on wgpu that "is a fairly accurate emulator that can play most NES titles",
 with a separate core crate and a libretro core "not yet in RetroArch's Online Updater";
 its mappers cover about 98.2 % of NesCartDB's games by its own table ([TetaNES README][tetanes]).
+Its code has four crates, a board table of 50 rows, no FDS support, and a game database built from dumps,
+which is closed; release 1.0.0 came on 2026-11-24 ([R1-67, "TetaNES"](../emulators/R1-67-rust-emulators.md#tetanes)).
 
 **BeesNES and TriCNES.**
 BeesNES aims to be "sub-cycle–accurate", says "Hacks are to be avoided", and models NTSC, PAL, Dendy, PAL-M,
@@ -458,7 +460,9 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
   [libretro FCEUmm][lr-fceumm]; [libretro RustyNES][lr-rustynes]; [NES.emu][play-nesemu]),
   and the NES MiSTer core needs "the official,
   unpatched FDS BIOS" ([NES_MiSTer][nes-mister]). puNES has an option to fast-forward the BIOS, so it runs one
-  (inference from [puNES v0.108][punes-108]); the prose read for ares, Nintendulator, and TetaNES does not say.
+  (inference from [puNES v0.108][punes-108]);
+  the prose read for ares and Nintendulator does not say,
+  and TetaNES has no FDS support ([R1-67](../emulators/R1-67-rust-emulators.md#hindsight-and-gaps-3)).
   No emulator read ships a replacement or emulates the BIOS at a high level.
 - FreeDiskSysROM, LGPL-3.0, sets out to be a replacement "that can be freely redistributed",
   and says emulators "historically require a dump" (README, `github.com/jamesathey/FreeDiskSysROM`).
