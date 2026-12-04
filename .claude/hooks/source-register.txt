@@ -3751,6 +3751,13 @@ other | rust-lang/miri | Apache-2.0 by metadata | Rust UB interpreter; README re
 other | rust-lang/rust | Apache-2.0 by metadata | Rust compiler and std; not opened | 2026-12-02 | metadata
 walled | jabberwocky.ca | not stated | moa author's blog; prose only | 2026-12-02 | one post read
 
+# Sources first cited by R2-03, the timing study (2026-12-02). doc.rust-lang.org is registered by R2-04.
+other | amanieu/corosensei | MIT OR Apache-2.0 | Rust stackful coroutine crate; README only | 2026-12-02 | README
+other | xudong-huang/generator-rs | MIT OR Apache-2.0 | Rust stackful generator crate; README only | 2026-12-02 | README
+other | webassembly/proposals | not stated in README | wasm proposal phase list | 2026-12-02 | README
+other | webassembly/stack-switching | not stated in README | wasm stack-switching proposal | 2026-12-02 | README
+other | blog.rust-lang.org | none stated | Rust project blog | 2026-12-02 | page
+
 other | embarkstudios.github.io | MIT OR Apache-2.0 | cargo-deny and cargo-about books | 2026-11-20 | crates.io
 other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
