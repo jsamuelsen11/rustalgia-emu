@@ -957,6 +957,10 @@ open | jarrodnorwell.com | none stated | Folium developer's site; script-rendere
 walled | manic-emu/manicemu | AGPL-3.0 | iOS multi-system app; some cores binary | 2026-11-25 | metadata, README
 open | archive.fosdem.org | none stated on the slides | conference slides; Panda3DS author's talk | 2026-11-25 | one PDF
 
+# Sources first named by R2-12, the firmware study (2026-12-02); neither was opened.
+closed | drive.google.com/file/d/1dl6xgoxc892r43rzkijki6nikyiipzon | - | BIOS file linked by NooDS | 2026-12-02 | README
+closed | codeberg.org/issotm/gb-bootroms | not read | boot ROM disassemblies, by Pan Docs' link | 2026-12-02 | Pan Docs
+
 open | azahar-emu/compatibility-list | none | play reports rated 0 to 5; oracle: players | 2026-11-25 | README
 open | pablomk7/3ds_input_lag_checker | CC0-1.0 by README | input-lag test; oracle: the user | 2026-11-25 | README
 # Closed: emulators with no licence, Mikage now published without one; replacement system data; dumping tools and

@@ -207,7 +207,7 @@ Each depends on R1-90.
       Depends on R1-63.
 - [x] **R2-11** Media and storage formats.
       Depends on R0-02.
-- [ ] **R2-12** Firmware: boot ROMs, replacements, and emulating a console's operating system.
+- [x] **R2-12** Firmware: boot ROMs, replacements, and emulating a console's operating system.
       Depends on R0-02, R0-06.
 - [ ] **R2-13** Input and peripherals.
 - [ ] **R2-14** Debugging, tracing, cheats, and achievements.
