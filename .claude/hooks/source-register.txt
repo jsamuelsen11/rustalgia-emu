@@ -997,6 +997,21 @@ open | switchbrew.org | none stated | origin not stated; no rule on leaks; cover
 open | gc-forever.com/wiki | none stated | origin not stated; no policy pages | 2026-11-19 | Main page
 open | hitmen.c02.at/files/yagcd | none stated | author: from games, patents, public papers | 2026-11-19 | 1.4, 19, 20
 open | wiki.dolphin-emu.org | CC BY-SA 3.0 | wiki of an open-tier emulator | 2026-11-19 | page footer, rights setting
+
+# Sources first cited by R2-15, the accuracy verification study (2026-12-03). gameboy-doctor: see R2-14.
+other | rust-fuzz.github.io | none stated | Rust Fuzz Book: cargo-fuzz and afl.rs guide | 2026-12-02 | two pages
+other | insta.rs | none stated | docs of insta, a Rust snapshot-testing crate | 2026-12-02 | docs overview
+open | tasd.io | BSD-style documentation licence | TASD replay-dump spec, 2025 | 2026-12-02 | copyright notice
+closed | gbdev/database | GPL-3.0; entries vary | Homebrew Hub; hosts ROMs, some scraped | 2026-12-02 | README
+open | simonlarsen/tobutobugirl | MIT code; CC BY 4.0 assets | GB homebrew game | 2026-12-02 | README
+open | pinobatch/libbet | zlib | GB homebrew game | 2026-12-02 | README
+open | pinobatch/thwaite-nes | GPL-3.0-or-later; some files zlib-like | NES homebrew game | 2026-12-02 | README
+walled | novasquirrel/novathesquirrel | GPL-3.0+; assets CC BY-NC-SA 4.0 | bars AI-assisted use | 2026-12-02 | README
+open | staacks/gbinterceptor | GPL-3.0 code, CC-BY-4.0 design, by README | Game Boy bus capture | 2026-12-02 | README
+other | sigrok.org | wiki CC-BY-SA-3.0; software GPL-3.0-or-later | logic analyser suite | 2026-12-02 | main page
+closed | wiki.dolphin-emu.org/index.php?title=super_mario_sunshine | CC BY-SA 3.0 | Gecko codes | 2026-12-02 | capture
+closed | wiki.dolphin-emu.org/wiki/super_mario_sunshin | CC BY-SA 3.0 | same page, short form | 2026-12-02 | capture
+
 open | dolphin-emu.org | notice, no grant (blog) | open-tier emulator's site; refuses scripts | 2026-11-20 | capture
 open | wiki.cemu.info | none stated | Cemu user wiki | 2026-11-19 | About page
 open | reswitched/swipc | ISC | interface definitions; origin not stated; archived | 2026-11-19 | README, licence file
