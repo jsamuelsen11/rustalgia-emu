@@ -119,7 +119,7 @@ other | kelpsyberry/imgui-wgpu | none stated | GUI binding dust's desktop needs;
 other | kelpsyberry/imgui-rs | Apache-2.0 | fork of imgui-rs/imgui-rs; GUI binding; unopened | 2026-12-01 | metadata
 open | loganmc10.itch.io/gopher64 | none stated | walled emulator's store page; comments are leads | 2026-12-01 | page
 walled | dbalsom/arduinox86 | unclear from metadata | 8088 harness; MartyPC's oracle; prose read | 2026-12-01 | README
-other | gschup/ggrs | not read | rollback netcode library named by gopher64; unopened | 2026-12-01 | release note
+other | gschup/ggrs | MIT OR Apache-2.0 | Rust rollback library; code, docs read | 2026-12-03 | README, Cargo.toml
 
 open | liji32/sameboy | Expat | iOS and HexFiend folders under other terms; boot ROMs closed | 2026-11-22 | licence file
 

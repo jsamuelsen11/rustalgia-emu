@@ -201,7 +201,7 @@ Each depends on R1-90.
 - [x] **R2-06** Audio: synthesis and resampling.
 - [x] **R2-07** Sync: frame pacing, audio and video sync, and latency.
 - [x] **R2-08** Save states, determinism, rewind, and run-ahead.
-- [ ] **R2-09** Netplay and local multiplayer links.
+- [x] **R2-09** Netplay and local multiplayer links.
       Depends on R2-08.
 - [x] **R2-10** The boundary between core and frontend.
       Depends on R1-63.
