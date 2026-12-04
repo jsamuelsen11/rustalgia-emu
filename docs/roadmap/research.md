@@ -205,7 +205,7 @@ Each depends on R1-90.
       Depends on R2-08.
 - [ ] **R2-10** The boundary between core and frontend.
       Depends on R1-63.
-- [ ] **R2-11** Media and storage formats.
+- [x] **R2-11** Media and storage formats.
       Depends on R0-02.
 - [ ] **R2-12** Firmware: boot ROMs, replacements, and emulating a console's operating system.
       Depends on R0-02, R0-06.

@@ -3725,5 +3725,25 @@ other | www.libsdl.org | zlib | SDL library's licence page | 2026-11-20 | page
 other | zlib.net | zlib | zlib library's licence page | 2026-11-20 | page
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
 open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
+
+# Sources first cited by R2-11, the media and storage formats study (2026-12-02).
+open | alcaro/flips | GPL-3.0-or-later | IPS and BPS patcher; README and COPYING only | 2026-12-02 | README, COPYING
+open | sir-walrus/flips | GPL-3.0-or-later | where alcaro/flips now redirects | 2026-12-02 | COPYING via redirect
+other | jmacd/xdelta | Apache-2.0 per xdelta3/LICENSE | VCDIFF delta tool | 2026-12-02 | README, licence
+other | www.rfc-editor.org | IETF Trust; code parts BSD | Internet standards documents | 2026-12-02 | RFC 8878 notice
+other | pkware.cachefly.net/webdocs | PKWARE notice | ZIP specification APPNOTE | 2026-12-02 | APPNOTE 1.4
+other | www.7-zip.org | LGPL-2.1+; BSD parts; unRAR term | archiver site | 2026-12-02 | license.txt
+other | hasenbanck/lzma-rust2 | Apache-2.0 | LZMA crate, port of XZ for Java; used by chd-rs | 2026-12-02 | README
+other | hasenbanck/sevenz-rust | Apache-2.0 | 7z crate, fork of dyz1990/sevenz-rust | 2026-12-02 | README
+other | paddor/zrip | MIT | pure Rust zstd codec used by chd-rs | 2026-12-02 | README
+other | facebook/zstd | BSD-3-Clause OR GPL-2.0 | Zstandard C library | 2026-12-02 | README
+other | muja/unrar.rs | MIT OR Apache-2.0; bundled UnRAR has own licence | RAR crate | 2026-12-02 | README
+other | rustsec.org | CC0-1.0 | Rust security advisory database | 2026-12-02 | advisory page
+open | exzap/zarchive | MIT-0; two SHA-256 files public domain | .wua format by Cemu's author | 2026-12-02 | README
+walled | powzix/ooz | none stated in README | Oodle-format decoder; origin unstated | 2026-12-02 | README
+walled | radgametools.com | notice only, Epic Games | Oodle and Bink maker; SDK on request | 2026-12-02 | Oodle page
+walled | www.radgametools.com | the same | www prefix | 2026-12-02 | Oodle page
+other | developer.mozilla.org | CC-BY-SA 2.5 or later | MDN web platform docs; prose | 2026-12-02 | licence page
+
 walled | rtissera/libchdr | BSD-3-Clause | based on old MAME code; its relicensing unchecked | 2026-11-20 | README
 other | signal.org/cla | none stated | Signal's contributor licence agreement | 2026-11-20 | page
