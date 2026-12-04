@@ -313,6 +313,18 @@ walled | shonumi/gbe-plus | GPL-2.0, or later not determined | emulator behind D
 walled | msinger/dmg-sim | CC-BY-SA-4.0 | code; licence not on the open list | 2026-11-19 | licence metadata
 closed | gbadev-org/tonc | CC-BY-NC-SA-4.0 | Tonc; licence bars commercial use | 2026-11-19 | licence file
 open | mgba-emu/gbatek | none | copy of all GBATEK, a reference, open like the single page | 2026-11-19 | metadata
+
+# Sources first cited by R2-04, the 2D video study (2026-12-02).
+open | snowflakepowered/librashader | MPL-2.0, or GPL-3.0 at user's choice | slang runtime in Rust | 2026-12-02 | README
+other | gfx-rs/wgpu | Apache-2.0 OR MIT (from memory) | Rust graphics API, no console code | 2026-12-02 | README
+walled | libretro/common-shaders | none detected | Cg shaders; licence per shader | 2026-12-02 | metadata
+other | rreverser/wasm-bindgen-rayon | Apache-2.0 | Rayon adapter for wasm threads | 2026-12-02 | README
+other | doc.rust-lang.org | MIT OR Apache-2.0 (from memory) | Rust std, Reference, rustc book | 2026-12-02 | pages
+closed | vitorvilela7/wide-snes | not read | widescreen game ROM patches; precaution | 2026-12-02 | bsnes-hd README
+closed | michelhe/rustboyadvance-ng/master/core/benches/roms/readme | MIT | names a BIOS download | 2026-12-02 | file
+walled | bisqwit.iki.fi | not read | author's site; TetaNES, Mesen NTSC filters cite its code | 2026-12-02 | not opened
+closed | mgba-emu/gbatek/gh-pages/ds | none | DSi chapters with key material; precaution | 2026-12-02 | R2-04 flag
+
 open | rust-console/gbatek-gbaonly | none | Markdown copy of GBATEK's GBA part, a reference | 2026-11-19 | metadata
 walled | gbdk-2020/gbdk-2020 | mix, one part unread | - | 2026-11-19 | licence file
 walled | devkitpro/libgba | Library GPL v2 with exceptions | or later not established | 2026-11-19 | licence file
