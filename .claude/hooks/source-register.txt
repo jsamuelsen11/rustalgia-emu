@@ -3729,6 +3729,23 @@ other | play.google.com/store | none stated | Google Play listings | 2026-11-20 
 other | developer.android.com | none read | Android developer documentation | 2026-11-20 | page
 other | f-droid.org | none stated on the pages | free-software app store; policy and package pages | 2026-11-20 | footer
 other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 | page
+
+# Sources first cited by R2-10, the core and frontend study (2026-12-02). doc.rust-lang.org: see R2-04.
+open | docs.retroachievements.org | GPL-3.0 (footer) | achievements docs; hash pages unread | 2026-12-02 | page footer
+open | retroachievements/rcheevos | MIT | achievements library; README and licence only | 2026-12-02 | LICENSE, README
+closed | retroachievements/rcheevos/develop/src/rhash/hash_encrypted | MIT | key handling | 2026-12-02 | R1-63
+closed | retroachievements/rcheevos/develop/src/rhash/aes | MIT | AES; precaution | 2026-12-02 | R1-63
+other | sourceware.org/gdb | GFDL-1.3+ | GDB manual; remote protocol prose | 2026-12-02 | page notice
+other | mozilla/uniffi-rs | MPL-2.0 | Rust bindings generator; not a console source | 2026-12-02 | licence API, README
+other | mozilla.github.io/uniffi-rs | MPL-2.0, as its repository | UniFFI user guide | 2026-12-02 | three pages
+other | mozilla/cbindgen | MPL-2.0 | C header generator for Rust | 2026-12-02 | licence API, README
+other | chinedufn/swift-bridge | Apache-2.0/MIT | Rust and Swift bindings | 2026-12-02 | licence API, crates.io
+other | fzyzcjy/flutter_rust_bridge | MIT | Rust and Dart bindings generator | 2026-12-02 | licence API, README
+other | jni-rs/jni-rs | MIT OR Apache-2.0 | Rust JNI bindings | 2026-12-02 | README, crates.io
+other | wasm-bindgen/wasm-bindgen | MIT OR Apache-2.0 | Rust and JS bindings | 2026-12-02 | licence API, crates.io
+other | wasm-bindgen.github.io/wasm-bindgen | MIT OR Apache-2.0, as its repo | wasm-bindgen guide | 2026-12-02 | page
+other | www.swift.org/documentation | none read | Swift language documentation | 2026-12-02 | page
+
 open | provenance-emu.com | none stated | website of a walled project; prose only, no code | 2026-11-20 | page
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
 other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-11-20 | page

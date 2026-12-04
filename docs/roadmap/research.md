@@ -203,7 +203,7 @@ Each depends on R1-90.
 - [x] **R2-08** Save states, determinism, rewind, and run-ahead.
 - [ ] **R2-09** Netplay and local multiplayer links.
       Depends on R2-08.
-- [ ] **R2-10** The boundary between core and frontend.
+- [x] **R2-10** The boundary between core and frontend.
       Depends on R1-63.
 - [x] **R2-11** Media and storage formats.
       Depends on R0-02.
