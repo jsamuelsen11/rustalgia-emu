@@ -105,12 +105,13 @@ This note is not legal advice.
 | no$gba | not stated | software | yes, since 2015 | built-in BIOS clone, or dumps; DSi needs dumps | Windows, DOS |
 | NooDS | not stated | software with upscaling | not stated | built-in HLE BIOS, or dumps | desktop, mobile, consoles |
 | SkyEmu | not stated | not stated | not stated | bundled replacement, or dumps | desktop, mobile, web |
-| dust | not stated | not stated | not stated | not stated | desktop, web |
+| dust | interpreter | software; wgpu | no | built-in HLE BIOS and firmware, or dumps | desktop, web |
 | DualSOUP | aims at cycle accuracy | not stated | planned | GBA mode: dumps; DS: not stated | desktop, from source |
 
 - Sources: each project's prose, given per emulator below.
   "Desktop" means Windows, macOS, and Linux at least.
-  "Not stated" means the prose read says nothing on it.
+  "Not stated" means the prose read says nothing on it. dust's row comes from its code, read in
+  [R1-67, "Corrections to the family surveys"](../emulators/R1-67-rust-emulators.md#corrections-to-the-family-surveys).
 
 ### Dedicated emulators
 
@@ -217,7 +218,10 @@ with builds for Windows, Linux, and macOS, a web version, a memory and disassemb
 and a GDB server ([README][dust]).
 It credits [GBATEK][gt-3d], Arisotura's research, StrikerX3's 3D research, and arm7wrestler,
 which is closed ([register][register]).
-It states no firmware policy, renderer list, or test results, and its last push was in February 2026.
+Its README states no firmware policy, renderer list, or test results, and its last push was in February 2026.
+Its code has an interpreter only, software and wgpu renderers, a built-in BIOS and firmware for direct boot,
+and no tests; it needs a nightly compiler, and the last commit on its main branch is of 2025-12-17
+([R1-67, "dust"](../emulators/R1-67-rust-emulators.md#dust)).
 
 **DualSOUP.**
 Jakly, the author of polyrastertest,
