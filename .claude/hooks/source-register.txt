@@ -3026,6 +3026,16 @@ walled | www.consolemods.org/wiki | not determined | same wiki, www prefix | 202
 walled | siliconpr0n.org | not determined | decap image archive | 2026-11-19 | refused access
 walled | www.siliconpr0n.org | not determined | same archive, www prefix | 2026-11-19 | refused access
 open | libretro/libretro-database | CC BY-SA 4.0 | hash catalogues; one way into GPLv3 | 2026-11-21 | README, LICENSE
+
+# Sources first cited by R2-14, the debugging and tools study (2026-12-02); rcheevos, its docs, the GDB manual and
+# doc.rust-lang.org are registered by R2-10 and R2-04. The PPSSPP file below says it derives from DuckStation.
+walled | retroachievements.org | not read | service site; bot challenge refused the fetch | 2026-12-02 | -
+walled | raisinware/rcheevos-sys | MIT per crates.io | Rust bindings; repository 404 | 2026-12-02 | crates.io
+walled | hrydgard/ppsspp/master/core/retroachievements | GPL or CC BY-NC-ND | from DuckStation | 2026-12-02 | header
+open | robert/gameboy-doctor | MIT | trace-compare tool; logs from its author's emulator | 2026-12-02 | licence, README
+closed | libretro/libretro-database/master/cht | CC BY-SA 4.0 | cheat tables; precaution | 2026-12-02 | from memory
+open | www.qmtpro.com/~nes | none stated | the same site, www prefix | 2026-12-02 | nestest page
+
 walled | mister-devel/ | per core | FPGA cores; licences and methods not surveyed | 2026-11-19 | documentation home
 
 # Sources first cited by R1-27, the home computers survey (2026-11-27).
