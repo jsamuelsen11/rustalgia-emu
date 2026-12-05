@@ -3805,6 +3805,16 @@ other | developer.android.com | none read | Android developer documentation | 20
 other | f-droid.org | none stated on the pages | free-software app store; policy and package pages | 2026-11-20 | footer
 other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 | page
 
+# Sources first cited by R3-03, the iOS distribution study (2026-12-04).
+other | signal.org/blog | none stated | Signal's blog; licence announcements | 2026-12-04 | page
+other | invent.kde.org/network/kdeconnect-ios | GPL-3.0 | KDE Connect for iOS; no console code | 2026-12-04 | License.md
+other | mobile-shell/mosh | GPL-3.0 | remote shell; COPYING.iOS store statement | 2026-12-04 | licence metadata
+other | lwn.net | none stated | Linux news site; press, secondary | 2026-12-04 | page
+other | developer.altstore.io | none stated | AltStore's developer documentation; prose | 2026-12-04 | page
+other | sidestore/sidestore | AGPL-3.0 per README | iOS sideloading store; no console code | 2026-12-04 | README
+other | www.gov.uk/guidance | none read | UK government guidance; CMA mobile platforms page | 2026-12-04 | page
+other | jftc.go.jp | none read | Japan Fair Trade Commission; fetch refused by host | 2026-12-04 | search result
+
 # Sources first cited by R2-10, the core and frontend study (2026-12-02). doc.rust-lang.org: see R2-04.
 open | docs.retroachievements.org | GPL-3.0 (footer) | achievements docs; hash pages unread | 2026-12-02 | page footer
 open | retroachievements/rcheevos | MIT | achievements library; README and licence only | 2026-12-02 | LICENSE, README
