@@ -316,7 +316,7 @@ open | mgba-emu/gbatek | none | copy of all GBATEK, a reference, open like the s
 
 # Sources first cited by R2-04, the 2D video study (2026-12-02).
 open | snowflakepowered/librashader | MPL-2.0, or GPL-3.0 at user's choice | slang runtime in Rust | 2026-12-02 | README
-other | gfx-rs/wgpu | Apache-2.0 OR MIT (from memory) | Rust graphics API, no console code | 2026-12-02 | README
+other | gfx-rs/wgpu | MIT OR Apache-2.0 | Rust graphics API, no console code | 2026-12-04 | crates.io
 walled | libretro/common-shaders | none detected | Cg shaders; licence per shader | 2026-12-02 | metadata
 other | rreverser/wasm-bindgen-rayon | Apache-2.0 | Rayon adapter for wasm threads | 2026-12-02 | README
 other | doc.rust-lang.org | MIT OR Apache-2.0 (from memory) | Rust std, Reference, rustc book | 2026-12-02 | pages
@@ -3805,6 +3805,16 @@ other | developer.android.com | none read | Android developer documentation | 20
 other | f-droid.org | none stated on the pages | free-software app store; policy and package pages | 2026-11-20 | footer
 other | altstore.io | none stated | app marketplace's site; prose | 2026-11-20 | page
 
+# Sources first cited by R3-03, the iOS distribution study (2026-12-04).
+other | signal.org/blog | none stated | Signal's blog; licence announcements | 2026-12-04 | page
+other | invent.kde.org/network/kdeconnect-ios | GPL-3.0 | KDE Connect for iOS; no console code | 2026-12-04 | License.md
+other | mobile-shell/mosh | GPL-3.0 | remote shell; COPYING.iOS store statement | 2026-12-04 | licence metadata
+other | lwn.net | none stated | Linux news site; press, secondary | 2026-12-04 | page
+other | developer.altstore.io | none stated | AltStore's developer documentation; prose | 2026-12-04 | page
+other | sidestore/sidestore | AGPL-3.0 per README | iOS sideloading store; no console code | 2026-12-04 | README
+other | www.gov.uk/guidance | none read | UK government guidance; CMA mobile platforms page | 2026-12-04 | page
+other | jftc.go.jp | none read | Japan Fair Trade Commission; fetch refused by host | 2026-12-04 | search result
+
 # Sources first cited by R2-10, the core and frontend study (2026-12-02). doc.rust-lang.org: see R2-04.
 open | docs.retroachievements.org | GPL-3.0 (footer) | achievements docs; hash pages unread | 2026-12-02 | page footer
 open | retroachievements/rcheevos | MIT | achievements library; README and licence only | 2026-12-02 | LICENSE, README
@@ -3948,6 +3958,23 @@ other | ash-rs/ash | MIT OR Apache-2.0 | Vulkan bindings for Rust | 2026-12-02 |
 other | vulkano-rs/vulkano | MIT OR Apache-2.0 | safe Vulkan wrapper for Rust | 2026-12-02 | README, crates.io
 other | gfx-rs/metal-rs | MIT OR Apache-2.0 | Metal bindings; deprecated for objc2-metal | 2026-12-02 | README
 other | khronosgroup/moltenvk | Apache-2.0 | Vulkan on Metal; user guide read | 2026-12-02 | LICENSE, user guide
+
+# Sources first cited by R3-05, the Android graphics study (2026-12-04). The driver collection is closed: it
+# redistributes Qualcomm driver binaries taken from devices, with no licence.
+other | source.android.com | content licence in footer | AOSP docs and CDDs, maker | 2026-12-04 | Vulkan page, CDDs
+other | android-developers.googleblog.com | none read | Google's Android Developers Blog | 2026-12-04 | two posts
+other | khronosgroup/vulkan-profiles | Apache-2.0, CC-BY-4.0 | Vulkan profile files and tools | 2026-12-04 | LICENSE.md
+other | google/angle | BSD-style, header read | OpenGL ES on Vulkan; Android's GL driver | 2026-12-04 | LICENSE, README
+other | bylaws/libadrenotools | BSD-2-Clause | Adreno driver loader for Android apps | 2026-12-04 | LICENSE, README
+closed | k11mch1/adrenotoolsdrivers | none | redistributes Qualcomm driver blobs from devices | 2026-12-04 | README
+other | pci-ids.ucw.cz | none read | PCI vendor ID database | 2026-12-04 | two vendor pages
+other | bevy.org | none read | Bevy engine site; release notes as prose | 2026-12-04 | news pages
+other | firebase.google.com/docs/test-lab | Google site terms | Test Lab docs, maker | 2026-12-04 | game loop, quotas
+other | docs.aws.amazon.com/devicefarm | AWS site terms | Device Farm guide and API, maker | 2026-12-04 | device pages
+other | aws.amazon.com/device-farm | AWS site terms | AWS Device Farm product and pricing | 2026-12-04 | pricing page
+other | www.khronos.org | Khronos site terms | Khronos conformance and adopter pages | 2026-12-04 | conformance page
+other | renderdoc.org | MIT (FAQ) | RenderDoc documentation | 2026-12-04 | Android page, FAQ
+
 other | valvesoftware/fossilize | MIT | Vulkan pipeline record and replay library | 2026-12-02 | licence, README
 other | www.w3.org/tr/webgpu | W3C permissive document licence | WebGPU specification | 2026-12-02 | page
 
