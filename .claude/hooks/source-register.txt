@@ -3981,6 +3981,24 @@ other | docs.rs | none stated | Rust documentation host; crate metadata | 2026-1
 
 # Sources first cited by R2-01, the CPU execution study (2026-12-02). doc.rust-lang.org is registered by R2-04.
 other | bytecodealliance/wasmtime | Apache-2.0 WITH LLVM-exception | holds Cranelift | 2026-12-02 | LICENSE, README
+
+# Sources first cited by R4-08, the recompilation study (2026-12-05). Apple's libplatform source, linked from a
+# Wasmtime comment, is Apple system software: closed as a precaution, never opened.
+closed | apple-oss-distributions/libplatform | APSL | Apple OS library source; precaution | 2026-12-05 | a link
+other | bytecodealliance/regalloc2 | Apache-2.0 WITH LLVM-exception | Cranelift register allocator | 2026-12-05 | README
+other | bytecodealliance/rfcs | Apache-2.0 | Wasmtime and Cranelift design RFCs | 2026-12-05 | licence API, README
+other | bytecodealliance.org | terms not read | Wasmtime and Cranelift project blog | 2026-12-05 | one article
+other | darfink/region-rs | MIT per crates.io | virtual-memory crate | 2026-12-05 | README, crates.io
+other | binsnake/farm64 | MIT per crates.io | AArch64 encoder crate; unopened | 2026-12-05 | crates.io
+other | rust-lang/rfcs | Apache-2.0 by licence API | Rust RFC process texts | 2026-12-05 | licence API, README
+other | wasmi-labs/wasmi | MIT OR Apache-2.0 | Rust Wasm interpreter; no console code | 2026-12-05 | README
+other | wasmi-labs.github.io | none stated | Wasmi project blog by its maintainer | 2026-12-05 | page
+other | makepad/stitch | MIT | Rust Wasm interpreter on sibling calls | 2026-12-05 | licence API, README
+other | docs.python.org | none stated | CPython docs; tail-call interpreter | 2026-12-05 | What's new 3.14
+other | bytecodealliance/wasm-micro-runtime | Apache-2.0 | Wasm runtime: interp, AOT, JIT | 2026-12-05 | README
+walled | andrewrk/jamulator | none detected | NES static recompiler, discontinued 2013 | 2026-12-05 | metadata, README
+walled | andrewkelley.me | none stated | author's blog; jamulator write-up, a lead | 2026-12-05 | page
+
 other | wasm3/wasm3 | MIT | WebAssembly interpreter; not a console source | 2026-12-02 | README
 other | censoredusername/dynasm-rs | MPL-2.0 | run-time assembler crate for Rust | 2026-12-02 | licence, README
 other | icedland/iced | MIT | x86 decoder and assembler | 2026-12-02 | licence, README
