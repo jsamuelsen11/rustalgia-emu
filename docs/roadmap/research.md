@@ -221,7 +221,7 @@ Each depends on R1-92.
 
 - [x] **R3-01** iOS: the execution model, and what is possible without dynamic recompilation.
       Depends on R2-01.
-- [ ] **R3-02** iOS: graphics, audio, files, controllers, and app lifecycle.
+- [x] **R3-02** iOS: graphics, audio, files, controllers, and app lifecycle.
 - [x] **R3-03** iOS: App Store policy and other distribution routes.
       Depends on R0-03.
 - [x] **R3-04** Android: native code, storage, audio, and thermals.
