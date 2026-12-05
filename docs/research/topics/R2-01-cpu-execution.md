@@ -373,7 +373,8 @@ The evidence runs from published speed claims down to leads; the table is built 
   ([Xu and Kjolstad][cnp], abstract); it still needs executable memory (inference).
 - The Rust compiler's own Cranelift back end lists Windows on AArch64 as "Not supported at all"
   ([rustc_codegen_cranelift README][rcc]), a lead for a Cranelift JIT on that host, not proof.
-  Rust's iOS and Android targets are Tier 2 without host tools ([Rust platform support][rustc-plat]).
+  Rust's iOS and Android targets are Tier 2 without host tools
+  ([Rust platform support][rustc-plat]), and so are the iOS simulator and Mac Catalyst targets ([`R3-01`][r301]).
 
 ### Host rules for generated code
 
@@ -382,8 +383,9 @@ The evidence runs from published speed claims down to leads; the table is built 
   Apple silicon stops a thread from writing and running a region at once, and "On Apple silicon,
   the instruction caches aren't coherent with data caches"
   ([Apple JIT entitlement][apple-jit]; [Apple JIT porting guide][apple-port]).
-- iOS store builds get no JIT: Apple offers it to alternative browser engines in the EU only
-  ([Apple browser engines][apple-browser]),
+- iOS store builds get no JIT: Apple offers it only to alternative browser engines, in the EU
+  ([Apple browser engines][apple-browser])
+  and, since iOS 26.2, in Japan ([`R3-01`][r301]),
   and the [App Review Guidelines][apple-review] forbid downloading code
   that changes an app's features without naming JIT.
   Sideloaded builds can get JIT through StikDebug, a debugger attach whose method changed at iOS 26
@@ -681,6 +683,7 @@ The approved notes were read at commit `7238073` of `main`.
 [dynasmrt]: https://docs.rs/dynasmrt/5.1.0/dynasmrt/
 [tailcalls]: https://doc.rust-lang.org/nightly/unstable-book/language-features/explicit-tail-calls.html
 [rustc-plat]: https://doc.rust-lang.org/rustc/platform-support.html
+[r301]: R3-01-ios-execution.md#corrections-to-approved-notes
 [ertl]: https://www.jilp.org/vol5/v5paper12.pdf
 [rohou]: https://inria.hal.science/hal-01100647
 [bochs]: https://bochs.sourceforge.io/Virtualization_Without_Hardware_Final.pdf
