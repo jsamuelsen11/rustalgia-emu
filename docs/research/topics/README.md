@@ -62,6 +62,10 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R2-13](R2-13-input-and-peripherals.md) | How to model emulated input devices and map host controllers to them |
 | [R2-14](R2-14-debugging-and-tools.md) | What debugging, tracing, cheat, and achievement support to build |
 | [R2-15](R2-15-verifying-accuracy.md) | How to verify accuracy on every change and at every release |
+| [R3-01](R3-01-ios-execution.md) | What runs on iOS without dynamic recompilation, and what a JIT build would need |
+| [R3-09](R3-09-cross-platform-layers.md) | Whether one shared frontend layer or native shells should reach each host |
+| [R3-10](R3-10-user-interface.md) | Whether the interface should be native, drawn, or a hybrid of both |
+| [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |
 
 ## Conventions
 
