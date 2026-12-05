@@ -24,10 +24,12 @@ Virtua = "Virtua" # Sega's Virtua Striker and Virtua Fighter arcade games
 Sord = "Sord" # Sord Computer, the Japanese maker of the M5 home computer
 Kernal = "Kernal" # Commodore's spelling of its KERNAL ROM, as in Kernal64 and Kernal.rom
 kernal = "kernal" # the same, in lower-case repository names
+iz = "iz" # part of iz80, a Rust Z80 interpreter crate, and its link label
 
 [default.extend-identifiers]
 # Correctly spelled words that the checker splits into wrong parts. Each maps to itself.
 PDFing = "PDFing" # making PDF copies, in a quoted newsgroup post
 ther4card = "ther4card" # a seller site's domain name, named by a Dutch court case
 StikDebug = "StikDebug" # an iOS debugging tool, by its own name
+StikJIT = "StikJIT" # StikDebug's in-app JIT framework, by its own name
 FluBBa = "FluBBa" # an SMS homebrew author's handle, who wrote SMS VDP Test
