@@ -373,7 +373,7 @@ has to pass through one recorded, fixed-size packet, or replay and netplay break
   ([Lemuroid README][lem]; [RadialGamePad][radial]; the absence of artwork is an inference).
 - Apple's Touch Controller framework, from iOS 26, offers on-screen buttons, d-pads, sticks,
   and touchpads through the Game Controller framework
-  ([Touch Controller][apple-tc]); whether it draws user artwork was not checked.
+  ([Touch Controller][apple-tc]), and draws artwork the app supplies, as images or Metal textures ([`R3-02`][r302-fix]).
 
 ### Haptics and accessibility
 
@@ -759,3 +759,4 @@ The approved notes were read at `main` commit `77258ce`.
 [k-params]: https://docs.kernel.org/admin-guide/kernel-parameters.html
 [w3c-gp]: https://www.w3.org/TR/2026/WD-gamepad-20261119/
 [wcag]: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+[r302-fix]: R3-02-ios-platform.md#corrections-to-approved-notes
