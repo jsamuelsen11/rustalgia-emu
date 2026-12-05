@@ -24,6 +24,7 @@ Virtua = "Virtua" # Sega's Virtua Striker and Virtua Fighter arcade games
 Sord = "Sord" # Sord Computer, the Japanese maker of the M5 home computer
 Kernal = "Kernal" # Commodore's spelling of its KERNAL ROM, as in Kernal64 and Kernal.rom
 kernal = "kernal" # the same, in lower-case repository names
+iz = "iz" # part of iz80, a Rust Z80 interpreter crate, and its link label
 
 [default.extend-identifiers]
 # Correctly spelled words that the checker splits into wrong parts. Each maps to itself.
