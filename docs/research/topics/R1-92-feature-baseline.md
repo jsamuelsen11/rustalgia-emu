@@ -368,8 +368,8 @@ What is lost in store builds:
 - Azahar offers a build outside Google Play because faster file access needs a permission Play forbids, All files access
   ([`R1-13`][3ds-front]; [`R2-11`][r211-files]).
 - Provenance's store build ships the PS2 core though it is "only playable with JIT",
-  and leaves out three systems ([`R1-66`][pv-jit]);
-  Delta ships through the App Store outside the EU and AltStore PAL inside it,
+  and leaves out three systems ([`R1-66`][pv-jit]); Delta ships through the App Store and, inside the EU,
+  AltStore PAL too, its listing having reached EU storefronts by 2026-12-04 ([`R3-03`][r303-fix]),
   and sideloaded builds need refreshing every seven days ([`R1-65`][dl-dist]).
 - The Microsoft Store bars emulators on every device family ([`R1-24`][xb-legal]);
   Dolphin abandoned its Steam release in 2023 ([`R1-53`][do-practice]).
@@ -879,3 +879,4 @@ read from its open pull request the same day.
 [r213-touch]: R2-13-input-and-peripherals.md#touch-layouts-and-skins
 [r214-cheat]: R2-14-debugging-and-tools.md#cheats-states-determinism-and-recompilers
 [r214-hc]: R2-14-debugging-and-tools.md#hardcore-mode-and-its-enforcement
+[r303-fix]: R3-03-ios-distribution.md#corrections-to-approved-notes

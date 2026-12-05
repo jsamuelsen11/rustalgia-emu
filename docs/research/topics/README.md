@@ -63,6 +63,10 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R2-14](R2-14-debugging-and-tools.md) | What debugging, tracing, cheat, and achievement support to build |
 | [R2-15](R2-15-verifying-accuracy.md) | How to verify accuracy on every change and at every release |
 | [R3-01](R3-01-ios-execution.md) | What runs on iOS without dynamic recompilation, and what a JIT build would need |
+| [R3-02](R3-02-ios-platform.md) | How an iOS shell handles graphics, audio, files, the background, and controllers |
+| [R3-03](R3-03-ios-distribution.md) | Which routes can carry Rustalgia to iOS users, and what each demands |
+| [R3-04](R3-04-android-platform.md) | What Android offers and demands for native code, storage, audio, and sustained performance |
+| [R3-05](R3-05-android-graphics.md) | Which graphics API floor and fallbacks to use on Android, and how to handle driver bugs |
 | [R3-09](R3-09-cross-platform-layers.md) | Whether one shared frontend layer or native shells should reach each host |
 | [R3-10](R3-10-user-interface.md) | Whether the interface should be native, drawn, or a hybrid of both |
 | [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |

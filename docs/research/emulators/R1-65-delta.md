@@ -456,7 +456,7 @@ Later notes fix controllers on visionOS and macOS, and 2.0 opens a game in a new
 A fix in 1.7 for quitting every game when several scenes are open suggests
 that more than one game can be live in one process (inference).
 Emulation pauses and resumes when the user switches between foreground apps with Stage Manager
-([release notes][rn], 1.4).
+([release notes][rn], 1.7, dated by [`R3-02`][r302-fix]).
 No release note says that emulation continues in the background beyond the 30 seconds of online play,
 but commit titles of October 2024 and March 2025 speak of games running in the background during multiplayer sessions
 (observed; searched: the notes and the commit titles for "background").
@@ -465,8 +465,9 @@ Each iOS release has needed work: the notes for 1.4.2, 1.6.3, 1.7.3, and 2.0 eac
 ### Distribution and build variants
 
 **Two routes.**
-The app is free on the App Store outside the European Union, and on AltStore PAL inside it
-([Get Delta][f-get]; the price is from the [lookup][lookup]).
+The app is free on the App Store and, inside the European Union, on AltStore PAL
+([Get Delta][f-get]; the price is from the [lookup][lookup]);
+the FAQ still says "Outside EU", but by 2026-12-04 the listing was on EU storefronts too ([`R3-03`][r303-fix]).
 [AltStore's site][alt] now says PAL is "Available only in the European Union, Japan, & Brazil",
 so the FAQ page is the older statement (inference); [R0-03][r003-alt] records the same.
 A sideloaded build through AltStore Classic needs a refresh "at least once every 7 days"
@@ -863,3 +864,5 @@ Other sources:
 [guidelines]: https://developer.apple.com/app-store/review/guidelines/
 [mds-rel]: https://github.com/melonDS-emu/melonDS/releases
 [wp]: https://en.wikipedia.org/w/index.php?title=Delta_(emulator)&oldid=1388601047
+[r303-fix]: ../topics/R3-03-ios-distribution.md#corrections-to-approved-notes
+[r302-fix]: ../topics/R3-02-ios-platform.md#corrections-to-approved-notes
