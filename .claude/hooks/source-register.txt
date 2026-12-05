@@ -4021,6 +4021,29 @@ open | www.libretro.com | none stated | libretro's project blog, www prefix | 20
 
 other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ documentation | 2026-11-20 | footer
 
+# Sources first cited by R3-08, the Windows platform study (2026-12-04). Of Microsoft Learn's en-us GDK pages only the
+# public input overview path is registered; the locale-free path stays closed.
+open | devblogs.microsoft.com/directx | Microsoft terms | maker's DirectX team blog | 2026-12-04 | three posts
+open | learn.microsoft.com/en-us/windows-hardware/drivers/display | Microsoft terms | maker docs | 2026-12-04 | MPO page
+open | learn.microsoft.com/en-us/windows-hardware/design | Microsoft terms | maker's CPU lists | 2026-12-04 | 25H2 page
+open | learn.microsoft.com/en-us/windows/arm | Microsoft terms | maker's Windows on Arm docs | 2026-12-04 | six pages
+open | learn.microsoft.com/en-us/windows/whats-new | Microsoft terms | maker docs | 2026-12-04 | Windows 11 requirements
+open | learn.microsoft.com/en-us/gaming/gdk/_content/gc/input | Microsoft terms | public input docs | 2026-12-04 | page
+open | learn.microsoft.com/en-us/azure/artifact-signing | maker's terms | signing service docs | 2026-12-04 | four pages
+open | learn.microsoft.com/en-us/windows/package-manager | maker's terms | winget docs | 2026-12-04 | two pages
+other | azure.microsoft.com/en-us/pricing | maker's terms | price pages; load by script | 2026-12-04 | one page
+other | apps.microsoft.com | none stated | Microsoft Store listings; compatibility pack | 2026-12-04 | page
+other | www.nuget.org | per package | package registry; GameInput page and licence | 2026-12-04 | two pages
+other | microsoftconnect/gameinput | MS redist terms; header MIT | maker's GameInput repo | 2026-12-04 | LICENSE, README
+other | mozilla/cubeb | ISC | audio I/O library used by Dolphin and PCSX2 | 2026-12-04 | LICENSE, README
+other | signpath.org | none stated | SignPath Foundation OSS signing terms, project list | 2026-12-04 | terms, projects
+other | cabforum.org | none stated | CA/B Forum; Code Signing BRs v3.11.0 | 2026-12-04 | one page
+other | www.ssl.com | none stated | CA product and price pages | 2026-12-04 | three pages
+other | shop.certum.eu | none stated | CA shop; open source code signing set | 2026-12-04 | one page
+other | docs.chocolatey.org | none stated | Chocolatey moderation docs | 2026-12-04 | one page
+other | community.chocolatey.org/packages | none stated | third-party package listings | 2026-12-04 | three pages
+other | scoopinstaller/games | CC0-1.0 | Scoop bucket of games and tools; manifests | 2026-12-04 | README, licence API
+
 # Sources first cited by R2-07, the sync and latency study (2026-12-02). doc.rust-lang.org is registered by R2-04.
 other | wayland.app | MIT texts of wayland-protocols | renders protocol XML | 2026-12-02 | 4 pages
 
