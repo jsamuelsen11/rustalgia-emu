@@ -3865,6 +3865,32 @@ other | www.swift.org/documentation | none read | Swift language documentation |
 open | provenance-emu.com | none stated | website of a walled project; prose only, no code | 2026-11-20 | page
 other | crates.io | registry metadata | Rust package registry; licence fields are self-declared | 2026-11-20 | API
 
+# Sources first cited by R3-11, the accessibility, localisation, and privacy study (2026-12-04). PPSSPP's disc hash
+# list and cheat list and Dolphin's Wii title databases, seen as names in listings, are closed; none was opened.
+closed | hrydgard/ppsspp/blob/master/assets/redump.csv | GPL-2.0+ | disc hash list | 2026-12-04 | listing
+closed | hrydgard/ppsspp/blob/master/assets/cheats.json | GPL-2.0+ | cheat list | 2026-12-04 | listing
+closed | dolphin-emu/dolphin/blob/master/data/sys/wiitdb- | not stated | Wii title databases | 2026-12-04 | listing
+other | gameaccessibilityguidelines.com | none found | game accessibility guidelines; prose | 2026-12-04 | full list
+other | gitlab.gnome.org/gnome/at-spi2-core | not read | Linux accessibility bus and ATK | 2026-12-04 | README
+other | handbook.gnome.org | none read | GNOME project handbook; freezes page | 2026-12-04 | one page
+other | www.fcc.gov | US government work | FCC consumer guides; CVAA | 2026-12-04 | one page
+other | www.ecfr.gov | public domain (US government work) | US federal regulations; COPPA rule | 2026-12-04 | page
+other | projectfluent/fluent-rs | Apache-2.0 OR MIT per crates.io | Fluent crates; unopened | 2026-12-04 | crates.io
+other | unicode-org/icu4x | Unicode-3.0 per crates.io | Rust i18n library, CLDR data; unopened | 2026-12-04 | crates.io
+other | gettext-rs/gettext-rs | MIT per crates.io | Rust bindings to GNU gettext; unopened | 2026-12-04 | crates.io
+other | justinas/gettext | MIT per crates.io | pure-Rust gettext crate; unopened | 2026-12-04 | crates.io
+other | 1password/sys-locale | MIT OR Apache-2.0 per crates.io | locale lookup crate; unopened | 2026-12-04 | crates.io
+other | projectfluent.org | Apache-2.0 stated | Fluent project site | 2026-12-04 | home page
+other | weblate.org | site terms not read; Weblate GPL-3.0 | translation platform; hosting page | 2026-12-04 | page
+other | docs.weblate.org | none read | Weblate documentation | 2026-12-04 | three pages
+other | hosted.weblate.org | none read | Weblate hosting service; answered 403 | 2026-12-04 | 403
+other | crowdin.com | none stated | translation platform; open-source plan page | 2026-12-04 | page
+other | www.transifex.com | none stated | translation platform; open-source plan page | 2026-12-04 | page
+other | openfontlicense.org | none read | SIL's OFL text and FAQ | 2026-12-04 | OFL-FAQ 1.1-update8
+other | www.unicode.org/cldr | none read | CLDR charts, plural rules | 2026-12-04 | chart
+open | learn.microsoft.com/en-us/globalization | Microsoft terms | maker's globalisation guide | 2026-12-04 | page
+open | www.ppsspp.org | notice, no grant | www form of ppsspp.org; its closures have www forms | 2026-12-04 | page
+
 # Sources first cited by R2-13, the input study (2026-12-02). wiki.libsdl.org is registered by R2-06.
 open | libsdl-org/sdl | zlib | SDL library; console-pad HID drivers | 2026-12-02 | LICENSE.txt, README
 open | mdqinc/sdl_gamecontrollerdb | zlib | community controller mappings for SDL | 2026-12-02 | LICENSE, README
