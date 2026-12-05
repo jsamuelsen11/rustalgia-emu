@@ -3545,6 +3545,26 @@ other | docs.github.com | none stated | code host's takedown policy | 2026-11-20
 other | support.google.com | none stated | store and search policies | 2026-11-20 | R0-02
 other | developer.apple.com | none stated | store review rules | 2026-11-20 | R0-02
 
+# Sources first cited by R3-12, the other hosts study (2026-12-04). v86's demo host and the disk images and BIOS
+# folder it serves are closed as a precaution; none was opened.
+open | copy/v86 | BSD-2-Clause | x86 PC emulator; Rust core emits wasm at run time | 2026-12-04 | LICENSE, README
+closed | copy/v86/blob/master/bios | not read | BIOS images bundled for demos (from memory) | 2026-12-04 | README
+closed | copy.sh/v86 | not stated | v86 demos; serves Windows and MS-DOS disk images | 2026-12-04 | README
+closed | copy/images | not read | disk images for v86 demos; precaution | 2026-12-04 | README link
+other | support.apple.com/en-us | none stated | Apple support articles; maker prose | 2026-12-04 | three pages
+other | webassembly.org | none found | WebAssembly CG site; feature table, same-host data | 2026-12-04 | page
+other | developer.chrome.com | none read | Chrome team blog and docs; maker prose | 2026-12-04 | one post
+other | mozillagfx.wordpress.com | none read | Mozilla graphics team blog; maker prose | 2026-12-04 | one post
+other | webkit.org | none read | WebKit team blog; Safari release features | 2026-12-04 | one post
+other | learn.microsoft.com/en-us/deployedge | Microsoft terms | Edge admin docs; security mode | 2026-12-04 | page
+open | learn.microsoft.com/en-us/gaming/gdk/docs/gdk-dev/pc-dev/handheld | MS terms | public | 2026-12-04 | 4
+open | learn.microsoft.com/en-us/windows-insider | Microsoft terms | maker's Insider release notes | 2026-12-04 | page
+other | learn.microsoft.com/api/search | - | Microsoft Learn search endpoint; finds pages only | 2026-12-04 | queries
+other | webostv.developer.lge.com | none stated | LG webOS TV developer docs; maker | 2026-12-04 | two pages
+other | wiki.lineageos.org | CC BY-SA 3.0 | Android ROM wiki; device index; install pages unread | 2026-12-04 | footer
+walled | lineageos/lineage_wiki | README, LICENSE 404 | source of wiki.lineageos.org | 2026-12-04 | contents API
+other | wasm-bindgen/wasm-pack | MIT OR Apache-2.0 | Rust-to-wasm build tool; README | 2026-12-04 | crates.io, README
+
 # Sources first cited by R3-01, the iOS execution study (2026-12-04). UTM bundles QEMU's firmware images; it is
 # walled until those paths are listed and closed. TrollStore is closed: its repository holds a signing exploit.
 other | support.apple.com/guide/security | none stated | Apple Platform Security guide; maker prose | 2026-12-04 | page
