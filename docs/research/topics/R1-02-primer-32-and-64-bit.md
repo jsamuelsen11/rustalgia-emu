@@ -453,7 +453,8 @@ This note is not legal advice.
   ([N64brew, "Joybus Protocol"](https://n64brew.dev/wiki/Joybus_Protocol), ["Flash"](https://n64brew.dev/wiki/Flash),
   and "Memory map"; and "PIF-NUS", closed and not linked, as "Media, protection, and firmware" explains).
   Its original header has no save-type field
-  (a homebrew convention adds one),
+  (a homebrew convention adds one, whose save type six emulators, ares among them, read:
+  [R2-11, "Cartridge images and their headers"](R2-11-media-formats.md#cartridge-images-and-their-headers)),
   and "emulators normally work using a game database which matches games using checksum to find out which savetype
   and controllers are expected by the game" ([N64brew, "ROM Header"](https://n64brew.dev/wiki/ROM_Header)).
   An emulator needs that database, whose terms [`R0-03`](R0-03-licence-strategy.md) governs (inference).
@@ -867,7 +868,12 @@ so each 5-bit channel is stored shifted left by three (observed).
   ([Yabause wiki, "SMPC"](https://wiki.yabause.org/index.php5?title=SMPC);
   [MacDonald](http://www.dreamjam.co.uk/emuviews/docindex.php), lead).
 - Older document: PlayStation 1 controllers and memory cards share one serial bus with a select line per port,
-  a 250 kHz clock, and an acknowledge pulse from the device after each byte but the last (Walker, "Controllers").
+  a 250 kHz clock, and an acknowledge pulse from the device after each byte but the last
+  (Walker, "Controllers").
+  ares, open tier, has the device pick a delay after each byte and then sends a 68-clock pulse,
+  about 2.0 µs if the clock is the processor's
+  ([R2-13](R2-13-input-and-peripherals.md#what-a-device-presents-to-the-game-and-when),
+  "What a device presents to the game, and when"; calculated there, the clock an inference).
   Walker gives the link cable's speed and wiring ("Serial I/O"); its register-level behaviour has no clean source found
   (searches of Walker, Doomed, and the ps1-tests README and file tree).
 
@@ -1020,6 +1026,8 @@ this section records what the hardware does.
   and the TLB and is deprecated in favour of [nemu64-test](https://github.com/thelemmy/nemu64-test);
   neither states where its expected values came from
   ([n64-systemtest README](https://github.com/lemmy-64/n64-systemtest); [`R0-05`](R0-05-source-map.md)).
+  nemu64-test decides pass or fail itself and mirrors its output to a debug-print buffer that a host can read
+  ([R2-15, "How a suite reports its verdict"](R2-15-verifying-accuracy.md#how-a-suite-reports-its-verdict)).
 - The DS has [polyrastertest](https://github.com/Jaklyy/PolyRasterTest), recorded on a 3DS
   (see "Video"),
   and the Game Boy Advance has open suites that state no source for their expected results
@@ -1060,7 +1068,13 @@ The last subsection recommends one answer to each.
   "most likely this wouldn't be implementable by a dynamic recompiler");
   an interpreter may be too slow for the Saturn's two CPUs on a phone (inference).
 - **Gains:** a recompiler reaches full speed on weak hosts (inference).
-- **Used by:** no emulator's choice was read for this note;
+- **Used by:** no emulator's choice was read for this note.
+  Later studies record some: ares recompiles the Nintendo 64 CPU and RSP and has interpreted the PlayStation 1 CPU
+  since v145 ([R1-60, "Processor execution"](../emulators/R1-60-ares.md#processor-execution));
+  gopher64 is taken to interpret ([R1-67, "gopher64"](../emulators/R1-67-rust-emulators.md#gopher64), inference there);
+  Mupen64Plus offers all three, and DuckStation and Kronos keep cached interpreters
+  ([R2-01, "Which systems need which strategy"](R2-01-cpu-execution.md#which-systems-need-which-strategy) and
+  ["Cached and IR interpreters"](R2-01-cpu-execution.md#cached-and-ir-interpreters)).
   [`R2-01`](../../roadmap/research.md#phase-2-cross-cutting-engineering)
   and [`R3-01`](../../roadmap/research.md#phase-3-host-platforms) take the question up.
 

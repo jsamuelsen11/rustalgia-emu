@@ -86,7 +86,9 @@ and the README cites manufacturers' documents hosted by third parties.
 - Limits: no search across the repository was run,
   so counts of tests inside ordinary source files and of unsafe blocks are floors.
   Large files were read by their comments, outline, and chosen ranges; the line ranges cited say which.
-  What the build feature for "unstable cores" gates, and where the `rayon` crate is used, were not determined.
+  What the build feature for "unstable cores" gates, and where the `rayon` crate is used, were not determined;
+  [R2-04](../topics/R2-04-video-2d.md#speed-of-software-rendering-in-rust) found it in none of the Genesis, SNES,
+  and GBA renderers.
 - How the claims were checked: four evidence gatherers each read a share, fetching files one at a time as raw text.
   The writer wrote from their reports alone.
   Three independent verifiers, who saw only the note, then checked it, and a fix pass applied their findings.
@@ -169,6 +171,11 @@ flowchart TD
 | `config` | 7 | the settings types of each system family |
 | `backend` | 13 | nine cores, two crates of shared chips and coprocessors, two sound-chip crates |
 | `frontend` | 8 | GUI, native driver, config file, renderer, web, debugger, egui glue, one fork |
+
+CHD is read through the `chd` crate 0.3.4, which builds the C zstd library and pulls `ruzstd` 0.8.3,
+affected by RUSTSEC-2026-0344 ([R2-11](../topics/R2-11-media-formats.md#rust-and-c-libraries-and-their-licences)).
+ROMs may sit in zip and 7z archives,
+but discs are not read from them ([R2-11](../topics/R2-11-media-formats.md#archives-compression-and-their-terms)).
 
 Dependencies run from `common` through `cpu` and `backend` to `frontend`,
 with the settings crates beside `common` and used from both ends
@@ -255,6 +262,9 @@ Each bus access and each internal cycle advances a 64-bit cycle counter held by 
 so time moves inside the instruction ([`bus.rs`][j-gba-bus], L923-L1020).
 The scheduler is a fixed binary heap with at most one entry for each of five kinds of event,
 plus a permanent dummy entry so that it is never empty ([`scheduler.rs`][j-gba-sched], L6-L129).
+Its rule for moving an entry up does not match its rule for moving one down, so heap order can break on insert;
+whether an event ever fires late was not settled
+(calculated there) ([R2-03](../topics/R2-03-timing-and-scheduling.md#rust-mechanisms-for-each-model)).
 The video chip and the timers are caught up when their event fires
 (`bus.rs`, L923-L965); whether they are also caught up on access lies outside the range read.
 The cartridge prefetch buffer is modelled as hardware, eight entries deep ([`prefetch.rs`][j-gba-prefetch], L7-L151).
@@ -344,6 +354,8 @@ The renderer is a crate of its own on wgpu and raw window handles, so the web fr
 Its stages, each optional, are colour correction, anti-dither, frame blending,
 then composite video or an upscaler or a blur, then prescale and scan lines, then the final draw
 ([`renderer.rs`][j-renderer], L194-L201).
+The composite filter runs on the GPU, fed a frame phase and a line phase by the core,
+and raw 9-bit colour values by the NES core ([R2-04](../topics/R2-04-video-2d.md#from-frame-to-screen)).
 Pacing offers three presentation modes
 ([`config.rs`][j-ren-config], L90-L104) and a sync to frame time by the host clock (`renderer.rs`, L912-L946).
 OpenGL was removed in 0.12.0 ([changelog][j-changelog], L232-L233).
@@ -361,13 +373,18 @@ The Genesis family gives each source its own resampler and mixes only when every
 Resampling is shared.
 The crate `common/dsp` holds a windowed-sinc resampler that is generic over its kernel and, by a const generic,
 over the channel count ([`sinc.rs`][j-sinc], L14-L46, L108-L120).
-Its inner loop has three versions chosen at run time on x86-64: plain, AVX2 with FMA, and AVX-512 (L270-L305).
-Filters are designed at run time, and unit tests compare them with coefficients from SciPy
-([`design.rs`][j-design], L128-L164).
+Its inner loop has three versions chosen at run time on x86-64: plain, AVX2 with FMA, and AVX-512 (L270-L305),
+and none for Arm ([R2-06](../topics/R2-06-audio.md#rust-crates-and-simd)).
+Its kernels are precomputed tables, 15 zero crossings for 80 dB or 6
+for 60 dB ([R2-06](../topics/R2-06-audio.md#resamplers-windowed-sinc-polynomials-and-pre-filters)).
+The filters designed at run time are Butterworth low- and high-pass filters,
+and unit tests compare them with coefficients from SciPy
+([`design.rs`][j-design], L13-L27, L128-L164, read again on 2026-12-04).
 The author found that the compiler would not vectorise a float sum reliably ([blog, auto-vectorisation][b-vec]; lead).
 A bug with subnormal floats once made filtering up to 100 times slower ([changelog][j-changelog], L555).
 
-In the native driver the audio sink appends batches to a queue that the SDL3 call-back drains.
+In the native driver the audio sink appends batches to a queue that the SDL3 call-back drains, under a mutex,
+repeating the last sample on underrun ([R2-06](../topics/R2-06-audio.md#what-the-output-stage-asks-of-the-core)).
 With audio sync on, the emulation thread parks while the queue is over its threshold
 ([`mainloop/audio.rs`][j-audio-native], L60-L86, L282-L371).
 Every 20 frames the driver sets a new output rate within 0.5 per cent of the base rate, from the queue's length,
@@ -382,13 +399,18 @@ and frame buffers; a field so marked takes its type's default value
 ([`frontend.rs`][j-frontend], L261-L266; [macros][j-macros], L214-L223).
 On load, the ROM is moved from the running instance into the loaded one
 ([`api.rs`][j-gen-api], L477-L491), and the driver applies the settings again ([`state.rs`][j-state], L234-L235).
-Encoding is derived with `bincode` 2 and wrapped in a `zstd` stream (L176-L185).
+Encoding is derived with `bincode` 2 and wrapped in a `zstd` stream (L176-L185). bincode is set to little-endian,
+fixed-width integers and a 100 MiB decode limit,
+and its development ceased with 3.0.0 on 2025-12-16
+([R2-08](../topics/R2-08-save-states.md#rust-encodings-and-their-limits)).
 
 The file starts with a prefix and a version string that is set by hand; it read 0.15.0-0 at the commit
 (`frontend.rs`, L433-L436).
 A file with any other string is refused and hidden from the slot list (`state.rs`, L45-L57, L213-L226).
 There is no migration (inference from the exact match), and the notes of 0.7.2, 0.8.2, 0.8.3, 0.10.0, 0.11.0, 0.11.2,
-and 0.12.0 to 0.13.1 say that older states do not load ([release notes][j-releases]).
+and 0.12.0 to 0.13.1 say that older states do not load
+([release notes][j-releases]);
+0.8.1 and 0.11.4 record partial breaks ([R2-08](../topics/R2-08-save-states.md#formats-and-how-long-their-states-last)).
 The settings file, by contrast, records its version and runs migration steps in order,
 and a macro makes one bad field fall back to its default alone
 ([`migration.rs`][j-migration], L70-L125; [macros][j-macros], L319-L361).
@@ -398,6 +420,8 @@ Since 0.12.1 the emulation thread only takes the snapshot; another thread encode
 Rewind takes a full snapshot every tenth frame and compresses it on a helper thread, with no deltas
 ([`rewind.rs`][j-rewind], L46-L141).
 Compression cut ten seconds of 32X rewind from about 600 MB to 40 to 80 MB ([changelog][j-changelog], L182).
+The duration setting counts rewind playback at its default double speed,
+so ten seconds of setting hold about twenty of play (calculated; [R2-08](../topics/R2-08-save-states.md#rewind)).
 Cartridge RAM is written through the save store at frame end when a dirty flag is set
 ([`api.rs`][j-gen-api], L290-L310);
 the native store writes the first change at once and flushes later ones after 60 seconds
@@ -540,6 +564,9 @@ A reporter's table puts jgenesis lowest of six emulators on one of two `misc_tes
 - **Shaders.**
   By their header lines, one upscaler is MIT, one is GPL-3.0 with a linking exception,
   and the enhanced MMPX shader says its original is MIT and states no licence for the enhancement.
+  The Game Boy and GBA colour-correction shader says it is based on two Cg shaders in libretro's common-shaders,
+  which it calls public domain ([`gb_color.wgsl`][j-gb-color], L24-L34, read on 2026-12-04);
+  the register holds that repository as walled, with no licence detected.
 
 ### Rust design choices in summary
 
@@ -727,7 +754,8 @@ jgenesis repository, [jsgroth/jgenesis][j-repo]:
   NES [`api.rs`][j-nes-api], [`cartridge.rs`][j-nes-cart], [`ppu.rs`][j-nes-ppu]; PC Engine [`api.rs`][j-pce-api],
   [`bus.rs`][j-pce-bus], [`vdc.rs`][j-pce-vdc]; Game Boy [`fifo.rs`][j-gb-fifo]; Genesis chips [`vdp.rs`][j-vdp],
   [`vdp/tests.rs`][j-vdp-tests], [`ym2612.rs`][j-ym2612].
-- Shared audio: [`sinc.rs`][j-sinc]; [`design.rs`][j-design].
+- Shared audio: [`sinc.rs`][j-sinc]; [`design.rs`][j-design], read again on 2026-12-04.
+- Read on 2026-12-04: the comment lines of [`gb_color.wgsl`][j-gb-color].
 - Frontends: [`runner.rs`][j-runner]; [`render.rs`][j-render]; [`mainloop/audio.rs`][j-audio-native];
   [`state.rs`][j-state]; [`rewind.rs`][j-rewind]; [`save.rs`][j-save]; [`migration.rs`][j-migration];
   [`renderer.rs`][j-renderer] and its [`config.rs`][j-ren-config]; web [`lib.rs`][j-web];
@@ -746,8 +774,11 @@ The author's blog, walled, prose only, with code blocks dropped by a filter:
 - ["Adventures in 32X Emulation"][b-32x], 2024-06-30.
 - ["Trying to Make a Loop Auto-Vectorize"][b-vec], 2026-09-09.
 
-This repository: the [family survey](../topics/R1-22-sega-8-and-16-bit-family.md),
-the [register](../../../.claude/hooks/source-register.txt), and the [research roadmap][studies].
+This repository: the [family survey](../topics/R1-22-sega-8-and-16-bit-family.md), the notes cited by later corrections
+([R2-03](../topics/R2-03-timing-and-scheduling.md), [R2-04](../topics/R2-04-video-2d.md),
+[R2-06](../topics/R2-06-audio.md), [R2-08](../topics/R2-08-save-states.md),
+and [R2-11](../topics/R2-11-media-formats.md)), the [register](../../../.claude/hooks/source-register.txt),
+and the [research roadmap][studies].
 
 [b-32x]: https://jsgroth.dev/blog/posts/adventures-in-32x-emulation/
 [b-gb]: https://jsgroth.dev/blog/posts/gb-rewrite-cpu/
@@ -777,6 +808,7 @@ the [register](../../../.claude/hooks/source-register.txt), and the [research ro
 [j-ci]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/.github/workflows/rust.yml
 [j-cpu-dir]: https://github.com/jsgroth/jgenesis/tree/4f2019251b3391d196d13f3a6b905dc73e8b6edf/cpu
 [j-design]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/common/dsp/src/design.rs
+[j-gb-color]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/frontend/jgenesis-renderer/src/wgsl/gb_color.wgsl
 [j-frontend]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/common/jgenesis-common/src/frontend.rs
 [j-gb-fifo]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/backend/gb-core/src/ppu/fifo.rs
 [j-gba-api]: https://github.com/jsgroth/jgenesis/blob/4f2019251b3391d196d13f3a6b905dc73e8b6edf/backend/gba-core/src/api.rs

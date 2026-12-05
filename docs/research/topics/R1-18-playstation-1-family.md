@@ -396,6 +396,8 @@ It is not legal advice.
   The page also points to SBI downloads, which were not followed.
   Emulators take that data from an SBI file beside the image or from an image that carries subchannels
   (DuckStation README; [libretro, "Beetle PSX HW"][lr-bpsxhw]; [Avocado README][avocado]).
+  DuckStation also reads, for a physical disc, an SBI file from a folder of the user's directory
+  ([R1-40, "How state is saved"](../emulators/R1-40-duckstation.md#how-state-is-saved); secondary).
   The MiSTer README says such games "will not work if it's not circumvented" ([PSX_MiSTer README][mister]).
   No decision on whether LibCrypt is an access control, or an SBI file a means around it, was found
   (web searches for LibCrypt with circumvention, DMCA, and court terms, 2026-11-22);
@@ -474,6 +476,8 @@ It is not legal advice.
   ([ADR 0006, "Sources that are not emulators"][adr6-kinds]).
 - SingleStepTests' README says it "only tests the basic functionality of the valid MIPS encodings",
   with exceptions disabled and no coprocessor tests ([SingleStepTests r3000 README][sst]).
+  The repository description now names GTE tests, but none is published
+  ([R2-15, "Processor test vectors"](R2-15-verifying-accuracy.md#processor-test-vectors)).
 - The only published comparison is a user wiki's table of AmiDog's tests, tagged out of date,
   which also says ePSXe "deliberately targeted these tests" and that a developer edited the page in its favour
   ([Emulation General, "PS1 Tests"][egw-tests]; lead).

@@ -380,7 +380,9 @@ so channel state is exact at sample boundaries and not between them ([`src/SPU.c
 Interpolation is an enhancement that is off by default;
 the source states that the hardware "performs no interpolation" ([`src/SPU.h`][m-spu-h]).
 
-The core feeds sample changes into a bundled band-limited resampler, which was not read,
+The core feeds sample changes into a bundled band-limited resampler, blip_buf:
+it passes the difference between successive mixed samples at the native rate
+and skews the input rate ([R2-06](../topics/R2-06-audio.md#band-limited-step-synthesis)),
 and writes output at the rate the frontend asks for into a ring buffer ([`src/SPU.cpp`][m-spu]).
 Synchronisation has three parts ([`EmuInstanceAudio.cpp`][m-fe-audio]; [`EmuThread.cpp`][m-emuthread]).
 The frontend's audio callback pulls samples and sets a rate skew from the target frame rate.
@@ -433,7 +435,12 @@ delays each received frame until its own clock reaches the frame's time,
 and computes how far it may run before it must wait for the host ([`src/Wifi.cpp`][m-wifi]).
 The transport is a small interface with three implementations: local, LAN,
 and netplay ([`src/net/MPInterface.h`][m-mpi]).
-The [FAQ][m-faq] says local multiplayer "is currently unstable due to the timing requirements".
+The [FAQ][m-faq] says local multiplayer "is currently unstable due to the timing requirements",
+and that more than two instances "will likely not function correctly".
+The unfinished netplay runs mirror instances of every player's console on every machine, fed with frame-tagged inputs;
+the host's sending of the cartridge, save, and initial state is disabled,
+and the LAN host drops a reply stamped more than 32 timestamp units
+before its command ([R2-09](../topics/R2-09-netplay.md#links-between-instances-in-one-process)).
 
 The build offers a GDB stub as an option ([`src/CMakeLists.txt`][m-src-cmake]).
 There is no built-in debugger; the README lists one under "non-core" tools still to do ([README][m-readme]).

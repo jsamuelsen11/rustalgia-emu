@@ -261,6 +261,9 @@ and vertical sync is turned off for it.
   (a 125 Hz poll, calculated)
   and 8.33 ms of wait at 60 Hz, each half an interval, and about 8.33 ms of scan-out to the middle of the screen;
   the halves check by calculation (lead; calculated).
+  Linux sets the USB polling interval by a boot parameter,
+  and an API read as state once a frame never sees a press that starts and ends between two reads
+  ([R2-13][n213-host]; an inference there).
 - The game's own lag dominates: stepping frame by frame with the button held,
   his NES and SNES games needed at least two frames to show a press, the SNES games one or two more than the NES
   (same post; lead).
@@ -615,6 +618,7 @@ Repository documents, read at `7238073`:
   [R1-51][n51], [R1-52][n52], [R1-53][n53], [R1-60][n60], [R1-61][n61], [R1-62][n62], [R1-63][n63], [R1-64][n64],
   [R1-65][n65], [R1-66][n66], and [R1-67][n67].
 - Primers [R1-01][n01] and [R1-04][n04]; syntheses [R1-90][n90] and [R1-92][n92].
+- For the correction of 2026-12-04, read that day: [R2-13][n213-host].
 - [ADR 0006][adr6], the [research guide][conv], the [roadmap][roadmap], and the [source register][register].
 
 Emulators, open tier:
@@ -762,6 +766,7 @@ Platforms:
 [n67]: ../emulators/R1-67-rust-emulators.md
 [n90]: R1-90-functional-area-map.md
 [n90-boundary]: R1-90-functional-area-map.md#where-the-core-and-frontend-boundary-falls
+[n213-host]: R2-13-input-and-peripherals.md#host-input-apis
 [n92]: R1-92-feature-baseline.md
 [n92-core]: R1-92-feature-baseline.md#features-that-constrain-core-design
 [pp-activity]: https://github.com/hrydgard/ppsspp/blob/1cd06ff11dd7010123e0b5ada244f76597c42ea5/android/src/org/ppsspp/ppsspp/PpssppActivity.java

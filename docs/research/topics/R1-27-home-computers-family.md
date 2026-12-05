@@ -194,6 +194,8 @@ Sources by row: each project's README, licence file, metadata, site, or libretro
 
 - [MAME][mame] covers nearly every row of R1-09 since it absorbed MESS
   (from memory; the driver list was not read), and its walled tier, settled in [R1-25][r125], holds.
+  Its "PC" hosts are built from source on macOS and Linux: official binaries are for Windows only
+  ([R1-25, "MAME"](R1-25-arcade-family.md#mame); corrected 2026-12-04).
 - [Clock Signal][clk] emulates eighteen machines, among them the Electron, BBC Micro, CPC, Apple II and IIe, ST, Plus/4,
   VIC-20, Enterprise, MSX 1 and 2, Oric, ZX80 to Spectrum, CoCo, and Thomson MO5 and MO6, with the Archimedes, Amiga,
   and early PC "less rounded".
@@ -683,6 +685,9 @@ It is not legal advice.
 - **Costs:** the SPS library is non-commercial, and its licence forbids enabling other formats through it;
   an own IPF reader needs a specification whose terms were not read; of the others only WOZ's specification was read,
   and they cover fewer titles (inference).
+  The WOZ 2.1 page states no licence or terms, and softpres.org now serves no IPF document, so those terms stay unread
+  ([R2-11, "Keys, checks, and provenance by format"](R2-11-media-formats.md#keys-checks-and-provenance-by-format);
+  corrected 2026-12-04).
 - **Gains:** IPF holds most preserved Amiga and ST titles
   (from memory); WOZ is written to let protected Apple II software run.
 - **Used by:** every emulator here that reads IPF, through the library; WinUAE and Denise read SCP;

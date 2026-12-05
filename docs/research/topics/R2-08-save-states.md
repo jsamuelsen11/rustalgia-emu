@@ -90,8 +90,10 @@ The syntheses set the frame.
 [`R1-90`][n90-share] places rewind above the cores in seven studies and records run-ahead in bsnes, ares, RetroArch,
 and Mesen; it sorts the state formats in [its technique table][n90-tech].
 [`R1-91`][n91-states] finds that every study with states records a break, a format tied to memory layout, or no rule,
-and that two of 30 projects make a written promise, SameBoy and TetaNES
-(an inference in that note, counted from the studies' state sections).
+and that three of 30 projects make a written promise, SameBoy, TetaNES, and SkyEmu,
+whose promise rests on a best-effort restore
+(an inference in that note, counted from the studies' state sections;
+SkyEmu added on 2026-12-04 from [`R1-33`][n33-state]).
 [`R1-92`][n92-core] names the core properties that the features rest on: one exact,
 cheap snapshot kept apart from the file format, determinism as structure rather than a mode,
 several instances in one process, and a frame that runs without output.
@@ -459,6 +461,8 @@ Four tests can run on test programs rather than games (inference; PPSSPP's compa
   GGPO's sync test rolls back one frame every frame and compares the two results
   ([GGPO guide][ggpo] L277-L283);
   GGRS 0.13.0 does the same over a configurable distance, comparing checksums ([GGRS sync test][ggrs], "How it works").
+  On a mismatch it returns an error ([`R2-09`][n209-ggrs]), and it refuses sparse saving ([`R2-09`][n209-cost]);
+  the distance has to be smaller than the prediction window ([`sync_test_session.rs`][ggrs-sts] L34-L36).
 - **Two processes, a checksum a frame.**
   RetroArch's netplay test runs two frontends on the loopback with a test core that logs a CRC of its RAM each frame,
   and covers a state too large to roll back and a core whose states never hash alike
@@ -581,7 +585,7 @@ and the guard blocked the commit lists.
 
 - Notes of this repository, on `main` at `7238073`: [`R0-03`][r03], [`R1-23`][n23-ymir],
   the emulator studies [`R1-30`][n30] to [`R1-67`][n67] cited above, among them [`R1-36`][n36] and [`R1-41`][n41],
-  and [`R1-90`][n90], [`R1-91`][n91], [`R1-92`][n92].
+  and [`R1-90`][n90], [`R1-91`][n91], [`R1-92`][n92]; and [`R2-09`][n209-ggrs], read on 2026-12-04.
 - RetroArch: [`state_manager.c`][ra-sm], [`runahead.c`][ra-ra], [`config.def.h`][ra-cfg], [`CHANGES.md`][ra-chg],
   [`netplay_e2e.py`][ra-e2e].
 - libretro: ["RetroArch Run Ahead"][lr-ra] at `f25e7dda`; ["RetroArch, runahead and Raspberry Pi 4"][lr-blog],
@@ -604,7 +608,7 @@ and the guard blocked the commit lists.
   no revision shown.
 - TASVideos: ["Emulator Requirements"][tv-req], last edited 2026-07-15.
 - GGPO: [Developer Guide][ggpo] at `7ddadef8`.
-  GGRS: [sync test session][ggrs], 0.13.0.
+  GGRS: [sync test session][ggrs], 0.13.0; and [`sync_test_session.rs`][ggrs-sts] at `5ad0e634`, read on 2026-12-04.
 - Rust 1.91.0 documentation: [`HashMap`][rs-map], [`f32`][rs-f32], [`f64`][rs-f64];
   [Unstable Book, coroutines][rs-coro], nightly as of 2026-12-02.
 - Crates: bincode [docs.rs, 3.0.0][bc-docs], [crates.io][bc-crate], [3.0.0 README][bc-3], [2.0.1 README][bc-2];
@@ -631,6 +635,8 @@ and the guard blocked the commit lists.
 [n91-states]: R1-91-development-patterns.md#save-states-break-and-few-projects-promise-otherwise
 [n92]: R1-92-feature-baseline.md
 [n92-core]: R1-92-feature-baseline.md#features-that-constrain-core-design
+[n209-cost]: R2-09-netplay.md#what-rollback-costs
+[n209-ggrs]: R2-09-netplay.md#desyncs-handshakes-and-spectators
 [n30]: ../emulators/R1-30-sameboy.md
 [n30-state]: ../emulators/R1-30-sameboy.md#state-rewind-and-debugging
 [n30-well]: ../emulators/R1-30-sameboy.md#what-works-well
@@ -727,6 +733,7 @@ and the guard blocked the commit lists.
 [tv-req]: https://tasvideos.org/EmulatorResources/Requirements
 [ggpo]: https://github.com/pond3r/ggpo/blob/7ddadef8546a7d99ff0b3530c6056bc8ee4b9c0a/doc/DeveloperGuide.md
 [ggrs]: https://docs.rs/ggrs/0.13.0/ggrs/struct.SyncTestSession.html
+[ggrs-sts]: https://github.com/gschup/ggrs/blob/5ad0e634f98ddb7dd80aff9329a4b454e8945b45/src/sessions/sync_test_session.rs
 [rs-map]: https://doc.rust-lang.org/1.91.0/std/collections/struct.HashMap.html
 [rs-f32]: https://doc.rust-lang.org/1.91.0/std/primitive.f32.html
 [rs-f64]: https://doc.rust-lang.org/1.91.0/std/primitive.f64.html

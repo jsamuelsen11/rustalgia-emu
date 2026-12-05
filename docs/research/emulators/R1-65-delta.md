@@ -78,7 +78,8 @@ Statements on law and store policy in this note are findings, not legal advice.
   Of BIOS files the note records only whether a system needs one from the user.
   A community skin tutorial, `noah978.gitbook.io/delta-docs/skins`,
   was read as prose by one gatherer and is marked secondary; neither the verifiers nor the fix pass opened it,
-  so its statements were not re-checked.
+  so its statements were not re-checked here;
+  [R2-13](../topics/R2-13-input-and-peripherals.md#touch-layouts-and-skins) later re-read it against its raw text.
   It is not linked: it is not in the register, and it carries configuration examples and skin downloads.
   The filter left the outline of its examples in the gatherer's copy; nothing was taken and the copy was deleted
   (research log).
@@ -389,7 +390,8 @@ A commit title of February 2020 adds a skin for each game (observed);
 
 The format's only description is the community tutorial that the FAQ recommends
 (secondary; `noah978.gitbook.io/delta-docs/skins`, not linked, as Scope explains).
-One gatherer read it; the six statements below rest on that reading and were not re-checked.
+One gatherer read it, and [R2-13](../topics/R2-13-input-and-peripherals.md#touch-layouts-and-skins) re-read it against
+its raw text; the six statements below agree with both.
 By it, a skin is an archive of images and one description file.
 The file declares the system and a set of representations keyed by device, display type, and orientation.
 Each representation gives its images, a mapping size, button items with touch areas and one or more inputs,
@@ -401,10 +403,14 @@ The tutorial warns that properties may change.
 skins shown while a controller is connected, animated buttons,
 and skins for each pose of a folding phone arrived between 2022 and 2026
 ([releases][releases], 1.6; release notes, 1.7 and 2.0; commit titles, observed).
-Skins can declare fallback traits, which is what lets an iPhone skin run on an iPad (inference);
-loading such skins crashed until 1.6.2 ([App Store][as], version history).
+Skins can declare fallback traits: 1.6.1 "Supports using iPhone skins on iPad",
+and 1.6.2 "Fixed crash when loading certain skins with fallback traits"
+([release notes][rn], read again on 2026-12-04; [App Store][as], version history);
+that the traits are what let an iPhone skin run on an iPad is an inference.
 One gallery the FAQ links describes itself as serving Delta and two other iOS emulators
-(observed in the link text), so the format works as an interchange format on iOS (inference).
+(observed in the link text),
+so the format works as an interchange format on iOS (inference); Provenance reads Delta's skin archives,
+so Delta skins work unchanged there ([R1-66](R1-66-provenance.md#skins-controllers-and-play-with-others)).
 
 **Other input.**
 The app supports PS4, PS5, Xbox, and MFi controllers and keyboards, with mappings for each system and controller
@@ -640,7 +646,8 @@ A reading of the code would be needed for each of these, and for most of them th
 - **A touch layout is a data file with device traits and fallbacks.**
   New device shapes needed new representations and not a new interface, outsiders ship skins,
   and other iOS emulators read the format
-  ([Controller Skins][f-skins]; the community tutorial, secondary and not re-checked; the last point is an inference).
+  ([Controller Skins][f-skins]; the community tutorial, secondary,
+  re-read in [R2-13](../topics/R2-13-input-and-peripherals.md#touch-layouts-and-skins); the last point is an inference).
 - **States have classes with different overwrite rules.**
   Automatic states are a class apart from the user's own, and a locked state cannot be overwritten
   ([Save States][f-states]); that an automatic state never replaces a deliberate one is an inference.
@@ -723,7 +730,7 @@ The owner decides.
   Recommended for [R2-13][roadmap] and [R3-02][roadmap]: a declarative format of Rustalgia's own,
   with device traits and fallbacks, and import of Delta skins considered later from public documentation alone.
   Delta's format is defined by a closed framework and described only by a tutorial that says it may change
-  (secondary; not re-checked).
+  (secondary; re-read in [R2-13](../topics/R2-13-input-and-peripherals.md#touch-layouts-and-skins)).
 - **Publish what Delta does not.**
   Recommended for [R2-15][roadmap] and [R5-05][roadmap]:
   each release names the version of every component and carries its test results.
@@ -766,6 +773,7 @@ Repository notes and files:
 - [R0-02][r002]; [R0-03][r003]; [R1-11][s-gba]; [R1-12][s-ds]; [R1-15][s-nes]; [R1-16][s-n64]; [R1-22][s-sega];
   [R1-31][e-gambatte]; [R1-34][e-melonds]; [R1-51][e-snes9x]; [research guide][guide]; [research roadmap][roadmap];
   [ADR 0002][adr2]; [ADR 0003][adr3]; [ADR 0004][adr4]; [ADR 0006][adr6]; [source register][register].
+- Cited by later corrections: [R1-66](R1-66-provenance.md) and [R2-13](../topics/R2-13-input-and-peripherals.md).
 
 Delta's repository, at commit `8d768919b1fb6bf99ec2899b6e8e0146a8268637`:
 
@@ -778,8 +786,9 @@ Delta's repository, at commit `8d768919b1fb6bf99ec2899b6e8e0146a8268637`:
 
 Delta FAQ, pages with no revision shown:
 
-- [Home][f-home]; [index][f-index]; [Release Notes][rn], latest entry 2.0.2 of 2026-11-23; [Get Delta][f-get];
-  [Settings][f-settings]; [Access Patreon Benefits][f-patreon]; [Troubleshooting][f-trouble]; [Team][f-team].
+- [Home][f-home]; [index][f-index]; [Release Notes][rn], latest entry 2.0.2 of 2026-11-23,
+  read again on 2026-12-04 for 1.6.1 and 1.6.2; [Get Delta][f-get]; [Settings][f-settings];
+  [Access Patreon Benefits][f-patreon]; [Troubleshooting][f-trouble]; [Team][f-team].
 - [Save States][f-states]; [Incompatible Save States][f-incompat]; [Delta Sync][f-sync]; [Controller Skins][f-skins];
   [Hold Buttons][f-hold]; [Fast Forward][f-ff]; [Online Multiplayer][f-online]; [Customize Mupen64Plus][f-n64cfg].
 
@@ -791,7 +800,8 @@ Other sources:
 - [melonDS releases list][mds-rel], dates of 0.9.5 and 1.0.
 - Wikipedia, ["Delta (emulator)"][wp], revision 1388601047 of 2026-11-29; one gatherer read revision 1381633316.
 - Not linked: the community skin tutorial `noah978.gitbook.io/delta-docs/skins`, undated
-  (secondary; read by one gatherer and not re-checked).
+  (secondary; read by one gatherer, and re-read against its raw text for
+  [R2-13](../topics/R2-13-input-and-peripherals.md)).
 
 [r002]: ../topics/R0-02-legal-baseline.md
 [r002-take]: ../topics/R0-02-legal-baseline.md#takedown-and-enforcement-history

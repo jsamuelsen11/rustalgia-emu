@@ -44,6 +44,24 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R1-25](R1-25-arcade-family.md) | Which arcade emulators matter, how they work, and the family's legal exposure and difficulty |
 | [R1-26](R1-26-other-consoles-family.md) | Which other console and handheld emulators matter, and the family's legal exposure and difficulty |
 | [R1-27](R1-27-home-computers-family.md) | Which home computer emulators matter, and the family's legal exposure and difficulty |
+| [R1-90](R1-90-functional-area-map.md) | Which functional areas every emulator has, and which are shared across systems |
+| [R1-91](R1-91-development-patterns.md) | What emulator authors do, what went wrong for them, and what they regret |
+| [R1-92](R1-92-feature-baseline.md) | What users of the popular emulators expect, as a feature baseline |
+| [R2-01](R2-01-cpu-execution.md) | How to run guest processor code: interpreters, cached interpreters, and recompilers |
+| [R2-02](R2-02-memory.md) | How to model buses, address maps, and fast memory access |
+| [R2-03](R2-03-timing-and-scheduling.md) | How to advance emulated time across many systems, and in what unit |
+| [R2-04](R2-04-video-2d.md) | How to render tile and sprite hardware in software |
+| [R2-05](R2-05-video-3d.md) | How to render 3D-era consoles on a host GPU, and avoid shader stutter |
+| [R2-06](R2-06-audio.md) | How to synthesise each console's sound and resample it to the host's rate |
+| [R2-07](R2-07-sync-and-latency.md) | How to pace frames, keep audio and video in step, and keep input latency low |
+| [R2-08](R2-08-save-states.md) | How to save state so that states, rewind, run-ahead, replays, and netplay all work |
+| [R2-09](R2-09-netplay.md) | How to offer play over a network and emulated link cables |
+| [R2-10](R2-10-core-and-frontend.md) | Where the boundary between cores and frontends sits, and what crosses it |
+| [R2-11](R2-11-media-formats.md) | Which media and storage formats to read and write, and through what interface |
+| [R2-12](R2-12-firmware.md) | How to handle firmware, system by system, within the project's rules and the law |
+| [R2-13](R2-13-input-and-peripherals.md) | How to model emulated input devices and map host controllers to them |
+| [R2-14](R2-14-debugging-and-tools.md) | What debugging, tracing, cheat, and achievement support to build |
+| [R2-15](R2-15-verifying-accuracy.md) | How to verify accuracy on every change and at every release |
 
 ## Conventions
 

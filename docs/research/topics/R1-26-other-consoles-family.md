@@ -209,10 +209,12 @@ Sources by row: each project's README, licence file, metadata, site, or libretro
   [SuperGrafx][beetle-sgx], [PC-FX][beetle-pcfx], [Lynx][beetle-lynx], [NeoPop][beetle-ngp], [Cygne][beetle-ws],
   and [VB][beetle-vb], each with a bare GPL-2.0 COPYING (licence files), so all are walled.
   Beetle PCE FAST lists `syscard3.pce` as required ([libretro, "Beetle PCE FAST"][lr-pcefast]).
-- [ares][ares-gh] "focuses on accuracy and preservation" and builds for Windows, macOS, Linux, and BSD (README);
-  its site lists the WonderSwan and Color, Pocket Challenge V2, ColecoVision, PC Engine, SuperGrafx, My Vision,
-  and Neo Geo Pocket and Color as supported, and the 2600, PC Engine CD, Neo Geo AES, and LaserActive as experimental
-  ([ares site][ares-site]).
+- [ares][ares-gh] "focuses on accuracy and preservation" and builds for Windows, macOS, Linux, and BSD (README),
+  though its official binaries are for Windows and macOS only, with Linux and FreeBSD left to packagers
+  ([R1-60, "Project history and practice"](../emulators/R1-60-ares.md#project-history-and-practice);
+  corrected 2026-12-04); its site lists the WonderSwan and Color, Pocket Challenge V2, ColecoVision, PC Engine,
+  SuperGrafx, My Vision, and Neo Geo Pocket and Color as supported, and the 2600, PC Engine CD, Neo Geo AES,
+  and LaserActive as experimental ([ares site][ares-site]).
   It forked from higan in 2020 to add systems
   that higan's "cycle-accurate model" could not take ([about][ares-about]). [v148][ares-148] improved the 2600's RIOT
   and the PC Engine's burst mode.

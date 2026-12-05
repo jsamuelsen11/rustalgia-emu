@@ -120,6 +120,8 @@ the rest of each repository keeps its tier.
 It does not apply it to high-level audio, because the DSP program comes with each title,
 and the [glossary](../../glossary/terms.md#firmware) counts only code stored in the device as firmware.
 Facts these projects took from analysis of DSP firmware are still not recorded without a hardware test.
+The register has since closed the high-level audio folders of Azahar and Panda3DS, the DSP folder of Tanuki3DS,
+and melonDS's DSP HLE as a precaution (lines dated 2026-11-27).
 
 Popularity, as one rough sign (observed, 2026-11-25): Azahar has 8,789 GitHub stars, Citra MMJ 2,781, AzaharPlus 1,493,
 Panda3DS 1,417, 3Beans 673, Manic EMU 670, Mikage's Developer Edition 423, ScarletNX 365, Tanuki3DS 344, Borked3DS 279,
@@ -345,7 +347,8 @@ The upstream repository returns 404, and Azahar keeps a fork (observed).
   (5,000,000+ downloads); from 4 March 2024 its listing returns 404 (Play listing captures, observed).
   Lime3DS's listing existed by November 2024 and became Azahar's by May 2025
   ([Azahar on Google Play][az-play]; captures, observed).
-  Azahar's faster file access needs a permission Google Play forbids,
+  Azahar's faster file access needs a permission Google Play forbids, All files access
+  ([R2-11, "How files reach the core on each host"](R2-11-media-formats.md#how-files-reach-the-core-on-each-host)),
   so a second "Vanilla" build is offered outside the store ([README][azahar]).
   F-Droid lists no Citra, Azahar, or Panda3DS package (observed).
 
@@ -528,7 +531,7 @@ This section builds on [R0-02](R0-02-legal-baseline.md) and is not legal advice.
   The lock-out is signatures and encryption from the boot ROM
   ([R1-03, "Boot chains"](R1-03-primer-sixth-generation.md#boot-chains-and-security-processors)), not a logo check.
   Each title carries the logo the system shows at boot
-  (from memory; the page that would confirm it documents content encryption, so it was not opened),
+  ([R2-11, "Keys, checks, and provenance by format"](R2-11-media-formats.md#keys-checks-and-provenance-by-format)),
   so an emulator that draws the title's own logo holds no copy,
   as [R0-02, "Boot logos"](R0-02-legal-baseline.md#boot-logos) finds for the Game Boy;
   freeShop's notice shows Nintendo registered that logo data.
@@ -651,8 +654,9 @@ These are recommendations for the owner, who decides; the pull request lists the
   a statement from the project, or the Azahar study ([R1-36](../emulators/R1-36-azahar.md)) asking it.
 - Whether 3Beans or Corgi3DS runs DS or GBA mode: running them, which needs boot ROMs the project may not obtain,
   or a statement from their authors.
-- How each title's boot logo is stored: 3dbrew's "NCCH" page documents content encryption and key slots,
-  so the key-page hazard bars it; a 3dbrew page with no key material, or a console test, for R1-12 or R2-11.
+- How each title's boot logo is stored:
+  answered by [R2-11](R2-11-media-formats.md#keys-checks-and-provenance-by-format),
+  which finds a compressed logo file in each title's ExeFS.
 
 ## Sources
 

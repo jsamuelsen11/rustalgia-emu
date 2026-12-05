@@ -154,6 +154,7 @@ flowchart TD
 A header says the core is treated as a library and not as a main program,
 because interfaces that control it are easier to write that way ([`Host.h`][d-host], L22-L25).
 The frontend supplies nineteen free functions (L43-L78), bound at link time, so a binary has one frontend (inference).
+The Android side adds 53 native functions and 51 Kotlin declarations ([R2-10][r210]).
 
 **State.**
 One system object owns every subsystem and the mode flags, among them dual core, MMU, and Wii.
@@ -194,6 +195,8 @@ The GPU runs in one of three ways, all in one file ([`Fifo.cpp`][d-fifo]):
 
 In the deterministic mode the GPU thread decodes only what the CPU thread has published,
 so nothing the game can observe is written by the GPU thread (inference).
+A fourth option, off by default, holds the GPU thread within 200,000 cycles of the CPU,
+and a user setting can override the determinism flag ([R2-03][r203-det]).
 
 One flag says that determinism is wanted, and it is true exactly while a movie is active or netplay runs.
 A change moves the FIFO between modes, tells high-level IOS, and clears the recompiler's cache,
@@ -207,8 +210,8 @@ One project member has judged plain dual core in public.
 It says the mode is faster but lets the timing of the host's GPU, interface, and driver leak into the emulation,
 and adds: "None of these glitches/crashes can be fixed".
 The proposal was closed unmerged on 2020-07-16 (GitHub API).
-The mode remains; the pull request proposed to turn it off for fresh installs, so it was on by default in 2016,
-and the setting's present default was not read.
+The mode remains; the pull request proposed to turn it off for fresh installs, so it was on by default in 2016;
+it is now off by default except on Android ([R2-03][r203-det]).
 
 ### Time
 
@@ -267,7 +270,8 @@ No folder holds a shared intermediate representation (observed from folder names
 - **Shared analysis.**
   Block analysis, the block cache, and the accuracy switches belong to the shared base.
   The cached interpreter derives from it, and a block there is a sequence of call-back records
-  ([`CachedInterpreter.cpp`][d-cached], L61-L94).
+  ([`CachedInterpreter.cpp`][d-cached], L61-L94);
+  a 2024 report puts it at 3 to 4 times the interpreter and still no alternative to a recompiler ([R2-01][r201-ci]).
   The interpreter's fast loop groups instructions into blocks ended by branches,
   so that its timing resembles the recompilers' ([`Interpreter.cpp`][d-interp], L227-L286).
   Analysis can follow branches (L886-L896) and move a compare beside the branch that uses it (L506-L593);
@@ -278,6 +282,8 @@ No folder holds a shared intermediate representation (observed from folder names
   Blocks assume that some registers hold their values, with a check at entry,
   and writes to the graphics FIFO through computed addresses are learnt by profiling the slow path
   (L981-L1060 and L1357-L1364).
+  Device registers have declared handler kinds,
+  which the x86-64 recompiler inlines at known addresses ([R2-02][r202-dec]).
 - **Block cache.**
   Blocks are keyed by effective address, translation-state bits, and physical address.
   The fast path is a table of entry points in a lazily committed region of 64 GiB
@@ -291,6 +297,8 @@ No folder holds a shared intermediate representation (observed from folder names
 - **Fast memory.**
   Two host views of 4 GiB, for translation off and on, each have 2 GiB of guard space on either side
   ([`Memmap.h`][d-memmap], L234-L262).
+  Pages the guest's page table maps are mirrored too, grouped into larger host pages where the host's are larger
+  ([R2-02][r202-mmu]; [R2-02][r202-host]).
   An access compiles to one host access; a fault is caught, a trampoline to the slow path is generated,
   and the site is overwritten with a jump to it, so a device access faults once ([`Jit.cpp`][d-jit], L131-L260).
 - **Accuracy switches.**
@@ -353,6 +361,9 @@ Resampling and speed changes use granular synthesis on windowed, overlapping gra
 Pacing follows emulated time.
 A target cycle maps to a host time, and the thread sleeps until then; if the host is behind by more than a set maximum,
 the reference moves so that there is no burst to catch up ([`CoreTiming.cpp`][d-timing], L436-L495).
+Frames are presented at a host time computed from emulated time, duplicate frames are skipped by default,
+and speed and maximum speed are reported ([R2-07][r207-bridge]; [R2-07][r207-timers]).
+On Android the audio back end is OpenSL ES at the device's native rate and buffer size ([R2-07][r207-hosts]).
 The throttle is called before each controller poll, so input is read as late as possible
 ([`VideoInterface.cpp`][d-vi], L889-L896 and L949-L959).
 
@@ -378,6 +389,8 @@ The file records the game, the settings that affect sync, and a checksum of the 
 ([`Movie.cpp`][d-movie], L1299-L1350).
 A comment gives the design's limit: playback is correct only if the emulator polls the controllers in the order used
 when recording (L1122-L1123).
+Input is logged per poll, a lag frame is one with no poll ([R2-13][r213]),
+and the movie records where the emulated clock starts and restores it ([R2-08][r208]).
 
 **Netplay.**
 It is lockstep on inputs with a pad buffer:
@@ -386,14 +399,19 @@ neither the server file nor the [client file][d-npc] holds the word "rollback" o
 The host gathers its settings (L1357-L1485) and sends them to every client when the game starts
 ([`NetPlayServer.cpp`][d-nps], L1580-L1700).
 Each client reports a time-base value for each frame, and the server names an outlier (L1069-L1112);
-a desynchronisation is detected, not repaired.
+a desynchronisation is detected, not repaired, and checking stops until the next game.
+A host-input-authority mode, with a golf variant, sends inputs only to the host, which re-broadcasts them;
+nobody joins while a game runs ([R2-09][r209]).
+The host's floating-point settings are sent, and host fused multiply-add is used only
+if every player has it ([R2-08][r208]).
 The [2609 report][b-2609] says the ARM64 and x86-64 recompilers "are not completely identical",
 that the differences are likely to desynchronise netplay between them, though not in every game,
 and that framebuffer read-back differs between graphics drivers.
 
 **Storage.**
 RVZ, Dolphin's own disc format (from memory), is documented in the tree as "closely based on WIA",
-with Zstandard compression added ([`docs/WiaAndRvz.md`][d-wia], L172-L203).
+which Wiimm's ISO Tools defined ([R2-11][r211]), with Zstandard compression added
+([`docs/WiaAndRvz.md`][d-wia], L172-L203).
 
 ### Tests and published results
 
@@ -450,8 +468,8 @@ while the software renderer handled every such game.
 
 **Compatibility.**
 The [list][d-compat], captured on 12 November 2026, rates 67.2 % of titles Perfect and 30.7 % Playable.
-The ratings are set by users, as the survey records, and the list page shows no build beside a rating
-(observed; the pages for single titles were not read).
+The ratings are set by users, as the survey records, and the list page shows no build beside a rating (observed);
+the wiki's title pages record each test with a revision and a tester ([R2-15][r215]).
 No third-party results that include Dolphin were found (searched the sources above and the
 [survey](../topics/R1-17-gamecube-wii-wii-u-family.md#tests-oracles-and-published-results)).
 
@@ -511,7 +529,7 @@ No third-party results that include Dolphin were found (searched the sources abo
 | Fast memory | host views with fault and patch | a table of host pointers, with call-backs |
 | Recompiler tests | routines against the portable reference, on each host | snapshots of generated code |
 | DSP | high-level, and low-level with an x86-64 recompiler | low-level interpreter only |
-| Graphics | five native back ends, software, null | one renderer through wgpu |
+| Graphics | five native back ends, software, null | one renderer through wgpu: Vulkan, Metal, Direct3D 12 |
 
 **Structure.**
 The system crate owns machine state, the bus, the scheduler, hardware models, and GPU state decoding.
@@ -520,7 +538,9 @@ and the app hands in implementations ([`cores.rs`][l-cores], L15-L35; [`system.r
 By its own rule, modules supply functions such as rendering or input and emulate nothing
 ([`modules.rs`][l-modules], L1-L4).
 One loop runs the CPU core until an event is due, runs events, and gives the DSP its share
-([`lib.rs`][l-lib], L39-L71); events are a sorted queue of times and handlers ([`scheduler.rs`][l-sched], L1-L185).
+([`lib.rs`][l-lib], L39-L71);
+events are a sorted double-ended queue of times and handlers
+([`scheduler.rs`][l-sched], L1-L185), keyed by function pointer and not serialised ([R2-03][r203-rust]).
 The system crate emits about thirty render actions, each at most 64 bytes;
 that list is the whole boundary between emulation and the graphics interface ([`render.rs`][l-render], L179-L241).
 
@@ -529,7 +549,8 @@ The translator knows only processor state and a table of call-backs, not the sys
 ([`hooks.rs`][l-hooks], L9-L101).
 One translator serves x86-64 and ARM64 through Cranelift.
 Around it the project wrote an allocator for executable memory and unwind registration
-(listing: a crate and a file, by name),
+(listing: a crate and a file, by name;
+the allocator lacks an instruction-cache flush on ARM64 Linux and Android and assumes 4 KiB pages, [R2-01][r201-mem]),
 relocation helpers ([`jitclif/src/lib.rs`][l-jitclif], L11-L12),
 and a persistent cache of compiled blocks keyed by a hash that takes in the host target and its flags
 ([`cache.rs`][l-cache], L23-L110), so a cache does not travel between hosts whose target or flags differ (inference).
@@ -568,6 +589,7 @@ The claim is incomplete in three ways:
 
 As a legal finding, the copied images sit in a folder at the repository root with no licence statement (listing),
 in a project whose README says "Most of the emulator is licensed under GPLv3" (L186),
+though the renderer's manifest says GPL-3.0-only ([R2-05][r205-legal]),
 with no notice of Dolphin's copyright beyond a link.
 Dolphin's licence allows use under GPL-3.0, if the ROM is under the project licence (inference; its folder is closed).
 
@@ -590,7 +612,8 @@ Dolphin's licence allows use under GPL-3.0, if the ROM is under the project lice
   The compare loader, an optional mode, and the routine tests, of which one was read,
   hold generated code to portable code bit for bit.
 - **Shader stutter largely removed without losing specialised shaders.**
-  The [Ubershaders post][b-uber] calls it "effectively solved" and lists drivers on which some remains.
+  The [Ubershaders post][b-uber] calls it "effectively solved" and lists drivers on which some remains;
+  pipeline-based APIs brought some back until changes 5.0-16930 and 5.0-17403 in 2022 ([R2-05][r205-st]).
   The hybrid mode draws at once with the ubershader while the specialised shader compiles,
   and identifier caches that do not depend on the host let a later run precompile ([`ShaderCache.cpp`][d-shadercache]).
 - **Review, wide builds, and releases without a freeze.**
@@ -604,6 +627,7 @@ Dolphin's licence allows use under GPL-3.0, if the ROM is under the project lice
   Three synchronisation designs now coexist in one file, and the single-core path has a tick budget, not a model.
 - **A fast default is paid for with per-game exceptions.**
   1,887 settings files ship with the emulator, and bounding box is off unless one of them enables it.
+  Nor is the default output hardware-exact: scaled copies and 24-bit colour are on ([R2-05][r205-acc]).
   That the default causes the files is an inference from the [FAQ][d-faq] and from the [wiki's][w-config] remark
   that Dolphin "will usually disable Dual Core in games that are especially sensitive".
 - **Two recompilers and an interpreter, up to three implementations of an instruction.**
@@ -838,3 +862,22 @@ Other projects, read 2026-11-28:
 [pr-3804]: https://github.com/dolphin-emu/dolphin/pull/3804
 [pr-9342]: https://github.com/dolphin-emu/dolphin/pull/9342
 [w-config]: https://wiki.dolphin-emu.org/index.php?title=Configuration_Guide
+[r201-ci]: ../topics/R2-01-cpu-execution.md#cached-and-ir-interpreters
+[r201-mem]: ../topics/R2-01-cpu-execution.md#rust-code-generators-and-executable-memory
+[r202-dec]: ../topics/R2-02-memory.md#how-the-studied-emulators-decode-addresses
+[r202-host]: ../topics/R2-02-memory.md#host-support-page-size-and-the-address-space-budget
+[r202-mmu]: ../topics/R2-02-memory.md#guest-mmus-and-code-invalidation
+[r203-det]: ../topics/R2-03-timing-and-scheduling.md#determinism-threads-and-host-time
+[r203-rust]: ../topics/R2-03-timing-and-scheduling.md#rust-mechanisms-for-each-model
+[r205-acc]: ../topics/R2-05-video-3d.md#accuracy-against-enhancement
+[r205-legal]: ../topics/R2-05-video-3d.md#legal-and-provenance-findings
+[r205-st]: ../topics/R2-05-video-3d.md#answers-to-stutter
+[r207-bridge]: ../topics/R2-07-sync-and-latency.md#bridging-a-display-that-runs-at-another-rate
+[r207-hosts]: ../topics/R2-07-sync-and-latency.md#what-the-hosts-offer
+[r207-timers]: ../topics/R2-07-sync-and-latency.md#timers-stalls-and-reporting
+[r208]: ../topics/R2-08-save-states.md#what-breaks-determinism
+[r209]: ../topics/R2-09-netplay.md#lockstep-and-host-authoritative-input
+[r210]: ../topics/R2-10-core-and-frontend.md#crossing-languages-and-hosts
+[r211]: ../topics/R2-11-media-formats.md#gamecube-wii-and-psp-containers
+[r213]: ../topics/R2-13-input-and-peripherals.md#recording-the-polling-point-and-lag
+[r215]: ../topics/R2-15-verifying-accuracy.md#compatibility-lists

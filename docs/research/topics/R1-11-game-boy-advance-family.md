@@ -128,7 +128,8 @@ but to do so would require a major rewrite of some of the foundational elements 
 ([emulation accuracy post][mgba-acc]).
 The [FAQ][mgba-faq] says no game fails to boot, with known bugs in some.
 The README names one missing feature, the object window in bitmap modes 3 to 5.
-Whether the core is an interpreter only was not found in prose; it ships no recompiler (from memory).
+Its `master` branch ships only interpreters; branches for a recompiler and a cached interpreter date from 2016
+([R1-32, "Processors"](../emulators/R1-32-mgba.md#processors)).
 
 Features, from the README and FAQ: rewind, Lua scripting, cheat codes,
 GameShark and Action Replay snapshot import and export, patches, a command-line debugger, and a GDB stub.
@@ -597,7 +598,8 @@ This section builds on [R0-02](R0-02-legal-baseline.md) and is not legal advice.
   which this note recommends adding to the roadmap.
 - Whether the mGBA suite's expectations, beyond the one commit [R0-05](R0-05-source-map.md) found matched to hardware,
   were checked on a console: the mGBA study ([R1-32](../emulators/R1-32-mgba.md)) can read its history.
-- Whether mGBA ships only an interpreter: the mGBA study, which may read its source.
+- Whether mGBA ships only an interpreter: answered by the mGBA study, which found only interpreters on `master`
+  ([R1-32, "Processors"](../emulators/R1-32-mgba.md#processors)).
 - How open-bus and prefetch details differ on the SP, Micro, and DS beyond GBATEK: console measurements,
   for which no roadmap item exists yet.
 - When and why Pizza Boy returned to Google Play: its [listing][pizza],

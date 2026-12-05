@@ -309,9 +309,12 @@ and none ships replacement firmware files (inference from the READMEs and docume
   Apple's rule 5.2.1 forbids "copycat representations" ([App Review Guidelines][apple-guidelines]).
 - Apple allows emulators under rule 4.7 and never mentions JIT
   (search of the guideline text),
-  and its JIT entitlement lists macOS only (Apple's entitlement documentation; observed).
+  and its JIT entitlement lists macOS only
+  (Apple's entitlement documentation; observed);
+  on iOS, Apple offers JIT only to alternative browser engines in the EU
+  ([R2-01, "Host rules for generated code"](R2-01-cpu-execution.md#host-rules-for-generated-code)).
   So an iOS Switch emulator is sideloaded and needs a tool such as [StikDebug][stikdebug],
-  which says it is "no longer available on the App Store" (inference from both).
+  which says it is "no longer available on the App Store" (inference from these).
 - Android's developer verification will expand to all apps on certified devices in 2027
   ([Android developer verification][android-verify]);
   the Android builds of Eden, Citron Neo, Kenji-NX, and Lemon are installed outside any store today (inference).

@@ -235,6 +235,10 @@ one call for each bus cycle ([`wdc65816.hpp`][b-65816], lines 9 to 18).
 The console's CPU turns each bus cycle into 6, 8, or 12 master clocks, by address region and the fast-ROM setting.
 A read spends all but the last 4 clocks, performs the access, and then spends 4; a write spends the whole cycle first
 ([`cpu/memory.cpp`][b-cpu-mem], lines 1 to 82).
+The bus decodes the 24-bit space through two tables of 16 Mi entries,
+a one-byte number for one of 255 handler pairs and a 32-bit offset for each address, 80 MiB in all
+([`memory/memory.cpp`][b-bus], lines 23, 24, and 37; calculated),
+the design that [R2-02](../topics/R2-02-memory.md#how-the-studied-emulators-decode-addresses) reads in ares.
 
 Inside a step the CPU advances its horizontal and vertical counters 2 clocks at a time
 and polls the two interrupt lines on alternate ticks ([`cpu/timing.cpp`][b-cpu-timing], lines 11 to 16 and 52 to 77).
@@ -346,6 +350,9 @@ The comments on the per-game list name the kinds: mid-scanline effects, a fault 
 a pseudo-high-resolution use, a sprite change in mid-frame, and remnants after a transition
 ([`hacks.cpp`][p-hacks], lines 12 to 26; kinds only).
 [Issue 79][i-79], open since 2020-10-22, asks for the colour blending to be fixed so that two entries can go.
+Only the fast renderer carries HD Mode 7 and an option, off by default, that raises both per-line sprite bounds to 128,
+which changes the overflow flags a game can read
+([R2-04](../topics/R2-04-video-2d.md#enhancements-and-the-hardware-path); inference there).
 
 ### Audio and frame pacing
 
@@ -362,7 +369,12 @@ and the audio layer passes the frame to one of eleven drivers ([audio layer][r-a
 For every output frame the audio layer reads how full the driver's buffer is, from 0 to 1,
 and sets the input rate of a second resampler to the nominal rate scaled between 0.5 % below and 0.5 % above,
 so that the buffer is steered towards half full (audio layer, lines 121 to 139).
-It needs a driver that reports its fill level (lines 76 to 80).
+It needs a driver that reports its fill level
+(lines 76 to 80);
+by the settings tooltip that means OSS, XAudio2, or waveOut, with a 60 Hz display for NTSC games and 50 Hz
+for PAL ([R2-07](../topics/R2-07-sync-and-latency.md#bridging-a-display-that-runs-at-another-rate)).
+The drivers page offers two presets, "Adaptive Sync"
+and "Dynamic Rate Control" ([R2-07](../topics/R2-07-sync-and-latency.md#what-holds-the-loop-in-the-studied-emulators)).
 Host and console clocks never match, so with a fixed ratio either video or audio has to stutter
 ([Near, "Dynamic Rate Control"][near-drc]; lead).
 
@@ -610,9 +622,8 @@ Its upkeep lags its platforms: Qt 4 support was removed only on 2025-08-30, and 
 ## What works well
 
 - **Relative integer clocks.**
-  One counter for each chip, scaled by the other side's frequency, compares unrelated clock rates with no division,
-  (read in [`cpu/timing.cpp`][b-cpu-timing] and [`smp/timing.cpp`][b-smp-timing]; the last point is an inference).
-  (inference; read in [`cpu/timing.cpp`][b-cpu-timing] and [`smp/timing.cpp`][b-smp-timing]).
+  One counter for each chip, scaled by the other side's frequency, compares unrelated clock rates with no division
+  (read in [`cpu/timing.cpp`][b-cpu-timing] and [`smp/timing.cpp`][b-smp-timing]).
 - **Catch-up when chips can observe each other, plus a forced catch-up.**
   The CPU and a chip are brought into step at accesses to shared registers, at every scanline,
   and when a lead passes a bound, which is a small rule
@@ -757,9 +768,11 @@ bsnes, project documents, structure, and timing:
 - Under `bsnes/emulator`: [`emulator.hpp`][b-emu]; [`interface.hpp`][b-iface]; [`platform.hpp`][b-platform].
 - Under `bsnes/sfc`: [`sfc.hpp`][b-sfc]; [`system/system.cpp`][b-system]; [`system/serialization.cpp`][b-serial];
   [`interface/configuration.hpp`][b-config-h]; [`cpu/cpu.cpp`][b-cpu]; [`cpu/timing.cpp`][b-cpu-timing];
-  [`cpu/memory.cpp`][b-cpu-mem]; [`cpu/io.cpp`][b-cpu-io]; [`smp/smp.cpp`][b-smp]; [`smp/timing.cpp`][b-smp-timing];
-  [`ppu/ppu.cpp`][b-ppu]; [`ppu/main.cpp`][b-ppu-main]; [`coprocessor/coprocessor.cpp`][b-coproc];
-  [`coprocessor/sa1/sa1.cpp`][b-sa1]; [`coprocessor/sa1/io.cpp`][b-sa1-io]
+  [`cpu/memory.cpp`][b-cpu-mem]; [`memory/memory.cpp`][b-bus]
+  (read 2026-12-04);
+  [`cpu/io.cpp`][b-cpu-io]; [`smp/smp.cpp`][b-smp]; [`smp/timing.cpp`][b-smp-timing]; [`ppu/ppu.cpp`][b-ppu];
+  [`ppu/main.cpp`][b-ppu-main]; [`coprocessor/coprocessor.cpp`][b-coproc]; [`coprocessor/sa1/sa1.cpp`][b-sa1];
+  [`coprocessor/sa1/io.cpp`][b-sa1-io]
   (searched; read 2026-11-30);
   [`coprocessor/icd/icd.cpp`][b-icd]; [`cartridge/load.cpp`][b-cart-load]
   (lines 361 to 616); and `ppu/io.cpp` and `smp/io.cpp`, searched only.
@@ -831,6 +844,7 @@ Press, lineage, and results:
 [b-cpu]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/cpu/cpu.cpp
 [b-cpu-timing]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/cpu/timing.cpp
 [b-cpu-mem]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/cpu/memory.cpp
+[b-bus]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/memory/memory.cpp
 [b-cpu-io]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/cpu/io.cpp
 [b-smp]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/smp/smp.cpp
 [b-smp-timing]: https://github.com/bsnes-emu/bsnes/blob/d217a2c6a465959876c142076a526dac3c9329f4/bsnes/sfc/smp/timing.cpp

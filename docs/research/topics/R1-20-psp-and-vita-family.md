@@ -161,8 +161,11 @@ Closed repositories are named without links throughout.
 - Its own documents list what it does not model: CPU caches, colour depth below 32 bits, and accurate reverb,
   and the operating system is simulated ([PPSSPP, Known differences][pp-known]).
   The XMB page adds that the PSP Go's firmware is not supported ([PPSSPP, VSH][pp-vsh]).
-- Its AI policy requires contributors to disclose AI use (same),
-  and its 2026 GE and VFPU results were AI-assisted by their posts' own account ("Tests and published results").
+- Its AI policy of 2026-05-11 allows AI for research, coding, and reverse engineering,
+  and requires pull requests opened by agents to disclose it
+  ([R1-44, "Project history and practice"](../emulators/R1-44-ppsspp.md#project-history-and-practice);
+  corrected 2026-12-04), and its 2026 GE and VFPU results were AI-assisted by their posts' own account
+  ("Tests and published results").
 - On Vita emulation its FAQ answers "No", saying the Vita has "a completely different machine architecture,
   much more powerful than the PSP and with different security technologies" ([PPSSPP FAQ][pp-faq]).
 
@@ -482,6 +485,8 @@ It is not legal advice.
   after which "the software renderer reproduces 125 of a set of 132 frame dumps from various games,
   bit-exact pixel by pixel against the same dumps played back on a real PSP" ([PPSSPP, GE news post][pp-ge-news]).
   Its frame-dump repository, about 1.2 GB of captured game data, has no licence and is not to be cloned.
+  A second repository of frame dumps serves continuous integration and is closed as well
+  ([R1-44, "Scope"](../emulators/R1-44-ppsspp.md#scope); corrected 2026-12-04).
 - The VFPU result: tables dumped from a real PSP had made eight functions bit-exact,
   and AI-derived formulas now reproduce them "bit-exact over every one of the 2^32 float inputs" from about 10 KB of
   coefficients ([PPSSPP, "Cracking VFPU math functions using AI"][pp-vfpu-news]).
@@ -584,6 +589,8 @@ The owner decides each of these; the pull request lists them.
 
 - Does [PPSSPP][ppsspp] hold key tables outside its KIRK folder, as memory suggests for its module decrypter?
   [R1-44](../emulators/R1-44-ppsspp.md), which reads its open code, would find the path for the register to close.
+  Answered: the study names the files that hold decryption outside that folder, all closed
+  ([R1-44, "Scope"](../emulators/R1-44-ppsspp.md#scope); corrected 2026-12-04).
 - How does a Vita behave where no emulator documents it?
   A test suite would need homebrew on a console, which the Vita licence bars (inference); [R6-01][phase6] decides.
 

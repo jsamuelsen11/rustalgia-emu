@@ -363,6 +363,8 @@ The version file is stored uncompressed so that any build can read it (lines 927
 
 One 32-bit number is the version: a high half that classes the build, `0x9A5D` at this commit,
 and a low half that counts format changes ([`SaveState.h`][p-ss-h], lines 24 to 30 and 92 to 98).
+In practice the high half is the one bumped: it rose from `0x9A29` on 2021-11-21 to `0x9A5D`,
+with the low half 0 at both ends ([R2-08](../topics/R2-08-save-states.md#formats-and-how-long-their-states-last)).
 A state is refused if it is newer than the build or its high half differs,
 and the message tells the user to fetch the matching release and save to a memory card
 (`SaveState.cpp`, lines 1101 to 1118).

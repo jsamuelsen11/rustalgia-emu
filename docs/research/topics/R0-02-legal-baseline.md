@@ -977,6 +977,8 @@ No firmware, key, or game was obtained for this section, and no replacement BIOS
   [SkyEmu](https://github.com/skylersaleh/SkyEmu) says its replacements "lack many of the features of the native
   firmware/BIOS (such as colorizing GB games and the startup splashes) and are not as accurate".
   PCSX2 says that for the PlayStation 2 BIOS "no open-source alternative exists".
+  [R1-19](R1-19-playstation-2-family.md#legal-exposure) later found a high-level BIOS in Play!
+  and an experimental replacement, OpenPS2BIOS, shipped by PS5SX2, both closed (correction of 2026-12-04).
 
 #### Boot logos
 
@@ -1675,6 +1677,9 @@ Options 11 to 13 concern patents, and options 14 to 16 concern names and imagery
   and other projects' replacements are closed-tier material under
   [ADR 0001](../../adr/0001-restrict-reading-by-licence-tier.md#closed-tier); any logo or message it draws is the
   project's own act.
+  [ADR 0006](../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#closed-tier) has
+  since superseded ADR 0001, and its closed tier also covers replacement boot code for a cartridge
+  or a coprocessor's ROM (correction of 2026-12-04).
 - **Gains:** nothing of the maker's is needed to run; the facts of Connectix;
   a Game Boy replacement needs no copy of the logo, because the cartridge supplies it.
 - **Used by:** [mGBA](https://github.com/mgba-emu/mgba), SkyEmu, [SameBoy](https://github.com/LIJI32/SameBoy),

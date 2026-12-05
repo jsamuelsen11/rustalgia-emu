@@ -66,6 +66,8 @@ The libraries' licences would have to be settled before the relicensing the main
     `Windows/DirectXTK`, `UI/ThirdParty`, and under `Utilities` the folders or files `HQX`, `xBRZ`, `Scale2x`,
     `KreedSaiEagle`, `NTSC`, `miniz`, `spng`, `kissfft`, `magic_enum`, `safe_ptr`, `sha1`, `md5`, `Audio/blip_buf`,
     `Audio/stb_vorbis`, `Audio/orfanidis_eq`, `Video/ZmbvCodec`, `Video/gif.h`, and the librashader headers.
+    Of these, `Audio/blip_buf` is blip_buf 1.1.0 under LGPL-2.1
+    or later by its header ([R2-06](../topics/R2-06-audio.md#band-limited-step-synthesis)).
   - Also unopened: `Core/NES/BisqwitNtscFilter.*` and `Core/Shared/Video/DrawStringCommand.cpp`
     (font data),
     whose origins are not stated; the "BIOS" sections of the libretro documentation; nightly build downloads;
@@ -418,10 +420,15 @@ Each core has its own sound chip model and first-stage mixer,
 and all push stereo 16-bit samples at a native rate into one shared mixer ([`SoundMixer.cpp`][c-mixer]).
 The NES stage feeds time-stamped level changes to the bundled band-limited synthesis library and produces 96 kHz
 ([`NesSoundMixer.cpp`][c-nesmixer], observed).
-The shared mixer resamples with Hermite interpolation, mixes in extra providers such as CD audio,
-applies an optional equaliser, reverb, and cross-feed, and hands the block to rewind, recorders, and the host device.
+The shared mixer resamples with Hermite interpolation,
+after a fourth-order Butterworth low-pass at the output's Nyquist frequency
+when downsampling ([R2-06](../topics/R2-06-audio.md#resamplers-windowed-sinc-polynomials-and-pre-filters)),
+mixes in extra providers such as CD audio, applies an optional equaliser, reverb, and cross-feed,
+and hands the block to rewind, recorders, and the host device.
 
-Pacing uses dynamic rate control.
+A wall-clock frame limiter paces the loop,
+and dynamic rate control keeps the audio buffer level against it
+([R2-07](../topics/R2-07-sync-and-latency.md#what-holds-the-loop-in-the-studied-emulators)).
 The host sound manager measures latency as the gap between its read
 and write positions, averaged over 60 frames ([`BaseSoundManager.cpp`][c-basesound]);
 about three times a frame the resampler compares it with the target and, outside a band of 3 ms,
@@ -461,14 +468,23 @@ Rewinding loads a block and runs its frames again from the recorded input ([`Rew
 The same history feeds a history viewer and the debugger's stepping back.
 
 **Movies.**
-A movie is a zip archive: an input log, the settings that affect determinism, hashes of the game and any patch,
-active cheats, and optionally a state or battery files ([`MovieRecorder.cpp`][c-movierec]).
+A movie is a zip archive: an input log, the whole settings object, hashes of the game and any patch, active cheats,
+and optionally a state or battery files ([`MovieRecorder.cpp`][c-movierec]);
+a state is always embedded when power-on RAM is random
+([R2-08](../topics/R2-08-save-states.md#what-breaks-determinism)).
+Playback follows a poll counter kept in the save state,
+and lag is counted from game reads apart from host sampling
+([R2-13](../topics/R2-13-input-and-peripherals.md#recording-the-polling-point-and-lag)).
 Sync has needed fixes; the [2.2.0 notes][ce-220] list "Movies: Fixed problems with input movie sync,
 particularly from the History Viewer".
 
 **Netplay.**
-A host runs the game and sends a joining client a full state; after that only inputs travel,
-and a client blocks until the input for its frame arrives ([`GameClientConnection.cpp`][c-netclient]).
+A host runs the game and sends a joining client a full state; after
+that only inputs travel ([`GameClientConnection.cpp`][c-netclient]).
+The model is host-authoritative, not lockstep: the host never waits, uses each port's latest input,
+and sends every client the inputs it used; a client replays them from a queue of 3 to 10 frames,
+and the host re-sends a full state on a pause, reset, state load, cheat change,
+or settings change ([R2-09](../topics/R2-09-netplay.md#lockstep-and-host-authoritative-input)).
 There is no rollback or prediction.
 
 ### Tests and published results
@@ -493,7 +509,8 @@ Neither tree has a unit-test project (both listings searched for "test").
 **CI.**
 Since 2026-05-30 a workflow builds a helper on Windows, checks out the separate repository `nesdev-org/MesenTests`,
 runs the recorded tests, and uploads screenshots on failure ([`tests.yml`][c-tests-yml]).
-It runs on every push and on pull requests from forks; the file does not show whether the check is required.
+It runs on every push and on pull requests from forks; no check is required, as the branch is unprotected
+([R2-15](../topics/R2-15-verifying-accuracy.md#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge)).
 A list compiled into the program skips the whole Game Boy Advance folder, six Game Boy tests,
 and three Super Game Boy tests ([`TestApiWrapper.cpp`][c-testapi]).
 By its comments the first cannot run without the BIOS, the second cannot use the official boot ROM,
@@ -532,6 +549,9 @@ No capture rig or trace file appears; the evidence is test programs run by their
 **Options.**
 The core's defaults keep the accurate path with enhancements off: no sprite-limit removal, no overclock, no run-ahead,
 and random RAM at power-on except on the Game Boy Advance ([`SettingTypes.h`][c-settings]).
+With the NES limit removed, evaluation and the overflow fault run unchanged,
+and the extra sprites are read through a path without side effects
+([R2-04](../topics/R2-04-video-2d.md#enhancements-and-the-hardware-path)).
 The UI's own defaults were not read.
 Hardware bugs that no game needs are switches that default to off,
 and [pull request 122][pr-122] states the rule in one case: on where "it is required for a game",
@@ -639,7 +659,8 @@ These are recorded as risks, from names and sizes in the listing; none of the fi
 - **The tests are self-referential and see video only.**
   The hashes come from Mesen's own output, so a test proves "same as before";
   audio and timing faults that leave the picture unchanged pass
-  (inference: [`RecordedRomTest.cpp`][c-recorded] hashes the frame buffer only).
+  ([`RecordedRomTest.cpp`][c-recorded] hashes only the frame buffer and reads no audio,
+  as [R2-06](../topics/R2-06-audio.md#how-audio-is-tested) observed).
 - **Firmware leaves holes in CI and in loading.**
   No Game Boy Advance test runs, and six Game Boy and three Super Game Boy tests are skipped, because they need a BIOS,
   the official boot ROM, or the Super Game Boy program,
@@ -656,7 +677,8 @@ These are recorded as risks, from names and sizes in the listing; none of the fi
   ("Parts and the console contract").
 - **One keyed format serves fast and durable uses.**
   Every field stores its name and every load builds an index; run-ahead,
-  which saves and loads through the same serialiser ([`Emulator.cpp`][c-emu]), pays this on every frame (inference).
+  which saves and loads through the same serialiser ([`Emulator.cpp`][c-emu]), pays this on every frame,
+  at compression level 0 ([R2-08](../topics/R2-08-save-states.md#run-ahead)).
   A renamed field silently keeps its current value (inference).
   No figure is published.
 - **Knowledge sits in one person and one thread.**
@@ -782,6 +804,10 @@ Other sources:
 - This repository: the surveys [R1-15](../topics/R1-15-nes-and-snes-family.md),
   [R1-10](../topics/R1-10-game-boy-family.md), [R1-11](../topics/R1-11-game-boy-advance-family.md),
   and [R1-26](../topics/R1-26-other-consoles-family.md); and the study [R1-50](R1-50-bsnes.md).
+  Cited by later corrections: [R2-04](../topics/R2-04-video-2d.md), [R2-06](../topics/R2-06-audio.md),
+  [R2-07](../topics/R2-07-sync-and-latency.md), [R2-08](../topics/R2-08-save-states.md),
+  [R2-09](../topics/R2-09-netplay.md), [R2-13](../topics/R2-13-input-and-peripherals.md),
+  and [R2-15](../topics/R2-15-verifying-accuracy.md).
 
 [accoin]: https://github.com/100thCoin/AccuracyCoin/blob/20c6d23db0595ebbb989d91507adab2020148eb8/README.md
 [c-basesound]: https://github.com/nesdev-org/MesenCE/blob/775651628f7c7339f22200746d80114ca6ba0deb/Core/Shared/Audio/BaseSoundManager.cpp

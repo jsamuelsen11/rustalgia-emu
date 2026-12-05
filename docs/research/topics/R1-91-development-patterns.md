@@ -228,7 +228,7 @@ Snes9x deleted assembly cores that had drifted from the C++ core ([R1-51][s9-poo
 ### Save states break, and few projects promise otherwise
 
 **Pattern:** every study whose emulator has save states records a break, a format tied to memory layout,
-or no stated rule, and two projects of the 30 make a written promise
+or no stated rule, and three projects of the 30 make a written promise
 (inference, counted from the state sections of the studies).
 
 **Shown by:** all seven handheld emulators with states
@@ -252,7 +252,10 @@ A day of fuzzing found six state-load bugs in mGBA's then-new Game Boy core ([R1
 **Counter-examples:** SameBoy pairs its exact state with the portable BESS format and a promise
 since 0.14.3 ([R1-30][sb-good]); TetaNES moved to named fields at 0.19.0 ([R1-67][ru-hind3]),
 with a reader for the old format, old-format fixtures, and a written promise ([R1-67][ru-state3]);
-Ymir advertises forward-compatible states ([R1-23][r23-ymir]).
+SkyEmu's v2 notes promise that states persist across versions,
+though a state from another build loads only through a best-effort restore of listed fields ([R1-33][sk-state]).
+Ymir advertises forward-compatible states ([R1-23][r23-ymir]),
+and its code keeps one format version raised per release and a loader that branches on it ([R2-08][r208-formats]).
 Mesen's keyed format tolerates added and removed fields without a written policy ([R1-61][me-state]),
 and PPSSPP versions each section ([R1-44][pp-good]).
 
@@ -491,6 +494,7 @@ Each is set out as two options with the same parts.
   as PPSSPP's two lists make one ([R1-44][pp-good]).
 - **Who does it:** in part, PPSSPP, which runs its passing list in CI on every change, and SameBoy, mGBA, MesenCE,
   and TetaNES ([R1-44][pp-good], [R1-30][sb-poor], [R1-32][mg-tests], [R1-61][me-tests], [R1-67][ru-tests3]).
+  Only PPSSPP's jobs are required checks, so only there do tests block a merge by rule ([R2-15][r215-gate]).
 
 ### Tests added after the cores mature
 
@@ -610,6 +614,7 @@ read from its open pull request at commit `1d94d86`.
 - Family surveys: [R1-23][r23], [R1-24][r24], [R1-25][r25].
 - Primer: [R1-01][p01].
   Other note: [R0-06][r006].
+- Phase 2 studies, read on 2026-12-04 for the corrections of that day: [R2-08][r208-formats], [R2-15][r215-gate].
 
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph4]: ../../roadmap/research.md#phase-4-technology-stack
@@ -810,3 +815,6 @@ read from its open pull request at commit `1d94d86`.
 [pv-parts]: ../emulators/R1-66-provenance.md#parts-and-shared-packages
 [mg-good]: ../emulators/R1-32-mgba.md#what-works-well
 [r14-glance]: R1-14-nintendo-switch-family.md#the-emulators-at-a-glance
+[r208-formats]: R2-08-save-states.md#formats-and-how-long-their-states-last
+[r215-gate]: R2-15-verifying-accuracy.md#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge
+[sk-state]: ../emulators/R1-33-skyemu.md#state-rewind-and-saves

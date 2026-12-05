@@ -216,8 +216,9 @@ Its licence file is the bare GPL version 2 text, so it is walled.
 - **paraLLEl-RDP** emulates the display processor "as accurately as possible using Vulkan compute",
   and is "written from scratch by studying Angrylion-Plus" ([README][prdp]).
   It says synchronising the GPU and CPU "is one of the hot button issues of N64 emulation"
-  and leaves it outside its scope, and it upscales by 2, 4, or 8 times
-  (same README; [ParaLLEl N64 documentation][lr-paralleln64]).
+  and leaves it outside its scope (same README).
+  It upscales by 2, 4, or 8 times ([ParaLLEl N64 documentation][lr-paralleln64]);
+  the README at commit `1cecd042` does not say so (searched for upscaling, scale, and resolution, 2026-12-04).
   Its build instructions pull in Angrylion-Plus as a submodule, so a checkout holds closed code (README).
   It is open (MIT); its last push was 2024-11-09.
 - **paraLLEl-RSP** runs the signal processor at the low level with a recompiler;
@@ -272,7 +273,10 @@ Its licence file is the bare GPL version 2 text, so it is walled.
   (closed: no licence), as its README and FAQ state
   ([R1-65, "Cores and their versions"](../emulators/R1-65-delta.md#cores-and-their-versions)); Provenance ships
   Mupen64Plus-Next and ParaLLEl ([README][provenance]); OpenEmu (`openemu/openemu`, closed) uses Mupen64Plus
-  ([site][openemu]). iOS apps lack a JIT, by an App Store review (lead), so they likely run interpreters (inference).
+  ([site][openemu]).
+  App Store apps get no JIT, which Apple offers on iOS only to alternative browser engines
+  ([R2-01, "Host rules for generated code"](R2-01-cpu-execution.md#host-rules-for-generated-code)),
+  so they likely run interpreters (inference).
 - **Web**: EmulatorJS uses Mupen64Plus-Next, and ParaLLEl N64 on iOS
   ([N64 page][ejs-n64]);
   its FAQ says a browser that disables WebAssembly JIT "switches to an interpreter,
@@ -361,10 +365,13 @@ Its licence file is the bare GPL version 2 text, so it is walled.
 | [krom's programs][krom] | open, Unlicense | CPU, RSP, and RDP demos | run on a console; no expected values stated |
 | paraLLEl-RDP validation | open, MIT | about 150 display processor fuzz tests | Angrylion, a closed emulator |
 
-- nemu64-test's README does not state its oracle; its commits do,
-  for example one that fixes an expectation found wrong because of "a bug in the EverDrive64" (`ec4279a`)
-  and one adding a level "for tests which document behavior of the hardware" (`09a9f77`)
-  ([commits][nemu64test-commits]).
+- nemu64-test's README does not state its oracle; its commits do.
+  The README at `9a8b9f7d` adds that the test decides its own result
+  and mirrors its screen output to a debug buffer a host can read
+  ([R2-15, "How a suite reports its verdict"](R2-15-verifying-accuracy.md#how-a-suite-reports-its-verdict)).
+  The commits give the oracle, for example one that fixes an expectation found wrong
+  because of "a bug in the EverDrive64" (`ec4279a`) and one adding a level "for tests
+  which document behavior of the hardware" (`09a9f77`) ([commits][nemu64test-commits]).
   It boots with libdragon's open boot code, which is closed tier as system software; running it is allowed.
 - krom's README calls the repository "N64 Bare Metal Code" and its programs demos,
   which its author runs only "with a real N64 using a 64drive Cartridge"; with no stated expected values,
@@ -661,7 +668,7 @@ Process calls settled and applied:
 - The Transfer Pak couples this core to the Game Boy core ([R1-10][surveys]),
   so the core boundary must allow one system to host another; this feeds R2-10
   (the boundary between core and frontend) and R2-13 (input and peripherals).
-- If iOS builds run without a JIT, as a lead says and [R3-01][phase3] will settle,
+- If iOS builds run without a JIT, as Apple's rules imply for store builds and [R3-01][phase3] will settle,
   an interpreter for both the CPU and the signal processor must reach speed on its own.
 - The register gains the lines this note drafts, including closed lines for the CIC file, libdragon's boot folder,
   and the precautionary pages, and gopher64 moves to walled.
@@ -702,8 +709,9 @@ Emulators and components:
 - [simple64 site, capture of 2025-01-23 19:34:57][simple64-cap].
 - [CEN64][cen64] (v0.3, push 2025-10-26); [rokuyon][rokuyon] (push 2026-06-14); [DaedalusX64][daedalusx64]
   (1.1.8, push 2026-10-18); [1964][1964] (push 2022-11-27); [1964js][1964js] (push 2025-09-27).
-- [paraLLEl-RDP README][prdp] (push 2024-11-09); [paraLLEl-RSP licence][prsp-lic]
-  (push 2026-05-11); [GLideN64 licence][gliden64-lic] (push 2026-10-11); [RT64][rt64] (push 2026-11-05).
+- [paraLLEl-RDP README][prdp] (push 2024-11-09; read again at commit `1cecd042` on 2026-12-04);
+  [paraLLEl-RSP licence][prsp-lic] (push 2026-05-11); [GLideN64 licence][gliden64-lic] (push 2026-10-11); [RT64][rt64]
+  (push 2026-11-05).
 - [Rosalie's Mupen GUI][rmg] (v0.9.1); [Mupen64Plus AE][m64pae]
   (push 2026-08-28);
   [Lemuroid][lemuroid] (1.17.0); [EmulatorJS N64 page][ejs-n64] and [FAQ][ejs-faq]; [Parallel Launcher][plauncher].

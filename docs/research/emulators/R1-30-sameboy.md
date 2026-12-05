@@ -409,6 +409,9 @@ its help text says it works "assuming constant inputs"
 The debugger itself is text-based, lives in the core, and reaches the host through text input callbacks,
 blocking and asynchronous, log output, and one reload notification ([`Core/debugger.c`][sb-debugger-c]).
 Cheats are patches on memory reads, found through a small hash on the address ([`Core/cheats.c`][sb-cheats]).
+GameShark codes are modelled that way too, though the device rewrites RAM once a frame from the VBlank handler,
+so a game's own write stands until the next frame on hardware and never under SameBoy
+([R2-14](../topics/R2-14-debugging-and-tools.md#cheat-devices-as-hardware); inference there).
 There is no run-ahead in the core or its own frontends: none appears in the features page, the changelog,
 or the public header, which were searched for it.
 

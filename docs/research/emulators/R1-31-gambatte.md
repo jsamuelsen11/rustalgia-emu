@@ -318,6 +318,9 @@ The tests are believed to carry their expected result and the consoles it holds 
   36 from the console's input logs and 5 from the original BizHawk movies,
   and argues that such replays catch regressions that test ROMs miss ([GSR automation page][gsr-auto])
   (lead: a personal page, undated).
+  Of the five failures, two are runs made on another core and one is a dump that does not line up,
+  so a failing replay is not always a Gambatte fault
+  ([R2-15](../topics/R2-15-verifying-accuracy.md#input-replays-and-console-verification); lead there).
   TASVideos lists 684 console-verified publications, 203 of them for the Game Boy family
   ([R1-64, "Tests and published results"](R1-64-bizhawk.md#tests-and-published-results)).
 - **Evidence a verifier can read from a recording.**

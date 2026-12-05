@@ -165,8 +165,10 @@ a name in a code span is a closed repository, not linked.
   RPCS3's own quickstart, blocked by the guard, was not read, so whether it also asks for an account file is unchecked.
 - Wikipedia says that "As of October 21, 2026, 80% of PlayStation 3 games have been classified as 'playable'"
   ([Wikipedia, "RPCS3"][w-rpcs3]; tertiary),
-  and its Flathub description claims over 2,500 commercial titles
-  ([Flathub appstream][fh-rpcs3]); its own compatibility list is behind the guard.
+  and its Flathub description claims over 2,500 commercial titles ([Flathub appstream][fh-rpcs3]).
+  Its own compatibility list, since read from a capture of 2026-10-27,
+  grades games on five levels and gives the build tested on most entries
+  ([R2-15, "Compatibility lists"](R2-15-verifying-accuracy.md#compatibility-lists); corrected 2026-12-04).
   RPCS3 runs Sony's own PS1 emulator from the installed firmware, but not its PS2 or PSP ones,
   and runs the system menu in part (Emulation General, "PlayStation 3 emulators"; lead).
 - It began in May 2011, by DH and Hykem

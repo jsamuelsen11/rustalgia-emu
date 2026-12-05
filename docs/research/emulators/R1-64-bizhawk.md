@@ -255,6 +255,9 @@ and an event that fires "after each time the emulator core polls for input".
 The host's lag frame is thus a frame in which the core did not poll input, reported by the core (inference);
 the [older history][prev] (1.7.4) says the lag counter counts frames without input,
 and adds an N64 option to count frames without a video interrupt instead, which 2.10 fixed ([newer history][rel]).
+The older history adds a PlayStation option to "determine lag from GPU frames" (1.11.5),
+a hotkey for "Frame Advance Skips Lag Frames" (1.12.0),
+and a DS setting that moves second-processor and touch-screen polls to a separate "alt lag" count (2.9).
 The [PSX page][psx] lists lag detection as a feature of one core, so the definition varies by core (inference).
 A movie keeps lag frames: one input row for each emulated frame, polled or not ([N64 page][n64]; inference).
 
@@ -273,7 +276,7 @@ Tools therefore run between frames, and only callbacks run inside one, with timi
 Sub-frame input came as separate variants of single cores:
 an experimental NES variant with poll-based input and resets at a chosen point inside a frame (2.3.2),
 a Game Boy variant (2.4.1), and a variant of the accurate SNES core (2.9),
-with the length of each movie frame written into the movie (older history).
+with the length of each movie frame written into the movie (older history, 2.4).
 No format page documents this.
 
 **Processors.**
@@ -405,7 +408,9 @@ for an edit "that could invalidate savestates in the movie's state history".
 How the history is thinned is known from titles alone: "Smart greenzone decay algorithm" (2.2.2),
 a fix for decay "failing to drop states" (2.3), and an interval for "ancient" states (2.11).
 The history is a bounded store, dense near the cursor and thinned with distance,
-and the size of a state sets how dense it can be (inference);
+and the size of a state sets how dense it can be (inference); FCEUX's TAS Editor documents that design,
+thinning older frames by halves ([R2-08](../topics/R2-08-save-states.md#rewind)),
+but BizHawk's own rule was not confirmed.
 2.8 notes that smaller states of one core gave "increased frequency for TAStudio/rewind".
 
 **Its record.**
@@ -524,6 +529,9 @@ or PC Engine, and no record of which core made each movie.
 A movie file holds one input value for each controller in each frame,
 which the guide says is not how most systems handle input, so it is converted by a replay in the emulator first
 (guide, "Input Preparation").
+The guide lists dump scripts for six families and encourages the TASD dump format of 2025,
+while its page on recording verification evidence holds only "TODO"
+([R2-15](../topics/R2-15-verifying-accuracy.md#input-replays-and-console-verification)).
 
 The project used the verified set as a regression set at least once:
 2.4.1 lists "Maintain sync for all existing GBP console verified TASes" for one Game Boy core ([older history][prev]).
@@ -800,6 +808,8 @@ Repository notes and files:
   and [R1-27][survey-computers].
 - Studies: [R1-31, Gambatte][gambatte]; [R1-32, mGBA][mgba]; [R1-50, bsnes][bsnes]; [R1-54, MAME][mame].
 - [Research guide][guide]; [research roadmap][roadmap]; [ADR 0006][adr6]; [ADR 0002][adr2]; [source register][register].
+- Cited by later corrections: [R2-08](../topics/R2-08-save-states.md)
+  and [R2-15](../topics/R2-15-verifying-accuracy.md).
 
 BizHawk's repository, at commit `9add62f7793cc15cc1c45595445d15da09d5e23e`:
 
@@ -811,7 +821,7 @@ BizHawk's repository, at commit `9add62f7793cc15cc1c45595445d15da09d5e23e`:
 TASVideos, BizHawk pages, each fixed by its last edit:
 
 - ["Bizhawk"][hub], 2026-05-03; ["FAQ"][faq], 2025-08-27; ["ReleaseHistory"][rel], 2026-05-31;
-  ["PreviousReleaseHistory"][prev], 2026-05-26.
+  ["PreviousReleaseHistory"][prev], 2026-05-26, read again on 2026-12-04 for the lag and sub-frame entries.
 - ["Rerecording"][rr], 2012-08-13; ["BK2Format"][bk2], 2023-10-19; ["BKMFormat"][bkm], 2025-02-18;
   ["SavestateFormat"][ssf], 2024-03-18.
 - ["SpeedConfig"][spd], ["DisplayConfig"][dsp], ["SoundConfig"][snd], and ["CommandLine"][cmd], all 2026-04-05.
