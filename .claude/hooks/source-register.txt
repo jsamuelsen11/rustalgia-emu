@@ -3890,6 +3890,19 @@ other | agerasev/ringbuf | MIT OR Apache-2.0 | lock-free SPSC ring buffer crate 
 other | windfisch/rust-assert-no-alloc | BSD-1-Clause | allocation guard crate | 2026-12-02 | crates.io
 other | calebzulawski/multiversion | MIT OR Apache-2.0 | multiversioning crate | 2026-12-02 | crates.io metadata
 other | wiki.libsdl.org | CC BY 4.0 | SDL documentation wiki | 2026-12-02 | page footer
+
+# Sources first cited by R3-09, the cross-platform layers study (2026-12-04). bevyengine/bevy is registered by R4-01.
+other | rust-windowing/winit | Apache-2.0 | Rust windowing library; no console code | 2026-12-04 | crates.io, docs.rs
+other | rust-mobile/android-activity | MIT OR Apache-2.0 | Android glue crate | 2026-12-04 | README, crates.io
+other | rust-mobile/cargo-apk | MIT OR Apache-2.0 | Android packaging tool | 2026-12-04 | README, crates.io
+other | vhspace/sdl3-rs | MIT per crates.io | Rust SDL 3 bindings | 2026-12-04 | README, crates.io
+other | tauri-apps/cargo-mobile2 | Apache-2.0 OR MIT | Rust mobile build tool | 2026-12-04 | README, crates.io
+other | not-fl3/miniquad | MIT OR Apache-2.0 per crates.io | window and graphics crate | 2026-12-04 | README, crates.io
+other | doc.qt.io | none read | Qt documentation; supported-platforms page | 2026-12-04 | page
+other | flatpak.github.io/xdg-desktop-portal | none stated | XDG portal documentation | 2026-12-04 | two pages
+other | docs.flatpak.org | none stated | Flatpak documentation | 2026-12-04 | one page
+open | learn.microsoft.com/en-us/windows/apps | maker's terms | Windows app docs; packaging | 2026-12-04 | one page
+
 other | docs.pipewire.org | none stated on page; project MIT (from memory) | PipeWire docs | 2026-12-02 | page
 other | www.w3.org/tr/webaudio | W3C document licence, not read | Web Audio API specification | 2026-12-02 | page
 other | www.steinberg.net | not read | ASIO SDK maker; /asiosdk redirects to an SDK zip | 2026-12-02 | redirect only
