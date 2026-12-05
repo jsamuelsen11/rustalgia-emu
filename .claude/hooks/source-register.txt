@@ -1028,6 +1028,40 @@ open | wiki.dolphin-emu.org | CC BY-SA 3.0 | wiki of an open-tier emulator | 202
 
 # Sources first cited by R2-15, the accuracy verification study (2026-12-03). gameboy-doctor: see R2-14.
 other | rust-fuzz.github.io | none stated | Rust Fuzz Book: cargo-fuzz and afl.rs guide | 2026-12-02 | two pages
+
+# Sources first cited by R4-10, the testing study (2026-12-04). mooneye-gb's encrypted boot ROMs and the script that
+# decrypts them, and TetaNES's third-party test ROMs, seen as paths in listings, are closed; none was opened.
+closed | gekkio/mooneye-gb/master/.github/boot_roms.tar.gpg | none | encrypted boot ROMs | 2026-12-04 | listing
+closed | gekkio/mooneye-gb/master/.github/scripts/unpack_bootroms | GPL-3.0 | decrypts boot ROMs | 2026-12-04 | CI
+closed | lukexor/tetanes/main/tetanes-core/test_roms | mixed | third-party test ROMs; precaution | 2026-12-04 | listing
+other | nexte.st | none stated | cargo-nextest documentation; prose | 2026-12-04 | seven pages
+other | nextest-rs/nextest | Apache-2.0 OR MIT | Rust test runner; no console code | 2026-12-04 | crates.io
+other | nextest-rs/datatest-stable | MIT OR Apache-2.0 | data-driven test harness | 2026-12-04 | crates.io, docs.rs
+other | lukaskalbertodt/libtest-mimic | MIT/Apache-2.0 | custom test harness crate | 2026-12-04 | crates.io
+other | la10736/rstest | MIT OR Apache-2.0 | fixture and table test crate | 2026-12-04 | crates.io, docs.rs
+other | mitsuhiko/insta | Apache-2.0 | snapshot test crate; docs at insta.rs | 2026-12-04 | crates.io
+other | chrisrega/image-compare | MIT | image similarity crate | 2026-12-04 | crates.io, docs.rs
+other | kornelski/dssim | AGPL-3.0 | perceptual image difference tool | 2026-12-04 | crates.io
+other | kornel.ski | none stated | DSSIM author's site; one page | 2026-12-04 | page
+other | rust-fuzz/cargo-fuzz | MIT OR Apache-2.0 | cargo subcommand for libFuzzer | 2026-12-04 | README, crates.io
+other | rust-fuzz/afl.rs | Apache-2.0 per crates.io | AFL++ for Rust | 2026-12-04 | README, crates.io
+other | rust-fuzz/honggfuzz-rs | MIT/Apache-2.0 per crates.io | honggfuzz for Rust | 2026-12-04 | README
+other | rust-fuzz/arbitrary | MIT OR Apache-2.0 per crates.io | structured fuzz input | 2026-12-04 | README
+other | aflplusplus/libafl | MIT OR Apache-2.0 per crates.io | Rust fuzzer library | 2026-12-04 | README
+other | camshaft/bolero | MIT per crates.io | fuzz and property test front end | 2026-12-04 | README
+other | camshaft.github.io/bolero | MIT, as its repository | Bolero Book | 2026-12-04 | five pages
+other | proptest-rs/proptest | MIT OR Apache-2.0 per crates.io | property testing crate | 2026-12-04 | crates.io
+other | proptest-rs.github.io/proptest | MIT OR Apache-2.0, as its repo | proptest book | 2026-12-04 | three pages
+other | llvm.org/docs | none checked | LLVM documentation; libFuzzer page | 2026-12-04 | page
+other | google.github.io/oss-fuzz | none stated | OSS-Fuzz documentation | 2026-12-04 | five pages
+other | google/oss-fuzz | Apache-2.0 by metadata | OSS-Fuzz project list and build files | 2026-12-04 | licence metadata
+other | google.github.io/clusterfuzzlite | none stated | ClusterFuzzLite documentation | 2026-12-04 | two pages
+other | taiki-e/cargo-llvm-cov | Apache-2.0 by metadata | Rust coverage wrapper; README only | 2026-12-04 | README
+other | xd009642/tarpaulin | MIT and Apache-2.0 by README | Rust coverage tool; README only | 2026-12-04 | README
+other | sourcefrog/cargo-mutants | MIT by metadata | mutation testing for Rust; README only | 2026-12-04 | README
+other | mutants.rs | none stated | cargo-mutants user manual | 2026-12-04 | five pages
+other | arm.flatassembler.net | freeware; no licence | FASMARM, assembler named by gba-tests | 2026-12-04 | home page
+
 other | insta.rs | none stated | docs of insta, a Rust snapshot-testing crate | 2026-12-02 | docs overview
 open | tasd.io | BSD-style documentation licence | TASD replay-dump spec, 2025 | 2026-12-02 | copyright notice
 closed | gbdev/database | GPL-3.0; entries vary | Homebrew Hub; hosts ROMs, some scraped | 2026-12-02 | README
