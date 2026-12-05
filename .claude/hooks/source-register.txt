@@ -4023,6 +4023,49 @@ other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ docu
 
 # Sources first cited by R2-07, the sync and latency study (2026-12-02). doc.rust-lang.org is registered by R2-04.
 other | wayland.app | MIT texts of wayland-protocols | renders protocol XML | 2026-12-02 | 4 pages
+
+# Sources first cited by R3-07, the Linux platform study (2026-12-04). Handheld OS wikis are registered by the
+# paths cited: their sites hold BIOS, cheat, firmware, and torrent pages. ROCKNIX's device and system pages are
+# closed: they list required BIOS files. Emulator bundles are held walled until their trees are listed.
+other | release.gnome.org | none stated | GNOME release notes | 2026-12-04 | four pages
+other | kde.org/announcements | none stated | KDE release announcements | 2026-12-04 | Plasma 6.8 page
+other | documentation.ubuntu.com/release-notes | none stated | Ubuntu release notes | 2026-12-04 | two pages
+other | download.nvidia.com/xfree86/linux-x86_64/latest.txt | none | NVIDIA driver version file | 2026-12-04 | file
+other | download.nvidia.com/xfree86/linux-x86_64/620.73.04/readme | none read | driver README | 2026-12-04 | pages
+other | developer.nvidia.com/vulkan-driver | none stated | NVIDIA Vulkan driver release notes | 2026-12-04 | page
+other | wayland.freedesktop.org | none stated | Wayland site and book; no console code | 2026-12-04 | Xwayland chapter
+other | valvesoftware/steam-devices | MIT | Valve's udev rules for Steam Input devices | 2026-12-04 | LICENSE
+other | www.freedesktop.org/software/systemd | none read | systemd manual pages | 2026-12-04 | one page
+other | www.freedesktop.org/wiki/software/systemd | none read | systemd wiki pages | 2026-12-04 | one page
+other | shadowblip/inputplumber | GPL-3.0 | Linux input routing daemon for handhelds | 2026-12-04 | README, licence
+other | shadowblip.github.io/inputplumber | none read | InputPlumber documentation | 2026-12-04 | one page
+other | hhd-dev/hhd | LGPL-2.1 | Handheld Daemon; handheld PC controls on Linux | 2026-12-04 | README, licence
+other | flatpak/flatpak-builder-tools | not stated | Flatpak build helper scripts | 2026-12-04 | metadata
+other | docs.appimage.org | none stated | AppImage documentation | 2026-12-04 | three pages
+other | snapcraft.io/docs | none stated | Snap documentation | 2026-12-04 | three interface pages
+other | api.snapcraft.io | none stated | Snap Store metadata API | 2026-12-04 | four snap records
+other | qa.debian.org | none stated | Debian QA tools; version lists | 2026-12-04 | madison query
+other | www.debian.org/doc/debian-policy | none stated | Debian Policy Manual | 2026-12-04 | chapter 2
+other | docs.fedoraproject.org | none stated | Fedora documentation | 2026-12-04 | packaging guideline page
+other | fedoraproject.org/wiki | none stated | Fedora project wiki | 2026-12-04 | Forbidden items
+other | mdapi.fedoraproject.org | none stated | Fedora package metadata API | 2026-12-04 | six queries
+other | archlinux.org/packages | none stated | Arch Linux package index | 2026-12-04 | search JSON
+open | www.steamdeck.com | none stated | Valve's Steam Deck site; maker specs and FAQ | 2026-12-04 | tech, faq pages
+other | valvesoftware/gamescope | BSD-2-Clause | Valve's SteamOS compositor | 2026-12-04 | LICENSE, README
+other | ublue-os/bazzite | Apache-2.0 | Fedora Atomic gaming image; offers EmuDeck | 2026-12-04 | LICENSE, README
+other | docs.bazzite.gg | not read | Bazzite documentation; prose | 2026-12-04 | one page
+walled | retrodeck/retrodeck | GPL-3.0; held walled | Flatpak bundle of emulators | 2026-12-04 | README
+walled | dragoondorise/emudeck | GPL-3.0; held walled | scripts installing emulators on SteamOS | 2026-12-04 | README
+walled | rocknix/distribution | GPL-2.0, or-later unstated | JELOS fork; handheld OS | 2026-12-04 | README
+walled | rocknix.org | CC BY-NC-SA 4.0 | ROCKNIX wiki | 2026-12-04 | FAQ, pages
+closed | rocknix.org/devices | - | device pages; Supported Bios Files tables | 2026-12-04 | R3-07 gatherer
+closed | rocknix.org/systems | - | per-system pages; required BIOS files per FAQ | 2026-12-04 | FAQ
+walled | knulli-cfw/knulli-linux | NOASSERTION; Buildroot GPL-2.0+ | Batocera fork | 2026-12-04 | COPYING, README
+walled | knulli.org/devices | CC BY-SA 4.0 | Knulli device list | 2026-12-04 | page
+walled | knulli.org/about-knulli | CC BY-SA 4.0 | Knulli project page | 2026-12-04 | page
+walled | muos.dev/docs/infrastructure | CC BY-NC 4.0 | MustardOS wiki; player pages only | 2026-12-04 | footer
+walled | christianhaitian/arkos | MIT; held walled | Rockchip handheld OS; wiki holds images | 2026-12-04 | README
+
 open | learn.microsoft.com/en-us/windows-hardware/drivers/audio | Microsoft terms | maker docs | 2026-12-02 | page
 
 open | snowflakepowered/chd-rs | BSD-3-Clause | README: rewrite; two commits say "port" | 2026-12-04 | README, commits
