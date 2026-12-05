@@ -196,6 +196,8 @@ Eight members, edition 2021, no minimum Rust version in any manifest (observed i
   so they run the faster, less exact processor paths (inference from the two files).
 - The toolchain is nightly and unpinned: the core enables six unstable language features, portable SIMD among them
   ([`lib.rs`][d-lib], L1-L8), and the listing has no toolchain file.
+  The 2D renderer's vector work is AVX2 code chosen at run time
+  ([R2-04](../topics/R2-04-video-2d.md#speed-of-software-rendering-in-rust)).
 
 #### Time
 
@@ -535,6 +537,9 @@ Nine members ([root manifest][r-cargo], L1-L16).
   so an overrun is not taken off the next frame (inference from the arithmetic, L222-L237 and L331-L366).
   It is a function-local mutable static, so the value belongs to the process, not to one machine,
   and is outside the save state (L222-L237; the consequence is an inference).
+- Time is a pointer-sized count, which would overflow after about 256 s on the 32-bit web build,
+  and a cancel rebuilds the heap ([R2-03](../topics/R2-03-timing-and-scheduling.md#rust-mechanisms-for-each-model);
+  calculated there).
 - Video advances by line phase and renders a whole scanline at once ([`gpu/mod.rs`][r-gpu], L352-L431).
   No catch-up of a device on access was found (searched the machine, scheduler, bus, hub, video, and sound files).
 
@@ -609,7 +614,9 @@ No workflow runs Miri, a sanitizer, or a fuzzer.
   Loading therefore ends with a manual pass that reconnects each pointer in order (L181-L201).
 - The structure has no version field and no magic number (observed, L41-L49).
   The author's [issue 12][r-i12] of 2020-01-21, "Savestates break on minor changes",
-  proposes custom serialisation with as few fields as possible; it is still open.
+  proposes custom serialisation with as few fields as possible;
+  it is still open. bincode's development ceased with 3.0.0
+  ([R2-08](../topics/R2-08-save-states.md#rust-encodings-and-their-limits)).
 - No rewind was found (searched `gba.rs`, the SDL2 main file, and the listing).
   The SDL2 frontend exposes one snapshot file
   ([`main.rs`][r-sdl], L150-L181); the Android app's file names suggest a list of snapshots (listing; not read).
@@ -711,7 +718,8 @@ Four members, edition 2024 ([root manifest][t-cargo], L4-L17).
   Interrupts are sampled at the second half of each cycle with a copy one cycle old, which gives the hardware's delay
   (L40-L43 and L749-L756), and DMA is handled in the read path (L758-L770).
 - The outer loop is the frame; the facade also steps by scanline or instruction for debuggers and tests
-  ([`control_deck.rs`][t-deck], L1-L28).
+  ([`control_deck.rs`][t-deck], L1-L28), and runs for a given number of seconds, returning the cycles used.
+  Since 0.15.0 a frame call clocks at most one NES frame ([R2-10](../topics/R2-10-core-and-frontend.md#the-call-unit)).
 - Run-ahead is in the facade: clock a frame, copy the console, clock more frames, show the last,
   and swap the copy back (L1354-L1368).
 
@@ -758,6 +766,8 @@ A breakpoint stops between instructions, because a stop part way through "has no
 
 - The video chip renders by the dot into a buffer of palette indices, and the facade applies a filter,
   plain or a composite simulation, to make RGBA ([core README][t-core-readme]).
+  Its comment calls the composite filter a translation of Bisqwit's code, whose copy in Mesen the register closes
+  ([R2-04](../topics/R2-04-video-2d.md#from-frame-to-screen)).
 - Audio is not sampled on each cycle.
   Each change of amplitude is added as a band-limited step at a position between samples,
   and samples at the output rate are read from the running sum, so cost follows the number of changes
@@ -800,6 +810,8 @@ No workflow runs Miri, a sanitizer, or a fuzzer (searched the eight workflows an
   ([`CLAUDE.md`][t-claude], L125-L129); they were not opened.
   Each board has a number assigned once for the old format, and its variant name tags it in the new,
   since "reordering rows silently reinterprets every existing save state" ([`mapper.rs`][t-mapper], L258-L260).
+- Power-on RAM defaults to random, drawn from an unrecorded host source; replays start from a stored console state
+  ([R2-08](../topics/R2-08-save-states.md#what-breaks-determinism)).
 - ROM data is left out, page tables and hook flags are rebuilt after a load,
   and a state carries the ROM's CRC32 and is refused for another cartridge.
   Load, rewind, and run-ahead restore through one routine; a load also carries the player's settings across,
@@ -825,6 +837,9 @@ No workflow runs Miri, a sanitizer, or a fuzzer (searched the eight workflows an
 - CI, on pushes to the main branch and on pull requests: format;
   Clippy with warnings denied on three systems and the web target, and on nightly, stable, and 1.88 for the core;
   the three test suites; and a check that the libretro library exports all 25 symbols ([`ci.yml`][t-ci]).
+  Only format, lint, and audit are required to merge, and the stored hashes use Rust's default hasher,
+  not promised stable across releases
+  ([R2-15](../topics/R2-15-verifying-accuracy.md#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge)).
 - No result is published: no accuracy table or pass list was found in the README or the releases read.
 
 #### Frontends
@@ -920,7 +935,9 @@ The core depends on `marty_common` alone among them ([core manifest][m-core-carg
   On a port or memory-mapped access the bus hands the device the cycles elapsed in the current instruction,
   so the timer, the video cards, and the FM sound card can tick themselves up to the access before they answer
   ([`bus/io.rs`][m-io], L46-L79, L140-L149, L210-L262, and L342-L363); the other devices are handed zero.
-  How that catch-up is subtracted from the later run was not traced; the files are open, and R2-03 can read them.
+  The timer catches up on a write only,
+  and its next regular run subtracts the time it advanced
+  ([R2-03](../topics/R2-03-timing-and-scheduling.md#catch-up-from-a-leading-processor-and-lockstep)).
 - Two events are armed inside the processor in its own cycles, the next timer interrupt and the next DRAM refresh
   ([`machine.rs`][m-machine], L1764-L1790),
   which lets a refresh take the bus in the middle of an instruction (inference).
@@ -940,7 +957,8 @@ The core depends on `marty_common` alone among them ([core manifest][m-core-carg
   and one of memory-mapped kinds with a fast table indexed by 8 KiB block of the address space
   ([`bus/mod.rs`][m-bus], L122-L124, L316-L334, and L431-L555).
 - Dispatch is mostly static.
-  Two small traits describe a port device and a memory-mapped device, and the bus matches on the kind.
+  Two small traits describe a port device and a memory-mapped device, and the bus matches on the kind;
+  a port may also map to a boxed device object ([`bus/mod.rs`][m-bus], L336-L339, read on 2026-12-04).
   Families with alternatives, such as disk controllers and video cards, are enums with hand-written forwarding
   (observed in the dispatch file).
 - The processor is an enum of two implementations behind one trait, forwarded by the `enum_dispatch` crate (observed);
@@ -1133,7 +1151,7 @@ unchecked).
 | rustboyadvance-ng | pointer wrappers; JNI exports | 78 lines in 31 files | no |
 | TetaNES | the libretro crate | at least 74 lines there; none in 26 other files | layout tests for C types |
 | MartyPC | a register union, OpenGL, a web worker | 14 words in 29 files | no |
-| jgenesis | resampler, a heap array, the 32X bus, a frame pointer | a listed floor | Miri in CI |
+| jgenesis | resampler, a heap array, the 32X bus, a frame pointer | a listed floor | Miri, but not the frame pointer |
 
 Unsafe code gathers at SIMD, large buffers, foreign interfaces, and shortcuts around borrowing.
 The last is a choice, which TetaNES and MartyPC avoid.
@@ -1148,7 +1166,7 @@ Only TetaNES states a rule, in its agent notes; no README or manifest read has o
 | rustboyadvance-ng | `serde`, positional `bincode` | none | none |
 | TetaNES | `serde`, named MessagePack, deflate | version byte, old reader, promise, fixtures | yes; run-ahead |
 | MartyPC | no save states | none | none |
-| jgenesis | derived `bincode`, `zstd` | a hand-set string; no migration | see its study |
+| jgenesis | derived `bincode`, `zstd` | a hand-set string; no migration | every tenth frame, compressed off-thread |
 
 Every emulator whose state code was read derives states from the machine structure, and none keeps a separate schema.
 A positional encoding breaks on any change of field; the one format with names survives additions,
@@ -1448,9 +1466,9 @@ MartyPC, [dbalsom/martypc][m-repo]:
 - Documents and configuration: [README][m-readme]; [licence file][m-licence]; [changelog][m-changes];
   [credits file][m-credits]; [root manifest][m-cargo]; [core manifest][m-core-cargo]; [library guide][m-lib-readme];
   [archive note][m-archive]; [Linux workflow][m-ci].
-- Core: [`machine.rs`][m-machine]; [`bus/mod.rs`][m-bus]; [`bus/io.rs`][m-io]; [`cpu_808x/mod.rs`][m-cpu];
-  [`cycle.rs`][m-cycle]; [`execute.rs`][m-execute]; [`decode.rs`][m-decode]; [`cpu_validator.rs`][m-validator];
-  [`videocard.rs`][m-videocard]; [`cga/mod.rs`][m-cga].
+- Core: [`machine.rs`][m-machine]; [`bus/mod.rs`][m-bus], read again on 2026-12-04; [`bus/io.rs`][m-io];
+  [`cpu_808x/mod.rs`][m-cpu]; [`cycle.rs`][m-cycle]; [`execute.rs`][m-execute]; [`decode.rs`][m-decode];
+  [`cpu_validator.rs`][m-validator]; [`videocard.rs`][m-videocard]; [`cga/mod.rs`][m-cga].
 - Headless binary: [`run_tests.rs`][m-run]; [`gen_tests.rs`][m-gen].
 - Further files, named and not linked, at the same commit, which carry the claims marked (observed) and the counts:
   `rust-toolchain.toml`; `crates/bin/README.md`; the macOS, Windows, and web files under `.github/workflows`;
@@ -1469,8 +1487,11 @@ MartyPC, [dbalsom/martypc][m-repo]:
   (research log), and GitHub's detector reports no recognised licence.
 
 This repository: the [jgenesis study](R1-62-jgenesis.md) and the [ares study](R1-60-ares.md);
-the four family surveys linked in Scope; [R0-01](../topics/R0-01-clean-room-policy.md),
-[R0-04](../topics/R0-04-glossary-and-conventions.md), and [R0-05](../topics/R0-05-source-map.md);
+[R2-03](../topics/R2-03-timing-and-scheduling.md), [R2-04](../topics/R2-04-video-2d.md),
+[R2-08](../topics/R2-08-save-states.md), [R2-10](../topics/R2-10-core-and-frontend.md),
+and [R2-15](../topics/R2-15-verifying-accuracy.md), cited by later corrections; the four family surveys linked in Scope;
+[R0-01](../topics/R0-01-clean-room-policy.md), [R0-04](../topics/R0-04-glossary-and-conventions.md),
+and [R0-05](../topics/R0-05-source-map.md);
 [ADR 0006](../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md);
 and the [register](../../../.claude/hooks/source-register.txt).
 

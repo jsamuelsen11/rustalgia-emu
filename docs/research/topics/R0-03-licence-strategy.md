@@ -485,6 +485,9 @@ This note is not legal advice.
 | MPL-2.0 | symphonia |
 | MIT AND Apache-2.0 WITH LLVM-exception AND (MIT OR Apache-2.0) | compiler_builtins |
 
+- The `metal` crate is now deprecated in favour of `objc2-metal`, which adds Zlib to the same choice,
+  and wgpu-hal 30.0.2 reaches Metal through `objc2-metal`
+  ([R2-05, "Rust graphics crates"](R2-05-video-3d.md#rust-graphics-crates); correction of 2026-12-04).
 - The C libraries behind `-sys` crates carry their own licences.
   SDL 2.0 and newer is under the zlib licence
   ([SDL licence](https://www.libsdl.org/license.php)),
@@ -496,8 +499,11 @@ This note is not legal advice.
   and a `--enable-nonfree` build cannot be redistributed with a GPL program (FFmpeg's checklist; inference).
 - [libchdr](https://github.com/rtissera/libchdr) is BSD-3-Clause,
   and its README says the code "is based off of MAME's old C codebase",
-  with third-party libraries under their own terms. [chd-rs](https://github.com/SnowflakePowered/chd-rs) calls itself a
-  "Reimplementation of the CHD file format in pure Safe Rust" under the same licence.
+  with third-party libraries under their own terms.
+  Its licence file names one holder and no MAME author, and PCSX2, Play!, and RetroArch carry copies
+  ([R2-11, "Rust and C libraries, and their licences"](R2-11-media-formats.md#rust-and-c-libraries-and-their-licences);
+  correction of 2026-12-04). [chd-rs](https://github.com/SnowflakePowered/chd-rs) calls itself a "Reimplementation of
+  the CHD file format in pure Safe Rust" under the same licence.
   MAME's [legal page](https://web.archive.org/web/20261111203603/https://www.mamedev.org/legal.html)
   (capture 20261111203603, because the live site refused connections)
   gives GPL-2.0 or later from MAME 0.172, lets files carry other licences in their headers,

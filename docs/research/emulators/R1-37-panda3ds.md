@@ -170,10 +170,13 @@ and pulls from a ring buffer ([`src/core/audio/miniaudio_device.cpp`][p-ma]).
 
 ### Time
 
-The scheduler counts ARM11 cycles at 268,111,856 cycles per second in an unsigned 64-bit timestamp
-([`include/scheduler.hpp`][p-sched]).
+The scheduler counts ARM11 cycles at a fixed rate in an unsigned 64-bit timestamp ([`include/scheduler.hpp`][p-sched]).
 Neither Panda3DS nor Tanuki3DS cites a hardware measurement for that rate:
-Tanuki3DS's source calls it the "exact number from citra" ([`src/3ds.h`][t-3ds-h]), so it is a lead for Rustalgia.
+Tanuki3DS's source calls it the "exact number from citra" ([`src/3ds.h`][t-3ds-h]).
+The rate is not recorded, because Azahar's copy of the figure says it came "from the assembly",
+an analysis of the console's compiled code (inference) that no hardware test confirms
+([R1-36, "Scope"](R1-36-azahar.md#scope);
+[ADR 0006](../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#in-every-tier)).
 Events are a closed list of seven kinds, with at most one pending of each,
 in a small sorted container of fixed capacity: end of frame, thread wake-up, run the DSP, update kernel timers,
 a video-conversion finish, an infrared-device update,
@@ -185,14 +188,18 @@ A frame is a loop: set the cycle budget to the distance from now to the next eve
 then service every event that has come due,
 until the end-of-frame event fires ([`src/core/CPU/cpu_dynarmic.cpp`][p-cpu]).
 Events are dispatched from one place in the top-level object ([`emulator.cpp`][p-emu]).
-The end-of-frame event raises both vertical-blank interrupts and schedules its successor 4,468,530 cycles later
-(the clock rate divided by 60, calculated), counted from the event's own due time, so the frame period does not drift.
+The end-of-frame event raises both vertical-blank interrupts
+and schedules its successor one sixtieth of the clock rate later
+(the cycle count is not recorded, because it gives away the rate),
+counted from the event's own due time, so the frame period does not drift.
 
 Time is approximate by construction.
 The recompiler asks the wrapper for the cost of each instruction,
 and the wrapper adds the cycles the recompiler reports to the scheduler's clock ([`cpu_dynarmic.hpp`][p-cpu-h]).
 Time therefore advances in whole translated blocks
-(inference from the callbacks; that dynarmic reports cycles per block is from memory).
+(inference from the callbacks; that dynarmic reports cycles per block is from memory:
+its design document confirms only that a block links to the next while cycles remain,
+[R2-01](../topics/R2-01-cpu-execution.md#recompilers-ir-register-allocation-and-blocks)).
 The cost table is marked as Citra code, "slightly adjusted": ARM instructions cost by class,
 every Thumb instruction costs 1, and a supervisor call costs 8, except the system-tick call,
 which is charged 152 because, a comment says, some games spin on it ([`src/core/CPU/dynarmic_cycles.cpp`][p-cycles]).

@@ -133,6 +133,9 @@ The note recommends a study of Ymir, the user's BIOS by default, and Rustalgia's
 Key: SS is the Saturn, DC the Dreamcast; "user BIOS" means the user supplies the console's BIOS image;
 "HLE" means the project carries its own high-level BIOS, which is closed; Win, Mac, Lin, And,
 and lr name hosts and libretro.
+Flycast also runs on the Xbox and Nintendo Switch, which its row omits
+([R1-25](R1-25-arcade-family.md#naomi-atomiswave-and-hikaru-demul-and-flycast), "NAOMI, Atomiswave, and Hikaru:
+Demul and Flycast"; corrected 2026-12-04).
 
 | Project | For | Tier | Licence | Release or push | CPU | Firmware | Hosts |
 |---|---|---|---|---|---|---|---|

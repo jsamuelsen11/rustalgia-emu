@@ -442,6 +442,8 @@ The edges move from project to project:
   Mesen needed three side entrances for finer control, and libretro cannot report frames of varying length,
   so both studies recommend a call that runs until a given time beside the frame call
   ([Mesen][s61-impl]; [RetroArch][s63-impl]).
+  TetaNES offers frame and instruction steps and a call that runs for a given number of seconds,
+  and can stop between instructions and resume ([`R2-10`][r210-call]; [`R2-07`][r207-core]).
 - **Rewind and run-ahead.**
   Rewind sits in the frontend in bsnes, RetroArch, BizHawk, and jgenesis, in a shared native layer in Mesen,
   and in the application in TetaNES, whose run-ahead is in the core's facade
@@ -449,6 +451,8 @@ The edges move from project to project:
 - **Host concerns in the core.**
   SameBoy keeps wall-clock pacing, sleeping, and file access in the core, SkyEmu's cores print and open files,
   and TetaNES's core owns file access ([SameBoy][s30-sum]; [SkyEmu][s33-drive]; [TetaNES][s67-teta]).
+  File access can be avoided in both: SameBoy offers a buffer form beside each path form,
+  and TetaNES's core does no file access of its own with no save directory set ([`R2-10`][r210-files]).
 - **Frontends reaching inside.**
   Panda3DS's frontends set button states on the emulated operating system's input service
   and cast the renderer to its OpenGL type, and MartyPC's frontend reaches concrete devices
@@ -606,6 +610,8 @@ read the same day from pull request #128 at commit `1d94d86`.
   [other consoles][f26], [home computers][f27].
 - Hardware primers: [8-bit and 16-bit][p01], [32-bit and 64-bit][p02], [sixth generation][p03], [modern][p04].
 - Project documents: [ADR 0006][adr6]; the [research roadmap][ph2].
+- Phase 2 studies, read on 2026-12-04 for the corrections of that day: [sync and latency][r207-core],
+  [core and frontend][r210-call].
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
@@ -812,3 +818,6 @@ read the same day from pull request #128 at commit `1d94d86`.
 [p04]: R1-04-primer-modern.md#summary
 [p04-online]: R1-04-primer-modern.md#online-services-1
 [p04-coh]: R1-04-primer-modern.md#coherence-between-cpu-and-gpu-memory
+[r207-core]: R2-07-sync-and-latency.md#what-pacing-asks-of-the-core
+[r210-call]: R2-10-core-and-frontend.md#the-call-unit
+[r210-files]: R2-10-core-and-frontend.md#files-firmware-and-settings

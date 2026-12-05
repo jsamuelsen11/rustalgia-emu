@@ -356,6 +356,9 @@ Resampling is outside the core.
 The core fills a buffer of 16-bit stereo samples at its own rate,
 and a utility resampler converts to the device's rate with a sinc kernel under a flat-top window
 or a cheaper cosine kernel ([`audio-resampler.c`][f-resampler], [`interpolator.c`][f-interpolator]).
+The kernel's cut-off stays at the source's Nyquist frequency,
+so content above the output's is not removed when downsampling
+(inference; [R2-06](../topics/R2-06-audio.md#resamplers-windowed-sinc-polynomials-and-pre-filters)).
 The SDL callback scales the source rate by the ratio of the console's frame rate to the target,
 and no feedback from the buffer's fill level to
 that ratio was found in the SDL path, the only one read ([`sdl-audio.c`][f-sdl-audio]).
@@ -410,8 +413,12 @@ One debugger core takes pluggable front ends: a command line, a GDB remote stub,
 The command line reads and writes memory through the core interface's introspection operations
 ([`cli-debugger.c`][f-cli-debugger]).
 Scripting is Lua, since 0.10, with classes for the core, memory domains, callbacks, a console, and sockets
-([scripting reference][script]).
-A system-independent cheat engine models each code as a typed operation ([`cheats.h`][f-cheats]).
+([scripting reference][script]);
+the callbacks are frame-level and lifecycle ones, with no per-address callback
+([R2-14](../topics/R2-14-debugging-and-tools.md#scripting)).
+A system-independent cheat engine models each code as a typed operation ([`cheats.h`][f-cheats]),
+beside ROM patches restored when a set is disabled; a patch with a compare goes into the first ROM bank
+that matches ([R2-14](../topics/R2-14-debugging-and-tools.md#cheat-engines-in-emulators)).
 Link play goes through the serial driver:
 a lockstep driver joins up to four cores in one process under a coordinator that holds a shared clock,
 and was rewritten for 0.11 ([`lockstep.c`][f-lockstep], structure only; the limit of four is in [`sio.h`][f-sio-h]).
@@ -488,7 +495,9 @@ as the [survey](../topics/R1-11-game-boy-advance-family.md#tests-oracles-and-pub
 it was not read again, and its BIOS condition is not known.
 The third is the Emulation General Wiki's [GBA Tests][egw] at revision 146557 (lead), on suite build r93.
 In that table NanoBoyAdvance 1.8.2 passes every group above but video
-(6 of 7) and the SIO register group, and SkyEmu v5 passes timing and timer IRQ.
+(6 of 7)
+and the SIO register group, and SkyEmu v5 passes memory, I/O read, timing, timer IRQ,
+and DMA ([R1-33](R1-33-skyemu.md#tests-and-published-results)).
 
 The forum list gives the only pairs found with and without the official BIOS: with it,
 mGBA scored 20 more on timing and 134 more on timer count-up (lead).

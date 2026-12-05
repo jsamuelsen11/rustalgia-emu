@@ -98,7 +98,7 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
 | [binjgb][binjgb] | open, MIT | v0.1.11, 2021-08-21; 2026-11-16 | 615 | W M L web | 144/207 |
 | [VBA-M][vbam] | walled, GPL-2.0 | v2.2.3, 2025-10-25; 2026-11-22 | 3,954 | W M L A lr | 110/207 |
 | [PyBoy][pyboy] | open, LGPL-3.0 | v2.9.0, 2026-10-30; 2026-10-30 | 5,241 | Python | 91/261 |
-| [ares][ares] | open, ISC | v148, 2026-05-30; 2026-11-22 | 1,868 | W M L B | 26/261 |
+| [ares][ares] | open, ISC | v148, 2026-05-30; 2026-11-22 | 1,868 | W M; L B by packagers | 26/261 |
 | [Gearboy][gearboy] | open, GPL-3.0 | 3.8.22, 2026-11-20; 2026-11-22 | 1,226 | W M L B lr | not run |
 | [MesenCE][mesence] | open, GPL-3.0-or-later | 2.2.1, 2026-06-05; 2026-11-15 | 678 | W M L lr | not run |
 | [BizHawk][bizhawk] | walled, mixed | 2.11.1, 2026-05-01 | 2,826 | W L | not run |
@@ -120,8 +120,8 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   (research log),
   so the last push stands in; the releases of BizHawk, Mednafen, VisualBoyAdvance, BGB, KiGB, VGB,
   and Goomba Color come from their own pages
-  ([TASVideos, "Bizhawk/ReleaseHistory"][tv-bizhawk-rel]; [Mednafen][mednafen]; [Wikipedia, "VisualBoyAdvance"][vba-wp];
-  [BGB history][bgb-history]; [KiGB][kigb]; [VGB][vgb]; [Goomba Color][goomba]).
+  ([TASVideos, "Bizhawk/ReleaseHistory"][tv-bizhawk-rel]; [Mednafen][mednafen]; [Wikipedia, "VisualBoyAdvance"][vba-wp],
+  secondary; [BGB history][bgb-history]; [KiGB][kigb]; [VGB][vgb]; [Goomba Color][goomba]).
 - The repositories of GateBoy, IronBoy, and the original Gambatte are closed,
   so their addresses are given in Sources as code spans:
   `github.com/aappleby/metroboy` and `github.com/chiplis/ironboy` have no licence,
@@ -241,11 +241,12 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   The libretro core offers Game Boy, Super Game Boy, Color, and Advance models and optional boot ROM files
   ([libretro, mGBA][lr-mgba]).
 - VisualBoyAdvance emulated the GB, GBC, GBA, SGB, and SGB2, and development of the original stopped in 2004
-  ([Wikipedia, "VisualBoyAdvance"][vba-wp]).
-  VBA-M merged its forks ([Wikipedia][vba-wp]) and still releases; its licence file is the plain GPL version 2 text,
-  while Wikipedia's infobox says GPL-3.0, and the file governs ([VBA-M][vbam]; inference).
+  ([Wikipedia, "VisualBoyAdvance"][vba-wp]; secondary).
+  VBA-M merged its forks ([Wikipedia][vba-wp]; secondary) and still releases;
+  its licence file is the plain GPL version 2 text, while Wikipedia's infobox says GPL-3.0, and the file governs
+  ([VBA-M][vbam]; inference).
   For the original, SourceForge gives "GPLv2" and Wikipedia's infobox "GPL-2.0-or-later"
-  ([VisualBoyAdvance on SourceForge][vba-sf]; [Wikipedia][vba-wp]);
+  ([VisualBoyAdvance on SourceForge][vba-sf]; [Wikipedia][vba-wp], secondary);
   with no licence statement read in the project's own prose,
   the or-later question is unresolved and the original stays walled.
   Android builds arrived in nightly builds on 2026-08-13 ([VBA-M site][vbam-site]).
@@ -332,7 +333,7 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   while the Gambatte core is version 2, or later not stated, so the mix is unresolved and walled,
   by the BizHawk precedent in [the register][register] (inference).
 - OpenEmu's README calls it open source, but the repository has no licence file and its site states none;
-  Wikipedia's infobox says BSD ([OpenEmu][openemu]; [Wikipedia, "OpenEmu"][openemu-wp]).
+  Wikipedia's infobox says BSD ([OpenEmu][openemu]; [Wikipedia, "OpenEmu"][openemu-wp]; secondary).
   It is recorded as closed until a licence is found, by the precedent of the original Gambatte.
   Its Game Boy core is a Jolly Good fork of Gambatte on GitLab, which was not evaluated:
   the guard read the GitLab API path as an unregistered repository (research log).
@@ -362,10 +363,11 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   by ADR 0006's no-licence test and the precedent of the original Gambatte ([Goomba Color][goomba]).
 - Nintendo's own emulators are documented only by features.
   The 3DS Virtual Console sold Game Boy and Color games from 2011 to its close on 2023-03-27,
-  and its Pokémon releases replaced the link cable with local wireless play ([Wikipedia, "Virtual Console"][vc-wp]).
+  and its Pokémon releases replaced the link cable with local wireless play
+  ([Wikipedia, "Virtual Console"][vc-wp]; secondary).
   Game Boy and Color games joined Nintendo Switch Online in February 2023, with Game Boy, Pocket,
   and Color screen styles, suspend points, and online two-player play
-  ([Nintendo, archived copy][nso]; [Wikipedia, "Nintendo Switch Online"][nso-wp]).
+  ([Nintendo, archived copy][nso]; [Wikipedia, "Nintendo Switch Online"][nso-wp], secondary).
   Pokémon Stadium's "GB Tower" ran Game Boy games on the Nintendo 64,
   and Pan Docs says it alone verifies the header's global checksum
   (Pan Docs, "The Cartridge Header", not linked because the page holds the boot logo's bytes; address in Sources).
@@ -408,7 +410,8 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
 ### Test suites, oracles, and published results
 
 - [R1-01][r1-01-tests] lists the [Mooneye Test Suite][mooneye] as a hardware-referenced suite:
-  it is run by its author on every SoC revision,
+  it is run by its author on every SoC revision, by hand on 18 devices with 20 more listed
+  ([R2-15, "Oracles: what a pass is measured against"][r2-15-oracles]),
   with an "emulator-only" class whose cases are hard to verify on hardware.
   This survey adds three more: [gbmicrotest][gbmicrotest], "checked on real hardware
   (version DMG-CPU-08 I believe)";
@@ -431,7 +434,10 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   Mooneye GB's author notes that `cpu_instrs` fails on MGB and SGB2 hardware, `oam_bug-2` on every CGB, AGB, and AGS,
   and `cgb_sound-2` test 3 on early Color revisions ([Mooneye GB README][mooneye-gb]).
 - The shootout's per-suite counts for the emulators most relevant to Rustalgia, counted from [its page][shootout]
-  (updated 2026-06-04; emulator versions not shown), whose harness is in [its repository][shootout-repo]:
+  (updated 2026-06-04; emulator versions not shown), whose harness is in [its repository][shootout-repo].
+  The harness compares the screenshot after a fixed run time with pass images,
+  so every suite is judged by its final screen
+  ([R2-15, "Harnesses in the studied projects, and which ones gate a merge"][r2-15-harness]):
 
 | Emulator | blargg (51) | Mooneye (97) | SameSuite (68) | Mealybug, DMG (24) | acid (3) |
 |---|---|---|---|---|---|
@@ -532,8 +538,10 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
 ### How hard the family is to emulate
 
 - The video chip's drawing period runs "Between 172 and 289 dots", lengthened by scroll, the window, and each object,
-  so interrupt timing depends on what is drawn (inference)
-  ([Pan Docs, "Rendering"][pd-rend]); [R1-01][r1-01-video] gives the frame and FIFO model.
+  so interrupt timing depends on what is drawn (inference) ([Pan Docs, "Rendering"][pd-rend]).
+  The minimum is 160 pixels plus 12 dots of two tile fetches at the start; the penalties are `SCX` modulo 8 dots,
+  6 dots when the window starts, and 6 to 11 dots per object, always 11 for an object at X position 0
+  (same page, lines 38 to 72, re-read 2026-12-04); [R1-01][r1-01-video] gives the frame and FIFO model.
   The object penalty's timing at one edge "is not confirmed" ([Pan Docs, "Pixel FIFO"][pd-fifo]).
   The Mealybug results above show mid-line register changes are where the leaders still differ.
 - Revisions differ in ways software sees.
@@ -668,6 +676,7 @@ The owner decides each of these; the pull request lists them.
 Every source below was read on 2026-11-22.
 Pan Docs was read at commit `f7f7b064f4de36cf9cb1372d1937e8e662a065cb`,
 and repositories at their default branch on that date unless a pin is given.
+Pan Docs's "Rendering" page was read again at the same commit on 2026-12-04.
 
 Emulators, open tier:
 
@@ -773,6 +782,8 @@ Project documents:
 [r1-01-impl]: R1-01-primer-8-and-16-bit.md#implications-for-rustalgia
 [r1-01-lockout]: R1-01-primer-8-and-16-bit.md#lock-out
 [r1-01-tests]: R1-01-primer-8-and-16-bit.md#tests-and-their-oracles
+[r2-15-oracles]: R2-15-verifying-accuracy.md#oracles-what-a-pass-is-measured-against
+[r2-15-harness]: R2-15-verifying-accuracy.md#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge
 [r1-05]: R1-05-catalogue-8-and-16-bit.md
 [sb]: https://github.com/LIJI32/SameBoy
 [sb-lic]: https://github.com/LIJI32/SameBoy/blob/master/LICENSE

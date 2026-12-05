@@ -350,6 +350,15 @@ walled | sourceforge.net/rest/p/vba | GPLv2, version not stated | metadata of th
 walled | hades-emu/hades | GPL-2.0, version not stated | emulator | 2026-11-22 | licence file, README
 open | hades-emu.org | none stated | site of a walled emulator; prose | 2026-11-22 | features, download, blog
 open | hydr8gon/noods | GPL-3.0 | DS and GBA emulator; its GBA HLE BIOS is closed | 2026-11-22 | metadata, README
+
+# Paths closed by the phase 2 follow-up (2026-12-04), each after a listing check of the default branch.
+closed | hydr8gon/noods/master/src/core/hle/hle_bios | GPL-3.0 | GBA and DS replacement BIOS | 2026-12-04 | list
+closed | hydr8gon/noods/master/src/core/hle/hle_arm7 | GPL-3.0 | ARM7 system software; precaution | 2026-12-04 | list
+closed | jsmolka/gba-tests/master/bios | MIT | BIOS-call tests; precaution | 2026-12-04 | list
+closed | skylersaleh/skyemu/dev/src/nds_rom_database | MIT | DS game database; precaution | 2026-12-04 | list
+closed | mgba-emu/mgba/master/src/gba/sio/gbp | MPL-2.0 | Game Boy Player check; precaution | 2026-12-04 | list
+closed | mgba-emu/mgba/master/include/mgba/internal/gba/sio/gbp | MPL-2.0 | its header; precaution | 2026-12-04 | list
+
 walled | notaz/gpsp | GPL-2.0, version not stated | gpSP by Exophase | 2026-11-22 | COPYING.DOC, readme
 walled | libretro/gpsp | GPL-2.0, version not stated | its replacement BIOS is closed | 2026-11-22 | COPYING, README
 walled | davidgfnet/gpsp | GPL-2.0, version not stated | maintainer's fork of libretro/gpsp | 2026-11-22 | metadata
@@ -1257,7 +1266,7 @@ closed | openemu/dolphin | none found | OpenEmu's GameCube core, a Dolphin fork 
 open | ssimco/cemu | MPL-2.0 | Cemu's community Android port | 2026-11-25 | licence file, README
 open | kinnay/wii-u-firmware-emulator | MIT | low-level; asks for OTP, SEEPROM, a key | 2026-11-25 | licence, README
 open | ioncodes/gecko | GPL-3.0 | Rust; IPL and Starlet HLE, DSP ROM closed | 2026-11-25 | LICENSE, README
-open | vxpm/lazuli | GPL-3.0 and MIT by README | Rust; no root licence file; IPL HLE closed | 2026-11-25 | README
+open | vxpm/lazuli | GPL-3.0 and MIT; renderer GPL-3.0-only | Rust; IPL HLE closed | 2026-12-04 | README, Cargo.toml
 walled | shonumi/gekko-gc-emu | GPL-2.0, version not stated | Gekko; a 2015 import | 2026-11-25 | licence, README
 walled | moras-p/gcube | GPL-2.0, version not stated | mirror of gcube, historical | 2026-11-25 | COPYING, README
 closed | zaydlang/beanwii | none shown | Wii emulator | 2026-11-25 | metadata
@@ -3870,7 +3879,7 @@ other | learn.microsoft.com/en-us/cpp | Microsoft terms of use | Visual C++ docu
 other | wayland.app | MIT texts of wayland-protocols | renders protocol XML | 2026-12-02 | 4 pages
 open | learn.microsoft.com/en-us/windows-hardware/drivers/audio | Microsoft terms | maker docs | 2026-12-02 | page
 
-open | snowflakepowered/chd-rs | BSD-3-Clause | reimplements the CHD format; origin not disputed | 2026-11-20 | README
+open | snowflakepowered/chd-rs | BSD-3-Clause | README: rewrite; two commits say "port" | 2026-12-04 | README, commits
 
 # Sources first cited by R2-11, the media and storage formats study (2026-12-02).
 open | alcaro/flips | GPL-3.0-or-later | IPS and BPS patcher; README and COPYING only | 2026-12-02 | README, COPYING

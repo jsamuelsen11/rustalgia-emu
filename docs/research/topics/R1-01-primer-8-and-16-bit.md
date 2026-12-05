@@ -386,6 +386,8 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   larger games switch banks, the first 8K game being *Asteroids*, which switches two 4K segments
   (Wikipedia, ["Atari 2600"][wp-2600], the 4 KB limit in a footnote).
   The page dates *Asteroids* to 1980 in one place and 1981 in another (observed).
+  A later revision explains the limit: the 6507 has 13 address pins where the 6502 has 16,
+  and the cartridge interface leaves 12 of them to the game's ROM (Wikipedia, ["Atari 2600"][wp-2600-r2]).
   The bank-switching schemes are left to [`R1-26`][fam].
 
 ### Video
@@ -424,6 +426,7 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   the sprite limit drops the highest OAM indices, and the sliver limit, evaluated in reverse, the lowest
   (SNESdev wiki, ["Backgrounds"][sd-bg], ["Sprites"][sd-sprites]),
   which the wiki takes from a forum test and the open-tier bsnes code.
+  An off-screen sprite at X = -256 counts against both limits, all of its slivers included (same page).
 - Colour maths blends a main and a sub screen, and windows hide layers or the blend per line
   (SNESdev wiki, ["Color math"][sd-math], ["Windows"][sd-windows]),
   so the renderer keeps two screens per line (inference).
@@ -654,6 +657,8 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   its start at line 225 or 240 with the NMI and the automatic joypad read, and short and long lines
   ("SNES Timing H/V Events"); its origin for that list is not stated.
 - "The S-SMP runs on its own clock, independent of the main CPU" (SNESdev wiki, ["Timing"][sd-timing]).
+  A later revision of that page puts the resonator usually about 0.25% above specification, drifting as it warms
+  ([R2-03, "What the systems ask of the time base"][r2-03-clk]; correction of 2026-12-04).
   The two CPUs talk through four ports, and a read on the cycle of a write returns a wrong value
   (SNESdev wiki, ["S-SMP"][sd-ssmp]), so the handshake spans two clock domains (inference).
 - Several cartridge chips add their own crystals: fullsnes lists them for the DSP-n chips
@@ -708,6 +713,9 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   (SMS Power, ["Region Detection"][sms-regiondetection]).
 - The six-button pad relies on timing for its compatibility with the three-button protocol:
   "Do not read the controllers more than once per frame!" (Plutiedev, ["Controllers"][pl-ctrl]; lead).
+  The open-tier jgenesis models it: five report modes stepped by rising edges of `TH`,
+  and a return to the first after 12150 68000 cycles, about 1.6 ms
+  ([R2-13, "What a device presents to the game, and when"][r2-13-dev]; correction of 2026-12-04).
 - A video DMA started while the Z80 uses the 68000's bus can load garbage, so developers stop the Z80 during DMA
   (Plutiedev, ["Hardware issues"][pl-issues]; lead).
 
@@ -758,6 +766,9 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   and confirmed using Mooneye-GB tests", and its hardware-register table from Mooneye-GB tests and other testing
   (Pan Docs, "Power Up Sequence").
   The page warns that "some of it may contain errors" (same page).
+  Part of the post-boot state also follows the cartridge header, such as its checksum, licensee, and title,
+  so a boot-ROM-less start computes that part from the header
+  ([R2-12, "Direct boot: where the post-boot state is documented"][r2-12-direct]; correction of 2026-12-04).
 - This note records those post-boot values only as far as a hardware test confirms them,
   as [the research conventions' rule on firmware-derived facts][consts] requires.
   The [Mooneye Test Suite][mooneye-tree] holds post-boot tests by model: `acceptance/boot_regs-dmg0`, `-dmgABC`, `-mgb`,
@@ -903,7 +914,8 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
 - **What:** interleave and render per frame, per line, per dot, or per cycle.
 - **Costs:** finer units cost host time (inference); coarser ones break named games on the NES, SNES, and Game Boy
   (NESdev and SNESdev wikis, ["Tricky-to-emulate games"][nes-tricky] and ["Tricky-to-emulate games"][sd-tricky];
-  Pan Docs, ["STAT"][pd-stat]), while no title needing finer than per-line was found among the Genesis pages read.
+  Pan Docs, ["STAT"][pd-stat]), while no title needing finer than per-line was found among the Genesis pages read;
+  [R1-22][r1-22-hard] later named Genesis titles that need finer timing (correction of 2026-12-04).
 - **Gains:** per-line runs well-behaved NES games, imperfectly
   (NESdev wiki, ["Catch-up"][nes-catchup]);
   per-dot and per-cycle are what the timing entries in the tricky-games lists need (inference).
@@ -965,7 +977,10 @@ each with its reasons in "Options and trade-offs" for the owner to decide.
   a replacement removes the need for an image in the third.
 - **Used by:** [`R0-02`][r0-02] options [4][r0-02-o4] and [5][r0-02-o5] list projects that require an image
   or ship a replacement; [`R0-02`][r0-02] lists none for starting from post-boot state,
-  and this note read no emulator's documentation on it.
+  and this note read no emulator's documentation on it. mGBA has offered to skip the BIOS since 0.2.0,
+  melonDS documents a direct boot, and Dolphin skips the IPL by default
+  ([R2-12, "What each system boots with"][r2-12-boots] and ["What direct boot does not remove"][r2-12-drift];
+  correction of 2026-12-04).
 
 ### Colour and sound output
 
@@ -994,6 +1009,9 @@ The owner decides each of these; the pull request lists them.
   [NESdev][nes-catchup] says per-line runs well-behaved games imperfectly,
   the 2600 and Neo Geo findings rest on ["Television Interface Adaptor"][wp-tia] and ["Timer interrupt"][ngd-timer],
   and no Genesis title needing finer than per-line was found in the pages read.
+  [R1-22][r1-22-hard] has since named such titles,
+  and [its recommendation][r1-22-rec] replaces per line with catch-up exact to the bus cycle for the Genesis family
+  (correction of 2026-12-04).
 - **Lockstep or catch-up:** use catch-up whose synchronisation points fall on the exact cycle of each interaction,
   and keep a lockstep mode as a reference for tests.
   [NESdev][nes-catchup] describes catch-up refined by predicting events and timestamping writes,
@@ -1029,6 +1047,9 @@ The owner decides each of these; the pull request lists them.
   and treat systems whose games call firmware as needing a user's image
   or a replacement written from hardware descriptions and tests;
   the legal choice stays with [`R0-02`][r0-02] and [`R2-12`][ph2].
+  [R1-26's recommendation][r1-26-rec] differs for its systems:
+  it starts from post-boot state or Rustalgia's own replacement without asking for a hardware test,
+  with the user's dump optional (difference noted on 2026-12-04).
   Firmware-derived facts are admitted only where a test confirms them,
   and others' replacements are closed under [ADR 0001][adr1].
 - **Colour and sound output:** offer selectable output models with a documented default per system,
@@ -1198,7 +1219,8 @@ Tertiary (Wikipedia, raw wikitext, with the revision read; each link opens that 
 
 - ["MOS Technology 6502"][wp-6502] (1385548879), ["Ricoh 5A22"][wp-5a22] (1375573184),
   ["Hudson Soft HuC6280"][wp-huc6280] (1375176090), ["General Instrument CP1600"][wp-cp1600] (1372435639),
-  ["Atari 2600"][wp-2600] (1386797711), ["Atari 7800"][wp-7800] (1384315726), ["Atari Lynx"][wp-lynx] (1385284173),
+  ["Atari 2600"][wp-2600] (1386797711; and [1387532072][wp-2600-r2],
+  read on 2026-12-04), ["Atari 7800"][wp-7800] (1384315726), ["Atari Lynx"][wp-lynx] (1385284173),
   ["Neo Geo Pocket"][wp-ngp] (1367573321), ["Sega CD"][wp-segacd] (1385340710), ["TurboGrafx-16"][wp-tg16] (1384843861),
   ["Television Interface Adaptor"][wp-tia] (1386648231), ["Vectrex"][wp-vectrex] (1386579084),
   ["Yamaha YM2612"][wp-ym2612] (1384085778), ["Satellaview"][wp-satella] (1384890138).
@@ -1228,6 +1250,14 @@ Project documents:
 [consts]: ../README.md#constants-and-tables
 [roadmap]: ../../roadmap/research.md
 [fam]: ../../roadmap/research.md#system-family-surveys
+[r1-22-hard]: R1-22-sega-8-and-16-bit-family.md#how-hard-the-family-is-to-emulate
+[r1-22-rec]: R1-22-sega-8-and-16-bit-family.md#recommendation
+[r1-26-rec]: R1-26-other-consoles-family.md#recommendation
+[r2-03-clk]: R2-03-timing-and-scheduling.md#what-the-systems-ask-of-the-time-base
+[r2-12-boots]: R2-12-firmware.md#what-each-system-boots-with
+[r2-12-direct]: R2-12-firmware.md#direct-boot-where-the-post-boot-state-is-documented
+[r2-12-drift]: R2-12-firmware.md#what-direct-boot-does-not-remove
+[r2-13-dev]: R2-13-input-and-peripherals.md#what-a-device-presents-to-the-game-and-when
 [synth]: ../../roadmap/research.md#landscape-synthesis
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
@@ -1372,6 +1402,7 @@ Project documents:
 [wp-ym2612]: https://en.wikipedia.org/w/index.php?title=Yamaha_YM2612&oldid=1384085778
 [wp-satella]: https://en.wikipedia.org/w/index.php?title=Satellaview&oldid=1384890138
 [wp-2600]: https://en.wikipedia.org/w/index.php?title=Atari_2600&oldid=1386797711
+[wp-2600-r2]: https://en.wikipedia.org/w/index.php?title=Atari_2600&oldid=1387532072
 [pl-issues]: https://plutiedev.com/hardware-issues
 [pl-dma]: https://plutiedev.com/dma-transfer
 [pl-sram]: https://plutiedev.com/saving-sram

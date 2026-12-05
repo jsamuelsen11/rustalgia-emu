@@ -432,6 +432,9 @@ This is recorded as a legal risk: it carries more exposure than a sync of saves 
 A skin is an overlay of on-screen controls for one system, in a ZIP archive with a JSON description and images.
 Provenance reads the archive format of Delta and of one other app, so their catalogues work unchanged
 ([skins guide][w-skins]; FAQ), and a validator rejects a broken skin on import.
+The guide also describes themes, animated backgrounds, keyboard overlays, and per-button haptics,
+several of which the changelog files under an unreleased 3.4.0
+([R2-13](../topics/R2-13-input-and-peripherals.md#touch-layouts-and-skins)).
 Skins were a paid feature until 3.2.0 (notes of 3.2.0; the earlier state is an inference).
 A second format describes a controller "as a tree of screens,
 controls and artwork" that the app lays out for the screen at hand,
@@ -448,7 +451,12 @@ The changelog files the switch that turns RetroArch's netplay on under the unrel
 (line 353),
 against the documentation's present tense, and lists native lobbies and bridges to five cores' own link modes there.
 The app owns no netplay engine; each mode is a core's or RetroArch's (inference).
-Hardcore mode for achievements disables states, cheats, and fast forward ([achievements page][w-ra]).
+Hardcore mode for achievements disables states, cheats, and fast forward
+([achievements page][w-ra]),
+stricter than the service's player rules,
+which allow fast-forward ([R2-14](../topics/R2-14-debugging-and-tools.md#hardcore-mode-and-its-enforcement)).
+RetroAchievements' [Emulator Support][ra-support] page lists Delta, not Provenance,
+among the hardcore-compliant frontends for libretro cores.
 
 **System integration.**
 Spotlight search is in released versions
@@ -774,6 +782,8 @@ Repository notes and files:
   [R1-44][s-ppsspp], [R1-51][s-snes9x], [R1-52][s-flycast], and [R1-54][s-mame].
 - [Research guide][guide]; [research roadmap][roadmap]; [ADR 0002][adr2]; [ADR 0003][adr3]; [ADR 0006][adr6];
   [source register][register].
+- Cited by later corrections: [R2-13](../topics/R2-13-input-and-peripherals.md)
+  and [R2-14](../topics/R2-14-debugging-and-tools.md).
 
 Provenance's repository, at commit `4ebdfde8ae40bb2f4f97bc2988bd977ee4d783a4`:
 
@@ -802,6 +812,7 @@ Other sources:
 
 - Provenance's web site: [home page][site-home], for its count of systems; ["Plus"][site-plus];
   [licences page][site-lic].
+- RetroAchievements documentation, [Emulator Support][ra-support], read on 2026-12-04, frontend list only.
 - [App Store listing, "Provenance App"][store], US storefront, version 3.3.0;
   Apple's [lookup record][lookup] for the same listing (API output).
 
@@ -858,6 +869,7 @@ Other sources:
 [w-skin2]: https://wiki.provenance-emu.com/using-provenance/skins-guide/skin-format-2
 [w-multi]: https://wiki.provenance-emu.com/using-provenance/multiplayer
 [w-ra]: https://wiki.provenance-emu.com/using-provenance/retroachievements
+[ra-support]: https://docs.retroachievements.org/general/emulator-support-and-issues.html
 [w-ctl2]: https://wiki.provenance-emu.com/using-provenance/controllers-and-controls/controllers
 [w-trouble]: https://wiki.provenance-emu.com/help-and-community/troubleshooting
 [site-home]: https://provenance-emu.com/

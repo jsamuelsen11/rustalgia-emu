@@ -117,9 +117,14 @@ a reimplementation of system software is closed wherever it is hosted, and the r
 This survey applies that to Dolphin's high-level IOS and its emulated GameCube boot,
 to Cemu's and decaf-emu's high-level Cafe OS, to the IPL and Starlet replacements in Gecko and Lazuli,
 and to every copy of Dolphin's replacement DSP ROM, in Dolphin's forks and in Gecko.
-Dolphin's high-level DSP emulation keeps the repository's tier: it replaces microcode that each game uploads,
-not a ROM of the console ([R1-03, audio](R1-03-primer-sixth-generation.md#gamecube-and-wii-1)),
+This survey first kept Dolphin's high-level DSP emulation in the repository's tier,
+since it replaces microcode that each game uploads, not a ROM of the console
+([R1-03, audio](R1-03-primer-sixth-generation.md#gamecube-and-wii-1)),
 as [R1-13](R1-13-nintendo-3ds-family.md#the-emulators-at-a-glance) decided for 3DS audio.
+Both are now closed: the Dolphin study closes the folder `Source/Core/Core/HW/DSPHLE` as system software
+([R1-53, "Scope"](../emulators/R1-53-dolphin.md#scope)),
+and the [register](../../../.claude/hooks/source-register.txt) closes it in Dolphin, its libretro core, and its forks,
+and closes the 3DS audio HLE paths of Azahar, melonDS, and Panda3DS as a precaution (corrected 2026-12-04).
 Only Cemu's path is known (`src/Cafe/OS`, from R1-03's listing), so it alone gets register lines;
 the others are named in a register comment until a study finds their paths.
 The Dolphin study has since found and closed the paths in Dolphin and Lazuli,
@@ -454,6 +459,8 @@ The emulator authors and wikis add these points:
 - **Shader stutter.**
   A specialised host shader stalls the frame that first needs it, and each active emulator works around that:
   Dolphin with its hybrid mode, Cemu with asynchronous compilation (1.19.0) and a pipeline cache, Gecko with a cache.
+  Dolphin also has asynchronous compilation that skips draws, and an identifier cache shared by all back ends,
+  both from early 2018 ([R2-05, "Answers to stutter"](R2-05-video-3d.md#answers-to-stutter)).
 - **The Wii U GPU.**
   WiiUBrew says "documentation perfectly matching the card is yet to be found" and
   that the GX2 is used only in Wii U mode, with the GX in Wii mode ([WiiUBrew, "Hardware/GX2"][wub-gx2]).
@@ -543,8 +550,10 @@ This section builds on [R0-02](R0-02-legal-baseline.md) and is not legal advice.
   and its table marks WIA and RVZ as able to compress encrypted Wii data
   ([progress report, May and June 2020][dolphin-pr-2020]),
   so Dolphin offers the first variant as well;
-  turning such a file back into a disc image the console would read implies re-encrypting it with the common key
-  (inference).
+  turning such a file back into a disc image the console would read needs no common key,
+  because WIA and RVZ store each partition's title key, which "can be used directly,
+  without decrypting it using the Wii common key"
+  ([`docs/WiaAndRvz.md`][dolphin-wia] L104, read 2026-12-04); so an RVZ file carries a title key in clear.
   [Option 4](R0-02-legal-baseline.md#4-require-firmware-that-the-user-dumps):
   the optional IPL and NAND in Dolphin and libretro, which RetroArch says "must be dumped from your own console"
   ([RetroArch's guide][ra-gc]); the firmware emulator requires dumps, and pureikyubu can boot a boot ROM image.
@@ -711,6 +720,7 @@ Dolphin and its forks:
   ["Rise of the Triforce"][dolphin-triforce] (2026-02-16), and the Steam posts of [2023-05-27][dolphin-steam-may] and
   [2023-07-20][dolphin-steam-july]; the wiki page "Audio Emulation" (oldid 177576, capture 2026-07-30), closed since
   this survey because it ends in a DSP ROM dumping section: `wiki.dolphin-emu.org/index.php?title=Audio_Emulation`.
+- Dolphin [`docs/WiaAndRvz.md`][dolphin-wia] at commit `44a1e006`, L104, read on 2026-12-04.
 - [Google Play listing][dolphin-play]; [F-Droid][dolphin-fdroid] (2603a); [Flathub][flathub-dolphin],
   with its [statistics API][flathub-stats]; [Steam page capture][steam-dolphin] (2023-04-16).
 - Forks: [Ishiiruka][ishiiruka]; [Slippi Ishiiruka][slippi-ishiiruka]; [Slippi Dolphin][slippi-dolphin];
@@ -801,6 +811,7 @@ Project documents:
 [dolphin-tags]: https://github.com/dolphin-emu/dolphin/tags
 [dolphin-steam-july]: https://web.archive.org/web/20241221001744/https://dolphin-emu.org/blog/2023/07/20/what-happened-to-dolphin-on-steam/
 [dolphin-steam-may]: https://web.archive.org/web/20241221001659/https://dolphin-emu.org/blog/2023/05/27/dolphin-steam-indefinitely-postponed/
+[dolphin-wia]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/docs/WiaAndRvz.md
 [dolphin-triforce]: https://web.archive.org/web/20261116022333/https://dolphin-emu.org/blog/2026/02/16/rise-of-the-triforce/
 [dolphin-ubershaders]: https://web.archive.org/web/20261103201859/https://dolphin-emu.org/blog/2017/07/30/ubershaders/
 [dolphinios]: https://github.com/OatmealDome/dolphin-ios

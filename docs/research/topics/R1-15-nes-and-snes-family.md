@@ -44,7 +44,7 @@ This note is not legal advice.
   the Super Game Boy's Game Boy side to [`R1-10`][fam]; each emulator's internals to its study
   ([`R1-50`](../emulators/R1-50-bsnes.md), [`R1-51`](../emulators/R1-51-snes9x.md),
   [`R1-60`](../emulators/R1-60-ares.md), [`R1-61`](../emulators/R1-61-mesen.md),
-  [`R1-64`](../emulators/R1-64-bizhawk.md), [`R1-67`][studies]);
+  [`R1-64`](../emulators/R1-64-bizhawk.md), [`R1-67`](../emulators/R1-67-rust-emulators.md));
   frontends as projects to [`R1-63`](../emulators/R1-63-retroarch-and-libretro.md),
   [`R1-65`](../emulators/R1-65-delta.md), and [`R1-66`](../emulators/R1-66-provenance.md); the law to [`R0-02`][r0-02].
 - Researched on 2026-11-22.
@@ -173,7 +173,7 @@ and that "AI-generated code is prohibited." ([MesenCE][mesence], `CONTRIBUTING.m
 The tier stays open, because the code is GPL-3.0-or-later today (inference from [ADR 0006][adr6]'s open test).
 
 **Nestopia.**
-Martin Freij's original was last released on 2008-07-11 (Wikipedia, ["Nestopia"][wp-nestopia]).
+Martin Freij's original was last released on 2008-07-11 (Wikipedia, ["Nestopia"][wp-nestopia]; secondary).
 The core now lives in Nestopia JG, at Jolly Good Emulation
 ([Jolly Good][jgemu]);
 the legacy repository "no longer maintains the core emulator" ([Nestopia UE README][nestopia-ue]).
@@ -275,7 +275,7 @@ for "headless re-recording for TASing and botting" ([quickerNES README][quickern
 **Historical emulators.**
 NESticle (1997) "was the first freeware NES emulator" and the NES emulator of choice in the 1990s;
 its source was copied from its author's computer without permission
-(Wikipedia, ["NESticle"][wp-nesticle]), so it exists only as a leak and is never to be read.
+(Wikipedia, ["NESticle"][wp-nesticle]; secondary), so it exists only as a leak and is never to be read.
 NESdev credits fwNES with popularising the FDS file format and Marat Fayzullin's iNES with the iNES format,
 and names Famtasia as the "First emulator to be supported by TASVideos" ([NESdev, "Emulators"][nes-emus]).
 
@@ -290,7 +290,7 @@ and names Famtasia as the "First emulator to be supported by TASVideos" ([NESdev
 | [bsnes-hd][bsnes-hd] | GPL-3.0; open | beta 10.6, 2021-06-17 | 710 |
 | [bsnes-mercury][mercury] | GPL-3.0; open | libretro fork of higan; pushed 2026-09-04 | 50 |
 | bsnes-jg ([mirror][bsnes-jg]) | GPL-3.0-or-later; open | pushed 2026-11-11 | 8 |
-| Snes9x | own non-commercial licence; closed | 1.63, 2024-07-10 ([Wikipedia][wp-snes9x]) | — |
+| Snes9x | own non-commercial licence; closed | 1.63, 2024-07-10 ([Wikipedia][wp-snes9x]; secondary) | — |
 | [Mednafen][mednafen-snes] (snes, snes_faust) | GPLv2, "or later" unstated; walled | 1.32.1, 2024-04-05 | — |
 | [BizHawk][bizhawk] | MIT own code, mixed; walled | BSNESv115+, Snes9x, Faust ([history][tas-bizhawk]) | as above |
 | ZSNES; [ZSNES 2][zsnes2] | GPL-2.0; walled | discontinued 2007; fork 2.3.8, 2026-10-23 | 276 |
@@ -337,7 +337,7 @@ removes "accuracy-reducing hacks", and needs firmware "for DSP3, ST011, and ST01
 
 **Snes9x.**
 Snes9x began in 1997 from Snes96 and Snes97, and Wikipedia lists official ports from MS-DOS to Android
-(Wikipedia, ["Snes9x"][wp-snes9x]).
+(Wikipedia, ["Snes9x"][wp-snes9x]; secondary).
 The project's own wiki counts only Windows, GTK, macOS, libretro,
 and Unix as official and does not support the console and mobile ports;
 a Qt front end has been in the commit list since 2023-08-25, in no release yet
@@ -371,11 +371,11 @@ the experimental "snes_faust" module's "Timing is approximate", and it runs the 
 
 **ZSNES.**
 ZSNES, mostly x86 assembly, ran from 1997 to 1.51 in 2007; it was GPL-2.0-or-later from 2001 and GPL-2.0-only from 1.50
-(Wikipedia, ["ZSNES"][wp-zsnes]).
+(Wikipedia, ["ZSNES"][wp-zsnes]; secondary).
 The modern fork reports that its port from assembly to C has been reached, and gives its licence as "GPL2"
 ([ZSNES 2 README][zsnes2]), so it is walled.
 Super ZSNES, released on 2026-04-27 by the two original developers, is a rewrite from scratch that runs on the GPU
-(Wikipedia, ["ZSNES"][wp-zsnes]; [Super ZSNES][zsnes-site]).
+(Wikipedia, ["ZSNES"][wp-zsnes], secondary; [Super ZSNES][zsnes-site]).
 Its site offers binaries for Windows, macOS, Linux, Android, and iOS, a Patreon, a warranty disclaimer,
 and a notice of copyright by ZEMU Software Inc., but no licence and no source
 ([Super ZSNES][zsnes-site]), so it is closed, and its download folder, `zsnes.com/files`, has a closed line.
@@ -436,7 +436,7 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
   The Switch NES and SNES apps build on those emulators
   ([NERD, NSO NES][nerd-nso-nes]; [NERD, NSO SNES][nerd-nso-snes]).
 - On the NES Classic, "not all known mappers were included with the emulation engine"
-  (Wikipedia, ["NES Classic Edition"][wp-nesclassic]).
+  (Wikipedia, ["NES Classic Edition"][wp-nesclassic]; secondary).
   Nintendo published the open-source components of both Classic consoles; the emulator is not among them
   ([Nintendo OSS page, capture][nintendo-oss]; that the emulator is absent is inference).
 - The Emulation General Wiki's table scores Nintendo's emulators low on AccuracyCoin: 94 of 125 for the NES Classic,
@@ -482,7 +482,7 @@ covering most coprocessors and the Satellaview, with a debugger ([capture of its
   so [`R0-02`][r0-02-o4] option 4 is in practice a third-party copy for the program ROMs.
 - The other route is HLE, which bsnes, bsnes-mercury, bsnes-jg, and Mednafen's snes_faust offer for some chips
   ([bsnes][bsnes]; [bsnes-mercury][mercury]; [bsnes-jg][bsnes-jg]; [Mednafen][mednafen-faust]).
-  Wikipedia says only that ZSNES emulated several chips "at some level" ([Wikipedia, "ZSNES"][wp-zsnes]).
+  Wikipedia says only that ZSNES emulated several chips "at some level" ([Wikipedia, "ZSNES"][wp-zsnes]; secondary).
   Near wrote that HLE ignores timing,
   and that of the chips emulated that way only the DSP-1 and DSP-2 gave exact results ([byuu][byuunews]; lead).
   Another project's HLE of a coprocessor ROM is closed ([ADR 0006][adr6-closed]).
@@ -525,7 +525,8 @@ This builds on [`R0-02`][r0-02], cited by section.
 - **Firmware.**
   The firmware above raises options 4 and 5 ([`R0-02`][r0-02-o4], [option 5][r0-02-o5]).
   The S-DD1 was first emulated with "graphics packs" of decompressed game data
-  (Wikipedia, ["List of Super NES enhancement chips"][wp-chips]), a game-copy exposure of the past (inference).
+  (Wikipedia, ["List of Super NES enhancement chips"][wp-chips]; secondary),
+  a game-copy exposure of the past (inference).
 - **Boot logos.**
   The FDS BIOS checks that a licence message is present before running a game,
   and the drive takes only disks moulded with "NINTENDO"
@@ -557,7 +558,7 @@ This builds on [`R0-02`][r0-02], cited by section.
   Nintendo sells these games through its own emulators
   (see "Official emulators by Nintendo"),
   and Wikipedia cites the Virtual Console as one of its reasons for opposing piracy of old games
-  (Wikipedia, ["Virtual Console"][wp-vc]).
+  (Wikipedia, ["Virtual Console"][wp-vc]; secondary).
 - **Licences in the family.**
   Snes9x's non-commercial licence reaches many free apps and stores; no complaint by its authors was found
   (web searches, research log; a search cannot be repeated exactly).
@@ -608,6 +609,8 @@ Test suites and their oracles:
 | [undisbeliever snes-test-roms][undis] | SNES | compared on a console ([`R0-05`][r0-05]) | none |
 | TASVideos SNES table, 59 tests | SNES | tests' checks, Nintendo's programs | 2014 |
 
+- The undisbeliever suite has no README at `ac6ef80` (observed); its listing names video tests, such as object drop-out,
+  mid-line VRAM writes, and display enable ([`R2-04`](R2-04-video-2d.md#tests-for-2d-video); secondary).
 - AccuracyCoin "was designed for an NTSC console with an RP2A03G CPU and RP2C02G PPU";
   it has 147 tests and publishes no emulator results ([AccuracyCoin README][accoin]).
   Results quoted against 125, 139, 141, 144, or 147 tests come from different versions and are not comparable.
@@ -654,7 +657,8 @@ ADR 0006 asks a family survey to check again the tier of each emulator it covers
 
 - **What:** keep [`R1-50`](../emulators/R1-50-bsnes.md) bsnes, [`R1-51`](../emulators/R1-51-snes9x.md) Snes9x,
   [`R1-60`](../emulators/R1-60-ares.md) ares, [`R1-61`](../emulators/R1-61-mesen.md) Mesen,
-  [`R1-64`](../emulators/R1-64-bizhawk.md) BizHawk, and [`R1-67`][studies] TetaNES as written.
+  [`R1-64`](../emulators/R1-64-bizhawk.md) BizHawk,
+  and [`R1-67`](../emulators/R1-67-rust-emulators.md) TetaNES as written.
 - **Costs:** Snes9x is closed, so `R1-51` cannot read code; BizHawk is walled,
   though [`R1-64`](../emulators/R1-64-bizhawk.md#implications-for-rustalgia) recommends no reader session; Nestopia JG,
   among the open-tier NES cores with the highest reported results, has no study.
@@ -754,7 +758,9 @@ The owner decides each of these; the pull request lists them.
 - A non-affiliation statement and a name free of "NES" and "SNES" meet the one store removal found (inference);
   this feeds the store work in [`R3-03` and `R3-06`][ph3].
 - The feature baseline ([`R1-92`][synth]) should note that respected NES emulators expose revision options and
-  that SNES ones offer HD Mode 7, run-ahead, and overclocking.
+  that SNES ones offer HD Mode 7, run-ahead, and overclocking;
+  run-ahead rests on the [bsnes](../emulators/R1-50-bsnes.md#save-states-rewind-run-ahead-and-movies)
+  and [ares](../emulators/R1-60-ares.md#save-states-rewind-and-run-ahead) studies.
 
 ## Open questions
 
@@ -915,7 +921,6 @@ Project documents:
 [register]: ../../../.claude/hooks/source-register.txt
 [roadmap]: ../../roadmap/research.md
 [fam]: ../../roadmap/research.md#system-family-surveys
-[studies]: ../../roadmap/research.md#emulator-studies
 [r1-50-hle]: ../emulators/R1-50-bsnes.md#coprocessors-hle-and-built-in-firmware
 [r1-51]: ../emulators/R1-51-snes9x.md
 [synth]: ../../roadmap/research.md#landscape-synthesis

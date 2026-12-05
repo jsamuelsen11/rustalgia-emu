@@ -173,6 +173,8 @@ Cells that needed judgement, with their sources:
   such as cheat tables in closed folders or a report site that refuses runs with cheats
   ([`R1-40`][ds-scope], [`R1-44`][pp-tests], [`R1-53`][do-time], [`R1-62`][jg-scope], [`R1-64`][bh-scope],
   [`R1-67`][ru-scope]).
+  PPSSPP's has since been read: codes run on a scheduler event,
+  and the recompiler's cache is cleared over every range a cheat writes ([`R2-14`][r214-cheat]).
 - Survey-only cells: SkyEmu's debugger ([`R1-11`][gba-open]), Azahar's per-game settings on Android
   ([`R1-13`][3ds-citra]), DuckStation's GDB server ([`R1-18`][ps1-play]), PCSX2's achievements ([`R1-19`][ps2-pcsx2]),
   PPSSPP's achievements and ad hoc play ([`R1-20`][psp-ppsspp]), Dolphin's achievements ([`R1-17`][gc-dolphin]), and
@@ -268,6 +270,8 @@ and MAME studies state none (counted from each audio section;
 jgenesis's rate adjustment from its queue length is counted as rate control, inference)
 ([`R1-50`][bs-audio], [`R1-51`][s9-audio], [`R1-61`][mn-audio], [`R1-62`][jg-audio], [`R1-63`][ra-audio],
 [`R1-60`][ar-audio]).
+Their caps differ: 0.25 % in Mesen, which adds a slow term, and 0.5 % in RetroArch, bsnes,
+and jgenesis ([`R2-06`][r206-out]).
 
 **Mobile apps.**
 Touch controls with skins as data, controller mapping, a game library with artwork, cloud sync,
@@ -278,7 +282,9 @@ Host integration is a mobile expectation: AirPlay, iPad multi-window, Handoff, a
 ([`R1-65`][dl-video], [`R1-65`][dl-host], [`R1-66`][pv-ios]).
 Outside them, only RetroArch's remap layer and gopher64's Android touch controller are recorded
 ([`R1-63`][ra], [`R1-67`][ru]),
-and no note records accessibility or a choice of interface language beyond RetroArch's language request in its API
+though [`R2-13`][r213-touch] has since read touch overlays in RetroArch, PPSSPP, Dolphin, Azahar, melonDS Android,
+and Lemuroid, and no note records accessibility
+or a choice of interface language beyond RetroArch's language request in its API
 (the gatherers searched for "touch", "skin", "remap", "accessib",
 and "language" in the twelve Nintendo and Sony surveys and in the studies).
 
@@ -336,7 +342,8 @@ What is lost on mobile:
   (inference, found by searching the twelve for "JIT": [`R1-12`][nds-hosts], [`R1-13`][3ds-front], [`R1-14`][nx-stores],
   [`R1-16`][n64-front], [`R1-17`][gc-forks], [`R1-18`][ps1-stores], [`R1-19`][ps2-hosts], [`R1-20`][psp-stores]),
   with evidence ranging from a lead in the N64 survey to Apple's guideline text in the Switch and PS2 surveys.
-  PPSSPP runs at full speed without one on an IR interpreter ([`R1-20`][psp-stores]),
+  PPSSPP runs nearly all games at full speed without one on an IR interpreter
+  ([`R1-20`][psp-stores]; [`R2-01`][r201-sys]),
   Azahar's fast interpreter exists because iOS and tvOS forbid recompilation ([`R1-36`][az-proc]), Play!
   crashes without one ([`R1-43`][pl-poor]),
   and Dolphin on iOS without a debugger attached is unplayably slow ([`R1-17`][gc-hard]).
@@ -358,8 +365,8 @@ What is lost in store builds:
 - RetroArch's App Store build carries only cores whose upstream allowed it and cannot add cores;
   its Steam build has no core updater and no PS2 or Dolphin core
   ([`R1-13`][3ds-front], [`R1-63`][ra-hist], [`R1-19`][ps2-hosts], [`R1-17`][gc-forks]).
-- Azahar offers a build outside Google Play
-  because faster file access needs a permission Play forbids ([`R1-13`][3ds-front]).
+- Azahar offers a build outside Google Play because faster file access needs a permission Play forbids, All files access
+  ([`R1-13`][3ds-front]; [`R2-11`][r211-files]).
 - Provenance's store build ships the PS2 core though it is "only playable with JIT",
   and leaves out three systems ([`R1-66`][pv-jit]);
   Delta ships through the App Store outside the EU and AltStore PAL inside it,
@@ -384,9 +391,11 @@ Users meet one of three experiences: nothing to supply, an optional dump for acc
   and the Dreamcast in Flycast and Redream
   ([`R1-10`][gb-tech], [`R1-11`][gba-glance], [`R1-12`][nds-sum], [`R1-16`][n64-tech], [`R1-20`][psp-ppsspp],
   [`R1-43`][pl], [`R1-23`][sd-sum]).
+  For the N64 this holds only once the lock-out chip's answers to CIC-NUS-6105 games are found,
+  since the code that gives them in emulators is closed ([`R2-12`][r212-direct]).
 - **Optional, for accuracy:** the GBA where a replacement is built in, the PS1 in some emulators,
-  the 8-bit Sega systems, and Dolphin's low-level audio
-  ([`R1-11`][gba-open], [`R1-18`][ps1-acc], [`R1-22`][sg], [`R1-53`][do-audio]).
+  the 8-bit Sega systems, Dolphin's low-level audio, and the GameCube's IPL for titles that use its fonts
+  ([`R1-11`][gba-open], [`R1-18`][ps1-acc], [`R1-22`][sg], [`R1-53`][do-audio], [`R2-12`][r212-boot]).
 - **Required:** the PS2 in all but Play!
   and one fork, the PS1 in DuckStation, DSi mode, the Sega CD, the Saturn, arcade sets, and the home computers
   ([`R1-19`][ps2-sum], [`R1-40`][ds-state], [`R1-12`][nds-sum], [`R1-22`][sg-sum], [`R1-23`][sd-sum],
@@ -395,6 +404,7 @@ Users meet one of three experiences: nothing to supply, an optional dump for acc
   ([`R1-13`][3ds-sum], [`R1-14`][nx-glance], the note under its table; [`R1-17`][gc-glance], [`R1-20`][psp-vita],
   [`R1-21`][ps3-table]).
   PS4 and PS5 emulators split between the user's dumps and high-level replacements ([`R1-21`][ps3-table]).
+  Azahar now has the user copy system files from a real 3DS with its Artic Setup Tool ([`R2-12`][r212-hybrid]).
 
 Where a built-in replacement exists, projects still say the user's dump is more accurate.
 SkyEmu publishes GBA results only with the official BIOS ([`R1-33`][sk-tests]),
@@ -452,6 +462,8 @@ The notes tie the expected features to a few properties of the core (inference w
 - **Session modes** that switch features off together: achievements' hardcore mode disables states, cheats, rewind,
   or fast-forward, and online play disables pausing or states
   ([`R1-65`][dl-imp], [`R1-66`][pv-play], [`R1-63`][ra-ach], [`R1-52`][fc-states]).
+  RetroAchievements' own rules allow fast-forward, and also bar slow motion, frame advance, debuggers,
+  and recorded input playback ([`R2-14`][r214-hc]).
 - **Pacing kept out of emulation**: PPSSPP's lag sync changes latency without changing results ([`R1-44`][pp-pace]).
 
 ### Disagreements between notes
@@ -589,6 +601,8 @@ read from its open pull request the same day.
   (`R1-54`), [ares][ar] (`R1-60`), [Mesen][mn] (`R1-61`), [jgenesis][jg] (`R1-62`), [RetroArch and the libretro API][ra]
   (`R1-63`), [BizHawk][bh] (`R1-64`), [Delta][dl] (`R1-65`), [Provenance][pv] (`R1-66`),
   [Single-system emulators written in Rust][ru] (`R1-67`).
+- Phase 2 studies, read on 2026-12-04 for the corrections of that day: [`R2-01`][r201-sys], [`R2-06`][r206-out],
+  [`R2-11`][r211-files], [`R2-12`][r212-boot], [`R2-13`][r213-touch], [`R2-14`][r214-hc].
 
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
@@ -856,3 +870,12 @@ read from its open pull request the same day.
 [ru-gopher-proj]: ../emulators/R1-67-rust-emulators.md#project-and-licence-1
 [ru-rba]: ../emulators/R1-67-rust-emulators.md#state-2
 [ru-teta-bus]: ../emulators/R1-67-rust-emulators.md#buses-and-devices-3
+[r201-sys]: R2-01-cpu-execution.md#which-systems-need-which-strategy
+[r206-out]: R2-06-audio.md#what-the-output-stage-asks-of-the-core
+[r211-files]: R2-11-media-formats.md#how-files-reach-the-core-on-each-host
+[r212-boot]: R2-12-firmware.md#what-each-system-boots-with
+[r212-direct]: R2-12-firmware.md#what-direct-boot-does-not-remove
+[r212-hybrid]: R2-12-firmware.md#hybrids-and-firmware-the-emulator-fetches
+[r213-touch]: R2-13-input-and-peripherals.md#touch-layouts-and-skins
+[r214-cheat]: R2-14-debugging-and-tools.md#cheats-states-determinism-and-recompilers
+[r214-hc]: R2-14-debugging-and-tools.md#hardcore-mode-and-its-enforcement

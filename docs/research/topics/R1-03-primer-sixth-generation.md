@@ -1105,7 +1105,9 @@ Costs and gains are the note's reasoning from the findings (inference) unless a 
   recompilers need invalidation for code that changes, and a back end per host architecture.
 - **Gains:** in that order, simplicity, speed, and portability of optimisation.
 - **Used by:** Xenia describes an intermediate form
-  ([Xenia, `docs/cpu.md`](https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/docs/cpu.md)).
+  ([Xenia, `docs/cpu.md`](https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/docs/cpu.md)),
+  as do PPSSPP, Play!, MAME, Dynarmic for two 3DS emulators, and Lazuli through Cranelift
+  ([R2-01, option 4](R2-01-cpu-execution.md#4-a-shared-ir-recompiler-across-processor-families)).
 
 ### 10. Host threads for guest processors
 
@@ -1135,6 +1137,8 @@ These are recommendations for the owner, who decides; the pull request lists the
   at the cleanest boundary each offers: library and kernel exports on the PSP, Vita, Wii U, 3DS, and Xbox 360;
   kernel exports on the Xbox and IOS requests on the Wii; and nothing on the GameCube,
   whose games carry their own operating system.
+  [R1-23, "Recommendation"](R1-23-saturn-and-dreamcast-family.md#recommendation) differs for the Dreamcast:
+  the user's BIOS by default, with a high-level BIOS only after [R2-12](R2-12-firmware.md) weighs descrambling.
 
   It needs no firmware, which the project never holds and whose law [R0-02](R0-02-legal-baseline.md) records
   as unsettled, and every open-tier emulator read takes this route except
@@ -1153,6 +1157,10 @@ These are recommendations for the owner, who decides; the pull request lists the
   but no source read shows high-level emulation of either working,
   so for them the choice waits for [`R1-24`](../../roadmap/research.md#system-family-surveys)
   and [`R1-23`](../../roadmap/research.md#system-family-surveys).
+  Neither survey made it: [R1-24](R1-24-xbox-family.md#how-hard-the-family-is-to-emulate) records only
+  that xemu lacks surround sound and hakuX ports xemu's audio unit,
+  and [R1-23](R1-23-saturn-and-dreamcast-family.md#dreamcast-flycast-and-its-forks) that Flycast's AICA DSP is optional,
+  so the choice is still open.
   A low-level DSP core comes later, as a test reference only, run where the program is legally to hand,
   since Dolphin's wiki ("Audio Emulation", unlinked; see Sources) says sound issues need confirming with low-level
   emulation and Citra calls it all or nothing.

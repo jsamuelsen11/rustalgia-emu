@@ -134,6 +134,10 @@ and calls the OpenGL one "prone to all sorts of problems and glitches".
 Local wireless play runs between instances on one machine or over a LAN,
 which the post says needs a good wired network (lead); the [FAQ][melonds-faq] warns that LAN play rarely holds,
 and says online play goes through an emulated access point.
+The FAQ also says more than two instances "will likely not function correctly"
+([R2-09, "Links between instances in one process"](R2-09-netplay.md#links-between-instances-in-one-process));
+it gives no version, so it may predate the in-process instances of 1.0rc
+([R1-34, "Parts and the boundary"](../emulators/R1-34-melonds.md#parts-and-the-boundary); inference).
 
 The FAQ dates DSi support to 0.9, and the home page still marks it work in progress.
 The notes add cameras and a working DSP (0.9.5), "AES: load Tad key" (1.0),
@@ -230,7 +234,8 @@ and their hardware via accurate emulation at ANY cost to usability and performan
 The README calls it alpha and its DS Lite emulation incomplete, says it runs at 15 to 30 frames a second in DS mode,
 and plans DSi, 3DS, and LCD emulation.
 Its Game Boy Advance mode boots through the DS firmware, so it needs dumps there;
-the README says nothing on firmware in DS mode.
+the README says nothing on firmware in DS mode, but the core will not start without DS BIOS and firmware images
+([R1-34, "Comparison: DualSOUP"](../emulators/R1-34-melonds.md#comparison-dualsoup)).
 The melonDS blog says it already goes "beyond the structural limitations of melonDS" ([blarg][mb-262]; lead).
 Its MPL-2.0 licence file is the stock text; per-file notices were not checked.
 
@@ -353,8 +358,9 @@ are among the most-rated DS-capable apps on the App Store
   and closed apps are on the App Store ([lookup interface][itunes]) under guideline 4.7
   ([App Review Guidelines][apple-guide]), which let emulators in from April 2024 (from memory).
   NooDS and SkyEmu offer iOS builds outside the store (READMEs; no store listing found).
-  Apple grants no JIT to App Store apps, so DS emulation there runs interpreters
-  (inference; the entitlement rule is from memory, and the Provenance README notes an exception on older OS versions).
+  Apple grants no JIT to App Store apps, offering it on iOS only to alternative browser engines in the EU
+  ([R2-01, "Host rules for generated code"](R2-01-cpu-execution.md#host-rules-for-generated-code)),
+  so DS emulation there runs interpreters (inference; the Provenance README notes an exception on older OS versions).
   Delta's commit titles show its recompiler hidden and disabled outside beta builds since February 2023
   ([R1-65, "Processor execution"](../emulators/R1-65-delta.md#processor-execution)).
 - **Web:** SkyEmu, dust, and EmulatorJS.

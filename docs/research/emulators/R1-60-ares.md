@@ -239,6 +239,8 @@ Each is an abstract type whose owner supplies bus read and write and a few hooks
 Only three processors have recompilers: the Nintendo 64 CPU, its RSP, and the SH-2 of the 32X (listing).
 The PlayStation CPU is interpreted since v145, whose [notes][r-145] say "(Temporarily) Remove the recompiler:
 one will be re-added once accuracy is more up to scratch".
+The Super Famicom bus has a table entry for every 24-bit address, 80 MiB for each machine
+(calculated in [R2-02](../topics/R2-02-memory.md#how-the-studied-emulators-decode-addresses)).
 
 **Recompiler layer.** nall wraps the sljit library thinly and declares support for x86-64, ARM64, 64-bit PowerPC,
 and 64-bit RISC-V ([`generic.hpp`][a-generic], L5-L73); on another host the interpreter is selected.
@@ -293,6 +295,9 @@ Three chips have an accurate and a "performance" folder; only one pair is live.
   The fast one wakes once for each line and draws it whole at a fixed point
   ([`ppu-performance/ppu.cpp`][a-sfc-perf], L58-L78),
   and moves that point for eight titles named in the file (L157-L171).
+  It skips drawing in run-ahead frames ([R2-04](../topics/R2-04-video-2d.md#renderer-designs-in-the-studies))
+  and keeps the bounds of 32 sprites and 34 tiles, with no option to lift them
+  ([R2-04](../topics/R2-04-video-2d.md#enhancements-and-the-hardware-path)).
   It draws on one cooperative thread, unlike bsnes's fast renderer, which [R1-50][b-video] records on host threads.
 - PC Engine: the option handler always selects the accurate one, and a comment says the line renderer is too buggy
   ([`pce system.cpp`][a-pce-system], L24-L27).
@@ -348,10 +353,13 @@ Streams stay aligned without timestamps, and a stream that stopped would hold th
 
 SDL 3 is the only audio backend at this commit; [R1-50][b-audio] counts eleven in bsnes.
 Blocking output paces the emulator, and the options offer synchronisation to audio, recommended, or to video, never both
-([`options.cpp`][a-options], L5-L31).
+([`options.cpp`][a-options], L5-L31);
+but the handler for leaving fast-forward turns both on,
+and on macOS Metal with a variable-refresh screen video timing is corrected
+([R2-07](../topics/R2-07-sync-and-latency.md#corrections-to-the-studies)).
 A flag for dynamic rate control is stored, but the output routine does not use it
 ([`ruby audio.cpp`][a-ruby-audio], L67-L126; observed),
-so nothing corrects drift when video paces the emulator (inference), where bsnes steers its buffer.
+so nothing corrects audio drift when video paces the emulator (inference), where bsnes steers its buffer.
 The site's [home page][s-home] still advertises "Dynamic Rate Control" and says "You can now synchronize both audio
 and video output at the same time"; the code at this commit does not.
 
@@ -379,7 +387,10 @@ The method is that of [R1-50][b-states], with one synchronised mode and no stric
   and PlayStation at this commit, while the last release is v148.
   There is no migration (inference).
   A comment notes that floating-point values are not portable across implementations
-  ([`serializer.hpp`][a-serializer], L14); resampler state would be one such field (inference).
+  ([`serializer.hpp`][a-serializer], L14);
+  resampler state, which ares serialises
+  ([R2-06](../topics/R2-06-audio.md#resamplers-windowed-sinc-polynomials-and-pre-filters)), would be one such field
+  (inference).
 - **In practice.**
   The lead wrote in [issue 1809][i-1809]:
   "It is only safe to rely on save states if you don't intend to change emulator version".
@@ -472,7 +483,9 @@ Failed: 3.
 Success rate: 99%.
 Skipped 5 tests."
 No later release note gives a figure
-(searched the 34 release notes for "systemtest"; only v128 matches); the later news posts were not all read.
+(searched the 34 release notes for "systemtest"; only v128 matches;
+the 34 are the 30 of "Project history and practice" plus v115, v117, v118, and the nightly,
+counted from the [releases][rel] list on 2026-12-04); the later news posts were not all read.
 A user reports in [issue 2005][i-2005], open since 2025-05-08,
 that a release build failed 1 of 3,650 base tests of n64-systemtest 2.1.0 and a debug build 40,
 described as rounding failures, the three shown being conversions to integer, with the suite's timing groups off.
@@ -484,6 +497,8 @@ The site has no results page.
 The [list][s-compat] is a record of four grades (Completable, In-Game, Starts, Nothing) and an Untested class.
 As fetched: Nintendo 64, 822 of 903 titles completable; SNES, 3,107 of 3,108; PlayStation,
 301 of 8,870 with 8,561 untested.
+The Nintendo 64 figure includes titles graded Completable with an Unverified badge,
+expected to be completable but not played through ([R2-15](../topics/R2-15-verifying-accuracy.md#compatibility-lists)).
 
 **Third-party results.**
 The [Game Boy Advance survey][s-gba] records another project's table for ares v137,
@@ -492,7 +507,7 @@ The [Game Boy survey][s-gb] records 1 of 97 Mooneye tests in a shootout (seconda
 against 1,572 of 1,603 titles completable on ares's own list;
 whether the core or the shootout's harness fails is not established.
 A user reports 106 of 131 AccuracyCoin tests in [issue 2275][i-2275],
-and the [SNES survey][s-snes-tests] records 123 of 147 from a wiki table
+and the [SNES survey][s-snes-tests] records 123 of 147 AccuracyCoin tests from a wiki table
 (lead; a different version of the suite, not comparable).
 
 **ares as an oracle.**
@@ -692,6 +707,9 @@ Repository notes and files:
   [R1-23](../topics/R1-23-saturn-and-dreamcast-family.md), [R1-26](../topics/R1-26-other-consoles-family.md),
   and [R1-27](../topics/R1-27-home-computers-family.md); the [research guide][guide]; [ADR 0006][adr6];
   the [research roadmap][phase2]; and the [source register][register].
+- Cited by later corrections: [R2-02](../topics/R2-02-memory.md), [R2-04](../topics/R2-04-video-2d.md),
+  [R2-06](../topics/R2-06-audio.md), [R2-07](../topics/R2-07-sync-and-latency.md),
+  and [R2-15](../topics/R2-15-verifying-accuracy.md); the [releases][rel] list was read again on 2026-12-04.
 
 ares repository, [ares-emulator/ares][a-repo]:
 

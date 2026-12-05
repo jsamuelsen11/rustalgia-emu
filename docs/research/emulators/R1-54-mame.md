@@ -324,6 +324,8 @@ which can match the original's behaviour at a cost in speed, and says MAME has f
 A helper splits each primitive into scanline spans and hands them to worker threads.
 The caller has to wait for the workers before display, before the emulated machine reads the frame buffer back,
 and before changing state such as texture memory ("Synchronization").
+The [wiki FAQ on performance][w-perf] also lists helper threads for analogue circuits
+and output beside the one emulation thread ([R2-03][r203-det]).
 
 ### How audio is produced
 
@@ -916,3 +918,4 @@ Other sources:
 [mt-rules]: https://mametesters.org/rules.html
 [coverity]: https://scan.coverity.com/projects/mame-emulator
 [gnu-list]: https://www.gnu.org/licenses/license-list.html
+[r203-det]: ../topics/R2-03-timing-and-scheduling.md#determinism-threads-and-host-time

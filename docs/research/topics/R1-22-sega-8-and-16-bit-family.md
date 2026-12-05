@@ -193,7 +193,10 @@ or this note's new lines. "none" in the tier column means no repository was foun
 - [ares][ares], 1870 stars, is "an open-source multi-system emulator with a focus on accuracy and preservation",
   forked from higan on 25 March 2020 ([ares, "About"][ares-about]).
   It lists every system here but the Pico as supported, and the LaserActive's Mega LD as experimental.
-  Its notes record a cached interpreter in place of the 32X recompiler (v122),
+  Its notes record a cached interpreter in place of the 32X recompiler (v122), since reversed:
+  the cached interpreter is now off as shipped and the SH-2 is among the recompiled processors
+  ([R2-01, "Cached and IR interpreters"](R2-01-cpu-execution.md#cached-and-ir-interpreters);
+  [R1-60, "Processor execution"](../emulators/R1-60-ares.md#processor-execution); corrected 2026-12-04),
   an "accuracy" video core by default "at the expense of performance" (v123), Mode 1 (v124), Z80 bus fixes (v125),
   and the SC-3000 (v145) ([ares releases][ares-rel]).
   Its [compatibility lists][ares-compat] rate 1442 of 1449 Mega Drive, 389 of 407 Mega CD,
@@ -324,7 +327,10 @@ or this note's new lines. "none" in the tier column means no repository was foun
   with debugging and reverse-engineering tools (README).
   It credits Marat Fayzullin's Z80 core "with modifications" and Okazaki's EMU2413,
   which its 2025 release updated to use "the real YM2413 instrument ROM patches" (README; release notes).
-  Its [site][meka-site] calls it "free software distributed under a BSD-like license";
+  EMU2413 is MIT-licensed, and the [register][register] closes it as a precaution for its ROM patch sets
+  ([R2-06, "Licences and provenance of sound cores"](R2-06-audio.md#licences-and-provenance-of-sound-cores);
+  corrected 2026-12-04).
+  Meka's [site][meka-site] calls it "free software distributed under a BSD-like license";
   a wiki says it ships a version of the 1.3 BIOS altered to skip its check ([Emulation General][egw-sms]; lead).
 - [Emulicious][emulicious], closed freeware for Java hosts,
   covers the Master System and Game Gear beside the Game Boy and MSX,
@@ -613,6 +619,9 @@ The owner decides each of these; the pull request lists them.
   start from post-boot state only once a hardware test confirms it, as [R1-01][r101-rec] asks,
   and run the user's BIOS until then; the user's Sega CD BIOS required; the 32X route decided with [R2-12][phase2];
   no Sega notice drawn by default.
+  [R1-26's recommendation](R1-26-other-consoles-family.md#recommendation) differs on the condition:
+  it starts its firmware systems from post-boot state or Rustalgia's own replacement without waiting for a hardware test
+  (difference noted on 2026-12-04).
 - **Timing:** catch-up exact to the bus cycle for the Genesis and its add-ons,
   replacing per line in R1-01's recommendation for this family, because named games fail at coarser units.
 

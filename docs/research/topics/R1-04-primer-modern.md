@@ -340,6 +340,8 @@ are encrypted, the Sony systems' games by memory only; the law is in [`R0-02`][r
   for membership in a developer programme under a non-disclosure agreement.
   That path is closed in the register and has no link here, and the page was not opened again (research log).
   Open decoders reverse-engineered from Kraken streams are reported (from memory); none was evaluated or read.
+  [R2-11][r2-11-keys] has since read the README of one, ooz, which states no licence or origin and is walled,
+  and found that RAD offers Oodle only as an evaluation SDK, with no specification.
 - The Switch has 4 GiB of LPDDR4, LPDDR4X in the X1+ models
   ([SwitchBrew, Hardware][sb-hardware]; [Wikipedia, Nintendo Switch][wp-switch], secondary);
   that CPU and GPU share it is inference from the GPU mapping process memory ([SwitchBrew, GPU][sb-gpu]).
@@ -748,6 +750,8 @@ are encrypted, the Sony systems' games by memory only; the law is in [`R0-02`][r
   ([Khronos, VkPresentModeKHR][vk-present]);
   a guest waiting on its own vertical-sync event
   ([SwitchBrew, VI services][sb-vi]) adds that latency to the host's (inference).
+  FIFO latest-ready mode and `VK_EXT_present_timing` now let a present wait for a target time
+  ([R2-07, "What the hosts offer"][r2-07-hosts]).
 - Attached to the console, a Joy-Con is asked for its state every 15 ms
   ([dekuNukem, README][deku-readme]);
   over Bluetooth the standard full report is pushed at 60 Hz, or 120 Hz for the Pro Controller
@@ -912,7 +916,9 @@ closes maker documents surviving only on third-party hosts unless the maker's re
 - **Costs:** run-time translation stutters on first use; a host pipeline cache is tied to the GPU and driver
   ([Khronos, Vulkan specification, "Pipeline Cache"][vk-pipelines]),
   and a translation cache to the emulator's version;
-  a GPU-side interpreter for programmable guests is not described by any source read.
+  a GPU-side interpreter for programmable guests is not described by any source read;
+  RPCS3's 2018 post names "approximation interpreters" only as a possible placeholder for missing graphics
+  ([RPCS3, "Eliminating Stutter"][rpcs3-async], "Conclusion").
 - **Gains:** caching removes repeated stutter; pipeline libraries reduce it.
 - **Used by:** shadPS4 (a shader recompiler) and yuzu (a shader decompiler), by Wikipedia
   ([ShadPS4][wp-shadps4]; [Yuzu (emulator)][wp-yuzu]; secondary).
@@ -1030,6 +1036,7 @@ and a replacement service carries the server-emulator risk in [`R0-02`][r0-02].
 - Kraken and BCPack bitstreams: no public specification
   ([register][register], `R0-05`, and [Microsoft's public GDK index][xbox-index] searched);
   [`R2-11`][roadmap], which can also evaluate the reported reverse-engineered decoders.
+  It read only ooz's README, which states no licence or origin, so the decoder is walled ([R2-11][r2-11-keys]).
 - Which Win32 and GDK calls Xbox games use, and the layout of XVC console packages,
   which the public packaging pages do not describe: `R1-24`.
 - Whether Sony's published PS3 firmware modules can be loaded without keys: `R1-21`.
@@ -1139,6 +1146,8 @@ Prose of walled emulators:
   so none is given.
 - RPCS3, ["Introducing RPCS3 for arm64"][rpcs3-blog], 9 December 2024,
   read on the blog's front page in the Wayback Machine capture 20251204030505, because the live site refuses scripts.
+- RPCS3, ["Eliminating Stutter with Asynchronous Shader Implementation!"][rpcs3-async], 8 August 2018,
+  read on 2026-12-04 in the Wayback Machine capture 20251122182654, because the live site refuses scripts.
 
 Wikipedia, raw wikitext (tertiary; each link is the revision read, in brackets):
 
@@ -1165,6 +1174,8 @@ Wikipedia, raw wikitext (tertiary; each link is the revision read, in brackets):
 [r1-03]: R1-03-primer-sixth-generation.md
 [r1-08]: R1-08-catalogue-modern.md
 [roadmap]: ../../roadmap/research.md
+[r2-07-hosts]: R2-07-sync-and-latency.md#what-the-hosts-offer
+[r2-11-keys]: R2-11-media-formats.md#keys-checks-and-provenance-by-format
 [adr1]: ../../adr/0001-restrict-reading-by-licence-tier.md
 [adr1-context]: ../../adr/0001-restrict-reading-by-licence-tier.md#context
 [adr1-eval]: ../../adr/0001-restrict-reading-by-licence-tier.md#evaluating-a-new-source
@@ -1263,6 +1274,7 @@ Wikipedia, raw wikitext (tertiary; each link is the revision read, in brackets):
 [shadps4]: https://github.com/shadps4-emu/shadPS4/blob/main/README.md
 [rpcs3-tests]: https://github.com/RPCS3/ps3autotests/blob/master/README.md
 [rpcs3-blog]: https://web.archive.org/web/20251204030505/https://rpcs3.net/blog/
+[rpcs3-async]: https://web.archive.org/web/20251122182654/https://rpcs3.net/blog/2018/08/08/eliminating-stutter-with-asynchronous-shader-implementation/
 [wp-cell]: https://en.wikipedia.org/w/index.php?oldid=1386170292
 [wp-ps3-specs]: https://en.wikipedia.org/w/index.php?oldid=1386319161
 [wp-rsx]: https://en.wikipedia.org/w/index.php?oldid=1318869943

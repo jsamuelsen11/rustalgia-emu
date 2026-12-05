@@ -109,6 +109,8 @@ and the processor folder; `GPU` holds a shared layer and one folder for each ren
 `Common` is the host layer shared by every port, with a drawing abstraction, a user-interface toolkit,
 file and network helpers, and threading; `UI` is the shared application shell.
 Ports sit beside them: Windows, UWP, Android, iOS, SDL for Linux and macOS, libretro, and a headless test runner.
+The Android port's native side is one file of 47 functions whose messages upward are string pairs,
+and the iOS shell is Objective-C++ only ([R2-10](../topics/R2-10-core-and-frontend.md#crossing-languages-and-hosts)).
 
 ```mermaid
 flowchart TD
@@ -363,6 +365,11 @@ and underruns are padded with the last value.
 The default ([`Core/Config.cpp`][c-config], L1147-L1163) is a granular mixer, credited in its header to Dolphin,
 which overlaps windowed grains and repeats past grains with fades
 when its queue runs dry ([`GranularMixer.cpp`][c-granular]).
+On Android the host side is a shared low-latency Oboe stream with no forced callback size, starting at two bursts,
+growing on underrun, and reopened on a route change;
+the port asks for 60 Hz through the Android 11 frame-rate API
+and reports frame time to the performance-hint service with a target of half a frame
+([R2-07](../topics/R2-07-sync-and-latency.md#what-the-hosts-offer)).
 
 The 40 ms target follows from per-frame bursts, since a whole frame of audio arrives at once;
 under lag sync the target falls to the output period plus about 4.4 ms plus room for recent stalls

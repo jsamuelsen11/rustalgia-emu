@@ -76,6 +76,8 @@ with a libretro adapter in Rustalgia's tree as one frontend among several; the o
   `libretro-common/crypto`, and the platform define headers;
   the third-party folders under `deps` and `cores` and `libretro-common/formats/libchdr`, `7z`, and `rar`;
   and any core info file, database, cheat table, or firmware file.
+  Beside the bundled libchdr, RetroArch has its own CHD reader with a description written from files chdman made,
+  one section of which was read from MAME's code ([R2-11](../topics/R2-11-media-formats.md#disc-images-bincue-and-chd)).
   Also unread: the repository's wiki, pull requests, issues other than the two descriptions, the forum,
   and every documentation page under `library/`, `guides/`, and `development/cores/core-specific/`,
   whose "BIOS" sections hold firmware tables with checksums.
@@ -161,6 +163,8 @@ and a frontend answers false to a number it does not know, so a core probes and 
 Many requests accept a null pointer as a pure test of support (L992, L1143-L1146).
 The gatherers counted 100 distinct requests, numbered 1 to 107 with gaps: 58 ask the frontend something,
 39 declare or register something, and 3 act (L757-L3727; counted by search).
+[R2-10](../topics/R2-10-core-and-frontend.md#errors-threads-and-versioning) counts 36, 44,
+and 71 requests in the copies of 2014, 2017, and 2022, with the version at 1 and the same 25 entry points in each.
 The classes below are this note's own arrangement (inference).
 
 | Class | Requests | Examples |
@@ -207,12 +211,20 @@ The classes below are this note's own arrangement (inference).
   The [guide][dev] (L122-L124) says: "Libretro is based on fixed rates;
   video FPS and audio sampling rates are always assumed to be constant."
   A full change is allowed only inside the run call and may reinitialise the frontend's drivers (L1361-L1397).
+  A calendar clock gives the core the time at load, which the core advances by emulated time and keeps in its states;
+  the frontend holds the clock fixed during netplay and input replays, and the header warns:
+  "Reading it on every access to an emulated clock register breaks run-ahead"
+  (L3753-L3786, read again on 2026-12-04;
+  [R2-03](../topics/R2-03-timing-and-scheduling.md#determinism-threads-and-host-time)).
 - **Video.**
   The software path passes a pointer, size, and pitch once a frame (L9667-L9684).
   For hardware rendering the frontend creates and owns the context and tells the core when it is created or lost;
   the core draws into a target that the frontend names (L955-L977, L7086-L7234).
   The [OpenGL page][gl] says: "In libretro, the frontend owns the OpenGL context".
   Scaling, shaders, aspect correction, and presentation timing are the frontend's.
+  Newer pixel formats add 10-bit, HDR10, and scRGB, with an SDR fallback required,
+  and an experimental request divides one frame into up to eight views
+  ([R2-04](../topics/R2-04-video-2d.md#from-frame-to-screen)).
 - **Audio.**
   The default is signed 16-bit stereo, one frame or a batch for each call (L9687-L9713);
   float and multi-channel batches are negotiated.
@@ -226,6 +238,10 @@ The classes below are this note's own arrangement (inference).
   Save RAM, clock, system RAM, video RAM, and ROM are exposed as a pointer and a size (L522-L551),
   and the frontend persists save RAM from that pointer.
   Memory maps describe address spaces for cheats and achievements (L1541-L1562).
+  Their descriptors are host pointers with flags
+  and offer no read routine ([R2-10](../topics/R2-10-core-and-frontend.md#states-memory-regions-and-session-modes)),
+  and the achievements request's comment names a request to get the maps that the header does not define
+  (L1675-L1692, read again on 2026-12-04; searched the header for the name).
 
 ### The API: serialisation and what a state is for
 
@@ -390,6 +406,9 @@ and that "source for the core repositories may be outside libretro team control"
   Compiled stages are shared between passes through a table keyed by a hash of the pass's sources and compiler
   ([`slang_blob.h`][blob], L33-L88, comment).
   The translation code itself was not traced.
+  The specification calls RetroArch's implementation an MIT-licensed reference,
+  but RetroArch's Vulkan filter chain carries a GPL-3.0-or-later header
+  ([R2-04](../topics/R2-04-video-2d.md#from-frame-to-screen)).
 - **Pacing.**
   By default the display paces the loop and audio follows it (next section).
   The options below sit round the frame call
@@ -404,6 +423,15 @@ and that "source for the core repositories may be outside libretro team control"
 | Frame delay | sleep after present, before input and the core; an automatic mode tunes it |
 | Input polling time | early, normal, or late; the default is late, at the core's first state query |
 | Run-ahead, preemptive frames | hide a game's own input lag with save states |
+| Hard GPU sync, waitable swap chains | cap the frames queued ahead of the GPU; Direct3D adds a frame-latency cap |
+| Scanline sync | present at a scanline predicted from core time; vertical sync and frame delay off |
+| Threaded display pacing | with threaded video, start each core frame as late as the next refresh allows |
+| Driver pacing | NVIDIA Reflex or AMD Anti-Lag releases each frame; off by default |
+
+The last four rows are from [`settings_def_video_sync.h`][syncdefs]
+(L55-L119, read on 2026-12-04) and [R2-07](../topics/R2-07-sync-and-latency.md#what-cuts-latency-link-by-link).
+A frame delay of 20 or more is a percentage of the frame time,
+and the automatic mode starts from 3/4 of a frame when the delay is 0 ([strings][strings], L8506-L8511, same date).
 
 Black frames and sub-frames exclude each other, a swap interval above 1, frame delay, and exact-rate sync,
 and the rules live in the menu's help text ([strings][strings], L4072 and L4113).
@@ -418,6 +446,11 @@ and the device write, which blocks unless the driver is set non-blocking ([`audi
 The default resampler is a windowed sinc ([`audio_resampler.c`][resampler], L46-L56).
 Defaults are 48,000 Hz output, 64 ms latency, and rate control on except on consoles
 ([`config.def.h`][defaults], L1452-L1540).
+Read again on 2026-12-04, the same lines also give 128 ms on Android, whose comment calls 64 ms too low,
+an 8 ms floor on the latency setting, and, wherever threads exist, a threaded pipeline on by default: conversion,
+filters, resampling, and volume run on the audio thread, rate control is measured at the device's pace,
+the queue is capped at the synchronous path's fill, and the thread asks for raised priority
+(L1468-L1525; drivers that cannot take it fall back, by the comment).
 
 **The documented design.**
 The [paper][drc-paper] (Arntzen, 2012; sections 1 to 2.3) states the problem:
@@ -474,9 +507,11 @@ and a patch is validated before it is applied (L470-L477, L631-L636).
 | Mode | For each displayed frame | Needs |
 |---|---|---|
 | Single instance | run a kept frame unseen, save, run N frames ahead, show only the last, load | fast, full states |
-| Second instance | a second copy of the core shows the picture, resynchronised when input changes | a loadable core |
+| Second instance | a second copy shows the picture, resynced when input changes; the first is heard | a loadable core |
 | Preemptive frames | save into a ring; when input changes, load the oldest and re-run N frames | as single instance |
 
+In the second-instance mode the first copy runs every frame and never loads a state,
+which keeps the heard audio clean ([R2-08](../topics/R2-08-save-states.md#run-ahead)).
 A hardware-rendered core gets no second instance (L1293-L1303).
 A refused load is tried twice and then the core is reset (L1888-L1890),
 and a core whose information file reports too little state support has run-ahead switched off,
@@ -506,6 +541,8 @@ then rewinding and re-playing with the delayed input to get a consistent state" 
 - **Topology.**
   One server forwards inputs and its clock decides joins, partings, and state saves and loads (L49-L110).
   At connection the core's name and version and a content checksum have to match (L197-L209).
+  Peers connect over TCP on port 55435,
+  and the lobby a host announces to is plain HTTP ([R2-09](../topics/R2-09-netplay.md#transport-discovery-and-nat)).
 - **Drift.**
   Peers exchange a state checksum at intervals, and on a mismatch the client asks
   for the server's full state (L289-L312).
@@ -517,8 +554,9 @@ then rewinding and re-playing with the delayed input to get a consistent state" 
   (L7993-L7995, L8303-L8335; [`netplay_private.h`][np-priv], L52).
 - **Core packets.**
   A core that emulates its own link registers a packet interface; the frontend then carries packets only,
-  and once two or more players are connected pause, fast-forward, and state loads are disabled
-  ([`libretro.h`][h], L2580-L2598 and L7552-L7660).
+  and once two or more players are connected pause, slow motion, fast-forward, rewind, and state loads are disabled
+  ([`libretro.h`][h], L2580-L2598 and L7552-L7660;
+  [R2-10](../topics/R2-10-core-and-frontend.md#states-memory-regions-and-session-modes)).
 - **Versions.**
   An open issue of 2022, whose author says they work on netplay, says:
   "Core can break backwards compatibility within days apart, without version increments",
@@ -535,6 +573,9 @@ then rewinding and re-playing with the delayed input to get a consistent state" 
   The bundled RetroAchievements client receives the core's memory map and file hooks,
   and its progress is stored inside save states ([`cheevos.c`][cheevos], L154-L199 and L1216-L1352).
   Its hardcore mode shuts rewind down and refuses frontend cheats (L940-L1023).
+  It also stops slow motion, and pauses hardcore for a manual frame delay, black-frame insertion,
+  or a core option the library lists as disallowed
+  ([R2-14](../topics/R2-14-debugging-and-tools.md#hardcore-mode-and-its-enforcement)).
 - **Control.**
   A network command interface takes text commands over UDP and is off by default ([documentation][nci]).
   At this commit an MCP server on the loopback address exposes most of the same commands to AI assistants, with a token,
@@ -634,9 +675,12 @@ These rows come from approved studies and are secondary here.
 | [Flycast](R1-52-flycast.md#threads) | thread-safety repairs, and a fix for audio drift under libretro |
 | [Panda3DS](R1-37-panda3ds.md#what-works-poorly) | the core reports no save states; libretro's page lists them |
 | [melonDS](R1-34-melonds.md#parts-and-the-boundary) | the counter-example: a core that links the emulator as a library |
+| [bsnes](R1-50-bsnes.md#games-options-and-per-game-rules) | the libretro target repeats the per-game rule list |
+| [Snes9x](R1-51-snes9x.md#history-and-maintenance) | in the main tree since 1.54; four old snapshot cores live on as separate code bases |
+| [Mesen](R1-61-mesen.md#parts-and-the-console-contract) | the MesenCE port is a fork with one added folder |
 
 Cores kept in the author's own tree are the ones that these studies do not describe as lagging,
-apart from SameBoy's mirror (inference from the set).
+apart from SameBoy's mirror (inference from the set); Snes9x's in-tree core still ships beside old snapshot forks.
 The [Dolphin](R1-53-dolphin.md) and [MAME](R1-54-mame.md) studies record nothing on libretro
 (searched both for "libretro" and "RetroArch").
 
@@ -702,6 +746,9 @@ The [Dolphin](R1-53-dolphin.md) and [MAME](R1-54-mame.md) studies record nothing
   Threaded video is off by default except on two hosts, and the changelog carries crash fixes for it.
   The options arrived one at a time across releases from 1.7.2 to 1.18.0
   ([changelog][changes], version headings; observed).
+  At the same commit the run loop also decides a pacing plan when rates are set, records which source held each frame,
+  and tests those decisions, though the record does not
+  yet set a priority ([R2-07](../topics/R2-07-sync-and-latency.md#corrections-to-the-studies)).
 - **Exposure.**
   Cores are native code with full access, from repositories that may be outside the team's control,
   and the policy and the signing code disagree ([security policy][security], L5-L26).
@@ -770,7 +817,8 @@ Roadmap items are those of the [research roadmap][phase2].
 
 ## Sources
 
-All sources were read on 2026-12-01.
+All sources were read on 2026-12-01; the corrections of 2026-12-04 read the files they name again that day,
+at the same commit, and added [`settings_def_video_sync.h`][syncdefs].
 RetroArch's files are fixed by commit `321fc95591f99e72d4f0dafeb6fd49fdf50f416d`,
 the documentation's by commit `f25e7dda983271162e4bbb8ca247129d361f8f77`,
 and the sample core's by commit `7c2ad112d7a5176de2191e473369668da8946b16`.
@@ -786,7 +834,8 @@ RetroArch repository, [libretro/RetroArch][ra-repo]:
   [`mcp-server.md`][mcp]; [`ra_stress.md`][stress].
 - Loop, drivers, and settings: [`runloop.c`][runloop]; [`retroarch.c`][retroarch]; [`driver.h`][driver];
   [`config.def.h`][defaults]; [`retroarch.cfg`][cfg]; [`configuration.c`][config]; [`core_info.h`][coreinfo];
-  [`frontend_salamander.c`][launcher]; [`task_queue.c`][taskq]; [`msg_hash_us.h`][strings], by keyword.
+  [`frontend_salamander.c`][launcher]; [`task_queue.c`][taskq]; [`msg_hash_us.h`][strings], by keyword;
+  [`settings_def_video_sync.h`][syncdefs].
 - Video and audio: [`video_driver.c`][vdrv]; [`input_driver.c`][idrv] and [`menu_driver.c`][mdrv], driver tables;
   [`video_driver.h`][vdrv-h]; [`video_thread_wrapper.h`][vthread]; [`video_shader_parse.h`][shparse];
   [`slang_blob.h`][blob]; [`audio_driver.c`][adrv]; [`audio_resampler.c`][resampler].
@@ -811,9 +860,14 @@ Other sources:
 - [RetroArch platforms page][ra-site], no version shown; [libretro blog][blog], front page.
 - Wikipedia, ["RetroArch"][wp], revision 1388572261 of 2026-11-28; the article carries a "primary sources" banner.
 - Approved notes: the studies [R1-30](R1-30-sameboy.md), [R1-32](R1-32-mgba.md), [R1-34](R1-34-melonds.md),
-  [R1-36](R1-36-azahar.md), [R1-37](R1-37-panda3ds.md), [R1-40](R1-40-duckstation.md), [R1-52](R1-52-flycast.md),
-  [R1-53](R1-53-dolphin.md), and [R1-54](R1-54-mame.md); the survey [R1-10](../topics/R1-10-game-boy-family.md);
-  and [R0-03](../topics/R0-03-licence-strategy.md).
+  [R1-36](R1-36-azahar.md), [R1-37](R1-37-panda3ds.md), [R1-40](R1-40-duckstation.md), [R1-50](R1-50-bsnes.md),
+  [R1-51](R1-51-snes9x.md), [R1-52](R1-52-flycast.md), [R1-53](R1-53-dolphin.md), [R1-54](R1-54-mame.md),
+  and [R1-61](R1-61-mesen.md); the survey [R1-10](../topics/R1-10-game-boy-family.md);
+  [R0-03](../topics/R0-03-licence-strategy.md); and, for the corrections of 2026-12-04,
+  the phase 2 studies [R2-03](../topics/R2-03-timing-and-scheduling.md), [R2-04](../topics/R2-04-video-2d.md),
+  [R2-07](../topics/R2-07-sync-and-latency.md), [R2-08](../topics/R2-08-save-states.md),
+  [R2-09](../topics/R2-09-netplay.md), [R2-10](../topics/R2-10-core-and-frontend.md),
+  [R2-11](../topics/R2-11-media-formats.md), and [R2-14](../topics/R2-14-debugging-and-tools.md).
 
 [adrv]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/audio/audio_driver.c
 [agents]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/AGENTS.md
@@ -874,6 +928,7 @@ Other sources:
 [slang]: https://github.com/libretro/docs/blob/f25e7dda983271162e4bbb8ca247129d361f8f77/docs/development/shader/slang-shaders.md
 [strings]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/intl/msg_hash_us.h
 [stress]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/tools/ra_stress.md
+[syncdefs]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/settings/settings_def_video_sync.h
 [taskq]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/libretro-common/queues/task_queue.c
 [tsave]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/tasks/task_save.c
 [vdrv]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/gfx/video_driver.c

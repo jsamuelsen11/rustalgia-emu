@@ -228,8 +228,8 @@ this is instruction-level timing, not cycle-exact (inference).
 One recompiler instance is kept for each address space on each core,
 so compiled code survives a process switch at the cost of memory.
 
-Dynarmic's [design document][dyn-design] describes decoding by a table, translation to a typed intermediate form,
-optimisation, and emission of host code.
+Dynarmic's [design document][dyn-design] describes decoding by double dispatch,
+translation to a typed intermediate form, optimisation, and emission of host code.
 A block ends by linking to the next block "if we have enough cycles remaining"; otherwise it returns to the dispatcher.
 The remaining-cycles value that Azahar reports is the core timer's countdown ([`arm_dynarmic.cpp`][f-arm-dyn]),
 so this is how the slice countdown stops a core (inference).
@@ -237,13 +237,19 @@ Its README lists x86-64 and AArch64 hosts and states limits, the first being "On
 there is no emulation of any other privilege levels".
 That fits a high-level kernel and would not fit a low-level one (inference).
 
-FastInterp, merged in [pull request 2376][pr-2376], decodes blocks into a cache of pre-decoded instructions,
-chains them, and re-optimises hot blocks;
+FastInterp, merged in [pull request 2376][pr-2376],
+decodes blocks into a fixed 4-way set-associative cache of pre-decoded instructions
+(about 10 MB),
+uses threaded dispatch, chains at most 16 blocks in a row, re-optimises hot blocks, and computes flags only
+when read ([R2-01](../topics/R2-01-cpu-execution.md#cached-and-ir-interpreters));
 it states that the program counter reported at a watchpoint
 or memory exception is not exact ([`fastinterp.h`][f-fastinterp]).
 Its author wrote that its ideas "were adapted from other codebases, including Dolphin and Dynarmic",
-and that an AI tool wrote its tests, which were not included.
-It exists because iOS and tvOS forbid recompilation ([2127.0][r-2127-0]).
+that it is close to DynCom apart from its decoded-instruction record, and that an AI tool wrote its tests,
+which were not included.
+It exists because iOS and tvOS forbid recompilation ([2127.0][r-2127-0]),
+which claims over 200 % speed on an iPhone XS with no method given
+([R2-01](../topics/R2-01-cpu-execution.md#which-systems-need-which-strategy)).
 
 ### Memory
 
@@ -260,6 +266,8 @@ There is no host-fault fast path.
 Azahar passes Dynarmic only the pointer array and allocates guest memory as plain buffers,
 though [Dynarmic's README][dyn-readme] mentions a fast-memory arena in its notes on API changes
 (absence observed by a search of the wrapper and the memory file).
+The fork offers a 4 GiB fast-memory base whose faults fall back to the callbacks,
+so the absence is Azahar's choice ([R2-02](../topics/R2-02-memory.md#fast-memory-through-host-virtual-memory)).
 
 ### Video
 
@@ -410,7 +418,10 @@ and since [2125.1.2][r-2125-1-2] are immutable, with a bill of materials and a b
 The [compatibility list][compat-json] held 1,214 titles at its commit, of which 663 were untested.
 Of the 551 rated, 367 were rated Perfect or Great, 115 Okay, and 69 worse (calculated from the data file).
 A rating needs that "at least one other user corroborates the report" ([contributing guide][compat-contrib]).
-An entry holds no emulator version or test date (observed).
+An entry holds no emulator version or test date (observed), although the report form collects the version.
+The data file arrived whole in one commit of 2024-05-16 and only 124 reports were closed since,
+so at most 124 of the 551 ratings passed that rule
+([R2-15](../topics/R2-15-verifying-accuracy.md#compatibility-lists); inference there).
 The [Emulation General Wiki][egw-3ds] gives "364 out of 550 reported titles" for Azahar (lead).
 No published test-suite result for Azahar was found
 (searched: release notes 2126.0 to 2127.1-rc1, the README, and the Citra archive).

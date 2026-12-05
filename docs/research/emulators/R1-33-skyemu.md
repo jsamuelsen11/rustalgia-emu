@@ -452,6 +452,8 @@ it can load a ROM from any path, write memory, and write a state to any path
 The emulator offers no scripting interface of its own: a keyword search of `src/main.c` found none,
 and a Lua interpreter is bundled and linked only for the achievements library
 ([`CMakeLists.txt`][cmake], lines 335 to 343).
+The bundled rcheevos is 11.2.0 ([its change log][rc-sky]); 12.0.0 removed Lua support,
+"implementation was never finished" ([upstream change log][rc-log], as RetroArch carries it).
 Scripts drive it through this server ([`tools/tas-example.py`][tas]).
 Two launch forms that the README and the control-server document do not mention,
 one for the Game Boy and one for the GBA, open a native-size window, switch off the shader and colour correction,
@@ -727,7 +729,7 @@ Each item is a recommendation for the owner, who decides.
 
 ## Sources
 
-Every source below was read on 2026-11-27, as raw text.
+Every source below was read on 2026-11-27, as raw text, unless its entry gives another date.
 Repository files are fixed by commit `14fa65eaa0dca91c4d3f5de188a342ff14645c11` of branch `dev`; issues, pull requests,
 and release notes are as they stood that day.
 Addresses in code spans are closed, or hold credentials, and are not linked.
@@ -755,6 +757,8 @@ Addresses in code spans are closed, or hold credentials, and are not linked.
   (revision 140213, 2026-03-15; lead).
 - libretro documentation, ["Nintendo - Game Boy/GBA/NDS (SkyEmu)"][lr-doc] (page dated 2026-10-22).
 - [sokol][sokol], its licence file and README only (default branch).
+- Read on 2026-12-04: SkyEmu's [`src/rcheevos/CHANGELOG.md`][rc-sky] at the same commit,
+  and the rcheevos [change log][rc-log] in RetroArch at commit `321fc95591f99e72d4f0dafeb6fd49fdf50f416d`.
 - Not linked, as closed: `src/freebios/` and `src/gba_bios.h` in the SkyEmu repository, `web.skyemu.app`,
   and `cult-of-gba/bios`.
 - Not linked, because it embeds the application's sign-in credentials: `src/cloud.cpp` in the SkyEmu repository,
@@ -789,6 +793,8 @@ Addresses in code spans are closed, or hold credentials, and are not linked.
 [http-cpp]: https://github.com/skylersaleh/SkyEmu/blob/14fa65eaa0dca91c4d3f5de188a342ff14645c11/src/http_control_server.cpp
 [tas]: https://github.com/skylersaleh/SkyEmu/blob/14fa65eaa0dca91c4d3f5de188a342ff14645c11/tools/tas-example.py
 [cmake]: https://github.com/skylersaleh/SkyEmu/blob/14fa65eaa0dca91c4d3f5de188a342ff14645c11/CMakeLists.txt
+[rc-sky]: https://github.com/skylersaleh/SkyEmu/blob/14fa65eaa0dca91c4d3f5de188a342ff14645c11/src/rcheevos/CHANGELOG.md
+[rc-log]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/deps/rcheevos/CHANGELOG.md
 [workflows]: https://github.com/skylersaleh/SkyEmu/tree/14fa65eaa0dca91c4d3f5de188a342ff14645c11/.github/workflows
 [deploy-web]: https://github.com/skylersaleh/SkyEmu/blob/14fa65eaa0dca91c4d3f5de188a342ff14645c11/.github/workflows/deploy_web.yml
 [issues]: https://github.com/skylersaleh/SkyEmu/issues
