@@ -2170,7 +2170,7 @@ walled | amjad50/trapezoid | MIT | "most of the documentation" from psx-spx | 20
 walled | bluestormdna/projectpsx | MIT | "mainly used" the Nocash document | 2026-11-22 | licence metadata, README
 walled | unknowall/scepsx | MIT | core based on ProjectPSX, by a user wiki (lead) | 2026-11-22 | metadata
 walled | ebonura/psoxide-emulator | GPL-2.0; README: or later | not clean-room; part psx-spx | 2026-11-22 | README
-walled | pcercuei/lightrec | LGPL-2.1, or later unchecked | recompiler in ReARMed and Beetle PSX | 2026-11-22 | COPYING
+open | pcercuei/lightrec | LGPL-2.1; s.3 converts to GPL-3.0 | recompiler in ReARMed, Beetle PSX | 2026-12-05 | COPYING
 walled | mentalfoundry/pokket | MIT core; GPL-3.0 rest | uses psx-spx for PS1 and PocketStation | 2026-11-22 | README
 walled | mentalfoundry/pokketstation | MIT core; GPL-3.0 rest | old name of the same repository | 2026-11-22 | redirect
 walled | mentalfoundry/pokketsx | GPL-3.0 by metadata | PS1 fork with the same core | 2026-11-22 | Pokket README
@@ -2584,8 +2584,8 @@ open | jotego/jtcores | GPL-3.0 | schematics drawn from boards | 2026-11-19 | RE
 open | xenia-project/xenia | BSD-3-Clause | its guide bans the maker's kit as a source | 2026-11-19 | licence, guide
 open | xenia-canary/xenia-canary | BSD-3-Clause | fork of xenia | 2026-11-19 | licence file
 open | jeffpar/pcjs | MIT, third-party material excluded | carries others' programs and manuals | 2026-11-19 | licence
-walled | nukeykt/nuked-opn2 | LGPL-2.1, or later seen second-hand only | die photographs | 2026-11-19 | README
-walled | nukeykt/nuked-opm | LGPL-2.1, or later not stated | - | 2026-11-19 | licence file
+open | nukeykt/nuked-opn2 | LGPL-2.1; s.3 converts to GPL-3.0 (R4-04) | die photographs | 2026-12-05 | README
+open | nukeykt/nuked-opm | LGPL-2.1; s.3 converts to GPL-3.0 (R4-04) | - | 2026-12-05 | licence file
 walled | nukeykt/nuked-psg | GPL-2.0, only or later not stated | - | 2026-11-19 | licence file
 walled | nukeykt/nuked-md | GPL-2.0, only or later not stated | decapped chip photographs | 2026-11-19 | README
 closed | sverx/devkitsms | none found | - | 2026-11-19 | README

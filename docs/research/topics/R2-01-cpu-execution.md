@@ -178,7 +178,10 @@ The evidence runs from published speed claims down to leads; the table is built 
   ([PPSSPP IR interpreter][pp-iri], lines 138 to 190; no host or benchmark is named).
   Azahar's cached interpreter uses the same technique for the same stated reason
   ([Azahar fastinterp.cpp][az-fi-cpp], lines 168 to 178).
-  Small phone cores have weaker indirect predictors than Haswell (from memory), so the phone is the case to measure.
+  Small phone cores have weaker indirect predictors than Haswell
+  (from memory),
+  so the phone is the case to measure; TetaNES's dot loop is branch-bound on a Cortex-A76
+  and not on x86 ([`R4-09`][r409-arm]).
 - Stable Rust has no computed goto (from memory), and explicit tail calls,
   the other route to threaded code that Ertl and Gregg name, are an unstable feature with tracking issue 112788
   ([Unstable Book][tailcalls]).
@@ -697,3 +700,4 @@ The approved notes were read at commit `7238073` of `main`.
 [ms-vpfa]: https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp
 [ms-acg]: https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-process_mitigation_dynamic_code_policy
 [sideload-jit]: https://github.com/StikDebug/StikDebug/blob/63713ea2100660dc7066ee0e8d962858026f97aa/README.md
+[r409-arm]: R4-09-performance.md#arm-cores-and-the-budget-per-guest-cycle

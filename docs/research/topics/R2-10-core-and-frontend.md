@@ -358,7 +358,8 @@ and minimise the threads that touch JNI
 its FAQ prefers a direct byte buffer for shared bitmaps and samples when neither approach wins outright.
 A Rust panic reaching a boundary that does not unwind aborts,
 and a foreign exception entering Rust is undefined behaviour
-([Rustonomicon FFI][nomicon]); TetaNES guards every export that can panic ([`R1-67`][r67-teta]).
+([Rustonomicon FFI][nomicon]; narrowed in [`R4-04`][r404-unwind]);
+TetaNES guards every export that can panic ([`R1-67`][r67-teta]).
 
 The shells of the studied apps show where the line sits in practice.
 PPSSPP's Android surface is one C++ file with 47 native functions and six call sites back into Java,
@@ -714,3 +715,4 @@ The approved notes were read at commit `77258ce` of `main`.
 [semver]: https://doc.rust-lang.org/cargo/reference/semver.html
 [abi-stable]: https://docs.rs/abi_stable/0.11.3/abi_stable/
 [deny]: https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
+[r404-unwind]: R4-04-rust-with-c-and-cpp.md#panics-exceptions-and-unwinding

@@ -452,10 +452,10 @@ and speed as a converter's measures ([libsamplerate, "Quality"][lsr-quality]).
 
 | Core | Licence | Fit with GPL-3.0 | Provenance note |
 |---|---|---|---|
-| blip_buf 1.1.0 | LGPL-2.1 or later | compatible (inference) | the author's site is closed in the register |
+| blip_buf 1.1.0 | LGPL-2.1 or later | compatible (inference) | site closed; MIT crate walled ([`R4-04`][r404-prov]) |
 | ymfm | BSD-3-Clause | compatible | written for MAME; emulates the OPLL family, so may hold its patches; not checked |
 | emu2413 | MIT | compatible | README thanks third parties for VRC7 and YMF281 patch sets |
-| Nuked-OPN2 and its siblings | LGPL-2.1 or GPL-2.0, "or later" unresolved | walled | die-shot reverse engineering |
+| Nuked-OPN2 and its siblings | LGPL-2.1 or GPL-2.0 | LGPL open, GPL-2.0 walled ([`R4-04`][r404-lic]) | die-shot RE |
 | Teakra | MIT | compatible | GBATEK credited; on-console testers of its own |
 
 Sources: [blip_buf `.cpp`][blip-c], L1-L14; [ymfm README][ymfm], which lists the YM2413, YM2423, and YMF281,
@@ -522,8 +522,8 @@ the last two are about where a chip model comes from.
 - **What:** take a chip model as a dependency, such as ymfm for Yamaha FM or Teakra for the Teak DSP.
 - **Costs:** a provenance check per core, and the bundled FM cores may carry instrument patch data
   (emu2413's README thanks third parties for patch sets; ymfm's is not checked),
-  and the register closes both MesenCE copies as a precaution;
-  ymfm is not cycle-exact by design and the cycle-exact Nuked cores are walled;
+  and the register closes both MesenCE copies as a precaution; ymfm is not cycle-exact by design,
+  and of the cycle-exact Nuked cores the GPL-2.0 ones are walled;
   the core's clocking and state must fit Rustalgia's scheduler and save states.
 - **Gains:** existing, tested work for large chips (inference);
   Teakra is MIT and covers a whole DSP with on-console tests.
@@ -765,3 +765,5 @@ Leads: Near, ["Dynamic Rate Control"][near], 2019-10-01, on the ares archive; Ro
 [wasapi-pad]: https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getcurrentpadding
 [webaudio]: https://www.w3.org/TR/webaudio-1.1/
 [ymfm]: https://github.com/aaronsgiles/ymfm
+[r404-lic]: R4-04-rust-with-c-and-cpp.md#licences-of-linked-code-and-of-store-builds
+[r404-prov]: R4-04-rust-with-c-and-cpp.md#provenance-and-what-the-tools-cannot-see

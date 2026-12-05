@@ -291,7 +291,7 @@ GPL-2.0 means GPL-2.0 with neither "only" nor "or later" stated, as the register
 | [ProjectPSX][projectpsx] | C# | walled | MIT | "mainly used" the Nocash document |
 | [psxe][psxe] | C | open | MIT | no documentation named |
 | [eNGE][enge] | JavaScript | walled | MIT | holds tests ported from a closed kit, in a folder not known |
-| [lightrec][lightrec] | C | walled | LGPL-2.1 | a recompiler library, not an emulator |
+| [lightrec][lightrec] | C | open | LGPL-2.1 | a recompiler library, not an emulator |
 
 - Sources: each project's README, read raw; licences from its licence endpoint.
   The tainted reference's addresses in these READMEs were not followed.
@@ -312,7 +312,8 @@ GPL-2.0 means GPL-2.0 with neither "only" nor "or later" stated, as the register
 - lightrec calls itself a "MIPS-to-everything dynamic recompiler for PlayStation emulators", used by ReARMed and Beetle
   ([lightrec README][lightrec]).
   Its licence file is LGPL-2.1, and whether its files say "or later" was not checked,
-  so it is walled like `nukeykt/nuked-opm` in the register.
+  It was walled like `nukeykt/nuked-opm`; LGPL-2.1 converts to GPL-3.0 either way,
+  so both are now open ([`R4-04`][r404-lic]).
 
 ### PocketStation, Net Yaroze, and the PS one
 
@@ -835,3 +836,4 @@ Press and wikis (secondary, or leads):
 [w-vita]: https://en.wikipedia.org/?oldid=1386319237
 [w-pocket]: https://en.wikipedia.org/?oldid=1386958093
 [w-yaroze]: https://en.wikipedia.org/?oldid=1378707385
+[r404-lic]: R4-04-rust-with-c-and-cpp.md#licences-of-linked-code-and-of-store-builds

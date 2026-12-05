@@ -443,7 +443,7 @@ the life cycle, and the platform services.
   as an emulator with storage grants and insets would (inference);
   winit's platform-specific features rest on their submitters, and 0.31 breaks the API.
 - **Gains:** one language and one build on the desktops and the web, no C compiler for the desktop crates (inference),
-  wgpu shared with web builds, permissive licences.
+  though system C libraries load at run time ([`R4-04`][r404-set]), wgpu shared with web builds, permissive licences.
 - **Used by:** TetaNES, dust, and MartyPC on desktops and the web, and Bevy; no studied emulator on iOS.
 
 ### 2. SDL 3 as the shared layer
@@ -512,9 +512,11 @@ The route per host and the services each side owns, as the recommendation propos
 - **iOS and iPadOS:** a Swift app over the Rust library; tvOS and visionOS later through the same shell.
 - **Android:** a Kotlin app with its own Activity over the Rust library; Android TV through the same shell.
 - **Windows and Linux:** one Rust frontend over the library band, packaged per host ([`R3-07`, `R3-08`][ph3]).
-- **Optional hosts:** macOS takes the desktop route; the web takes winit and wgpu, as jgenesis and TetaNES do,
-  since SDL reaches it only through Emscripten; Linux handhelds take the desktop route; Xbox has no route,
-  since SDL 3 dropped UWP and the Microsoft Store bars emulators ([`R1-92`][r92-hosts]).
+- **Optional hosts:** macOS takes the desktop route, Apple silicon only ([`R3-12`][r312-mac]);
+  the web takes winit and wgpu, as jgenesis and TetaNES do, since SDL reaches it only through Emscripten;
+  Linux handhelds take the desktop route; Xbox has no route,
+  since SDL 3 dropped UWP and the Microsoft Store bars emulators ([`R1-92`][r92-hosts]), beyond Developer Mode
+  ([`R3-12`][r312-xbox]).
 
 | Service | Shared Rust library | Desktop band | iOS shell | Android shell |
 |---|---|---|---|---|
@@ -735,3 +737,6 @@ The approved notes were read at commit `f631220` of `main`.
 [cm2]: https://github.com/tauri-apps/cargo-mobile2/blob/HEAD/README.md
 [cargo-apk]: https://github.com/rust-mobile/cargo-apk/blob/HEAD/README.md
 [qt-plat]: https://doc.qt.io/qt-6/supported-platforms.html
+[r312-mac]: R3-12-other-hosts.md#macos-apple-silicon-rosetta-and-the-toolchain
+[r312-xbox]: R3-12-other-hosts.md#televisions-samsung-lg-and-xbox
+[r404-set]: R4-04-rust-with-c-and-cpp.md#what-the-approved-notes-already-settle

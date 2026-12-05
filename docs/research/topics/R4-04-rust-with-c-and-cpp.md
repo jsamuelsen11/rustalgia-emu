@@ -306,7 +306,7 @@ Licence is the library's own statement; tier is its line in the [register][reg];
 | Library | Licence | Tier | Gives | Rust option | Store |
 |---|---|---|---|---|---|
 | ymfm | BSD-3-Clause | open | Yamaha FM, not cycle-exact | `ymfm-sys` binding | fits |
-| Nuked-OPN2 | LGPL-2.1 | walled | cycle-exact YM3438 | an unevaluated GPL crate | conflict |
+| Nuked-OPN2 | LGPL-2.1 | open | cycle-exact YM3438 | an unevaluated GPL crate | conflict |
 | emu2413 | MIT | closed | YM2413 and VRC7 | none evaluated | fits |
 | blip_buf (C) | LGPL-2.1 or later | site closed | band-limited steps | own code; crate walled | conflict |
 | libchdr | BSD-3-Clause | walled | CHD reading | chd-rs (open) | fits by text |
@@ -504,7 +504,7 @@ inference in R1-37).
   The [GNU list][gnu-list] says of LGPL-2.1 "It is compatible with GPLv2 and GPLv3." (`#LGPLv2.1`),
   and LGPL-2.1 section 3 lets any copy be converted to the GPL, a newer version included ([LGPL-2.1][lgpl21]).
   So Nuked-OPN2, Nuked-OPM, and lightrec pass ADR 0006's open test, while Nuked-PSG
-  and Nuked-MD (GPL-2.0) stay walled (inference); the register changes only by the owner's decision.
+  and Nuked-MD (GPL-2.0) stay walled (inference); the wave's follow-up moved the three to open.
 - [`R0-03`][r03-deps] gives cargo-deny "as of version 0.18.4"; the current version is 0.22.3 ([crates.io][crates]),
   and the book still describes the behaviour R0-03 states.
 - [`R0-03`][r03-deps] has ALSA's library under LGPL-2.1 or later from memory; Dolphin's list agrees

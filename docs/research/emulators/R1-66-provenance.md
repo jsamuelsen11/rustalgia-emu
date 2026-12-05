@@ -347,7 +347,8 @@ so CloudKit sync is enabled by default to prevent data loss" ([Plus page of the 
 On tvOS the folder for system files that the user supplies sits in the cache and is restored from CloudKit,
 a missing game is fetched back from a paired library nearby or a content server,
 and a "tvOS-Lite" build without the RetroArch framework exists (changelog, Unreleased, "Added" and "Changed").
-No numeric storage limit is stated (searched: the [tvOS guide][w-tvos], the FAQ, and the changelog).
+No numeric storage limit is stated (searched: the [tvOS guide][w-tvos], the FAQ, and the changelog);
+Apple's archived tvOS guide allows 500 KB of durable local storage ([`R3-12`][r312-tv]).
 Whether tvOS is on the App Store is unclear: the tvOS guide says to install from it,
 the notes of 3.2.0 list a tvOS store release under "Coming Soon", and the [US listing][store] names iPhone, iPad, Mac,
 and Apple Vision (observed).
@@ -877,3 +878,4 @@ Other sources:
 [site-lic]: https://provenance-emu.com/licenses/
 [store]: https://apps.apple.com/us/app/id1596862805
 [lookup]: https://itunes.apple.com/lookup?id=1596862805&country=us
+[r312-tv]: ../topics/R3-12-other-hosts.md#televisions-apple-tv-android-tv-and-fire-tv
