@@ -231,7 +231,7 @@ Each depends on R1-92.
 - [ ] **R3-07** Linux: display, audio, input, packaging, and handheld devices.
 - [ ] **R3-08** Windows: graphics, audio, input, signing, and ARM64.
 - [x] **R3-09** Cross-platform layers: one shared layer, Rust libraries, or native code for each platform.
-- [ ] **R3-10** User interface: one shared interface or a native one for each platform.
+- [x] **R3-10** User interface: one shared interface or a native one for each platform.
 - [ ] **R3-11** Accessibility, localisation, and privacy.
 - [ ] **R3-12** Other hosts as options: macOS, the web, televisions, and handheld gaming devices.
 
