@@ -226,7 +226,7 @@ Each depends on R1-92.
       Depends on R0-03.
 - [x] **R3-04** Android: native code, storage, audio, and thermals.
 - [x] **R3-05** Android: graphics drivers and their differences.
-- [ ] **R3-06** Android: Play policy, developer verification, and other distribution routes.
+- [x] **R3-06** Android: Play policy, developer verification, and other distribution routes.
       Depends on R0-03.
 - [ ] **R3-07** Linux: display, audio, input, packaging, and handheld devices.
 - [ ] **R3-08** Windows: graphics, audio, input, signing, and ARM64.

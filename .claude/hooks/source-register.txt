@@ -238,6 +238,25 @@ open | docheinstein/docboy | MIT | - | 2026-11-22 | licence file, README
 open | baekalfen/pyboy | LGPL-3.0 | metadata says NOASSERTION; the licence file is LGPL-3.0 | 2026-11-22 | licence file
 open | libretro/sameboy | MIT | fork of SameBoy for libretro; its boot ROM folder is closed | 2026-11-22 | licence file
 open | swordfish90/lemuroid | GPL-3.0 | Android frontend; downloads libretro cores | 2026-11-22 | metadata, F-Droid
+
+# Sources first cited by R3-06, the Android distribution study (2026-12-04). Two debug signing keys are closed.
+# Handheld makers' shops are registered by product path only: their sites also carry firmware sections.
+closed | swordfish90/lemuroid/blob/master/debug.keystore | GPL-3.0 | debug signing key file | 2026-12-04 | root listing
+closed | hrydgard/ppsspp/blob/master/android/debug.keystore | GPL-2.0+ | debug signing key file | 2026-12-04 | listing
+other | play.google.com/about | none stated | Google Play Developer Policy Center pages | 2026-12-04 | page
+other | blog.google | none stated | Google's company blog; maker | 2026-12-04 | one post
+other | keepandroidopen.org | Apache-2.0 site code | campaign against verification; lead | 2026-12-04 | page
+other | izzyondroid.org | none stated | IzzyOnDroid site, documentation, and inclusion policy | 2026-12-04 | policy page
+other | apt.izzysoft.de | none stated | IzzyOnDroid F-Droid-style repository; prose | 2026-12-04 | info page
+other | imranr98/obtainium | GPL-3.0-only per F-Droid; no licence file found | app updater | 2026-12-04 | README
+other | developer.samsung.com | none stated | Samsung Galaxy Store developer docs | 2026-12-04 | distribution guide
+other | developer.amazon.com | none stated | Amazon Appstore developer docs | 2026-12-04 | submission page
+other | developer.huawei.com | not read | Huawei AppGallery developer docs; script-rendered | 2026-12-04 | none
+other | ec.europa.eu/commission/presscorner | official | European Commission press releases | 2026-12-04 | IP/25/811
+other | ayntec.com/products | none stated | AYN handheld product pages | 2026-12-04 | Thor product page
+other | anbernic.com/products | none stated | Anbernic handheld product pages | 2026-12-04 | RG477V product page
+other | goretroid.com | not read | Retroid handheld maker's site; refused with 403 | 2026-12-04 | none
+
 open | emulatorjs/emulatorjs | GPL-3.0 | web frontend for libretro cores | 2026-11-22 | licence metadata, README
 walled | casualpokeplayer/gse | MPL-2.0, with a GPL-2.0 Gambatte core | mix not resolved | 2026-11-22 | licence file
 walled | casualpokeplayer/gsr | MPL-2.0, with a GPL-2.0 Gambatte core | old name of the same | 2026-11-22 | redirect
