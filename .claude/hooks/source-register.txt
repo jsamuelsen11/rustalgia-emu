@@ -3822,6 +3822,18 @@ closed | retroachievements/rcheevos/develop/src/rhash/hash_encrypted | MIT | key
 closed | retroachievements/rcheevos/develop/src/rhash/aes | MIT | AES; precaution | 2026-12-02 | R1-63
 other | sourceware.org/gdb | GFDL-1.3+ | GDB manual; remote protocol prose | 2026-12-02 | page notice
 other | mozilla/uniffi-rs | MPL-2.0 | Rust bindings generator; not a console source | 2026-12-02 | licence API, README
+
+# Sources first cited by R3-02, the iOS platform study (2026-12-04). VirtualFriend is held walled until its tree is
+# listed, as R4-01's emulators are. touchHLE reimplements iOS system frameworks: closed by ADR 0006, not opened.
+other | support.apple.com/guide | none stated | Apple user guides; maker prose | 2026-12-04 | iPhone User Guide page
+walled | agg23/virtualfriend | MIT; held walled | Rust Virtual Boy emulator; App Store | 2026-12-04 | licence, README
+other | madsmtm/ruffle-ios | Apache-2.0 OR MIT | Flash player on iOS; not a console | 2026-12-04 | LICENSE.md, README
+other | madsmtm/objc2 | MIT | Rust bindings to Apple frameworks | 2026-12-04 | crates.io metadata
+other | antoniusnaumann/cargo-swift | MIT OR Apache-2.0 | Swift packages via UniFFI | 2026-12-04 | crates.io README
+other | gitlab.com/kornelski/cargo-xcode | MIT | Xcode projects for Rust crates | 2026-12-04 | crates.io README
+other | gitlab.com/gilrs-project/gilrs | Apache-2.0/MIT | Rust gamepad library | 2026-12-04 | crates.io README
+closed | touchhle/touchhle | - | reimplements iOS system frameworks; precaution | 2026-12-04 | search result
+
 other | mozilla.github.io/uniffi-rs | MPL-2.0, as its repository | UniFFI user guide | 2026-12-02 | three pages
 other | mozilla/cbindgen | MPL-2.0 | C header generator for Rust | 2026-12-02 | licence API, README
 other | chinedufn/swift-bridge | Apache-2.0/MIT | Rust and Swift bindings | 2026-12-02 | licence API, crates.io
