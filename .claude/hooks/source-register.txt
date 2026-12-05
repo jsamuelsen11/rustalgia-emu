@@ -3505,6 +3505,23 @@ other | law.berkeley.edu | none stated | university copy of a court opinion | 20
 other | docs.github.com | none stated | code host's takedown policy | 2026-11-20 | R0-02
 other | support.google.com | none stated | store and search policies | 2026-11-20 | R0-02
 other | developer.apple.com | none stated | store review rules | 2026-11-20 | R0-02
+
+# Sources first cited by R3-01, the iOS execution study (2026-12-04). UTM bundles QEMU's firmware images; it is
+# walled until those paths are listed and closed. TrollStore is closed: its repository holds a signing exploit.
+other | support.apple.com/guide/security | none stated | Apple Platform Security guide; maker prose | 2026-12-04 | page
+walled | utmapp/utm | Apache-2.0; QEMU parts unresolved | iOS and macOS VM app on QEMU | 2026-12-04 | README
+open | docs.getutm.app | none stated | UTM's documentation site; prose | 2026-12-04 | iOS install page
+other | stikdebug/stikjit | MPL-2.0 | iOS and tvOS JIT enabler library; no console code | 2026-12-04 | README
+other | jkcoxson/idevice | MIT | Rust iOS device-services library; powers StikDebug | 2026-12-04 | README
+other | nythepegasus/sidejitserver | GPL-3.0 | iOS 17 JIT enabler server; dormant | 2026-12-04 | README
+other | jkcoxson/jitstreamer-eb | none detected | remote iOS JIT enabler; archived | 2026-12-04 | README, metadata
+other | livecontainer/livecontainer | AGPL-3.0 | iOS app launcher; no console code | 2026-12-04 | README
+closed | opa334/trollstore | none detected | iOS installer; holds a signing exploit; README only | 2026-12-04 | README
+walled | chachillie/flycast-ios | GPL-2.0, only or later not stated | Flycast iOS 26 port | 2026-12-04 | README
+walled | ish-app/ish | none detected | x86 Linux shell for iOS, on the App Store | 2026-12-04 | metadata, README
+walled | ktemkin/qemu | none detected; QEMU fork | threaded TCG back end for no-JIT hosts | 2026-12-04 | README intro
+other | mozilla/rust-components-swift | MPL-2.0 | Swift package of Rust components; deprecated | 2026-12-04 | README
+
 other | via-la.com | none stated | patent pool pages and lists | 2026-11-20 | R0-02
 other | iis.fraunhofer.de | none stated | codec licensor's page | 2026-11-20 | R0-02
 other | debian.org | none stated | distribution's patent policy | 2026-11-20 | R0-02
