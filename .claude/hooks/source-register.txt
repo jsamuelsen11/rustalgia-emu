@@ -2754,6 +2754,26 @@ walled | jsgroth.dev | CC BY-NC-SA 4.0 | jgenesis author's blog; prose only; als
 closed | notaz/megadrive | none | testpico test ROM source; results usable | 2026-12-01 | API metadata
 other | emilk/egui | MIT OR Apache-2.0 | GUI library; fork vendored in jgenesis | 2026-12-01 | fork README
 
+# Sources first cited by R3-10, the user interface study (2026-12-04). doc.qt.io and Microsoft's Windows app pages
+# are registered by R3-09.
+other | iced-rs/iced | MIT | Rust GUI toolkit, Elm-inspired | 2026-12-04 | licence API, README
+other | slint-ui/slint | GPL-3.0-only or Slint licences | Rust GUI toolkit | 2026-12-04 | README, licence
+other | dioxuslabs/dioxus | MIT OR Apache-2.0 | Rust app framework; web view | 2026-12-04 | README, crates.io
+other | tauri-apps/tauri | Apache-2.0 OR MIT | web-view app framework | 2026-12-04 | README, crates.io
+other | makepad/makepad | MIT; crates MIT OR Apache-2.0 | Rust UI and app platform | 2026-12-04 | licence API, README
+other | linebender/xilem | Apache-2.0 | Rust UI framework and Masonry toolkit | 2026-12-04 | README
+other | linebender/parley | Apache-2.0 OR MIT | Rust text layout library | 2026-12-04 | README
+other | pop-os/cosmic-text | Apache-2.0 by licence API | Rust text shaping and layout | 2026-12-04 | README
+other | freya-rs/freya | MIT | Rust GUI library on Skia | 2026-12-04 | README, crates.io
+other | accesskit/accesskit | MIT OR Apache-2.0; Chromium BSD parts | UI accessibility library | 2026-12-04 | README
+other | zed-industries/zed | gpui crate Apache-2.0; repo not opened | code editor; gpui toolkit | 2026-12-04 | crates.io
+other | ocornut/imgui | MIT | immediate-mode GUI library | 2026-12-04 | LICENSE.txt
+other | docs.slint.dev | none stated | Slint toolkit documentation | 2026-12-04 | pages
+other | slint.dev | none stated | Slint vendor site; pricing and licence FAQ | 2026-12-04 | page
+open | learn.microsoft.com/en-us/gaming/accessibility | Microsoft terms | XAG v3.2, archived | 2026-12-04 | page
+open | partner.steamgames.com/doc | none stated | Valve's Steamworks docs; Deck review criteria | 2026-12-04 | page
+other | developer.gnome.org/hig | none stated | GNOME Human Interface Guidelines | 2026-12-04 | one page
+
 closed | archive.org/details/doom-32x-all-versio | not read | game copies by its name | 2026-11-26 | PicoDrive README
 closed | www.archive.org/details/doom-32x-all-versio | not read | same item, www prefix | 2026-11-26 | PicoDrive README
 closed | archive.org/download/doom-32x-all-versio | not read | the same item's files | 2026-11-26 | PicoDrive README
