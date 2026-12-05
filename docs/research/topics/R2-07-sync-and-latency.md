@@ -356,7 +356,7 @@ Frame delay and run-ahead compete for the same budget (inference).
   and holds a request whose target time is still ahead ([VkPresentModeKHR][kh-modes]).
   Its present-timing extension, `VK_EXT_present_timing`, revision 3 of 2024-10-09,
   reports the display's timing and schedules a present no earlier than a given time ([Khronos][kh-timing]).
-  Driver support was not checked.
+  Mesa 26.1 and NVIDIA's betas carry it ([`R3-07`][r307-gpu]).
 - wgpu 30.0.2 makes FIFO the default, a queue of about three frames, and lists mailbox only for DX12 on Windows 10,
   NVIDIA on Vulkan, and Wayland on Vulkan ([wgpu-types `PresentMode`][wgpu-types-mode]; the crate's own statements).
   Its surface takes a desired maximum frame latency, default 2, a hint clamped by the back end
@@ -373,9 +373,7 @@ Frame delay and run-ahead compete for the same budget (inference).
   shown "as closely as possible to, but not before" it
   ([fifo][wl-fifo]; [commit timing][wl-commit]);
   `tearing-control-v1` (staging) hints asynchronous presents ([tearing control][wl-tearing]).
-  Which compositors ship the staging protocols was not found,
-  because the page's support table did not survive text extraction
-  (research log); it is left to R3-07, as driver support for present timing is to R4-05.
+  Which compositors ship them is in [`R3-07`][r307-wl].
 - Android: SurfaceFlinger repeats the previous frame when one is late,
   and submitting as fast as possible fills a queue typically two deep, adding a frame of latency.
   Swappy, the Frame Pacing library, uses Choreographer, presentation timestamps, and fences,
@@ -798,3 +796,5 @@ Platforms:
 [wl-fifo]: https://wayland.app/protocols/fifo-v1
 [wl-presentation]: https://wayland.app/protocols/presentation-time
 [wl-tearing]: https://wayland.app/protocols/tearing-control-v1
+[r307-gpu]: R3-07-linux-platform.md#gpu-drivers-and-present-timing
+[r307-wl]: R3-07-linux-platform.md#wayland-protocols-and-which-compositors-carry-them

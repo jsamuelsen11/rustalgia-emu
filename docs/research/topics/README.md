@@ -67,8 +67,12 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R3-03](R3-03-ios-distribution.md) | Which routes can carry Rustalgia to iOS users, and what each demands |
 | [R3-04](R3-04-android-platform.md) | What Android offers and demands for native code, storage, audio, and sustained performance |
 | [R3-05](R3-05-android-graphics.md) | Which graphics API floor and fallbacks to use on Android, and how to handle driver bugs |
+| [R3-06](R3-06-android-distribution.md) | Which routes can carry Rustalgia to Android users, and how to sign and verify for them |
+| [R3-07](R3-07-linux-platform.md) | What Linux offers and demands for display, audio, input, packaging, and handhelds |
+| [R3-08](R3-08-windows-platform.md) | What Windows offers and demands for graphics, audio, input, signing, and ARM64 |
 | [R3-09](R3-09-cross-platform-layers.md) | Whether one shared frontend layer or native shells should reach each host |
 | [R3-10](R3-10-user-interface.md) | Whether the interface should be native, drawn, or a hybrid of both |
+| [R3-11](R3-11-accessibility-localisation-privacy.md) | What accessibility, localisation, and privacy Rustalgia must provide from its first release |
 | [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |
 
 ## Conventions
