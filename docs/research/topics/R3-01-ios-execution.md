@@ -410,7 +410,8 @@ and requires the unwind panic strategy throughout an artifact that may unwind.
 So every core and the glue for iOS go into one static library (inference).
 Apple's [XCFramework guide][xcf] tells builds outside Xcode to make one static library per platform,
 keep device and simulator libraries separate, and combine them with xcodebuild;
-dynamic linking on iOS needs framework bundles, so a cdylib is not the route (inference).
+dynamic linking on iOS needs framework bundles, so a cdylib is not the route (inference);
+Apple's bundle table allows dynamic libraries there, so this is a project choice ([`R4-04`][r404-link]).
 The XCFramework step runs only on macOS (inference, for [`R4-12`][ph4]).
 Bitcode is no constraint: the App Store stopped accepting it from Xcode 14 ([release notes][xcode14]).
 Mozilla shipped its Rust components to Firefox for iOS as one XCFramework library behind a Swift package
@@ -759,3 +760,4 @@ Notes of this repository were read on `main` at the same date.
 [wp-a12]: https://en.wikipedia.org/w/index.php?title=Apple_A12&oldid=1378781531
 [wp-a18]: https://en.wikipedia.org/w/index.php?title=Apple_A18&oldid=1384609758
 [wp-a19]: https://en.wikipedia.org/w/index.php?title=Apple_A19&oldid=1387052784
+[r404-link]: R4-04-rust-with-c-and-cpp.md#linking-and-packaging-on-each-host

@@ -73,7 +73,11 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R3-09](R3-09-cross-platform-layers.md) | Whether one shared frontend layer or native shells should reach each host |
 | [R3-10](R3-10-user-interface.md) | Whether the interface should be native, drawn, or a hybrid of both |
 | [R3-11](R3-11-accessibility-localisation-privacy.md) | What accessibility, localisation, and privacy Rustalgia must provide from its first release |
+| [R3-12](R3-12-other-hosts.md) | Which other hosts to take on, and what the core must keep possible for them |
 | [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |
+| [R4-04](R4-04-rust-with-c-and-cpp.md) | When to reuse a C or C++ library, and how to bind and govern one |
+| [R4-09](R4-09-performance.md) | How to profile, benchmark, and tune builds, and the speed budget per system class |
+| [R4-10](R4-10-testing.md) | How to test cores with test ROMs, instruction vectors, frame goldens, and fuzzing |
 
 ## Conventions
 

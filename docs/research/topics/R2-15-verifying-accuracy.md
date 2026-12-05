@@ -443,7 +443,8 @@ Sources for the table are the pages cited in the bullets below.
   ps1-tests's GTE library, said to hold lifted Sony code
   ([register][reg]; [`R0-05`][r005-ps]),
   and ps2autotests's build kit, ps2sdk, which is walled by its licence ([`R1-19`][r19-tests]; [register][reg]).
-  Prebuilt binaries keep that code out of Rustalgia's tree (inference).
+  Prebuilt binaries keep that code out of Rustalgia's tree only if fetched at test time,
+  since ps2autotests commits its binaries beside the sources ([`R4-10`][r410-content]).
 - Free games carry author conditions beyond the licence name (Nova), and asset licences can differ from code (Butano).
 - A list keyed by disc checksum fingerprints dumps, a screenshot in a report copies game output,
   and a report sent by the application carries host data (inference from PPSSPP's report fields).
@@ -694,3 +695,4 @@ The approved notes were read on `main` at commit `77258ce`.
 [xemu-res]: https://xemu-project.github.io/xemu-nxdk_pgraph_tests_results/
 [sigrok]: https://sigrok.org/wiki/Main_Page
 [gbint]: https://github.com/Staacks/gbinterceptor
+[r410-content]: R4-10-testing.md#test-content-licences-formats-and-what-may-be-vendored

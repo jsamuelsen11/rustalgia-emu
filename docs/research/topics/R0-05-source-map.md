@@ -703,7 +703,7 @@ which [option 9](#9-rules-adr-0001-does-not-yet-state) gathers for the owner.
 | MSX Assembly Page; MSX Resource Center wiki | notice, no grant | unstated | none | open |
 | WSdev wiki (WonderSwan) | CC0 | unstated | none | open |
 | Renesas, NXP, Intel manuals | maker notices | chip makers | n/a | open |
-| Chip research from die photographs (Nuked, SiliconRE) | LGPL-2.1 or GPL-2.0 | die photographs | none | walled |
+| Die-photograph chip research (Nuked, SiliconRE) | LGPL-2.1 or GPL-2.0 | die photos | none | LGPL open, GPL walled |
 | xemu; nxdk; Kronos; Stella; openMSX | GPL-2.0 variants or mixed | emulators and a kit | none | walled |
 | Genesis Plus GX; FinalBurn Neo | non-commercial | emulators | none | closed |
 | Hosted Sega, Atari, Amiga, 3DO, arcade manuals | none | maker material hosted by others | n/a | closed |

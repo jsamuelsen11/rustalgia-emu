@@ -341,6 +341,7 @@ In wgpu, OpenGL ES 3.0 and WebGL2 have no compute shaders ([downlevel flags][wgp
 - MoltenVK's guide says converting SPIR-V to MSL is its slowest shader step
   ([MoltenVK][mvk], "Shader Loading Time"; observed),
   and xemu stays on OpenGL on macOS because MoltenVK lacks geometry shaders ([R1-24][r1-24]; secondary).
+  Khronos deprecated MoltenVK on 2026-10-13 in favour of KosmicKrisp on Apple silicon ([`R3-12`][r312-mac]).
 
 ### Rust graphics crates
 
@@ -730,3 +731,4 @@ The closed paths named in Scope are not sources and are not listed.
 [wgpu-feat]: https://docs.rs/wgpu-types/30.0.2/wgpu_types/struct.Features.html
 [wgpu-pc]: https://docs.rs/wgpu/30.0.2/wgpu/struct.PipelineCache.html
 [wgpu-readme]: https://github.com/gfx-rs/wgpu
+[r312-mac]: R3-12-other-hosts.md#macos-graphics-executable-memory-signing-and-stores
