@@ -246,7 +246,7 @@ Done when all are done.
       Depends on R3-02.
 - [ ] **R4-03** Rust with Kotlin.
       Depends on R3-04.
-- [ ] **R4-04** Rust with C and C++, and reusing existing libraries.
+- [x] **R4-04** Rust with C and C++, and reusing existing libraries.
       Depends on R0-03.
 - [ ] **R4-05** Graphics libraries and their maturity on each host.
       Depends on R2-05, R3-05.
