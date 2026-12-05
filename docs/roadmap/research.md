@@ -240,7 +240,7 @@ Each depends on R1-92.
 Topic studies.
 Done when all are done.
 
-- [ ] **R4-01** Rust architecture patterns for emulator cores.
+- [x] **R4-01** Rust architecture patterns for emulator cores.
       Depends on R1-62, R1-67, R2-03.
 - [ ] **R4-02** Rust with Swift.
       Depends on R3-02.
