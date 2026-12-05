@@ -225,7 +225,7 @@ Each depends on R1-92.
 - [x] **R3-03** iOS: App Store policy and other distribution routes.
       Depends on R0-03.
 - [ ] **R3-04** Android: native code, storage, audio, and thermals.
-- [ ] **R3-05** Android: graphics drivers and their differences.
+- [x] **R3-05** Android: graphics drivers and their differences.
 - [ ] **R3-06** Android: Play policy, developer verification, and other distribution routes.
       Depends on R0-03.
 - [ ] **R3-07** Linux: display, audio, input, packaging, and handheld devices.
