@@ -648,7 +648,7 @@ Every test is of the frontend, with fake cores; no accuracy result for any emula
   The App Store build includes its cores ([changelog][changes], L219-L221).
   The security policy calls the Google Play build "years behind" (L16),
   while the [Game Boy survey](../topics/R1-10-game-boy-family.md#frontends-and-mobile-apps) records a Play update of
-  2026-10-30: the statements disagree.
+  2026-10-30: the statements disagree, and [`R3-06`][r306-play] finds the listing current, so the policy is stale.
 - **Licences in one package.**
   The [licence table][lic] has about 190 core rows: 61 GPLv2, 48 GPLv3, 18 MIT, and 26 non-commercial (counted).
   A dynamic core is a separate library that the user fetches,
@@ -937,3 +937,4 @@ Other sources:
 [wf-common]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/.github/workflows/Linux-libretro-common-tests.yml
 [wf-state]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/.github/workflows/Linux-state-runahead-tests.yml
 [wp]: https://en.wikipedia.org/w/index.php?title=RetroArch&oldid=1388572261
+[r306-play]: ../topics/R3-06-android-distribution.md#google-play-how-emulators-meet-the-code-rule
