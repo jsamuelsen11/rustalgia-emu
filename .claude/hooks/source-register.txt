@@ -3505,6 +3505,23 @@ other | law.berkeley.edu | none stated | university copy of a court opinion | 20
 other | docs.github.com | none stated | code host's takedown policy | 2026-11-20 | R0-02
 other | support.google.com | none stated | store and search policies | 2026-11-20 | R0-02
 other | developer.apple.com | none stated | store review rules | 2026-11-20 | R0-02
+
+# Sources first cited by R3-01, the iOS execution study (2026-12-04). UTM bundles QEMU's firmware images; it is
+# walled until those paths are listed and closed. TrollStore is closed: its repository holds a signing exploit.
+other | support.apple.com/guide/security | none stated | Apple Platform Security guide; maker prose | 2026-12-04 | page
+walled | utmapp/utm | Apache-2.0; QEMU parts unresolved | iOS and macOS VM app on QEMU | 2026-12-04 | README
+open | docs.getutm.app | none stated | UTM's documentation site; prose | 2026-12-04 | iOS install page
+other | stikdebug/stikjit | MPL-2.0 | iOS and tvOS JIT enabler library; no console code | 2026-12-04 | README
+other | jkcoxson/idevice | MIT | Rust iOS device-services library; powers StikDebug | 2026-12-04 | README
+other | nythepegasus/sidejitserver | GPL-3.0 | iOS 17 JIT enabler server; dormant | 2026-12-04 | README
+other | jkcoxson/jitstreamer-eb | none detected | remote iOS JIT enabler; archived | 2026-12-04 | README, metadata
+other | livecontainer/livecontainer | AGPL-3.0 | iOS app launcher; no console code | 2026-12-04 | README
+closed | opa334/trollstore | none detected | iOS installer; holds a signing exploit; README only | 2026-12-04 | README
+walled | chachillie/flycast-ios | GPL-2.0, only or later not stated | Flycast iOS 26 port | 2026-12-04 | README
+walled | ish-app/ish | none detected | x86 Linux shell for iOS, on the App Store | 2026-12-04 | metadata, README
+walled | ktemkin/qemu | none detected; QEMU fork | threaded TCG back end for no-JIT hosts | 2026-12-04 | README intro
+other | mozilla/rust-components-swift | MPL-2.0 | Swift package of Rust components; deprecated | 2026-12-04 | README
+
 other | via-la.com | none stated | patent pool pages and lists | 2026-11-20 | R0-02
 other | iis.fraunhofer.de | none stated | codec licensor's page | 2026-11-20 | R0-02
 other | debian.org | none stated | distribution's patent policy | 2026-11-20 | R0-02
@@ -3812,6 +3829,33 @@ walled | bochs.sourceforge.io/virtualization_without_hardware | none | paper; pr
 
 # Sources first cited by R2-02, the memory study (2026-12-02). doc.rust-lang.org is registered by R2-04.
 other | rust-lang/miri | Apache-2.0 by metadata | Rust UB interpreter; README read | 2026-12-02 | metadata, README
+
+# Sources first cited by R4-01, the Rust core architecture study (2026-12-04). The five emulators below have
+# licences that pass the open test, but stay walled until a listing finds and closes their bundled ROM and BIOS paths.
+walled | transistorfet/moa | GPL-3.0; held walled | 68000/Z80 multi-system; README names ROM files | 2026-12-04 | README
+closed | transistorfet/moa/main/binaries | not stated | README names a TRS-80 ROM here; precaution | 2026-12-04 | README
+open | transistorfet/emulator-hal | MIT OR Apache-2.0 | device traits for emulators; unpublished | 2026-12-04 | README
+open | transistorfet/femtos | MIT OR Apache-2.0 | simulation time crate by moa's author | 2026-12-04 | README
+walled | digitalstreamio/zinc64 | GPL-3.0; held walled | C64 toolkit; may bundle ROMs | 2026-12-04 | readme
+walled | binaryfields/zinc64 | GPL-3.0; held walled | new name of digitalstreamio/zinc64 | 2026-12-04 | README API
+walled | joamag/boytacean | Apache-2.0; held walled | GBA HLE BIOS inside, path unknown | 2026-12-04 | README
+closed | boytacean.joao.me | Apache-2.0 build | web build; HLE BIOS; loads ROMs by URL; precaution | 2026-12-04 | README
+closed | boytacean.pages.dev | Apache-2.0 build | web builds; HLE BIOS; precaution | 2026-12-04 | README
+walled | koute/pinky | Apache-2.0; held walled | NES; from public docs by README | 2026-12-04 | README
+closed | koute.github.io/pinky-web | not stated | Pinky web build; unopened; precaution | 2026-12-04 | README
+walled | rustzx/rustzx | MIT; held walled | ZX Spectrum; no_std core; embedded-roms feature | 2026-12-04 | README
+other | nnethercote.github.io | MIT OR Apache-2.0 for perf-book | rustc developer's book and blog | 2026-12-04 | README
+other | nnethercote/perf-book | MIT OR Apache-2.0 | Rust Performance Book source; README read | 2026-12-04 | README
+other | kyren.github.io | none found | personal blog; RustConf 2018 talk notes; lead | 2026-12-04 | one post
+other | orlp/slotmap | Zlib by crates.io | arena crate with versioned keys; docs.rs only | 2026-12-04 | crates.io
+other | uazu/qcell | MIT/Apache-2.0 by crates.io | statically checked cells; docs.rs only | 2026-12-04 | crates.io
+other | bevyengine/bevy | MIT OR Apache-2.0 by crates.io | bevy_ecs crate; docs.rs only | 2026-12-04 | crates.io
+other | dtolnay/cargo-llvm-lines | MIT OR Apache-2.0 per crates.io | LLVM IR size tool | 2026-12-04 | crates.io
+other | static.crates.io | per crate | crates.io README host; readme API redirects here | 2026-12-04 | redirect
+other | kobzol/cargo-pgo | MIT per crates.io | PGO and BOLT cargo tool; README read | 2026-12-04 | crates.io
+other | serde-rs/serde | MIT OR Apache-2.0 per crates.io | serialisation crate; unopened | 2026-12-04 | crates.io
+other | dtolnay/syn | MIT OR Apache-2.0 per crates.io | proc-macro parser; unopened | 2026-12-04 | crates.io
+
 other | rust-lang/rust | Apache-2.0 by metadata | Rust compiler and std; not opened | 2026-12-02 | metadata
 walled | jabberwocky.ca | not stated | moa author's blog; prose only | 2026-12-02 | one post read
 

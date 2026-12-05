@@ -219,7 +219,7 @@ Topic studies.
 Done when all are done.
 Each depends on R1-92.
 
-- [ ] **R3-01** iOS: the execution model, and what is possible without dynamic recompilation.
+- [x] **R3-01** iOS: the execution model, and what is possible without dynamic recompilation.
       Depends on R2-01.
 - [ ] **R3-02** iOS: graphics, audio, files, controllers, and app lifecycle.
 - [ ] **R3-03** iOS: App Store policy and other distribution routes.
@@ -240,7 +240,7 @@ Each depends on R1-92.
 Topic studies.
 Done when all are done.
 
-- [ ] **R4-01** Rust architecture patterns for emulator cores.
+- [x] **R4-01** Rust architecture patterns for emulator cores.
       Depends on R1-62, R1-67, R2-03.
 - [ ] **R4-02** Rust with Swift.
       Depends on R3-02.
