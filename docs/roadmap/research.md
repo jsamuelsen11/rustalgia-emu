@@ -256,7 +256,7 @@ Done when all are done.
       Depends on R3-10.
 - [ ] **R4-08** Dynamic recompilation in Rust, and designs that avoid it.
       Depends on R2-01, R3-01.
-- [ ] **R4-09** Performance: profiling, benchmarking, and build tuning.
+- [x] **R4-09** Performance: profiling, benchmarking, and build tuning.
 - [x] **R4-10** Testing: test ROMs, instruction tests, frame comparison, fuzzing, coverage.
       Depends on R2-15.
 - [ ] **R4-11** Testing on devices, and the continuous integration matrix.

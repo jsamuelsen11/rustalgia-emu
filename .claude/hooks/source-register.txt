@@ -58,6 +58,30 @@ open | libretro/retroarch | GPL-3.0 | frontend only; cores vary | 2026-11-17 | C
 open | kelpsyberry/dust | GPL-3.0 | - | 2026-11-17 | licence file
 walled | gopher64/gopher64 | GPL-3.0 with adapted GPL-2.0 parts | unresolved mix | 2026-11-25 | README
 open | michelhe/rustboyadvance-ng | MIT | - | 2026-11-17 | licence file
+
+# Sources first cited by R4-09, the performance study (2026-12-04). rustboyadvance-ng's benchmark ROM folder is closed
+# whole: beside the closed BIOS image it holds a demo ROM whose licence is unchecked; none was opened.
+closed | michelhe/rustboyadvance-ng/master/core/benches/roms | mixed | BIOS, demo ROM | 2026-12-04 | listing
+other | rust-lang/rustc-perf | none in metadata | rustc benchmark suite; one doc read | 2026-12-04 | docs
+other | mstange/samply | MIT OR Apache-2.0 | sampling profiler; Firefox Profiler UI | 2026-12-04 | README
+other | firefox-devtools/profiler | MPL-2.0 | Firefox Profiler; docs-user guides | 2026-12-04 | LICENSE, guide
+other | wolfpld/tracy | BSD-3-Clause | profiler; manual only as release asset | 2026-12-04 | LICENSE
+other | nagisa/rust_tracy_client | MIT OR Apache-2.0; sys adds BSD-3 | Tracy Rust client | 2026-12-04 | README
+other | aclysma/profiling | MIT OR Apache-2.0 | facade over instrumented profilers | 2026-12-04 | README
+other | wumpf/wgpu-profiler | MIT OR Apache-2.0 | GPU timer scopes for wgpu | 2026-12-04 | README
+other | jemalloc/jemalloc | BSD-2-Clause style (COPYING) | allocator in tikv-jemalloc-sys | 2026-12-04 | COPYING
+other | bheisler.github.io/criterion.rs | MIT OR Apache-2.0 (crate) | Criterion.rs guide; FAQ | 2026-12-04 | page
+other | valgrind.org | none stated | Valgrind project site; platforms page | 2026-12-04 | page
+other | bencherdev/bencher | Apache-2.0 OR MIT; plus dirs other | benchmark service | 2026-12-04 | README
+other | bencher.dev | none stated | Bencher service site; pricing read | 2026-12-04 | page
+other | codspeed.io | none stated | CodSpeed service; docs and pricing read | 2026-12-04 | pages
+other | shnatsel/bounds-check-cookbook | MIT | Rust bounds-check recipes; README read | 2026-12-04 | licence, README
+other | superluminal.eu | commercial EULA | commercial CPU profiler; product pages | 2026-12-04 | Rust page
+open | learn.microsoft.com/en-us/windows-hardware/test | maker's terms | Performance Toolkit docs | 2026-12-04 | page
+open | devblogs.microsoft.com/pix | maker's terms | PIX docs and blog | 2026-12-04 | introduction page
+open | amd.com/en/developer/uprof | maker's terms | AMD uProf product page | 2026-12-04 | page
+open | developer.nvidia.com/nsight-graphics | maker's terms | Nsight Graphics product page | 2026-12-04 | page
+
 open | lukexor/tetanes | MIT OR Apache-2.0 | - | 2026-11-17 | README
 open | dbalsom/martypc | MIT | - | 2026-11-17 | licence file
 
