@@ -30,7 +30,7 @@ because run-ahead, netplay, and link play depend on exact stopping points; the o
   and what each model does to determinism, save states, and host threads.
   Left to other items: frame pacing and audio sync ([`R2-07`][ph2]), state formats, rewind,
   and run-ahead ([`R2-08`][ph2]), netplay protocols ([`R2-09`][ph2]), the core and frontend boundary
-  as a whole ([`R2-10`][ph2]), Rust architecture ([`R4-01`][ph4]), and bus benchmarks ([`R5-04`][ph5]).
+  as a whole ([`R2-10`][ph2]), Rust architecture ([`R4-01`][n401]), and bus benchmarks ([`R5-04`][ph5]).
 - Sources: builds on the approved notes by link and does not repeat them: the functional-area map [`R1-90`][r90-tech],
   the patterns of [`R1-91`][r91-grain] and [`R1-92`][r92], the primers [`R1-01`][r01-sched], [`R1-02`][r02-time],
   [`R1-03`][r03-threads], and [`R1-04`][r04-time], the family surveys cited where used,
@@ -552,7 +552,7 @@ and link play needs finer stops; 64 bits remove the wrap that 32-bit counters me
   (Rust mechanisms; Recommendation).
   Inside a core, processors that touch only a window catch up there, with forced sync at line or frame events,
   and processors that share the whole bus sync at every access (Two processors on a shared bus).
-  This feeds [`R4-01`][ph4], and a property test of pop order against a sorted list belongs in its testing plan.
+  This feeds [`R4-01`][n401], and a property test of pop order against a sorted list belongs in its testing plan.
 - The determinism rules fix what a state holds: no suspended chip at a return, events saved by kind,
   no float or process-wide timing state, no seeded map or transcendental float on any path into emulated state,
   and a sync test that reruns each frame from the start of the first core (Determinism, threads, and host time).
@@ -666,7 +666,6 @@ Repository files are pinned to the commit shown in their address.
 [nes-frame]: https://www.nesdev.org/wiki/APU_Frame_Counter
 [pandocs-audio]: https://gbdev.io/pandocs/Audio_details.html
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r01-68k]: R1-01-primer-8-and-16-bit.md#the-68000
 [r01-audio]: R1-01-primer-8-and-16-bit.md#what-audio-asks-of-an-emulator
@@ -726,3 +725,4 @@ Repository files are pinned to the commit shown in their address.
 [ub-gen]: https://doc.rust-lang.org/beta/unstable-book/language-features/gen-blocks.html
 [wasm-props]: https://github.com/WebAssembly/proposals
 [wasm-ss]: https://github.com/WebAssembly/stack-switching
+[n401]: R4-01-rust-core-architecture.md

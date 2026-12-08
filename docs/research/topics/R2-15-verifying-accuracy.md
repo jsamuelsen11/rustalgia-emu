@@ -37,7 +37,7 @@ and a compatibility list kept as dated observations once a core plays games; the
 - Covered: test suites and their oracles and verdict signals, test harnesses and what gates a merge,
   differential testing and fuzzing, input replays and console verification, the licences of content a replay can use,
   compatibility lists, and leads for measuring hardware.
-  Left to other items: the testing design ([`R4-10`][ph4]) and the CI matrix ([`R4-11`][ph4]),
+  Left to other items: the testing design ([`R4-10`][n410]) and the CI matrix ([`R4-11`][n411]),
   the replay and state formats (`R2-08` and `R2-13` on the [roadmap][ph2]), and every run of a suite or a core
   ([`R5-03`][ph5], [`R5-05`][ph5], [`R5-12`][ph5]).
 - Sources: the approved notes by link
@@ -519,17 +519,17 @@ and that lists alone age and cannot show hardware faults; the owner decides.
   link-port output, and frame and video-memory dumps,
   from [How a suite reports its verdict](#how-a-suite-reports-its-verdict), and audio dumps,
   from [Harnesses](#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge).
-  This feeds the core boundary (`R2-10` on the [roadmap][ph2]) and the testing design of [`R4-10`][ph4].
+  This feeds the core boundary (`R2-10` on the [roadmap][ph2]) and the testing design of [`R4-10`][n410].
 - **The suite manifest** follows the [Recommendation](#recommendation), under Rustalgia's licence,
   with one entry per suite or recording: source address, commit, and licence; oracle kind and console model;
   verdict signal; firmware need; expected result; expected failures with a reason; and a specified hash.
   No test binaries from closed mirrors go in the tree.
-  This feeds [`R4-10`][ph4].
+  This feeds [`R4-10`][n410].
 - **The CI matrix** makes the test jobs required checks, keeps references per host and back end where renderers differ,
   runs processor tests once per engine,
   and puts nightly-only fuzzing in a separate job
   ([Harnesses](#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge)).
-  This feeds [`R4-11`][ph4].
+  This feeds [`R4-11`][n411].
 - **The first CPU spike** runs SingleStepTests vectors with per-cycle bus checks,
   and a strict differential check once a second engine exists ([Processor test vectors](#processor-test-vectors)).
   This feeds [`R5-03`][ph5].
@@ -596,7 +596,6 @@ The approved notes were read on `main` at commit `77258ce`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r90-ver]: R1-90-functional-area-map.md#verification-firmware-per-game-data-and-tools
 [r91-tests]: R1-91-development-patterns.md#tests-rarely-gate-merges-and-oracles-are-often-other-emulators
@@ -698,3 +697,5 @@ The approved notes were read on `main` at commit `77258ce`.
 [gbint]: https://github.com/Staacks/gbinterceptor
 [r410-content]: R4-10-testing.md#test-content-licences-formats-and-what-may-be-vendored
 [r411-hosted]: R4-11-devices-and-ci.md#hosted-runners-what-exists-and-what-it-costs
+[n410]: R4-10-testing.md
+[n411]: R4-11-devices-and-ci.md

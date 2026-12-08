@@ -76,7 +76,11 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R3-12](R3-12-other-hosts.md) | Which other hosts to take on, and what the core must keep possible for them |
 | [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |
 | [R4-02](R4-02-rust-with-swift.md) | How Rust meets Swift: bindings, packaging, threads, and panics on Apple hosts |
+| [R4-03](R4-03-rust-with-kotlin.md) | How Rust meets Kotlin: JNI and UniFFI, packaging, threads, surfaces, and panics on Android |
 | [R4-04](R4-04-rust-with-c-and-cpp.md) | When to reuse a C or C++ library, and how to bind and govern one |
+| [R4-05](R4-05-graphics-libraries.md) | Which graphics library each host uses, its minimum features, and the escape hatches |
+| [R4-06](R4-06-audio-windowing-input.md) | Which audio, window, and input libraries each host uses, with fallbacks |
+| [R4-07](R4-07-ui-toolkits.md) | Which interface toolkit draws the shell, debugger, and overlay, and how phones show settings |
 | [R4-08](R4-08-recompilation-in-rust.md) | Whether and how to recompile in Rust, and the interpreters that avoid it |
 | [R4-09](R4-09-performance.md) | How to profile, benchmark, and tune builds, and the speed budget per system class |
 | [R4-10](R4-10-testing.md) | How to test cores with test ROMs, instruction vectors, frame goldens, and fuzzing |

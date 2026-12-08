@@ -37,7 +37,7 @@ And a self-hosted device on a public repository is safe only on triggers that ne
   the shape of the matrix (targets, triggers, caches, flaky hosts), workflow security, signing keys in CI,
   and release provenance.
   Left to other items: the test content and harnesses ([`R4-10`][r410-gate]), workspace layout
-  and release engineering ([`R4-12`][ph4]), the supply chain
+  and release engineering ([`R4-12`][n412]), the supply chain
   and minimum Rust version ([`R4-13`][ph4]), benchmarks ([`R4-09`][r409-rec]), and every measured build time
   and cost ([`R5-10`][ph5]).
 - Sources: builds on the approved notes by link and does not repeat them: [`R1-91`][r91-tests], [`R2-15`][r215-harn],
@@ -574,7 +574,7 @@ release files get attestations and SBOMs in immutable releases.
   The fork approval setting moves to all external contributors,
   and zizmor runs its online audits or the workflow lockfile is adopted
   ([Workflow security](#workflow-security)); this also feeds [`R4-13`][ph4].
-- **[`R4-12`][ph4], release engineering:** the `release` environment, attestations, SBOMs, immutable releases,
+- **[`R4-12`][n412], release engineering:** the `release` environment, attestations, SBOMs, immutable releases,
   release jobs without pull-request caches, and reproducible Android builds with build-tools 34's apksigner
   ([Signing keys](#signing-keys-and-release-provenance)).
 - **[`R5-05`][ph5], the headless runner:** built as a plain native test executable and as an in-app scenario mode,
@@ -746,3 +746,4 @@ The approved notes were read on this branch at commit `fe34814`, and `R4-09` and
 [wgpu-ci]: https://github.com/gfx-rs/wgpu/blob/b5241ea0af632ece4fa0e2ff162509d30f211334/.github/workflows/ci.yml
 [r410-gate]: R4-10-testing.md#what-gates-a-merge
 [r409-rec]: R4-09-performance.md#recommendation
+[n412]: R4-12-workspace-and-releases.md

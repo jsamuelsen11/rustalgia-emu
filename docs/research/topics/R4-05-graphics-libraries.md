@@ -366,7 +366,7 @@ Since wgpu-hal 31 requires windows 0.62 and the current release is 0.101,
 using the crate beside wgpu means two versions or waiting
 (inference from the two records).
 femtovg draws 2D vectors on GL, GLES, and wgpu ([femtovg][femtovg]),
-a user-interface renderer for [`R4-07`][ph4] rather than an emulator back end, as is miniquad (inference).
+a user-interface renderer for [`R4-07`][n407] rather than an emulator back end, as is miniquad (inference).
 
 SDL 3's GPU API, on Vulkan, Direct3D 12, Metal, and WebGPU with no GLES, has no dual-source blend factor
 ([blend factors][sdl-blend]; observed)
@@ -802,3 +802,4 @@ https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438
   https://git.eden-emu.dev/eden-emu/eden/src/commit/8caacfe80d70fb09f155f8d547b421666f564520/src/common/settings_enums.h
 [eden-hs]:
   https://git.eden-emu.dev/eden-emu/eden/src/commit/8caacfe80d70fb09f155f8d547b421666f564520/src/video_core/host_shaders
+[n407]: R4-07-ui-toolkits.md

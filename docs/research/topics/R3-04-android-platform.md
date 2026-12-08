@@ -140,7 +140,7 @@ Neither Rust's aarch64 target file nor its shared Android base file sets a page-
 ([target file][rust-aarch64]; [base file][rust-android-base], lines 1 to 13; observed),
 so a Rust library's alignment comes from the NDK linker (inference). rustboyadvance-ng pins NDK 27.1 with no page-size
 option ([build.gradle][rbng-gradle], lines 1 to 11 and 43 to 50; observed), so its library is most likely 4 KiB aligned
-(inference; not built).
+(inference; not built; confirmed by its plugin version in [`R4-03`][p403-build]).
 For an emulator, protection changes on a code cache and fast-memory mirrors work in whole pages,
 so the unit that can flip is 16 KiB on such devices (inference).
 
@@ -346,7 +346,9 @@ by [crates.io][cr-cpal]) uses AAudio as its only Android backend, from API 26,
 and panics unless the host sets the Java VM and activity context first, outside cargo-apk
 ([cpal README][cpal-readme], lines 17 to 24, 45, and 77 to 85).
 Its backend asks for the low-latency mode only with its optional real-time feature, sets no sharing mode,
-and grows the buffer by bursts on underrun ([aaudio.rs][cpal-aaudio], lines 276 to 297 and 450 to 519; observed).
+and grows the buffer by bursts on underrun
+([aaudio.rs][cpal-aaudio], lines 276 to 297 and 450 to 519; observed);
+an open issue reports that with ndk 0.9.0 it never grows and can shrink ([`R4-06`][p406-cpal]).
 It projects each callback's device time from AAudio's timestamp and falls back to the current time
 ([convert.rs][cpal-convert], lines 16 to 38; observed),
 which answers how, though not how accurately, for [`R2-06`][r206-open]'s open question;
@@ -376,7 +378,7 @@ Google tells games to treat both forms alike
 the CDD fixes the D-pad as a hat reported through motion events ([CDD 17][cdd17], 7.2.6.1).
 The AGDK Game Controller library adds device layout, battery, lights, motion, and vibration,
 polled once a frame with a JNI environment on the calling thread
-([Game Controller][gc-lib]; [its use][gc-use]); its licence was not read, and that it is Apache-2.0 is from memory.
+([Game Controller][gc-lib]; [its use][gc-use]); its licence is Apache-2.0 ([`R4-06`][p406-phones]).
 
 ### Thermals and performance hints
 
@@ -468,7 +470,7 @@ Four choices remain, each with two or three options.
 - **What:** a Kotlin app with its library and settings screens in Android's toolkit,
   hosting a surface view for the game, with the Rust core on its own thread behind a narrow JNI layer;
   the in-game menu and touch controls are drawn by the renderer, as [`R3-10`][r310-rec] recommends.
-- **Costs:** hand-written glue on both sides and a binding to choose ([`R4-03`][ph4]);
+- **Costs:** hand-written glue on both sides and a binding to choose ([`R4-03`][n403]);
   class caching and a queue for calls back into Kotlin ([JNI tips][jni-tips]); input forwarded by Kotlin.
 - **Gains:** the whole Android toolkit for the parts users see most; no dependency on android-activity's release rules;
   the Compose screens of [`R3-10`][r310-rec], the thin native shell of [`R3-09`][r309-rec],
@@ -518,7 +520,7 @@ Four choices remain, each with two or three options.
   a panic unless the VM and context are set; the 8.0 behaviour unchecked
   ([cpal README][cpal-readme]; [aaudio.rs][cpal-aaudio]);
   the AAudio disconnect bugs on 9 to 11 to handle without Oboe's workarounds ([Oboe audio history][oboe-hist]).
-- **Gains:** one audio interface on every host, which [`R3-09`][r309] leaves to [`R4-06`][ph4] to weigh;
+- **Gains:** one audio interface on every host, which [`R3-09`][r309] leaves to [`R4-06`][n406] to weigh;
   timestamps already projected to device time ([convert.rs][cpal-convert]); a Rust-only build.
 - **Used by:** TetaNES and one other Rust emulator on the desktop ([`R1-67`][r67-cmp]); no Android use is recorded
   (searched the notes for "cpal").
@@ -575,10 +577,10 @@ What the core must allow, under every option:
 
 ## Implications for Rustalgia
 
-- **The Kotlin binding ([`R4-03`][ph4])** binds a surface, a frame-driven core thread, input forwarding,
+- **The Kotlin binding ([`R4-03`][n403])** binds a surface, a frame-driven core thread, input forwarding,
   descriptor hand-off, and a queue for calls into Kotlin with classes cached at load,
   per [Activity B](#activity-b-a-full-kotlin-interface-over-a-native-view) and the JNI findings.
-- **Audio and input libraries ([`R4-06`][ph4]), inside [`R3-09`][r309-rec]'s split:** the Kotlin shell keeps the
+- **Audio and input libraries ([`R4-06`][n406]), inside [`R3-09`][r309-rec]'s split:** the Kotlin shell keeps the
   document framework, backup rules, focus, ADPF, and Game Mode, since no Rust crate read covers them (inference); R4-06
   tests cpal's real-time mode and timestamps against AAudio, and the frontend gains reopen-on-disconnect, hat-and-key
   D-pad merging, and historical samples ([The audio stack](#the-audio-stack-its-paths-and-device-latency);
@@ -604,7 +606,7 @@ What the core must allow, under every option:
   The policy is a set of configuration files in AOSP's repository on `android.googlesource.com`,
   which is not in the register; [ADR 0006][adr6] keeps an unregistered repository walled, prose only, and its README,
   read through the prose filter, states no licence to evaluate it by.
-  Reading the policy once the line proposed with this note is inserted answers it, for [`R4-08`][ph4].
+  Reading the policy once the line proposed with this note is inserted answers it, for [`R4-08`][n408].
 - How accurate are cpal's AAudio timestamps,
   and does a hint session or sustained mode hold an emulator's frame rate over 30 minutes on low, mid, and high devices?
   Only runs can say; [`R5-01`][ph5] and phase 5 device tests.
@@ -798,3 +800,9 @@ The approved notes were read on the branch of this change.
 [aether-faq]: https://web.archive.org/web/20230104191410/https://www.aethersx2.com/faq.html
 [r408-cl]: R4-08-recompilation-in-rust.md#cranelift-what-it-gives-an-emulator
 [r412-android]: R4-12-workspace-and-releases.md#android-builds-gradle-the-ndk-and-symbols
+[n403]: R4-03-rust-with-kotlin.md
+[n406]: R4-06-audio-windowing-input.md
+[n408]: R4-08-recompilation-in-rust.md
+[p403-build]: R4-03-rust-with-kotlin.md#building-the-rust-library-cargo-ndk-and-mozillas-plugin
+[p406-cpal]: R4-06-audio-windowing-input.md#audio-cpal-018
+[p406-phones]: R4-06-audio-windowing-input.md#input-on-the-phones-windows-linux-and-steam

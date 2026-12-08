@@ -33,7 +33,7 @@ The owner decides.
   as far as they show what grain a renderer needs; renderer designs, enhancements, the path from frame to screen,
   and the speed of software rendering in Rust.
   Left to other items: 3D hardware and GPU rendering ([`R2-05`][ph2]), frame pacing ([`R2-07`][ph2]),
-  the core contract as a whole ([`R2-10`][ph2]), and graphics libraries per host ([`R4-05`][ph4]).
+  the core contract as a whole ([`R2-10`][ph2]), and graphics libraries per host ([`R4-05`][n405]).
 - Sources, read on 2026-12-02: the approved notes by link, not repeated
   (the primers [`R1-01`][r1-01-video] and [`R1-02`][r1-02-video],
   the emulator studies [`R1-30`][s30-video] to [`R1-67`][s67], and the syntheses [`R1-90`][r1-90-tech],
@@ -501,21 +501,21 @@ For the boundary, the core emits console-native values with per-frame metadata, 
   so the 2D renderer has to accept a 3D line as an input (inference).
   A frame-wide enhancement such as HD Mode 7 takes its per-line inputs from the dot model's latched state
   (inference: no studied emulator does both).
-- **Graphics libraries** ([`R4-05`][ph4]): [wgpu][wgpu] covers the native hosts and browsers on WebGPU and WebGL2,
+- **Graphics libraries** ([`R4-05`][n405]): [wgpu][wgpu] covers the native hosts and browsers on WebGPU and WebGL2,
   and [librashader][libra] runs a restricted subset in browsers through WebGPU with presets precompiled;
   slang presets that target GLES2 have few render-target formats
   ([slang specification][slang], L500-L511),
   and [jgenesis's changelog][jg-log] records a maximum texture size and AMD Vulkan colour on Windows.
   No third-party preset or filter of unknown licence ships,
   and any NTSC filter is written from the signal description in open references.
-- **Tests and states** ([`R2-08`][ph2], [`R2-15`][ph2], [`R4-10`][ph4]):
+- **Tests and states** ([`R2-08`][ph2], [`R2-15`][ph2], [`R4-10`][n410]):
   enhancement switches go in state and movie headers; per-game rules are data that may only raise accuracy,
   as [`R1-50`][s50-games] recommends.
   The image-diff method of [Mealybug Tearoom][mealy] and [dmg-acid2][acid2]
   and a fast-path comparison test become CI fixtures, with test images fetched only from open-tier sources;
   the effects named in the [SNESdev][sd-tricky] and [NESdev][nesdev-tricky] game lists become cases
   for open test programs, and the lists a checklist; no game is a fixture.
-- **Speed work** ([`R4-09`][ph4], [`R4-13`][ph4]): start scalar,
+- **Speed work** ([`R4-09`][n409], [`R4-13`][ph4]): start scalar,
   measure with a frame harness like TetaNES's on x86 and an ARM board before adding SIMD,
   and prefer stable portable wrappers dispatched once over per-ISA unsafe intrinsics;
   a WebAssembly build comes in two variants, with and without SIMD and threads.
@@ -525,7 +525,7 @@ For the boundary, the core emits console-native values with per-frame metadata, 
 - How fast is a dot-grain SNES or Genesis renderer in Rust on a phone and in a browser?
   No figure was found in the five Rust emulators read
   (see "Speed of software rendering in Rust");
-  a benchmark under [`R4-09`][ph4] and the spikes of [phase 5][ph5] would measure it.
+  a benchmark under [`R4-09`][n409] and the spikes of [phase 5][ph5] would measure it.
 - What does SIMD gain for 2D composition on ARM and in WebAssembly?
   No figure was found in the five Rust emulators read; the same benchmark would answer it.
 - StarTropics' sprite corruption when rendering is turned off
@@ -691,3 +691,6 @@ Repository documents: [ADR 0006][adr6]; the [register][register]; the notes link
 [wbr]: https://github.com/RReverser/wasm-bindgen-rayon
 [wgpu]: https://github.com/gfx-rs/wgpu
 [wide]: https://docs.rs/wide/latest/wide/
+[n405]: R4-05-graphics-libraries.md
+[n409]: R4-09-performance.md
+[n410]: R4-10-testing.md

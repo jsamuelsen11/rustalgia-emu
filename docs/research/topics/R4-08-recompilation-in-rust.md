@@ -37,7 +37,7 @@ that one compiler release cut by about 30 % in a published case, and dispatch sp
   WebAssembly and ahead-of-time routes, and the order in which systems need a recompiler.
   Left to other items: the core architecture ([`R4-01`][r401-rec]),
   the policy on unsafe code and the minimum Rust version ([`R4-13`][ph4]), profiling ([`R4-09`][r409]), testing
-  ([`R4-10`][r410]), the CI matrix ([`R4-11`][ph4]), every measurement ([`R5-07`][ph5]), and the system order
+  ([`R4-10`][r410]), the CI matrix ([`R4-11`][n411]), every measurement ([`R5-07`][ph5]), and the system order
   ([`R6-01`][ph6]).
 - Sources: the approved notes by link, not repeated, [`R2-01`][r201-rec] above all, with [`R3-01`][r301-rec],
   [`R4-01`][r401-impl], [`R3-04`][r304-exec], [`R3-08`][r308-arm], and the emulator studies,
@@ -576,7 +576,7 @@ The owner decides; an ADR on the execution engine records it, with the seam and 
   run speed, and energy; and dispatch forms on stable Rust ([Interpreters](#interpreters-that-need-no-code-generation)).
   Its toy is best built on a guest already in scope, such as the PS1's MIPS processor,
   whose iPhone speed `R3-01` also asks for (inference).
-- **[`R4-10`][r410], [`R4-11`][ph4], and [`R4-09`][r409]** take the checks:
+- **[`R4-10`][r410], [`R4-11`][n411], and [`R4-09`][r409]** take the checks:
   a lockstep test per block against the interpreter and a fuzzer of generated instruction sequences,
   strict from the first day with a written list of allowed divergences;
   the W^X-strict mode on Linux and Windows runners; a Windows Arm job;
@@ -795,3 +795,4 @@ and other versions are given here or at the point of use.
 [jitdump]: https://github.com/torvalds/linux/blob/28a23309c8e40d651faf4cc3cc9b71458a11b987/tools/perf/Documentation/jitdump-specification.txt
 [r409]: R4-09-performance.md#recommendation
 [r410]: R4-10-testing.md#recommendation
+[n411]: R4-11-devices-and-ci.md

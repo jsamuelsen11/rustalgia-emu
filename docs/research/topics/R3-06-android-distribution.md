@@ -39,8 +39,8 @@ a trade mark complaint, or short suspensions reversed, so listing hygiene matter
   Samsung's store and Google's Registered App Stores; handheld makers;
   the EU Digital Markets Act as it bears on installing apps; the GPL's duties on each route.
   Left to other items: native code, storage, audio, and thermals ([`R3-04`][r304]); graphics drivers ([`R3-05`][r305]);
-  the iOS stores ([`R3-03`][r303]); privacy and localisation ([`R3-11`][ph3]); Rust with Kotlin ([`R4-03`][ph4]);
-  dependency licences ([`R4-04`][ph4]); device testing and CI ([`R4-11`][ph4]); release engineering ([`R4-12`][ph4]);
+  the iOS stores ([`R3-03`][r303]); privacy and localisation ([`R3-11`][ph3]); Rust with Kotlin ([`R4-03`][n403]);
+  dependency licences ([`R4-04`][n404]); device testing and CI ([`R4-11`][n411]); release engineering ([`R4-12`][n412]);
   every build and measurement (phase 5, [roadmap][ph5]).
 - Versions and date: every source was read on 2026-12-04.
   Play's policies as served under the [Policy Center][play-center]'s banner of 29 October 2026 and
@@ -590,7 +590,7 @@ and F-Droid-signed copies of every studied emulator cannot update across routes.
 - **What the licence permission must cover:** the [`LICENSE-EXCEPTIONS`][lic-ex] text already covers Play's agreement,
   re-signing by Google or F-Droid as the conveyor's agent, and devices that enforce verification,
   since it reaches the terms of a service "or of the devices it serves" (inference).
-  It must also be held by every GPL dependency in the store build, which [`R4-04`][ph4] checks.
+  It must also be held by every GPL dependency in the store build, which [`R4-04`][n404] checks.
   It need not cover closed Google libraries if none is linked, and it is not read to cover automatic protection,
   which is the conveyor's own choice and not a store's term (inference).
   No change to the text is needed for Android.
@@ -604,10 +604,10 @@ and F-Droid-signed copies of every studied emulator cannot update across routes.
   the licence, the `LICENSE-EXCEPTIONS` text, and a link to that commit's source,
   with the same offer in the Play description ([Signing keys and the GPL](#signing-keys-and-the-gpl)).
   No change to the permission is needed for Android.
-- **Release engineering ([`R4-12`][ph4])** gets a reproducible build with pinned Rust and NDK toolchains
+- **Release engineering ([`R4-12`][n412])** gets a reproducible build with pinned Rust and NDK toolchains
   and trimmed paths, signed APKs on tagged releases, code transparency files, a debug application ID suffix,
   version codes that never collide across routes, and save and settings export so a user can move to another route.
-- **Device testing and CI ([`R4-11`][ph4])** gain 16 KiB page images, the current target API, arm64 and x86_64, and,
+- **Device testing and CI ([`R4-11`][n411])** gain 16 KiB page images, the current target API, arm64 and x86_64, and,
   for a personal Play account, a closed test with 12 testers for 14 days before the first production release.
 - **Native code and the core ([`R3-04`][r304-native]; [`R2-02`][r202-page])** treat the host page size
   as a run-time value in every memory mapping and JIT buffer,
@@ -685,7 +685,6 @@ Notes of this repository were read on `main` at `35bd77d`.
 [lic-ex]: ../../../LICENSE-EXCEPTIONS
 [license]: ../../../LICENSE
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r003-android]: R0-03-licence-strategy.md#android
 [r003-table]: R0-03-licence-strategy.md#what-gpl-emulators-do-on-the-stores
@@ -801,3 +800,7 @@ Notes of this repository were read on `main` at `35bd77d`.
 [dol-strings]: https://github.com/dolphin-emu/dolphin/blob/ab643b93f698f8d5b26b491db6e408d83edf33b1/Source/Android/app/src/main/res/values/strings.xml
 [pp-build]: https://github.com/hrydgard/ppsspp/blob/35d5a3a11c52718c4b4fb2cac91f64f799b56412/android/build.gradle.kts
 [r411-sign]: R4-11-devices-and-ci.md#signing-keys-and-release-provenance
+[n403]: R4-03-rust-with-kotlin.md
+[n404]: R4-04-rust-with-c-and-cpp.md
+[n411]: R4-11-devices-and-ci.md
+[n412]: R4-12-workspace-and-releases.md

@@ -265,7 +265,7 @@ has to pass through one recorded, fixed-size packet, or replay and netplay break
 - gilrs gives one layout over the platform APIs, stable IDs for reconnected pads, and force feedback;
   its table shows input and hotplug on Linux, Windows, macOS, and the web, and no Android support;
   on Windows it uses Windows.Gaming.Input, which needs a focused window ([gilrs documentation][gilrs]).
-  It lists no gyroscope or touchpad (inference from the page).
+  It lists no gyroscope or touchpad (inference from the page; confirmed in [`R4-06`][p406-gilrs]).
   TetaNES depends on gilrs 0.11 ([TetaNES `Cargo.toml`][tn-cargo],
   L54); jgenesis moved from SDL 2 to SDL 3 ([`R1-62`][r62]).
 - Apple's framework covers PlayStation, Xbox, and other pads, keyboards, and mice through profiles that hide the layout
@@ -537,7 +537,7 @@ it keeps option 1's benefit by giving each device a fixed-size recorded packet.
 For host input, option 4 on iOS and Android,
 where the shells are native and the platform queues keep sub-frame presses (inference),
 and option 3 on desktops for its sensors, pressure path, and mapping database,
-all behind one frontend layer of Rustalgia's own; [`R3-09`][ph3] and [`R4-06`][ph4] confirm the library.
+all behind one frontend layer of Rustalgia's own; [`R3-09`][ph3] and [`R4-06`][n406] confirm the library.
 Option 5 for touch, with import of Delta skins considered later from public documentation,
 as [`R1-65`][r65-imp] recommends; the owner decides.
 
@@ -555,12 +555,12 @@ as [`R1-65`][r65-imp] recommends; the owner decides.
   This feeds [`R2-10`][ph2] and the movie format of [`R2-08`][ph2].
 - **Devices clocked by emulated time** that report their next event to the scheduler, with exact idle values
   ([What a device presents](#what-a-device-presents-to-the-game-and-when)); re-plugging the same device is a no-op.
-  This feeds [`R2-10`][ph2] and [`R4-01`][ph4].
+  This feeds [`R2-10`][ph2] and [`R4-01`][n401].
 - **The host input layer** ([Recommendation](#recommendation)): timestamped events drained when the core reads,
   device identity by GUID, name, and path, persisted player reservations, rest values at connect,
   turbo and hotkeys in the frontend counted in emulated frames, and a raw path for pressure and gyroscope.
   On iOS it reads the unmapped view and shows the system's labels.
-  This feeds [`R3-02`][ph3] and [`R4-06`][ph4].
+  This feeds [`R3-02`][ph3] and [`R4-06`][n406].
 - **Touch layouts** ([option 5](#5-a-declarative-touch-layout-format-of-rustalgias-own)): a format and validator,
   platform haptic constants with a global switch, and controls with screen-reader labels and minimum target sizes.
   This feeds [`R3-02`][ph3] and [`R3-11`][ph3].
@@ -634,7 +634,6 @@ The approved notes were read at `main` commit `77258ce`.
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r90-areas]: R1-90-functional-area-map.md#the-functional-areas
 [r92-stage]: R1-92-feature-baseline.md#implications-for-rustalgia
@@ -760,3 +759,6 @@ The approved notes were read at `main` commit `77258ce`.
 [w3c-gp]: https://www.w3.org/TR/2026/WD-gamepad-20261119/
 [wcag]: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 [r302-fix]: R3-02-ios-platform.md#corrections-to-approved-notes
+[n401]: R4-01-rust-core-architecture.md
+[n406]: R4-06-audio-windowing-input.md
+[p406-gilrs]: R4-06-audio-windowing-input.md#input-gilrs-sdl-3-and-the-mapping-file

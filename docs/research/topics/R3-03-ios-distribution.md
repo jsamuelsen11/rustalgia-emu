@@ -40,7 +40,7 @@ with a sideloaded JIT variant optional and later, as [`R3-01`][r301] recommends;
   age ratings, review, and removal.
   Left to others: execution without JIT ([`R3-01`][r301]); graphics, files,
   and lifecycle ([`R3-02`][ph3]); Android ([`R3-06`][ph3]); privacy
-  as a feature ([`R3-11`][ph3]); dependency licences ([`R4-04`][ph4]); which systems ship ([`R6-01`][ph6]).
+  as a feature ([`R3-11`][ph3]); dependency licences ([`R4-04`][n404]); which systems ship ([`R6-01`][ph6]).
 - Versions, read on 2026-12-04: App Review Guidelines of 16 October 2026;
   Developer Program License Agreement (DPLA) of 29 October 2026; Apple Media Services Terms of 14 September 2026;
   Apple's EU terms from 1 October 2026; Japan's changes with iOS 26.2 and Brazil's with iOS 26.5; iOS 27.2 announced,
@@ -564,7 +564,7 @@ and export answers listed under Implications.
 - The core contract's capability table ([`R2-10`][r210-rec]) gains a channel field:
   each core declares whether it needs JIT, and a build leaves out what its channel cannot carry,
   decided at build time as [Provenance][r66-impl] recommends and [`R3-01`][r301] plans.
-  This feeds [`R4-08`][ph4].
+  This feeds [`R4-08`][n408].
 - Set-up for the owner to decide, from the account and privacy findings: one paid individual membership,
   movable to an organisation later; a non-trader declaration while the app is free and sells nothing; a privacy policy,
   a "Data Not Collected" label, and a privacy manifest if a covered interface is used; honest age-rating answers;
@@ -572,7 +572,7 @@ and export answers listed under Implications.
 - R0-03's follow-ups become release requirements: an About screen with the legal notices, the licence text,
   and a notice file, and a source archive of the exact commit beside each store build ([`R0-03`][r03-impl]); and,
   from its [Open questions][r03-open], a trade-mark search before any listing.
-  This note adds a licence report of every core in the package and its holders' permissions ([`R4-04`][ph4]),
+  This note adds a licence report of every core in the package and its holders' permissions ([`R4-04`][n404]),
   and the owner's choice on a sentence in [`LICENSE-EXCEPTIONS`][lic-ex]
   that it does not require disclosing Apple's signing keys or methods (DPLA 5.1), as KDE names it.
 - [`R6-01`][ph6] weighs each system by channel: a system that needs JIT reaches iOS only by sideloading,
@@ -643,7 +643,6 @@ The approved notes and repository files were read at commit `2925a48` of `main`.
 [lic]: ../../../LICENSE
 [lic-ex]: ../../../LICENSE-EXCEPTIONS
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r02-take]: R0-02-legal-baseline.md#takedown-and-enforcement-history
@@ -747,3 +746,5 @@ The approved notes and repository files were read at commit `2925a48` of `main`.
 [mr-2024]: https://www.macrumors.com/2024/04/17/what-to-know-about-iphone-app-store-emulators/
 [mr-utm]: https://www.macrumors.com/2024/07/15/apple-approves-first-retro-pc-emulator-ios/
 [mr-dma]: https://www.macrumors.com/2025/04/23/apple-breach-digital-markets-act-eu/
+[n404]: R4-04-rust-with-c-and-cpp.md
+[n408]: R4-08-recompilation-in-rust.md

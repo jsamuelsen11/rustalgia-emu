@@ -24,7 +24,7 @@ A drawn interface rebuilds what the platform gives a native one, focus, screen r
 and right-to-left layout, and no Rust toolkit read wires AccessKit's Android adapter or offers controller navigation;
 and toolkits age, while the projects whose interfaces lasted kept the logic out of the toolkit
 (inference from the studies).
-The owner decides, and [`R4-07`][ph4] picks the toolkits.
+The owner decides, and [`R4-07`][n407] picks the toolkits.
 
 ## Scope
 
@@ -33,8 +33,8 @@ The owner decides, and [`R4-07`][ph4] picks the toolkits.
 - Covered: the interface surfaces of an emulator, the platform makers' interface rules and review criteria for phones,
   televisions, desktops, and handheld PCs, the Rust toolkits that could draw a shared interface,
   and web-view frameworks.
-  Left to other items: the choice of a specific toolkit ([`R4-07`][ph4]), accessibility, localisation,
-  and privacy in depth ([`R3-11`][ph3]), the Swift and Kotlin bindings ([`R4-02`, `R4-03`][ph4]), store policy
+  Left to other items: the choice of a specific toolkit ([`R4-07`][n407]), accessibility, localisation,
+  and privacy in depth ([`R3-11`][ph3]), the Swift and Kotlin bindings ([`R4-02`][n402], [`R4-03`][n403]), store policy
   ([`R3-03`, `R3-06`][ph3]),
   other hosts such as macOS, the web, and televisions ([`R3-12`][ph3]), and every measurement ([`R5-01`, `R5-09`][ph5]).
 - Sources and versions, all read on 2026-12-04: the approved notes by link, without repeating them,
@@ -319,7 +319,8 @@ Freya 0.5.4 (MIT, Skia) names Android and the web in a platforms chapter ([Freya
 ([crates.io][crates]; counted).
 iced calls itself "experimental software", and Xilem "an experimental high-level architecture";
 gpui warns of frequent breaking changes and follows the Zed editor;
-Makepad's newest crates.io release is of 2025-05-13 while its README says its main branch is squashed weekly,
+Makepad's newest crates.io release is of 2025-05-13 while its README says its main branch is squashed weekly
+([`R4-07`][p407-churn] corrects the branch),
 so the crates trail the repository by over 18 months
 (calculated from the release date and the read date; its commit list was not read, research log).
 Slint alone promises a stable 1.x API, and a company, SixtyFPS GmbH, stands behind it
@@ -361,7 +362,7 @@ for each UI element" ([AccessKit README][accesskit]).
 Its adapters do not yet support rich text.
 From the crates.io dependency tables (observed): egui 0.38.0, Slint 1.19.1, Masonry 0.5.0,
 and Freya 0.5.4 depend on AccessKit, and Dioxus's native renderer optionally; iced 0.14.0, Makepad, and gpui do not;
-none enables AccessKit's Android adapter.
+none enables AccessKit's Android adapter; accesskit_winit now offers it and the iOS one ([`R4-07`][p407-a11y]).
 So an Android build of any of them has no TalkBack path from AccessKit
 unless the app enables it (inference). egui has depended on AccessKit always since 0.34.0
 ([egui CHANGELOG][egui-log], line 547; [egui accessibility guide][egui-a11y]).
@@ -528,7 +529,7 @@ and safe areas on phones.
 
 ## Implications for Rustalgia
 
-- **[`R4-07`][ph4]** chooses the desktop and overlay toolkits on these grounds: AccessKit wired on every target,
+- **[`R4-07`][n407]** chooses the desktop and overlay toolkits on these grounds: AccessKit wired on every target,
   Android included ([accessibility](#accessibility-text-and-controller-navigation-in-drawn-interfaces));
   a licence that keeps [ADR 0002][adr2] and [ADR 0003][adr3] whole,
   which rules out Slint's GPL-only route for store builds unless SixtyFPS grants a store permission,
@@ -542,7 +543,7 @@ and safe areas on phones.
   the native shells inherit the rest ([HIG accessibility][hig-a11y]; [per-app languages][and-lang]).
 - **[`R5-09`][ph5]** tests two Rust toolkits on phones for screen readers, input methods, safe areas,
   and controller focus, which decides whether option 1 can replace the native phone shells.
-- **[`R4-02`][ph4] and [`R4-03`][ph4]** expose the interface model, not only the core, to Swift and Kotlin:
+- **[`R4-02`][n402] and [`R4-03`][n403]** expose the interface model, not only the core, to Swift and Kotlin:
   library queries, settings declarations, actions, and events,
   in the same few-coarse-calls style that [`R2-10`][r210-impl] sets for the core.
 - **The ADR on the core boundary** fixes settings as typed declarations a core publishes and any shell renders,
@@ -604,7 +605,6 @@ Apple's guideline pages were read as their JSON data on the same host.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r002-design]: R0-02-legal-baseline.md#design-rights-stores-and-project-names
 [r003-deps]: R0-03-licence-strategy.md#dependency-licences
@@ -712,3 +712,8 @@ Apple's guideline pages were read as their JSON data on the same host.
 [freya-docs]: https://docs.rs/freya/0.5.4/freya/
 [gpui]: https://crates.io/crates/gpui/0.2.2
 [crates]: https://crates.io/
+[n402]: R4-02-rust-with-swift.md
+[n403]: R4-03-rust-with-kotlin.md
+[n407]: R4-07-ui-toolkits.md
+[p407-churn]: R4-07-ui-toolkits.md#churn-maintainers-and-the-layers-underneath
+[p407-a11y]: R4-07-ui-toolkits.md#accessibility-and-text-in-drawn-toolkits

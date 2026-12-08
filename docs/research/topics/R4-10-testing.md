@@ -35,8 +35,8 @@ so Rustalgia's merge gate is a branch rule set from the first core.
 - Covered: test content and its licences, formats, and storage; Rust test harnesses and runners;
   frame and audio comparison; differential and trace tests in a harness; fuzzing and property testing; line coverage,
   mutation testing, Miri, and sanitisers; and what gates a merge.
-  Left to other items: the device and CI matrix ([`R4-11`][ph4]), the policy on unsafe code ([`R4-13`][ph4]),
-  benchmarks ([`R4-09`][ph4]), every run and measurement
+  Left to other items: the device and CI matrix ([`R4-11`][n411]), the policy on unsafe code ([`R4-13`][ph4]),
+  benchmarks ([`R4-09`][n409]), every run and measurement
   ([`R5-03`, `R5-05`, `R5-11`][ph5]), and the quality targets ([`R6-02`][ph6]).
   Researched on 2026-12-04; platform facts rest on GitHub's documentation and the Rust documentation
   (stable books, and the nightly Unstable Book) as served that day, none of which shows a version.
@@ -572,7 +572,7 @@ the vector sets cannot live in the tree, and fuzz harnesses that CI does not run
 
 ## Implications for Rustalgia
 
-- **[`R4-11`][ph4]** takes the gate in the jobs below: an aggregating required check, nextest's per-test kill,
+- **[`R4-11`][n411]** takes the gate in the jobs below: an aggregating required check, nextest's per-test kill,
   a nightly Linux job for fuzzing and sanitisers,
   a Miri job with pinned target features and a big-endian run of byte-order helpers,
   the GPU driver installs wgpu uses on CPU-only runners for frame tests
@@ -797,3 +797,5 @@ The approved notes were read on `main` at commit `94a849c`.
 [mut-time]: https://mutants.rs/timeouts.html
 [mut-shard]: https://mutants.rs/shards.html
 [r411-cache]: R4-11-devices-and-ci.md#caches-triggers-and-unreliable-hosts
+[n409]: R4-09-performance.md
+[n411]: R4-11-devices-and-ci.md

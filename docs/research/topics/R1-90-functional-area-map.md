@@ -541,9 +541,9 @@ as the home-console studies recommend (counted under Implications); the owner de
   (per-game data)
   and 18 (models and output) have no item, though [`R2-12`][ph2] and [`R2-15`][ph2] touch the first
   ([PPSSPP][s44-impl]; [Play][s43-impl]);
-  19 (enhancements) belongs to [`R1-92`][synth]; 20 (host threads) touches [`R2-03`][ph2] and [`R4-01`][ph4]; 21
+  19 (enhancements) belongs to [`R1-92`][synth]; 20 (host threads) touches [`R2-03`][ph2] and [`R4-01`][n401]; 21
   (untrusted input)
-  is met by [`R4-10`][ph4] and the fuzzing spike [`R5-11`][ph5], and in part by [`R2-08`][ph2] for state files
+  is met by [`R4-10`][n410] and the fuzzing spike [`R5-11`][ph5], and in part by [`R2-08`][ph2] for state files
   ([DuckStation][s40-impl]; [Flycast][s52-impl]);
   22 (keys and services) goes to [`R6-01`][ph6]; 23
   (the application layer) spreads over [`R3-03`][ph3], [`R3-10`][ph3], and [`R4-13`][ph4].
@@ -559,7 +559,7 @@ as the home-console studies recommend (counted under Implications); the owner de
   Azahar's clean-up is unfinished after seven years, and most recorded state formats are exact-match or unversioned
   (inference, counted under State versioning above)
   ([ares][s60-poor]; [Mesen][s61-poor]; [melonDS][s34-poor]; [Azahar][s36-poor]).
-  This feeds [`R2-10`][ph2], [`R2-08`][ph2], and [`R4-01`][ph4], and an ADR on the core boundary.
+  This feeds [`R2-10`][ph2], [`R2-08`][ph2], and [`R4-01`][n401], and an ADR on the core boundary.
 - **What the home-console studies ask of the time base and the state format.**
   Six of the seven recommend one master clock or scheduler
   (DuckStation, PCSX2, Play, PPSSPP, Flycast, Dolphin),
@@ -587,7 +587,7 @@ as the home-console studies recommend (counted under Implications); the owner de
 - **Hosts that bar recompilation set the processor area's floor.**
   All seven home-console studies recommend an interpreter as reference and fallback behind one engine contract,
   and Play's lack of one blocks hosts that forbid generated code ([Play][s43-poor]; [Azahar][s36-cpu]).
-  This feeds [`R2-01`][ph2], [`R3-01`][ph3], and [`R4-08`][ph4].
+  This feeds [`R2-01`][ph2], [`R3-01`][ph3], and [`R4-08`][n408].
 
 ## Open questions
 
@@ -821,3 +821,6 @@ read the same day from pull request #128 at commit `1d94d86`.
 [r207-core]: R2-07-sync-and-latency.md#what-pacing-asks-of-the-core
 [r210-call]: R2-10-core-and-frontend.md#the-call-unit
 [r210-files]: R2-10-core-and-frontend.md#files-firmware-and-settings
+[n401]: R4-01-rust-core-architecture.md
+[n408]: R4-08-recompilation-in-rust.md
+[n410]: R4-10-testing.md

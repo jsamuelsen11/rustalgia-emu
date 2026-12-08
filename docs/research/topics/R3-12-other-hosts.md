@@ -528,7 +528,7 @@ each emulated screen returned as its own surface; and state as bytes the fronten
 - **User interface ([`R3-10`][r310-rec]):** one controller-first mode serves televisions and handhelds: detection,
   full screen, larger text, an on-screen keyboard, no essential action on Guide or in a tray, and per-display layouts
   ([option 4](#4-handheld-specific-work-controller-first-mode-and-dual-screens)).
-- **Device testing and CI ([`R4-11`][ph4]):** the matrix gains a macOS arm64 runner with notarisation as ares does,
+- **Device testing and CI ([`R4-11`][n411]):** the matrix gains a macOS arm64 runner with notarisation as ares does,
   a `wasm32` build, the tvOS target, and, if the owner keeps Play TV, the ABIs its TV line turns out to require.
 - **System scope ([`R6-01`][ph6]):** each system's entry records whether it fits an interpreter on tvOS and the web,
   its memory against 1 GB televisions and the 4 GiB `wasm32` cap, and its screen count for dual-screen layouts.
@@ -597,7 +597,6 @@ The approved notes were read at commit `35bd77d` of `main`.
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r002]: R0-02-legal-baseline.md
@@ -733,3 +732,4 @@ The approved notes were read at commit `35bd77d` of `main`.
 [r306-other]: R3-06-android-distribution.md#other-stores-devices-and-the-eu
 [r307-hh]: R3-07-linux-platform.md#steam-deck-steamos-and-gamescope
 [r308-arm]: R3-08-windows-platform.md#arm64-prism-arm64ec-and-the-rust-target
+[n411]: R4-11-devices-and-ci.md

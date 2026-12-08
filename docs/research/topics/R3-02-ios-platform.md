@@ -30,8 +30,8 @@ The note recommends one option for each of four choices and lists what the core 
 - Question: what does iOS offer and demand for graphics, audio, files, controllers, and the app lifecycle,
   and how should Rustalgia's iOS frontend use it?
   Covered: those five areas, with memory, heat, and packaging for iOS.
-  Left to other items: store policy and distribution ([`R3-03`][ph3]), the Swift binding ([`R4-02`][ph4]),
-  library maturity ([`R4-05`, `R4-06`][ph4]), and every measurement ([`R5-01`][ph5]).
+  Left to other items: store policy and distribution ([`R3-03`][ph3]), the Swift binding ([`R4-02`][n402]),
+  library maturity ([`R4-05`][n405], [`R4-06`][n406]), and every measurement ([`R5-01`][ph5]).
   Store rules appear only where they constrain the lifecycle or files; this is not legal advice.
 - Builds on the approved notes listed in the Sources by link and does not repeat them.
 - Versions and sources: on 2026-12-04 Apple's [release-notes index][ap-relnotes] lists iOS and iPadOS 27, 27.2,
@@ -135,7 +135,7 @@ Source: Apple's [Metal feature set tables][ap-fst], page 2, dated 2026-10-23 (ob
 the [family list][ap-fam] agrees for Apple7 to Apple9.
 Page 3 gives programmable blending (framebuffer fetch), dual-source blending, memoryless targets,
 and function specialisation from Apple2, layered rendering from Apple5, border colour from Apple7,
-and BC textures only from Apple9 (observed).
+and BC textures only from Apple9 (observed; wgpu 31 adds some Apple7 and Apple8 devices, [`R4-05`][p405-needs]).
 A renderer that needs Metal 3 or 4 drops the A13 iPhones that iOS 27 still runs
 (inference from the table and the device list),
 and Apple suggests that on iOS an app "might design two major rendering paths: one for current and future GPUs,
@@ -272,7 +272,7 @@ Provenance fills missing ones with combinations or on-screen buttons ([Provenanc
 From iOS 27 an app can partly read the action that the user assigns to a long press of a controller's Home button,
 such as launching a chosen app ([Home button settings][ap-home]),
 so an emulator can tell whether the system will take a press it maps to its menu (inference). gilrs 0.11.2 lists no iOS
-back end ([gilrs][gilrs]).
+back end ([gilrs][gilrs]; an unmerged iOS back end is in [`R4-06`][p406-gilrs]).
 
 `GCVirtualController` (iOS 15) builds on-screen controls from input elements chosen in a configuration,
 with custom images, and appears to the app as an ordinary controller ([virtual controller][ap-vc]).
@@ -583,7 +583,7 @@ The owner decides each of these; the pull request lists them.
   which Khronos has deprecated and which hides the features PPSSPP moved for.
   The Swift shell owns the Metal layer, a display link with a range around the console's rate,
   and the 120 Hz and Game Mode keys; the renderer targets the Apple6 floor,
-  and a direct Metal path waits until [`R4-05`][ph4] or a spike shows a system that needs framebuffer fetch.
+  and a direct Metal path waits until [`R4-05`][n405] or a spike shows a system that needs framebuffer fetch.
 - **Audio:** a RemoteIO unit rendering from Rust, through cpal or a thin layer of Rustalgia's own,
   since there is nothing to mix and the engine stops itself.
   The shell owns the session: playback by default with Delta-style choices on the switch and other audio,
@@ -607,12 +607,13 @@ The owner decides each of these; the pull request lists them.
 
 - **The ADR on the core boundary** ([`R2-10`][r210-impl]) adds what the core must allow,
   as the [Recommendation](#recommendation) lists it.
-- **Rust with Swift ([`R4-02`][ph4])** starts from one static library under a Swift shell that owns scenes,
+- **Rust with Swift ([`R4-02`][n402])** starts from one static library under a Swift shell that owns scenes,
   the audio session, controllers, and files, and picks the packaging tool, given cargo-swift's lag
   ([Devices, the Rust toolchain, and packaging](#devices-the-rust-toolchain-and-packaging)).
-- **Graphics libraries ([`R4-05`][ph4])** take wgpu's iOS position as found: Metal first class,
+- **Graphics libraries ([`R4-05`][n405])** take wgpu's iOS position as found: Metal first class,
   synchronised presentation only, pacing outside it, no framebuffer fetch, the Apple6 floor, and MoltenVK excluded.
-- **Audio, windowing, and input libraries ([`R4-06`][ph4])**, with the shell split that [`R3-09`][r309-crates] proposes,
+- **Audio, windowing, and input libraries ([`R4-06`][n406])**,
+  with the shell split that [`R3-09`][r309-crates] proposes,
   meet an iOS where Rust libraries render frames and samples only: cpal sets no session, gilrs has no iOS back end,
   and winit's iOS support is tier 2, so lifecycle, session, input, and files are native.
 - **User interface ([`R3-10`][r310-rec])** takes the scene life cycle from the first build, a launch screen,
@@ -631,9 +632,9 @@ The owner decides each of these; the pull request lists them.
 - How accurate are cpal's iOS timestamps, and does its legacy interruption path resume on iOS 27?
   [`R5-01`][ph5].
 - Do Instruments and Xcode show Rust symbols from a static library's dSYM?
-  [`R5-01`][ph5] or [`R4-09`][ph4].
+  [`R5-01`][ph5] or [`R4-09`][n409].
 - What memory do devices grant in practice, with and without the entitlement?
-  Device testing in [`R4-11`][ph4].
+  Device testing in [`R4-11`][n411].
 
 ## Sources
 
@@ -697,7 +698,6 @@ The approved notes were read on `main` at `2925a48`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r192-host]: R1-92-feature-baseline.md#host-platforms-mobile-and-store-builds
 [r205-api]: R2-05-video-3d.md#host-apis-and-what-they-can-express
@@ -839,3 +839,10 @@ The approved notes were read on `main` at `2925a48`.
 [vf]: https://github.com/agg23/virtualfriend/blob/master/README.md
 [ruffle-ios]: https://github.com/madsmtm/ruffle-ios/blob/main/README.md
 [r402-fix]: R4-02-rust-with-swift.md#corrections-to-approved-notes
+[n402]: R4-02-rust-with-swift.md
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
+[n409]: R4-09-performance.md
+[n411]: R4-11-devices-and-ci.md
+[p405-needs]: R4-05-graphics-libraries.md#wgpu-31-against-those-needs
+[p406-gilrs]: R4-06-audio-windowing-input.md#input-gilrs-sdl-3-and-the-mapping-file

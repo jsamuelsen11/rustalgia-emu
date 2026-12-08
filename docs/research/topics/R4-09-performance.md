@@ -37,8 +37,8 @@ the owner decides, and the quality targets of [`R6-02`][ph6] take the budget.
 - Covered: where emulators spend time, benchmark harnesses and units, noise on CI runners, benchmark content,
   hosted benchmarking services, Cargo and rustc build settings, profile-guided optimisation, allocators and size,
   profilers on Linux, macOS, Windows, iOS, and Android, GPU timing, and in-app overlays.
-  Left to other items: the device and CI matrix ([`R4-11`][ph4]), workspace and release engineering ([`R4-12`][ph4]),
-  recompilers ([`R4-08`][ph4]), graphics libraries ([`R4-05`][ph4]), Linux and Windows hosts
+  Left to other items: the device and CI matrix ([`R4-11`][n411]), workspace and release engineering ([`R4-12`][n412]),
+  recompilers ([`R4-08`][n408]), graphics libraries ([`R4-05`][n405]), Linux and Windows hosts
   ([`R3-07`][r307], [`R3-08`][r308]; nothing is taken from them),
   every measurement ([`R5-04`, `R5-07`, `R5-08`, `R5-10`][ph5]), and the targets themselves ([`R6-02`][ph6]).
 - Builds on the approved notes by link and does not repeat them: the feature baseline [`R1-92`][r92-host],
@@ -82,7 +82,7 @@ the owner decides, and the quality targets of [`R6-02`][ph6] take the budget.
 
 [`R4-01`][r401-build] records Cargo's default profiles, the dev profile at optimisation level 1 in three Rust emulators,
 their full-LTO single-unit profiles, TetaNES's profile-guided build,
-and its rule of checking each verdict at two code layouts; it hands [`R4-12`][ph4] a dev, a thin-LTO everyday,
+and its rule of checking each verdict at two code layouts; it hands [`R4-12`][n412] a dev, a thin-LTO everyday,
 a distribution, and an unwinding profile.
 [`R2-04`][r04-speed] records TetaNES's published frame times
 (1.814 ms a frame on a desktop, 3.275 ms core only on a Raspberry Pi 5)
@@ -534,10 +534,10 @@ The bullets give the detail; the owner decides.
 
 ## Implications for Rustalgia
 
-- **[`R4-11`][ph4]** takes the CI signal: instruction-count jobs on Linux x86-64 and arm64 hosted runners,
+- **[`R4-11`][n411]** takes the CI signal: instruction-count jobs on Linux x86-64 and arm64 hosted runners,
   no self-hosted runner on pull requests, and a quiet Arm board plus low, mid,
   and high phones for wall-clock and 15-minute sustained runs ([Noise](#noise-on-hosted-and-self-hosted-runners)).
-- **[`R4-12`][ph4]** takes the release and profiling profiles of the [Recommendation](#recommendation),
+- **[`R4-12`][n412]** takes the release and profiling profiles of the [Recommendation](#recommendation),
   extending [`R4-01`][r401-impl]'s set, and the check that a flag change also changes the benchmarked binary.
 - **[`R6-02`][ph6]** takes the budget per system class, the frame-time unit beside cycles per host second,
   and the rule that published numbers name machine, commit, and date and are never a baseline.
@@ -546,8 +546,8 @@ The bullets give the detail; the owner decides.
   on x86 and on the Arm board, with bounds checks measured, not assumed.
 - **[`R5-10`][ph5]** records build wall time for the distribution profile with fat and thin LTO,
   so that the cost of each setting sits beside its measured gain.
-- **[`R4-08`][ph4]** gives any recompiler a perf map writer from its first day, behind a setting, as Dolphin does;
-  **[`R4-05`][ph4]** checks timestamp-query support on the chosen graphics stack for the overlay's GPU scopes.
+- **[`R4-08`][n408]** gives any recompiler a perf map writer from its first day, behind a setting, as Dolphin does;
+  **[`R4-05`][n405]** checks timestamp-query support on the chosen graphics stack for the overlay's GPU scopes.
 
 ## Open questions
 
@@ -603,7 +603,6 @@ The approved notes were read at commit `fe34814` of `main`.
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r118-hard]: R1-18-playstation-1-family.md#how-hard-the-family-is-to-emulate
@@ -725,3 +724,7 @@ The approved notes were read at commit `fe34814` of `main`.
 [jemalloc-lic]: https://github.com/jemalloc/jemalloc/blob/HEAD/COPYING
 [cargo-pgo]: https://github.com/kobzol/cargo-pgo/blob/2f33b938ff254b7dbb6bc9cd1665a2f3f7c8eb3c/README.md
 [jsg-blog]: https://jsgroth.dev/blog/posts/trying-to-make-a-loop-auto-vectorize/
+[n405]: R4-05-graphics-libraries.md
+[n408]: R4-08-recompilation-in-rust.md
+[n411]: R4-11-devices-and-ci.md
+[n412]: R4-12-workspace-and-releases.md

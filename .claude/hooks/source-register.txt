@@ -2840,7 +2840,7 @@ other | tauri-apps/tauri | Apache-2.0 OR MIT | web-view app framework | 2026-12-
 other | makepad/makepad | MIT; crates MIT OR Apache-2.0 | Rust UI and app platform | 2026-12-04 | licence API, README
 other | linebender/xilem | Apache-2.0 | Rust UI framework and Masonry toolkit | 2026-12-04 | README
 other | linebender/parley | Apache-2.0 OR MIT | Rust text layout library | 2026-12-04 | README
-other | pop-os/cosmic-text | Apache-2.0 by licence API | Rust text shaping and layout | 2026-12-04 | README
+other | pop-os/cosmic-text | Apache-2.0 (API); MIT OR Apache-2.0 (crates.io) | text shaping | 2026-12-04 | README
 other | freya-rs/freya | MIT | Rust GUI library on Skia | 2026-12-04 | README, crates.io
 other | accesskit/accesskit | MIT OR Apache-2.0; Chromium BSD parts | UI accessibility library | 2026-12-04 | README
 other | zed-industries/zed | gpui crate Apache-2.0; repo not opened | code editor; gpui toolkit | 2026-12-04 | crates.io

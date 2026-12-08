@@ -637,7 +637,7 @@ and C brings a toolchain, packaging, and verification cost on every host that pa
   lists `links` values as the inventory of native libraries; weighs cargo-vet audits at "safe-to-deploy" for bundled C;
   and watches autocxx's change of hands.
   Its unsafe policy covers FFI wrappers, which Miri cannot check.
-- **Workspace and release ([`R4-12`][ph4])** plans one C toolchain per host, reads the Visual Studio terms,
+- **Workspace and release ([`R4-12`][n412])** plans one C toolchain per host, reads the Visual Studio terms,
   keeps libclang off builders through committed bindings, ships libc++'s notice on Android,
   and lets [`R5-10`][ph5] measure what each C dependency adds to build time.
 - **Format readers ([`R2-11`][r211-rec])** stay in Rust: chd-rs with default pure-Rust backends, no libchdr,
@@ -854,3 +854,4 @@ Every outside source was read on 2026-12-04; a commit or crate version fixes its
 [dynarmic]: https://github.com/azahar-emu/dynarmic/blob/a46601580d5512d324104f985b5f0209dc980ddc/README.md
 [libretro-h]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/libretro-common/include/libretro.h
 [r410-fuzz]: R4-10-testing.md#fuzzing-engines-and-continuous-services
+[n412]: R4-12-workspace-and-releases.md

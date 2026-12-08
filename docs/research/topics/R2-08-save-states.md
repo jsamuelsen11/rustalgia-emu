@@ -32,7 +32,7 @@ and runs compared with and without each host-side mode find one at fixed stops.
   and states survive upgrades?
   Researched on 2026-12-02.
   Left to other items: netplay transport and link cables ([`R2-09`][ph2]), the core interface ([`R2-10`][ph2]),
-  the timing model ([`R2-03`][ph2]), and Rust architecture ([`R4-01`][ph4]).
+  the timing model ([`R2-03`][ph2]), and Rust architecture ([`R4-01`][n401]).
 - Built on, by link and not repeated: the emulator studies, chiefly [`R1-30`][n30], [`R1-32`][n32], [`R1-33`][n33],
   [`R1-34`][n34], [`R1-36`][n36], [`R1-41`][n41], [`R1-44`][n44], [`R1-50`][n50], [`R1-53`][n53], [`R1-60`][n60],
   [`R1-61`][n61], [`R1-62`][n62], [`R1-63`][n63], [`R1-64`][n64], and [`R1-67`][n67]; the syntheses [`R1-90`][n90],
@@ -552,7 +552,7 @@ Recommended with it, so that determinism holds from the first core (inference fr
 - An ADR on the state format: two capture paths, the keyed durable format with its own version, conversion on load,
   and a written promise tested with fixtures
   ("Fast in-memory snapshot plus a durable keyed format"; "Formats, and how long their states last").
-- [`R4-01`][ph4]: the core owns all its state by value, with no shared handles, coroutines, or randomly seeded maps,
+- [`R4-01`][n401]: the core owns all its state by value, with no shared handles, coroutines, or randomly seeded maps,
   so that a clone is a complete snapshot ("Snapshots in memory: clone or serialise").
 - [`R2-10`][ph2]: the core interface carries the frame kind (kept, speculative, replayed), output suppression,
   recorded host inputs, and the split of settings ("Run-ahead"; "What breaks determinism").
@@ -560,7 +560,7 @@ Recommended with it, so that determinism holds from the first core (inference fr
   core version, game hash, and sync settings; a core with no global state runs a second instance in-process,
   avoiding RetroArch's library copy ("Run-ahead"; "What breaks determinism") (inference).
 - Testing: [`R5-06`][ph5] replays input on four hosts to test rules 1 to 5, floating point above all,
-  and [`R2-15`][ph2] and [`R4-10`][ph4] put the four determinism tests and the old-format fixtures in the test plan
+  and [`R2-15`][ph2] and [`R4-10`][n410] put the four determinism tests and the old-format fixtures in the test plan
   ("What breaks determinism"; "How determinism is tested").
 - Dependency choice under [`R4-13`][ph4]: no positional crate for durable files,
   and a check on maintenance as well as licence ("Rust encodings and their limits").
@@ -568,7 +568,7 @@ Recommended with it, so that determinism holds from the first core (inference fr
 ## Open questions
 
 - How long a clone, a save, and a load take per frame for each core, which no source read gives: phase 5 measurement,
-  with [`R4-09`][ph4].
+  with [`R4-09`][n409].
 - Whether a pure-Rust maths library gives identical bits on all four hosts: [`R5-06`][ph5].
 - How much the named format costs a real Rustalgia state after compression, which the benchmark does not isolate:
   a measurement in phase 5.
@@ -755,3 +755,6 @@ and the guard blocked the commit lists.
 [rkyv-faq]: https://rkyv.org/faq.html
 [fc-ver]: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/versioning.md
 [bench]: https://github.com/djkoloski/rust_serialization_benchmark
+[n401]: R4-01-rust-core-architecture.md
+[n409]: R4-09-performance.md
+[n410]: R4-10-testing.md

@@ -40,7 +40,7 @@ Rustalgia would load only a file the user picks, and never bundle or download on
   how emulators identify drivers and which bugs they work around, custom drivers, wgpu and other Rust stacks on Android,
   the surface lifecycle, rotation, colour, pipeline caches, and testing across GPUs.
   Left to other items: Play policy on loading driver code ([`R3-06`][ph3]), audio and thermals ([`R3-04`][ph3]),
-  the choice of graphics library on every host ([`R4-05`][ph4]), the device and CI matrix ([`R4-11`][ph4]),
+  the choice of graphics library on every host ([`R4-05`][n405]), the device and CI matrix ([`R4-11`][n411]),
   and every measurement, binary size among them ([`R5-08`][ph5]).
 - Builds on the approved notes by link and does not repeat them: [`R2-05`][r205-host] for Dolphin's bug table,
   the cross-API abilities, and the recommendation of wgpu; [`R2-07`][r207-hosts] for Android pacing;
@@ -154,6 +154,8 @@ The repository's licence file puts scripts under Apache-2.0 and Markdown under C
 so the pull request proposes it as "other"; until that line is in the register the source guard treats it as walled,
 so the profile files were not read, and what each profile says of dual-source blending, logic operations,
 geometry shaders, or fragment stores is not known (research log).
+[`R4-05`][p405-android] has since read them: all three profiles meet wgpu's Vulkan requirements,
+and none lists dual-source blending, logic operations, or geometry shaders.
 
 | Measure, handhelds | Share | Source |
 |---|---|---|
@@ -371,7 +373,7 @@ whose acquire ignores it ([`native.rs`][wgpu-sw] lines 473 to 484; all observed)
 
 Bevy, a Rust engine on wgpu, shows the cost.
 It added daily runs on real Android devices in 0.11
-([Bevy 0.11][bevy-11]),
+([Bevy 0.11][bevy-11]; ended in January 2025, [`R4-05`][p405-tested]),
 turned off GPU preprocessing on Adreno 6xx in 0.14 and widened it to Adreno 730 and earlier in 0.15
 ([0.14][bevy-14]; [0.15][bevy-15]),
 and in 0.16 marks Android Vulkan as partial for GPU-driven rendering,
@@ -548,7 +550,7 @@ For the owner to decide, as the pull request lists:
   a feature is off on a matching driver until that test passes, with a user override that is reported, as Dolphin does,
   and a report that is opt-in; fixes that belong to wgpu go upstream rather than into a fork.
 - **Custom drivers:** option 4 later, as an opt-in for files the user picks, never bundled or downloaded,
-  once [`R3-06`][ph3] clears it and [`R4-05`][ph4] shows wgpu can use the loaded driver.
+  once [`R3-06`][ph3] clears it and [`R4-05`][n405] shows wgpu can use the loaded driver.
 
 The reasons: the floor is Google's own minimum and reaches about 80 % of handhelds,
 and the fallback reaches nearly all the rest
@@ -559,14 +561,14 @@ while its gaps on Android are ones Rustalgia can test and fix.
 
 ## Implications for Rustalgia
 
-- **[`R4-05`][ph4], graphics libraries:** check wgpu's Vulkan requirements
+- **[`R4-05`][n405], graphics libraries:** check wgpu's Vulkan requirements
   and Rustalgia's required abilities against the AVP 2022 file once Vulkan-Profiles is in the register;
   establish whether wgpu can take an instance from a driver loaded by libadrenotools;
   weigh the pre-rotation gap and the GLES gaps (no cache, sRGB only) against option 2
   ([wgpu and other Rust stacks](#wgpu-and-other-rust-stacks-on-android); options 2 and 3).
 - **[`R5-08`][ph5], binary size:** measure wgpu with and without its GLES back end, with naga linked,
   against an ash-based layer, per ABI, since no Android figure is published.
-- **[`R4-11`][ph4], device testing:** the matrix covers Adreno on Qualcomm's driver, Adreno on Turnip, Mali, PowerVR,
+- **[`R4-11`][n411], device testing:** the matrix covers Adreno on Qualcomm's driver, Adreno on Turnip, Mali, PowerVR,
   and Xclipse with ANGLE, mapped to farm models by hand since farms list no GPU;
   the Android Emulator runs validation and glue tests on every change, physical devices the vendor bugs;
   the headless runner of [`R2-15`][r215-harn] is built as a game-loop entry point so the same tests run on a farm
@@ -577,7 +579,7 @@ while its gaps on Android are ones Rustalgia can test and fix.
   (Dolphin checks for them; which drivers lack them was not checked),
   timeline semaphores and extended dynamic state refused on some drivers, and a pipeline cache the app must keep;
   each ability needs a slower path chosen per driver,
-  and the profiles' coverage of dual-source blending and logic operations is still unread.
+  and the profiles' coverage of dual-source blending and logic operations is in [`R4-05`][p405-android].
 - **The ADR on the graphics stack** records the floor, the fallback, and the workaround table of the Recommendation;
   the diagnostics that [`R2-15`][r215-compat]'s reports carry gain the API, driver identifier, and version.
 - **[`R3-06`][ph3] and [`R3-04`][ph3]:** R3-06 judges in-app driver loading under Play policy;
@@ -587,16 +589,12 @@ while its gaps on Android are ones Rustalgia can test and fix.
 
 ## Open questions
 
-- What does each Android profile say of dual-source blending, logic operations, geometry shaders, and fragment stores?
-  Vulkan-Profiles was evaluated for this note and its register line is proposed in the same pull request,
-  but the source guard blocks its profile files until that line is in the register
-  (research log); reading the Android profile files then answers it, before [`R4-05`][ph4] relies on them.
 - How much does the compositor's rotation cost a landscape wgpu renderer on current phones,
   and does ANGLE's OpenGL ES run Rustalgia's shaders as fast as a vendor driver?
   Only a run answers; a [phase 5][ph5] spike on named phones.
 - Which bugs do Xclipse drivers show under an emulator's workload?
   No published list was found (searched the emulator files named in Findings);
-  devices chosen under [`R4-11`][ph4] and run in phase 5 answer it.
+  devices chosen under [`R4-11`][n411] and run in phase 5 answer it.
 
 ## Sources
 
@@ -651,7 +649,6 @@ The approved notes were read at commit `03086b3` of `main`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r205-host]: R2-05-video-3d.md#host-apis-and-what-they-can-express
 [r205-render]: R2-05-video-3d.md#how-the-studied-renderers-are-built
@@ -756,3 +753,7 @@ The approved notes were read at commit `03086b3` of `main`.
 [crates-wgpu]: https://crates.io/crates/wgpu
 [crates-ash]: https://crates.io/crates/ash
 [r411-farms]: R4-11-devices-and-ci.md#device-farms-and-their-churn
+[n405]: R4-05-graphics-libraries.md
+[n411]: R4-11-devices-and-ci.md
+[p405-android]: R4-05-graphics-libraries.md#android-the-profiles-against-wgpu-and-the-guests
+[p405-tested]: R4-05-graphics-libraries.md#how-wgpu-is-tested

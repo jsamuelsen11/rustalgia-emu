@@ -33,7 +33,7 @@ the owner decides, and nothing here is legal advice.
 - Covered: the interface and game surfaces, the platform makers' accessibility and locale interfaces,
   guidelines and law that bear on them, how the studied emulators translate and what they send,
   Rust localisation libraries, translation platforms, testing, and store rules on data.
-  Left to other items: the toolkits ([`R4-07`][ph4]), store submission and the rest of store policy
+  Left to other items: the toolkits ([`R4-07`][n407]), store submission and the rest of store policy
   ([`R3-03`][r303-priv] for iOS, [`R3-06`][ph3] for Android),
   the quality targets ([`R6-02`][ph6]), and the measurements (phase 5, chiefly [`R5-09`][ph5]).
 - Sources, read on 2026-12-04 by tier under [ADR 0006][adr6] and the [register][reg]: approved notes by link,
@@ -605,7 +605,7 @@ It favours collecting nothing, which costs least, keeps every label true, and le
 
 ## Implications for Rustalgia
 
-- **[`R4-07`][ph4]** adds to [`R3-10`][r310-impl]'s criteria that the toolkit read the system's text scale
+- **[`R4-07`][n407]** adds to [`R3-10`][r310-impl]'s criteria that the toolkit read the system's text scale
   (Android's non-linear curve, Windows' factor),
   contrast, and reduced-motion settings, and render Fluent text with bidirectional layout
   ([platforms](#what-each-platform-gives-an-interface); option 2).
@@ -633,7 +633,7 @@ It favours collecting nothing, which costs least, keeps every label true, and le
 - Does App Store processing flag Rust's monotonic clock in practice, though the documents do not list it?
   Only an upload of a built app answers it, which phase 5 can do with an app such as [`R5-01`][ph5]'s.
 - How can CI detect clipped text in a drawn layer under a pseudolocale?
-  [`R4-10`][ph4] can settle the method.
+  [`R4-10`][n410] can settle the method.
 
 ## Sources
 
@@ -687,7 +687,6 @@ Apple's documentation pages were read as their JSON data on the same host.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r003-contrib]: R0-03-licence-strategy.md#contributor-terms
@@ -820,3 +819,5 @@ Apple's documentation pages were read as their JSON data on the same host.
 [ukgdpr8]: https://www.legislation.gov.uk/eur/2016/679/article/8
 [coppa]: https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-16?part=312&section=312.2
 [cvaa]: https://www.fcc.gov/consumers/guides/21st-century-communications-and-video-accessibility-act-cvaa
+[n407]: R4-07-ui-toolkits.md
+[n410]: R4-10-testing.md

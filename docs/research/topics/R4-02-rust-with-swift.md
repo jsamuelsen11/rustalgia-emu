@@ -32,7 +32,7 @@ And Cargo's defaults defeat Xcode's symbols: the release profile carries no debu
 Cargo's stripping does not reach a static library,
 and link-time optimisation is skipped when the plain library type is built beside it.
 
-The owner decides; the recommendation feeds the ADR on hosts, [`R4-03`][ph4], [`R4-12`][ph4], and the phase 5 spikes.
+The owner decides; the recommendation feeds the ADR on hosts, [`R4-03`][n403], [`R4-12`][n412], and the phase 5 spikes.
 
 ## Scope
 
@@ -40,9 +40,9 @@ The owner decides; the recommendation feeds the ADR on hosts, [`R4-03`][ph4], [`
 - Covered: binding tools (a hand-written C ABI with cbindgen, UniFFI, swift-bridge, Swift's C++ interoperability,
   and others checked for breadth), threads and Swift concurrency, frames, audio, the life cycle, errors and panics,
   XCFramework and Swift package packaging, symbols, size, signing, and the privacy manifest.
-  Left to other items: Kotlin ([`R4-03`][ph4]), C and C++ libraries ([`R4-04`][r404]), graphics and audio libraries
-  ([`R4-05`, `R4-06`][ph4]),
-  release engineering ([`R4-12`][ph4]), and every measurement ([`R5-01`, `R5-02`, `R5-07`][ph5]).
+  Left to other items: Kotlin ([`R4-03`][n403]), C and C++ libraries ([`R4-04`][r404]), graphics and audio libraries
+  ([`R4-05`][n405], [`R4-06`][n406]),
+  release engineering ([`R4-12`][n412]), and every measurement ([`R5-01`, `R5-02`, `R5-07`][ph5]).
 - Builds on the approved notes by link and does not repeat them: the core boundary [`R2-10`][r210-bind],
   the iOS studies [`R3-01`][r301-rust] and [`R3-02`][r302-pack],
   the cross-platform and interface studies [`R3-09`][r309-impl] and [`R3-10`][r310-impl],
@@ -564,9 +564,9 @@ and the Cargo traps that Matrix met fall away once the profile is set for Apple 
 - **The ADR on hosts** takes the [Recommendation](#recommendation): the binding split, the packaging route,
   the thread ownership, and the panic rule, with UniFFI's MPL-2.0 notices checked before adoption
   ([Legal risks](#legal-risks)).
-- **[`R4-03`][ph4]** shares the UniFFI surface with Kotlin and decides its own hot path,
+- **[`R4-03`][n403]** shares the UniFFI surface with Kotlin and decides its own hot path,
   since the C ABI's buffers do not reach Kotlin without JNI ([`R2-10`][r210-cross]).
-- **[`R4-12`][ph4]** owns the Apple release profile
+- **[`R4-12`][n412]** owns the Apple release profile
   (line tables kept, no Cargo strip, static library alone, size measured against Matrix's figures),
   the macOS job that builds the XCFramework,
   and a check of the app's imported symbols against the required-reason categories before each upload
@@ -633,7 +633,6 @@ Apple's pages show no version; UniFFI's guide is the "latest" (0.32) or "next" l
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
 [r206-out]: R2-06-audio.md#what-the-output-stage-asks-of-the-core
@@ -754,3 +753,7 @@ Apple's pages show no version; UniFFI's guide is the "latest" (0.32) or "next" l
 [op-ts-post]: https://1password.com/blog/typeshare-for-rust
 [op-ts]: https://github.com/1password/typeshare/blob/main/README.md
 [r404]: R4-04-rust-with-c-and-cpp.md#recommendation
+[n403]: R4-03-rust-with-kotlin.md
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
+[n412]: R4-12-workspace-and-releases.md

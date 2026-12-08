@@ -37,7 +37,7 @@ It is not legal advice.
 - Covered: cartridge and disc images, containers and archives, patches, save files, their libraries and licences,
   the keys and checks formats carry, and how files reach the core on Android, iOS, and the web.
   Left to other items: the core contract ([`R2-10`][ph2]), save states ([`R2-08`][ph2]), firmware ([`R2-12`][ph2]),
-  the host studies ([`R3-02`][ph3], [`R3-04`][ph3]), C libraries ([`R4-04`][ph4]), and all runs ([`R5-11`][ph5]).
+  the host studies ([`R3-02`][ph3], [`R3-04`][ph3]), C libraries ([`R4-04`][n404]), and all runs ([`R5-11`][ph5]).
 - Builds by link on the approved notes: [`R1-90`][r90-bound], [`R1-92`][r92-rare], [`R0-02`][r002-rec],
   [`R0-03`][r03-dep], the primers, the family surveys, and the studies cited below, whose Scopes give their tiers.
 - Outside sources, read on 2026-12-02 by tier under [ADR 0006][adr6] and the [register][reg]: open-tier code,
@@ -45,7 +45,7 @@ It is not legal advice.
   (RetroArch's `libretro-common` read in its tree, as [R1-63][r63-api] did);
   open-tier wikis; prose only of walled sources and of those not yet in the register,
   for which the pull request proposes lines; crates.io and docs.rs metadata; and makers' documentation.
-  No reader session was used; the one question it would settle, libchdr's licence history, stays with [`R4-04`][ph4].
+  No reader session was used; the one question it would settle, libchdr's licence history, stays with [`R4-04`][n404].
 - Blocked (research log): the guard blocked commit look-ups for libchdr, ZArchive, ooz, Flips, xdelta, zstd, lzma-rust2,
   and unrar.rs, so their prose is cited unpinned, by section; a listing of `jmacd/xdelta/xdelta3`;
   the licence files of `powzix/ooz` and `muja/unrar.rs`; and Xenia's FAQ on the wiki host.
@@ -614,7 +614,7 @@ The owner decides; the pull request lists this.
 
 Take option 2, with option 3 through chd-rs for CHD, and option 5 as the file interface; leave out options 4 and 6.
 Option 2 gives open-tier readers for every first-release container;
-chd-rs avoids the libchdr question that only a reader session in [`R4-04`][ph4] can settle; option 5 serves Android,
+chd-rs avoids the libchdr question that only a reader session in [`R4-04`][n404] can settle; option 5 serves Android,
 iOS, and the web without the translation layers path-based ports needed.
 Headers, cue sheets, and patches are Rustalgia's own (option 1).
 
@@ -666,7 +666,7 @@ The first-release format set, for the systems that release covers:
 ## Open questions
 
 - Was the older MAME code that libchdr is based on relicensed, and what licence do MAME's CHD files carry?
-  A reader session in [`R4-04`][ph4], started by the owner, can compare the histories and read the header comments.
+  A reader session in [`R4-04`][n404], started by the owner, can compare the histories and read the header comments.
 - Is chd-rs fast enough on phones with its pure-Rust codecs,
   and does a CHD made from a LibCrypt disc keep its subchannel data?
   A phase 5 spike can measure both on CHD images that chdman makes from non-game
@@ -881,3 +881,4 @@ The approved notes were read at commit `77258ce` of `main`.
 [mdn-pick]: https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker
 [mdn-opfs]: https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system
 [mdn-quota]: https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria
+[n404]: R4-04-rust-with-c-and-cpp.md

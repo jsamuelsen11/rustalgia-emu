@@ -45,7 +45,7 @@ and Play delivers one ABI per device ([native symbols][agp-symbols]; [app bundle
   errors and panics, crash reports, the Rust and Gradle build tools, 16 KiB alignment, symbols, ABI delivery,
   CI caching, and the projects that ship Rust in Android apps.
   Left to other items: Swift ([`R4-02`][r402]), graphics and audio libraries
-  ([`R4-05`, `R4-06`][ph4]),
+  ([`R4-05`][n405], [`R4-06`][n406]),
   device tests and the CI matrix ([`R4-11`][r411]), release engineering ([`R4-12`][r412]), unsafe-code policy
   ([`R4-13`][ph4]); and every measurement to [phase 5][ph5] (`R5-01`, `R5-02`, `R5-08`, `R5-10`).
   Kotlin/Native was not pursued: its page on kotlinlang.org served no text,
@@ -809,3 +809,5 @@ The approved notes were read on the branch of this change.
 [matrix-kotlin]: https://github.com/matrix-org/matrix-rust-components-kotlin
 [elementx]: https://github.com/element-hq/element-x-android
 [libretrodroid]: https://github.com/Swordfish90/LibretroDroid
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
