@@ -47,7 +47,7 @@ and Play delivers one ABI per device ([native symbols][agp-symbols]; [app bundle
   Left to other items: Swift ([`R4-02`][r402]), graphics and audio libraries
   ([`R4-05`][n405], [`R4-06`][n406]),
   device tests and the CI matrix ([`R4-11`][r411]), release engineering ([`R4-12`][r412]), unsafe-code policy
-  ([`R4-13`][ph4]); and every measurement to [phase 5][ph5] (`R5-01`, `R5-02`, `R5-08`, `R5-10`).
+  ([`R4-13`][n413]); and every measurement to [phase 5][ph5] (`R5-01`, `R5-02`, `R5-08`, `R5-10`).
   Kotlin/Native was not pursued: its page on kotlinlang.org served no text,
   and its source repository was blocked as unregistered (research log).
 - Builds on the approved notes by link and does not repeat them: [`R1-92`][r92-mobile], [`R2-07`][r207-hosts],
@@ -672,7 +672,6 @@ The approved notes were read on the branch of this change.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [conv]: ../README.md#claim-status
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r92-mobile]: R1-92-feature-baseline.md#host-platforms-mobile-and-store-builds
 [r207-hosts]: R2-07-sync-and-latency.md#what-the-hosts-offer
@@ -811,3 +810,4 @@ The approved notes were read on the branch of this change.
 [libretrodroid]: https://github.com/Swordfish90/LibretroDroid
 [n405]: R4-05-graphics-libraries.md
 [n406]: R4-06-audio-windowing-input.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

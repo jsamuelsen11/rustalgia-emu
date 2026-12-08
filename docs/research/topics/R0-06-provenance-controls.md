@@ -15,7 +15,8 @@ Each control found covers part of the problem, and none shows what a model alrea
 This note is not legal advice.
 
 The repository's [source-guard hook](../../../.claude/hooks/source-guard.sh) blocks the routes it was tested on,
-but it fails open and can be switched off from outside the repository.
+but it fails open and can be switched off from outside the repository (since 2026-11-26 it fails closed:
+[`R4-13`](R4-13-supply-chain-msrv-unsafe.md#provenance-crates-the-register-and-the-guard)).
 It guards the walled tier with one environment variable that nothing records,
 and a local test showed that a committed or local settings file can set that variable.
 
@@ -318,7 +319,8 @@ and DuckStation's repository, which is closed, for a closed one.
   A library identifier that is exactly a closed repository's `owner/repo` also passes,
   because the script allows a bare repository reference (tested locally).
   Such tools are connected in this project's sessions (observed).
-- The hook fails open in at least three ways.
+- The hook fails open in at least three ways
+  (fixed since: [`R4-13`](R4-13-supply-chain-msrv-unsafe.md#provenance-crates-the-register-and-the-guard)).
   If the register file is missing, the script exits 0 (line 9).
   The hook entry sets no `onFailure` key, so a crash lets the call through, as the documentation above describes.
   No timeout is set, so the documented default of 10 minutes applies, and a timed-out hook does not block.

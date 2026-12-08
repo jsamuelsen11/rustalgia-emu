@@ -595,7 +595,7 @@ and the software renderer gives the oracle that wgpu's software-GPU CI needs to 
 - **[`R5-07`][ph5], the recompiler on an iPhone,** measures with the wgpu Metal renderer running,
   since the CPU time left for an interpreter depends on it (inference).
 - **[`R5-08`][ph5], binary size on Android,** compares wgpu with Vulkan and GLES, naga linked, against ash with glow,
-  both at wgpu-hal's versions; and [`R4-13`][ph4] takes the unsafe code each escape hatch adds
+  both at wgpu-hal's versions; and [`R4-13`][n413] takes the unsafe code each escape hatch adds
   ([lower-level crates](#the-lower-level-and-alternative-crates)).
 
 ## Open questions
@@ -656,7 +656,6 @@ a commit in an address fixes its version, and other versions are given here or a
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r003-deps]: R0-03-licence-strategy.md#dependency-licences
 [r62-video]: ../emulators/R1-62-jgenesis.md#video
@@ -803,3 +802,4 @@ https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438
 [eden-hs]:
   https://git.eden-emu.dev/eden-emu/eden/src/commit/8caacfe80d70fb09f155f8d547b421666f564520/src/video_core/host_shaders
 [n407]: R4-07-ui-toolkits.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

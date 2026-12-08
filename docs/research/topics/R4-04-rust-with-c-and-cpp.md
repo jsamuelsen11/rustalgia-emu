@@ -619,7 +619,8 @@ with no chip ROM data and no translation of copyleft code; an entry in a prose t
 naming any store permission; cargo-deny with an allow list and unknown git sources denied;
 vendored C as a submodule or under its own `REUSE.toml` table; the Rust side of the boundary fuzzed;
 and the Miri gap recorded.
-A session that may not read a source never builds a tree that contains it.
+A session that may not read a source never builds a tree that contains it; the guard does not
+yet enforce this ([`R4-13`][p413-prov]).
 
 The reasons: copyleft and provenance-questioned libraries are the ones that fail,
 and no tool catches them ([Provenance](#provenance-and-what-the-tools-cannot-see)); pure-Rust options now exist for CHD,
@@ -632,7 +633,7 @@ and C brings a toolchain, packaging, and verification cost on every host that pa
 - **The ADR on dependencies** takes the rule, the binding tools,
   and the checks of the [Recommendation](#recommendation),
   including the session rule on building trees with restricted sources.
-- **Supply chain ([`R4-13`][ph4])** configures cargo-deny with an allow list, denied unknown git sources,
+- **Supply chain ([`R4-13`][n413])** configures cargo-deny with an allow list, denied unknown git sources,
   and checked build dependencies; tracks store permissions by hand, since no SPDX expression carries them;
   lists `links` values as the inventory of native libraries; weighs cargo-vet audits at "safe-to-deploy" for bundled C;
   and watches autocxx's change of hands.
@@ -855,3 +856,5 @@ Every outside source was read on 2026-12-04; a commit or crate version fixes its
 [libretro-h]: https://github.com/libretro/RetroArch/blob/321fc95591f99e72d4f0dafeb6fd49fdf50f416d/libretro-common/include/libretro.h
 [r410-fuzz]: R4-10-testing.md#fuzzing-engines-and-continuous-services
 [n412]: R4-12-workspace-and-releases.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md
+[p413-prov]: R4-13-supply-chain-msrv-unsafe.md#provenance-crates-the-register-and-the-guard

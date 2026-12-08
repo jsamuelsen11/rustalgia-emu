@@ -515,9 +515,10 @@ For the boundary, the core emits console-native values with per-frame metadata, 
   and a fast-path comparison test become CI fixtures, with test images fetched only from open-tier sources;
   the effects named in the [SNESdev][sd-tricky] and [NESdev][nesdev-tricky] game lists become cases
   for open test programs, and the lists a checklist; no game is a fixture.
-- **Speed work** ([`R4-09`][n409], [`R4-13`][ph4]): start scalar,
+- **Speed work** ([`R4-09`][n409], [`R4-13`][n413]): start scalar,
   measure with a frame harness like TetaNES's on x86 and an ARM board before adding SIMD,
-  and prefer stable portable wrappers dispatched once over per-ISA unsafe intrinsics;
+  and prefer stable portable wrappers dispatched once over per-ISA unsafe intrinsics
+  (most are safe to call since Rust 1.87: [`R4-13`][p413-needs]);
   a WebAssembly build comes in two variants, with and without SIMD and threads.
 
 ## Open questions
@@ -640,7 +641,6 @@ Repository documents: [ADR 0006][adr6]; the [register][register]; the notes link
 [ng-spr]: https://wiki.neogeodev.org/index.php?title=Sprites&oldid=8486
 [pd-render]: https://github.com/gbdev/pandocs/blob/f7f7b064f4de36cf9cb1372d1937e8e662a065cb/src/Rendering.md
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r1-01-video]: R1-01-primer-8-and-16-bit.md#video
 [r1-02-video]: R1-02-primer-32-and-64-bit.md#video
@@ -694,3 +694,5 @@ Repository documents: [ADR 0006][adr6]; the [register][register]; the notes link
 [n405]: R4-05-graphics-libraries.md
 [n409]: R4-09-performance.md
 [n410]: R4-10-testing.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md
+[p413-needs]: R4-13-supply-chain-msrv-unsafe.md#what-builders-and-dependencies-need

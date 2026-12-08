@@ -535,7 +535,7 @@ The owner decides.
   and access kinds as type parameters give static dispatch
   ([Dispatch cost](#dispatch-cost-in-rust));
   the single owner and the generic context give test doubles with no unsafe code ([Ownership](#ownership-in-rust)).
-  The policy on unsafe code and Miri in CI belongs to [`R4-13`][ph4], likely as an ADR.
+  The policy on unsafe code and Miri in CI belongs to [`R4-13`][n413], likely as an ADR.
 - **The spike [`R5-04`][ph5] measures three designs on one core:** a safe offset page table, a raw-pointer page table,
   and a matched decoder, all with a single owner, to put a number on the bounds checks and the pointer table.
 - **Fast memory is a host module for [phase 3][ph3]:** one contract per host that answers patched, invalidated,
@@ -613,7 +613,6 @@ Repository files are pinned to the commit examined.
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [map]: R1-90-functional-area-map.md#what-the-multi-system-emulators-share-and-what-they-never-share
 [dev]: R1-91-development-patterns.md#what-the-six-rust-emulators-add
@@ -731,3 +730,4 @@ Repository files are pinned to the commit examined.
 [miri]: https://github.com/rust-lang/miri
 [enum-disp]: https://docs.rs/enum_dispatch/0.3.13/enum_dispatch/
 [n401]: R4-01-rust-core-architecture.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

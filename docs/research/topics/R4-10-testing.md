@@ -35,7 +35,7 @@ so Rustalgia's merge gate is a branch rule set from the first core.
 - Covered: test content and its licences, formats, and storage; Rust test harnesses and runners;
   frame and audio comparison; differential and trace tests in a harness; fuzzing and property testing; line coverage,
   mutation testing, Miri, and sanitisers; and what gates a merge.
-  Left to other items: the device and CI matrix ([`R4-11`][n411]), the policy on unsafe code ([`R4-13`][ph4]),
+  Left to other items: the device and CI matrix ([`R4-11`][n411]), the policy on unsafe code ([`R4-13`][n413]),
   benchmarks ([`R4-09`][n409]), every run and measurement
   ([`R5-03`, `R5-05`, `R5-11`][ph5]), and the quality targets ([`R6-02`][ph6]).
   Researched on 2026-12-04; platform facts rest on GitHub's documentation and the Rust documentation
@@ -665,7 +665,6 @@ The approved notes were read on `main` at commit `94a849c`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [adr6-closed]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#closed-tier
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r005]: R0-05-source-map.md#test-suites-and-test-vectors
@@ -799,3 +798,4 @@ The approved notes were read on `main` at commit `94a849c`.
 [r411-cache]: R4-11-devices-and-ci.md#caches-triggers-and-unreliable-hosts
 [n409]: R4-09-performance.md
 [n411]: R4-11-devices-and-ci.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

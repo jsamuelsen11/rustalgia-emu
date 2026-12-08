@@ -38,7 +38,7 @@ and right-to-left text is the gate that would move the overlay to a renderer of 
   Left to other items: the Swift and Kotlin bindings themselves
   ([`R4-02`][r402-rec], [`R4-03`][r403-rec]),
   graphics libraries ([`R4-05`][r405]), workspace and releases ([`R4-12`][r412-rec]),
-  the minimum Rust version and supply chain ([`R4-13`][ph4]), and every measurement ([`R5-01`, `R5-09`][ph5]).
+  the minimum Rust version and supply chain ([`R4-13`][n413]), and every measurement ([`R5-01`, `R5-09`][ph5]).
 - Builds on the approved notes by link and does not repeat them: chiefly [`R3-10`][r310-tk] and [`R3-11`][r311-rec],
   with [`R1-92`][r92-impl], [`R2-10`][r210-files], [`R2-13`][r213-touch], [`R2-14`][r214-rec], [`R4-02`][r402-rec],
   [`R4-03`][r403-rec], [`R4-04`][r404-libs], [`R4-12`][r412-rec], [`R1-91`][r91-front],
@@ -578,7 +578,7 @@ the overlay moves to option 4 on Parley (inference).
   and any in-tree fork with its notices ([churn](#churn-maintainers-and-the-layers-underneath)).
 - **[`R4-12`][r412-rec]'s layout fits it:** egui, wgpu, winit,
   and AccessKit sit in the workspace's shared dependency table as R4-12 recommends for every third-party crate,
-  used only by the frontend crates, with exact versions; [`R4-13`][ph4] sets the minimum Rust at 1.95 or above.
+  used only by the frontend crates, with exact versions; [`R4-13`][n413] sets the minimum Rust at 1.95 or above.
 - **The ADR on hosts**, which [`R4-02`][r402-rec] and [`R4-03`][r403-rec] feed, takes the phone model's shape:
   settings declared once, positional batches with a reset, a listener into one Swift stream,
   and batches pulled by Kotlin into a flow ([phone screens](#native-phone-screens-over-a-rust-model)).
@@ -669,7 +669,6 @@ The approved notes were read at commit `a918262` of `main`.
 [adr3]: ../../adr/0003-permit-conveying-through-app-stores.md
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r40-parts]: ../emulators/R1-40-duckstation.md#parts-and-frontends
@@ -773,3 +772,4 @@ The approved notes were read at commit `a918262` of `main`.
 [ms-gamepad]: https://learn.microsoft.com/en-us/windows/apps/design/input/gamepad-and-remote-interactions
 [freya-readme]: https://github.com/freya-rs/freya/blob/062d979192a267a8693052f345eebc72e2748749/README.md
 [r405]: R4-05-graphics-libraries.md#recommendation
+[n413]: R4-13-supply-chain-msrv-unsafe.md

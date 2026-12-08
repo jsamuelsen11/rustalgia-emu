@@ -33,7 +33,7 @@ not errors.
   Researched on 2026-12-03.
   Left to other items: the core interface ([`R2-10`][ph2]), pacing
   and dynamic rate control ([`R2-07`][ph2]), firmware ([`R2-12`][ph2]), input devices ([`R2-13`][ph2]),
-  the host platforms ([`R3-01` to `R3-12`][ph3]), Rust crates ([`R4-13`][ph4]),
+  the host platforms ([`R3-01` to `R3-12`][ph3]), Rust crates ([`R4-13`][n413]),
   and the cross-host replay test ([`R5-06`][ph5]).
 - Built on, by link and not repeated: [`R2-08`][r08] for state capture and determinism;
   the emulator studies [`R1-30`][n30], [`R1-32`][n32-other], [`R1-34`][n34-wl], [`R1-35`][n35], [`R1-36`][n36-rooms],
@@ -531,7 +531,7 @@ The owner decides, and the core guarantees and build order this needs are under 
   (core and determinism-contract versions, GGRS version, game hash, firmware identity, settings that change emulation,
   platform traits); resync on desync; and matchmaking or relay for Rustalgia's protocol only,
   with no maker's service emulated ("Recommendation"; "Desyncs, handshakes, and spectators");
-  the GGRS dependency is checked under [`R4-13`][ph4] against [`R0-03`][r03-deps].
+  the GGRS dependency is checked under [`R4-13`][n413] against [`R0-03`][r03-deps].
 - [`R2-07`][ph2]: time sync by a slight slow-down of the leading peer meets dynamic rate control
   ("What rollback costs").
 - [`R3-01` to `R3-12`][ph3]: iOS and Android need a host that survives suspension, local-network permission and the
@@ -598,7 +598,6 @@ because the guard blocked their listings.
 [adr6-closed]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#closed-tier
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r02-bnetd]: R0-02-legal-baseline.md#console-checks-and-use-after-circumvention
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
@@ -707,3 +706,4 @@ because the guard blocked their listings.
 [and-doze]: https://developer.android.com/training/monitoring-device-state/doze-standby
 [and-mcl]: https://developer.android.com/reference/android/net/wifi/WifiManager.MulticastLock
 [n409]: R4-09-performance.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

@@ -36,7 +36,7 @@ that one compiler release cut by about 30 % in a published case, and dispatch sp
   how they are checked against interpreters, interpreters that need no code generation,
   WebAssembly and ahead-of-time routes, and the order in which systems need a recompiler.
   Left to other items: the core architecture ([`R4-01`][r401-rec]),
-  the policy on unsafe code and the minimum Rust version ([`R4-13`][ph4]), profiling ([`R4-09`][r409]), testing
+  the policy on unsafe code and the minimum Rust version ([`R4-13`][n413]), profiling ([`R4-09`][r409]), testing
   ([`R4-10`][r410]), the CI matrix ([`R4-11`][n411]), every measurement ([`R5-07`][ph5]), and the system order
   ([`R6-01`][ph6]).
 - Sources: the approved notes by link, not repeated, [`R2-01`][r201-rec] above all, with [`R3-01`][r301-rec],
@@ -149,7 +149,7 @@ No compile-latency figure on emulator-sized blocks or on a phone was found
 
 The README says its APIs are "not yet considered stable" and that it "generally requires the latest stable Rust to build
 as a policy" ([Cranelift README][cl-readme],
-lines 84 to 88), which bears on [`R4-13`][ph4]'s minimum Rust version (inference). cranelift-codegen 0.138.1 was
+lines 84 to 88), which bears on [`R4-13`][n413]'s minimum Rust version (inference). cranelift-codegen 0.138.1 was
 published on 2026-12-04, 0.139.0-rc.1 on 2026-12-05, and the repository's JIT crate already reads 0.140.0-dev
 ([crates.io][cl-crates]; [JIT manifest][cl-jit-toml], line 3), so minors come about monthly ([`R2-01`][r201-rustgen],
 inference there), and Lazuli pins 0.135, three behind ([Lazuli manifest][lazuli-cargo], lines 69 to 79; calculated).
@@ -564,7 +564,7 @@ The owner decides; an ADR on the execution engine records it, with the seam and 
   clears the instruction cache and flushes other threads on every ARM64 host, registers unwind data on Windows,
   and offers a strict mode that CI can force on any host, as PPSSPP's comment invites;
   the system crate picks the engine per host, and the iOS store build leaves out the recompiler ([`R3-01`][r301-rec]).
-- **[`R4-13`][ph4], the policy on unsafe code and the supply chain,** takes:
+- **[`R4-13`][n413], the policy on unsafe code and the supply chain,** takes:
   unsafe code on code pages only in the executable-memory crate,
   with a safety comment on each block and Miri for the Rust around it, never as evidence about generated code;
   a minimum Rust version that follows Cranelift's latest-stable policy, or a Cranelift pin upgraded on a schedule; and,
@@ -655,7 +655,6 @@ and other versions are given here or at the point of use.
 
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r102-exec]: R1-02-primer-32-and-64-bit.md#interpreter-cached-interpreter-or-recompiler
@@ -796,3 +795,4 @@ and other versions are given here or at the point of use.
 [r409]: R4-09-performance.md#recommendation
 [r410]: R4-10-testing.md#recommendation
 [n411]: R4-11-devices-and-ci.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md
