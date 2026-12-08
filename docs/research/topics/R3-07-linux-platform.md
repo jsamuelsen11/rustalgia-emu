@@ -576,7 +576,7 @@ The evidence favours, for the owner to decide:
 The reasons: the large desktops default to Wayland, the drivers carry present timing,
 PipeWire fronts every older interface, SDL 3 handles Steam's duplicates and the raw path,
 and the ARM distributions take only cores or standalone programs they build;
-SDL 3 against winit for the window stays with [`R4-06`][ph4].
+SDL 3 against winit for the window stays with [`R4-06`][n406].
 
 ## Implications for Rustalgia
 
@@ -587,13 +587,13 @@ SDL 3 against winit for the window stays with [`R4-06`][ph4].
 - **Other hosts ([`R3-12`][ph3])** inherit the handheld split: SteamOS-class devices ride the Linux build,
   and ARM handhelds are reached through their distributions, leaving R3-12 the handhelds
   that do not run Linux (inference).
-- **Audio, window, and input libraries ([`R4-06`][ph4])** choose by: Wayland timing and idle protocols,
+- **Audio, window, and input libraries ([`R4-06`][n406])** choose by: Wayland timing and idle protocols,
   native PipeWire or PulseAudio back ends, raw HID pad drivers, Steam's ignore list,
   and behaviour in a Flatpak without udev ([controllers](#controllers-device-nodes-permissions-and-two-paths-to-a-pad)).
-- **Device testing ([`R4-11`][ph4])** needs x86-64 and aarch64 builds,
+- **Device testing ([`R4-11`][n411])** needs x86-64 and aarch64 builds,
   runs nested in gamescope with Steam Input on and off, a Flatpak with `input` only, and one Mali-G31 or G52 device
   ([Steam Deck](#steam-deck-steamos-and-gamescope); [ARM handhelds](#arm-linux-handhelds-and-their-distributions)).
-- **Release engineering ([`R4-12`][ph4])** needs an app ID chosen for Flathub verification before the first submission,
+- **Release engineering ([`R4-12`][n412])** needs an app ID chosen for Flathub verification before the first submission,
   locked and vendorable cargo sources for offline builds, an AppImage built on an old base with zsync data,
   and a build that a distribution recipe can run without network
   ([Flathub rules](#flathubs-rules-and-the-flatpak-sandbox)).
@@ -602,9 +602,9 @@ SDL 3 against winit for the window stays with [`R4-06`][ph4].
 ## Open questions
 
 - Can a Flatpak with `input` alone give SDL's raw HID drivers gyro and pressure, or must it ask for all devices?
-  Only a run can answer it; device testing under [`R4-11`][ph4] and a phase 5 spike ([phase 5][ph5]) do.
+  Only a run can answer it; device testing under [`R4-11`][n411] and a phase 5 spike ([phase 5][ph5]) do.
 - Does wgpu's GLES back end run Rustalgia's 2D renderers at full rate on a Mali-G31 device in 1 GB?
-  Only a run can answer it; [`R4-05`][ph4] sets the path and a phase 5 spike measures it.
+  Only a run can answer it; [`R4-05`][n405] sets the path and a phase 5 spike measures it.
 - Does Steam Input add latency, against Valve's statement?
   A measurement in phase 5 answers it.
 - Which devices and emulators does ArkOS carry?
@@ -690,7 +690,6 @@ The approved notes were read at commit `2925a48` of the worktree's branch.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
 [r114-legal]: R1-14-nintendo-switch-family.md#legal-exposure
@@ -839,3 +838,7 @@ The approved notes were read at commit `2925a48` of the worktree's branch.
 [kn-about]: https://knulli.org/about-knulli/
 [mu-players]: https://muos.dev/docs/infrastructure/players
 [arkos]: https://github.com/christianhaitian/arkos/blob/main/README.md
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
+[n411]: R4-11-devices-and-ci.md
+[n412]: R4-12-workspace-and-releases.md

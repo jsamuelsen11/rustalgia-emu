@@ -34,8 +34,8 @@ with what decides them under [Implications](#implications-for-rustalgia).
   build tooling, and the maintenance of each route.
   Left to other items: the user interface ([`R3-10`][ph3]), each platform in depth
   ([`R3-01` to `R3-08`, `R3-12`][ph3]),
-  the language bridges ([`R4-02`, `R4-03`][ph4]), the graphics and the audio, window, and input libraries
-  ([`R4-05`, `R4-06`][ph4]), and measurements, left to phase 5 ([`R5-01`][ph5] and the other spikes).
+  the language bridges ([`R4-02`][n402], [`R4-03`][n403]), the graphics and the audio, window, and input libraries
+  ([`R4-05`][n405], [`R4-06`][n406]), and measurements, left to phase 5 ([`R5-01`][ph5] and the other spikes).
 - Sources: the approved notes, by link and not repeated: [`R2-10`][r210-impl], [`R1-92`][r92-hosts],
   [`R1-91`][r91-front], [`R2-05`][r205-rec], [`R2-06`][r206-out], [`R2-07`][r207-hosts], [`R2-11`][r211-hosts],
   [`R2-13`][r213-rec], and the emulator studies listed under [Sources](#sources),
@@ -305,6 +305,7 @@ neither it nor the winit-uikit page of the beta mentions scenes
 ([winit-uikit][winit-uikit]; searched both for "scene"),
 nor does winit's changelog as docs.rs publishes it with the beta, which runs to 0.30.13
 ([winit changelog][winit-log]; searched for "scene").
+Its unreleased sources do not adopt scenes either ([`R4-06`][p406-scene]).
 
 On Android, winit depends on android-activity, which supports NativeActivity, built in and needing no Java,
 or GameActivity, which needs Gradle; NativeActivity has no input-method support and gets only physical keys
@@ -540,15 +541,15 @@ The audio device stream on phones may come from cpal or native code; `R4-06` dec
   SDL owning the activity would make the native case hard
   ([SDL as the whole layer](#sdl-3-as-the-whole-layer)),
   and eframe names no iOS ([crate findings](#the-rust-crates-service-by-service)).
-- **Swift ([`R4-02`][ph4]) and Kotlin ([`R4-03`][ph4])** shape the shells: the scene life cycle from the first build,
+- **Swift ([`R4-02`][n402]) and Kotlin ([`R4-03`][n403])** shape the shells: the scene life cycle from the first build,
   a save started on the first background signal with a background-task request, display ticks passed into Rust,
   and a view or surface handle handed to wgpu; on Android an Activity subclass,
   GameActivity or a surface view in an ordinary activity, insets, configuration changes handled in place,
   and SAF grants turned into descriptors ([What the platforms require now](#what-the-platforms-require-now)).
-- **Graphics ([`R4-05`][ph4])** takes wgpu's surface from any owner through raw-window-handle,
+- **Graphics ([`R4-05`][n405])** takes wgpu's surface from any owner through raw-window-handle,
   treats surfaces as lost on every suspend, and leaves presentation timing to the host
   ([crate findings](#the-rust-crates-service-by-service)).
-- **Audio, window, and input libraries ([`R4-06`][ph4])** choose the desktop band, Rust crates or SDL 3, by:
+- **Audio, window, and input libraries ([`R4-06`][n406])** choose the desktop band, Rust crates or SDL 3, by:
   audio fill and rate reporting ([`R2-06`][r206-impl]); gamepad coverage, mapping data,
   and sensors ([`R2-13`][r213-rec]); Wayland and portal support; a C toolchain in the build; binding maturity;
   release churn and bus factor ([maintenance](#maintenance-churn-and-build-tools)); and licence.
@@ -564,9 +565,6 @@ The audio device stream on phones may come from cpal or native code; `R4-06` dec
   Only a run can answer it; [`R5-01`][ph5] does.
 - Can a full state of the largest planned system be written within Apple's background time on a phone?
   Only a run can answer it; [`R5-01`][ph5] could measure it if its scope takes in a state write.
-- Does winit 0.31's iOS back end adopt the scene life cycle that builds after iOS 26 need?
-  Its docs.rs pages and published changelog say nothing of scenes; its unreleased changelog and sources answer it,
-  and the guard refuses them until the pull request's register line for winit is added; [`R4-06`][ph4] reads them.
 
 ## Sources
 
@@ -616,7 +614,6 @@ The approved notes were read at commit `f631220` of `main`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
 [r03-apple]: R0-03-licence-strategy.md#apples-app-store
@@ -740,3 +737,8 @@ The approved notes were read at commit `f631220` of `main`.
 [r312-mac]: R3-12-other-hosts.md#macos-apple-silicon-rosetta-and-the-toolchain
 [r312-xbox]: R3-12-other-hosts.md#televisions-samsung-lg-and-xbox
 [r404-set]: R4-04-rust-with-c-and-cpp.md#what-the-approved-notes-already-settle
+[n402]: R4-02-rust-with-swift.md
+[n403]: R4-03-rust-with-kotlin.md
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
+[p406-scene]: R4-06-audio-windowing-input.md#apples-scene-life-cycle

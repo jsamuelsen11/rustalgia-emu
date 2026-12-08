@@ -35,8 +35,8 @@ and a sideloaded JIT variant as optional and later; the owner decides, and this 
   and Mac Catalyst where they bear on one core; the routes to a recompiler outside the store;
   published interpreter speeds on Apple chips; Rust's iOS targets and packaging; designs that need no executable memory.
   Left to other items: store policy as a whole and the reading of 4.7 ([`R3-03`][ph3]); graphics, audio,
-  and app lifecycle ([`R3-02`][ph3]); macOS as a host ([`R3-12`][ph3]); recompiler design in Rust ([`R4-08`][ph4]);
-  the Swift bridge ([`R4-02`][ph4]); every measurement ([`R5-07`][ph5]).
+  and app lifecycle ([`R3-02`][ph3]); macOS as a host ([`R3-12`][ph3]); recompiler design in Rust ([`R4-08`][n408]);
+  the Swift bridge ([`R4-02`][n402]); every measurement ([`R5-07`][ph5]).
 - Versions and date: every source was read on 2026-12-04, against the App Review Guidelines of 16 October 2026,
   the Apple Developer Program License Agreement of 29 October 2026, Apple Platform Security of 28 January 2026,
   iOS 26.x and the iOS 27 named by StikDebug's list, StikDebug 3.2.2
@@ -401,7 +401,7 @@ and x86_64-apple-ios are Tier 2 without host tools, with the full standard libra
 the [Mac Catalyst targets][rustc-macabi] are too.
 Tier 2 is "guaranteed to build", but "Automated tests are not always run
 so it's not guaranteed to produce a working build" ([platform support][rustc-plat]); device testing falls to Rustalgia
-(inference, for [`R4-11`][ph4]).
+(inference, for [`R4-11`][n411]).
 The targets need Xcode's SDKs, and the minimum is iOS 10.0, raised per binary by the deployment target.
 
 [The Rust Reference][linkage] recommends the staticlib crate type for linking Rust into a non-Rust app,
@@ -570,7 +570,7 @@ and the owner decides.
 - **The engine contract** ([`R2-01`][r201-impl], an ADR on the engine) takes from
   [Designs](#designs-that-need-no-executable-memory) and the Recommendation: the recompiler is a separate crate behind a
   build feature, the store build compiles without it, and each core declares and detects JIT.
-  [`R4-08`][ph4] decides whether one IR lowers to both native code and an interpretable form.
+  [`R4-08`][n408] decides whether one IR lowers to both native code and an interpretable form.
 - **[`R5-07`][ph5]** measures a cached interpreter for the PS1 or N64 and a toy recompiler on a named iPhone,
   with games, method, and energy recorded, since no source read gives an interpreter-to-JIT ratio on Apple chips
   ([What ships without JIT](#what-ships-without-jit-and-how-fast)); Rust dispatch forms belong in the same run.
@@ -584,7 +584,7 @@ and the owner decides.
 - **The roadmap risk "iPhone may rule out dynamic recompilation"** ([risks][risks]) is answered
   for every channel Apple signs: it does; what remains is where the interpreter line falls,
   which [`R5-07`][ph5] settles.
-- **Builds and packaging ([`R4-11`][ph4], [`R4-12`][ph4])**: one Rust staticlib for every core and the glue,
+- **Builds and packaging ([`R4-11`][n411], [`R4-12`][n412])**: one Rust staticlib for every core and the glue,
   packaged as an XCFramework on a macOS runner, and device testing of Tier 2 targets
   ([Rust on iOS](#rust-on-ios-targets-and-packaging)).
 
@@ -654,7 +654,6 @@ Notes of this repository were read on `main` at the same date.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [risks]: ../../roadmap/research.md#risks-and-open-questions
@@ -764,3 +763,7 @@ Notes of this repository were read on `main` at the same date.
 [r402-ship]: R4-02-rust-with-swift.md#projects-that-ship-rust-inside-swift-apps
 [r408-interp]: R4-08-recompilation-in-rust.md#interpreters-that-need-no-code-generation
 [r412-ios]: R4-12-workspace-and-releases.md#ios-builds-xcframework-symbols-and-size
+[n402]: R4-02-rust-with-swift.md
+[n408]: R4-08-recompilation-in-rust.md
+[n411]: R4-11-devices-and-ci.md
+[n412]: R4-12-workspace-and-releases.md

@@ -32,7 +32,7 @@ but needs no CMake and reaches the browser, which SDL reaches only through Emscr
 - Covered: window and event-loop ownership, frame timing, scaling and fullscreen, audio device output,
   real-time priority and device changes, gamepads, sensors, rumble, and mapping data,
   the cost of each combination in dependencies, build tools, churn, and licences, and the web.
-  Left to other items: graphics libraries ([`R4-05`][r405]), interface toolkits ([`R4-07`][ph4]),
+  Left to other items: graphics libraries ([`R4-05`][r405]), interface toolkits ([`R4-07`][n407]),
   the Swift and Kotlin bridges ([`R4-02`][r402-frames], [`R4-03`][r403]), build times and releases ([`R4-12`][r412]),
   and every measurement (phase 5, [`R5-01`][ph5] above all).
   Builds by link on the approved notes listed under [Sources](#sources), chiefly [`R3-09`][r309-crates]
@@ -585,7 +585,7 @@ once issue 1414 is fixed or worked around (inference).
   and input traits, raw-window-handle 0.6 as the only window type the renderer sees,
   sdl3-sys rather than the safe crate, a shared SDL where packaging allows,
   and cpal and the native fallbacks behind the same traits.
-- **The interface toolkits ([`R4-07`][ph4])** decide between options 1 and 3 on the desktop:
+- **The interface toolkits ([`R4-07`][n407])** decide between options 1 and 3 on the desktop:
   a toolkit with only winit glue makes option 3 cheaper than writing SDL glue
   as jgenesis did ([costs](#what-each-combination-costs)).
 - **The CI matrix ([`R4-11`][r411-rec])** gains CMake and a C compiler or a prebuilt SDL per desktop runner,
@@ -663,7 +663,6 @@ The approved notes were read on the branch of this note, from `main`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r309-crates]: R3-09-cross-platform-layers.md#the-rust-crates-service-by-service
@@ -818,3 +817,4 @@ The approved notes were read on the branch of this note, from `main`.
 [r405]: R4-05-graphics-libraries.md#recommendation
 [r403]: R4-03-rust-with-kotlin.md#recommendation
 [r412]: R4-12-workspace-and-releases.md#recommendation
+[n407]: R4-07-ui-toolkits.md

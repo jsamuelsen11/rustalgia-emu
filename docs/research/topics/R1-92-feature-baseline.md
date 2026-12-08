@@ -567,7 +567,7 @@ The staged baseline, with the finding each stage rests on and the roadmap item t
 
 - The core properties are decisions the first release needs, and hard to add later: [`R2-08`][ph2] for states, rewind,
   and run-ahead, [`R2-10`][ph2] for the boundary that keeps these features in the frontend,
-  and [`R4-01`][ph4] for the Rust patterns.
+  and [`R4-01`][n401] for the Rust patterns.
 - The three firmware experiences feed [`R2-12`][ph2] and its choice of which systems start with nothing.
 - What is lost on mobile and in store builds feeds the mobile items of phase 3: [`R3-01`][ph3] for the interpreter tier,
   [`R3-02`][ph3] for files, controllers, and touch, [`R3-04`][ph3] for storage, [`R3-05`][ph3] for GPU driver faults,
@@ -606,7 +606,6 @@ read from its open pull request the same day.
 
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r0-02]: R0-02-legal-baseline.md
 [p04]: R1-04-primer-modern.md
@@ -880,3 +879,4 @@ read from its open pull request the same day.
 [r214-cheat]: R2-14-debugging-and-tools.md#cheats-states-determinism-and-recompilers
 [r214-hc]: R2-14-debugging-and-tools.md#hardcore-mode-and-its-enforcement
 [r303-fix]: R3-03-ios-distribution.md#corrections-to-approved-notes
+[n401]: R4-01-rust-core-architecture.md

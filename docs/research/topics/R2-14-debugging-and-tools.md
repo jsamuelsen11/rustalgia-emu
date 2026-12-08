@@ -38,7 +38,7 @@ and a frontend-owned session mode; the owner decides.
   and the Rust logging crates.
   Left to other items: the core boundary ([`R2-10`][r2-10]), test suites, replays, and oracles ([`R2-15`][ph2]),
   states and determinism ([`R2-08`][r2-08]), firmware ([`R2-12`][r2-12]), netplay ([`R2-09`][ph2]), testing tools
-  ([`R4-10`][ph4]), and every measurement ([phase 5][ph5]).
+  ([`R4-10`][n410]), and every measurement ([phase 5][ph5]).
 - Builds on the approved notes by link: the map [`R1-90`][r90-tools], the baseline [`R1-92`][r92-core],
   the studies of [Mesen][r61-dbg], [MAME][r54-dbg], [PCSX-Redux][r41-dbg], [BizHawk][r64-tools], [ares][r60-tests],
   [mGBA][r32-other], [jgenesis][r62-front], [SameBoy][r30-state], [SkyEmu][r33-auto], [RetroArch][r63-ach],
@@ -556,13 +556,13 @@ are under [Implications for Rustalgia](#implications-for-rustalgia).
 - **Verification ([`R2-15`][ph2]):** the per-instruction record drives file traces,
   an in-process comparator against a reference log or vector set, and the differential fuzzer of [`R2-01`][r2-01];
   each test labels its oracle by the ranking under [Traces as test oracles](#traces-as-test-oracles).
-- **Testing tools ([`R4-10`][ph4]):** a trace service with first-execution and loop filters and lazy formatting,
+- **Testing tools ([`R4-10`][n410]):** a trace service with first-execution and loop filters and lazy formatting,
   built once for all cores; code-data logs as coverage reports for homebrew and own test programs,
   with no stripped-ROM export; static log levels chosen only in final binaries.
 - **States ([`R2-08`][r2-08]):** tagged frontend blocks for cheats and achievement progress,
   cheats applied at a scheduled point, and never re-run on a rollback load
   ([Cheats, states, determinism](#cheats-states-determinism-and-recompilers)).
-- **Content, dependencies, and release ([`R4-04`][ph4], [`R4-13`][ph4], [phase 6][ph6]):** accept user-entered codes
+- **Content, dependencies, and release ([`R4-04`][n404], [`R4-13`][ph4], [phase 6][ph6]):** accept user-entered codes
   only, parse each device format per system into one record, ship no cheat database, and support no encrypted format
   whose decoder needs seed tables ([Legal and provenance findings](#legal-and-provenance-findings)).
   `gdbstub` (MIT or Apache-2.0) and rcheevos (MIT) are candidates for the dependency review,
@@ -753,3 +753,5 @@ and a page's own date is given where it shows one.
 [tracing-cs]: https://docs.rs/tracing-core/0.1.36/tracing_core/callsite/index.html
 [cargo-feat]: https://doc.rust-lang.org/cargo/reference/features.html
 [galoob]: https://law.resource.org/pub/us/case/reporter/F2/964/964.F2d.965.91-16205.html
+[n404]: R4-04-rust-with-c-and-cpp.md
+[n410]: R4-10-testing.md

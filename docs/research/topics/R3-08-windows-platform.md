@@ -30,7 +30,8 @@ and the ASIO SDK raise licence questions beside GPL-3.0 that the in-box versions
 - Question: as in the Summary.
 - Covered: graphics APIs and drivers, presentation and fullscreen, HDR, timers, audio output, controller input,
   code signing and SmartScreen, the Store and package managers, and Windows on ARM64.
-  Left to [`R4-05`, `R4-06`, `R4-08`, `R4-11`, `R4-12`][ph4], [`R3-07`, `R3-12`][ph3], and phase 5 ([roadmap][ph5]).
+  Left to [`R4-05`][n405], [`R4-06`][n406], [`R4-08`][n408], [`R4-11`][n411], [`R4-12`][n412], [`R3-07`, `R3-12`][ph3],
+  and phase 5 ([roadmap][ph5]).
   Builds by link on the approved notes listed under [Sources](#sources),
   among them [`R1-92`][r92-hosts] and [`R2-01`][r201-host].
 - Outside sources, read on 2026-12-04 under [ADR 0006][adr6] and the [register][reg]: makers' documentation;
@@ -174,7 +175,8 @@ It opens every WASAPI stream in shared mode through the older initialise call,
 with event wakeups and the engine converting format and rate; the callback period is always the engine's default,
 and an optional feature registers the audio thread with the multimedia scheduler
 ([`device.rs`][cpal-dev], L61-L63, L650-L712, L905-L945; [`stream.rs`][cpal-str], L686-L823; observed).
-Version 0.18.0 added rerouting of default streams and hardware latency in timestamps,
+Version 0.18.0 added rerouting of default streams and hardware latency in timestamps
+(0.18.2 stopped reporting the change on WASAPI: [`R4-06`][p406-cpal]),
 and 0.18.2 fixed reported buffer sizes; no entry names exclusive mode or `IAudioClient3`
 ([cpal changelog][cpal-log], L91, L135, L151, L252-L254; searched both terms).
 SDL 3.4.22 also opens shared streams,
@@ -565,7 +567,7 @@ The evidence favours these, for the owner to decide, as the pull request lists:
   and wgpu already meets the DXGI rules with one renderer for all hosts, as [`R2-05`][r205-rec] recommends.
 - **Audio:** Audio 3, SDL 3's audio, since it reaches `IAudioClient3` periods that cpal does not,
   SDL 3 is already in for input, and [`R3-09`][r309-impl] leans the same way for desktop audio;
-  Audio 2 if [`R4-06`][ph4] picks the Rust crates; exclusive mode only as an option with a shared fallback; ASIO off.
+  Audio 2 if [`R4-06`][n406] picks the Rust crates; exclusive mode only as an option with a shared fallback; ASIO off.
 - **Input:** Input 2, SDL 3 at its defaults, as [`R2-13`][r213-rec] chose,
   revisiting GameInput when SDL turns it on for desktop Windows; GameInput offers the most,
   but has no Rust binding and its runtime's terms sit poorly with GPL-3.0.
@@ -581,23 +583,23 @@ The evidence favours these, for the owner to decide, as the pull request lists:
 
 ## Implications for Rustalgia
 
-- **Graphics libraries ([`R4-05`][ph4]):** wgpu's Direct3D 12 surface meets the flip-model rules,
+- **Graphics libraries ([`R4-05`][n405]):** wgpu's Direct3D 12 surface meets the flip-model rules,
   so the work left is Rustalgia's own:
   reading the display's HDR state and applying the SDR white level to menus drawn into an HDR surface
   ([HDR](#hdr); [Graphics 3](#graphics-3-wgpu-with-direct3d-12-as-its-windows-back-end)).
-- **Audio, window, and input libraries ([`R4-06`][ph4]):** weigh SDL 3's `IAudioClient3` periods against cpal's engine
+- **Audio, window, and input libraries ([`R4-06`][n406]):** weigh SDL 3's `IAudioClient3` periods against cpal's engine
   default beside [`R2-06`][r206-out]'s criteria ([Audio](#audio)); prefer SDL 3 to gilrs on Windows, since WGI needs
   focus and gilrs lists no motion sensors ([`R2-13`][r213-rec]); record SDL's hint values in the settings snapshot, so a
   bug report names the path that read the pad ([Controller libraries](#controller-libraries-and-steam)).
 - **Cross-platform layer ([`R3-09`][r309-rec]):** the one Rust frontend holds on Windows with no native shell;
   frame limiting waits on the high-resolution timer
   or the swap chain ([Presentation](#presentation-fullscreen-and-timers)).
-- **CI matrix and recompilers ([`R4-11`][ph4]; [`R4-08`][ph4]):** a windows-11-arm job from the start;
+- **CI matrix and recompilers ([`R4-11`][n411]; [`R4-08`][n408]):** a windows-11-arm job from the start;
   rendering tests on Adreno need a device of the project's own, since hosted runners state no GPU;
   Cranelift and corosensei are tested on that runner before use;
   and recompilers keep a small per-host layer for executable memory and instruction-cache flushes, as Dolphin does
   ([ARM64 drivers](#arm64-drivers-generated-code-test-hardware-and-audience)).
-- **Release engineering ([`R4-12`][ph4]):** remote signing through a service or cloud key,
+- **Release engineering ([`R4-12`][n412]):** remote signing through a service or cloud key,
   a timestamp on every signature, product name and version on every binary, approval per release,
   a code signing policy and privacy statement, and per-architecture installers and archives at an HTTPS release location
   ([Artifact Signing and SignPath](#artifact-signing-and-signpath)).
@@ -612,7 +614,7 @@ The evidence favours these, for the owner to decide, as the pull request lists:
   a phase 5 spike ([roadmap][ph5]) can measure it with a camera
   or photodiode rig of the kind [`R2-07`][r207-method] calls for.
 - Do Cranelift and corosensei work on aarch64-pc-windows-msvc, and how fast is Cranelift's code there?
-  Only a run answers it: a job on the hosted Arm runner, planned under [`R4-11`][ph4] and run in phase 5.
+  Only a run answers it: a job on the hosted Arm runner, planned under [`R4-11`][n411] and run in phase 5.
 - Does turning on SDL's GameInput driver change device coverage or latency on desktop Windows?
   Only a run answers it, in phase 5 ([roadmap][ph5]).
 
@@ -828,3 +830,9 @@ The approved notes were read at commit `2925a48`.
 [pp-faq]: https://www.ppsspp.org/docs/faq/
 [mame-rel]: https://www.mamedev.org/release.html
 [r411-hosted]: R4-11-devices-and-ci.md#hosted-runners-what-exists-and-what-it-costs
+[n405]: R4-05-graphics-libraries.md
+[n406]: R4-06-audio-windowing-input.md
+[n408]: R4-08-recompilation-in-rust.md
+[n411]: R4-11-devices-and-ci.md
+[n412]: R4-12-workspace-and-releases.md
+[p406-cpal]: R4-06-audio-windowing-input.md#audio-cpal-018

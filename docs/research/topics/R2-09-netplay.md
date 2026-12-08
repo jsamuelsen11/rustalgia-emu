@@ -546,7 +546,7 @@ The owner decides, and the core guarantees and build order this needs are under 
 ## Open questions
 
 - How long one frame, a clone, and a checksum take for each core, which sets the rollback window per system:
-  phase 5 measurement with [`R4-09`][ph4].
+  phase 5 measurement with [`R4-09`][n409].
 - Whether input delay and resync keep sessions playable across ordinary home and cellular links: a phase 5 spike,
   after [`R5-06`][ph5].
 
@@ -706,3 +706,4 @@ because the guard blocked their listings.
 [apple-tn3179]: https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy
 [and-doze]: https://developer.android.com/training/monitoring-device-state/doze-standby
 [and-mcl]: https://developer.android.com/reference/android/net/wifi/WifiManager.MulticastLock
+[n409]: R4-09-performance.md

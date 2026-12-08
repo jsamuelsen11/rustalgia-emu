@@ -38,8 +38,8 @@ the owner decides, and an ADR on the core boundary follows.
 - Covered: the call unit, instance ownership, what crosses for video, audio, input, files, firmware, settings, states,
   memory, devices, media, links, and debuggers, errors, threads, versioning, language bridges to Swift, Kotlin, C,
   and the web, and how host libraries are kept out of a core.
-  Left to other items: the Rust architecture of a core ([`R4-01`][ph4]), the language bridges in depth
-  ([`R4-02`, `R4-03`, `R4-04`][ph4]),
+  Left to other items: the Rust architecture of a core ([`R4-01`][n401]), the language bridges in depth
+  ([`R4-02`][n402], [`R4-03`][n403], [`R4-04`][n404]),
   the cross-platform layer ([`R3-09`][ph3]), firmware policy ([`R2-12`][ph2]), input devices ([`R2-13`][ph2]),
   debuggers and achievements ([`R2-14`][ph2]), and every measurement ([`R5-01`, `R5-02`][ph5]).
 - Builds on the approved notes by link and does not repeat them: the map [`R1-90`][r90-bound],
@@ -352,6 +352,8 @@ Swift imports C with no setup, while C++ interoperability needs a switch and "is
 ([Swift and C++][swift-cxx]).
 On Android, Kotlin reaches native code through JNI, whose environment pointer is per thread and cannot be shared
 ([JNI tips][jni-tips], "JavaVM and JNIEnv"); the [jni crate][jni-docs] implements native methods in Rust.
+UniFFI's Kotlin bindings call through JNA, not JNI ([`R4-03`][p403-uniffi]);
+jni 0.22 catches panics in native methods by default ([`R4-03`][p403-jni]).
 Android ranks its JNI advice: minimise marshalling, avoid asynchronous native-managed traffic,
 and minimise the threads that touch JNI
 ([JNI tips][jni-tips], "General tips");
@@ -553,18 +555,18 @@ and what crosses are under [Implications](#implications-for-rustalgia).
     link packets; identity (core version, game hash, settings, firmware).
   - **Both ways:** state save and load with a frame kind
     (kept, replayed, speculative) and output suppression, and room in the container for frontend blocks.
-- **Rust architecture ([`R4-01`][ph4])** inherits no process-wide state, generic host services with static dispatch,
+- **Rust architecture ([`R4-01`][n401])** inherits no process-wide state, generic host services with static dispatch,
   a run-until-time call, and an explicit rule that no host crate enters a core,
   enforced by a cargo-deny ban with the frontends as the only wrappers or by a core build
   for a target with no host libraries ([Keeping host crates out](#keeping-host-crates-out-of-the-core)).
-- **Swift and Kotlin ([`R4-02`, `R4-03`][ph4])** meet the core through few coarse calls,
+- **Swift and Kotlin ([`R4-02`][n402], [`R4-03`][n403])** meet the core through few coarse calls,
   one owning thread per machine with other calls posted to it, buffers the host owns
   (direct buffers on Android),
   and typed events drained by the host, never blocking the core on the user interface
   ([Crossing languages and hosts](#crossing-languages-and-hosts)).
   Before adopting UniFFI or cbindgen,
   search their runtime sources for MPL's Exhibit B and keep the notices of generated files.
-- **C, C++, and libretro ([`R4-04`][ph4])** get a C ABI with an opaque handle and a panic guard on every export,
+- **C, C++, and libretro ([`R4-04`][n404])** get a C ABI with an opaque handle and a panic guard on every export,
   and an in-tree libretro adapter tested as TetaNES does, plus a test that each declared capability works
   ([Keeping host crates out](#keeping-host-crates-out-of-the-core)).
 - **The cross-platform layer ([`R3-09`][ph3])** sits entirely on the frontend side: window, graphics context,
@@ -617,7 +619,6 @@ The approved notes were read at commit `77258ce` of `main`.
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r90-bound]: R1-90-functional-area-map.md#where-the-core-and-frontend-boundary-falls
 [r90-rec]: R1-90-functional-area-map.md#recommendation
@@ -717,3 +718,9 @@ The approved notes were read at commit `77258ce` of `main`.
 [deny]: https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
 [r404-unwind]: R4-04-rust-with-c-and-cpp.md#panics-exceptions-and-unwinding
 [r402-uniffi]: R4-02-rust-with-swift.md#uniffis-swift-output
+[n401]: R4-01-rust-core-architecture.md
+[n402]: R4-02-rust-with-swift.md
+[n403]: R4-03-rust-with-kotlin.md
+[n404]: R4-04-rust-with-c-and-cpp.md
+[p403-jni]: R4-03-rust-with-kotlin.md#hand-written-jni-with-the-jni-crate
+[p403-uniffi]: R4-03-rust-with-kotlin.md#uniffis-kotlin-output

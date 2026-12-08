@@ -317,7 +317,7 @@ Play!'s storage-buffer GS path is the same approach for blending (above).
 
 Sources: Vulkan, the [specification's "Features" chapter][vk-feat] (observed) and,
 for interlock, [R1-03][r1-03] (secondary); Metal, Apple's [colour-attachment descriptor][apple-ca],
-which documents blending and no logic operation
+which documents blending and no logic operation (the cells "not read" are filled in [`R4-05`][p405-apple])
 (observed in the page's data file, served by the same host, since the page is drawn by script),
 and Dolphin's [`MTLUtil.mm`][dol-mtl], which turns framebuffer fetch on for the Apple GPU family at L315,
 always on iOS at L272, and on some Intel Macs by detection at L317-L318 (observed); Direct3D 12,
@@ -348,7 +348,8 @@ In wgpu, OpenGL ES 3.0 and WebGL2 have no compute shaders ([downlevel flags][wgp
 - wgpu calls itself "a cross-platform, safe, pure-Rust graphics API" on Vulkan, Metal, Direct3D 12, and OpenGL,
   and on WebGL2 and WebGPU in a browser; Vulkan, Metal, Direct3D 12, and WebGPU are first-class, OpenGL best effort
   ([wgpu README][wgpu-readme], default branch naming v30; observed).
-  It breaks its API every three months, with a minimum Rust version of 1.87 (same README).
+  It breaks its API every three months, with a minimum Rust version of 1.87
+  (same README); the measured gap is 98 days on average and widening ([`R4-05`][p405-rel]).
 - wgpu-hal 30.0.2 reaches Vulkan through ash, Metal through objc2-metal, OpenGL through glow,
   and Direct3D 12 through the windows crate
   ([crates.io][crates-hal]; observed).
@@ -732,3 +733,5 @@ The closed paths named in Scope are not sources and are not listed.
 [wgpu-pc]: https://docs.rs/wgpu/30.0.2/wgpu/struct.PipelineCache.html
 [wgpu-readme]: https://github.com/gfx-rs/wgpu
 [r312-mac]: R3-12-other-hosts.md#macos-graphics-executable-memory-signing-and-stores
+[p405-rel]: R4-05-graphics-libraries.md#releases-churn-and-who-ships-on-wgpu
+[p405-apple]: R4-05-graphics-libraries.md#apple-metal-moltenvk-and-kosmickrisp

@@ -35,7 +35,7 @@ while ownership is the Rust projects' most frequent regret (inference in [`R1-91
 - Covered: 8-bit consoles to the sixth generation, home computers and arcade boards where they add a demand,
   and the host side of fast memory on Windows, macOS, Linux, Android, iOS, and the web.
   Processor execution and recompilers are left to [`R2-01`][ph2], scheduling to [`R2-03`][ph2],
-  save states to [`R2-08`][ph2], crate and architecture patterns to [`R4-01`][ph4],
+  save states to [`R2-08`][ph2], crate and architecture patterns to [`R4-01`][n401],
   and the measurement of bus designs to the spike [`R5-04`][ph5].
 - Sources: the approved notes listed under Sources, linked and not repeated; a claim that restates one keeps its marker.
   Outside sources were checked against the [register][reg] under [ADR 0006][adr6]:
@@ -530,7 +530,7 @@ The owner decides.
   (32X, Saturn, DS)
   need a catch-up shape that does not run one processor inside another's access,
   or a guarded exception to the borrow rules.
-- **Ownership and dispatch feed [`R4-01`][ph4].**
+- **Ownership and dispatch feed [`R4-01`][n401].**
   A context generic over a cycle-sized bus, views assembled per step, enums for closed sets,
   and access kinds as type parameters give static dispatch
   ([Dispatch cost](#dispatch-cost-in-rust));
@@ -730,3 +730,4 @@ Repository files are pinned to the commit examined.
 [book-gen]: https://doc.rust-lang.org/book/ch10-01-syntax.html
 [miri]: https://github.com/rust-lang/miri
 [enum-disp]: https://docs.rs/enum_dispatch/0.3.13/enum_dispatch/
+[n401]: R4-01-rust-core-architecture.md

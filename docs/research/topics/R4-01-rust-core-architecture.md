@@ -638,9 +638,9 @@ and whether the core crates are held to no-std.
   ([Reference, attributes][ref-nonex]);
   and every C-ABI export catches panics, since an uncaught one aborts
   ([Crates, features, and targets](#crates-features-and-targets)).
-- **[`R4-08`][ph4]** keeps recompilers in their own crates over an interpreter core, as GameRoy does,
+- **[`R4-08`][n408]** keeps recompilers in their own crates over an interpreter core, as GameRoy does,
   with the register record in C layout reached by offset; that crate is where unsafe code on the memory path sits.
-- **[`R4-12`][ph4]** takes the workspace shape and the profiles the findings support: dev at optimisation level 1,
+- **[`R4-12`][n412]** takes the workspace shape and the profiles the findings support: dev at optimisation level 1,
   thin link-time optimisation for everyday release,
   a distribution profile with full link-time optimisation and one unit,
   to be measured since TetaNES found full LTO bought nothing for a single-crate core,
@@ -660,7 +660,7 @@ and whether the core crates are held to no-std.
 
 - What does monomorphisation cost in build time when one processor crate serves several systems,
   with and without a hooked twin?
-  No figure is published; [`R5-04`][ph5] can measure it, and [`R4-12`][ph4] uses the figure.
+  No figure is published; [`R5-04`][ph5] can measure it, and [`R4-12`][n412] uses the figure.
 - Does a hooked step with no tool attached cost anything measurable?
   [`R5-04`][ph5] can measure it.
 
@@ -834,3 +834,5 @@ and the Rust documentation is that of stable 1.100.1.
 [blog-survey]: https://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results/
 [miri]: https://github.com/rust-lang/miri/blob/1701b5e1c9914855de3e98e1ce5c4a1bbe8e78d8/README.md
 [r412-prof]: R4-12-workspace-and-releases.md#linkers-debug-information-and-profiles
+[n408]: R4-08-recompilation-in-rust.md
+[n412]: R4-12-workspace-and-releases.md

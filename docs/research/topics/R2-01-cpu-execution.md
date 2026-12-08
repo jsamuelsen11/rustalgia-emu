@@ -38,7 +38,7 @@ and a core contract and memory design that leave room for a recompiler; the owne
 - Covered: interpreters, cached and IR interpreters, dynamic recompilers, ahead-of-time translation,
   the Rust code generators and executable-memory rules of each host, and how engines are checked against each other.
   Left to other items: memory maps and fast memory in depth ([`R2-02`][ph2]), the iOS execution model in full
-  ([`R3-01`][ph3]), the choice of a Rust code generator ([`R4-08`][ph4]), and every measurement ([`R5-07`][ph5]).
+  ([`R3-01`][ph3]), the choice of a Rust code generator ([`R4-08`][n408]), and every measurement ([`R5-07`][ph5]).
   Builds on the approved notes by link: the map [`R1-90`][r90], the primers [`R1-02`][r02], [`R1-03`][r03],
   and [`R1-04`][r04], the family surveys and emulator studies cited below, and the Rust emulators of [`R1-67`][r67];
   each study's Scope gives its own sources, tiers, and closed parts.
@@ -518,7 +518,7 @@ the owner decides.
   (inference from the host rules):
   one region, writes through one narrow step, cache flushes on every ARM64 host
   ([Rust code generators](#rust-code-generators-and-executable-memory)).
-  This feeds [`R4-08`][ph4].
+  This feeds [`R4-08`][n408].
 - **Measurements before commitment:** a cached interpreter for the PS1 or N64 on an iPhone,
   and a toy recompiler against it, are the subject of [`R5-07`][ph5]; Rust dispatch forms
   (match, function-pointer table, pre-decoded closures)
@@ -537,7 +537,7 @@ the owner decides.
 - What are Cranelift's compile latency and code quality on emulator blocks, on phones and on Windows for ARM64?
   No figure on emulator blocks or phones was found
   (searched the Cranelift and cranelift-jit READMEs, the copy-and-patch abstract, and Lazuli's study);
-  a spike under [`R4-08`][ph4] or [`R5-07`][ph5] can answer it.
+  a spike under [`R4-08`][n408] or [`R5-07`][ph5] can answer it.
 
 ## Sources
 
@@ -583,7 +583,6 @@ The approved notes were read at commit `7238073` of `main`.
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r90]: R1-90-functional-area-map.md
 [r90-tech]: R1-90-functional-area-map.md#technique-by-emulator-and-area
@@ -704,3 +703,4 @@ The approved notes were read at commit `7238073` of `main`.
 [r408-cost]: R4-08-recompilation-in-rust.md#cranelift-what-it-costs
 [r408-interp]: R4-08-recompilation-in-rust.md#interpreters-that-need-no-code-generation
 [r408-mem]: R4-08-recompilation-in-rust.md#executable-memory-on-each-host
+[n408]: R4-08-recompilation-in-rust.md
