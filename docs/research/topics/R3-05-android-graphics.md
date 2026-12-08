@@ -452,6 +452,7 @@ Device farms do not list GPUs.
 and advises against virtual devices for them;
 neither its [device page][fb-dev] nor the AWS [device][aws-dev] or [API][aws-api] pages names a GPU
 (searched for Adreno, Mali, PowerVR, Xclipse, and GPU).
+Test Lab shuts down on 2027-09-30; its successor is in preview and needs billing ([`R4-11`][r411-farms]).
 Ten physical devices for five minutes a day costs about 1.67 US dollars on Firebase's Blaze plan
 after its 30 free minutes, and 8.50 on AWS at 0.17 a minute after a one-time 1,000 free minutes
 ([Firebase pricing][fb-price]; [AWS pricing][aws-price]; calculated).
@@ -754,3 +755,4 @@ The approved notes were read at commit `03086b3` of `main`.
 [crates]: https://crates.io/
 [crates-wgpu]: https://crates.io/crates/wgpu
 [crates-ash]: https://crates.io/crates/ash
+[r411-farms]: R4-11-devices-and-ci.md#device-farms-and-their-churn

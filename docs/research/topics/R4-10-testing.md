@@ -234,6 +234,7 @@ It partitions tests across machines ([partitioning][nx-part]), and archives a bu
 naming "a machine with a GPU attached" as one use ([archiving][nx-arch]).
 On retries, "By default, flaky tests are treated as ultimately successful" ([retries][nx-retry]);
 for a deterministic core a flaky result is itself a bug (inference).
+Since 0.9.131 nextest can fail a run on a flaky test itself ([`R4-11`][r411-cache]).
 Its cost is a thicker interface: a custom harness must follow nextest's listing and exact-name rules,
 or N tests can cost N full listings ([custom harnesses][nx-custom], dated 2026-05-05).
 
@@ -795,3 +796,4 @@ The approved notes were read on `main` at commit `94a849c`.
 [mut-perf]: https://mutants.rs/performance.html
 [mut-time]: https://mutants.rs/timeouts.html
 [mut-shard]: https://mutants.rs/shards.html
+[r411-cache]: R4-11-devices-and-ci.md#caches-triggers-and-unreliable-hosts

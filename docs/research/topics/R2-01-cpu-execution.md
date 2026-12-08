@@ -184,7 +184,7 @@ The evidence runs from published speed claims down to leads; the table is built 
   and not on x86 ([`R4-09`][r409-arm]).
 - Stable Rust has no computed goto (from memory), and explicit tail calls,
   the other route to threaded code that Ertl and Gregg name, are an unstable feature with tracking issue 112788
-  ([Unstable Book][tailcalls]).
+  ([Unstable Book][tailcalls]; still an experiment, and Wasmi gets tail calls on stable: [`R4-08`][r408-interp]).
   The Rust emulators read dispatch through tables indexed by opcode ([R1-67][r67-rbang]; [R1-67][r67-teta]).
 
 ### Timing inside an instruction
@@ -358,7 +358,7 @@ The evidence runs from published speed claims down to leads; the table is built 
 - A new minor version of cranelift-codegen came out in each of October and November 2026
   ([crates.io versions][cl-crates]; observed),
   so about monthly (inference); Lazuli pins 0.135, three minors behind by 2026-11-20
-  ([Lazuli Cargo.toml][laz-cargo], lines 69 to 79; calculated).
+  ([Lazuli Cargo.toml][laz-cargo], lines 69 to 79; calculated); 0.138.1 by 2026-12-05 ([`R4-08`][r408-cost]).
   The helper crate for JIT use says "This crate is extremely experimental." ([cranelift-jit README][cl-jit]).
 - Lazuli, the one Rust recompiler studied, wrote its own executable-memory allocator, unwind registration,
   relocation helpers, and block cache around Cranelift ([R1-53][r53-lazuli]).
@@ -385,7 +385,7 @@ The evidence runs from published speed claims down to leads; the table is built 
   and under the Hardened Runtime an app may create one memory region with the JIT flag;
   Apple silicon stops a thread from writing and running a region at once, and "On Apple silicon,
   the instruction caches aren't coherent with data caches"
-  ([Apple JIT entitlement][apple-jit]; [Apple JIT porting guide][apple-port]).
+  ([Apple JIT entitlement][apple-jit]; [Apple JIT porting guide][apple-port]; an allow-list route: [`R4-08`][r408-mem]).
 - iOS store builds get no JIT: Apple offers it only to alternative browser engines, in the EU
   ([Apple browser engines][apple-browser])
   and, since iOS 26.2, in Japan ([`R3-01`][r301]),
@@ -701,3 +701,6 @@ The approved notes were read at commit `7238073` of `main`.
 [ms-acg]: https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-process_mitigation_dynamic_code_policy
 [sideload-jit]: https://github.com/StikDebug/StikDebug/blob/63713ea2100660dc7066ee0e8d962858026f97aa/README.md
 [r409-arm]: R4-09-performance.md#arm-cores-and-the-budget-per-guest-cycle
+[r408-cost]: R4-08-recompilation-in-rust.md#cranelift-what-it-costs
+[r408-interp]: R4-08-recompilation-in-rust.md#interpreters-that-need-no-code-generation
+[r408-mem]: R4-08-recompilation-in-rust.md#executable-memory-on-each-host

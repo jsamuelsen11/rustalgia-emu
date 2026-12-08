@@ -75,9 +75,13 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R3-11](R3-11-accessibility-localisation-privacy.md) | What accessibility, localisation, and privacy Rustalgia must provide from its first release |
 | [R3-12](R3-12-other-hosts.md) | Which other hosts to take on, and what the core must keep possible for them |
 | [R4-01](R4-01-rust-core-architecture.md) | How to structure emulator cores in Rust: crates, buses, ownership, and seams |
+| [R4-02](R4-02-rust-with-swift.md) | How Rust meets Swift: bindings, packaging, threads, and panics on Apple hosts |
 | [R4-04](R4-04-rust-with-c-and-cpp.md) | When to reuse a C or C++ library, and how to bind and govern one |
+| [R4-08](R4-08-recompilation-in-rust.md) | Whether and how to recompile in Rust, and the interpreters that avoid it |
 | [R4-09](R4-09-performance.md) | How to profile, benchmark, and tune builds, and the speed budget per system class |
 | [R4-10](R4-10-testing.md) | How to test cores with test ROMs, instruction vectors, frame goldens, and fuzzing |
+| [R4-11](R4-11-devices-and-ci.md) | Which CI jobs and device farms test each host, and how releases are signed |
+| [R4-12](R4-12-workspace-and-releases.md) | How to lay out the workspace, keep builds fast, and cut releases |
 
 ## Conventions
 

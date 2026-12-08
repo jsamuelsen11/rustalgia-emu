@@ -412,11 +412,11 @@ Apple's [XCFramework guide][xcf] tells builds outside Xcode to make one static l
 keep device and simulator libraries separate, and combine them with xcodebuild;
 dynamic linking on iOS needs framework bundles, so a cdylib is not the route (inference);
 Apple's bundle table allows dynamic libraries there, so this is a project choice ([`R4-04`][r404-link]).
-The XCFramework step runs only on macOS (inference, for [`R4-12`][ph4]).
+The XCFramework step runs only on macOS (inference; see [`R4-12`][r412-ios]).
 Bitcode is no constraint: the App Store stopped accepting it from Xcode 14 ([release notes][xcode14]).
 Mozilla shipped its Rust components to Firefox for iOS as one XCFramework library behind a Swift package
-([rust-components-swift][mozilla-rcs], now deprecated);
-[UniFFI's Xcode guide][uniffi-xcode] leaves the staticlib build to the project.
+([rust-components-swift][mozilla-rcs], now deprecated; Firefox for iOS now uses a local Swift package:
+[`R4-02`][r402-ship]); [UniFFI's Xcode guide][uniffi-xcode] leaves the staticlib build to the project.
 [`R2-10`][r210-bind] has the binding tools.
 
 ### Designs that need no executable memory
@@ -434,7 +434,7 @@ not a second translator (inference); that is [`R2-01`][r201-rec]'s shared IR mad
 and describes cheap variable-length decoding, operands decoded inside each handler, fused instructions,
 and one definition from which decoder, encoder, and disassembler come (lines 26 to 104; observed).
 Wasmtime's [workspace manifest][wt-cargo] declares build settings for Pulley tail calls among its custom settings
-(lines 248 to 251; observed);
+(lines 248 to 251; observed; Wasmi's tail-call dispatch is in [`R4-08`][r408-interp]);
 that they are opt-in and gate tail-call dispatch is an inference from their names,
 and Rust's explicit tail calls are still experimental ([tracking issue 112788][rust-112788], updated 2026-11-03).
 
@@ -761,3 +761,6 @@ Notes of this repository were read on `main` at the same date.
 [wp-a18]: https://en.wikipedia.org/w/index.php?title=Apple_A18&oldid=1384609758
 [wp-a19]: https://en.wikipedia.org/w/index.php?title=Apple_A19&oldid=1387052784
 [r404-link]: R4-04-rust-with-c-and-cpp.md#linking-and-packaging-on-each-host
+[r402-ship]: R4-02-rust-with-swift.md#projects-that-ship-rust-inside-swift-apps
+[r408-interp]: R4-08-recompilation-in-rust.md#interpreters-that-need-no-code-generation
+[r412-ios]: R4-12-workspace-and-releases.md#ios-builds-xcframework-symbols-and-size
