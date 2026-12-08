@@ -4192,6 +4192,24 @@ other | rust-av/speexdsp-rs | BSD-3-Clause per crates.io | speexdsp resampler cr
 other | haileys/soxr-rs | LGPL-2.1 per crates.io | libsoxr binding; unopened | 2026-12-07 | crates.io
 other | gilrs-project/gilrs | Apache-2.0/MIT | gilrs; key form the guard matches | 2026-12-07 | crates.io README
 
+# Sources first cited by R4-07, interface toolkits (2026-12-07): egui companion crates, other Rust UI crates, Crux and
+# BoltFFI, and two company blogs. No path was closed.
+other | anhosh/egui_dock | MIT | docking crate for egui; formerly adanos020/egui_dock | 2026-12-07 | README, crates.io
+other | rerun-io/egui_crates | MIT OR Apache-2.0 | egui_tiles, egui_table monorepo | 2026-12-07 | README, crates.io
+other | rerun-io/egui_tiles | MIT OR Apache-2.0 | redirects to rerun-io/egui_crates | 2026-12-07 | README, crates.io
+other | longbridge/gpui-kit | Apache-2.0 | gpui component kit | 2026-12-07 | README, crates.io
+other | dioxuslabs/blitz | MIT OR Apache-2.0 | Dioxus native renderer; beta | 2026-12-07 | README, crates.io
+other | polymeilex/rfd | MIT | native file dialog crate | 2026-12-07 | README, docs.rs
+other | tauri-apps/muda | Apache-2.0 OR MIT | native menu crate; unopened | 2026-12-07 | crates.io
+other | latias94/dear-imgui-rs | MIT OR Apache-2.0 per crates.io | Dear ImGui bindings via cimgui | 2026-12-07 | README
+other | grovesnl/glyphon | MIT OR Apache-2.0 OR Zlib | wgpu text on cosmic-text | 2026-12-07 | README, crates.io
+other | yatekii/imgui-wgpu-rs | MIT OR Apache-2.0 per crates.io | wgpu renderer for imgui-rs | 2026-12-07 | crates.io
+other | redbadger/crux | Apache-2.0 | Rust shared-core app framework | 2026-12-07 | licence API, README
+other | boltffi/boltffi | MIT | Rust binding generator; metadata only | 2026-12-07 | repo API
+other | www.boltffi.dev | none read | BoltFFI documentation site | 2026-12-07 | home page
+other | www.photoroom.com/inside-photoroom | none stated | PhotoRoom engineering blog | 2026-12-07 | one post
+other | proton.me/blog | none stated | Proton company blog; maker prose | 2026-12-07 | one post
+
 other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
 other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
 other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
