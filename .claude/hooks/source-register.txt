@@ -4178,6 +4178,20 @@ other | bve-reborn/rend3 | MIT OR Apache-2.0 OR Zlib | wgpu 3D renderer; archive
 other | femtovg/femtovg | MIT OR Apache-2.0 per crates.io | 2D vector renderer | 2026-12-07 | README, crates.io
 other | ruffle-rs/ruffle | MIT OR Apache-2.0 | Flash Player emulator on wgpu; not a console | 2026-12-07 | README
 
+# Sources first cited by R4-06, audio, windowing, and input (2026-12-07): audio and input crates, the AGDK, and the
+# key form the guard matches for gilrs. Valve's partner documentation pages carry a confidentiality banner: closed.
+other | mozilla/audio_thread_priority | MPL-2.0 per crates.io | RT thread priority crate | 2026-12-07 | README, docs.rs
+other | emberian/evdev | Apache-2.0 OR MIT per crates.io | Rust evdev crate | 2026-12-07 | README, crates.io
+other | cmr/evdev | Apache-2.0 OR MIT per crates.io | evdev crate's listed repo | 2026-12-07 | README
+other | android.googlesource.com/platform/frameworks/opt/gamesdk | Apache-2.0 | AGDK; Paddleboat | 2026-12-07 | LICENSE
+closed | partner.steamgames.com/documentation | none stated | Valve Confidential banner; NDA pages | 2026-12-07 | banner
+other | codeberg.org/maia/sdl3-sys-rs | Zlib per crates.io | sdl3-sys and sdl3-src crates | 2026-12-07 | crates.io
+other | rustaudio/rodio | MIT OR Apache-2.0 per crates.io | audio playback crate on cpal | 2026-12-07 | crates.io
+other | prior99/rust-samplerate | BSD-2-Clause per crates.io | libsamplerate binding; unopened | 2026-12-07 | crates.io
+other | rust-av/speexdsp-rs | BSD-3-Clause per crates.io | speexdsp resampler crate; unopened | 2026-12-07 | crates.io
+other | haileys/soxr-rs | LGPL-2.1 per crates.io | libsoxr binding; unopened | 2026-12-07 | crates.io
+other | gilrs-project/gilrs | Apache-2.0/MIT | gilrs; key form the guard matches | 2026-12-07 | crates.io README
+
 other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
 other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
 other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
