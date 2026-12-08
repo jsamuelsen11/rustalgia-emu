@@ -4156,6 +4156,21 @@ other | docs.fastlane.tools | none read | fastlane user documentation | 2026-12-
 other | developers.google.com/android-publisher | none stated | Play Developer API docs; maker | 2026-12-05 | four pages
 other | yonaskolb/xcodegen | MIT | Xcode project generator; no console code | 2026-12-05 | licence API, README
 
+# Sources first cited by R4-03, Rust with Kotlin (2026-12-05): Kotlin and Gradle docs, JNI and NDK crates, and apps
+# that ship Rust behind Kotlin. LibretroDroid is GPL-3.0 but walled until its tree is listed for closures.
+other | kotlinlang.org | content licence not read | Kotlin and kotlinx docs, maker JetBrains | 2026-12-05 | pages
+other | docs.gradle.org | none read | Gradle user manual, maker | 2026-12-05 | page
+other | firebase.google.com/docs/crashlytics | Google site terms | Crashlytics docs, maker | 2026-12-05 | NDK page
+other | java-native-access/jna | Apache-2.0 OR LGPL-2.1-or-later | Java native access; UniFFI dep | 2026-12-05 | LICENSE
+other | gradle/actions | MIT, proprietary cache part | Gradle CI actions | 2026-12-05 | LICENSE, DISTRIBUTION.md
+other | jinleili/wgpu-in-app | MIT | wgpu in iOS and Android apps; README read | 2026-12-05 | licence API, README
+other | matrix-org/matrix-rust-components-kotlin | Apache-2.0 per README | Kotlin AARs of the SDK | 2026-12-05 | README
+other | element-hq/element-x-android | AGPL-3.0 | Matrix client over the Rust SDK | 2026-12-05 | licence API, README
+walled | swordfish90/libretrodroid | GPL-3.0 | Lemuroid's frontend library; tree unlisted | 2026-12-05 | licence, README
+other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
+other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
+other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
+
 closed | digital-sound-antiques/emu2413 | MIT | YM2413, VRC7 ROM patches; precaution | 2026-12-02 | README, LICENSE
 closed | jsgroth/jgenesis/master/backend/ym-opll/src | GPL-3.0 | OPLL ROM patches; precaution | 2026-12-02 | README
 closed | ares-emulator/ares/master/ares/component/audio/ym2413/constants | ISC | OPLL patches | 2026-12-02 | listing

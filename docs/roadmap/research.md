@@ -244,7 +244,7 @@ Done when all are done.
       Depends on R1-62, R1-67, R2-03.
 - [x] **R4-02** Rust with Swift.
       Depends on R3-02.
-- [ ] **R4-03** Rust with Kotlin.
+- [x] **R4-03** Rust with Kotlin.
       Depends on R3-04.
 - [x] **R4-04** Rust with C and C++, and reusing existing libraries.
       Depends on R0-03.
