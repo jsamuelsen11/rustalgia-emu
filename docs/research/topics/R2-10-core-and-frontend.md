@@ -392,7 +392,7 @@ UniFFI is used in Firefox for Android and iOS, and is "a long way from a 1.0 rel
 It serialises strings, records, and sequences into a byte buffer
 ([UniFFI lifting][uniffi-lift]);
 its zero-copy byte slice flows only into Rust
-([UniFFI bytes][uniffi-bytes]);
+([UniFFI bytes][uniffi-bytes]; 0.33.0 adds a mutable borrow that fills a host buffer in place: [`R4-02`][r402-uniffi]);
 and it rejects objects whose methods take a mutable borrow, since foreign code may call from any thread
 ([UniFFI objects][uniffi-obj]).
 So a frame returned per call is copied,
@@ -716,3 +716,4 @@ The approved notes were read at commit `77258ce` of `main`.
 [abi-stable]: https://docs.rs/abi_stable/0.11.3/abi_stable/
 [deny]: https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
 [r404-unwind]: R4-04-rust-with-c-and-cpp.md#panics-exceptions-and-unwinding
+[r402-uniffi]: R4-02-rust-with-swift.md#uniffis-swift-output

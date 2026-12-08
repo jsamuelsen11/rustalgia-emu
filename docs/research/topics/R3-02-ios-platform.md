@@ -94,6 +94,7 @@ Apple puts release symbols in a dSYM, and without uploading it crash reports fro
 ([debugging information][ap-dsym]);
 rustc's split debug information defaults to a separate dSYM on macOS
 ([codegen options][rust-cg]), and that the iOS targets share that default is an inference to check in [`R5-01`][ph5].
+For a static library Xcode's link makes the dSYM, and the table's "DIY-Tier" is stale ([`R4-02`][r402-fix]).
 An app may be 4 GB uncompressed, with at most 500 MB in all its code sections ([build file sizes][ap-sizes]).
 
 | Tool | Version | What its README says | Limit stated |
@@ -837,3 +838,4 @@ The approved notes were read on `main` at `2925a48`.
 [gh-search]: https://github.com/search?q=emulator+ios+language%3ARust&type=repositories
 [vf]: https://github.com/agg23/virtualfriend/blob/master/README.md
 [ruffle-ios]: https://github.com/madsmtm/ruffle-ios/blob/main/README.md
+[r402-fix]: R4-02-rust-with-swift.md#corrections-to-approved-notes

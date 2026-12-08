@@ -356,6 +356,7 @@ Anti-Features are labels, not bars; apps marked Tracking are hidden by default (
   once its rebuild matches the developer's byte for byte apart from the signature;
   "Anything built using the NDK will be much more sensitive"
   ([Reproducible Builds][fd-rb]), and the page asks Rust builds for a pinned toolchain and trimmed paths (observed).
+  It also warns about apksigner from build-tools 35 and later ([`R4-11`][r411-sign]).
 - **Verification.**
   F-Droid says it cannot make developers register nor take over application identifiers,
   and that the decree would end it "as we know them today" ([F-Droid, 29 September 2025][fd-decree]).
@@ -799,3 +800,4 @@ Notes of this repository were read on `main` at `35bd77d`.
 [dol-build]: https://github.com/dolphin-emu/dolphin/blob/ab643b93f698f8d5b26b491db6e408d83edf33b1/Source/Android/app/build.gradle.kts
 [dol-strings]: https://github.com/dolphin-emu/dolphin/blob/ab643b93f698f8d5b26b491db6e408d83edf33b1/Source/Android/app/src/main/res/values/strings.xml
 [pp-build]: https://github.com/hrydgard/ppsspp/blob/35d5a3a11c52718c4b4fb2cac91f64f799b56412/android/build.gradle.kts
+[r411-sign]: R4-11-devices-and-ci.md#signing-keys-and-release-provenance

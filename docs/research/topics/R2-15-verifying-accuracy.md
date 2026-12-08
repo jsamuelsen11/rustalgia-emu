@@ -221,6 +221,7 @@ read on 2026-12-02 and again on 2026-12-03, which show rules only, not reviewers
 - PPSSPP's headless build runs a program, prints only its output, and compares it line by line with an expected file,
   or a screenshot by mean squared error with a default limit of zero; it exits 0 if all pass
   ([PPSSPP headless README][pp-headless]).
+  Its 32-bit Arm, LoongArch64, and RISC-V64 tests run under qemu-user on x64 runners ([`R4-11`][r411-hosted]).
   The README calls the software renderer the "most deterministic" and hard-codes the configuration (same).
   CI runs the pass list on Windows, macOS, and Linux, on Linux once per processor engine
   ([PPSSPP build.yml][pp-build], lines 198 to 224 and 573 to 595),
@@ -696,3 +697,4 @@ The approved notes were read on `main` at commit `77258ce`.
 [sigrok]: https://sigrok.org/wiki/Main_Page
 [gbint]: https://github.com/Staacks/gbinterceptor
 [r410-content]: R4-10-testing.md#test-content-licences-formats-and-what-may-be-vendored
+[r411-hosted]: R4-11-devices-and-ci.md#hosted-runners-what-exists-and-what-it-costs

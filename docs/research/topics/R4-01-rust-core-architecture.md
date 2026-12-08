@@ -461,7 +461,8 @@ the dev profile has 256 units, checks overflow, and does not optimise ([Cargo pr
 TetaNES and GameRoy set the dev profile to optimisation level 1
 ([TetaNES workspace][teta-root], lines 71 to 75; [GameRoy workspace][gr-root], lines 121 to 122),
 and jgenesis adds a dev-fast profile at level 1 because "most of the emulators are unusably slow without optimizations"
-([jgenesis workspace][jg-root], lines 138 to 145); none of the three turns overflow checks on in any profile.
+([jgenesis workspace][jg-root], lines 138 to 145; the rest in [`R4-12`][r412-prof]);
+none of the three turns overflow checks on in any profile.
 Each also has a profile with full link-time optimisation and one code-generation unit:
 jgenesis's release-lto beside a thin-LTO release (lines 151 to 164), TetaNES's release
 (lines 86 to 91), and GameRoy's fast profile (lines 143 to 150).
@@ -832,3 +833,4 @@ and the Rust documentation is that of stable 1.100.1.
 [blog-181]: https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/
 [blog-survey]: https://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results/
 [miri]: https://github.com/rust-lang/miri/blob/1701b5e1c9914855de3e98e1ce5c4a1bbe8e78d8/README.md
+[r412-prof]: R4-12-workspace-and-releases.md#linkers-debug-information-and-profiles

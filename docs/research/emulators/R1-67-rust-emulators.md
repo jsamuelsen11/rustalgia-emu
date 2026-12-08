@@ -1094,6 +1094,7 @@ Reproducibility rests on the committed lock file and a locked build in CI.
 Each row rests on the sub-sections above;
 the jgenesis row comes from [its study](R1-62-jgenesis.md#rust-design-choices-in-summary) and is (secondary);
 "not shown" for gopher64 means that its prose is silent.
+Resolvers and workspace inheritance are compared in [`R4-12`][r412-layout].
 
 **Crate and workspace layout.**
 
@@ -1591,3 +1592,4 @@ and the [register](../../../.claude/hooks/source-register.txt).
 [t-readme]: https://github.com/lukexor/tetanes/blob/f90064aa861fb0bb6e76289393f6173bccf288f9/README.md
 [t-repo]: https://github.com/lukexor/tetanes
 [t-v3]: https://github.com/lukexor/tetanes/blob/f90064aa861fb0bb6e76289393f6173bccf288f9/tetanes-core/src/fs/v3.rs
+[r412-layout]: ../topics/R4-12-workspace-and-releases.md#how-the-rust-emulators-lay-out-their-workspaces

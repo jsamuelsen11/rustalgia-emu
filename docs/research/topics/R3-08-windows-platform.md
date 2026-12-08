@@ -392,7 +392,7 @@ and flushes the instruction cache through the Windows call
 ([`MemoryUtil.cpp`][dol-mem], L13-L45, L96-L125; [`Arm64Emitter.cpp`][dol-a64], L136-L170; observed),
 as Microsoft tells programs that generate or modify code to do ([`FlushInstructionCache`][ms-flush], 2024-02-22).
 GitHub's hosted Windows 11 Arm runners have 4 processors and 16 GB, with no GPU stated
-([hosted runners][gh-run]),
+([hosted runners][gh-run]; public repositories only: [`R4-11`][r411-hosted]),
 and as standard runners are free in public repositories ([Actions billing][gh-bill]); SDL builds an ARM64 job on one
 ([`create-test-plan.py`][sdl-ci], L148; observed).
 
@@ -827,3 +827,4 @@ The approved notes were read at commit `2925a48`.
 [pp-dl]: https://www.ppsspp.org/download/
 [pp-faq]: https://www.ppsspp.org/docs/faq/
 [mame-rel]: https://www.mamedev.org/release.html
+[r411-hosted]: R4-11-devices-and-ci.md#hosted-runners-what-exists-and-what-it-costs

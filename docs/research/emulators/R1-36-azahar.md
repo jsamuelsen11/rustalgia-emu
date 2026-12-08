@@ -413,7 +413,8 @@ and the job continues ([`win-msvc.sh`][ci-msvc]); the cross-built Windows and An
 and the libretro builds, iOS among them, turn the tests off ([`libretro-ci.yml`][ci-libretro]).
 Releases pass through alphas (observed in the release list: 2127.0-alpha1 to alpha4)
 and release candidates meant to last seven days ([2127.1-rc1][r-2127-1-rc1]),
-and since [2125.1.2][r-2125-1-2] are immutable, with a bill of materials and a build attestation for each asset.
+and since [2125.1.2][r-2125-1-2] are immutable, with a bill of materials and a build attestation for each asset
+(on tag builds only: [`R4-11`][r411-sign]).
 
 The [compatibility list][compat-json] held 1,214 titles at its commit, of which 663 were untested.
 Of the 551 rated, 367 were rated Perfect or Great, 115 Okay, and 69 worse (calculated from the data file).
@@ -822,3 +823,4 @@ Addresses in code spans are closed or unevaluated and are not linked.
 [t-merry]: https://github.com/azahar-emu/azahar/blob/c5177f309d4f4efac669623dddeb08e2e5262da1/src/tests/audio_core/merryhime_3ds_audio/README.md
 [t-shader]: https://github.com/azahar-emu/azahar/blob/c5177f309d4f4efac669623dddeb08e2e5262da1/src/tests/video_core/shader.cpp
 [t-timing]: https://github.com/azahar-emu/azahar/blob/c5177f309d4f4efac669623dddeb08e2e5262da1/src/tests/core/core_timing.cpp
+[r411-sign]: ../topics/R4-11-devices-and-ci.md#signing-keys-and-release-provenance

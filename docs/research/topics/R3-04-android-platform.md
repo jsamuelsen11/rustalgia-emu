@@ -194,7 +194,9 @@ or hands calls to a queue drained once a frame, as PPSSPP does ([`R2-10`][r210-c
 Rust reaches Gradle through cargo-ndk, which finds the NDK and writes libraries where Android expects them
 ([cargo-ndk README][cargo-ndk]),
 or Mozilla's Gradle plugin, whose current release needs Android Gradle Plugin 9.0
-([rust-android-gradle README][rag]); rustboyadvance-ng's CI uses the plugin ([build.yml][rbng-ci], lines 62 to 118).
+([rust-android-gradle README][rag]);
+rustboyadvance-ng's CI uses the plugin
+([build.yml][rbng-ci], lines 62 to 118); its v0.11.0 needs Android Gradle plugin 9 ([`R4-12`][r412-android]).
 The AGDK also offers Frame Pacing, Game Controller, and Memory Advice libraries in C or C++ ([AGDK][agdk]).
 
 ### Storage by Android version, and the document trees
@@ -586,9 +588,9 @@ What the core must allow, under every option:
 - **The Compose spike ([`R5-01`][ph5])** builds with NDK r28 or later,
   checks 16 KiB alignment on a 16 KiB emulator image, and measures output latency from timestamps,
   descriptor seeking on two providers, and a 15-minute session with and without a hint session.
-- **Recompilers ([`R4-08`][ph4]) and the core boundary** keep `x18` free, size protection changes to the run-time page,
-  keep write and execute apart, and keep the interpreter complete as the floor
-  if Play's code rule is read against a recompiler
+- **Recompilers ([`R4-08`][r408-cl]) and the core boundary** keep `x18` free,
+  size protection changes to the run-time page, keep write and execute apart,
+  and keep the interpreter complete as the floor if Play's code rule is read against a recompiler
   ([Executable memory](#executable-memory-and-plays-rule-on-code)); [`R3-06`][ph3] owns that policy risk.
 - **Storage and backup in the frontend** keep saves, states,
   and settings in app-specific storage behind a documents provider with explicit export,
@@ -794,3 +796,5 @@ The approved notes were read on the branch of this change.
 [aa-2025]: https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/
 [aa-dist]: https://www.androidauthority.com/android-distribution-numbers-october-2026-3729798/
 [aether-faq]: https://web.archive.org/web/20230104191410/https://www.aethersx2.com/faq.html
+[r408-cl]: R4-08-recompilation-in-rust.md#cranelift-what-it-gives-an-emulator
+[r412-android]: R4-12-workspace-and-releases.md#android-builds-gradle-the-ndk-and-symbols
