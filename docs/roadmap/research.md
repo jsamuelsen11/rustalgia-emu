@@ -261,7 +261,7 @@ Done when all are done.
       Depends on R2-15.
 - [x] **R4-11** Testing on devices, and the continuous integration matrix.
 - [x] **R4-12** Workspace layout, build times, and release engineering.
-- [ ] **R4-13** Supply chain, minimum Rust version, and the policy on unsafe code.
+- [x] **R4-13** Supply chain, minimum Rust version, and the policy on unsafe code.
 
 ### Phase 5: hands-on spikes
 
