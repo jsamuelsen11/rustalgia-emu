@@ -4204,11 +4204,41 @@ other | tauri-apps/muda | Apache-2.0 OR MIT | native menu crate; unopened | 2026
 other | latias94/dear-imgui-rs | MIT OR Apache-2.0 per crates.io | Dear ImGui bindings via cimgui | 2026-12-07 | README
 other | grovesnl/glyphon | MIT OR Apache-2.0 OR Zlib | wgpu text on cosmic-text | 2026-12-07 | README, crates.io
 other | yatekii/imgui-wgpu-rs | MIT OR Apache-2.0 per crates.io | wgpu renderer for imgui-rs | 2026-12-07 | crates.io
+
+
 other | redbadger/crux | Apache-2.0 | Rust shared-core app framework | 2026-12-07 | licence API, README
 other | boltffi/boltffi | MIT | Rust binding generator; metadata only | 2026-12-07 | repo API
 other | www.boltffi.dev | none read | BoltFFI documentation site | 2026-12-07 | home page
 other | www.photoroom.com/inside-photoroom | none stated | PhotoRoom engineering blog | 2026-12-07 | one post
 other | proton.me/blog | none stated | Proton company blog; maker prose | 2026-12-07 | one post
+# Sources first cited by R4-13, supply chain, minimum Rust version, and unsafe code (2026-12-07): supply-chain and
+# audit tools, cargo-vet audit sets (metadata only), and Rust project policy pages. No path was closed.
+other | tokio-rs/tokio | MIT per crates.io | async runtime; README via crates.io; MSRV policy | 2026-12-07 | crates.io
+other | forge.rust-lang.org | none stated | Rust project Forge; LLM usage policy, maker | 2026-12-07 | page
+other | std-dev-guide.rust-lang.org | none stated | Rust std dev guide; safety-comment policy, maker | 2026-12-07 | page
+other | model-checking.github.io | MIT OR Apache-2.0 (Kani crate) | Kani docs; feature support page | 2026-12-07 | page
+other | model-checking/kani | MIT OR Apache-2.0 per crates.io | Rust model checker; README | 2026-12-07 | crates.io
+other | docs.renovatebot.com | not read | Renovate documentation; Cargo manager page | 2026-12-07 | page
+other | rustsec/rustsec | Apache-2.0 OR MIT per crates.io | cargo-audit home; README only | 2026-12-07 | crates.io
+other | crev-dev/cargo-crev | MPL-2.0/MIT/Apache-2.0 per crates.io | review tool; README | 2026-12-07 | crates.io
+other | cyclonedx/cyclonedx-rust-cargo | Apache-2.0 per crates.io | cargo-cyclonedx SBOM tool | 2026-12-07 | crates.io
+other | psastras/sbom-rs | MIT per crates.io | cargo-sbom SBOM tool; README | 2026-12-07 | crates.io
+other | rust-secure-code/cargo-auditable | MIT OR Apache-2.0 per crates.io | deps in binaries | 2026-12-07 | crates.io
+other | rust-secure-code/cargo-supply-chain | Apache-2.0/MIT/Zlib per crates.io | publishers | 2026-12-07 | crates.io
+other | rust-secure-code/cargo-geiger | Apache-2.0 OR MIT per crates.io | unsafe-usage counter | 2026-12-07 | crates.io
+other | geiger-rs/cargo-geiger | Apache-2.0 OR MIT per crates.io | cargo-geiger CI home; unopened | 2026-12-07 | README
+other | rust-lang/std-dev-guide | not read; guard blocked metadata | source of the std dev guide | 2026-12-07 | none
+other | rust-lang/rust-forge | not read | source of Rust Forge; no console code | 2026-12-07 | guard block
+other | mozilla/supply-chain | Apache-2.0 by licence API | Mozilla's cargo-vet audit set | 2026-12-07 | repo metadata
+other | google/supply-chain | Apache-2.0 by licence API | Google audits; now rust-crate-audits | 2026-12-07 | metadata
+other | google/rust-crate-audits | Apache-2.0 by licence API | Google's cargo-vet audit set | 2026-12-07 | repo metadata
+other | actix/supply-chain | none in metadata | Actix cargo-vet audit set | 2026-12-07 | repo metadata
+other | ariel-os/ariel-os | Apache-2.0 by licence API | IoT OS; holds a cargo-vet audit set | 2026-12-07 | repo metadata
+other | embarkstudios/rust-ecosystem | Apache-2.0 by licence API | Embark cargo-vet audit set | 2026-12-07 | metadata
+other | fermyon/spin | Apache-2.0 by licence API | now spinframework/spin; cargo-vet audit set | 2026-12-07 | metadata
+other | spinframework/spin | Apache-2.0 by licence API | WebAssembly app tool; cargo-vet audits | 2026-12-07 | metadata
+other | divviup/libprio-rs | MPL-2.0 by licence API | Prio library; ISRG cargo-vet audit set | 2026-12-07 | metadata
+other | zcash/rust-ecosystem | Apache-2.0 by licence API | Zcash cargo-vet audit set | 2026-12-07 | repo metadata
 
 other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
 other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
