@@ -333,9 +333,9 @@ and the core silences the lint on pointer alignment casts for the whole crate ([
 
 #### Dependencies
 
-- Git dependencies on the author's own repositories, none pinned to a revision: the utility crate
-  (scheduler, state derive, triple buffer),
-  the decoder at build time, and two GUI bindings
+- Git dependencies on the author's own repositories, none pinned to a revision in the manifests
+  (the committed lock file pins them: [`R4-13`][p413-emus]):
+  the utility crate (scheduler, state derive, triple buffer), the decoder at build time, and two GUI bindings
   ([core manifest][d-core-cargo], L34 and L42; observed in `frontend/desktop/Cargo.toml`, L46-L47).
 - A legal risk, as a finding: GitHub's metadata shows no licence for the utility crate or the decoder,
   so the GPL-3.0 core cannot be built without two crates of no stated licence,
@@ -858,7 +858,7 @@ No workflow runs Miri, a sanitizer, or a fuzzer (searched the eight workflows an
 All from crates.io, with no git dependency, fork, or submodule (manifests).
 The core needs `serde`, `rmp-serde`, `bincode` for old files only, `flate2`, and a few small crates
 ([core manifest][t-core-cargo], L34-L51); the application adds `wgpu` 30, `winit` 0.30, `egui` 0.35, and `cpal` 0.18.
-A weekly workflow checks licences and advisories.
+A weekly workflow checks licences and advisories, and also runs on pushes and pull requests ([`R4-13`][p413-emus]).
 
 #### Hindsight and gaps
 
@@ -1593,3 +1593,4 @@ and the [register](../../../.claude/hooks/source-register.txt).
 [t-repo]: https://github.com/lukexor/tetanes
 [t-v3]: https://github.com/lukexor/tetanes/blob/f90064aa861fb0bb6e76289393f6173bccf288f9/tetanes-core/src/fs/v3.rs
 [r412-layout]: ../topics/R4-12-workspace-and-releases.md#how-the-rust-emulators-lay-out-their-workspaces
+[p413-emus]: ../topics/R4-13-supply-chain-msrv-unsafe.md#what-the-rust-emulators-do

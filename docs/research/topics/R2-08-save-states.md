@@ -562,7 +562,7 @@ Recommended with it, so that determinism holds from the first core (inference fr
 - Testing: [`R5-06`][ph5] replays input on four hosts to test rules 1 to 5, floating point above all,
   and [`R2-15`][ph2] and [`R4-10`][n410] put the four determinism tests and the old-format fixtures in the test plan
   ("What breaks determinism"; "How determinism is tested").
-- Dependency choice under [`R4-13`][ph4]: no positional crate for durable files,
+- Dependency choice under [`R4-13`][n413]: no positional crate for durable files,
   and a check on maintenance as well as licence ("Rust encodings and their limits").
 
 ## Open questions
@@ -623,7 +623,6 @@ and the guard blocked the commit lists.
 [guide-claims]: ../README.md#claim-status
 [adr6-closed]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md#closed-tier
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r03]: R0-03-licence-strategy.md
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
@@ -758,3 +757,4 @@ and the guard blocked the commit lists.
 [n401]: R4-01-rust-core-architecture.md
 [n409]: R4-09-performance.md
 [n410]: R4-10-testing.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

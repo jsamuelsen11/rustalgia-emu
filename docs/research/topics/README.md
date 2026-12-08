@@ -86,6 +86,7 @@ One file for each item of the [research roadmap](../../roadmap/research.md) that
 | [R4-10](R4-10-testing.md) | How to test cores with test ROMs, instruction vectors, frame goldens, and fuzzing |
 | [R4-11](R4-11-devices-and-ci.md) | Which CI jobs and device farms test each host, and how releases are signed |
 | [R4-12](R4-12-workspace-and-releases.md) | How to lay out the workspace, keep builds fast, and cut releases |
+| [R4-13](R4-13-supply-chain-msrv-unsafe.md) | How to vet dependencies, set the minimum Rust version, and confine unsafe code |
 
 ## Conventions
 

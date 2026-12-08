@@ -562,7 +562,7 @@ are under [Implications for Rustalgia](#implications-for-rustalgia).
 - **States ([`R2-08`][r2-08]):** tagged frontend blocks for cheats and achievement progress,
   cheats applied at a scheduled point, and never re-run on a rollback load
   ([Cheats, states, determinism](#cheats-states-determinism-and-recompilers)).
-- **Content, dependencies, and release ([`R4-04`][n404], [`R4-13`][ph4], [phase 6][ph6]):** accept user-entered codes
+- **Content, dependencies, and release ([`R4-04`][n404], [`R4-13`][n413], [phase 6][ph6]):** accept user-entered codes
   only, parse each device format per system into one record, ship no cheat database, and support no encrypted format
   whose decoder needs seed tables ([Legal and provenance findings](#legal-and-provenance-findings)).
   `gdbstub` (MIT or Apache-2.0) and rcheevos (MIT) are candidates for the dependency review,
@@ -630,7 +630,6 @@ and a page's own date is given where it shows one.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r0-02-deriv]: R0-02-legal-baseline.md#derivative-works-loading-and-ownership
@@ -755,3 +754,4 @@ and a page's own date is given where it shows one.
 [galoob]: https://law.resource.org/pub/us/case/reporter/F2/964/964.F2d.965.91-16205.html
 [n404]: R4-04-rust-with-c-and-cpp.md
 [n410]: R4-10-testing.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

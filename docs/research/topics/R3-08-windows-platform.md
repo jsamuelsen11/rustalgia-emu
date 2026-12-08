@@ -603,7 +603,7 @@ The evidence favours these, for the owner to decide, as the pull request lists:
   a timestamp on every signature, product name and version on every binary, approval per release,
   a code signing policy and privacy statement, and per-architecture installers and archives at an HTTPS release location
   ([Artifact Signing and SignPath](#artifact-signing-and-signpath)).
-- **Dependency licences ([`R0-03`][r03-deps]; [`R4-13`][ph4]):** no bundled Agility SDK, GameInput redistributable,
+- **Dependency licences ([`R0-03`][r03-deps]; [`R4-13`][n413]):** no bundled Agility SDK, GameInput redistributable,
   or ASIO SDK until each licence is read against GPL-3.0; the in-box versions need nothing
   ([Legal risks](#legal-risks)).
 
@@ -675,7 +675,6 @@ The approved notes were read at commit `2925a48`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [reg]: ../../../.claude/hooks/source-register.txt
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [r03-deps]: R0-03-licence-strategy.md#dependency-licences
 [r92-hosts]: R1-92-feature-baseline.md#host-platforms-mobile-and-store-builds
@@ -836,3 +835,4 @@ The approved notes were read at commit `2925a48`.
 [n411]: R4-11-devices-and-ci.md
 [n412]: R4-12-workspace-and-releases.md
 [p406-cpal]: R4-06-audio-windowing-input.md#audio-cpal-018
+[n413]: R4-13-supply-chain-msrv-unsafe.md

@@ -452,7 +452,8 @@ TetaNES's libretro build needs unwinding, so its profile differs, and the libret
 ([workspace manifest][teta-root], lines 93 to 100; [`Makefile.toml`][teta-make], lines 111 to 112).
 The lint that catches any unsafe code is allowed by default and can be raised to forbid it per crate
 ([rustc lints][rustc-lints]),
-so a workspace can forbid unsafe code in its core crates and confine it to named ones (inference).
+so a workspace can forbid unsafe code in its core crates and confine it to named ones (inference);
+each exception crate then needs its own full lint table ([`R4-13`][p413-lints]).
 
 ### Build profiles, generated tables, and compile cost
 
@@ -647,7 +648,7 @@ and whether the core crates are held to no-std.
   an unwinding profile for C-ABI and libretro builds, and settings derives kept in separate settings crates;
   build time is watched per crate before crates are split
   ([Build profiles](#build-profiles-generated-tables-and-compile-cost)).
-- **[`R4-13`][ph4]** takes the lint that forbids unsafe code in cores, Miri under Stacked Borrows for named exceptions,
+- **[`R4-13`][n413]** takes the lint that forbids unsafe code in cores, Miri under Stacked Borrows for named exceptions,
   build scripts and procedural macros as supply-chain risks, and a minimum Rust version of at least 1.86.0,
   which the checked slice method needs ([Language rules](#language-rules-that-decide-which-patterns-are-sound)).
 - **The phase 5 spikes:** [`R5-03`][ph5] runs its processor crate on a logging test bus against public vectors,
@@ -836,3 +837,5 @@ and the Rust documentation is that of stable 1.100.1.
 [r412-prof]: R4-12-workspace-and-releases.md#linkers-debug-information-and-profiles
 [n408]: R4-08-recompilation-in-rust.md
 [n412]: R4-12-workspace-and-releases.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md
+[p413-lints]: R4-13-supply-chain-msrv-unsafe.md#rules-and-lints-that-make-unsafe-code-reviewable

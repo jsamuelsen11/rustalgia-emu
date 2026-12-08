@@ -546,7 +546,7 @@ as the home-console studies recommend (counted under Implications); the owner de
   is met by [`R4-10`][n410] and the fuzzing spike [`R5-11`][ph5], and in part by [`R2-08`][ph2] for state files
   ([DuckStation][s40-impl]; [Flycast][s52-impl]);
   22 (keys and services) goes to [`R6-01`][ph6]; 23
-  (the application layer) spreads over [`R3-03`][ph3], [`R3-10`][ph3], and [`R4-13`][ph4].
+  (the application layer) spreads over [`R3-03`][ph3], [`R3-10`][ph3], and [`R4-13`][n413].
   This feeds a decision on whether [phase 2][ph2] gains items for areas 16 to 18 or folds them into existing ones.
 - **Designed once for all systems, before the first:** the core contract and its call unit
   (area 10),
@@ -616,7 +616,6 @@ read the same day from pull request #128 at commit `1d94d86`.
 [adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [synth]: ../../roadmap/research.md#landscape-synthesis
@@ -824,3 +823,4 @@ read the same day from pull request #128 at commit `1d94d86`.
 [n401]: R4-01-rust-core-architecture.md
 [n408]: R4-08-recompilation-in-rust.md
 [n410]: R4-10-testing.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

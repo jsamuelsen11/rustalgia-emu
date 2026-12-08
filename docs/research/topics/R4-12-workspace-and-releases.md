@@ -44,7 +44,7 @@ and an ADR on versioning follows.
   with linkers, debug information, profiles, nightly levers, and caching; version schemes, release cadence,
   release notes, artefacts, integrity, and updaters; mobile builds, symbols, size, and store uploads.
   Left to other items: the CI matrix and runners ([`R4-11`][r411]); the minimum Rust version, dependency licences,
-  and supply chain ([`R4-13`][ph4]); every measurement ([`R5-04`, `R5-08`, `R5-10`][ph5]).
+  and supply chain ([`R4-13`][n413]); every measurement ([`R5-04`, `R5-08`, `R5-10`][ph5]).
 - Builds on the approved notes by link and does not repeat them:
   above all [`R4-01`][r401-rec] for the crate shape and profiles and [`R2-10`][r210-rec] for the single workspace;
   [`R1-91`][r91-rel] and [`R1-92`][r92-host] for release patterns and hosts; [`R0-03`][r003-gpl] for the GPL duty;
@@ -468,7 +468,7 @@ These are legal risks, recorded as findings; this note is not legal advice.
   a stolen key lets an attacker ship updates, which is why Sparkle keeps it off the server
   ([Sparkle documentation][sparkle-docs]).
 - Dependencies patched to git forks, as in MartyPC and GameRoy, carry licences the lock file does not record
-  (inference; [`R4-13`][ph4] owns the check).
+  (inference; [`R4-13`][n413] owns the check).
 - Each binary, development builds included, needs matching source
   ([`R0-03`][r003-gpl]; inference there), and GitHub's generated archives cannot be verified.
 
@@ -604,7 +604,7 @@ flowchart LR
   a macOS runner for the XCFramework, archive, and notarisation; one pinned NDK shared by Gradle and cargo-ndk;
   and the linker per host ([Resolvers](#resolvers-and-feature-unification);
   [Android builds](#android-builds-gradle-the-ndk-and-symbols)).
-- **[`R4-13`][ph4]** takes the toolchain pin, the custody of store credentials and updater signing keys,
+- **[`R4-13`][n413]** takes the toolchain pin, the custody of store credentials and updater signing keys,
   the licences of patched forks, and the evaluation of an updater for Windows
   ([Legal risks](#legal-risks); [Updaters](#updaters-by-host)).
 - **[`R5-10`][ph5]** records, per target, clean and incremental build time with the timings report,
@@ -823,3 +823,4 @@ The approved notes were read on `main` at commit `1ff3980`.
 [dist-inst]: https://axodotdev.github.io/cargo-dist/book/installers/index.html
 [dist-win]: https://axodotdev.github.io/cargo-dist/book/supplychain-security/signing/windows.html
 [r411]: R4-11-devices-and-ci.md#recommendation
+[n413]: R4-13-supply-chain-msrv-unsafe.md

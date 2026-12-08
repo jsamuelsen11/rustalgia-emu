@@ -659,7 +659,7 @@ The first-release format set, for the systems that release covers:
   Fuzz the cue-sheet parser, the patch appliers, and chd-rs first, bounding lengths taken from the file,
   as PPSSPP's 8 GiB cap and RUSTSEC-2026-0344 show is needed
   ([Rust and C libraries](#rust-and-c-libraries-and-their-licences)).
-- **Dependencies ([`R4-13`][ph4]).**
+- **Dependencies ([`R4-13`][n413]).**
   Turn off default features of `zip`; keep `chd`'s pure-Rust defaults, including the one that keeps subchannel data;
   deny `unrar`; and gate the tree with cargo-deny's licence list ([R0-03][r03-dep]) and advisories ([RustSec][rustsec]).
 
@@ -729,7 +729,6 @@ The approved notes were read at commit `77258ce` of `main`.
 [consts]: ../README.md#constants-and-tables
 [ph2]: ../../roadmap/research.md#phase-2-cross-cutting-engineering
 [ph3]: ../../roadmap/research.md#phase-3-host-platforms
-[ph4]: ../../roadmap/research.md#phase-4-technology-stack
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [r002-rec]: R0-02-legal-baseline.md#recommendation
@@ -882,3 +881,4 @@ The approved notes were read at commit `77258ce` of `main`.
 [mdn-opfs]: https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system
 [mdn-quota]: https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria
 [n404]: R4-04-rust-with-c-and-cpp.md
+[n413]: R4-13-supply-chain-msrv-unsafe.md

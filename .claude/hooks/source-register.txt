@@ -4167,6 +4167,9 @@ other | jinleili/wgpu-in-app | MIT | wgpu in iOS and Android apps; README read |
 other | matrix-org/matrix-rust-components-kotlin | Apache-2.0 per README | Kotlin AARs of the SDK | 2026-12-05 | README
 other | element-hq/element-x-android | AGPL-3.0 | Matrix client over the Rust SDK | 2026-12-05 | licence API, README
 walled | swordfish90/libretrodroid | GPL-3.0 | Lemuroid's frontend library; tree unlisted | 2026-12-05 | licence, README
+other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
+other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
+other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
 
 # Sources first cited by R4-05, graphics libraries (2026-12-07): Rust graphics crates, a renderer on wgpu, and the
 # Vulkan device database. No path was closed.
@@ -4239,10 +4242,6 @@ other | fermyon/spin | Apache-2.0 by licence API | now spinframework/spin; cargo
 other | spinframework/spin | Apache-2.0 by licence API | WebAssembly app tool; cargo-vet audits | 2026-12-07 | metadata
 other | divviup/libprio-rs | MPL-2.0 by licence API | Prio library; ISRG cargo-vet audit set | 2026-12-07 | metadata
 other | zcash/rust-ecosystem | Apache-2.0 by licence API | Zcash cargo-vet audit set | 2026-12-07 | repo metadata
-
-other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
-other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
-other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
 
 closed | digital-sound-antiques/emu2413 | MIT | YM2413, VRC7 ROM patches; precaution | 2026-12-02 | README, LICENSE
 closed | jsgroth/jgenesis/master/backend/ym-opll/src | GPL-3.0 | OPLL ROM patches; precaution | 2026-12-02 | README
