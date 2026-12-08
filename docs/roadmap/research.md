@@ -252,7 +252,7 @@ Done when all are done.
       Depends on R2-05, R3-05.
 - [x] **R4-06** Audio, windowing, and input libraries.
       Depends on R3-09.
-- [ ] **R4-07** User interface toolkits.
+- [x] **R4-07** User interface toolkits.
       Depends on R3-10.
 - [x] **R4-08** Dynamic recompilation in Rust, and designs that avoid it.
       Depends on R2-01, R3-01.
