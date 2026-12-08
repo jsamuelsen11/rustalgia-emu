@@ -4090,6 +4090,28 @@ other | nvd.nist.gov | US government work | NIST vulnerability records; data loa
 other | services.nvd.nist.gov | US government work | NVD data API; data host of NVD | 2026-12-04 | three records
 other | embarkstudios/cargo-deny | MIT OR Apache-2.0 | Rust dependency checker | 2026-12-04 | crates.io
 
+# Sources first cited by R4-11, the devices and CI study (2026-12-05): CI tools, runner images, device farms, and
+# CI vendors. No path was closed.
+other | actions/runner-images | MIT | GitHub runner image definitions | 2026-12-05 | licence API, README
+other | reactivecircus/android-emulator-runner | Apache-2.0 | Android emulator Action | 2026-12-05 | licence, README
+other | cross-rs/cross | Apache-2.0 | Rust cross-compiling and QEMU test tool | 2026-12-05 | licence, README
+other | rust-cross/cargo-zigbuild | MIT | Rust cross-linking with Zig | 2026-12-05 | licence, README
+other | mozilla/sccache | Apache-2.0 | compiler cache | 2026-12-05 | licence, README
+other | swatinem/rust-cache | LGPL-3.0 | GitHub Action caching Cargo builds | 2026-12-05 | licence, README
+other | sonos/dinghy | MIT OR Apache-2.0 | cargo tests on phones and boards | 2026-12-05 | licence, README
+other | devicefarmer/stf | Apache-2.0 | self-hosted Android device lab | 2026-12-05 | README, metadata
+other | rhysd/actionlint | MIT | workflow linter used by this repo; README read | 2026-12-05 | README
+other | docs.gitlab.com | not stated | GitLab CI runner and compute-minute docs | 2026-12-05 | four pages
+other | cirruslabs.org | not stated | Cirrus Labs site; Cirrus CI shutdown notice | 2026-12-05 | announcement
+other | buildkite.com | not stated | CI vendor; plans and open-source pricing | 2026-12-05 | pricing page
+other | docs.cloud.google.com/developer-device-platform | CC BY 4.0 | Device Run docs, maker | 2026-12-05 | 2 pages
+other | cloud.google.com/products/developer-device-platform | site terms | DDP price page | 2026-12-05 | page
+other | testing.googleapis.com | API terms | Test Lab device catalogue data host; unread | 2026-12-05 | link
+other | www.browserstack.com | none read | device-farm vendor; open-source programme page | 2026-12-05 | page
+other | saucelabs.com | none read | device-farm vendor; pricing page | 2026-12-05 | page
+other | docs.zizmor.sh | MIT (from memory) | zizmor audit documentation | 2026-12-05 | audits page
+other | slsa.dev | Community Specification License 1.0 | SLSA supply-chain spec | 2026-12-05 | footer
+
 closed | digital-sound-antiques/emu2413 | MIT | YM2413, VRC7 ROM patches; precaution | 2026-12-02 | README, LICENSE
 closed | jsgroth/jgenesis/master/backend/ym-opll/src | GPL-3.0 | OPLL ROM patches; precaution | 2026-12-02 | README
 closed | ares-emulator/ares/master/ares/component/audio/ym2413/constants | ISC | OPLL patches | 2026-12-02 | listing
