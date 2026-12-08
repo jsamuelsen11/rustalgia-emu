@@ -248,7 +248,7 @@ Done when all are done.
       Depends on R3-04.
 - [x] **R4-04** Rust with C and C++, and reusing existing libraries.
       Depends on R0-03.
-- [ ] **R4-05** Graphics libraries and their maturity on each host.
+- [x] **R4-05** Graphics libraries and their maturity on each host.
       Depends on R2-05, R3-05.
 - [ ] **R4-06** Audio, windowing, and input libraries.
       Depends on R3-09.

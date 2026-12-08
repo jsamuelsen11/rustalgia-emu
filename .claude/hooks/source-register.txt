@@ -4167,6 +4167,17 @@ other | jinleili/wgpu-in-app | MIT | wgpu in iOS and Android apps; README read |
 other | matrix-org/matrix-rust-components-kotlin | Apache-2.0 per README | Kotlin AARs of the SDK | 2026-12-05 | README
 other | element-hq/element-x-android | AGPL-3.0 | Matrix client over the Rust SDK | 2026-12-05 | licence API, README
 walled | swordfish90/libretrodroid | GPL-3.0 | Lemuroid's frontend library; tree unlisted | 2026-12-05 | licence, README
+
+# Sources first cited by R4-05, graphics libraries (2026-12-07): Rust graphics crates, a renderer on wgpu, and the
+# Vulkan device database. No path was closed.
+other | vulkan.gpuinfo.org | data CC BY 4.0 | community Vulkan device reports | 2026-12-07 | about page, footer
+other | microsoft/windows-rs | MIT OR Apache-2.0 | Windows API bindings for Rust | 2026-12-07 | README, crates.io
+other | grovesnl/glow | MIT OR Apache-2.0 OR Zlib | OpenGL, GLES, WebGL bindings | 2026-12-07 | README, crates.io
+other | rust-windowing/glutin | Apache-2.0 | OpenGL context creation crate | 2026-12-07 | README, crates.io
+other | bve-reborn/rend3 | MIT OR Apache-2.0 OR Zlib | wgpu 3D renderer; archived | 2026-12-07 | README, crates.io
+other | femtovg/femtovg | MIT OR Apache-2.0 per crates.io | 2D vector renderer | 2026-12-07 | README, crates.io
+other | ruffle-rs/ruffle | MIT OR Apache-2.0 | Flash Player emulator on wgpu; not a console | 2026-12-07 | README
+
 other | rust-mobile/ndk | MIT OR Apache-2.0 per crates.io | Rust NDK bindings; docs.rs only | 2026-12-05 | crates.io
 other | rust-windowing/raw-window-handle | MIT/Apache-2.0/Zlib per crates.io | window handles | 2026-12-05 | crates.io
 other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-context home | 2026-12-05 | crates.io
