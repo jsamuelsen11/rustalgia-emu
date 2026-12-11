@@ -276,7 +276,7 @@ Done when all are done.
       Depends on R4-10.
 - [ ] **R5-04** Three bus designs for that core, benchmarked.
       Depends on R4-01, R5-03.
-- [ ] **R5-05** A headless runner for public test ROMs in continuous integration.
+- [x] **R5-05** A headless runner for public test ROMs in continuous integration.
       Depends on R5-03.
 - [ ] **R5-06** Recorded input replayed on all four hosts, with identical frames.
       Depends on R2-08, R5-01.
