@@ -9,24 +9,13 @@ date: 2026-12-11
 
 ## Summary
 
-We asked whether a small processor core, written in Rust as [`R4-01`][r401] recommends,
-can be checked against a public vector set through the data-driven harness [`R4-10`][r410] recommends,
-and what that costs per pull request.
-
-It can.
-A 484-line SM83 interpreter (the Game Boy's processor), generic over its bus and free of the standard library,
-matched the final state of all 500,000 SingleStepTests sm83 cases and the cycle-by-cycle bus trace of 498,000;
-the 2,000 that differ are the HALT and STOP files,
-whose vectors record two idle cycles that a one-instruction step does not make.
-The whole set ran in about 0.35 s under `cargo test` and 1.1 s under cargo-nextest in the release profile,
-and in 2.1 s and 2.8 s in the dev profile, on one laptop (tested locally).
-
-What matters most to Rustalgia: the vectors are cheap enough to gate every pull request,
-the 161 MB set is fetched at a pinned commit and checked by digest in under five seconds,
-and the vectors fix two conventions a core's bus trait has to choose: what an idle cycle shows on the address bus,
-and how HALT and STOP are cut into steps.
-The result is firm for one 8-bit processor on one x86-64 machine; it says nothing yet about interrupts,
-which no vector exercises, or about larger processors.
+We asked whether a small Rust processor core, built as [`R4-01`][r401] recommends,
+can be checked against a public vector set through [`R4-10`][r410]'s data-driven harness, and at what cost.
+A 484-line SM83 interpreter matched the final state of all 500,000 SingleStepTests sm83 cases and the bus trace of all
+but the 2,000 HALT and STOP cases, in about 0.35 s per run in release (tested locally).
+That is cheap enough to gate every pull request, and it fixes two conventions the bus trait must choose:
+what an idle cycle shows on the address bus, and how HALT and STOP are cut into steps.
+The result is firm for one 8-bit processor on one x86-64 laptop; it says nothing about interrupts or larger processors.
 
 ## Question
 
@@ -80,16 +69,15 @@ the script fails if it differs from the recorded value.
 
 The steps, from the spike folder:
 
-```text
-scripts/fetch-vectors.sh                        # prints "ok <digest>" or fails
-cargo clean
-/usr/bin/time cargo test --release -p sst --no-run
-/usr/bin/time cargo test -p sst --no-run
-cargo test --release -p sst                     # five times
-cargo test -p sst                               # five times
-cargo nextest run --cargo-profile release -p sst --no-fail-fast   # five times
-cargo nextest run -p sst --no-fail-fast         # five times
-SST_REPORT=sst.tsv cargo test --release -p sst -- --test-threads=1
+```shell
+scripts/fetch-vectors.sh                        # prints "ok" and the digest, or fails
+cargo clean && /usr/bin/time cargo test --release -p sst --no-run
+cargo clean && /usr/bin/time cargo test -p sst --no-run
+for i in 1 2 3 4 5; do cargo test --release -p sst; done
+for i in 1 2 3 4 5; do cargo test -p sst; done
+for i in 1 2 3 4 5; do cargo nextest run --cargo-profile release -p sst --no-fail-fast; done
+for i in 1 2 3 4 5; do cargo nextest run -p sst --no-fail-fast; done
+SST_REPORT=$PWD/results/sst.tsv cargo test --release -p sst -- --test-threads=1
 cargo clippy -p sm83 -- -D warnings
 cargo build -p sm83 --release --target thumbv7em-none-eabihf
 cargo build -p flat --profile size --target wasm32-unknown-unknown
@@ -103,11 +91,14 @@ Run times are the harness's own "finished in" figure for `cargo test` and nextes
 each was taken five times in a row on an otherwise idle machine, and the range is reported.
 A first set of release runs, taken while `cargo install cargo-nextest` was compiling in the background,
 ran 0.85 to 0.98 s and was discarded.
+Each cold build was timed twice from an empty target folder, after the crates were downloaded,
+in a second session the same evening; the first session's builds, 49.3 s and 31.7 s,
+overlapped other compiles on the machine and were discarded.
 
-Sources, all read on 2026-12-11: the SingleStepTests sm83 [README][sst-readme]
-and [LICENSE][sst-lic] at the pinned commit; the datatest-stable 0.3.3 crate documentation in its downloaded source,
-which matches [docs.rs][dts]; and the approved notes [`R2-02`][r202], [`R2-03`][r203], [`R4-01`][r401], [`R4-10`][r410],
-and [`R4-13`][r413].
+Sources, all read on 2026-12-11: Pan Docs on [STOP][pd-stop] and [HALT][pd-halt];
+the SingleStepTests sm83 [README][sst-readme] and [LICENSE][sst-lic] at the pinned commit;
+the datatest-stable 0.3.3 crate documentation in its downloaded source, which matches [docs.rs][dts];
+and the approved notes [`R2-02`][r202], [`R2-03`][r203], [`R4-01`][r401], [`R4-10`][r410], and [`R4-13`][r413].
 No emulator's code or documentation was opened.
 The claims here were checked by one pass: each figure was read off the command output it came from.
 
@@ -128,7 +119,9 @@ Every count is out of 1,000 cases per file.
 | All | 500 | 500,000 | 498,000 |
 
 The eleven unused opcodes have no files, so 244 base opcodes and 256 prefixed ones make the 500.
-The core passed every file but two on its first run; nothing was changed to fit the vectors.
+Every file but `0x76` and `0x10` matched 1,000 of 1,000 cases on both checks;
+the per-file counts are in the spike folder's `results/sst.tsv`.
+The core passed them all on its first run; nothing was changed to fit the vectors.
 
 Two conventions of the vectors showed up (tested locally):
 
@@ -136,6 +129,9 @@ Two conventions of the vectors showed up (tested locally):
   same address, and the program counter advances by one.
   The core's step ends after the opcode read, so its trace is one cycle long.
   The vectors' README says nothing about either instruction (searched for "halt" and "stop").
+  Pan Docs says STOP is normally two bytes with the second ignored,
+  and that what it does depends on the state of the machine; the vectors and the core both treat it as one byte,
+  so the STOP state match shows agreement with the vectors, not with hardware.
 - On an idle cycle the vectors repeat the address of the previous read or write.
   Compared with the addresses the core passed to its idle call, 456,090 traces matched;
   under the rule "repeat the last access's address" all 498,000 traces of the right length matched.
@@ -145,8 +141,8 @@ Time and size (tested locally):
 | Measurement | Result |
 |---|---|
 | Cold fetch of the pinned commit, digest checked | 4.5 s; 161 MB of vectors plus 31 MB of git data |
-| Cold build of the test target, release | 49.3 s |
-| Cold build of the test target, dev | 31.7 s |
+| Cold build of the test target, release | 16.6 and 16.7 s |
+| Cold build of the test target, dev | 7.2 and 7.2 s |
 | 500 files under `cargo test`, release | 0.33 to 0.41 s |
 | 500 files under `cargo test`, dev | 2.13 to 2.16 s |
 | 500 files under nextest, release | 1.06 to 1.17 s |
@@ -163,7 +159,7 @@ which keeps its lint against unsafe code.
 
 - **The vector gate is cheap enough for every pull request**
   (from the run times above), as [`R4-10`][r410]'s job table assumes.
-  A CI job pays the cold build, about 30 to 50 s on this laptop, more than the run;
+  A CI job pays the cold build, about 7 to 17 s on this laptop, more than the run;
   [`R5-10`][ph5] measures it on hosted runners.
   This feeds [`R4-11`][r411]'s job layout and the testing ADR.
 - **nextest costs about three times `cargo test` on this set in release**
@@ -172,13 +168,15 @@ which keeps its lint against unsafe code.
   At this size the gap does not matter; for sets with many small files it could,
   and nextest's per-test kill of a hung test, which `cargo test` cannot do, is the reason to pay it.
 - **The bus trait has to fix what an idle cycle carries.**
-  The vectors show the previous address;
-  a core that wants exact traces passes nothing and lets the logging bus repeat the last address,
-  or passes the last address itself.
+  The vectors show the previous address.
+  Recommended: an idle call with no address, with the bus repeating its last access's address where a trace needs one,
+  because it matched all 498,000 traces and keeps the core from tracking addresses it does not use.
   This feeds the bus trait in the core-architecture ADR from [`R4-01`][r401].
-- **HALT and STOP need a rule for the harness, not a change to the core:** either the harness steps a halted processor
-  for the cycles the vector lists, or those two files are compared on state alone.
-  Which is right on hardware is not settled by these vectors; [`R5-05`][ph5]'s test ROMs exercise HALT with timing.
+- **HALT and STOP need a rule for the harness, not a change to the core.**
+  Recommended until a hardware result exists: compare those two files on state alone, because the alternative,
+  stepping a halted processor for the listed cycles, would encode an emulator's guess.
+  STOP's length also needs a hardware source, since Pan Docs and the vectors disagree;
+  [`R5-05`][ph5]'s test ROMs exercise HALT with timing.
 - **No-std and WebAssembly builds come free for a core of this shape**
   (tested locally),
   so holding core crates to no-std, a choice [`R4-01`][r401] leaves to the owner, costs nothing at this size.
@@ -204,6 +202,8 @@ which keeps its lint against unsafe code.
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [reg]: ../../../.claude/hooks/source-register.txt
+[pd-stop]: https://gbdev.io/pandocs/Reducing_Power_Consumption.html
+[pd-halt]: https://gbdev.io/pandocs/halt.html
 [sst-readme]: https://github.com/SingleStepTests/sm83/blob/f9c30210245dd691661db39f5ace022c465ecc2f/README.MD
 [sst-lic]: https://github.com/SingleStepTests/sm83/blob/f9c30210245dd691661db39f5ace022c465ecc2f/LICENSE
 [dts]: https://docs.rs/datatest-stable/0.3.3/datatest_stable/
