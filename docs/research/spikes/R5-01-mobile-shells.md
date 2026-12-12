@@ -11,8 +11,8 @@ date: 2026-12-11
 
 We asked whether one Rust core can draw and play sound inside a Compose app and a SwiftUI app,
 through the bindings and packaging that [`R4-03`][r403] and [`R4-02`][r402] favour.
-On the Android 16 emulator the Compose app draws through wgpu on Vulkan, plays through cpal,
-and keeps the core across rotation and process death.
+On the Android 16 emulator the Compose app draws through wgpu on Vulkan and feeds the core's samples to cpal;
+the core keeps running across rotation, and after process death a new core resumes from the saved state.
 A core-thread panic leaves a hung core under unwind; under abort its message reaches the tombstone,
 and the next launch reads it back.
 The SwiftUI half and every phone measurement need hardware this machine lacks:
@@ -86,8 +86,10 @@ cd ~/rustalgia-spikes/R5-01/android
 "$(ls -d ~/.gradle/wrapper/dists/gradle-9.9.1-bin/*/gradle-9.9.1/bin/gradle)" --no-daemon assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -W -n dev.spike.r501/.MainActivity
+AR=$(adb shell settings get system accelerometer_rotation) && UR=$(adb shell settings get system user_rotation)
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1 && sleep 6 && adb shell settings put system user_rotation 0
+adb shell settings put system accelerometer_rotation "$AR" && adb shell settings put system user_rotation "$UR"
 adb shell input keyevent 3 && sleep 3 && adb shell am kill dev.spike.r501
 adb shell am start -W -n dev.spike.r501/.MainActivity
 for t in stderr find-class panic-call panic-thread; do
@@ -147,18 +149,31 @@ Neither was run, and the emulator does not stand in for the phone.
 3. Dual debugging: open the `android` folder in Android Studio, set the run configuration's debug type to "Dual
    (Java + Native)", put a breakpoint on `core_thread` in `rust/src/lib.rs`, and debug.
    Record whether it stops there, and whether locals show.
-4. Play symbolication needs a Play developer account.
-   Build `bundleRelease` with `-PrustProfile=abort`, upload it to an internal testing track, install it from Play,
+4. Play symbolication needs a Play developer account, and Play refuses the debug key the spike signs with.
+   Make a throwaway upload key and build the bundle signed with it:
+
+   ```shell
+   cd ~/rustalgia-spikes/R5-01/android
+   keytool -genkeypair -keystore ../upload.jks -storepass r501spike -keypass r501spike -alias upload \
+     -keyalg RSA -keysize 4096 -validity 3650 -dname "CN=r501 spike"
+   "$(ls -d ~/.gradle/wrapper/dists/gradle-9.9.1-bin/*/gradle-9.9.1/bin/gradle)" --no-daemon -PrustProfile=abort \
+     -Pandroid.injected.signing.store.file="$HOME/rustalgia-spikes/R5-01/upload.jks" \
+     -Pandroid.injected.signing.store.password=r501spike -Pandroid.injected.signing.key.alias=upload \
+     -Pandroid.injected.signing.key.password=r501spike bundleRelease
+   ```
+
+   Upload `app/build/outputs/bundle/release/app-release.aab` to an internal testing track, install it from Play,
    run the `panic-thread` test, and record whether Android vitals shows `rxapp::core_thread` in the crash.
 
 **On a Mac with Xcode and an iPhone**, after copying the folder `~/rustalgia-spikes/R5-01` to the same path on the Mac:
 
-1. Build the static library with line tables, and the Swift bindings:
+1. Build the static library with line tables and with panics set to abort, so the panic test crashes the app,
+   and the Swift bindings:
 
    ```shell
    cd ~/rustalgia-spikes/R5-01/rust
    rustup target add aarch64-apple-ios
-   CARGO_PROFILE_RELEASE_DEBUG=line-tables-only \
+   CARGO_PROFILE_RELEASE_DEBUG=line-tables-only CARGO_PROFILE_RELEASE_PANIC=abort \
      cargo rustc --release --lib --target aarch64-apple-ios --crate-type staticlib
    cd ../bindgen && cargo build --release && cd ../rust
    ../bindgen/target/release/uniffi-bindgen generate --library target/aarch64-apple-ios/release/librxapp.a \
@@ -169,10 +184,14 @@ Neither was run, and the emulator does not stand in for the phone.
    saved in `~/rustalgia-spikes/R5-01/ios/xcode`.
    Delete its generated Swift files.
    Add `ios/R501/R501App.swift` and `ios/generated/rxapp.swift`.
-   Set the target's build settings: Objective-C Bridging Header to `../R501/R501-Bridging-Header.h`;
-   Header Search Paths to `../R501` and `../generated`;
-   Library Search Paths to `../../rust/target/aarch64-apple-ios/release`; Other Linker Flags to `-lrxapp`;
-   Swift Language Version to 6; Debug Information Format to "DWARF with dSYM File" for Release.
+   Set the target's build settings, with absolute paths because Xcode nests the project in its own folder:
+   Objective-C Bridging Header to `$(HOME)/rustalgia-spikes/R5-01/ios/R501/R501-Bridging-Header.h`;
+   Header Search Paths to `$(HOME)/rustalgia-spikes/R5-01/ios/R501` and `$(HOME)/rustalgia-spikes/R5-01/ios/generated`;
+   Library Search Paths to `$(HOME)/rustalgia-spikes/R5-01/rust/target/aarch64-apple-ios/release`;
+   Other Linker Flags to `-lrxapp`.
+   UniFFI's Swift imports its C module only if it can
+   (`#if canImport(rxappFFI)`), so the bridging header serves in place of its module map.
+   Set Swift Language Version to 6, and Debug Information Format to "DWARF with dSYM File" for Release.
    Record every warning and error from Swift 6's strict checking, in the shell and in `rxapp.swift`.
 3. Run a Release build on the iPhone from Xcode.
    Record a drawn frame, the `stats` line, the attach and detach lines in the console, rotation,
@@ -207,7 +226,7 @@ Every check below ran on the Android 16 emulator unless the row says otherwise (
 | Build ID, default Rust link | none |
 | Build ID with `--build-id=sha1` | the same in `jniLibs`, the APK, and AGP's symbols file, per ABI |
 | Surface | Vulkan on the emulator's SwiftShader device; frame drawn (screenshot kept) |
-| Audio | cpal opened 48 kHz stereo; callbacks counted |
+| Audio | cpal opened 48 kHz stereo; its callback copied the core's ±2,000 square wave; sound out not checked |
 | Rotation, twice | activity recreated; core kept running (frames 1,158 then 1,219); surface dropped and reattached |
 | Surface destroyed, blocking wait for Rust | 85 to 226 ms on the emulator |
 | Home, then `am kill` | saved frame 1,431 in 14.5 ms; relaunch restored, core resumed at frame 1,431 |
@@ -239,7 +258,7 @@ Four problems along the way are wiring facts for Packaging A:
   A type returning `DisplayHandle::android()` supplies it, and the ndk crate's window then serves as a safe target.
 
 The iOS library's imports against Apple's required-reason categories
-([API types][ap-apitype]; the category of each API read from the page's data):
+([API types][ap-apitype], read 2026-12-11; the category of each API taken from the page's data):
 
 | Category | In the archive | From |
 |---|---|---|
@@ -270,7 +289,7 @@ the C header, the module map, nor the Kotlin carries a licence notice.
   because state after a core panic cannot be trusted; the owner decides.
 - App classes are found from a Rust thread only through a reference cached on a Java thread.
   The jni crate's default look-up tries the thread's context class loader and then FindClass
-  (jni 0.22.4, `refs/loader_context.rs`; observed);
+  ([jni 0.22.4][jni-loader] `refs/loader_context.rs`, read 2026-12-11; observed);
   on a thread attached from native code both reach the system loader (inference from the failure).
   Rust code caches classes, or the app's ClassLoader, at start.
 - Standard error does not reach logcat, so Rust's logging goes through the Android log function,
@@ -282,7 +301,8 @@ the C header, the module map, nor the Kotlin carries a licence notice.
 ## Open questions
 
 - How does the Compose app perform on a phone: frame pacing, underruns, and cpal's output latency?
-  Step 1 of the Android run on owner hardware answers it.
+  Does its square wave come out of the speaker?
+  Step 1 of the Android run on owner hardware answers both, with the volume up.
 - Does Android Studio's dual debugger stop in Rust, and does Play's console name Rust frames?
   Steps 3 and 4 of the Android run answer them.
 - Does the SwiftUI app draw, play, and survive its life cycle, and does Swift 6 accept the shell and UniFFI's output?
@@ -303,3 +323,4 @@ the C header, the module map, nor the Kotlin carries a licence notice.
 [s503]: R5-03-sm83-instruction-vectors.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ap-apitype]: https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype
+[jni-loader]: https://docs.rs/crate/jni/0.22.4/source/src/refs/loader_context.rs
