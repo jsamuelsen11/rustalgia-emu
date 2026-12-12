@@ -9,7 +9,7 @@ date: 2026-12-11
 
 ## Summary
 
-We asked which of three bus designs runs the [`R5-03`][ph5] SM83 core fastest: a bounds-checked page table,
+We asked which of three bus designs runs the [`R5-03`][s503] SM83 core fastest: a bounds-checked page table,
 a page table of raw pointers, or a decoder that matches on the address over fixed-size arrays.
 The matched decoder needed 17 to 19% fewer host instructions than the checked table, as few as the raw-pointer table,
 with no unsafe code, and both beat the checked table on wall time in both code layouts (tested locally).
@@ -34,7 +34,7 @@ The result holds for one small processor, one synthetic workload, and one x86-64
 
 ## Method
 
-The [`R5-03`][ph5] core was copied into a new spike folder, and one change made:
+The [`R5-03`][s503] core was copied into a new spike folder, and one change made:
 its step became generic over a const boolean that compiles in a debug hook,
 an optional tool that sees the program counter before each instruction and may stop it, as [`R2-14`][r214] proposes.
 The plain step calls it with the flag off.
@@ -70,7 +70,7 @@ The tool slot is passed through `std::hint::black_box`,
 because without it the compiler proved that no tool could be attached and removed the hook:
 the first count showed the debug variant identical to the plain one.
 
-- Machine: the one in [`R5-03`][ph5]'s report, an Intel Core i7-9850H laptop on Linux 5.15.0-208.
+- Machine: the one in [`R5-03`][s503]'s report, an Intel Core i7-9850H laptop on Linux 5.15.0-208.
   During every timed run Firefox used about 1.2 cores and the load average was 3.9 to 5.2;
   runs were pinned to core 5 with `taskset` and interleaved, so the load falls on every variant alike.
   Frequency scaling was left on, since the machine gives no root access.
@@ -128,7 +128,7 @@ Build time is the wall time of building the benchmark crate and the core after c
 The Miri test runs 3,000 instructions on each design and checks that all three reach the same clock.
 
 Sources, read on 2026-12-11: the approved notes [`R2-02`][r202], [`R2-03`][r203], [`R2-14`][r214], [`R4-01`][r401],
-[`R4-09`][r409], [`R4-12`][r412], and [`R4-13`][r413], and the [`R5-03`][ph5] spike.
+[`R4-09`][r409], [`R4-12`][r412], and [`R4-13`][r413], and the [`R5-03`][s503] spike.
 No outside source, emulator, or document was opened.
 The claims here were checked by one pass: each figure was read off the output it came from.
 
@@ -224,7 +224,7 @@ Not tested: an Arm host, bank switching, a workload with heavy I/O, and a second
   On an arm64 Linux host with rustup and valgrind, copy `~/rustalgia-spikes/R5-04`, then run the build, cachegrind,
   and round commands above unchanged; a hosted arm64 runner in [`R5-10`][ph5] also serves.
 - Does the matched decoder keep its lead once ROM banking, a cartridge controller, and frequent I/O are in the map?
-  The test ROMs of [`R5-05`][ph5] run through banked ROMs and I/O and can carry the same variants.
+  The test ROMs of [`R5-05`][s505] run through banked ROMs and I/O and can carry the same variants.
 - Does the cost of the hook and the bounds checks shrink on a processor that does more work per access,
   such as the PlayStation's?
   A spike on a larger core would show it.
@@ -238,3 +238,5 @@ Not tested: an Arm host, bank switching, a workload with heavy I/O, and a second
 [r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
+[s503]: R5-03-sm83-instruction-vectors.md
+[s505]: R5-05-headless-test-rom-runner.md
