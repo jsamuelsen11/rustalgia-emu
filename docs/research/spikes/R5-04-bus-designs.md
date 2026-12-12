@@ -9,27 +9,14 @@ date: 2026-12-11
 
 ## Summary
 
-We asked which of the three bus designs [`R2-02`][r202] named runs the [`R5-03`][ph5] SM83 core fastest:
-a page table of offsets into one buffer, read through bounds-checked indexing; a page table of raw pointers;
-and a matched decoder over fixed-size arrays.
-We also asked what a catch-up hook before every access costs, what a compiled-in debug hook costs with no tool attached,
-and what each extra instantiation of the generic core adds to build time.
-
-Against the safe page table with the hook on,
-the matched decoder needed 17% fewer host instructions with the hook and 19% fewer without it,
-as few as the raw-pointer table (11% and 19% fewer), and with no unsafe code.
-Both faster designs beat the safe page table on wall time in both code layouts,
-by 17 to 21% for raw pointers and 7 to 21% for the matched decoder (tested locally).
-The safe page table's bounds checks cost 11 to 13% in instructions.
-The catch-up hook costs 3 to 12% in instructions and does not show above the wall-time noise in two of three designs;
-the debug hook costs 3.4% in instructions and does not show above the noise.
-Each extra instantiation of the 500-line core added about 0.3 s to a release build.
-
-What matters most to Rustalgia: a matched decoder gives raw-pointer speed without unsafe code on a fixed memory map,
-so this spike does not show that a raw-pointer bus is needed, the condition [`R4-13`][r413] set for one.
-And the first raw-pointer draft was unsound under Stacked Borrows; Miri found it in seven seconds.
-The result holds for one small processor, one synthetic workload, and one x86-64 laptop;
-no Arm host and no bank switching were tested.
+We asked which of three bus designs runs the [`R5-03`][ph5] SM83 core fastest: a bounds-checked page table,
+a page table of raw pointers, or a decoder that matches on the address over fixed-size arrays.
+The matched decoder needed 17 to 19% fewer host instructions than the checked table, as few as the raw-pointer table,
+with no unsafe code, and both beat the checked table on wall time in both code layouts (tested locally).
+A catch-up check before every access cost 3 to 12% in instructions, a compiled-in debug hook 3.4%,
+and each extra instantiation of the core about 0.3 s of release build time;
+Miri caught an unsound first draft of the raw-pointer table that ran correctly.
+The result holds for one small processor, one synthetic workload, and one x86-64 laptop, with no bank switching.
 
 ## Question
 
@@ -103,17 +90,34 @@ the first count showed the debug variant identical to the plain one.
 
 The steps, from the spike folder:
 
-```text
+```shell
 python3 -I tools/asm.py rom/workload.gb
 cargo build --release
 RUSTFLAGS="-C llvm-args=-align-all-functions=6 -C llvm-args=-align-all-nofallthru-blocks=5" \
   cargo build --release --target-dir target-l2
-valgrind --tool=cachegrind --cache-sim=no target/release/bench <variant> 300      # each variant, each layout
+for t in target target-l2; do
+  for v in safe-h safe-n raw-h raw-n match-h match-n safe-h-dbg; do
+    valgrind --tool=cachegrind --cache-sim=no "$t/release/bench" "$v" 300
+  done
+done
 taskset -c 5 tools/rounds.sh 30 3000         # 30 rounds; each runs all 14 builds in a shuffled order
-cargo clean --release -p bench -p sm83 && cargo build --release -p bench --no-default-features --features <set>
+for set in safe safe,raw,matched safe,raw,matched,nohook safe,raw,matched,nohook,dbg; do
+  for i in 1 2 3; do
+    cargo clean --release -p bench -p sm83
+    /usr/bin/time cargo build --release -p bench --no-default-features --features "$set"
+  done
+done
+for set in safe safe,raw,matched,nohook,dbg; do
+  for i in 1 2 3; do
+    cargo clean -p bench -p sm83 && /usr/bin/time cargo build -p bench --no-default-features --features "$set"
+  done
+done
 cargo +nightly miri test -p bench --test miri
 target/release/bench mix 60
 ```
+
+The variant names are the hook on (`-h`) or off (`-n`) for each design, and `safe-h-dbg` for the debug twin;
+the feature sets build one, three, six, and seven instantiations of the core.
 
 Instruction counts are cachegrind's instruction references for 300 frames, 5,266,800 machine cycles,
 less 614,654 for start-up, divided by the machine cycles.
@@ -150,8 +154,10 @@ or about 180 to 260 times a Game Boy's 1.05 million (calculated, with the clock 
 
 What the table shows, by the rule set before the run:
 
-- **Bounds checks:** the safe table needs 12.9% more instructions than the raw table with the hook and 10.6% without;
-  on wall time it is slower in both layouts by more than the noise.
+- **Safe table against raw table:** the safe table needs 12.9% more instructions than the raw table with the hook
+  and 10.6% without; on wall time it is slower in both layouts by more than the noise.
+  The two differ in the bounds check and in adding an offset to a base instead of reading through a pointer,
+  so the gap is an upper bound on the check's cost, not a measurement of it alone.
 - **Catch-up hook:** it adds 11.6% instructions to the safe table, 9.2% to the raw table,
   and 3.4% to the matched decoder.
   On wall time, its effect on the two page tables is inside the noise in both layouts, with mixed signs;
@@ -188,9 +194,9 @@ Not tested: an Arm host, bank switching, a workload with heavy I/O, and a second
   A real cartridge adds a bank number to the ROM arm, which a page table handles by rewriting entries;
   whether the matched decoder keeps its lead with banking is open (inference).
   This feeds the core-architecture ADR from [`R4-01`][r401].
-- **Bounds checks on a page table cost about a tenth of the instructions here,** which is more than TetaNES's 0.5%
-  for two checked reads that [`R4-01`][r401] cites; the difference is
-  that every machine cycle here goes through one (inference).
+- **A checked page table costs up to a tenth more instructions than a raw one here,** which is more than TetaNES's 0.5%
+  for two checked reads that [`R4-01`][r401] cites; the gap includes the offset arithmetic as well as the check,
+  and every machine cycle here goes through one (inference).
   A safe table that wants that back needs fixed-size pages with masked indices, as the matched decoder has,
   rather than unsafe code.
 - **A catch-up check before every access is affordable:** 3 to 12% in instructions
