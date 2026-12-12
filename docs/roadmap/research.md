@@ -282,7 +282,7 @@ Done when all are done.
       Depends on R2-08, R5-01.
 - [ ] **R5-07** A toy recompiler against a cached interpreter, and what runs on an iPhone.
       Depends on R4-08.
-- [ ] **R5-08** Binary size of two graphics stacks on Android.
+- [x] **R5-08** Binary size of two graphics stacks on Android.
       Depends on R4-05.
 - [ ] **R5-09** A settings screen in two Rust toolkits on a real iPhone and Android phone.
       Depends on R4-07.

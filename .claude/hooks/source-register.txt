@@ -4176,6 +4176,7 @@ other | rust-windowing/android-ndk-rs | MIT OR Apache-2.0 per crates.io | ndk-co
 other | vulkan.gpuinfo.org | data CC BY 4.0 | community Vulkan device reports | 2026-12-07 | about page, footer
 other | microsoft/windows-rs | MIT OR Apache-2.0 | Windows API bindings for Rust | 2026-12-07 | README, crates.io
 other | grovesnl/glow | MIT OR Apache-2.0 OR Zlib | OpenGL, GLES, WebGL bindings | 2026-12-07 | README, crates.io
+other | timothee-haudebourg/khronos-egl | MIT/Apache-2.0 | EGL 1.5 bindings, egl fork | 2026-12-11 | README, crates.io
 other | rust-windowing/glutin | Apache-2.0 | OpenGL context creation crate | 2026-12-07 | README, crates.io
 other | bve-reborn/rend3 | MIT OR Apache-2.0 OR Zlib | wgpu 3D renderer; archived | 2026-12-07 | README, crates.io
 other | femtovg/femtovg | MIT OR Apache-2.0 per crates.io | 2D vector renderer | 2026-12-07 | README, crates.io
