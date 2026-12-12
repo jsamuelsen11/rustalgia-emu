@@ -9,27 +9,19 @@ date: 2026-12-11
 
 ## Summary
 
-We fuzzed chd-rs 0.4.0, the CHD reader [`R2-11`][r211] chose, for one hour with cargo-fuzz,
-starting from five small CHD files made here with chd-rs's own writer.
-We asked whether an hour finds anything, what it covers,
-and whether one Bolero target can serve both a stable replay on every pull request and a nightly fuzz job,
-as [`R4-10`][r410] proposes.
-
-The hour found six distinct faults, all in opening a file (tested locally).
-Two allocations take their size from the header before checking it against the file,
-so a 16 KB file asks for up to 4 GiB: 2,534 of 2,622 findings.
-Two Huffman table decoders index past their arrays and panic: 87 findings.
-An addition in the header parser overflows, which panics in a debug build and wraps silently in a release build.
-And one 16 KB file held `open` for over a minute, decoding one map entry per declared hunk.
-The first finding came at 3 seconds; AddressSanitizer reported no memory error.
-The final corpus of 630 inputs covers 36% of chd-rs's lines.
-The same target under Bolero replays that corpus on stable Rust in about a second and fails on a saved crash,
-and fuzzes on nightly under libFuzzer; it found an over-large allocation in under a second of fuzzing.
-
-What matters most to Rustalgia: chd-rs cannot be given an untrusted file on the main thread as it stands.
-Its header must be checked against the file's length first, and every call into it guarded against panics,
-until these faults are fixed upstream.
-No advisory or issue records them.
+We fuzzed chd-rs 0.4.0, the CHD reader [`R2-11`][r211] chose,
+for an hour with cargo-fuzz from five seeds made with its own writer,
+and asked what an hour finds and whether one Bolero target serves both CI jobs.
+The hour found six faults in opening a file, the first in 3 seconds
+(tested locally):
+two allocations sized from the header before any check
+(2,534 findings, up to 4 GiB each),
+two Huffman decoders that index out of bounds (67), an addition that overflows (20), and one minute-long map decode;
+AddressSanitizer reported nothing, and the final corpus reached 36% of chd-rs's lines.
+The same target under Bolero replayed the corpus on stable Rust in about a second, failed on a saved crash,
+and fuzzed on nightly.
+So Rustalgia cannot hand chd-rs an untrusted file unchecked until these faults are fixed upstream;
+the result is firm for one parser and one hour on Linux.
 
 ## Question
 
@@ -48,7 +40,9 @@ No advisory or issue records them.
 
 A 20-line function, the fuzz target, opens a CHD image from bytes in memory,
 reads every hunk into a buffer sized by the header, then reads up to 64 metadata entries, as a disc loader would.
-Any error ends it quietly; only a panic, an abort, or a sanitizer report counts.
+An error that chd-rs returns ends it quietly.
+A finding is what the Question defines: a panic, an abort, a sanitizer report,
+an out-of-memory exit over the 2 GiB limit, or a run over 10 seconds.
 One cargo-fuzz target and one Bolero test call the same function.
 
 The seed corpus is five CHD files made here by a 29-line program with chd-rs's own writer
@@ -84,33 +78,48 @@ Each opens and decodes fully, checked by a test before the run.
 
 The steps, from the spike folder:
 
-```text
+```shell
 cargo run --release -p seedgen -- seeds && cargo test -p chdfuzz --test seeds
-cp seeds/*.chd fuzz/corpus/chd/ && cargo +nightly fuzz build chd
+mkdir -p fuzz/corpus/chd && cp seeds/*.chd fuzz/corpus/chd/ && cargo +nightly fuzz build chd
 cargo +nightly fuzz run chd fuzz/corpus/chd -- -fork=1 -ignore_crashes=1 -ignore_ooms=1 \
   -ignore_timeouts=1 -max_total_time=3600 -rss_limit_mb=2048 -timeout=10 -print_final_stats=1
-cargo build --release -p chdfuzz --example triage        # twice: release, and with overflow checks
-./target/release/examples/triage fuzz/artifacts/chd/*
-cargo +nightly fuzz coverage chd fuzz/corpus/chd && llvm-cov report <coverage binary> -instr-profile=...
-cp fuzz/corpus/chd/* chdfuzz/tests/__fuzz__/chd_open_and_read/corpus/
-cargo test --release -p chdfuzz --test bolero -- --nocapture       # stable; then again with crashes/
+cargo build --release -p chdfuzz --example triage
+./target/release/examples/triage fuzz/artifacts/chd/* > results/triage-release.tsv
+RUSTFLAGS="-C overflow-checks=on -C debug-assertions=on" \
+  cargo build --release -p chdfuzz --example triage --target-dir target-ovf
+./target-ovf/release/examples/triage fuzz/artifacts/chd/crash-* > results/triage-ovf.tsv
+cargo +nightly fuzz coverage chd fuzz/corpus/chd
+"$(rustc +nightly --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-cov" report \
+  target/x86_64-unknown-linux-gnu/coverage/x86_64-unknown-linux-gnu/release/chd \
+  -instr-profile=fuzz/coverage/chd/coverage.profdata > results/coverage-report.txt
+B=chdfuzz/tests/__fuzz__/chd_open_and_read
+mkdir -p "$B/corpus" && cp fuzz/corpus/chd/* "$B/corpus/"
+cargo test --release -p chdfuzz --test bolero -- --nocapture
+mkdir -p "$B/crashes" && cp fuzz/artifacts/chd/crash-* "$B/crashes/"
+cargo test --release -p chdfuzz --test bolero -- --nocapture
+rm -r "$B/crashes" "$B/corpus"/* && cargo test --release -p chdfuzz --test bolero -- --nocapture
+cp seeds/*.chd "$B/corpus/"
 cargo +nightly bolero test chd_open_and_read -p chdfuzz --engine libfuzzer -T 600sec
 ```
 
 The sorting program runs each saved finding through the target under `catch_unwind`,
 with an allocator that panics on any single request over 2 GiB, the fuzz run's memory limit,
 and records the line in chd-rs that panicked or asked for the memory.
-It was built once as a release build and once with overflow checks and debug assertions, as the fuzz build is.
+It was built once as a release build and once with overflow checks and debug assertions, as the fuzz build is;
+the second build replays only the crash files, because its allocator's panic aborts under debug assertions.
 Bolero needs a `fuzz` profile in the workspace;
 one was added that inherits the development profile with optimisation level 3, one codegen unit,
 and no incremental build, as the Bolero book shows
-(from memory). cargo-fuzz's coverage reported its own figures; line coverage is given for chd-rs's sources only.
+(from memory).
+cargo-fuzz's coverage reported its own figures; line coverage is given for chd-rs's sources only,
+from the rows of the report under the chd crate's folder.
 
 Sources, read on 2026-12-11: the approved notes [`R2-11`][r211], [`R4-04`][r404], [`R4-10`][r410], and [`R4-13`][r413];
-chd-rs 0.4.0's source at the lines the findings name
+chd-rs 0.4.0's [source][chd-src] at the lines the findings name
 (BSD-3-Clause, open tier);
-Bolero's documentation through Context7 and two of its source files, for where it keeps a test's corpus (MIT);
-and the issue trackers of chd-rs, searched for panics, fuzzing, and allocation.
+the [Bolero book][bolero-book] through Context7 and `src/target_location.rs` in bolero-engine 0.13.6,
+for where it keeps a test's corpus (MIT); and chd-rs's [issue tracker][chd-issues], open and closed issues,
+searched for "panic", "fuzz", "allocation", "overflow", and "memory".
 The claims here were checked by one pass: each figure was read off the output it came from.
 
 ## Results
@@ -124,7 +133,7 @@ The hour (tested locally, 2026-12-11, 18:04 to 19:04):
 | Corpus | 5 seeds grew to 630 inputs, 9.8 MB |
 | Coverage counters, libFuzzer | 2,716 after the seeds, 3,251 at the end |
 | First finding | out of memory at 3 s; first panic at 5 s; the one timeout at 3,367 s |
-| Saved findings | 2,534 out of memory, 87 panics, 1 timeout |
+| Saved findings | 2,534 out of memory, 87 panics, 1 timeout: 2,622 files, one per process |
 | Sanitizer reports | none |
 | Lines of chd-rs reached by the final corpus | 729 of 2,026, 36% |
 
@@ -139,6 +148,9 @@ The findings, by the line in chd-rs 0.4.0 that raised them:
 | Logical size plus hunk size overflows | `header/mod.rs` line 989 | 20 | panic if checked; wraps in release |
 | One map entry decoded per stated hunk | `map/mod.rs`, map decoder | 1 | a 15,920-byte file ran over 60 s |
 
+libFuzzer's last status line counts 2,533 out-of-memory exits;
+the input that ended the last process was saved after that line was printed, which makes 2,534 files.
+The 87 panics are the 64, 3, and 20 of the table above.
 The smallest out-of-memory finding asked for 2,147,483,664 bytes and the largest for 4,294,967,295.
 In release builds the 20 overflow findings ran without error: the wrapped sum gives a wrong hunk count, not a panic.
 The timeout finding ran over 60 s under libFuzzer; under a 4 GB address-space limit it aborted after 13 s at 0.9 GB.
@@ -175,23 +187,25 @@ sanitisers other than AddressSanitizer, Windows, and Bolero's other engines.
 ## Implications for Rustalgia
 
 - **An hour finds faults in a parser chosen as the safe option:** six in chd-rs 0.4.0, the first in three seconds.
-  Fuzzing every format reader before release, as [`R4-10`][r410] plans, is justified by this result.
-- **Rustalgia must check a CHD header against the file before chd-rs sees it,** or fix chd-rs upstream:
-  hunk count times hunk size must fit the file's length, and the compressed map's length must fit the bytes after it.
-  [`R2-11`][r211]'s rule to bound lengths taken from the file is confirmed for chd-rs itself, not only for `ruzstd`.
+  Fuzzing every format reader before release, as [`R4-10`][r410] plans, is justified,
+  with debug assertions on in the fuzz build, since one fault shows only as an overflow panic.
+- **Rustalgia must bound a CHD header before chd-rs sees it, or fix chd-rs upstream:** the compressed map's stated
+  length must fit the bytes after it, and the hunk count and logical size must stay under a cap set by the largest real
+  medium of the system.
+  A compressed file's decoded size rightly exceeds its length, so the cap cannot be the file's length.
+  Upstream, the two allocations need fallible reservation.
   This feeds the format-reader ADR.
-- **Every call into chd-rs runs under `catch_unwind`, off the main thread, with a memory budget,**
-  so a bad file costs an error message and not the app.
+- **The checks matter more than the guards.**
+  `catch_unwind` turns the Huffman panics into errors, but not a failed allocation, which aborts the process
+  (from memory), and a worker thread cannot be stopped in a minute-long decode, only abandoned.
+  Full isolation needs a separate process, which desktop and Android allow and iOS does not (inference).
   This applies to any parser of untrusted files, and feeds [`R4-13`][r413]'s dependency policy.
 - **One Bolero target serves both jobs:** the stable replay runs the whole corpus in about a second
-  and fails on a saved crash, and the same test fuzzes on nightly,
-  so [`R4-10`][r410]'s Option 5 works without a second harness.
-  Its random mode on stable finds nothing in a format with a magic number; the corpus does the work.
+  and fails on a saved crash, and the same test fuzzes on nightly, so [`R4-10`][r410]'s Option 5 works;
+  its random mode on stable finds nothing in a format with a magic number, so the corpus does the work.
 - **The corpus must be seeded with valid files of every kind,** since 64% of chd-rs's lines,
   the audio-video codec and CD error correction among them, were never reached: the seeds held neither.
   A seed program that writes every codec and a CD with subchannel data would reach them.
-- **Debug assertions belong in the fuzz build:** one fault shows only as an overflow panic,
-  and a release build hides it as a wrong count.
 
 ## Open questions
 
@@ -207,3 +221,6 @@ sanitisers other than AddressSanitizer, Windows, and Bolero's other engines.
 [r410]: ../topics/R4-10-testing.md
 [r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
+[chd-src]: https://docs.rs/crate/chd/0.4.0/source/
+[chd-issues]: https://github.com/SnowflakePowered/chd-rs/issues?q=is%3Aissue
+[bolero-book]: https://camshaft.github.io/bolero/
