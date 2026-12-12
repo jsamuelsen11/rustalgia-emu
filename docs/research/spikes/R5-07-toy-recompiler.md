@@ -66,7 +66,10 @@ a copy of 8,192 words with work in the delay slot, and 1,999 calls to a function
 The sieve's count, 3,512 primes, matches the Python reference.
 
 The Android test is a code-free app around a NativeActivity library that logs its SELinux domain,
-then runs each engine on a worker thread and logs the result; a system property picks a benchmark or a soak mode.
+then works on a worker thread and logs the result; a system property picks one of three modes:
+a benchmark of every engine, the driver's compile measurement below, or a soak of one engine.
+On the host, its compile mode gave a median of 44.8 µs for the workload's blocks at none with single-pass,
+against the driver's 46.5 µs (tested locally).
 On other targets the same library is entered through a C function, which passes each line to a callback.
 
 - Machine: the one in the [`R5-03`][r503] report, an Intel Core i7-9850H laptop, 12 logical cores, Linux 5.15.0-208.
@@ -80,8 +83,8 @@ On other targets the same library is entered through a C function, which passes 
   emulator 36.4.10 with the Android 16 x86_64 Google Play image, revision 4 (`BE4B.251210.005`).
 - Profiles: Cargo's release profile with debug information off, and the `phone` profile of [`R5-08`][r508],
   with Cranelift's code generator, front end, JIT crate, and regalloc2 also at size level `z`.
-- Code: `~/rustalgia-spikes/R5-07` on the machine above, never committed or pushed: 1,982 lines across the core (112),
-  decoder (177), interpreters (402), IR (166), JIT (432), driver (181), Android library (215), its host example (10),
+- Code: `~/rustalgia-spikes/R5-07` on the machine above, never committed or pushed: 2,074 lines across the core (112),
+  decoder (177), interpreters (402), IR (166), JIT (436), driver (181), Android library (303), its host example (10),
   assembler (272), and packaging script (15).
   It is kept until phase 6 is approved and deleted then; build folders are deleted once this report merges.
 
@@ -112,6 +115,7 @@ cargo build --profile phone -p bench
 RX_VERIFY=0 taskset -c 5 target/phone/bench compile rom/workload.bin none single_pass 50
 RX_VERIFY=0 taskset -c 5 target/phone/bench compile rom/workload.bin speed backtracking 50
 RXJIT_MODE=bench taskset -c 5 cargo run --release -p droid --example host
+RXJIT_MODE=compile taskset -c 5 cargo run --release -p droid --example host
 STRIP=~/Android/Sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip
 for abi in arm64-v8a x86_64; do
   t=aarch64-linux-android; [ "$abi" = x86_64 ] && t=x86_64-linux-android
@@ -157,8 +161,8 @@ Two parts need hardware this machine lacks: the engines on an arm64 Android phon
 Neither was run, and the emulator does not stand in for either: it ran the app to check that it works,
 and its timings are not reported.
 
-On an arm64 Android phone with USB debugging on, from the spike folder on this machine, with the phone on its charger,
-the screen kept on, and a minute's rest between rounds:
+On one arm64 Android phone with USB debugging on, from the spike folder on this machine, with the phone on its charger,
+the screen kept on, and a minute's rest between rounds; run the block once, from one terminal:
 
 ```shell
 MANIFEST=AndroidManifest-release.xml SUFFIX=-release sh apk/build.sh arm64-v8a
@@ -172,6 +176,10 @@ for i in 1 2 3; do
   adb shell dumpsys thermalservice > "results/phone-thermal-$i.txt"
   adb shell am force-stop dev.spike.rxjit && sleep 60
 done
+adb shell setprop debug.rxjit.mode compile
+adb logcat -c && adb shell am start -W -n dev.spike.rxjit/android.app.NativeActivity
+sleep 300 && adb logcat -d -s rxjit:I > results/phone-compile.txt
+adb shell am force-stop dev.spike.rxjit
 for e in match ir jit-fast; do
   adb shell setprop debug.rxjit.mode "soak:$e:600"
   adb shell dumpsys battery unplug && adb shell dumpsys batterystats --reset
@@ -180,9 +188,11 @@ for e in match ir jit-fast; do
   adb shell dumpsys batterystats --charged dev.spike.rxjit > "results/phone-energy-$e.txt"
   adb shell am force-stop dev.spike.rxjit && adb shell dumpsys battery reset
 done
+adb shell dumpsys battery reset && adb shell svc power stayon false && adb shell setprop debug.rxjit.mode bench
 ```
 
-Each bench file must end in `done` and show the same digest for every engine.
+Each bench file, and the compile file, must end in `done`, and each bench file must show one digest for every engine.
+If a run is cut short, run the last line, which puts the phone's power settings back.
 The energy figure is the model estimate that `batterystats` gives for the app (from memory), not a meter reading.
 
 On an iPhone, with a Mac running Xcode and the spike folder copied to it:
@@ -192,12 +202,19 @@ On an iPhone, with a Mac running Xcode and the spike folder copied to it:
    the library lands in `target/aarch64-apple-ios/release/librxjit.a`.
 2. In a new SwiftUI iOS app, link that library, declare `void rx_main(void (*)(const char *))` in a bridging header,
    and from the first view start a detached thread that calls `rx_main` with a C callback;
-   the callback appends each line to the view's text and passes it to `NSLog`.
+   the callback passes each line to `NSLog` and hands it to the main actor, which appends it to the view's text.
 3. Build the Release configuration and run it from Xcode with the debugger attached; keep the lines.
+   Then set `RXJIT_MODE` to `compile` in the scheme's environment and run it again.
 4. Stop it, then start it from the home screen with no debugger, and read the lines on screen and in Console.
    A JIT engine that is refused executable memory logs `failed` and the run goes on.
 5. Profile with Instruments' power template while `RXJIT_MODE` is `soak:match:600`, set in the scheme's environment,
-   then `soak:ir:600`; record the iPhone model, iOS version, and the energy reading.
+   then `soak:ir:600`, and `soak:jit-fast:600` if step 3 or 4 ran a JIT; record the iPhone model, iOS version,
+   and the energy reading.
+
+[`R3-01`][r301] records that from iOS 17.0.1 an attached debugger lets a development-signed app run memory it wrote,
+and that on iOS 26 this needs StikDebug and an app that cooperates with it, which this test app does not.
+So on iOS 26 step 3 is expected to log `failed` for both JITs, and says nothing about StikDebug;
+a StikDebug run belongs to [`R3-01`][r301]'s sideload variant, which the owner has not chosen.
 
 ## Results
 
@@ -258,11 +275,10 @@ since the API 26 image unpacks to 3.4 GB and the disk had 3.2 GB free; and any e
 
 ## Implications for Rustalgia
 
-- **A cached interpreter has room for the PS1:** 25 to 27 host instructions per guest instruction here,
-  against [`R3-01`][r301]'s budget of about 126 iPhone cycles per PS1 cycle,
-  so a real core can be several times dearer per instruction and still fit (inference).
-  The toy leaves out the memory map, load delays, coprocessors, and events, which add work in every engine,
-  and x86 counts do not transfer to Apple cores, so [`R3-01`][r301]'s line waits for the iPhone run.
+- **The cached interpreter's cost points the same way as [`R3-01`][r301]'s budget, without settling it:** 25 to 27 x86
+  instructions per guest instruction here, against about 126 iPhone cycles per PS1 cycle there.
+  The units differ, instructions on one core against cycles on another, and the toy leaves out the memory map,
+  load delays, coprocessors, and events, so only the iPhone run places [`R3-01`][r301]'s line.
 - **The IR interpreter costs about 17% against a cached interpreter of guest instructions,**
   and the three dispatch forms sit within 4% in one binary and swap order in another.
   So [`R4-08`][r408]'s option 3 can give iOS its engine at a measurable but not decisive cost,
@@ -285,12 +301,13 @@ since the API 26 image unpacks to 3.4 GB and the disk had 3.2 GB free; and any e
 
 - How fast are the engines, and what do they cost in energy, on an arm64 Android phone and an iPhone?
   The steps under "Run on owner hardware" answer both.
-- Does the JIT fail on an iPhone without a debugger and run with one?
+- Is the JIT refused on an iPhone without a debugger, and does Xcode's debugger change that on the iOS version tested?
   Steps 3 and 4 of the iPhone run answer it.
 - Do Android 8 to 15 allow the same mapping?
-  Installing the API 26 and API 30 x86_64 images with about 4 GB free each and running the emulator steps answers it.
+  Running the emulator steps on the x86_64 image of each version, API 26 to 35, about 4 GB free each, answers it.
 - How much CPU does the wgpu renderer take from the engines on an iPhone?
-  Linking [`R5-08`][r508]'s wgpu library into the test app and presenting frames during the bench answers it.
+  Building a wgpu renderer for iOS on Metal, presenting to a Metal layer of the test app during the bench, answers it;
+  [`R5-08`][r508]'s library draws to an Android window, so it does not serve as it is.
 - How much do load delays, the memory map, and event checks add per instruction?
   The first PS1 core, measured against this toy's figures, answers it.
 
