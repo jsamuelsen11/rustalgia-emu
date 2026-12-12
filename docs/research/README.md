@@ -13,7 +13,7 @@ This guide holds the conventions that every research note follows, whatever its 
 |---|---|---|
 | `emulators/` | Studies of existing emulators | [emulators/README.md](emulators/README.md) |
 | `topics/` | Studies of hardware, techniques, platforms, and policy | [topics/README.md](topics/README.md) |
-| `spikes/` | Reports on throwaway experiments | |
+| `spikes/` | Reports on throwaway experiments | [spikes/README.md](spikes/README.md) |
 
 Each note is one item of the [research roadmap](../roadmap/research.md).
 Terms of art are defined in the [glossary](../glossary/terms.md).
