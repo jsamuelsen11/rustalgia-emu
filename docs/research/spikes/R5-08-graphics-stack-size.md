@@ -9,36 +9,27 @@ date: 2026-12-11
 
 ## Summary
 
-We built the same emulator core into an Android library three ways: with no graphics,
-with wgpu 31.0.1 on its Vulkan and GLES back ends and naga linked,
-and with ash 0.38.0 for Vulkan and glow 0.18.0 for GLES, the versions wgpu-hal itself uses, as [`R4-05`][r405] asks.
-Each draws the emulator's frame into an Android window.
-We measured each library stripped and deflated, for three ABIs and six build profiles,
-and ran all four renderers on an Android emulator to check they work.
-
-On arm64 in a release build, wgpu added 4.8 MB to the stripped library and 2.0 MB once deflated, as in an APK;
-ash and glow added 0.16 MB and 0.05 MB, about 30 times less (tested locally).
-The smallest profile (size optimisation, full LTO, one codegen unit, panic set to abort) cut wgpu's addition to 2.4 MB,
-or 1.2 MB deflated, and ash and glow's to 0.12 MB. wgpu's two back ends share about 3.1 MB;
-Vulkan alone adds 1.0 MB more and GLES alone 0.7 MB.
-A cold build of the wgpu library took 32 to 78 seconds, against 2 to 13 seconds for ash and glow.
-All four renderers attached to the window and presented 300 frames on an Android 16 emulator.
-
-What matters most to Rustalgia: wgpu costs about 1.2 to 2.0 MB per ABI in a download,
-small beside a game library but large beside the 0.2 MB core,
-and a size-optimised profile for the graphics crates alone recovers most of the saving.
-The result holds for one minimal renderer; a full renderer adds its own code to both stacks.
+We built one emulator core into an Android library with no graphics, with wgpu 31.0.1 on Vulkan and GLES,
+and with ash 0.38.0 and glow 0.18.0, and measured each stripped and deflated for three ABIs and seven build profiles.
+On arm64 in a release build, wgpu added 4,865 KiB stripped and 1,995 KiB deflated, and ash and glow 159 and 54 KiB,
+about 30 times less (tested locally).
+A profile with size level `z` for the graphics crates only, full LTO, one codegen unit,
+and panics set to abort cut wgpu's addition to 2,478 KiB and 1,227 KiB,
+and cold builds took 32 to 78 s for wgpu against 2 to 13 s.
+All four renderers presented 300 frames on an Android 16 emulator, a functional check only;
+the sizes hold for one minimal renderer, and a full renderer adds its own code to both stacks.
 
 ## Question
 
 - Question: how many bytes does each graphics stack add to an Android library, per ABI and per build profile,
   and what does each choice of profile save?
-- Decided before the run: sizes are of the stripped library, as the Android Gradle Plugin ships it,
-  and deflated at level 9 as an estimate of its size in an APK; a profile difference under 2% counts as none.
+- Decided before the run: sizes are of the stripped library, which is what a device stores,
+  and deflated at level 9 as an estimate of what it downloads; a profile difference under 2% counts as none.
+  Sizes are in KiB, 1,024 bytes.
 - From [`R4-05`][r405]: wgpu with Vulkan and GLES and naga linked, against ash with glow, at wgpu-hal's versions.
   From [`R4-03`][r403]: the stripped library per ABI and JNA's added size, against rustboyadvance-ng's 4.1 MB APK.
-  From [`R4-12`][r412]: the effect of optimisation level, LTO, codegen units, and panic strategy per ABI,
-  and compile time per system crate.
+  From [`R4-12`][r412]: the effect of optimisation level, LTO, codegen units, and panic strategy per ABI.
+  Its compile time per system crate needs system crates; this spike times only the graphics stacks.
   From [`R4-09`][r409]: size levels per package.
 - Waiting on this: the graphics ADR of [`R4-05`][r405], the release profiles of [`R4-12`][r412],
   and the performance targets of [`R6-02`][ph6].
@@ -56,7 +47,7 @@ Stepping runs a frame of the core, fills a 160 by 144 frame, and presents it, so
 | ash and glow | Vulkan: staging buffer, image, blit to the swapchain; GLES 3 over EGL: texture and shader | 327 |
 
 Each stack was built three ways: with both back ends, with Vulkan alone, and with GLES alone,
-by Cargo features. wgpu's default features were off except `std` and `wgsl`.
+by the Cargo features `vk` and `gl`. wgpu's default features were off except `std` and `wgsl`.
 EGL for glow comes from khronos-egl 6.0.0, the crate wgpu-hal uses.
 A NativeActivity app of 72 lines links one stack, reads the back end from a system property,
 and logs whether it attached and presented; it was packaged with the SDK's own tools and signed with a throwaway key.
@@ -69,6 +60,7 @@ and logs whether it attached and presented; it was packaged with the SDK's own t
 | `small` | level `z`, full LTO, one codegen unit, panics abort |
 | `small-unwind` | as `small`, but panics unwind |
 | `mixed` | as `release`, with level `z` for wgpu, wgpu-core, wgpu-hal, wgpu-types, naga, ash, and glow |
+| `phone` | as `mixed`, plus full LTO, one codegen unit, and panics abort |
 
 - Machine: the one in the [`R5-03`][ph5] report, an Intel Core i7-9850H laptop, 12 logical cores, Linux 5.15.0-208,
   with no other heavy work running.
@@ -88,16 +80,40 @@ and logs whether it attached and presented; it was packaged with the SDK's own t
 
 The steps, from the spike folder:
 
-```text
-./sizes.sh     # per variant and profile: empty the target folder, then for each ABI
-               #   cargo ndk -t <abi> --platform 26 build --profile <p> -p <crate> --no-default-features --features <f>
-               #   llvm-strip -o out.so lib.so; stat; gzip -9 -c out.so | wc -c
-cargo ndk -t arm64-v8a --platform 26 build --profile small-unwind -p <crate>   # and mixed; base, wg, low
-./apk/build.sh wg x86_64 && ./apk/build.sh low x86_64      # aapt2 link, zip, zipalign -P 16, apksigner
-emulator -avd rxspike -no-window -no-audio -gpu swiftshader_indirect
-adb install -r apk/rx-<stack>.apk; adb shell setprop debug.rx.backend <0|1>
-adb shell am start -W -n dev.spike.rx/android.app.NativeActivity; adb logcat -d -s rx:I
+```shell
+./sizes.sh
+STRIP=~/Android/Sdk/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip
+for c in base wg low; do
+  for p in small-unwind mixed phone; do
+    rm -rf target-x
+    /usr/bin/time cargo ndk -t arm64-v8a --platform 26 build --profile "$p" -p "$c" --target-dir target-x
+    "$STRIP" -o "out/$c-$p.so" "target-x/aarch64-linux-android/$p/lib$c.so"
+    stat -c %s "out/$c-$p.so" && gzip -9 -c "out/$c-$p.so" | wc -c
+  done
+done
+./apk/build.sh wg x86_64 && ./apk/build.sh low x86_64
+emulator -avd rxspike -no-window -no-audio -gpu swiftshader_indirect &
+adb wait-for-device
+cd apk
+for s in wg low; do
+  adb install -r "rx-$s.apk"
+  for b in 0 1; do
+    adb shell setprop debug.rx.backend "$b" && adb logcat -c
+    adb shell am start -W -n dev.spike.rx/android.app.NativeActivity
+    sleep 20 && adb exec-out screencap -p > "../results/emu/$s-$b-mid.png"
+    adb logcat -d -s rx:I && adb shell am force-stop dev.spike.rx
+  done
+done
 ```
+
+`sizes.sh` builds each of seven variants
+(`base`; `wg` and `low` with `vk,gl`, `vk`, or `gl`)
+in each of the first four profiles for each ABI, emptying the target folder before the first ABI,
+then strips each library with the NDK's `llvm-strip`, deflates it with `gzip -9`, and writes the raw, stripped,
+and deflated sizes and the build time to `results/sizes.tsv`.
+`apk/build.sh` builds the app library, links it with `aapt2`, zips it, aligns it with `zipalign -P 16`,
+and signs it with `apksigner`.
+Back end 0 is Vulkan and 1 is GLES.
 
 Build times are wall time of one cold build of the arm64-v8a library from an empty target folder, once each;
 the other two ABIs reused the host's build scripts, so their times are not reported.
@@ -105,14 +121,14 @@ JNA's Android archive, `jna-5.19.1.aar`, came from Maven Central,
 checked against its SHA-1 `af25a9b1e286a62e2786388671c703b9a1f75a65`, and was measured as shipped.
 
 Sources, read on 2026-12-11: the approved notes [`R3-04`][r304], [`R4-03`][r403], [`R4-05`][r405], [`R4-09`][r409],
-and [`R4-12`][r412]; the [`R5-02`][ph5] spike; signatures from the crate sources of wgpu 31.0.1, ash 0.38.0,
-glow 0.18.0, and khronos-egl 6.0.0 (all MIT or Apache-2.0, open tier;
-khronos-egl is added to the register in this change).
+and [`R4-12`][r412]; the [`R5-02`][ph5] spike; signatures from the crate sources of [wgpu 31.0.1][wgpu-src],
+[ash 0.38.0][ash-src], [glow 0.18.0][glow-src], and [khronos-egl 6.0.0][egl-src], with khronos-egl's README
+(all MIT or Apache-2.0, open tier; khronos-egl is added to the register in this change).
 The claims here were checked by one pass: each figure was read off the output it came from.
 
 ## Results
 
-Stripped library size in KB on arm64-v8a, with the deflated size in brackets (tested locally, 2026-12-11):
+Stripped library size in KiB on arm64-v8a, with the deflated size in brackets (tested locally, 2026-12-11):
 
 | Variant | `release` | `size` | `lto` | `small` |
 |---|---|---|---|---|
@@ -124,7 +140,19 @@ Stripped library size in KB on arm64-v8a, with the deflated size in brackets (te
 | ash | 421 (179) | 419 (180) | 378 (165) | 348 (155) |
 | glow | 425 (191) | 416 (191) | 394 (180) | 358 (169) |
 
-Size each stack adds over the baseline, stripped KB, release and `small`, per ABI:
+The same for the other two ABIs, both back ends:
+
+| ABI and variant | `release` | `size` | `lto` | `small` |
+|---|---|---|---|---|
+| armeabi-v7a, baseline | 253 (142) | 248 (140) | 242 (137) | 228 (130) |
+| armeabi-v7a, wgpu | 3,488 (1,929) | 2,809 (1,509) | 3,091 (1,791) | 1,966 (1,148) |
+| armeabi-v7a, ash and glow | 366 (192) | 359 (186) | 354 (187) | 319 (172) |
+| x86_64, baseline | 377 (167) | 366 (164) | 346 (157) | 321 (146) |
+| x86_64, wgpu | 5,820 (2,294) | 4,849 (1,906) | 4,880 (2,063) | 3,146 (1,369) |
+| x86_64, ash and glow | 544 (220) | 536 (218) | 496 (209) | 452 (193) |
+
+Size each stack adds over the baseline, stripped KiB, `release` and `small`, per ABI;
+`results/sizes.tsv` holds every variant, profile, and ABI with its deflated size:
 
 | Variant | arm64-v8a | armeabi-v7a | x86_64 |
 |---|---|---|---|
@@ -135,20 +163,31 @@ Size each stack adds over the baseline, stripped KB, release and `small`, per AB
 | ash | 77 and 56 | 49 and 39 | 80 and 57 |
 | glow | 82 and 67 | 63 and 52 | 86 and 73 |
 
-Single settings on arm64-v8a, stripped:
+Single settings and the combined profile on arm64-v8a, stripped KiB, with deflated in brackets:
 
 | Comparison | Baseline | wgpu | ash and glow |
 |---|---|---|---|
-| Unwind: `small-unwind`, then `small` | 293, 292 KB | 2,976, 2,705 KB: 9% | 427, 415 KB: 3% |
-| Graphics crates at `z`: `mixed`, then `release` | 344, 344 KB | 4,260, 5,209 KB: 18% | 499, 503 KB |
-| Every crate at `z`: `size`, then `release` | 339, 344 KB | 4,274, 5,209 KB: 18% | 497, 503 KB |
+| `small-unwind`, then `small` | 293, 292 | 2,976, 2,705: 9% | 427, 415: 3% |
+| `mixed`, then `release` | 344, 344 | 4,260, 5,209: 18% | 499, 503 |
+| `size`, then `release` | 339, 344 | 4,274, 5,209: 18% | 497, 503 |
+| `phone` | 311 (146) | 2,790 (1,372) | 445 (196) |
 
-Cold build of the arm64-v8a library, seconds: baseline 0.9; wgpu 49.1 in `release`, 42.8 in `size`, 77.9 in `lto`,
-56.3 in `small`; wgpu with Vulkan alone 39.7 and with GLES alone 35.9 in `release`; ash and glow 9.9; ash alone 8.5;
-glow alone 2.1.
+Cold build of the arm64-v8a library, seconds:
+
+| Variant | `release` | `size` | `lto` | `small` |
+|---|---|---|---|---|
+| Baseline | 0.9 | 0.9 | 4.2 | 3.8 |
+| wgpu, Vulkan and GLES | 49.1 | 42.8 | 77.9 | 56.3 |
+| wgpu, Vulkan | 39.7 | 33.4 | 73.2 | 51.1 |
+| wgpu, GLES | 35.9 | 32.4 | 76.4 | 49.4 |
+| ash and glow | 9.9 | 8.8 | 12.7 | 12.9 |
+| ash | 8.5 | 8.2 | 11.6 | 11.1 |
+| glow | 2.1 | 2.2 | 5.5 | 4.9 |
+
+In `phone`, the builds took 3.1 s for the baseline, 58.5 s for wgpu, and 12.5 s for ash and glow.
 
 - **JNA on Android:** its native library is 176,520 bytes on arm64-v8a, 126,496 on armeabi-v7a, and 126,912 on x86_64,
-  about 44 KB each deflated; its Java classes are a 223,133-byte jar before dexing.
+  42,724 bytes deflated on arm64-v8a; its Java classes are a 223,133-byte jar before dexing.
 - **APKs:** the test app for x86_64 in `release`, with its library not stripped,
   was 2,818,472 bytes with wgpu and 459,176 bytes with ash and glow.
 - **Emulator:** all four renderers attached to the 1080 by 2400 window and presented 300 frames.
@@ -165,24 +204,26 @@ glow alone 2.1.
 
 ## Implications for Rustalgia
 
-- **wgpu costs about 2.4 MB stripped and 1.2 MB deflated per ABI with size settings,** and twice
-  that in a plain release build.
-  For one ABI per device, as Play delivers it, that keeps a wgpu app well under rustboyadvance-ng's 4.1 MB,
-  the figure [`R4-03`][r403] cites (inference).
-  It does not by itself argue against wgpu, which [`R4-05`][r405] recommends for other reasons.
-- **ash and glow are about 20 to 30 times smaller,** 0.1 to 0.2 MB,
+- **wgpu adds 1.7 to 2.8 MiB stripped per ABI in `small`, and 3.2 to 5.3 MiB in `release`;** deflated,
+  the addition is 1.0 to 1.2 MiB against 1.7 to 2.1 MiB.
+  The stripped figure is what a device stores, since current Android packaging leaves native libraries uncompressed
+  (from memory), and the deflated one estimates the download (inference).
+  [`R4-03`][r403]'s 4.1 MB for rustboyadvance-ng's whole APK is a reference point, not a like-for-like measure.
+  This does not by itself argue against wgpu, which [`R4-05`][r405] recommends for other reasons.
+- **ash and glow are about 20 to 30 times smaller,** 0.1 to 0.2 MiB,
   so a hand-written back end remains the escape hatch [`R4-05`][r405] keeps open if size becomes binding,
   at the price of the unsafe code [`R4-13`][r413] counts.
-- **Release builds for phones should use level `z` for the graphics crates and full LTO,** with panics set to abort
-  if the panic policy allows it: together they halve wgpu's size.
-  Level `z` for the graphics crates alone gives the same saving as for every crate, so the core can stay at level 3,
-  as [`R4-09`][r409] proposes.
+- **The `phone` profile is the candidate for release builds on phones:** level `z` for the graphics crates only,
+  full LTO, one codegen unit, and panics set to abort cut wgpu's addition from 4,865 to 2,478 KiB on arm64,
+  within 3% of setting level `z` for every crate, while the core keeps level 3, as [`R4-09`][r409] proposes.
   This feeds [`R4-12`][r412]'s profiles.
-- **Shipping only one wgpu back end saves 0.7 to 1.0 MB on arm64;** shipping GLES alone is not an option
-  where Vulkan is the target, so this matters only if Vulkan alone suffices.
-- **JNA adds 0.12 to 0.17 MB per ABI plus its classes,** small beside wgpu.
-- **A renderer's errors must not panic across the C boundary:** wgpu's default handler panics on a validation error,
-  so Rustalgia sets its own error handler and catches panics at every export, as [`R5-02`][ph5] found for bindings.
+- **Smaller levers:** shipping one wgpu back end saves 0.6 to 1.0 MiB on arm64,
+  which matters only if Vulkan alone suffices; JNA adds 0.12 to 0.17 MiB per ABI plus its classes, small beside wgpu.
+- **A renderer's errors must not panic across the C boundary.** wgpu's default handler panics on a validation error,
+  so Rustalgia sets its own error handler and returns errors as values.
+  Catching panics at every export, as [`R5-02`][ph5] found for bindings, works only where panics unwind;
+  in a build that sets panics to abort, as `phone` does, any panic ends the app,
+  so the panic policy and the profile must be decided together.
 
 ## Open questions
 
@@ -198,4 +239,8 @@ glow alone 2.1.
 [r412]: ../topics/R4-12-workspace-and-releases.md
 [r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
+[wgpu-src]: https://docs.rs/crate/wgpu/31.0.1/source/
+[ash-src]: https://docs.rs/crate/ash/0.38.0/source/
+[glow-src]: https://docs.rs/crate/glow/0.18.0/source/
+[egl-src]: https://docs.rs/crate/khronos-egl/6.0.0/source/
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
