@@ -272,11 +272,11 @@ Done when all are done.
 - [ ] **R5-01** One Rust core drawing and playing sound inside a SwiftUI app and a Compose app.
       Depends on R4-02, R4-03.
 - [ ] **R5-02** The same core behind generated bindings and a hand-written C interface, with the cost of each measured.
-- [ ] **R5-03** A small CPU core run against public instruction test vectors.
+- [x] **R5-03** A small CPU core run against public instruction test vectors.
       Depends on R4-10.
-- [ ] **R5-04** Three bus designs for that core, benchmarked.
+- [x] **R5-04** Three bus designs for that core, benchmarked.
       Depends on R4-01, R5-03.
-- [ ] **R5-05** A headless runner for public test ROMs in continuous integration.
+- [x] **R5-05** A headless runner for public test ROMs in continuous integration.
       Depends on R5-03.
 - [ ] **R5-06** Recorded input replayed on all four hosts, with identical frames.
       Depends on R2-08, R5-01.
