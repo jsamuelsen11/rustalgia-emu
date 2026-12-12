@@ -31,12 +31,12 @@ the phone and Swift runs need hardware this machine lacks, and their steps are b
   with a direct buffer for frames; and the cost on a phone, which only this spike measures.
 - From [`R4-02`][r402]: the C interface against UniFFI 0.33.0's mutable borrow for a frame and a batch of samples,
   and whether Swift's byte container copies on in-out access.
-- Waiting on this: the ADR on hosts that [`R4-02`][r402] and [`R4-03`][r403] feed, and the size spike [`R5-08`][ph5],
+- Waiting on this: the ADR on hosts that [`R4-02`][r402] and [`R4-03`][r403] feed, and the size spike [`R5-08`][s508],
   which reuses these libraries.
 
 ## Method
 
-One core crate wraps the [`R5-04`][ph5] machine, its matched decoder with the catch-up hook on,
+One core crate wraps the [`R5-04`][s504] machine, its matched decoder with the catch-up hook on,
 running that spike's workload image, SHA-256 `405b7fa32efd5cbed73d7147cb7dec58c09a4796ed1a8feb3fcf566406f7c022`,
 which that spike's assembler script writes from its own source; no outside image is used.
 Running a frame steps it 17,556 machine cycles.
@@ -63,7 +63,7 @@ and a mutable borrow of a direct `ByteBuffer`
 that a free function fills with little-endian samples from an array on the stack.
 Each case also ran once in its own process with a panic or a thrown C++ exception, and the exit code was recorded.
 
-- Machine: the one in [`R5-03`][ph5]'s report, an Intel Core i7-9850H laptop with 12 logical cores on Linux 5.15.0-208.
+- Machine: the one in [`R5-03`][s503]'s report, an Intel Core i7-9850H laptop with 12 logical cores on Linux 5.15.0-208.
   Every timed run was pinned to logical CPU 7 with `taskset`; CPU 1 is its twin on the same physical core.
   The load average fell from 5.6 to 1.7 over the runs, and Firefox, the only other busy program,
   had a process on CPU 1 at the start.
@@ -75,7 +75,7 @@ Each case also ran once in its own process with a panic or a thrown C++ exceptio
 - Profiles: `release` (optimisation level 3, limited debug information), and `lto`,
   which adds full link-time optimisation and one codegen unit, as a second code layout.
 - Code: `~/rustalgia-spikes/R5-02` on the machine above, never committed or pushed,
-  with the [`R5-04`][ph5] core and machine read from that spike's folder.
+  with the [`R5-04`][s504] core and machine read from that spike's folder.
   It is kept until phase 6 is approved and deleted then.
 
 The steps, from the spike folder:
@@ -115,7 +115,7 @@ The C drivers were linked with the system gcc first in `PATH`:
 Homebrew's libstdc++ needs a newer glibc than this system has.
 
 Sources, read on 2026-12-11: the approved notes [`R2-10`][r210], [`R4-02`][r402], [`R4-03`][r403], and [`R4-13`][r413];
-the [`R5-03`][ph5] and [`R5-04`][ph5] spikes;
+the [`R5-03`][s503] and [`R5-04`][s504] spikes;
 the jni crate's [0.22.4 documentation][jni-docs] and the signatures of `get_direct_buffer_address` and `set_region`,
 read from its crate source (MIT OR Apache-2.0, open tier);
 and the [README of `uniffi-bindgen-kotlin-jni` 0.33.0][unijni-readme], through Context7 (MPL-2.0, open tier).
@@ -225,7 +225,7 @@ What each boundary did with a failure, one process each:
   593 KB for the jni crate; 442 KB for UniFFI with JNA; and 510 KB for UniFFI with JNI scaffolding.
   LTO took them to 335, 498, 432, and 449 KB.
   JNA's jar is 1.95 MB.
-  [`R5-08`][ph5] measures sizes on Android.
+  [`R5-08`][s508] measures sizes on Android.
 - **Effort:** the hand bindings took 136 and 122 lines of boundary code, including the panic cases;
   UniFFI took 93 lines of Rust and generated 1,727 or 1,145 lines of Kotlin.
 - Not tested: a phone, Swift, threads other than the caller's, callbacks from Rust into Kotlin,
@@ -253,7 +253,7 @@ What each boundary did with a failure, one process each:
   and an unguarded panic aborts the process.
   Every export catches panics, as [`R4-02`][r402] and [`R4-03`][r403] require;
   at one guarded call per frame the jni wrapper's cost is negligible.
-- **Benchmarks across libraries need two code layouts and an idle twin CPU,** as [`R5-04`][ph5] found for layout:
+- **Benchmarks across libraries need two code layouts and an idle twin CPU,** as [`R5-04`][s504] found for layout:
   layout alone moved the same loop by 40%.
   These figures come from a desktop JVM on one laptop;
   the phone run above decides whether the ranking holds on Android's runtime.
@@ -276,4 +276,6 @@ What each boundary did with a failure, one process each:
 [r403]: ../topics/R4-03-rust-with-kotlin.md
 [r411]: ../topics/R4-11-devices-and-ci.md
 [r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
-[ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
+[s503]: R5-03-sm83-instruction-vectors.md
+[s504]: R5-04-bus-designs.md
+[s508]: R5-08-graphics-stack-size.md

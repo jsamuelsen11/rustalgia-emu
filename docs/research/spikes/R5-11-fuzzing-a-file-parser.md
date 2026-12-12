@@ -57,11 +57,11 @@ Each opens and decodes fully, checked by a test before the run.
 | `dvd.chd` | DVD | 15,920 B | 16 | `0917897249e4af2e` |
 | `uncompressed.chd` | raw, no compression | 12,296 B | 2 | `496601191326867c` |
 
-- Machine: the one in the [`R5-03`][ph5] report,
+- Machine: the one in the [`R5-03`][s503] report,
   an Intel Core i7-9850H laptop with 12 logical cores on Linux 5.15.0-208.
   The run used libFuzzer's fork mode with one worker.
   For its first 14 minutes it could run on any core; it was then pinned to cores 0 to 3 for the rest,
-  while the [`R5-02`][ph5] benchmarks ran on core 7.
+  while the [`R5-02`][s502] benchmarks ran on core 7.
   The load average was 3.3 to 5.9.
 - Toolchain: nightly rustc 1.102.0 (`e25a27c33` 2026-12-10) and cargo-fuzz 0.13.2 with libfuzzer-sys 0.4.13,
   which builds with AddressSanitizer and debug assertions by default; cargo-bolero 0.13.5 with bolero 0.13.7;
@@ -224,3 +224,5 @@ sanitisers other than AddressSanitizer, Windows, and Bolero's other engines.
 [chd-src]: https://docs.rs/crate/chd/0.4.0/source/
 [chd-issues]: https://github.com/SnowflakePowered/chd-rs/issues?q=is%3Aissue
 [bolero-book]: https://camshaft.github.io/bolero/
+[s502]: R5-02-binding-costs.md
+[s503]: R5-03-sm83-instruction-vectors.md

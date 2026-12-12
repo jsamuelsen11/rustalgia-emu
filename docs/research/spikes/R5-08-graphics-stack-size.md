@@ -36,7 +36,7 @@ the sizes hold for one minimal renderer, and a full renderer adds its own code t
 
 ## Method
 
-Three libraries share the core of the [`R5-02`][ph5] spike, the [`R5-04`][ph5] machine running its workload,
+Three libraries share the core of the [`R5-02`][s502] spike, the [`R5-04`][s504] machine running its workload,
 and the same four C exports: create, attach to an Android window, step a frame, and free.
 Stepping runs a frame of the core, fills a 160 by 144 frame, and presents it, so no renderer code is unreachable.
 
@@ -62,7 +62,7 @@ and logs whether it attached and presented; it was packaged with the SDK's own t
 | `mixed` | as `release`, with level `z` for wgpu, wgpu-core, wgpu-hal, wgpu-types, naga, ash, and glow |
 | `phone` | as `mixed`, plus full LTO, one codegen unit, and panics abort |
 
-- Machine: the one in the [`R5-03`][ph5] report, an Intel Core i7-9850H laptop, 12 logical cores, Linux 5.15.0-208,
+- Machine: the one in the [`R5-03`][s503] report, an Intel Core i7-9850H laptop, 12 logical cores, Linux 5.15.0-208,
   with no other heavy work running.
 - Toolchain: rustc and cargo 1.97.1 with the `aarch64-linux-android`, `armv7-linux-androideabi`,
   and `x86_64-linux-android` targets; NDK r30 (30.0.16248370),
@@ -75,7 +75,7 @@ and logs whether it attached and presented; it was packaged with the SDK's own t
   the app, 159 packages, SHA-256 `d38b746128f3fcb9a2ccb84c7d97f80403084d0b338c41b8faa9d39e5c4dc873`.
 - Debug information was off in every profile; `llvm-strip` from the NDK stripped each library.
 - Code: `~/rustalgia-spikes/R5-08` on the machine above, never committed or pushed,
-  with the [`R5-02`][ph5] core read from that spike's folder.
+  with the [`R5-02`][s502] core read from that spike's folder.
   It is kept until phase 6 is approved and deleted then; the build folders were deleted after the run.
 
 The steps, from the spike folder:
@@ -121,7 +121,7 @@ JNA's Android archive, `jna-5.19.1.aar`, came from Maven Central,
 checked against its SHA-1 `af25a9b1e286a62e2786388671c703b9a1f75a65`, and was measured as shipped.
 
 Sources, read on 2026-12-11: the approved notes [`R3-04`][r304], [`R4-03`][r403], [`R4-05`][r405], [`R4-09`][r409],
-and [`R4-12`][r412]; the [`R5-02`][ph5] spike; signatures from the crate sources of [wgpu 31.0.1][wgpu-src],
+and [`R4-12`][r412]; the [`R5-02`][s502] spike; signatures from the crate sources of [wgpu 31.0.1][wgpu-src],
 [ash 0.38.0][ash-src], [glow 0.18.0][glow-src], and [khronos-egl 6.0.0][egl-src], with khronos-egl's README
 (all MIT or Apache-2.0, open tier; khronos-egl is added to the register in this change).
 The claims here were checked by one pass: each figure was read off the output it came from.
@@ -221,7 +221,7 @@ In `phone`, the builds took 3.1 s for the baseline, 58.5 s for wgpu, and 12.5 s 
   which matters only if Vulkan alone suffices; JNA adds 0.12 to 0.17 MiB per ABI plus its classes, small beside wgpu.
 - **A renderer's errors must not panic across the C boundary.** wgpu's default handler panics on a validation error,
   so Rustalgia sets its own error handler and returns errors as values.
-  Catching panics at every export, as [`R5-02`][ph5] found for bindings, works only where panics unwind;
+  Catching panics at every export, as [`R5-02`][s502] found for bindings, works only where panics unwind;
   in a build that sets panics to abort, as `phone` does, any panic ends the app,
   so the panic policy and the profile must be decided together.
 
@@ -238,9 +238,11 @@ In `phone`, the builds took 3.1 s for the baseline, 58.5 s for wgpu, and 12.5 s 
 [r409]: ../topics/R4-09-performance.md
 [r412]: ../topics/R4-12-workspace-and-releases.md
 [r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
-[ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [wgpu-src]: https://docs.rs/crate/wgpu/31.0.1/source/
 [ash-src]: https://docs.rs/crate/ash/0.38.0/source/
 [glow-src]: https://docs.rs/crate/glow/0.18.0/source/
 [egl-src]: https://docs.rs/crate/khronos-egl/6.0.0/source/
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
+[s502]: R5-02-binding-costs.md
+[s503]: R5-03-sm83-instruction-vectors.md
+[s504]: R5-04-bus-designs.md

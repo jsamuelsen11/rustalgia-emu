@@ -11,7 +11,7 @@ date: 2026-12-11
 
 We asked whether self-checking test ROMs can gate every pull request through one test per ROM,
 ended by the ROM's own verdict or a budget of emulated time and compared with a manifest, as [`R4-10`][r410] proposes.
-A minimal Game Boy on the [`R5-03`][ph5] core ran the 103 Mooneye acceptance and emulator-only ROMs
+A minimal Game Boy on the [`R5-03`][s503] core ran the 103 Mooneye acceptance and emulator-only ROMs
 (42 pass, 35 fail, 26 time out),
 the gate ran green in 0.6 s in release, and a deliberate timer bug turned two tests red;
 the whole job from a clean container took 26 to 29 s, mostly the build (tested locally).
@@ -31,7 +31,7 @@ and no hosted runner, phone, or other host was tried.
 
 ## Method
 
-The [`R5-03`][ph5] core was copied and given interrupt dispatch, HALT with its wake-up and its bug,
+The [`R5-03`][s503] core was copied and given interrupt dispatch, HALT with its wake-up and its bug,
 and a bus that reports pending interrupts.
 A second crate wraps it in a minimal DMG: ROM with the MBC1 bank controller, video, work and high RAM,
 object memory with OAM DMA, the timer, the serial port, and the interrupt registers.
@@ -73,7 +73,7 @@ SHA-256 `6d4fdda2f1d8d2f5f51b0ff3f6f3cc2fbae047aa395a39c82bda3a0e7cbd2641`; that
 (research log).
 The archive also holds the `utils`, `misc`, `madness` and `manual-only` folders, which were not run.
 
-- Machine: the laptop of the [`R5-03`][ph5] report, Intel Core i7-9850H on Linux 5.15.0-208.
+- Machine: the laptop of the [`R5-03`][s503] report, Intel Core i7-9850H on Linux 5.15.0-208.
   During the native timings the load average was 6 to 8.5, with Firefox running.
 - Toolchain: rustc and cargo 1.97.1, cargo-nextest 0.9.152; Docker 29.1.3 with the image `rust:1.97.1-slim-bookworm`,
   digest `sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3`.
@@ -201,3 +201,4 @@ Not tested: a hosted CI runner, Windows, macOS, an Android device or emulator, a
 [pd-halt]: https://github.com/gbdev/pandocs/blob/7edc65a8ab4bafc8db2bed84ee2240cadebef981/src/halt.md
 [pd-power]: https://github.com/gbdev/pandocs/blob/7edc65a8ab4bafc8db2bed84ee2240cadebef981/src/Power_Up_Sequence.md
 [pd-serial]: https://github.com/gbdev/pandocs/blob/7edc65a8ab4bafc8db2bed84ee2240cadebef981/src/Serial_Data_Transfer_(Link_Cable).md
+[s503]: R5-03-sm83-instruction-vectors.md

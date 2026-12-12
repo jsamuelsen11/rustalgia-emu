@@ -288,6 +288,8 @@ Done when all are done.
       Depends on R4-07.
 - [ ] **R5-10** A build of every target, with wall time and runner cost recorded.
       Depends on R4-11.
+      Deferred by the owner on 2026-12-11: timing hosted runners needs spike code on GitHub.
+      It returns later, for the key targets first.
 - [x] **R5-11** An hour of fuzzing against a file parser.
       Depends on R4-10.
 - [ ] **R5-12** PlayStation 1 behaviour measured on a console, where no clean source describes it.

@@ -27,7 +27,7 @@ The result is firm for one 8-bit processor on one x86-64 laptop; it says nothing
   over a minute would move it to a scheduled job.
 - Also asked, from [`R4-01`][r401]'s implications: does the same crate build without the standard library,
   and for the WebAssembly target?
-- Waiting on this: the bus benchmark [`R5-04`][ph5] and the headless runner [`R5-05`][ph5], which build on this core;
+- Waiting on this: the bus benchmark [`R5-04`][s504] and the headless runner [`R5-05`][s505], which build on this core;
   the testing jobs [`R4-11`][r411] lays out; and the accuracy targets in [`R6-02`][ph6].
 
 ## Method
@@ -176,7 +176,7 @@ which keeps its lint against unsafe code.
   Recommended until a hardware result exists: compare those two files on state alone, because the alternative,
   stepping a halted processor for the listed cycles, would encode an emulator's guess.
   STOP's length also needs a hardware source, since Pan Docs and the vectors disagree;
-  [`R5-05`][ph5]'s test ROMs exercise HALT with timing.
+  [`R5-05`][s505]'s test ROMs exercise HALT with timing.
 - **No-std and WebAssembly builds come free for a core of this shape**
   (tested locally),
   so holding core crates to no-std, a choice [`R4-01`][r401] leaves to the owner, costs nothing at this size.
@@ -191,7 +191,7 @@ which keeps its lint against unsafe code.
   The vectors were generated from an emulator, not captured from a console; a logic-analyser capture on a console,
   the kind of run [`R5-12`][ph5] does for the PlayStation, would answer it.
 - How many cycles does interrupt dispatch take, and in what order are its bus accesses?
-  No vector covers it; [`R5-05`][ph5]'s test ROMs exercise it.
+  No vector covers it; [`R5-05`][s505]'s test ROMs exercise it.
 
 [r202]: ../topics/R2-02-memory.md
 [r203]: ../topics/R2-03-timing-and-scheduling.md
@@ -207,3 +207,5 @@ which keeps its lint against unsafe code.
 [sst-readme]: https://github.com/SingleStepTests/sm83/blob/f9c30210245dd691661db39f5ace022c465ecc2f/README.MD
 [sst-lic]: https://github.com/SingleStepTests/sm83/blob/f9c30210245dd691661db39f5ace022c465ecc2f/LICENSE
 [dts]: https://docs.rs/datatest-stable/0.3.3/datatest_stable/
+[s504]: R5-04-bus-designs.md
+[s505]: R5-05-headless-test-rom-runner.md
