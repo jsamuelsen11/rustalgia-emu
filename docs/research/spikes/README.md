@@ -27,3 +27,5 @@ The roadmap lists the spikes; this guide does not repeat the list.
 - The [research guide](../README.md#conventions) sets the rules for sources, claim markers, quoting, tables, notation,
   and descriptions of algorithms.
   A report holds no code: a code block holds only a command and its output, a path, or configuration.
+- Commands go in a `shell` block, and commands shown with their output in a `console` block.
+  Each command runs as written: no placeholders, and repeats written as loops.

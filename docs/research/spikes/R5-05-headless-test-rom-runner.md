@@ -9,25 +9,16 @@ date: 2026-12-11
 
 ## Summary
 
-We asked whether self-checking test ROMs can gate every pull request the way [`R4-10`][r410] recommends:
-one test per ROM, each ended by the ROM's own verdict or by a budget of emulated time,
-compared with a manifest of expected results, and cheap enough to run on every change.
-
-They can.
-A minimal Game Boy built on the [`R5-03`][ph5] core ran the 103 acceptance
-and emulator-only ROMs of the Mooneye Test Suite: 42 passed, 35 failed,
-and 26 ran out of a ten-second budget of emulated time.
-With those results written into a manifest, all 103 tests ran green in 0.6 s in release on one laptop.
-A deliberate timer bug turned two of them red.
-The whole job, run from nothing in a clean container with four CPUs, took 26 to 29 s, of which 22 s was the build
-(tested locally).
-
-What matters most to Rustalgia: the tests that time out cost 80% of the run time, so the budget,
-set from the longest finishing test, is the main control on CI time.
-A manifest that expects failures keeps the gate green while a core is incomplete and still reports any change.
-Building the suite from source was refused in this session,
-and the ROMs came from the author's own prebuilt archive of the same commit, checked by digest.
-The result is firm for one system on Linux; no hosted runner, no phone, and no other host was tried.
+We asked whether self-checking test ROMs can gate every pull request through one test per ROM,
+ended by the ROM's own verdict or a budget of emulated time and compared with a manifest, as [`R4-10`][r410] proposes.
+A minimal Game Boy on the [`R5-03`][ph5] core ran the 103 Mooneye acceptance and emulator-only ROMs
+(42 pass, 35 fail, 26 time out),
+the gate ran green in 0.6 s in release, and a deliberate timer bug turned two tests red;
+the whole job from a clean container took 26 to 29 s, mostly the build (tested locally).
+Timeouts cost 80% of the run, so the budget is the main control on CI time,
+and a manifest that expects failures keeps the gate green while a core is incomplete.
+The result is firm for one system on Linux; the ROMs came from a prebuilt archive checked by digest,
+and no hosted runner, phone, or other host was tried.
 
 ## Question
 
@@ -49,15 +40,16 @@ Every bus access first advances every device by one machine cycle.
 
 The behaviour came from these sources:
 
-- Timer, from Pan Docs, "Timer and Divider Registers" and "Timer obscure behaviour":
+- Timer, from Pan Docs, [Timer and Divider Registers][pd-timer] and [Timer obscure behaviour][pd-obscure]:
   one system counter of machine cycles; `TIMA` ticked on a falling edge of a selected bit;
   writes to `DIV` and `TAC` that can tick it; reload and request one cycle after overflow;
   a `TIMA` write in that cycle cancelling both.
 - Interrupt dispatch in five machine cycles, priority by bit, `EI` delayed by one instruction,
-  and HALT's wake-up and bug, from Pan Docs, "Interrupts" and "halt".
+  and HALT's wake-up and bug, from Pan Docs, [Interrupts][pd-int] and [halt][pd-halt].
 - Serial transfer at 8,192 Hz with the internal clock, ending with `SC` bit 7 cleared and a request, from Pan Docs,
-  "Serial Data Transfer".
-- Register state after the boot ROM, so no boot ROM is needed, from the DMG column of Pan Docs, "Power Up Sequence".
+  [Serial Data Transfer][pd-serial].
+- Register state after the boot ROM, so no boot ROM is needed, from the DMG column of Pan Docs,
+  [Power Up Sequence][pd-power].
 - From memory: a push into `IE` during dispatch cancelling it; MBC1 banking; OAM DMA;
   114 machine cycles a line and 154 lines.
 - How a test reports its result, from the Mooneye Test Suite [README][mts], "Pass/fail reporting".
@@ -93,14 +85,20 @@ The archive also holds the `utils`, `misc`, `madness` and `manual-only` folders,
 
 The steps, from the spike folder:
 
-```text
-target/release/runner <every acceptance and emulator-only ROM>      # BUDGET_S=10, then BUDGET_S=30
-cargo test --release -p runner --test mooneye                       # five times
-cargo test -p runner --test mooneye                                 # five times
-cargo nextest run --cargo-profile release -p runner --test mooneye  # five times
-cargo nextest run -p runner --test mooneye                          # five times
-docker run --rm --cpus 4 -v "$PWD":/src:ro rust@sha256:2775a09d... bash -c \
-  "apt-get install curl xz-utils; bash /src/ci/job.sh"              # three times
+```shell
+M=~/rustalgia-spikes/data/mts-prebuilt/x/mts-20260714-0944-31510e1
+for b in 10 30; do
+  find "$M/acceptance" "$M/emulator-only" -name '*.gb' | sort | xargs env BUDGET_S="$b" target/release/runner
+done
+for i in 1 2 3 4 5; do cargo test --release -p runner --test mooneye; done
+for i in 1 2 3 4 5; do cargo test -p runner --test mooneye; done
+for i in 1 2 3 4 5; do cargo nextest run --cargo-profile release -p runner --test mooneye; done
+for i in 1 2 3 4 5; do cargo nextest run -p runner --test mooneye; done
+for i in 1 2 3; do
+  docker run --rm --cpus 4 -v "$PWD":/src:ro \
+    rust@sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3 \
+    bash -c "apt-get update -qq && apt-get install -y -qq curl xz-utils && bash /src/ci/job.sh"
+done
 ```
 
 The container job downloads the archive and checks its digest, copies the source, fetches crates with `--locked`,
@@ -136,6 +134,8 @@ Verdicts at a ten-second budget (tested locally):
 The nine tests for other models are named for the models they pass on, and fail on a DMG as their names predict.
 The longest test to reach a verdict ran 6,113,441 machine cycles, 5.8 emulated seconds.
 
+Time (tested locally):
+
 | Measurement | Result |
 |---|---|
 | Serial run, 10 s budget: 42 passes, 35 fails, 26 timeouts | 0.52 s, 0.17 s, 2.64 s; 3.33 s in all |
@@ -147,6 +147,7 @@ The longest test to reach a verdict ran 6,113,441 machine cycles, 5.8 emulated s
 | Container job, total | 25.9 to 28.8 s, plus 33.9 s to pull a 910 MB image once |
 
 All five runs in each row ended with 103 of 103 tests green.
+A fourth container run, to check the command above as written, took 18.1 s with a 14.5 s build, on a quieter machine.
 The emulator ran about 100 million machine cycles a second on one core, about 100 times a DMG
 (calculated from the timeout rows).
 With the timer changed, `acceptance/timer/tima_reload` went from pass to fail
