@@ -1,6 +1,6 @@
 ---
 title: Decode fixed memory maps with a matched decoder
-status: draft
+status: approved
 date: 2026-12-12
 ---
 
