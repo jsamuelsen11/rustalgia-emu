@@ -155,7 +155,7 @@ walled | liji32/sameboy/blob/master/ios | Expat plus app-store condition | - | 2
 walled | tasemulators/desmume | GPL-2.0, only or later not stated | - | 2026-11-20 | licence, README, wiki FAQ
 walled | pcsx-redux/pcsx-redux | GPL-2.0, only or later not stated | - | 2026-11-20 | licence file, README
 walled | grumpycoders/pcsx-redux | GPL-2.0, only or later not stated | old address | 2026-11-17 | redirect
-walled | flyinghead/flycast | GPL-2.0, only or later not stated | - | 2026-11-20 | licence file, README
+walled | flyinghead/flycast | GPL-2.0+ in 378 files; 227 state nothing | see R1-52 | 2026-12-12 | header census
 walled | pokemon-speedrunning/gambatte-core | GPL-2.0 | fork of Gambatte | 2026-11-17 | README
 walled | libretro/gambatte-libretro | GPL-2.0 | fork of Gambatte | 2026-11-17 | licence metadata
 walled | rileytestut/delta | AGPL-3.0 | - | 2026-11-17 | README
@@ -1530,6 +1530,19 @@ closed | wiki.mamedev.org/index.php/faq:rom | none stated | ROM questions; unrea
 closed | wiki.mamedev.org/index.php/faq:game | none stated | game questions; unread | 2026-11-30 | wiki title list
 closed | wiki.mamedev.org/index.php/faq:general_game | none stated | the same; unread | 2026-11-30 | wiki title list
 closed | wiki.mamedev.org/index.php/dumping_rom | none stated | dumping guide; unread | 2026-11-30 | wiki title list
+# MAME's licence-header census (#119, 2026-12-12): paths in src/emu and src/lib closed from the listing at ef242a94,
+# by name, before any file was opened. None was read. The ProDOS boot block is recalled from memory, not seen.
+closed | mamedev/mame/master/src/lib/util/aes | not read | AES ciphers | 2026-12-12 | listing
+closed | mamedev/mame/master/src/lib/util/crypto.hpp | not read | cipher helpers | 2026-12-12 | listing
+closed | mamedev/mame/master/src/lib/formats/fs_prodos | not read | ProDOS boot block | 2026-12-12 | listing
+# The census then read each remaining file's leading comment. Folders where every file states a licence compatible
+# with GPL-3.0 are open; files with no statement stay walled. src/lib/netlist stays walled: 37 files there state none.
+open | mamedev/mame/master/src/emu | BSD-3-Clause; layouts CC0-1.0 | core framework | 2026-12-12 | header census
+closed | mamedev/mame/master/src/emu/layout/s97801 | none stated | says it uses firmware analysis | 2026-12-12 | header
+open | mamedev/mame/master/src/lib/formats | BSD-3; 6 GPL-2.0+, 6 LGPL-2.1+ | image formats | 2026-12-12 | header census
+open | mamedev/mame/master/src/lib/util | BSD-3; MIT; public domain | utilities | 2026-12-12 | header census
+walled | mamedev/mame/master/src/lib/util/disasmintf | none stated | no leading comment | 2026-12-12 | header census
+walled | mamedev/mame/master/src/lib/util/nanosvg | none stated | no leading comment | 2026-12-12 | header census
 # Dolphin's forks: the paths R1-53 closed upstream, at each fork's branch; inferred from upstream, trees not listed.
 closed | libretro/dolphin/master/source/core/core/ios | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
 closed | libretro/dolphin/master/source/core/core/hle | GPL-2.0+ | as upstream | 2026-11-30 | R1-53
@@ -2338,6 +2351,17 @@ closed | hrydgard/pspautotests | placeholder only | "preferably from a real PSP"
 # The two hosts behind flyinghead.github.io's pages: published test results, used; and build downloads, not opened.
 open | flycast-tests.s3.fr-par.scw.cloud | none stated | Flycast test results; no screenshots | 2026-11-30 | script
 closed | flycast-builds.s3.fr-par.scw.cloud | none | Flycast build downloads; unopened | 2026-11-30 | builds page script
+# Flycast's licence-header census (#117, 2026-12-12): paths closed from the file listing at 12a7f18b, by name,
+# before any file was opened. None of them was read.
+closed | flyinghead/flycast/master/core/reios | not read | high-level BIOS | 2026-12-12 | listing
+closed | flyinghead/flycast/master/core/hw/naomi | not read | arcade boards: security, decryption | 2026-12-12 | listing
+closed | flyinghead/flycast/master/core/hw/flashrom/x76f100 | not read | secure EEPROM | 2026-12-12 | listing
+closed | flyinghead/flycast/master/core/hw/sh4/sh4_rom | not read | on-chip ROM table | 2026-12-12 | listing
+closed | flyinghead/flycast/master/core/hw/sh4/fsca-table | not read | sine table; no origin | 2026-12-12 | listing
+closed | flyinghead/flycast/master/resources/flash | not read | arcade flash images | 2026-12-12 | listing
+closed | flyinghead/flycast/master/fonts/biosfont | not read | BIOS font | 2026-12-12 | listing
+closed | flyinghead/flycast/master/fonts/printer | not read | printer ROM fonts | 2026-12-12 | listing
+closed | flyinghead/flycast/master/shell/android-studio/debug.keystore | not read | signing key | 2026-12-12 | listing
 # Two repositories the guard blocked as unregistered; evaluated from licence metadata, and not opened further.
 other | pond3r/ggpo | MIT | rollback netcode library, not console code | 2026-11-30 | licence metadata, README
 open | libretro/docs | MIT | source of docs.libretro.com; pages hold BIOS checksums | 2026-11-30 | licence metadata

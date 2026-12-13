@@ -41,6 +41,9 @@ and one person wrote most of the history since 2018 and holds the stores and the
 The note recommends a scoped reader session,
 held after a check of the licence notices and after the open code of old Redream has been read directly;
 the owner decides.
+The check was made on 2026-12-12 and Flycast stays walled:
+every notice that names a GPL version allows "any later version",
+but 227 of Flycast's 629 own code files state no licence (["Licence and provenance"](#licence-and-provenance)).
 
 ## Scope
 
@@ -67,6 +70,8 @@ the owner decides.
   ([ADR 0006][adr6]);
   none was started, so no source, build, script, test, or data file of Flycast or of a fork was read.
   The survey [recommended][survey-rec] a reader session for this study; this batch does not hold one.
+  A later reader session, on 2026-12-12, read only the leading licence comments of the code files
+  (["Licence and provenance"](#licence-and-provenance)).
 - **Nothing was built or run.**
   Every result here is a published one.
 - **Deliberately not examined.**
@@ -641,6 +646,53 @@ Whether the program specifies one is decided by the notices in its source files,
 so the question cannot be closed from prose (inference).
 The register's line stands, and no tier change is proposed.
 
+**Header census, 2026-12-12.**
+The owner allowed a check of the notices ([issue 117][i117]), held in a reader session.
+The session saved the file listing at `12a7f18b` and, before opening any file,
+closed nine paths in the [register][register] by their names: the high-level BIOS (`core/reios`),
+the arcade boards with their security and decryption code (`core/hw/naomi`), a secure EEPROM, two SH-4 ROM tables,
+arcade flash images, the BIOS font, the printer fonts, and a signing key.
+It then read only the leading comment of each remaining code file, which a script cut off at the first line of code.
+That covered 2,005 files: 629 of Flycast's own and 1,376 in the 21 libraries under `core/deps`.
+A script sorted the comments, and every distinct comment was read to check the sorting.
+Build scripts, data, and other files that are not code were not checked.
+
+| Flycast's own code files | Files |
+|---|---|
+| GPL version 2 "or (at your option) any later version", or "GPLv2+" | 378 |
+| Another licence GPL-3.0 code can combine with: MIT, BSD, LGPL-2.1+, GPL-3.0+, public domain | 9 |
+| A copyright line only, a pointer to Reicast's licence file, or a question about its own licence | 15 |
+| No licence statement, or no leading comment | 227 |
+
+- **No file says "only".**
+  Every notice in Flycast's own files that names a GPL version also allows any later one.
+- **The files with no statement are the old core.**
+  93 of the 141 files left under `core/hw` state no licence, and so do 30 of the 33 test files.
+  The rendering back ends, input, networking, the libretro shell,
+  and 11 of the 12 recompiler files carry the "or later" notice in every file.
+- **So Flycast stays walled.**
+  [ADR 0006][adr6] applies its test to every part read.
+  A file with no statement falls under the bare licence file, which is GPL-2.0 with neither "only" nor "or later",
+  and that is walled.
+  The register's line now records the counts.
+- **Bundled libraries.**
+  Most libraries state a licence in some files and leave the rest to a licence file; `glm` states one in 9 of 649.
+  Every licence the libraries name can be combined with GPL-3.0 code,
+  except in two xxHash test programs marked `GPL-2.0-only`. picotcp's notices point to its [COPYING][picotcp-copying],
+  which grants "version 2, or (at your option) version 3" (prose, read).
+  `md5` and `chdpsr` state nothing in their two files each, and the listing holds no licence file for either.
+
+Four findings of legal risk follow from the census.
+
+- Eleven files of the iOS sideloading helper, AltKit, carry "All rights reserved" and no licence.
+- `core/hw/aica/dsp_interp.cpp` names the Audio Overload SDK, "All rights reserved", and no licence.
+- `tools/gdtool/src/cdromfs.cpp` says it was "hacked from" a magazine article's code
+  and asks "Is this bsd + adv license?"; its terms are unknown.
+- `core/achievements/achievements.cpp` carries Flycast's "or later" notice
+  and says it derives from DuckStation under `GPL-3.0 OR CC-BY-NC-ND-4.0`.
+  Only the GPL-3.0 choice can be combined with Flycast's grant, so
+  that file can be passed on under GPL-3.0 alone (inference).
+
 Three findings on provenance and legal risk follow.
 
 - **A mixed inheritance.**
@@ -681,7 +733,6 @@ A reader session would be needed for each of these, unless noted.
 - What the game run asserts after the replay ends, which core, settings, and BIOS it uses,
   and what the unit tests cover.
 - How many games have settings of their own, and which settings they force.
-- What the per-file licence notices say, and the licences of bundled libraries.
 - How the high-level BIOS and the arcade security code work.
   Both are closed, so no session can read them.
 - Why the fork was made, how the test games were chosen, and who ran hardware tests with what program.
@@ -800,18 +851,19 @@ The owner decides.
   and states treated as untrusted input from the start; and a record of who can release.
   Flycast shows the cost of each omission, and the unstated grant is why this study could not read its code.
 - **A scoped reader session is recommended, in three steps.**
-  First, the owner rules on whether the per-file licence notices may be checked.
-  Under section 9 and the compatibility test of [ADR 0006][adr6],
-  an "or later" notice would move the emulator to the open tier, and only the closed parts would remain.
+  First, the per-file licence notices are checked.
+  Done on 2026-12-12: the tier stays walled, because 227 own files state no licence
+  (["Licence and provenance"](#licence-and-provenance)).
   Second, the open code of [inolen/redream][redream-gh] is read directly, with no reader session,
   for SH-4 recompiler structure, scheduling, and a baseline PowerVR2 renderer.
   The survey records a recompiler and per-triangle sorting there from the project's own posts
   ([R1-23, "Redream"][survey-redream]; secondary);
   its code was not opened for this study, so what it covers is not confirmed, and its high-level BIOS is closed.
-  Third, if the tier stays walled, a reader session on Flycast is worth holding
-  for what nothing open was found to cover: the state layout that makes rollback fit in a frame,
-  the per-pixel sorting method and its limits, the path of the memory management unit through the recompilers,
-  the scheduler's unit and device order, and what the test harness asserts.
+  Third, since the tier stays walled,
+  a reader session on Flycast is worth holding for what nothing open was found to cover:
+  the state layout that makes rollback fit in a frame, the per-pixel sorting method and its limits,
+  the path of the memory management unit through the recompilers, the scheduler's unit and device order,
+  and what the test harness asserts.
   The reasons for it are that Flycast is the upstream of the libretro core and of every fork the survey lists,
   that the survey records rollback for no other Dreamcast emulator
   (searched R1-23 for "rollback" and "netplay"), and that the prose route is exhausted.
@@ -831,8 +883,6 @@ The owner decides.
 
 - How does Flycast form and invalidate blocks, step its devices, and lay out a state for rollback?
   The reader session recommended above would answer it; no prose does.
-- Do the source files grant "or later"?
-  A check of the per-file notices, once the owner allows it, would answer it.
 - Do the interpreter and the recompilers give the same guest-visible results, do two hosts stay in step,
   and does Flycast pass [SingleStepTests sh4][sst-sh4], dctest, or `dc-arm7wrestler`?
   No result is published, and this project runs no emulator for a study;
@@ -862,6 +912,9 @@ Flycast's repository, at commit `12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5`:
   [Commit list of `dev`][commits-dev] (head `d025d77`): titles, 2026-11-28 and 2026-11-30.
 - [Contributors list][contributors], 2026-11-28; [repository][repo] metadata and the lists of tags and branches,
   2026-11-30.
+- Header census, in a reader session on 2026-12-12
+  ([issue 117][i117]):
+  the file listing at that commit, the leading comments of 2,005 code files, and picotcp's [COPYING][picotcp-copying].
 
 Flycast's published builds and tests:
 
@@ -925,3 +978,5 @@ Other projects, READMEs only:
 [redream-gh]: https://github.com/inolen/redream
 [redream-readme]: https://github.com/inolen/redream/blob/ffb7302245ff40515cb9f0f0b0e233a4b39342d3/README.md
 [sst-sh4]: https://github.com/SingleStepTests/sh4/blob/48975cb/README.md
+[i117]: https://github.com/jsamuelsen11/rustalgia-emu/issues/117
+[picotcp-copying]: https://github.com/flyinghead/flycast/blob/12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/core/deps/picotcp/COPYING
