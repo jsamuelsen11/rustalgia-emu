@@ -20,8 +20,17 @@ two Huffman decoders that index out of bounds (67), an addition that overflows (
 AddressSanitizer reported nothing, and the final corpus reached 36% of chd-rs's lines.
 The same target under Bolero replayed the corpus on stable Rust in about a second, failed on a saved crash,
 and fuzzed on nightly.
-So Rustalgia cannot hand chd-rs an untrusted file unchecked until these faults are fixed upstream;
-the result is firm for one parser and one hour on Linux.
+So Rustalgia cannot hand chd-rs an untrusted file unchecked; the result is firm for one parser and one hour on Linux.
+
+A follow-up on 2026-12-12 found all six faults still on chd-rs's main branch (tested locally).
+It corrected how bad the large allocations are: on 64-bit Linux they fail with an error,
+and on a 32-bit build they panic.
+Three of them, and a 124-byte legacy header, still abort the process on 64-bit Linux.
+Fuzzing with seeds for every codec found three more faults: in the CD codecs, in the audio-video codec,
+and in the hunk size a caller's buffer follows.
+Rustalgia can stop most of these with its own checks before chd-rs opens a file.
+Four panics sit inside compressed data, where no outside check reaches them,
+and a release build that aborts on panic cannot catch them; that choice is the owner's, under Implications.
 
 ## Question
 
@@ -75,6 +84,37 @@ Each opens and decodes fully, checked by a test before the run.
   the seed program (29), a seed test (17), the Bolero test (6), the fuzz target (2),
   and a 45-line program that sorts findings.
   It is kept until phase 6 is approved and deleted then, with the corpus and the findings.
+
+### Follow-up, 2026-12-12
+
+The follow-up asked whether the faults remain on chd-rs's main branch, how each behaves outside the fuzzer,
+and what wider seeds find.
+
+- Replay: a program that opens each file and reads every hunk, as chd-rs's own fuzz target does, with no allocation cap,
+  timed one file a process under `/usr/bin/time`.
+  It read all 2,622 findings and the 630-file corpus against chd-rs's main branch at `c152b6c`
+  (24 November 2026),
+  first as a 64-bit release build, then as a 32-bit build for `i686-unknown-linux-musl`, linked with `rust-lld`.
+- A crafted file: a 124-byte V3 header that claims 4,294,967,295 hunks, since every seed was a V5 file.
+- Wider seeds: 288 more files from chd-rs's writer, covering every codec, six data patterns, and 1, 2, 3, and 40 hunks.
+- Fuzzing: the hour's target and settings, run on a local copy of the main branch with the six faults fixed,
+  so that the run would reach past them.
+  The first run had a one-hour budget but took 17.5 hours of clock time, the machine likely asleep;
+  the second was stopped after 19 minutes.
+  Each new fault was checked at its line in the main branch's source, in code the local fixes did not touch.
+- Not reported upstream, by the owner's decision of 2026-12-12; the local fixes were not kept.
+- Toolchain and machine: as above, with libFuzzer's fork mode, one worker, and no pinning.
+  Lock files: the replay program, SHA-256 `e2b298e409eaafbc4afd24f78c60e52824f1728fba5ea352d5ff3bc3fed6431b`;
+  the fuzz package, `defd6aade69188758f6c28f8d0f11239b93cd5dd5358456b3c52860ad09938ac`.
+- Code: `~/rustalgia-spikes/chd-upstream`, never committed or pushed, deleted on 2026-12-12.
+
+```shell
+cargo +nightly fuzz run chd fuzz/corpus/chd -- -fork=1 -ignore_crashes=1 -ignore_ooms=1 \
+  -ignore_timeouts=1 -max_total_time=3600 -rss_limit_mb=2048 -timeout=10 -print_final_stats=1
+/usr/bin/time -f 'peak %M KB, %e s' ./target/release/repro fuzz/artifacts/chd/<finding>
+RUSTFLAGS="-C linker=rust-lld -C linker-flavor=ld.lld" \
+  cargo build --release --target i686-unknown-linux-musl
+```
 
 The steps, from the spike folder:
 
@@ -184,21 +224,75 @@ Builds: the cargo-fuzz target in 49.6 s, Bolero's libFuzzer build in 74 s, and t
 Not tested: the cue-sheet parser and the patch appliers [`R2-11`][r211] also names,
 sanitisers other than AddressSanitizer, Windows, and Bolero's other engines.
 
+### Follow-up results
+
+On chd-rs's main branch, outside the fuzzer (tested locally):
+
+| Fault | 64-bit Linux | 32-bit build |
+|---|---|---|
+| Allocations sized from the header, 2,534 findings | an error: the memory is never touched | panic: capacity overflow |
+| The same, where the map uses a code its tree lacks: 3 | 45 to 66 s at 2.5 to 3.9 GB, then abort | panic |
+| The one-minute map decode | 12.8 to 16.2 s at 883 MB, then an error | not run |
+| Huffman tree past its end, 64 | panic | panic |
+| Huffman lookup past its end, 3 | panic for 2; the third now returns an error | panic for 2 |
+| Size overflow, 20 | panic with overflow checks; a wrong hunk count without | a wrong hunk count |
+
+The 3 aborts asked for 30 to 48 GB, at `map/mod.rs` line 722
+(inference: from the sizes, 12 bytes a map entry);
+the one-minute decode reads no bits for a missing code, so it runs to the header's hunk count.
+The 32-bit build panicked on 2,600 findings: the 2,534 allocations, 64 tree faults, and 2 lookup faults.
+
+Not found by the hour (tested locally):
+
+| Fault | Where | What happens |
+|---|---|---|
+| Legacy map sized from the V3 or V4 hunk count | `map/mod.rs` line 630 | the 124-byte file aborts, asking for 64 GiB |
+| CD codecs trust the stored length of the sector data | `compression/cdrom.rs` line 210 | panic: 73 findings |
+| Audio-video codec unwraps a full fixed-size list | `compression/avhuff.rs` line 305 | panic: 1 finding |
+| Hunk buffer sized from the header's hunk size | `chdfile.rs` line 123 | a request for up to 4 GiB: 2 findings |
+
+The CD fault is in 0.4.0's code too, which only the wider seeds reached.
+Unchecked slicing of the same kind is in `compression/flac.rs` line 256 and `compression/avhuff.rs` lines 636, 655,
+and 716, which no run reached (inference: they panic on short input).
+One run reported a timeout whose file read in 24 ms on its own;
+it is not counted. chd-rs's own fuzz target does not build on the main branch: it calls `hunks()`,
+which needs a feature it does not enable.
+
 ## Implications for Rustalgia
 
 - **An hour finds faults in a parser chosen as the safe option:** six in chd-rs 0.4.0, the first in three seconds.
   Fuzzing every format reader before release, as [`R4-10`][r410] plans, is justified,
   with debug assertions on in the fuzz build, since one fault shows only as an overflow panic.
-- **Rustalgia must bound a CHD header before chd-rs sees it, or fix chd-rs upstream:** the compressed map's stated
-  length must fit the bytes after it, and the hunk count and logical size must stay under a cap set by the largest real
-  medium of the system.
-  A compressed file's decoded size rightly exceeds its length, so the cap cannot be the file's length.
-  Upstream, the two allocations need fallible reservation.
-  This feeds the format-reader ADR.
-- **The checks matter more than the guards.**
-  `catch_unwind` turns the Huffman panics into errors, but not a failed allocation, which aborts the process
-  (from memory), and a worker thread cannot be stopped in a minute-long decode, only abandoned.
-  Full isolation needs a separate process, which desktop and Android allow and iOS does not (inference).
+- **Rustalgia checks a CHD file in its own code before chd-rs opens it** (inference: from the follow-up's faults):
+  - the hunk size and the logical size are no larger than the largest real medium of the system uses,
+    which also bounds the hunk count, the map decode, and the hunk buffer;
+  - the logical size divided by the hunk size fits in 32 bits, the hunk size is not 0,
+    and the V1 and V2 geometry multiplies out without overflow;
+  - every map fits in the bytes after its offset: the uncompressed V5 map at 4 bytes a hunk,
+    the compressed V5 map at its stated length, and the V1 to V4 map at its version's entry size.
+
+  A compressed file's decoded size rightly exceeds its length, so the size cap cannot be the file's length.
+  These checks stop every allocation and overflow fault, the legacy map's abort, and the long map decode.
+  They feed the format-reader ADR.
+- **Discs are opened and decoded off the emulation and interface threads,** so a slow file costs a loading delay,
+  not a frozen app; a worker thread cannot be stopped in a long decode, only abandoned.
+- **Four panics need a choice from the owner.**
+  The two Huffman faults, the CD fault, and the audio-video fault sit inside compressed data,
+  where only decoding finds them.
+  A failed allocation aborts the process whatever the build
+  (tested locally),
+  and `catch_unwind` stops a panic only in a build that unwinds,
+  while the panic rule the owner chose on 2026-12-11 aborts release builds.
+  The options:
+  - Keep a patched copy of chd-rs through Cargo's `[patch]`, with a check at each of the four lines.
+    It stays chd-rs's code under BSD-3-Clause; the cost is merging each upstream release by hand.
+  - Decode every hunk once, in a separate process, when a disc is added.
+    Desktop and Android allow it; iOS does not (inference).
+  - Let release builds unwind.
+    The panic strategy covers the whole program, so this reverses the panic rule.
+  - Write Rustalgia's own CHD reader, the largest cost.
+
+  Recommended: the patched copy, because it fixes the cause in four small checks and keeps the panic rule.
   This applies to any parser of untrusted files, and feeds [`R4-13`][r413]'s dependency policy.
 - **One Bolero target serves both jobs:** the stable replay runs the whole corpus in about a second
   and fails on a saved crash, and the same test fuzzes on nightly, so [`R4-10`][r410]'s Option 5 works;
@@ -206,13 +300,17 @@ sanitisers other than AddressSanitizer, Windows, and Bolero's other engines.
 - **The corpus must be seeded with valid files of every kind,** since 64% of chd-rs's lines,
   the audio-video codec and CD error correction among them, were never reached: the seeds held neither.
   A seed program that writes every codec and a CD with subchannel data would reach them.
+  The follow-up's wider seeds found three more faults, which bears this out.
 
 ## Open questions
 
 - Does AddressSanitizer instrument Rust and C together on x86-64 Windows, as [`R4-04`][r404] asks?
   This machine runs Linux; a Windows runner in [`R5-10`][ph5] answers it.
 - Do the faults remain in chd-rs's next release?
+  All six remain on the main branch as of 2026-12-12.
   Rerunning the sorting program on the saved findings against each new release answers it.
+- What is the largest hunk size and logical size a real CHD of each system uses?
+  Making a CHD of each system's largest medium with chdman's defaults answers it, once systems are chosen.
 - What do the cue-sheet parser and the patch appliers yield under the same hour?
   A run of each, once Rustalgia has them, answers it.
 
