@@ -16,6 +16,10 @@ but the 2,000 HALT and STOP cases, in about 0.35 s per run in release (tested lo
 That is cheap enough to gate every pull request, and it fixes two conventions the bus trait must choose:
 what an idle cycle shows on the address bus, and how HALT and STOP are cut into steps.
 The result is firm for one 8-bit processor on one x86-64 laptop; it says nothing about interrupts or larger processors.
+A desk follow-up on 2026-12-12 found that the vectors' idle-cycle address is an emulator's convenience:
+on the original Game Boy the SM83 puts the register its increment unit works on onto the bus,
+and that address can corrupt sprite memory,
+so the owner chose a bus trait for each processor that carries what its own pins carry.
 
 ## Question
 
@@ -102,6 +106,38 @@ and the approved notes [`R2-02`][r202], [`R2-03`][r203], [`R4-01`][r401], [`R4-1
 No emulator's code or documentation was opened.
 The claims here were checked by one pass: each figure was read off the command output it came from.
 
+### Follow-up, 2026-12-12
+
+The owner asked, before deciding what an idle cycle carries,
+whether any target processor puts a meaningful address on the bus during a cycle with no read or write of its own.
+The follow-up was desk research, with no build and no console: for each processor, what its pins show on such a cycle,
+and whether any device on a target system reacts to it.
+
+- Processors: the SM83, the 6502 and Ricoh 2A03, the 65C02 and HuC6280, the 65C816 and Ricoh 5A22, the SPC700, the Z80,
+  the 68000, the ARM7TDMI and ARM946E-S, and briefly the V30MZ, SH-2, R3000A, and later processors.
+- Done by a research agent under the source rules of [ADR 0006][adr6], prose only for any source not in the open tier;
+  no emulator's code was opened, and psx-spx was not.
+  Three quotes that the decision rests on were checked again by hand: Pan Docs on the increment unit,
+  the vectors' README on their idle-cycle address, and the 68000 manual on the address strobe.
+- Sources, all read on 2026-12-12: Pan Docs, [OAM Corruption Bug][pd-oam];
+  Gekkio's [Game Boy: Complete Technical Reference][gbctr], chapter 7's timing tables and appendix C's bus figures;
+  the vectors' [README][sst-readme] at the pinned commit; the NESdev wiki's [CPU][nesdev-cpu],
+  [addressing modes][nesdev-modes], [Errata][nesdev-errata], and [DMA][nesdev-dma] pages;
+  WDC's [W65C02S][wdc02] and [W65C816S][wdc816] datasheets;
+  the SNESdev wiki's [Timing][sd-timing] and [S-SMP][sd-smp] pages; two archived NESdev forum threads on SPC700 timing,
+  [one][nf-spc1] and [two][nf-spc2]; a university's copy of Zilog's [Z80 CPU User Manual][z80um], UM0080,
+  in the closed tier, read as prose; the Sinclair wiki's [Contended memory][zx-cont]
+  and [ZX Spectrum ULA][zx-ula] pages; NXP's [M68000 user's manual][m68k];
+  Arm's [ARM7TDMI technical reference manual][arm7], DDI 0029G, sections 3.3.3 and 3.3.4; a [copy of GBATEK][gbatek],
+  on GamePak prefetch and the ARM9's internal cycles; and the WonderSwan wiki's [V30MZ][ws-v30] page.
+- Not reached: Fullsnes and GBATEK on their author's site refused the request
+  (HTTP 403),
+  so Fullsnes's processor timing chapter was not read; no primary source for the SPC700's cycles was found;
+  the HuC6280 and SH-2 manuals were found only as copies of unknown standing and were not opened.
+  The SH-2, R3000A, and later-processor entries are from memory.
+- The agent's evidence, with every quote and its page, is in `~/rustalgia-spikes/idle-cycle/evidence.md`,
+  never committed, and kept until phase 6 is approved.
+
 ## Results
 
 The vector run, by instruction group (tested locally).
@@ -155,6 +191,45 @@ The core built for `thumbv7em-none-eabihf` with no standard library and no alloc
 The flat instantiation needed a panic handler and an exported function marked unsafe to name; it lives outside the core,
 which keeps its lint against unsafe code.
 
+### Follow-up results
+
+What each processor's pins show on a cycle with no read or write of its own, and what reacts to it
+(read in the sources above, except where marked):
+
+| Processor | Address on the bus | What reacts to it |
+|---|---|---|
+| SM83 | The increment unit's register; `0x0000` on ALU-only cycles | Sprite memory, original Game Boy only |
+| 6502, 2A03 | No idle cycles: each is a real read, or a write of the old value | Video and controller registers |
+| 65C02 | No idle cycles: it reads the last instruction byte again | As the 6502; nothing found for the HuC6280 |
+| SPC700 | No idle cycles: it reads the last address again (forum lead) | Timer counters reset on a read (inference) |
+| Z80 | The refresh address, as a memory request; others unstated | Spectrum timing; nothing on Sega or Coleco |
+| 65C816, 5A22 | An address that "may be invalid", marked as no access | Nothing: each such cycle takes 6 clocks |
+| 68000 | None: the bus is released and the address strobe is off | Nothing |
+| ARM7TDMI | The next access's address, marked as no access | The address, nothing; on the GBA, the cycle's type |
+| ARM946E-S | Behind caches and its own bus, which ignores idle transfers | Nothing |
+| V30MZ, SH-2, R3000A, later | Not documented (from memory for SH-2 and R3000A) | Nothing found |
+
+- **SM83:** Pan Docs says of the increment unit, "During IDU operation, the value is output as an address,
+  even if a read or write is not asserted", and that `INC rr` or `DEC rr`, `PUSH`, `CALL`, `RST`,
+  and interrupts with the register in `0xFE00` to `0xFEFF` corrupt sprite memory during its scan;
+  the Game Boy Color and Advance are not affected.
+  The reference's tables agree: `INC rr` puts `rr` on the bus in its second cycle, `LD SP,HL` puts `HL`,
+  and nine tables show `0x0000`, which it does not say how it established.
+  Its figure of an idle cycle keeps the cartridge's chip select off, so the cartridge sees no access.
+- **The vectors disagree with both:** their README says that, "for convenience",
+  such cycles often carry "the last address generated",
+  and that the vectors were made by translating the ares emulator's core.
+  The 498,000 matches above show agreement with that convention, not with hardware.
+- **6502 family:** the NESdev wiki lists each extra cycle as a read or a write,
+  and games and the NES's sample DMA hit video, sound, and controller registers through those reads.
+- **Z80:** in the last two clock states of each opcode fetch,
+  Zilog's manual puts the refresh register R and the interrupt register I on the bus with the memory request line;
+  the Sinclair wiki shows the Spectrum's ULA slowing the processor by that address on internal states,
+  though its own ULA page says the ULA checks only the memory request line, so the two pages disagree.
+- **ARM7TDMI:** an internal cycle broadcasts the next address and the memory controller "must not commit" to it;
+  on the GBA, with prefetch off, an opcode in cartridge ROM that has internal cycles makes its next fetch nonsequential,
+  so the GBA's bus needs the cycle's type, not its address.
+
 ## Implications for Rustalgia
 
 - **The vector gate is cheap enough for every pull request**
@@ -169,9 +244,14 @@ which keeps its lint against unsafe code.
   and nextest's per-test kill of a hung test, which `cargo test` cannot do, is the reason to pay it.
 - **The bus trait has to fix what an idle cycle carries.**
   The vectors show the previous address.
-  Recommended: an idle call with no address, with the bus repeating its last access's address where a trace needs one,
-  because it matched all 498,000 traces and keeps the core from tracking addresses it does not use.
-  This feeds the bus trait in the core-architecture ADR from [`R4-01`][r401].
+  The first recommendation, an idle call with no address, was withdrawn by the follow-up:
+  it cannot reproduce the original Game Boy's sprite corruption.
+  Decided by the owner on 2026-12-12: each processor's bus trait carries what that processor's pins carry.
+  The SM83's idle call carries the increment unit's address; the 6502 family and the SPC700 have no idle call,
+  since their extra cycles are reads and writes; the Z80 reports its refresh address; the 65C816, the 68000,
+  and the ARM cores pass no address, and the ARM cores pass the cycle's type.
+  A harness comparing against the vectors maps their repeated address, as before (inference).
+  This feeds the bus trait in the core-architecture ADR from [`R4-01`][r401], beside [ADR 0007][adr7].
 - **HALT and STOP need a rule for the harness, not a change to the core.**
   Recommended until a hardware result exists: compare those two files on state alone, because the alternative,
   stepping a halted processor for the listed cycles, would encode an emulator's guess.
@@ -186,10 +266,14 @@ which keeps its lint against unsafe code.
 
 - Does the same harness hold for a set of about 1 GB, as [`R4-10`][r410] estimates for the larger processors?
   A run of a larger SingleStepTests set, such as m68000 or arm7tdmi, through the same target would show it.
-- What does a real SM83 put on the address bus during an internal cycle,
-  and how many cycles does HALT take before it waits?
-  The vectors were generated from an emulator, not captured from a console; a logic-analyser capture on a console,
-  the kind of run [`R5-12`][ph5] does for the PlayStation, would answer it.
+- How many cycles does HALT take before it waits, and is the SM83's `0x0000` on cycles that use only the ALU right?
+  The follow-up answered which address the increment unit drives, from Pan Docs and Gekkio's reference,
+  but neither says how `0x0000` was found, and the vectors come from an emulator.
+  A logic-analyser capture on a console would answer both; the project has no console for such runs
+  (the owner's deferral of [`R5-12`][ph5]), so [`R5-05`][s505]'s test ROMs stand in for HALT's timing.
+- Do the SPC700's extra cycles reset its timers when they read the timer registers?
+  The follow-up rests on forum reports of a logic-analyser run; a primary write-up of SPC700 cycles,
+  or a test ROM that reads a timer through such a cycle, would answer it.
 - How many cycles does interrupt dispatch take, and in what order are its bus accesses?
   No vector covers it; [`R5-05`][s505]'s test ROMs exercise it.
 
@@ -209,3 +293,24 @@ which keeps its lint against unsafe code.
 [dts]: https://docs.rs/datatest-stable/0.3.3/datatest_stable/
 [s504]: R5-04-bus-designs.md
 [s505]: R5-05-headless-test-rom-runner.md
+[adr6]: ../../adr/0006-read-sources-by-tier-under-a-compatibility-test.md
+[adr7]: ../../adr/0007-decode-fixed-memory-maps-with-a-matched-decoder.md
+[pd-oam]: https://gbdev.io/pandocs/OAM_Corruption_Bug.html
+[gbctr]: https://gekkio.fi/files/gb-docs/gbctr.pdf
+[nesdev-cpu]: https://www.nesdev.org/wiki/CPU
+[nesdev-modes]: https://www.nesdev.org/wiki/CPU_addressing_modes
+[nesdev-errata]: https://www.nesdev.org/wiki/Errata
+[nesdev-dma]: https://www.nesdev.org/wiki/DMA
+[wdc02]: https://www.westerndesigncenter.com/wdc/documentation/w65c02s.pdf
+[wdc816]: https://www.westerndesigncenter.com/wdc/documentation/w65c816s.pdf
+[sd-timing]: https://snes.nesdev.org/wiki/Timing
+[sd-smp]: https://snes.nesdev.org/wiki/S-SMP
+[nf-spc1]: https://nesdev.nes.science/f12/t16140.xhtml
+[nf-spc2]: https://nesdev.nes.science/f12/t15055.xhtml
+[z80um]: https://archive.air.in.tum.de/pub/Main/TeachingWs2009Echtzeitsysteme/um0080.pdf
+[zx-cont]: https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory
+[zx-ula]: https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_ULA
+[m68k]: https://www.nxp.com/docs/en/reference-manual/MC68000UM.pdf
+[arm7]: https://documentation-service.arm.com/static/5e8e1323fd977155116a3129
+[gbatek]: https://mgba-emu.github.io/gbatek/
+[ws-v30]: https://ws.nesdev.org/wiki/NEC_V30MZ

@@ -4426,3 +4426,9 @@ other | developer.mozilla.org | CC-BY-SA 2.5 or later | MDN web platform docs; p
 
 walled | rtissera/libchdr | BSD-3-Clause | based on old MAME code; its relicensing unchecked | 2026-11-20 | README
 other | signal.org/cla | none stated | Signal's contributor licence agreement | 2026-11-20 | page
+
+# Sources first cited by R5-03's idle-cycle follow-up (2026-12-12).
+closed | archive.air.in.tum.de | Zilog notice | university archive; Z80 manual copy | 2026-12-12 | notice page
+open | nesdev.nes.science | none stated | NESdev forum archive before 2019; a lead | 2026-12-12 | two threads
+open | mgba-emu.github.io/gbatek | none | Pages site of mgba-emu/gbatek | 2026-12-12 | its line
+closed | mgba-emu.github.io/gbatek/ds | none | DSi chapters; precaution, as its repo | 2026-12-12 | its line
