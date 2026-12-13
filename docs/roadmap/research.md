@@ -294,6 +294,8 @@ Done when all are done.
       Depends on R4-10.
 - [ ] **R5-12** PlayStation 1 behaviour measured on a console, where no clean source describes it.
       Depends on R1-18, R5-05.
+      Deferred by the owner on 2026-12-12: the project has no console, and none will be bought for it.
+      Until it returns, the core is tested against ps1-tests' results, and these behaviours stay unmeasured.
 
 ### Phase 6: synthesis
 
