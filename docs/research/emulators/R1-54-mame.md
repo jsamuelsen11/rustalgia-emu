@@ -36,6 +36,9 @@ under written rules on evidence.
 The licence texts disagree on "or later" in twelve passages of eight documents, which keeps MAME walled.
 The note recommends a narrow reader session for the scheduler, state saving, and the device lifecycle,
 opened by a census of the licence headers in the two core directories; the owner decides both.
+The owner chose the census alone, held on 2026-12-12: no core file says GPL-2.0 only,
+`src/emu` states BSD-3-Clause or CC0 in every file but one, and three folders are now open
+(["Licence and provenance"](#licence-and-provenance)).
 
 ## Scope
 
@@ -61,6 +64,8 @@ opened by a census of the licence headers in the two core directories; the owner
   A walled emulator is read as prose only unless the owner starts a reader session ([ADR 0006][adr6]).
   None was started, so no source, build, script, layout, plugin, or data file of MAME was read.
   The survey [recommended][survey-rec] a reader session for this study; this batch does not hold one.
+  A later reader session, on 2026-12-12, read only the leading licence comments in `src/emu` and `src/lib`
+  (["Licence and provenance"](#licence-and-provenance)).
   Every page was fetched through a filter that drops code blocks, and nothing is taken from a code example.
 - **Limited to the core framework and published policies.**
   Drivers, systems, and supported machines are not surveyed, and nothing about sets, keys, or protection is recorded.
@@ -581,6 +586,41 @@ and then write your own emulation code", and "There is no central copyright auth
 The first matches Rustalgia's rule in spirit and does not change the tier;
 the second means no single party can settle the "or later" question (inference).
 
+**Header census, 2026-12-12.**
+The owner chose a census of `src/emu` and `src/lib` alone ([issue 119][i119]), held in a reader session.
+The session saved the file listing at `ef242a94` and, before opening any file,
+closed three paths in the [register][register] by their names:
+the AES cipher files and the cipher helper in `src/lib/util`, and the ProDOS file-system module in `src/lib/formats`,
+closed because it holds a ProDOS boot block (from memory, not seen).
+It then read only the leading comment of each of the 1,122 remaining files,
+which a script cut off at the first line of code;
+MAME states a file's licence in a tag such as `license:BSD-3-Clause` on its first line.
+
+| Folder | Files | Licence stated in the leading comment |
+|---|---|---|
+| `src/emu` | 275 | BSD-3-Clause in all 246 code files; CC0-1.0 in 27 layouts; a README; one layout with none |
+| `src/lib/formats` | 461 | BSD-3-Clause 449; GPL-2.0 or later 6; LGPL-2.1 or later 6 |
+| `src/lib/util` | 121 | BSD-3-Clause 105; MIT 12; public domain 2; none 2 |
+| `src/lib/netlist` | 265 | BSD-3-Clause 185; CC0-1.0 43; none 37: documentation, examples, generated, build |
+
+- **No file says GPL-2.0 only.**
+  Every licence stated in the two folders can be combined with GPL-3.0 code under [ADR 0006][adr6].
+- **The register now opens three folders.**
+  `src/emu`, `src/lib/formats`, and `src/lib/util` are open.
+  The two files in `src/lib/util` with no statement, `disasmintf.cpp` and `nanosvg.cpp`, stay walled by their own lines.
+  The layout with no statement, `s97801.lay`, is closed:
+  its opening comment says its key bindings come from analysis of the terminal's firmware.
+  `src/lib/netlist` stays walled, because 37 of its files state nothing.
+- **This is wider than the owner's condition.**
+  The condition was every file BSD-3-Clause or LGPL-2.1; the open folders also hold CC0, MIT, public domain,
+  and GPL-2.0 or later files, all of which pass the compatibility test.
+- **The risks the census cannot settle remain.**
+  A header is the project's own statement;
+  the 2016 relicensing and the chance of a BSD-labelled file adapted from GPL code are unchanged by it
+  ("How the relicensing was done").
+  Other files in the open folders may hold system software that no name shows; a reader stops at such a section,
+  as in any open source.
+
 ### Not learnable from prose
 
 A reading of the code would be needed for each of these.
@@ -750,14 +790,15 @@ The owner decides.
   and the hazards would stay closed inside them.
   The gain is later: an open path may be read by a session that also writes Rustalgia's code,
   which ADR 0006 forbids for a walled source.
+  Done on 2026-12-12: `src/emu`, `src/lib/formats`, and `src/lib/util` are registered open,
+  with the files that state nothing kept walled ("Licence and provenance").
+  The scheduler, state, and device reading waits until a design needs it ([issue 119][i119]).
 
 ## Open questions
 
 - Does MAME still schedule processors in declared order by slices, how is the quantum chosen,
   what is the save-state format, and what does the validation run check?
   The reader session recommended above would answer each; no current prose does.
-- What licence does each core file's header state?
-  The header census recommended above would answer it, once the owner allows it.
 - How deterministic is the core in practice, and what does the accuracy-first model cost in speed?
   Only a run can answer either; nothing is run before phase 5, and [R5-06][roadmap] is the nearest item.
 
@@ -775,6 +816,10 @@ Repository notes and files:
 MAME's repository, at commit `ef242a948d949ffd3c762f13b6b58471f544f15a`:
 
 - [README][readme] (blob `5aaa707b`); [COPYING][copying]; [CONTRIBUTING][contributing] (blob `af008f8c`).
+- Header census, in a reader session on 2026-12-12
+  ([issue 119][i119]):
+  the file listing at that commit, and the leading comments of the 1,122 files in `src/emu` and `src/lib` left
+  after three closures.
 - [Repository][repo] metadata; the [commit list][commits] (30 newest titles, and counts); the [releases list][releases]
   (tags and dates of 0.270 to 0.289); the tags and contributors lists (counts only).
 
@@ -919,3 +964,4 @@ Other sources:
 [coverity]: https://scan.coverity.com/projects/mame-emulator
 [gnu-list]: https://www.gnu.org/licenses/license-list.html
 [r203-det]: ../topics/R2-03-timing-and-scheduling.md#determinism-threads-and-host-time
+[i119]: https://github.com/jsamuelsen11/rustalgia-emu/issues/119
