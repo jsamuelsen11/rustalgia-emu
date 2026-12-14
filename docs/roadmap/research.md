@@ -323,7 +323,9 @@ Topic studies.
 Done when all are done.
 Each depends on every item in phases 1 to 5.
 
-- [ ] **R6-01** System scope: what each system needs, its risks, and a proposed order.
+- [x] **R6-01** System scope: what each system needs, its risks, and a proposed order.
+      Provisional, by the owner on 2026-12-13: its order is a target,
+      confirmed after R6-04 and the first architecture decisions.
 - [ ] **R6-02** Quality targets: accuracy, latency, memory, binary size, battery, and startup time.
 - [ ] **R6-03** The decisions that constraints force early, each written up as a candidate ADR.
 - [ ] **R6-04** Seed requirements, drawn from the feature baseline and the quality targets.

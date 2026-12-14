@@ -13,6 +13,7 @@ The phase 6 notes of the [research roadmap](../../../roadmap/research.md#phase-6
 | [R1-90](R1-90-functional-area-map.md) | Which functional areas every emulator has, and which are shared across systems |
 | [R1-91](R1-91-development-patterns.md) | What emulator authors do, what went wrong for them, and what they regret |
 | [R1-92](R1-92-feature-baseline.md) | What users of the popular emulators expect, as a feature baseline |
+| [R6-01](R6-01-system-scope.md) | What each system needs, its risks, and the order to take the systems up |
 
 ## Conventions
 
