@@ -24,18 +24,20 @@ the Wii, PSP, 3DS, Vita, Xbox 360, and later consoles encrypt retail content, wh
 and PS2 games reach an emulator as plain images.
 And iPhone store builds carry interpreters only, which leaves the GameCube, Wii, PS2, and later out of them.
 
-The note recommends six waves for the owner to decide.
+The note proposes a target order in seven waves, which the owner shaped on 2026-12-13 and treats as tentative:
+it is to be confirmed once requirements and an architecture show what adding a system takes.
 The Game Boy is the pilot, because three spikes already built and tested its processor, bus, and test runner,
 it shares the strongest oracles with the NES, and it needs no firmware.
-The Game Boy Advance, NES, and Sega 8-bit systems follow, then the DS, SNES, and Genesis,
-then the PS1 and Sega's add-ons, then the Saturn and Dreamcast with the PSP and 3DS,
-the first systems whose games are wholly encrypted and whose operating system is written at a high level,
-and last the GameCube and PS2, the first that need a recompiler.
+The Game Boy Advance, NES, and Sega 8-bit systems follow, then the DS, SNES, Genesis, and Nintendo 64;
+the 3DS stands alone in wave 4 as a deliberate challenge, provisional until its encryption is decided;
+then the PS1 and Sega's add-ons, then the Saturn, Dreamcast, and PSP, and last the GameCube and PS2,
+the first that need a recompiler.
+Unencrypted systems come first, and each encrypted system is decided on its own later.
 
 Under every weighting tried, the Game Boy comes first,
 and the links between systems keep the Game Boy Advance before the DS before the 3DS, and the PS1 before the PS2.
 Where the 3DS, PSP, GameCube, and PS2 sit depends on the weighting; the 3DS is the most sensitive call,
-and it is the owner's.
+and the owner placed it.
 
 ## Scope
 
@@ -56,9 +58,10 @@ and it is the owner's.
   The notes are the original texts here, so a claim that restates one note has no marker,
   and a marker a note gives its claim is carried through with the note named, as in "(inference, in R1-92)".
   A claim that combines notes is marked (inference) and names them.
-- The owner's inputs, given in the session that drafted this note on 2026-12-13:
-  the tiers in [Value](#value-the-owners-tiers-and-what-users-run),
-  and the choice to keep [`R0-02`][r02-rec]'s United States baseline.
+- The owner's inputs, given in the session that drafted this note and in the review of its first draft,
+  both on 2026-12-13: the tiers in [Value](#value-the-owners-tiers-and-what-users-run);
+  the choice to keep [`R0-02`][r02-rec]'s United States baseline;
+  and the decisions listed under [Recommendation](#recommendation).
 - Process call: [`R1-08`][c08-rec] asks for its dated list of systems on sale to be re-checked
   when this note is drafted.
   It was not re-checked, because no wave depends on whether a system is on sale:
@@ -105,7 +108,8 @@ PPSSPP has more than 100 million Play installs, a Game Boy Advance app more than
 [`R1-92`][r92-pop] also finds that the popular emulator is rarely the most accurate, and is the one on the most hosts
 (inference, in R1-92).
 The Nintendo 64 is tier 3 but has one of the largest user bases found
-(inference from [`R1-92`][r92-pop]'s install counts and [`R1-16`][n64]), which bears on the order of tier 3 below.
+(inference from [`R1-92`][r92-pop]'s install counts and [`R1-16`][n64]),
+which is why the owner placed it in wave 3 while keeping it in tier 3.
 
 ### What each system needs
 
@@ -261,8 +265,9 @@ each set early and by default (inference, in R1-91).
 | Two processors on one bus | DS; then the Genesis (68000 and Z80) |
 | One core hosting another | SNES with the Super Game Boy |
 | Two screens, and 3D | DS |
+| A MIPS processor | Nintendo 64, then PS1 |
 | Disc media | PS1 and Sega CD |
-| An operating system written at a high level, and wholly encrypted games | PSP, then 3DS |
+| An operating system written at a high level, and wholly encrypted games | 3DS (provisional), then PSP |
 | A recompiler beside its interpreter | GameCube |
 
 The pairing of each design with a system is an inference from the profiles above.
@@ -472,7 +477,7 @@ In each, a system comes after the cores it contains, since that reuse is physica
   Within the gates, a system comes after the cores it contains and is placed by tier,
   then by difficulty and oracle strength,
   and a tier 1 system goes in the earliest wave that the gates and its contained cores allow.
-- **Costs:** the 3DS, which is required, comes in the fifth wave of six, the earliest the legal gate allows;
+- **Costs:** the 3DS, which is required, waits until after every unencrypted system that fits an interpreter;
   the order has more rules to explain.
 - **Gains:** each wave reuses the last one's cores, and every shared design is tested on a simpler system first;
   legal risk rises with the waves, except that the host gate puts the GameCube and PS2
@@ -506,7 +511,7 @@ keeping only the rule that a system follows the cores it contains (inference fro
 
 - **[`R5-07`][s07]'s phone runs** (deferred): if a PS1, Nintendo 64, Saturn,
   or Dreamcast interpreter falls short on phones, that system leaves iPhone store builds and, under the host gate,
-  joins wave 6 (inference).
+  joins wave 7 (inference).
 - **A notice against decrypted-input emulation:** [`R0-02`][r02-rec] found none so far;
   one would move the PSP and 3DS out of the plan (inference).
 - **A console for measurement:** the owner decided on 2026-12-12 that none will be bought ([`R5-12`][ph5]);
@@ -514,46 +519,61 @@ keeping only the rule that a system follows the cores it contains (inference fro
 
 ### Recommendation
 
-Take up the systems in six gated waves
-(option 3),
-because it is the only option in which every shared design meets a simpler system first,
-and the required handhelds still come as early as their gates allow.
+Use gated waves (option 3) as a tentative target order,
+because it is the only option in which every shared design meets a simpler system first.
+The owner reviewed the first draft on 2026-12-13 and decided the following.
+
+- **The order is a target, not a commitment.**
+  It is confirmed or changed once requirements and an architecture show what adding a system involves;
+  the note is approved as the record of the evidence.
+- **Unencrypted systems first.**
+  Each encrypted system is decided on its own, later;
+  the table of encrypted systems below is evidence for those decisions, not a recommendation to approve now.
+- **The 3DS stands alone in wave 4,** after the DS, as a deliberate challenge,
+  and stays provisional until its encryption is decided.
+  This departs from the legal gate, which would put it after every unencrypted system.
+- **The Nintendo 64 joins wave 3** as the first MIPS system, while staying tier 3 in priority.
+- **The Dreamcast's target is Rustalgia's own replacement BIOS,** so that users need no file.
+  The early designs make room for it, the work waits until the easier systems run,
+  and the descrambling question stays a recorded legal risk.
+- **No hardware oracle and no modified console.**
+
+The target order that results:
 
 | Wave | Systems, in order | What the wave adds |
 |---|---|---|
 | 1, pilot | Game Boy, then Game Boy Color | Core contract, time base, state format, test gate |
 | 2 | Game Boy Advance; NES; SG-1000, Master System, Game Gear | A second processor family; high-level BIOS services |
-| 3 | DS (DS mode); SNES with the Super Game Boy; Genesis | Two processors on a bus; 3D; two screens; nesting |
-| 4 | PS1; Sega CD; 32X | MIPS; disc media; SH-2 |
-| 5 | Saturn; Dreamcast; PSP; 3DS | High-level operating systems; encrypted games |
-| 6 | GameCube; PS2 | Recompilers, outside iPhone store builds |
+| 3 | DS (DS mode); SNES with the Super Game Boy; Genesis; Nintendo 64 | Two processors on a bus; 3D; nesting; MIPS |
+| 4 | 3DS, alone and provisional | A high-level operating system; encrypted games |
+| 5 | PS1; Sega CD; 32X | Disc media; SH-2 |
+| 6 | Saturn; Dreamcast; PSP | User BIOS; own replacement BIOS; a second high-level OS |
+| 7 | GameCube; PS2 | Recompilers, outside iPhone store builds |
 
 - **Why the Game Boy is the pilot:** it is tier 1, the spikes already built its processor, bus, and runner,
   it shares the strongest oracles with the NES, it needs no firmware, its legal exposure is low,
   and it reaches every host.
-- **Why the Saturn and Dreamcast come in wave 5:** the Saturn reuses the 32X's SH-2 and needs the user's BIOS,
+- **Why the Saturn and Dreamcast come in wave 6:** the Saturn reuses the 32X's SH-2 and needs the user's BIOS,
   and both have weak oracles; they lead the wave because they are unencrypted (inference).
-- **Dreamcast firmware:** the user's BIOS by default, as [`R1-23`][sd-rec] recommends,
-  and a high-level BIOS only after the ADR on firmware ([`R6-03`][ph6]) weighs
-  whether descrambling a disc image is circumvention; this departs from [`R2-12`][r212-rec]'s class for the Dreamcast,
-  which did not weigh it.
-- **Why the 3DS is late:** it is the hardest and riskiest tier 1 system, with closed high-level references,
-  no published oracle, and the highest legal exposure, while its DS mode comes with the DS in wave 3;
-  the PSP before it tests a high-level operating system and decrypted input on a better documented system (inference).
-  If the owner prefers the 3DS sooner, lifting the legal gate for it alone would place it after the DS, in wave 4.
-- **Oracles:** no hardware oracle and no modified console,
-  following the owner's decision that no console will be bought;
-  systems graded Weak rely on published results and agreement between emulators (inference).
+- **Dreamcast firmware:** the owner chose Rustalgia's own replacement BIOS as the target,
+  as [`R2-12`][r212-rec]'s class has it, over [`R1-23`][sd-rec]'s default of the user's BIOS; the ADR on firmware
+  ([`R6-03`][ph6]) records the descrambling question as a risk.
+- **Why the 3DS stands alone:** it is the hardest and riskiest tier 1 system, with closed high-level references,
+  no published oracle, and the highest legal exposure,
+  so it is the first system to test a high-level operating system and wholly encrypted games;
+  the evidence favoured the PSP first, as the better documented system (inference),
+  and the owner chose the 3DS as the challenge that follows the systems it builds on.
+- **Oracles:** systems graded Weak rely on published results and agreement between emulators (inference).
 - **Firmware for a bus-accurate DS mode:** the user's BIOS and firmware dumps may serve it when supplied,
   never as a requirement of the default mode, as [`R2-12`][r212-rec]'s optional-dump class allows (inference).
 - **Online services:** leave the makers' online services out at first, as [`R1-04`][p04-online] recommends.
 - **Tier 3:** take up a tier 3 system only when the cores it reuses exist (placements are inference).
-  The Nintendo 64 first, after the PS1, for its user base and the MIPS reuse; the Atari 2600, PC Engine,
-  and Commodore 64 after the NES; the Virtual Boy at any point after wave 1,
-  as one of [`R1-26`][oc-first]'s first group; ColecoVision and the 48K Spectrum after the Sega 8-bit systems;
-  the Neo Geo after the Genesis; the PocketStation after the PS1; the Wii after the GameCube; the Amstrad CPC,
-  BBC Micro, and Atari 8-bit after the 6502 and Z80 cores exist,
-  and the Amiga last among home computers with the Atari ST, as [`R1-27`][hc-first] orders them.
+  The Nintendo 64 is placed in wave 3 above; the Atari 2600, PC Engine, and Commodore 64 after the NES;
+  the Virtual Boy at any point after wave 1, as one of [`R1-26`][oc-first]'s first group;
+  ColecoVision and the 48K Spectrum after the Sega 8-bit systems; the Neo Geo after the Genesis;
+  the PocketStation after the PS1; the Wii after the GameCube; the Amstrad CPC, BBC Micro,
+  and Atari 8-bit after the 6502 and Z80 cores exist, and the Amiga last among home computers with the Atari ST,
+  as [`R1-27`][hc-first] orders them.
   Arcade work starts with the unencrypted games of the Neo Geo MVS and other 2D boards,
   reaches console-based boards through their console cores, and leaves PC-based boards out,
   as [`R1-25`][arc-rec] recommends.
@@ -561,15 +581,17 @@ and the required handhelds still come as early as their gates allow.
   and it adds a device to the PS2 core rather than games (inference).
   No catalogue row needs a full study now; each gets one when its wave is set.
 
-For the systems with encrypted or signed content, one recommendation each.
+For the systems with encrypted or signed content, the evidence points as follows; the owner decides each one later,
+before it is built.
 Each route restates its family survey, and for a system not taken up now the last column gives the reason;
-the recommendation column is this note's call (inference), with the reason given where it departs from a survey's order.
+the middle column is this note's reading of the evidence (inference),
+with the reason given where it departs from a survey's order.
 
-| System | Recommendation | Route, or reason for not now |
+| System | Where the evidence points | Route, or reason for not now |
 |---|---|---|
 | DS (DS mode) | Take up, wave 3 | Decrypted secure area (option 3); own boot path; dumps optional |
-| 3DS | Take up, wave 5 | Decrypted input only; own high-level kernel; no keys |
-| PSP | Take up, wave 5 | Decrypted input only; own high-level OS; no keys |
+| 3DS | Take up, wave 4 | Decrypted input only; own high-level kernel; no keys |
+| PSP | Take up, wave 6 | Decrypted input only; own high-level OS; no keys |
 | DSi mode | Do not take up now | Every existing route uses the user's console keys |
 | Wii | Tier 3, after the GameCube | Decrypted input only; own high-level IOS |
 | Original Xbox | Tier 3, not planned | Signed plain images; own high-level kernel |
@@ -609,7 +631,9 @@ the recommendation column is this note's call (inference), with the reason given
 - **Each wave's systems** need a quality target,
   including the emulator's whole memory against the television and web limits of [`R3-12`][r312-imp] ([`R6-02`][ph6]).
 - **Each core declares** whether it needs a recompiler, so
-  that store builds leave out the wave 6 systems ([`R3-01`][r301-rec]).
+  that store builds leave out the wave 7 systems ([`R3-01`][r301-rec]).
+- **The target order** is confirmed or changed after the requirements ([`R6-04`][ph6])
+  and the first architecture decisions, as the owner directed; until then it guides, and binds nothing.
 - **The tiers** set by the owner on 2026-12-13 extend the roadmap's [scope][scope];
   a roadmap for building the systems would take the waves as its milestones.
 
