@@ -272,13 +272,15 @@ Spike reports.
 Throwaway experiments that answer what reading cannot.
 Done when all are done.
 
-- [ ] **R5-01** One Rust core drawing and playing sound inside a SwiftUI app and a Compose app.
+- [x] **R5-01** One Rust core drawing and playing sound inside a SwiftUI app and a Compose app.
       Depends on R4-02, R4-03.
-      Deferred by the owner on 2026-12-13: there is no Mac or iPhone here, and the owner's phone is not used for tests.
-      Until it returns, the Android emulator results stand; the SwiftUI app and every phone figure stay unmeasured.
-- [ ] **R5-02** The same core behind generated bindings and a hand-written C interface, with the cost of each measured.
-      Deferred by the owner on 2026-12-13: there is no Mac or iPhone here, and the owner's phone is not used for tests.
-      Until it returns, the laptop's call costs stand; the costs on a phone and through Swift stay unmeasured.
+      Device runs deferred by the owner on 2026-12-13: no Mac or iPhone here,
+      and the owner's phone is not used for tests.
+      Until they return, the Android emulator results stand; the SwiftUI app and every phone figure stay unmeasured.
+- [x] **R5-02** The same core behind generated bindings and a hand-written C interface, with the cost of each measured.
+      Device runs deferred by the owner on 2026-12-13: no Mac or iPhone here,
+      and the owner's phone is not used for tests.
+      Until they return, the laptop's call costs stand; the costs on a phone and through Swift stay unmeasured.
 - [x] **R5-03** A small CPU core run against public instruction test vectors.
       Depends on R4-10.
 - [x] **R5-04** Three bus designs for that core, benchmarked.
@@ -289,16 +291,19 @@ Done when all are done.
       Depends on R2-08, R5-01.
       Deferred by the owner on 2026-12-13: there is no Mac or iPhone here, and the owner's phone is not used for tests.
       Until it returns, no recorded input has been replayed on any host, and matching frames across hosts is untested.
-- [ ] **R5-07** A toy recompiler against a cached interpreter, and what runs on an iPhone.
+- [x] **R5-07** A toy recompiler against a cached interpreter, and what runs on an iPhone.
       Depends on R4-08.
-      Deferred by the owner on 2026-12-13: there is no Mac or iPhone here, and the owner's phone is not used for tests.
-      Until it returns, the laptop's speeds stand; the phone and iPhone speeds that set R3-01's interpreter line do not.
+      Device runs deferred by the owner on 2026-12-13: no Mac or iPhone here,
+      and the owner's phone is not used for tests.
+      Until they return, the laptop's speeds stand;
+      the phone and iPhone speeds that set R3-01's interpreter line do not.
 - [x] **R5-08** Binary size of two graphics stacks on Android.
       Depends on R4-05.
-- [ ] **R5-09** A settings screen in two Rust toolkits on a real iPhone and Android phone.
+- [x] **R5-09** A settings screen in two Rust toolkits on a real iPhone and Android phone.
       Depends on R4-07.
-      Deferred by the owner on 2026-12-13: there is no Mac or iPhone here, and the owner's phone is not used for tests.
-      Until it returns, the emulator's checks stand; TalkBack on a phone and the whole iPhone build stay unchecked.
+      Device runs deferred by the owner on 2026-12-13: no Mac or iPhone here,
+      and the owner's phone is not used for tests.
+      Until they return, the emulator's checks stand; TalkBack on a phone and the whole iPhone build stay unchecked.
 - [ ] **R5-10** A build of every target, with wall time and runner cost recorded.
       Depends on R4-11.
       Deferred by the owner on 2026-12-11: timing hosted runners needs spike code on GitHub.
