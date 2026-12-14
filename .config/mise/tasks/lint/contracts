@@ -221,7 +221,7 @@ for id in $duplicates; do
   fail "docs/research" "more than one research note uses the roadmap item $id"
 done
 
-# A research roadmap item is ticked exactly when its note is approved or superseded.
+# A research roadmap item is ticked exactly when its note is approved, provisional, or superseded.
 roadmap="docs/roadmap/research.md"
 if [ -f "$roadmap" ]; then
   notes=$(mktemp)
@@ -240,11 +240,11 @@ if [ -f "$roadmap" ]; then
     ticked=no
     grep -q "^- \[x\] \*\*$id\*\*" "$roadmap" && ticked=yes
     case "$(frontmatter_value "$note" status)" in
-      approved | superseded)
-        [ "$ticked" = yes ] || fail "$note" "the note is approved but item $id is not ticked in $roadmap"
+      approved | provisional | superseded)
+        [ "$ticked" = yes ] || fail "$note" "the note is accepted but item $id is not ticked in $roadmap"
         ;;
       *)
-        [ "$ticked" = no ] || fail "$note" "item $id is ticked in $roadmap but the note is not approved"
+        [ "$ticked" = no ] || fail "$note" "item $id is ticked in $roadmap but the note is not accepted"
         ;;
     esac
   done <"$notes"

@@ -9,7 +9,7 @@ frontmatter:
       type: string
     - name: status
       type: string
-      enum: [draft, approved, superseded]
+      enum: [draft, approved, provisional, superseded]
     - name: date
       type: date
       format: date

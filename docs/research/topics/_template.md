@@ -28,7 +28,7 @@ To use this template:
 |---|---|
 | `title` | The topic, as a short noun phrase. The same text as the heading above. |
 | `roadmap_item` | The item's ID, such as `R2-07`. One note for each item. |
-| `status` | `draft` when you open the pull request. Only the owner sets `approved`. |
+| `status` | `draft` when you open the pull request. Only the owner sets `approved` or `provisional`. |
 | `date` | The day the status last changed, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.

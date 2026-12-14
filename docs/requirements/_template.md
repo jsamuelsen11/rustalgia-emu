@@ -31,7 +31,7 @@ To use this template:
 | `title` | What the system does, starting with a verb. The same text as the heading above. |
 | `level` | `high` for what a user or the project needs. `low` for a technical detail that serves a high one. |
 | `priority` | `must`, `should`, or `could`, as defined below the table. |
-| `status` | `draft` when you open the pull request. Only the owner sets `approved` or `rejected`. |
+| `status` | `draft` when you open the pull request. Only the owner sets `approved`, `provisional`, or `rejected`. |
 | `date` | The day the status last changed, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.

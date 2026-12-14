@@ -27,7 +27,7 @@ To use this template:
 |---|---|
 | `title` | What the spike did, starting with a verb. The same text as the heading above. |
 | `roadmap_item` | The item's ID, such as `R5-04`. One report for each item. |
-| `status` | `draft` when you open the pull request. Only the owner sets `approved`. |
+| `status` | `draft` when you open the pull request. Only the owner sets `approved` or `provisional`. |
 | `date` | The day the status last changed, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.
