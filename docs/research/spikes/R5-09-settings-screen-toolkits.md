@@ -1,8 +1,8 @@
 ---
 title: Build a settings screen in egui and Slint on Android, and prepare the iPhone run
 roadmap_item: R5-09
-status: draft
-date: 2026-12-12
+status: approved
+date: 2026-12-13
 ---
 
 # Build a settings screen in egui and Slint on Android, and prepare the iPhone run
@@ -19,7 +19,7 @@ egui exposed every control with its label, but only on GameActivity with a Cargo
 and it lost the soft keyboard's text and drew under the status bar;
 Slint handled the keyboard and the safe area but exposed no control at all.
 Stripped for arm64 in [`R5-08`][s508]'s `phone` profile, the egui library was 7,379 KiB and Slint's 13,258 KiB.
-The real-phone and iPhone runs are written as steps, so this report stays a draft.
+The real-phone and iPhone runs are written as steps; the owner deferred them on 2026-12-13.
 
 ## Question
 
