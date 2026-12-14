@@ -675,6 +675,14 @@ Build scripts, data, and other files that are not code were not checked.
   A file with no statement falls under the bare licence file, which is GPL-2.0 with neither "only" nor "or later",
   and that is walled.
   The register's line now records the counts.
+- **Eighteen folders are open.**
+  On 2026-12-13 the owner chose to open the folders whose code files all carry a compatible notice
+  ([issue 118][i118]):
+  the Vulkan, DirectX 11, DirectX 9, and OpenGL 4 renderers with their sorting code, networking, input,
+  two of the four recompilers, the libretro shell, and nine smaller folders.
+  Their build files, which state nothing, stay walled.
+  The per-pixel sorting is now open to any session; the rollback state, the memory management unit in the recompilers,
+  the scheduler, and the test harness are not.
 - **Bundled libraries.**
   Most libraries state a licence in some files and leave the rest to a licence file; `glm` states one in 9 of 649.
   Every licence the libraries name can be combined with GPL-3.0 code,
@@ -980,3 +988,4 @@ Other projects, READMEs only:
 [sst-sh4]: https://github.com/SingleStepTests/sh4/blob/48975cb/README.md
 [i117]: https://github.com/jsamuelsen11/rustalgia-emu/issues/117
 [picotcp-copying]: https://github.com/flyinghead/flycast/blob/12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/core/deps/picotcp/COPYING
+[i118]: https://github.com/jsamuelsen11/rustalgia-emu/issues/118

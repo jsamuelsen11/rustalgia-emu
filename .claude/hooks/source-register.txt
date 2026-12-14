@@ -2362,6 +2362,40 @@ closed | flyinghead/flycast/master/resources/flash | not read | arcade flash ima
 closed | flyinghead/flycast/master/fonts/biosfont | not read | BIOS font | 2026-12-12 | listing
 closed | flyinghead/flycast/master/fonts/printer | not read | printer ROM fonts | 2026-12-12 | listing
 closed | flyinghead/flycast/master/shell/android-studio/debug.keystore | not read | signing key | 2026-12-12 | listing
+# Folders where every code file carries a GPL-2.0-or-later or other compatible notice, by the census at 12a7f18b
+# (#118, owner's choice of 2026-12-13). A line covers every ref, so before reading a later commit, check its notices
+# again. Unnoticed build files inside stay walled; the secure EEPROM above stays closed (the longer line wins).
+open | flyinghead/flycast/master/core/archive | GPL-2.0+ | archive readers | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/debug | GPL-2.0+ | debugger | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/hw/bba | GPL-2.0+; MIT | broadband adapter | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/hw/flashrom | GPL-2.0+ | flash and EEPROM chips | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/hw/modem | GPL-2.0+ | modem | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/input | GPL-2.0+ | input | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/network | GPL-2.0+; BSD-2 | networking | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rec-arm64 | GPL-2.0+ | ARM64 recompiler | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rec-x86 | GPL-2.0+ | x86 recompiler | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rend/dx11 | GPL-2.0+ | DirectX 11 renderer | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rend/dx9 | GPL-2.0+ | DirectX 9 renderer | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rend/gl4 | GPL-2.0+ | OpenGL 4 renderer | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/rend/vulkan | GPL-2.0+ | Vulkan renderer | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/ui/boxart | GPL-2.0+ | box art | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/util | GPL-2.0+ | utilities | 2026-12-13 | header census
+open | flyinghead/flycast/master/core/wsi | GPL-2.0+ | window-system code | 2026-12-13 | header census
+open | flyinghead/flycast/master/shell/apple/emulator-ios/emulator/icade-ios | MIT | iCade | 2026-12-13 | census
+open | flyinghead/flycast/master/shell/libretro | GPL-2.0+ | libretro shell | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/archive/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/hw/bba/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/hw/flashrom/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/hw/modem/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/input/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/network/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/rend/dx11/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/rend/dx9/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/rend/gl4/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/rend/vulkan/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/core/wsi/cmakelists.txt | none | build file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/shell/libretro/libretro.osx.def | none | linker file | 2026-12-13 | header census
+walled | flyinghead/flycast/master/shell/libretro/link.t | none | linker file | 2026-12-13 | header census
 # Two repositories the guard blocked as unregistered; evaluated from licence metadata, and not opened further.
 other | pond3r/ggpo | MIT | rollback netcode library, not console code | 2026-11-30 | licence metadata, README
 open | libretro/docs | MIT | source of docs.libretro.com; pages hold BIOS checksums | 2026-11-30 | licence metadata
