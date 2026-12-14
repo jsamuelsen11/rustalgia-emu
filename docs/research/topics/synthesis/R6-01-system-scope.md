@@ -1,7 +1,7 @@
 ---
 title: System scope
 roadmap_item: R6-01
-status: draft
+status: provisional
 date: 2026-12-13
 ---
 
@@ -25,7 +25,8 @@ and PS2 games reach an emulator as plain images.
 And iPhone store builds carry interpreters only, which leaves the GameCube, Wii, PS2, and later out of them.
 
 The note proposes a target order in seven waves, which the owner shaped on 2026-12-13 and treats as tentative:
-it is to be confirmed once requirements and an architecture show what adding a system takes.
+the note is provisional until the seed requirements ([`R6-04`][ph6])
+and the first architecture decisions ([`R6-03`][ph6]) show what adding a system takes, and confirm or change the order.
 The Game Boy is the pilot, because three spikes already built and tested its processor, bus, and test runner,
 it shares the strongest oracles with the NES, and it needs no firmware.
 The Game Boy Advance, NES, and Sega 8-bit systems follow, then the DS, SNES, Genesis, and Nintendo 64;
