@@ -14,7 +14,7 @@ frontmatter:
       enum: [must, should, could]
     - name: status
       type: string
-      enum: [draft, approved, rejected, superseded, retired]
+      enum: [draft, approved, provisional, rejected, superseded, retired]
     - name: date
       type: date
       format: date
