@@ -19,7 +19,8 @@ The emulator studies in the research roadmap
 Constraints:
 
 - A clean room is evidence of independent creation, not a legal requirement
-  (`docs/research/topics/R0-01-clean-room-policy.md`, "Reverse engineering and the legal status of a clean room").
+  (`docs/research/topics/policy/R0-01-clean-room-policy.md`, "Reverse engineering and the legal status of a clean
+  room").
 - Licences of the emulators on the roadmap range from permissive to not free
   (same note, "Licences of the emulators on the roadmap").
 - One community reference says it copies confidential material (same note, "Source categories and their provenance").

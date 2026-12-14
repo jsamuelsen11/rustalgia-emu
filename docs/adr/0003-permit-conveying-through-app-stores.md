@@ -11,16 +11,16 @@ date: 2026-11-21
 Rustalgia targets iOS and Android, and the app stores add terms of their own.
 Apple's developer agreement requires a licence that is "non-transferable", which a GPL-3.0 grant cannot meet,
 and any holder can ask Apple to remove an app whose terms conflict with the GPL
-([R0-03, "Apple's App Store"](../research/topics/R0-03-licence-strategy.md#apples-app-store)).
+([R0-03, "Apple's App Store"](../research/topics/policy/R0-03-licence-strategy.md#apples-app-store)).
 VLC fixed the same conflict only by asking every author or rewriting their code;
 while the owner is the only human holder, the owner can grant a permission alone
-([R0-03, "Recommendation"](../research/topics/R0-03-licence-strategy.md#recommendation)).
+([R0-03, "Recommendation"](../research/topics/policy/R0-03-licence-strategy.md#recommendation)).
 
 Constraints:
 
 - The code is licensed under GPL-3.0-or-later ([ADR 0002](0002-license-under-gpl-3-0-or-later.md)).
 - Section 7 lets a holder add permissions for its own material, and anyone may remove them downstream
-  ([R0-03, "Additional permissions"](../research/topics/R0-03-licence-strategy.md#additional-permissions-and-terms-under-section-7)).
+  ([R0-03, "Additional permissions"](../research/topics/policy/R0-03-licence-strategy.md#additional-permissions-and-terms-under-section-7)).
 - A ban on store distribution would be a further restriction that a recipient may remove (same section).
 
 Already decided and not reopened: the store routes for each platform are settled in R3-03 and R3-06.
@@ -34,7 +34,7 @@ Already decided and not reopened: the store routes for each platform are settled
 - **Against:** Apple's minimum terms conflict with the licence on the text; any holder can force a removal.
 - **Evidence:** PPSSPP and RetroArch show no exception in their store listings,
   and no GPL complaint against them was found
-  ([R0-03, "What GPL emulators do on the stores"](../research/topics/R0-03-licence-strategy.md#what-gpl-emulators-do-on-the-stores)).
+  ([R0-03, "What GPL emulators do on the stores"](../research/topics/policy/R0-03-licence-strategy.md#what-gpl-emulators-do-on-the-stores)).
 
 ### An open section 7 permission
 

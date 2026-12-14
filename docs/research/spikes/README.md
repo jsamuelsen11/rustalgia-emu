@@ -9,6 +9,9 @@ how it was run, and what was measured, so that nobody has to run it again.
 
 One file for each item of the [research roadmap](../../roadmap/research.md) that asks for a spike, named for the item.
 The roadmap lists the spikes; this guide does not repeat the list.
+The reports sit in this folder without subfolders.
+When the folder is split, it takes the subject names of the [topic studies](../topics/README.md),
+as the [research guide](../README.md#placement) says.
 
 ## Conventions
 

@@ -10,6 +10,36 @@ fail() {
   status=1
 }
 
+# Prints the contract for a folder that holds research notes, or "none".
+# Every folder that may hold notes is listed here by name.
+# A new subject folder needs an entry here, and a README.md, in the change that adds it;
+# docs/research/README.md, "Placement", says when to add one.
+research_notes_contract() {
+  case "$1" in
+    docs/research/topics/policy | \
+      docs/research/topics/systems/overview | \
+      docs/research/topics/systems/nintendo | \
+      docs/research/topics/systems/sony | \
+      docs/research/topics/systems/sega | \
+      docs/research/topics/systems/microsoft | \
+      docs/research/topics/systems/other | \
+      docs/research/topics/techniques | \
+      docs/research/topics/hosts | \
+      docs/research/topics/rust-stack | \
+      docs/research/topics/synthesis)
+      echo topic-study
+      ;;
+    docs/research/emulators/nintendo | \
+      docs/research/emulators/sony | \
+      docs/research/emulators/sega | \
+      docs/research/emulators/multi-system)
+      echo emulator-study
+      ;;
+    docs/research/spikes) echo spike-report ;;
+    *) echo none ;;
+  esac
+}
+
 # Prints the contract name for a path, "exempt", or "none".
 contract_for() {
   base=$(basename "$1")
@@ -24,6 +54,7 @@ contract_for() {
       ;;
   esac
   # A template is checked against its folder's contract, but not against the filename and id rules.
+  # Each kind of research note has one template, at the top of its kind folder.
   if [ "$base" = _template.md ]; then
     case "$(dirname "$1")" in
       docs/research/emulators) echo emulator-study ;;
@@ -38,15 +69,9 @@ contract_for() {
     return
   fi
   case "$(dirname "$1")" in
-    docs/research/emulators | docs/research/topics | docs/research/spikes)
+    docs/research/*)
       case "$base" in
-        R[0-9]-[0-9][0-9]-?*.md)
-          case "$(dirname "$1")" in
-            docs/research/emulators) echo emulator-study ;;
-            docs/research/topics) echo topic-study ;;
-            *) echo spike-report ;;
-          esac
-          ;;
+        R[0-9]-[0-9][0-9]-?*.md) research_notes_contract "$(dirname "$1")" ;;
         *) echo none ;;
       esac
       ;;
@@ -110,7 +135,9 @@ check() {
     exempt) return 0 ;;
     none)
       fail "$file" "no structure contract covers this path. Valid locations: \
-docs/research/{emulators,topics,spikes}/R<phase>-<nn>-<slug>.md (for example R1-32-mgba.md), \
+docs/research/topics/<subject>/, docs/research/emulators/<group>/, and docs/research/spikes/, \
+each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md; \
+research_notes_contract in this script lists the folders), \
 docs/requirements/REQ-NNNN-<slug>.md, \
 docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, and a README.md in any folder. \
 A new document type needs a contract in $schemas/ and an entry in this script."
@@ -199,7 +226,7 @@ for id in $duplicates; do
 done
 
 duplicates=$(git ls-files -- 'docs/research/*.md' \
-  | sed -n 's|^docs/research/[a-z]*/\(R[0-9]-[0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
+  | sed -n 's|^docs/research/[a-z/-]*/\(R[0-9]-[0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
 for id in $duplicates; do
   fail "docs/research" "more than one research note uses the roadmap item $id"
 done

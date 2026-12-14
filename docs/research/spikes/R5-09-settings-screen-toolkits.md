@@ -293,7 +293,7 @@ Stripped library size in KiB, with the deflated size in brackets, and the cold a
   and does egui on winit 0.30 launch without a scene manifest on the iPhone's iOS version?
   The iPhone steps answer it.
 
-[r407]: ../topics/R4-07-ui-toolkits.md
+[r407]: ../topics/rust-stack/R4-07-ui-toolkits.md
 [s503]: R5-03-sm83-instruction-vectors.md
 [s508]: R5-08-graphics-stack-size.md
 [ph6]: ../../roadmap/research.md#phase-6-synthesis

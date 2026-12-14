@@ -12,8 +12,8 @@ AI agents write the documents; the owner reviews and approves them.
 | `roadmap/` | What we plan to do, and in what order | [roadmap/README.md](roadmap/README.md) |
 | `glossary/` | What the documents mean by their terms of art | [glossary/README.md](glossary/README.md) |
 | `research/` | The conventions that every research note follows | [research/README.md](research/README.md) |
-| `research/emulators/` | Studies of existing emulators | [research/emulators/README.md](research/emulators/README.md) |
-| `research/topics/` | Studies of hardware, techniques, platforms, and policy | [research/topics/README.md](research/topics/README.md) |
+| `research/topics/<subject>/` | Topic studies, grouped by subject | [research/topics/README.md](research/topics/README.md) |
+| `research/emulators/<maker>/` | Studies of existing emulators, grouped by maker | [research/emulators/README.md](research/emulators/README.md) |
 | `research/spikes/` | Reports on throwaway experiments | [research/spikes/README.md](research/spikes/README.md) |
 | `requirements/` | One requirement per file | |
 | `adr/` | Architecture decision records | [adr/README.md](adr/README.md) |
@@ -22,9 +22,27 @@ AI agents write the documents; the owner reviews and approves them.
 | `assets/` | Images used by the README and the documents | |
 
 A folder gets a guide when its first document is added.
+The guide is the way into the folder: it lists the documents or the subfolders that the folder holds.
 
-Every document folder has a `_template.md`.
+Every document type has a `_template.md` in its folder; a research note's template is in its kind folder,
+such as `research/topics/`.
 Copy it to start a new document; it explains each field and section and gives an example of each.
+
+### Where a research note goes
+
+Research notes are grouped by what they cover, not by phase or by the order they were written.
+The [research guide](research/README.md#placement) holds the full rule; in short:
+
+- The kind of note fixes the top folder: `research/topics/`, `research/emulators/`, or `research/spikes/`.
+- A topic study goes in the subject folder for the question it answers: `policy/`, `systems/<maker>/`, `techniques/`,
+  `hosts/`, `rust-stack/`, or `synthesis/`.
+  An emulator study goes in its maker's folder, or in `multi-system/`.
+- A note that spans subjects has one home, and the other subject's guide links to it.
+- The phase 6 notes, R6-01 to R6-05, go in `research/topics/synthesis/`.
+- A new subject folder needs three or more notes, a guide, and an entry in the contract task, in the same change.
+- A folder is meant to hold at most 20 notes, and the limit never stops work: file the note,
+  and open a task issue that proposes the split.
+  Do not restructure folders during other work.
 
 ## Conventions
 

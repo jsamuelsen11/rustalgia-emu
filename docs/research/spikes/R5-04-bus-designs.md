@@ -229,13 +229,13 @@ Not tested: an Arm host, bank switching, a workload with heavy I/O, and a second
   such as the PlayStation's?
   A spike on a larger core would show it.
 
-[r202]: ../topics/R2-02-memory.md
-[r203]: ../topics/R2-03-timing-and-scheduling.md
-[r214]: ../topics/R2-14-debugging-and-tools.md
-[r401]: ../topics/R4-01-rust-core-architecture.md
-[r409]: ../topics/R4-09-performance.md
-[r412]: ../topics/R4-12-workspace-and-releases.md
-[r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
+[r202]: ../topics/techniques/R2-02-memory.md
+[r203]: ../topics/techniques/R2-03-timing-and-scheduling.md
+[r214]: ../topics/techniques/R2-14-debugging-and-tools.md
+[r401]: ../topics/rust-stack/R4-01-rust-core-architecture.md
+[r409]: ../topics/rust-stack/R4-09-performance.md
+[r412]: ../topics/rust-stack/R4-12-workspace-and-releases.md
+[r413]: ../topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [s503]: R5-03-sm83-instruction-vectors.md

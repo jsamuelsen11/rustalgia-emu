@@ -11,7 +11,7 @@ date: 2026-11-21
 The research notes, ADRs, and the source register are covered by the code's licence today.
 That keeps them from going back to the community wikis Rustalgia learns from,
 most of which use Creative Commons licences, and keeps CC material from being adapted into them
-([R0-03, "The repository's documents and data"](../research/topics/R0-03-licence-strategy.md#the-repositorys-documents-and-data)).
+([R0-03, "The repository's documents and data"](../research/topics/policy/R0-03-licence-strategy.md#the-repositorys-documents-and-data)).
 The choice is easiest now, while the owner is the only human holder.
 
 Constraints:
@@ -36,7 +36,7 @@ Constraints:
 - **For:** matches the wikis and KDE's rule for new documentation.
 - **Against:** text cannot flow back from the notes into code under the GPL; two licences to explain.
 - **Evidence:** KDE
-  ([R0-03, same section](../research/topics/R0-03-licence-strategy.md#the-repositorys-documents-and-data)).
+  ([R0-03, same section](../research/topics/policy/R0-03-licence-strategy.md#the-repositorys-documents-and-data)).
 
 ### Dual licence
 

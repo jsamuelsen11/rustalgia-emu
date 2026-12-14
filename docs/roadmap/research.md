@@ -37,6 +37,8 @@ Every system, platform, and technique stays in scope until the owner rules it ou
   The phase number is the first digit.
 - Each item produces one research note, named for its ID, in `docs/research/`.
   Emulator studies go in `emulators/`, topic studies in `topics/`, and spike reports in `spikes/`.
+  Inside those, a note is filed by what it covers, as the [research guide](../research/README.md#placement) says;
+  the phase does not decide the folder.
 - An item is done when its note is merged with its status set to `approved`.
   The same pull request ticks the item here.
 - An item the owner defers counts as closed: it no longer holds back its phase or the items that depend on it.

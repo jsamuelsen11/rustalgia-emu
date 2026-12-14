@@ -1,0 +1,22 @@
+# Synthesis
+
+## Purpose
+
+These notes draw conclusions across subjects: what every emulator shares, what its authors learned, what users expect,
+and what follows for Rustalgia.
+The phase 6 notes of the [research roadmap](../../../roadmap/research.md#phase-6-synthesis), R6-01 to R6-05, go here.
+
+## Layout
+
+| File | Answers |
+|---|---|
+| [R1-90](R1-90-functional-area-map.md) | Which functional areas every emulator has, and which are shared across systems |
+| [R1-91](R1-91-development-patterns.md) | What emulator authors do, what went wrong for them, and what they regret |
+| [R1-92](R1-92-feature-baseline.md) | What users of the popular emulators expect, as a feature baseline |
+
+## Conventions
+
+- The [topic study guide](../README.md#conventions) sets the conventions for every note here,
+  and each note starts from the [template](../_template.md).
+- The [research guide](../../README.md#placement) says which note belongs in this folder.
+- A note that concludes from one subject alone belongs in that subject's folder, not here.

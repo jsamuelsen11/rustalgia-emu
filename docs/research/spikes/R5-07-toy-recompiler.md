@@ -311,12 +311,12 @@ since the API 26 image unpacks to 3.4 GB and the disk had 3.2 GB free; and any e
 - How much do load delays, the memory map, and event checks add per instruction?
   The first PS1 core, measured against this toy's figures, answers it.
 
-[r201]: ../topics/R2-01-cpu-execution.md
-[r301]: ../topics/R3-01-ios-execution.md
-[r405]: ../topics/R4-05-graphics-libraries.md
-[r408]: ../topics/R4-08-recompilation-in-rust.md
-[r409]: ../topics/R4-09-performance.md
-[r412]: ../topics/R4-12-workspace-and-releases.md
+[r201]: ../topics/techniques/R2-01-cpu-execution.md
+[r301]: ../topics/hosts/R3-01-ios-execution.md
+[r405]: ../topics/rust-stack/R4-05-graphics-libraries.md
+[r408]: ../topics/rust-stack/R4-08-recompilation-in-rust.md
+[r409]: ../topics/rust-stack/R4-09-performance.md
+[r412]: ../topics/rust-stack/R4-12-workspace-and-releases.md
 [r503]: R5-03-sm83-instruction-vectors.md
 [r508]: R5-08-graphics-stack-size.md
 [ph6]: ../../roadmap/research.md#phase-6-synthesis

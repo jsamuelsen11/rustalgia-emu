@@ -187,8 +187,8 @@ Not tested: a hosted CI runner, Windows, macOS, an Android device or emulator, a
 - Do the ROMs built from source with the pinned WLA-DX match the archive byte for byte?
   A build, once the owner allows it, answers it.
 
-[r410]: ../topics/R4-10-testing.md
-[r411]: ../topics/R4-11-devices-and-ci.md
+[r410]: ../topics/rust-stack/R4-10-testing.md
+[r411]: ../topics/rust-stack/R4-11-devices-and-ci.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [reg]: ../../../.claude/hooks/source-register.txt

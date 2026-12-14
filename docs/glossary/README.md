@@ -5,7 +5,7 @@
 The glossary fixes what Rustalgia's documents mean by their terms of art.
 The sources that the project reads use many of those terms in conflicting senses,
 so each entry also says how usage differs elsewhere.
-[R0-04](../research/topics/R0-04-glossary-and-conventions.md) holds the evidence.
+[R0-04](../research/topics/policy/R0-04-glossary-and-conventions.md) holds the evidence.
 
 ## Layout
 
