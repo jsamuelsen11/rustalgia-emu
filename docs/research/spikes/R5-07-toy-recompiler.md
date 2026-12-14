@@ -1,8 +1,8 @@
 ---
 title: Measure a toy recompiler against a cached interpreter, and what runs on an iPhone
 roadmap_item: R5-07
-status: draft
-date: 2026-12-11
+status: approved
+date: 2026-12-13
 ---
 
 # Measure a toy recompiler against a cached interpreter, and what runs on an iPhone
@@ -15,7 +15,7 @@ On this laptop the cached interpreters took 25 to 27 host instructions per guest
 and the JIT 6 to 8 at 3.8 to 5.3 times the speed,
 for a median of 47 to 86 µs a block and 1.3 MiB more in a phone library (tested locally).
 An app targeting API 36 on an enforcing Android 16 emulator ran the JIT with no SELinux denial, debuggable or not.
-The phone and iPhone runs that decide R3-01's interpreter line need owner hardware, so this report stays a draft.
+The phone and iPhone runs that decide R3-01's interpreter line were deferred by the owner on 2026-12-13.
 
 ## Question
 

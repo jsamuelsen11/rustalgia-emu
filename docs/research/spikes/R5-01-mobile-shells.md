@@ -1,8 +1,8 @@
 ---
 title: Run one Rust core inside a Compose app, and prepare the SwiftUI app
 roadmap_item: R5-01
-status: draft
-date: 2026-12-11
+status: approved
+date: 2026-12-13
 ---
 
 # Run one Rust core inside a Compose app, and prepare the SwiftUI app
@@ -17,7 +17,8 @@ A core-thread panic leaves a hung core under unwind; under abort its message rea
 and the next launch reads it back.
 The SwiftUI half and every phone measurement need hardware this machine lacks:
 the iOS library compiles here and its imports name two of Apple's required-reason categories, but the app is written,
-not built, so this report stays a draft.
+not built.
+The owner deferred the device runs on 2026-12-13, so these are the emulator and laptop results.
 
 ## Question
 

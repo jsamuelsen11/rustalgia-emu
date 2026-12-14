@@ -1,8 +1,8 @@
 ---
 title: Measure the same core behind generated bindings and a hand-written C interface
 roadmap_item: R5-02
-status: draft
-date: 2026-12-11
+status: approved
+date: 2026-12-13
 ---
 
 # Measure the same core behind generated bindings and a hand-written C interface
@@ -18,8 +18,8 @@ a call cost 1.3 to 1.7 ns through C, 9 ns through raw JNI, 49 ns through the jni
 142 to 308 ns through UniFFI over JNA, and 9 to 23 ns through the generator;
 borrowing a buffer the host owns cost no more than filling it in Rust, while returning a frame over JNA added 138 µs.
 Every guarded export turned a panic into an error or a Kotlin exception, and every unguarded one aborted.
-So the split [`R4-02`][r402] and [`R4-03`][r403] recommend holds on cost, but this is a draft:
-the phone and Swift runs need hardware this machine lacks, and their steps are below.
+So the split [`R4-02`][r402] and [`R4-03`][r403] recommend holds on cost on this laptop; the phone and Swift runs,
+deferred by the owner on 2026-12-13, are written as steps below.
 
 ## Question
 
