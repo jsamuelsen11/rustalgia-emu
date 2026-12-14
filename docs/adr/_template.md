@@ -25,7 +25,7 @@ To use this template:
 | Field | Rule |
 |---|---|
 | `title` | The decision, as a statement starting with a verb. The same text as the heading above. |
-| `status` | `draft` when you open the pull request. Only the owner sets `approved` or `rejected`. |
+| `status` | `draft` when you open the pull request. Only the owner sets `approved`, `provisional`, or `rejected`. |
 | `date` | The day the status last changed, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.

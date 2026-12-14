@@ -62,6 +62,7 @@ Every document type uses the same words for the same states.
 |---|---|---|
 | `draft` | Being written or awaiting review. Do not rely on it. | The author |
 | `approved` | The owner has reviewed and accepted it. It is the current truth. | The owner, by merging |
+| `provisional` | Accepted and safe to build on, but to be confirmed by named later work. | The owner, by merging |
 | `rejected` | Considered and turned down. Kept so the question is not reopened blindly. | The owner |
 | `completed` | The work it describes is finished. | The author, when the last item is done |
 | `superseded` | Replaced by a newer document, which it links to. | The author of the replacement |
@@ -69,15 +70,18 @@ Every document type uses the same words for the same states.
 
 Which statuses a type may use:
 
-| Type | `draft` | `approved` | `rejected` | `completed` | `superseded` | `retired` |
-|---|---|---|---|---|---|---|
-| Research note | yes | yes | | | yes | |
-| Requirement | yes | yes | yes | | yes | yes |
-| ADR | yes | yes | yes | | yes | yes |
-| Roadmap | yes | yes | | yes | yes | |
-| Glossary | yes | yes | | | | |
+| Type | `draft` | `approved` | `provisional` | `rejected` | `completed` | `superseded` | `retired` |
+|---|---|---|---|---|---|---|---|
+| Research note | yes | yes | yes | | | yes | |
+| Requirement | yes | yes | yes | yes | | yes | yes |
+| ADR | yes | yes | yes | yes | | yes | yes |
+| Roadmap | yes | yes | | | yes | yes | |
+| Glossary | yes | yes | | | | | |
 
 A document moves forward only: `draft` to `approved`, then to an end state.
+A `provisional` document sits between the two: it names, in its own text, the later work that will confirm it,
+and it becomes `approved` once that work confirms it, or `superseded` or `rejected` if that work changes it.
+It may be relied on meanwhile, and a roadmap counts it as done.
 An approved document that needs a material change is replaced by a new one, and the old one becomes `superseded`.
 Small corrections to an approved document are made in place.
 The glossary is the exception: it is edited in place as terms are added, and the owner approves each change by merging.
