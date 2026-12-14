@@ -24,4 +24,4 @@ The [emulator studies](../../emulators/README.md) are grouped by the same makers
 
 - The [topic study guide](../README.md#conventions) sets the conventions for every note here.
 - A note about one maker's systems goes in that maker's folder; a note that covers every maker goes in `overview/`.
-- A new maker folder needs a guide and an entry in `.config/mise/tasks/lint/contracts`, in the same change.
+- A new maker folder needs a guide in the same change, and a row in the table above.

@@ -39,7 +39,8 @@ The [research guide](research/README.md#placement) holds the full rule; in short
   An emulator study goes in its maker's folder, or in `multi-system/`.
 - A note that spans subjects has one home, and the other subject's guide links to it.
 - The phase 6 notes, R6-01 to R6-05, go in `research/topics/synthesis/`.
-- A new subject folder needs three or more notes, a guide, and an entry in the contract task, in the same change.
+- A new subject folder needs three or more notes, and a guide in the same change.
+  It takes the structure contract of its kind folder.
 - A folder is meant to hold at most 20 notes, and the limit never stops work: file the note,
   and open a task issue that proposes the split.
   Do not restructure folders during other work.

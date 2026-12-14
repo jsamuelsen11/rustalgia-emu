@@ -54,8 +54,9 @@ These rules settle the cases that the two steps leave open:
 - A note that fits no folder goes in the closest one.
   A new subject folder is added only when three or more notes share a subject that no folder covers.
   A maker folder, under `topics/systems/` or `emulators/`, may hold fewer.
-- A new folder brings a `README.md` and an entry in `.config/mise/tasks/lint/contracts`, in the same change.
-  Its parent's guide gains a row for it.
+- A new folder brings a `README.md` in the same change, and its parent's guide gains a row for it.
+  The contract check needs no change: a subfolder takes the contract of its kind folder,
+  and the check fails a note whose folder has no guide.
 - A folder holds either notes or subfolders, not both.
   A kind folder also holds its guide and its template.
 - A folder is meant to hold at most 20 notes.

@@ -11,31 +11,13 @@ fail() {
 }
 
 # Prints the contract for a folder that holds research notes, or "none".
-# Every folder that may hold notes is listed here by name.
-# A new subject folder needs an entry here, and a README.md, in the change that adds it;
-# docs/research/README.md, "Placement", says when to add one.
+# The kind folder decides the contract, and subfolders at any depth inherit it, so a new subfolder needs no entry here.
+# Topic studies and emulator studies sit in a subfolder, never in the kind folder itself.
 research_notes_contract() {
   case "$1" in
-    docs/research/topics/policy | \
-      docs/research/topics/systems/overview | \
-      docs/research/topics/systems/nintendo | \
-      docs/research/topics/systems/sony | \
-      docs/research/topics/systems/sega | \
-      docs/research/topics/systems/microsoft | \
-      docs/research/topics/systems/other | \
-      docs/research/topics/techniques | \
-      docs/research/topics/hosts | \
-      docs/research/topics/rust-stack | \
-      docs/research/topics/synthesis)
-      echo topic-study
-      ;;
-    docs/research/emulators/nintendo | \
-      docs/research/emulators/sony | \
-      docs/research/emulators/sega | \
-      docs/research/emulators/multi-system)
-      echo emulator-study
-      ;;
-    docs/research/spikes) echo spike-report ;;
+    docs/research/topics/?*) echo topic-study ;;
+    docs/research/emulators/?*) echo emulator-study ;;
+    docs/research/spikes | docs/research/spikes/?*) echo spike-report ;;
     *) echo none ;;
   esac
 }
@@ -135,9 +117,8 @@ check() {
     exempt) return 0 ;;
     none)
       fail "$file" "no structure contract covers this path. Valid locations: \
-docs/research/topics/<subject>/, docs/research/emulators/<group>/, and docs/research/spikes/, \
-each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md; \
-research_notes_contract in this script lists the folders), \
+a subfolder of docs/research/topics/ or docs/research/emulators/, or docs/research/spikes/, \
+each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md), \
 docs/requirements/REQ-NNNN-<slug>.md, \
 docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, and a README.md in any folder. \
 A new document type needs a contract in $schemas/ and an entry in this script."
@@ -179,6 +160,15 @@ A new document type needs a contract in $schemas/ and an entry in this script."
   fi
 
   [ "$(basename "$file")" = _template.md ] && return 0
+
+  # A folder of research notes has a guide, so a new subfolder arrives with its README.md.
+  case "$contract" in
+    emulator-study | topic-study | spike-report)
+      if [ ! -f "$(dirname "$file")/README.md" ]; then
+        fail "$file" "the folder $(dirname "$file") has no README.md; a folder of research notes needs a guide"
+      fi
+      ;;
+  esac
 
   # The id in the frontmatter must equal the id at the start of the filename.
   case "$contract" in
