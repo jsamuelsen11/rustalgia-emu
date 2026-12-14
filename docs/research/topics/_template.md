@@ -14,8 +14,9 @@ The examples below are illustrative and are not findings.
 
 To use this template:
 
-1. Copy this file to `docs/research/topics/R<phase>-<nn>-<slug>.md`, using the item's ID from the research roadmap,
-   such as `R2-07-sync.md`.
+1. Copy this file to `docs/research/topics/<subject>/R<phase>-<nn>-<slug>.md`,
+   using the item's ID from the research roadmap, such as `techniques/R2-07-sync.md`.
+   The research guide, `docs/research/README.md`, says under "Placement" how to choose the subject folder.
 2. Fill in the frontmatter.
    No other fields are allowed, and `roadmap_item` must match the filename.
 3. Replace the guidance in every section with your content.

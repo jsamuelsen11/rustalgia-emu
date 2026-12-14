@@ -11,18 +11,18 @@ date: 2026-11-21
 The README says Rustalgia is licensed under "the GNU General Public License v3.0" and does not say which versions apply.
 GPL-3.0 section 14 gives a recipient any version only when the program names none,
 so the bare statement reads closest to "version 3 only", and no text settles it
-([R0-03, "Rustalgia's licence as it stands"](../research/topics/R0-03-licence-strategy.md#rustalgias-licence-as-it-stands)).
+([R0-03, "Rustalgia's licence as it stands"](../research/topics/policy/R0-03-licence-strategy.md#rustalgias-licence-as-it-stands)).
 The choice must be made while the owner is the only human holder: after outside contributions arrive,
 changing it needs every contributor's consent.
 
 Constraints:
 
 - The licence stays GPL-3.0; R0-03 found no reason to leave copyleft
-  ([R0-03, "Options and trade-offs"](../research/topics/R0-03-licence-strategy.md#options-and-trade-offs)).
+  ([R0-03, "Options and trade-offs"](../research/topics/policy/R0-03-licence-strategy.md#options-and-trade-offs)).
 - The statement must be readable by tools, in SPDX form
-  ([R0-03, "Recommendation"](../research/topics/R0-03-licence-strategy.md#recommendation)).
+  ([R0-03, "Recommendation"](../research/topics/policy/R0-03-licence-strategy.md#recommendation)).
 - Material under CC BY-SA 4.0, such as the libretro database, may be used
-  ([R0-05](../research/topics/R0-05-source-map.md)).
+  ([R0-05](../research/topics/policy/R0-05-source-map.md)).
 
 Already decided and not reopened: GPL-3.0 as the licence family,
 and the reading rules of [ADR 0001](0001-restrict-reading-by-licence-tier.md).
@@ -35,7 +35,7 @@ and the reading rules of [ADR 0001](0001-restrict-reading-by-licence-tier.md).
 - **For:** the terms never change; CC BY-SA 4.0 material can be merged into the code.
 - **Against:** any later move needs every holder, and a future version's added permissions never reach users.
 - **Evidence:** none of the five emulators read uses it
-  ([R0-03, "Which versions"](../research/topics/R0-03-licence-strategy.md#which-versions-only-or-later-or-a-proxy)).
+  ([R0-03, "Which versions"](../research/topics/policy/R0-03-licence-strategy.md#which-versions-only-or-later-or-a-proxy)).
 
 ### GPL-3.0-or-later
 

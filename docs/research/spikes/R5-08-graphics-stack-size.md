@@ -232,12 +232,12 @@ In `phone`, the builds took 3.1 s for the baseline, 58.5 s for wgpu, and 12.5 s 
 - Does the size ranking hold for a renderer with Rustalgia's real post-processing?
   Measuring the first real renderer against this baseline answers it.
 
-[r304]: ../topics/R3-04-android-platform.md
-[r403]: ../topics/R4-03-rust-with-kotlin.md
-[r405]: ../topics/R4-05-graphics-libraries.md
-[r409]: ../topics/R4-09-performance.md
-[r412]: ../topics/R4-12-workspace-and-releases.md
-[r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
+[r304]: ../topics/hosts/R3-04-android-platform.md
+[r403]: ../topics/rust-stack/R4-03-rust-with-kotlin.md
+[r405]: ../topics/rust-stack/R4-05-graphics-libraries.md
+[r409]: ../topics/rust-stack/R4-09-performance.md
+[r412]: ../topics/rust-stack/R4-12-workspace-and-releases.md
+[r413]: ../topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [wgpu-src]: https://docs.rs/crate/wgpu/31.0.1/source/
 [ash-src]: https://docs.rs/crate/ash/0.38.0/source/
 [glow-src]: https://docs.rs/crate/glow/0.18.0/source/

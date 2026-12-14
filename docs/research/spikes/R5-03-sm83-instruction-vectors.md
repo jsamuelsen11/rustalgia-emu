@@ -277,12 +277,12 @@ What each processor's pins show on a cycle with no read or write of its own, and
 - How many cycles does interrupt dispatch take, and in what order are its bus accesses?
   No vector covers it; [`R5-05`][s505]'s test ROMs exercise it.
 
-[r202]: ../topics/R2-02-memory.md
-[r203]: ../topics/R2-03-timing-and-scheduling.md
-[r401]: ../topics/R4-01-rust-core-architecture.md
-[r410]: ../topics/R4-10-testing.md
-[r411]: ../topics/R4-11-devices-and-ci.md
-[r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
+[r202]: ../topics/techniques/R2-02-memory.md
+[r203]: ../topics/techniques/R2-03-timing-and-scheduling.md
+[r401]: ../topics/rust-stack/R4-01-rust-core-architecture.md
+[r410]: ../topics/rust-stack/R4-10-testing.md
+[r411]: ../topics/rust-stack/R4-11-devices-and-ci.md
+[r413]: ../topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [ph6]: ../../roadmap/research.md#phase-6-synthesis
 [reg]: ../../../.claude/hooks/source-register.txt

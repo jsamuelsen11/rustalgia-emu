@@ -10,11 +10,11 @@ date: 2026-11-21
 
 The contribution guide says a contribution is licensed under GPL-3.0,
 with no version scope and no record of who had the right to submit it
-([R0-03, "Rustalgia's licence as it stands"](../research/topics/R0-03-licence-strategy.md#rustalgias-licence-as-it-stands)).
+([R0-03, "Rustalgia's licence as it stands"](../research/topics/policy/R0-03-licence-strategy.md#rustalgias-licence-as-it-stands)).
 The terms must be settled before the first outside contribution, because changing them later reaches only new work.
 Agents write most of the repository, and
 whether their output is protected at all is unsettled
-([R0-06](../research/topics/R0-06-provenance-controls.md#authorship-and-ownership-of-agent-written-code-and-text)).
+([R0-06](../research/topics/policy/R0-06-provenance-controls.md#authorship-and-ownership-of-agent-written-code-and-text)).
 
 Constraints:
 
@@ -31,7 +31,7 @@ Constraints:
 - **What:** a line in the contribution guide; contributors give the licence the project gives.
 - **For:** the lightest for contributors; what Dolphin and mGBA use.
 - **Against:** no record that each contributor had the right to submit.
-- **Evidence:** [R0-03, "Contributor terms"](../research/topics/R0-03-licence-strategy.md#contributor-terms).
+- **Evidence:** [R0-03, "Contributor terms"](../research/topics/policy/R0-03-licence-strategy.md#contributor-terms).
 
 ### Inbound equals outbound, with the DCO
 
@@ -39,7 +39,7 @@ Constraints:
   certifying the [Developer Certificate of Origin](https://developercertificate.org/).
 - **For:** a record for enforcement; the kernel and GCC use it, and require a person, not an agent, to sign.
 - **Against:** one more trailer, and it does not settle whether a person can certify agent output.
-- **Evidence:** same section, and [R0-06](../research/topics/R0-06-provenance-controls.md).
+- **Evidence:** same section, and [R0-06](../research/topics/policy/R0-06-provenance-controls.md).
 
 ### A contributor licence agreement
 

@@ -17,16 +17,16 @@ The phase 1 surveys, which open many more repositories and wikis, should start u
 Constraints:
 
 - The open test names a list of licences, and five licences met since are on neither side of it
-  ([R0-03, "Licences the open tier does not name"](../research/topics/R0-03-licence-strategy.md#licences-the-open-tier-does-not-name)).
+  ([R0-03, "Licences the open tier does not name"](../research/topics/policy/R0-03-licence-strategy.md#licences-the-open-tier-does-not-name)).
 - R0-05 found seven rules that the register applies but the ADR does not state
-  ([R0-05, option 9](../research/topics/R0-05-source-map.md#9-rules-adr-0001-does-not-yet-state)).
+  ([R0-05, option 9](../research/topics/policy/R0-05-source-map.md#9-rules-adr-0001-does-not-yet-state)).
 - R0-04 recommends that pseudo-code counts as code and that the glossary's definitions of BIOS, boot ROM,
   and system software become the ADR's terms
-  ([R0-04, "Recommendation"](../research/topics/R0-04-glossary-and-conventions.md#recommendation)).
+  ([R0-04, "Recommendation"](../research/topics/policy/R0-04-glossary-and-conventions.md#recommendation)).
 - R0-06 settled that a comparison by a machine alone counts as reading
-  ([R0-06, "Recommendation"](../research/topics/R0-06-provenance-controls.md#recommendation)).
+  ([R0-06, "Recommendation"](../research/topics/policy/R0-06-provenance-controls.md#recommendation)).
 - R0-02 recommends rules for patents and for takedown history
-  ([R0-02, "Recommendation"](../research/topics/R0-02-legal-baseline.md#recommendation)).
+  ([R0-02, "Recommendation"](../research/topics/policy/R0-02-legal-baseline.md#recommendation)).
 - Rustalgia is licensed under GPL-3.0-or-later ([ADR 0002](0002-license-under-gpl-3-0-or-later.md)).
 
 Already decided and not reopened: the four tiers, the reader session, and the evaluation steps of ADR 0001;

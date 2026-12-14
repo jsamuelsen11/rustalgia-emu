@@ -85,8 +85,8 @@ Revisit this decision if a second processor or a second host architecture revers
 - Risk: the result came from one small processor, one synthetic workload, and one laptop.
   Sign: the first real core's bus benchmark shows a page table ahead.
 
-[r203]: ../research/topics/R2-03-timing-and-scheduling.md
-[r401]: ../research/topics/R4-01-rust-core-architecture.md
-[r408]: ../research/topics/R4-08-recompilation-in-rust.md
-[r413]: ../research/topics/R4-13-supply-chain-msrv-unsafe.md
+[r203]: ../research/topics/techniques/R2-03-timing-and-scheduling.md
+[r401]: ../research/topics/rust-stack/R4-01-rust-core-architecture.md
+[r408]: ../research/topics/rust-stack/R4-08-recompilation-in-rust.md
+[r413]: ../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [s504]: ../research/spikes/R5-04-bus-designs.md

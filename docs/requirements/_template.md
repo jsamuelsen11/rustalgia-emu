@@ -80,7 +80,7 @@ A second is allowed only to define a term.
 
 > A phone can suspend an app at any moment, and the player expects to resume where they stopped.
 > Rewind and replaying recorded input for tests both depend on the same ability.
-> Source: `docs/research/topics/R2-08-save-states.md`.
+> Source: `docs/research/topics/techniques/R2-08-save-states.md`.
 
 ## Acceptance criteria
 

@@ -271,11 +271,11 @@ What each boundary did with a failure, one process each:
 
 [jni-docs]: https://docs.rs/jni/0.22.4/jni/
 [unijni-readme]: https://crates.io/crates/uniffi-bindgen-kotlin-jni/0.33.0
-[r210]: ../topics/R2-10-core-and-frontend.md
-[r402]: ../topics/R4-02-rust-with-swift.md
-[r403]: ../topics/R4-03-rust-with-kotlin.md
-[r411]: ../topics/R4-11-devices-and-ci.md
-[r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
+[r210]: ../topics/techniques/R2-10-core-and-frontend.md
+[r402]: ../topics/rust-stack/R4-02-rust-with-swift.md
+[r403]: ../topics/rust-stack/R4-03-rust-with-kotlin.md
+[r411]: ../topics/rust-stack/R4-11-devices-and-ci.md
+[r413]: ../topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [s503]: R5-03-sm83-instruction-vectors.md
 [s504]: R5-04-bus-designs.md
 [s508]: R5-08-graphics-stack-size.md

@@ -314,10 +314,10 @@ which needs a feature it does not enable.
 - What do the cue-sheet parser and the patch appliers yield under the same hour?
   A run of each, once Rustalgia has them, answers it.
 
-[r211]: ../topics/R2-11-media-formats.md
-[r404]: ../topics/R4-04-rust-with-c-and-cpp.md
-[r410]: ../topics/R4-10-testing.md
-[r413]: ../topics/R4-13-supply-chain-msrv-unsafe.md
+[r211]: ../topics/techniques/R2-11-media-formats.md
+[r404]: ../topics/rust-stack/R4-04-rust-with-c-and-cpp.md
+[r410]: ../topics/rust-stack/R4-10-testing.md
+[r413]: ../topics/rust-stack/R4-13-supply-chain-msrv-unsafe.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
 [chd-src]: https://docs.rs/crate/chd/0.4.0/source/
 [chd-issues]: https://github.com/SnowflakePowered/chd-rs/issues?q=is%3Aissue

@@ -48,7 +48,7 @@ body:
         Name files that are likely involved; the agent treats the list as an expectation to check, not a limit.
       placeholder: |
         - Roadmap: R0-02 in `docs/roadmap/research.md`
-        - Read first: `docs/research/topics/R0-01-clean-room-policy.md`
+        - Read first: `docs/research/topics/policy/R0-01-clean-room-policy.md`
         - Follow the pattern of: `docs/research/topics/_template.md`
   - type: textarea
     id: ask-first

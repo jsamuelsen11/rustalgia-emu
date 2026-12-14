@@ -5,15 +5,18 @@
 Research notes record what the project has learned, how each claim was checked,
 and what the evidence recommends where a choice remains.
 This guide holds the conventions that every research note follows, whatever its type.
-[R0-04](topics/R0-04-glossary-and-conventions.md) sets out the options behind them; nothing here is legal advice.
+[R0-04](topics/policy/R0-04-glossary-and-conventions.md) sets out the options behind them; nothing here is legal advice.
 
 ## Layout
 
 | Folder | Holds | Guide |
 |---|---|---|
-| `emulators/` | Studies of existing emulators | [emulators/README.md](emulators/README.md) |
-| `topics/` | Studies of hardware, techniques, platforms, and policy | [topics/README.md](topics/README.md) |
+| `topics/` | Studies of policy, systems, techniques, hosts, and the Rust stack, by subject | [topics/README.md](topics/README.md) |
+| `emulators/` | Studies of existing emulators, by maker | [emulators/README.md](emulators/README.md) |
 | `spikes/` | Reports on throwaway experiments | [spikes/README.md](spikes/README.md) |
+
+Notes are grouped by what they cover, not by phase or by the order they were written.
+["Placement"](#placement) says how to choose a note's folder.
 
 Each note is one item of the [research roadmap](../roadmap/research.md).
 Terms of art are defined in the [glossary](../glossary/terms.md).
@@ -25,6 +28,47 @@ These conventions apply to every note.
 the other sections bind notes whose first pull request opened after R0-04,
 and the owner decides whether an earlier note is corrected in place.
 The limits in words and bytes are project rules that a reviewer can check; no source read supplies them.
+
+### Placement
+
+A note's folder is chosen in two steps, and the phase of its roadmap item plays no part.
+
+1. The kind of note fixes the top folder.
+   The roadmap says whether an item asks for a topic study, an emulator study, or a spike report: `topics/`,
+   `emulators/`, or `spikes/`.
+2. What the note covers fixes the folder inside it.
+   - A topic study goes in the subject folder for the question it answers;
+     the [topic study guide](topics/README.md#layout) lists the subjects.
+   - An emulator study goes in the folder of the maker whose systems the emulator covers.
+     An emulator of more than one maker's systems, or a frontend, goes in `emulators/multi-system/`.
+   - A spike report goes in `spikes/`.
+
+These rules settle the cases that the two steps leave open:
+
+- A note that spans two subjects has one home: the subject of the question it answers, not of its examples.
+  The guide of the other subject gets a "See also" line that links to it.
+  For example, recompilation in Rust is filed under `topics/rust-stack/`,
+  and the guide in `topics/techniques/` points to it.
+- A note that draws conclusions across subjects goes in `topics/synthesis/`.
+  The phase 6 notes, R6-01 to R6-05, go there.
+- A note that fits no folder goes in the closest one.
+  A new subject folder is added only when three or more notes share a subject that no folder covers.
+  A maker folder, under `topics/systems/` or `emulators/`, may hold fewer.
+- A new folder brings a `README.md` in the same change, and its parent's guide gains a row for it.
+  The contract check needs no change: a subfolder takes the contract of its kind folder,
+  and the check fails a note whose folder has no guide.
+- A folder holds either notes or subfolders, not both.
+  A kind folder also holds its guide and its template.
+- A folder is meant to hold at most 20 notes.
+  A subject gets subfolders when it would pass that, or when it has clear groups, as `topics/systems/` has makers.
+  When `spikes/` is split, it takes the subject names of `topics/`.
+- The limit of 20 never stops work.
+  A note that takes a folder past 20 is filed there all the same,
+  and its author opens a task issue that proposes how to split the folder.
+  No session moves existing notes, restructures folders, or holds back a note because of the limit;
+  a restructure is its own pull request, started by the owner.
+- A move changes only the folder.
+  Roadmap IDs and file names stay as they are.
 
 ### Sources
 

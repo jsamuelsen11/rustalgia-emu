@@ -17,8 +17,9 @@ To use this template:
 
 1. Read the clean-room policy first.
    It decides which sources you may open.
-2. Copy this file to `docs/research/emulators/R<phase>-<nn>-<slug>.md`, using the item's ID from the research roadmap,
-   such as `R1-32-mgba.md`.
+2. Copy this file to `docs/research/emulators/<maker>/R<phase>-<nn>-<slug>.md`,
+   using the item's ID from the research roadmap, such as `nintendo/R1-32-mgba.md`.
+   The research guide, `docs/research/README.md`, says under "Placement" how to choose the folder.
 3. Fill in the frontmatter.
    No other fields are allowed, and `roadmap_item` must match the filename.
 4. Replace the guidance in every section with your content.

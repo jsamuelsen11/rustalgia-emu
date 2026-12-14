@@ -316,10 +316,10 @@ the C header, the module map, nor the Kotlin carries a licence notice.
   A second pacing mode in the spike, a CADisplayLink calling into the core each frame,
   measured on the iPhone against the timer for frame-time spread, answers it.
 
-[r402]: ../topics/R4-02-rust-with-swift.md
-[r403]: ../topics/R4-03-rust-with-kotlin.md
-[r411]: ../topics/R4-11-devices-and-ci.md
-[r412]: ../topics/R4-12-workspace-and-releases.md
+[r402]: ../topics/rust-stack/R4-02-rust-with-swift.md
+[r403]: ../topics/rust-stack/R4-03-rust-with-kotlin.md
+[r411]: ../topics/rust-stack/R4-11-devices-and-ci.md
+[r412]: ../topics/rust-stack/R4-12-workspace-and-releases.md
 [s502]: R5-02-binding-costs.md
 [s503]: R5-03-sm83-instruction-vectors.md
 [ph5]: ../../roadmap/research.md#phase-5-hands-on-spikes
