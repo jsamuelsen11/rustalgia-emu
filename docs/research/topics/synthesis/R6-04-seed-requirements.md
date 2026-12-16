@@ -1,7 +1,7 @@
 ---
 title: Seed requirements
 roadmap_item: R6-04
-status: draft
+status: provisional
 date: 2026-12-15
 ---
 
@@ -28,6 +28,10 @@ The 11 prohibitions are requirements with checks, not remarks, so a contributor 
 And 19 seeds, with the phone half of five more, have a check that needs a machine the project lacks:
 the reference board, a phone, a Mac for the iPhone build, a 1 GB television, a second host, or a latency rig.
 [`R6-05`][r605] carries them.
+
+The owner approved the note as provisional on 2026-12-15:
+it is confirmed once [`R6-01`][r601-rec]'s waves are confirmed by the module map and core boundary,
+and once the reference board, the phones, the latency rig, and a 1 GB television device have run the seeds' checks.
 
 ## Scope
 
