@@ -15,6 +15,7 @@ The phase 6 notes of the [research roadmap](../../../roadmap/research.md#phase-6
 | [R1-92](R1-92-feature-baseline.md) | What users of the popular emulators expect, as a feature baseline |
 | [R6-01](R6-01-system-scope.md) | What each system needs, its risks, and the order to take the systems up |
 | [R6-02](R6-02-quality-targets.md) | What targets accuracy, speed, latency, memory, size, battery, and startup should meet |
+| [R6-03](R6-03-early-decisions.md) | Which decisions the constraints force before the first core, as candidate ADRs |
 
 ## Conventions
 
