@@ -326,8 +326,12 @@ Each depends on every item in phases 1 to 5.
 - [x] **R6-01** System scope: what each system needs, its risks, and a proposed order.
       Provisional, by the owner on 2026-12-13: its order is a target,
       confirmed after R6-04 and the first architecture decisions.
-- [ ] **R6-02** Quality targets: accuracy, latency, memory, binary size, battery, and startup time.
-- [ ] **R6-03** The decisions that constraints force early, each written up as a candidate ADR.
+- [x] **R6-02** Quality targets: accuracy, latency, memory, binary size, battery, and startup time.
+      Provisional, by the owner on 2026-12-15: its wall-clock floors wait on the Arm reference board, the phones,
+      and the latency rig.
+- [x] **R6-03** The decisions that constraints force early, each written up as a candidate ADR.
+      Provisional, by the owner on 2026-12-15:
+      its host-layering candidate waits on the SwiftUI shell running on an iPhone, in R5-01's deferred device runs.
 - [ ] **R6-04** Seed requirements, drawn from the feature baseline and the quality targets.
 - [ ] **R6-05** Exit review: what we still do not know, and whether requirements can start.
 

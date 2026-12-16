@@ -1,8 +1,8 @@
 ---
 title: Early decisions
 roadmap_item: R6-03
-status: draft
-date: 2026-12-14
+status: provisional
+date: 2026-12-15
 ---
 
 # Early decisions
@@ -31,6 +31,9 @@ And the owner's four settled points (abort on panic after a recovery save, Miri 
 a time budget per test ROM, and cargo-deny with the first manifest) sit in the engineering rules.
 The owner settled six further points in review on 2026-12-14, listed under [Recommendation](#recommendation),
 including three of the five conflicts.
+
+The owner approved the note as provisional on 2026-12-15: it is confirmed once the SwiftUI shell runs on an iPhone,
+in [`R5-01`][ph5]'s deferred device runs, which settles candidate 6.
 
 ## Scope
 
