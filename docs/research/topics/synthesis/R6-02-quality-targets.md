@@ -1,8 +1,8 @@
 ---
 title: Quality targets
 roadmap_item: R6-02
-status: draft
-date: 2026-12-14
+status: provisional
+date: 2026-12-15
 ---
 
 # Quality targets
@@ -27,6 +27,10 @@ Memory splits the waves: the guest's memory excludes no system from the web, but
 and the PSP leaves little room there for the frontend (calculated).
 And the Game Boy pilot already meets its speed and memory floors on a laptop by a wide margin,
 so wave 1 tests the method, not the limits.
+
+The owner approved the note as provisional on 2026-12-15:
+its wall-clock floors are confirmed once the Arm reference board, the low, mid, and high phones,
+and the latency rig have measured them ([`R6-05`][ph6] carries what stays unmeasured).
 
 ## Scope
 
