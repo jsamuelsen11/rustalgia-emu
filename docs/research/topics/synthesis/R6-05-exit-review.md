@@ -1,7 +1,7 @@
 ---
 title: Exit review
 roadmap_item: R6-05
-status: draft
+status: approved
 date: 2026-12-15
 ---
 

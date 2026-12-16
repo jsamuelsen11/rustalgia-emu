@@ -1,7 +1,7 @@
 ---
 title: Research roadmap
-status: approved
-date: 2026-11-17
+status: completed
+date: 2026-12-15
 ---
 
 # Research roadmap
@@ -332,8 +332,13 @@ Each depends on every item in phases 1 to 5.
 - [x] **R6-03** The decisions that constraints force early, each written up as a candidate ADR.
       Provisional, by the owner on 2026-12-15:
       its host-layering candidate waits on the SwiftUI shell running on an iPhone, in R5-01's deferred device runs.
-- [ ] **R6-04** Seed requirements, drawn from the feature baseline and the quality targets.
-- [ ] **R6-05** Exit review: what we still do not know, and whether requirements can start.
+- [x] **R6-04** Seed requirements, drawn from the feature baseline and the quality targets.
+      Provisional, by the owner on 2026-12-15: its waves wait on R6-01's order being confirmed,
+      and its hardware checks on the reference board, the phones, the latency rig, and a television device.
+- [x] **R6-05** Exit review: what we still do not know, and whether requirements can start.
+      Approved by the owner on 2026-12-15.
+      The roadmap is completed with it: the deferred items R5-06, R5-10, and R5-12, and the deferred device runs,
+      return at the milestones R6-05 names.
 
 ## Out of scope
 
