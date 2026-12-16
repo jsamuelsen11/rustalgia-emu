@@ -15,19 +15,19 @@ It draws them from [`R1-92`][r192-imp]'s staged feature baseline, [`R6-02`][r602
 the rules of [`R6-03`][r603-rec]'s nine candidate ADRs, and the interface, accessibility,
 and privacy targets of [`R3-11`][r311-rec] and [`R4-07`][r407-imp].
 
-The answer is 104 seed requirements in five areas: features, quality, architecture rules, interface and accessibility,
+The answer is 106 seed requirements in five areas: features, quality, architecture rules, interface and accessibility,
 and privacy and legal limits.
 Each high-level requirement, what a user or the project needs, is listed with the low-level ones that serve it.
 Each names its source, a pass-or-fail check, its priority, its wave, and the milestone that first checks it.
 The owner set the rules for priority, later features, prohibitions, and waves on 2026-12-15.
 
 Three points matter most.
-Wave 1, the Game Boy pilot, needs 83 of the 104, because the architecture rules, the interface targets,
+Wave 1, the Game Boy pilot, needs 85 of the 106, because the architecture rules, the interface targets,
 and the legal limits bind from the first core or the first playable build, whatever the system.
 The 11 prohibitions are requirements with checks, not remarks, so a contributor meets them as tests.
-And 18 seeds, with the phone half of five more, have a check that needs a machine the project lacks:
+And 19 seeds, with the phone half of five more, have a check that needs a machine the project lacks:
 the reference board, a phone, a Mac for the iPhone build, a 1 GB television, a second host, or a latency rig.
-[`R6-05`][ph6] carries them.
+[`R6-05`][r605] carries them.
 
 ## Scope
 
@@ -38,7 +38,7 @@ the reference board, a phone, a Mac for the iPhone build, a 1 GB television, a s
   [`R2-07`][r207-imp], [`R2-08`][r208-rec], [`R2-10`][r210-imp], [`R2-12`][r212-rec], [`R2-13`][r213-imp],
   [`R2-15`][r215-imp], [`R4-13`][r413-imp], and [`R0-02`][r002-rec].
 - Left to other items: the `REQ-NNNN` files themselves, which follow
-  once the owner accepts this list; the ADR files ([`R6-03`][r603-rec]); and what stays unknown ([`R6-05`][ph6]).
+  once the owner accepts this list; the ADR files ([`R6-03`][r603-rec]); and what stays unknown ([`R6-05`][r605]).
 - Method: a synthesis of the repository's notes on `main` at commit `408565e`, read by the writer on 2026-12-15.
   No outside source was opened, no repository was read, and nothing was built or run.
   The notes are the original texts here, so a claim that restates one has no marker,
@@ -81,6 +81,8 @@ the reference board, a phone, a Mac for the iPhone build, a 1 GB television, a s
   - **Host:** the first build for a 1 GB television or the web, which R6-02's memory floors gate ([`R6-02`][r602-rec]).
   - **Release:** the first public release, by which R6-03 puts distribution, packaging, and version numbering,
     and at which the wall-clock floors are checked on dedicated hardware ([`R6-03`][r603-imp]; [`R6-02`][r602-imp]).
+- One seed, I-11, waits on an event instead: the first right-to-left translation Rustalgia ships,
+  the trigger [`R4-07`][r407-rec] sets for the overlay's text library.
 - No note fixes the order of the phone, host, and playable milestones
   (searched: R6-01, R6-02, and R6-03 for "first phone build", "first playable build", and "television build"),
   though R6-02 expects the first playable build to be measured against the television limit ([`R6-02`][r602-open]).
@@ -328,7 +330,8 @@ The floors and goals are [`R6-02`][r602-rec]'s, adopted by the owner on 2026-12-
 - **Q-12** (high, must; wave 1, host).
   Rustalgia must keep to 280 MB of total memory on a 1 GB television, with the core's share within 160 MB.
   Aim: 200 MB of anonymous and graphics memory.
-  Check: Android TV's memory tools during a session.
+  Check: Android TV's memory tools during a session, first on Android's television emulator set to 1 GB,
+  then on a real 1 GB device before a television build ships, as the owner decided on 2026-12-15.
   Source: [`R6-02`][r602-rec]; [`R6-02`][r602-mem].
   - **Q-13** (low, must; wave 4, host).
     A 1 GB television build must not carry the 3DS, and must carry the PSP only if the measured frontend fits.
@@ -358,6 +361,14 @@ The floors and goals are [`R6-02`][r602-rec]'s, adopted by the owner on 2026-12-
   Aim: no stall once shaders are cached.
   Check: a frame-time record.
   Source: [`R6-02`][r602-rec]; the first 3D system arrives in wave 3.
+- **Q-19** (high, must; wave 1, release).
+  A Rustalgia APK installed from outside Google Play must install on a Play-certified phone without a Play Protect
+  block.
+  Check: before each Android release, the signed release APK is installed by direct download on a Play-certified phone,
+  and Play Protect neither blocks nor removes it.
+  Source: [`R3-06`][r306-rec], which ships direct downloads and F-Droid at the first release, and [`R3-06`][r306-open];
+  the owner's call of 2026-12-15, on [`R6-05`][r605]'s finding.
+  `must`, because a blocked install ends a route R3-06 ships first (inference).
 
 #### Architecture rules
 
@@ -549,27 +560,32 @@ with each check taken from [R3-11's tests][r311-test] or [R4-07's checks][r407-r
   Check: a lengthened pseudolocale shows no clipped and no missing string, with the drawn layer's method open,
   as for I-03.
   Source: [`R3-11`][r311-rec]; [`R4-07`][r407-imp].
-- **I-10** (high, must; wave 1, playable).
-  Rustalgia must lay its interface out right to left for right-to-left languages.
-  Check: a right-to-left pseudolocale shows a mirrored layout with no clipped string.
-  Source: [`R3-11`][r311-rec]; [`R4-07`][r407-rec].
-- **I-11** (high, should; wave 1, playable).
+- **I-10** (high, must; wave 1, phone).
+  Rustalgia's native phone shells must lay their interface out right to left for right-to-left languages.
+  Check: a right-to-left pseudolocale in CI shows each phone shell's layout mirrored, with no clipped string.
+  Source: [`R3-11`][r311-rec]; the owner's split of 2026-12-15, on [`R6-05`][r605]'s finding.
+- **I-11** (high, must; wave 1, first right-to-left translation).
+  Rustalgia's drawn layer, the desktop shell and the in-game overlay,
+  must lay its interface out right to left from the first right-to-left translation it ships.
+  Check: the same pseudolocale shows the drawn layer mirrored, with no clipped string, before that translation ships.
+  Source: [`R3-11`][r311-rec]; [`R4-07`][r407-rec], whose trigger for moving the overlay to Parley this follows.
+- **I-12** (high, should; wave 1, playable).
   Rustalgia should offer turbo on any emulated button.
   Check: with turbo on, a held host button gives presses at the set rate in emulated frames.
   Source: [`R3-11`][r311-rec]; [`R2-13`][r213-imp].
-- **I-12** (high, should; wave 1, playable).
+- **I-13** (high, should; wave 1, playable).
   Rustalgia should let a press toggle a hold of an emulated button.
   Check: one press holds the button in a test program until the next press.
   Source: [`R3-11`][r311-rec].
-- **I-13** (high, should; wave 1, playable).
+- **I-14** (high, should; wave 1, playable).
   Rustalgia should run games below full speed.
   Check: at half speed, the emulated results equal a run at full speed.
   Source: [`R3-11`][r311-rec], speed from slow motion up.
-- **I-14** (high, should; wave 1, playable).
+- **I-15** (high, should; wave 1, playable).
   Rustalgia should let a chord of buttons act as one input after a set hold delay.
   Check: a chord held past the delay gives the mapped input once; released earlier, it gives none.
   Source: [`R3-11`][r311-rec].
-- **I-15** (high, could; no wave yet).
+- **I-16** (high, could; no wave yet).
   Rustalgia could filter its output for colour vision.
   Check: the filter changes only the output picture.
   Source: [`R3-11`][r311-rec], later, on request.
@@ -670,6 +686,14 @@ The owner reviewed the shape on 2026-12-15, one decision at a time, and decided:
   each with a check.
 - **Waves:** every seed has a wave; host and product seeds are wave 1, and a milestone names what first checks each.
 
+On [`R6-05`][r605]'s findings, the owner also decided on 2026-12-15:
+
+- **Right-to-left layout:** split by surface: the phone shells from the first phone build (I-10),
+  and the drawn layer from the first right-to-left translation, R4-07's trigger (I-11).
+- **Play Protect:** a seed of its own, checked before each Android release (Q-19).
+- **Television memory:** Q-12 and Q-13 are measured first on Android's television emulator at 1 GB,
+  then on a real device before a television build ships.
+
 The calls this note made within those rules, for the owner to confirm in the pull request:
 
 - Cheats (F-05, 11 of 12) are read as "nearly all", so `must`; per-game settings (F-06, 9 of 12) are `should`.
@@ -677,9 +701,10 @@ The calls this note made within those rules, for the owner to confirm in the pul
   and a start with no firmware (F-12) is `must` because the project obtains no firmware.
 - Determinism across hosts (A-01) is checked on one host until R5-06's replay runs.
 - P-12 follows R2-12's and R6-01's Recommendations over R2-12's findings table on the export Master System.
-- Turbo, toggles, slow motion, and chords (I-11 to I-14) are `should`, and the Dreamcast BIOS (P-13) is `should`.
+- Turbo, toggles, slow motion, and chords (I-12 to I-15) are `should`, and the Dreamcast BIOS (P-13) is `should`.
 - The interface and accessibility targets are `must`, as targets R6-02 hands on beside its floors.
 - The overlay's cost (I-08) is placed on the reference board, which R4-07 does not name.
+- Q-19 is `must`, as a route R3-06 ships first.
 - R4-07's upgrade target is left out, because it presumes a toolkit that design chooses.
 
 The count by area and priority:
@@ -687,11 +712,11 @@ The count by area and priority:
 | Area | must | should | could | All | Wave 1 |
 |---|---|---|---|---|---|
 | Features | 6 | 6 | 10 | 22 | 12 |
-| Quality | 18 | 0 | 0 | 18 | 13 |
+| Quality | 19 | 0 | 0 | 19 | 14 |
 | Architecture rules | 32 | 0 | 0 | 32 | 31 |
-| Interface and accessibility | 10 | 4 | 1 | 15 | 14 |
+| Interface and accessibility | 11 | 4 | 1 | 16 | 15 |
 | Privacy and legal limits | 15 | 2 | 0 | 17 | 13 |
-| All | 81 | 12 | 11 | 104 | 83 |
+| All | 83 | 12 | 11 | 106 | 85 |
 
 ## Implications for Rustalgia
 
@@ -711,7 +736,7 @@ The count by area and priority:
   and the phone and overlay seeds of the interface
   (I-02, I-05, I-08)
   need a machine the project lacks, as do the phone halves of I-01, I-03, I-04, I-06, and P-03;
-  [`R6-05`][ph6] lists them with the work that checks each.
+  [`R6-05`][r605] lists them with the work that checks each.
 
 ## Open questions
 
@@ -719,7 +744,7 @@ The count by area and priority:
   A measurement of the first core's snapshot answers the second, and with it the first;
   the pilot's playable build is the first chance.
 - Does the overlay meet its cost on a phone?
-  The deferred device runs of [`R5-09`][ph5] answer it; [`R6-05`][ph6] carries it.
+  The deferred device runs of [`R5-09`][ph5] answer it; [`R6-05`][r605] carries it.
 
 ## Sources
 
@@ -732,15 +757,18 @@ Every source is a note, ADR, template, or contract of this repository, read on 2
   [Early decisions][r603] (`R6-03`).
 - Techniques: [Sync and latency][r207] (`R2-07`), [Save states][r208] (`R2-08`), [Core and frontend][r210] (`R2-10`),
   [Firmware][r212] (`R2-12`), [Input and peripherals][r213] (`R2-13`), [Verifying accuracy][r215] (`R2-15`).
-- Hosts: [iOS execution][r301] (`R3-01`), [Cross-platform layers][r309] (`R3-09`),
-  [Accessibility, localisation, and privacy][r311] (`R3-11`).
+- Hosts: [iOS execution][r301] (`R3-01`), [Android distribution][r306] (`R3-06`), [Cross-platform layers][r309]
+  (`R3-09`), [Accessibility, localisation, and privacy][r311] (`R3-11`).
 - Rust stack: [User interface toolkits][r407] (`R4-07`), [Supply chain, MSRV, and unsafe code][r413] (`R4-13`).
 - Spikes: [Headless test ROM runner][s505] (`R5-05`).
 
 [roadmap]: ../../../roadmap/research.md
 [roadmap-out]: ../../../roadmap/research.md#out-of-scope
 [ph5]: ../../../roadmap/research.md#phase-5-hands-on-spikes
-[ph6]: ../../../roadmap/research.md#phase-6-synthesis
+[r605]: R6-05-exit-review.md
+[r306]: ../hosts/R3-06-android-distribution.md
+[r306-rec]: ../hosts/R3-06-android-distribution.md#recommendation
+[r306-open]: ../hosts/R3-06-android-distribution.md#open-questions
 [req-tpl]: ../../../requirements/_template.md
 [req-contract]: ../../../../.config/mdschema/requirement.yml
 [r002]: ../policy/R0-02-legal-baseline.md

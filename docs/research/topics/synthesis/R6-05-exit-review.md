@@ -16,7 +16,7 @@ R6-03's provisional host layering, and every "Open questions" entry left across 
 each checked against the later notes.
 
 The answer is that both can start now.
-No unknown would change the need a seed requirement of [`R6-04`][ph6] states (inference):
+No unknown would change the need a seed requirement of [`R6-04`][r604] states (inference):
 four entries touch a check that R6-04 already marks as open, one of which could narrow A-01's "every host",
 six touch only candidate 6, host layering, and one touches the dependency audits of candidate 9.
 The other 363 entries are answered, matter only when a wave builds its system, or concern a system in no wave.
@@ -27,6 +27,8 @@ while the requirements for features, quality, the interface, and legal limits ar
 Every deferred run but R5-12 returns at a named milestone, with no hardware bought for the research.
 And the phone and iPhone runs carry most of what blocks: candidate 6 and R6-04's phone floors and checks;
 another 97 open entries matter in wave 1, answered by the pilot's own work or at a wave-1 milestone.
+On this note's findings the owner also split I-10 by surface, made the Play Protect install a seed,
+and set an emulator before a device for the television floors; R6-04 carries the changes.
 
 ## Scope
 
@@ -37,9 +39,8 @@ another 97 open entries matter in wave 1, answered by the pilot's own work or at
   R5-10, and R5-12); R6-02's floors; R6-03's candidate 6; R6-04's seeds whose checks need a machine the project lacks;
   and the "Open questions" section of every note under `docs/research/`.
   Writing the ADR and requirement files is left to the work this note recommends.
-- Method: a synthesis of the repository's notes on `main` at commit `d239dc4`,
-  with R6-04 read from its open pull request, on 2026-12-15.
-  The open-question entries were extracted by script, 374 bullets in 115 notes,
+- Method: a synthesis of the repository's notes on `main` at commit `d239dc4`, on 2026-12-15.
+  The open-question entries were extracted by script, 374 bullets in 114 notes,
   and triaged in four batches by independent gatherers,
   each of whom checked every entry against the later notes and named the section that answers it, the work that would,
   and what it blocks.
@@ -48,7 +49,7 @@ another 97 open entries matter in wave 1, answered by the pilot's own work or at
   No outside source was opened, no repository was read, and nothing was built or run.
 - A claim that restates one note has no marker; a count over the triage is marked "(counted)",
   and a judgement of what an answer would change is marked "(inference)".
-- R6-04 is a draft in its own pull request, so it is linked through the roadmap and named by its seed identifiers.
+- R6-04 is named by its seed identifiers, as this pull request amends it.
 
 ## Findings
 
@@ -86,7 +87,7 @@ The owner deferred these on 2026-12-11 to 2026-12-13 ([roadmap, phase 5][ph5]).
 | Cortex-A76-class reference board | Speed for two classes (Q-04, Q-05); overlay (I-08) | For wave 1 |
 | Low, mid, high phones | Phone speed (Q-06, Q-07), size (Q-15), battery (Q-16), startup (Q-17) | First phone build |
 | Camera or photodiode rig | Added latency (Q-08) | First phone build |
-| A 1 GB television | Memory (Q-12, Q-13) | Not on R6-02's list |
+| A 1 GB television | Memory (Q-12, Q-13) | Emulator first, then a device |
 
 - R6-02's owner decisions name the board for wave 1, and phones
   and the rig with the first phone build ([`R6-02`][r602-rec]); no note names a television device to measure on
@@ -98,9 +99,9 @@ The owner deferred these on 2026-12-11 to 2026-12-13 ([roadmap, phase 5][ph5]).
 
 ### Host layering on an iPhone
 
-Six entries ask what candidate 6 needs from the phones; R5-01's device runs, Android and iPhone,
-answer them once extended with a CADisplayLink pacing mode and an overlay, which its written steps lack
-([`R6-03`][r603-c6]; [`R5-01`][s501-open]):
+Six entries ask what candidate 6 needs from the phones; R5-01's device runs, Android and iPhone, answer four,
+and CADisplayLink pacing and an overlay, which its written steps lack, are checked on Rustalgia's own first phone build,
+as the owner decided on 2026-12-15 ([`R6-03`][r603-c6]; [`R5-01`][s501-open]):
 
 - Whether a wgpu surface in SwiftUI and Compose presents at the display's rate without a copy ([`R3-09`][r309-open]).
 - Whether an overlay can sit over a native shell without a frame copy or added latency ([`R3-10`][r310-open]).
@@ -174,7 +175,7 @@ The I-10 conflict below may move one seed's milestone.
   Snes9x's 50 to 500 percent range is a Super FX clock modifier, not game speed ([`R1-51`][r151]),
   and the other studies are silent (searched: the twelve studies for "slow motion", "slowdown", "frame advance",
   "frame step", and "frame by frame").
-  Silence cannot raise I-13 under R6-04's count rule, so I-13 stays `should` (inference).
+  Silence cannot raise I-14 under R6-04's count rule, so I-14 stays `should` (inference).
 - **Reclassified as not blocking:** R1-92 also asks
   which features users of the closed Android apps rely on ([`R1-92`][r192-open]).
   R6-04's count rule counts the twelve studied popular emulators,
@@ -183,10 +184,16 @@ The I-10 conflict below may move one seed's milestone.
 - **A conflict with I-10:** egui 0.38.0 has no bidirectional text ([`R5-09`][s509-res]),
   and R4-07 moves the overlay to Parley if egui's bidi work has not shipped
   when the first right-to-left translation arrives ([`R4-07`][r407-rec]).
-  I-10 asks for right-to-left layout at the first playable build, so the toolkit design has to meet it then,
-  or the owner moves I-10's milestone to the first right-to-left translation, as R4-07 does (inference).
+  I-10 asked for right-to-left layout at the first playable build,
+  which the drawn layer could not meet without that move (inference).
+  The owner split it on 2026-12-15: the phone shells, which mirror natively, from the first phone build (I-10),
+  and the drawn layer from the first right-to-left translation, R4-07's trigger (a new I-11).
 - **A route with no item:** R3-06 proposed an install test of a sideloaded APK against Play Protect,
-  and no roadmap item took it up ([`R3-06`][r306-open]); it belongs before the first public release (inference).
+  and no roadmap item took it up ([`R3-06`][r306-open]).
+  The owner made it a seed on 2026-12-15, Q-19, checked on a Play-certified phone before each Android release.
+- **No television device:** no note named a machine for Q-12 and Q-13.
+  The owner decided on 2026-12-15 to measure first on Android's television emulator at 1 GB,
+  and to confirm on a real 1 GB device before a television build ships.
 
 ## Options and trade-offs
 
@@ -198,21 +205,21 @@ The options differ in when the requirement and ADR files are written, and in wha
   write the requirement files for features, quality, the interface, and legal limits at the same time;
   write each architecture requirement after the ADR it restates.
 - **Costs:** two streams of documents at once, and 32 seeds wait on their ADRs.
-- **Gains:** the hard-to-reverse decisions come first, and the 72 seeds outside the architecture area do not wait
-  (counted from R6-04's areas: 22 features, 18 quality, 15 interface, 17 legal;
+- **Gains:** the hard-to-reverse decisions come first, and the 74 seeds outside the architecture area do not wait
+  (counted from R6-04's areas: 22 features, 19 quality, 16 interface, 17 legal;
   that they depend on no ADR is an inference, since some features rest on candidates 2 to 4).
 - **Used by:** R6-03, for the order of the ADRs, which it writes once this note closes the research.
 
 ### 2. All ADRs first
 
-- **What:** the nine ADRs, then all 104 requirement files.
+- **What:** the nine ADRs, then all 106 requirement files.
 - **Costs:** the feature and quality requirements wait on work they do not depend on.
 - **Gains:** one stream at a time, and every requirement can cite a settled ADR.
 - **Used by:** none of the notes.
 
 ### 3. All requirements first
 
-- **What:** all 104 requirement files from the seeds, then the ADRs.
+- **What:** all 106 requirement files from the seeds, then the ADRs.
 - **Costs:** the 32 architecture requirements come before the ADRs they restate, and may need rewording.
 - **Gains:** the requirement set is complete before any architecture is fixed.
 - **Used by:** none of the notes.
@@ -226,7 +233,7 @@ The options differ in when the requirement and ADR files are written, and in wha
 
 ### Recommendation
 
-Option 1, because no unknown changes a seed's statement, only candidate 6 waits on a run,
+Option 1, because no unknown changes the need a seed states, only candidate 6 waits on a run,
 and the ADRs are the decisions that are hardest to reverse.
 The owner decided on 2026-12-15, one decision at a time:
 
@@ -241,22 +248,35 @@ The owner decided on 2026-12-15, one decision at a time:
 - **The roadmap:** it becomes `completed` in the pull request that approves this note,
   with a line saying the deferred items return at the milestones above.
 
+On the findings, the owner decided on 2026-12-15:
+
+- **Right-to-left layout:** I-10 split by surface,
+  the phone shells at the first phone build and the drawn layer at the first right-to-left translation.
+- **The television device:** an emulator at 1 GB first, a real device before a television build ships.
+- **Play Protect:** a seed, Q-19, checked before each Android release.
+- **Candidate 6's extra checks:** CADisplayLink pacing and an overlay are checked on the first phone build,
+  with R5-01's written steps run as they are; no spike code is written ahead of the hardware.
+
 ## Implications for Rustalgia
 
-- **The ADRs** take R6-03's candidates as written, with candidate 6 provisional until R5-01's iPhone steps run,
+- **The ADRs** take R6-03's candidates as written,
+  with candidate 6 provisional until R5-01's iPhone steps and the first phone build's pacing and overlay checks run,
   and candidate 9 stating cargo-vet with imported audits and a coverage count once the audit sets are registered
   (inference: R6-03 does not name the count).
-- **The requirement files** follow R6-04 once the owner accepts it: 72 now,
+- **The requirement files** follow R6-04 once the owner accepts it: 74 now,
   and the 32 architecture seeds after their ADRs, each citing it;
   R6-01's order is confirmed or changed once the module map and core boundary exist ([`R6-01`][r601-rec]).
 - **The work list by milestone:**
   - wave 1: the reference board, and on it R5-04's bus rankings, R5-07's laptop engines, and Q-04, Q-05, and I-08;
     a clipped-text method for the first drawn interface;
   - first phone build: a Mac, low, mid, and high phones, and the latency rig; R5-01, R5-02, R5-07,
-    and R5-09's device steps, R5-06's replay on four hosts, and Q-06 to Q-08 and Q-15 to Q-17;
-  - host milestone: a 1 GB television device, which no note names yet, for Q-12 and Q-13;
+    and R5-09's device steps, R5-06's replay on four hosts, Q-06 to Q-08 and Q-15 to Q-17,
+    candidate 6's pacing and overlay checks, and I-10's right-to-left pseudolocale on the shells;
+  - host milestone: Android's television emulator at 1 GB for Q-12 and Q-13,
+    and a real 1 GB device before a television build ships;
   - the real workspace's CI: R5-10, the cargo-vet coverage count, and the cross-host frame hashes of A-01;
-  - before the first release: the Play Protect install test, and [`R0-03`][r003-open]'s trade-mark search,
+  - the first right-to-left translation: I-11 on the drawn layer, and R4-07's check of egui's bidirectional text;
+  - before the first release: Q-19's Play Protect install, and [`R0-03`][r003-open]'s trade-mark search,
     which the triage files under wave 1 since nothing ships before a release.
 - **Each wave's own unknowns** go to the design of that wave's system,
   from the triage table in this note's pull request, so no later wave starts without its list (inference).
@@ -265,7 +285,7 @@ The owner decided on 2026-12-15, one decision at a time:
 ## Open questions
 
 - Does the host layering hold on an iPhone?
-  R5-01's device runs, extended with a pacing mode and an overlay, with the first phone build.
+  R5-01's device runs, and the pacing and overlay checks on Rustalgia's first phone build.
 - How does an Android touch overlay stay playable under TalkBack?
   R5-09's phone steps, with the first phone build.
 - How does CI find clipped text in a drawn layer?
@@ -278,7 +298,7 @@ The owner decided on 2026-12-15, one decision at a time:
 ## Sources
 
 Every source is a note of this repository, read on 2026-12-15 at commit `d239dc4` of `main`,
-with R6-04 read from its open pull request.
+and R6-04 as this pull request amends it.
 
 - Roadmap: [Research roadmap][roadmap], phases 5 and 6.
 - Primers and family surveys: [32-bit and 64-bit primer][p02] (`R1-02`), [PlayStation 2][r119] (`R1-19`).
@@ -286,7 +306,7 @@ with R6-04 read from its open pull request.
   (`R1-63`).
 - Policy: [Licence strategy][r003] (`R0-03`).
 - Synthesis: [Feature baseline][r192] (`R1-92`), [System scope][r601] (`R6-01`), [Quality targets][r602] (`R6-02`),
-  [Early decisions][r603] (`R6-03`).
+  [Early decisions][r603] (`R6-03`), [Seed requirements][r604] (`R6-04`).
 - Techniques: [Save states][r208] (`R2-08`), [Core and frontend][r210] (`R2-10`), [Firmware][r212] (`R2-12`),
   [Verifying accuracy][r215] (`R2-15`).
 - Hosts: [Android distribution][r306] (`R3-06`), [Cross-platform layers][r309] (`R3-09`), [User interface][r310]
@@ -301,7 +321,6 @@ with R6-04 read from its open pull request.
 [r003-open]: ../policy/R0-03-licence-strategy.md#open-questions
 [roadmap]: ../../../roadmap/research.md
 [ph5]: ../../../roadmap/research.md#phase-5-hands-on-spikes
-[ph6]: ../../../roadmap/research.md#phase-6-synthesis
 [p02]: ../systems/overview/R1-02-primer-32-and-64-bit.md
 [p02-open]: ../systems/overview/R1-02-primer-32-and-64-bit.md#open-questions
 [r119]: ../systems/sony/R1-19-playstation-2-family.md
@@ -312,6 +331,7 @@ with R6-04 read from its open pull request.
 [r192]: R1-92-feature-baseline.md
 [r192-open]: R1-92-feature-baseline.md#open-questions
 [r601]: R6-01-system-scope.md
+[r604]: R6-04-seed-requirements.md
 [r601-rec]: R6-01-system-scope.md#recommendation
 [r602]: R6-02-quality-targets.md
 [r602-rec]: R6-02-quality-targets.md#recommendation
