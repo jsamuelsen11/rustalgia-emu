@@ -16,6 +16,7 @@ The phase 6 notes of the [research roadmap](../../../roadmap/research.md#phase-6
 | [R6-01](R6-01-system-scope.md) | What each system needs, its risks, and the order to take the systems up |
 | [R6-02](R6-02-quality-targets.md) | What targets accuracy, speed, latency, memory, size, battery, and startup should meet |
 | [R6-03](R6-03-early-decisions.md) | Which decisions the constraints force before the first core, as candidate ADRs |
+| [R6-04](R6-04-seed-requirements.md) | Which requirements the research supports, each traced, testable, and tied to a wave |
 | [R6-05](R6-05-exit-review.md) | What the research still does not know, and whether requirements and ADRs can start |
 
 ## Conventions
