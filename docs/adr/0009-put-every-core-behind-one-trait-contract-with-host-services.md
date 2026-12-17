@@ -1,6 +1,6 @@
 ---
 title: Put every core behind one trait contract with host services
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
