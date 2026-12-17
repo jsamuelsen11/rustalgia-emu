@@ -1,0 +1,31 @@
+# Contract: Playbook. The steps for a task that is done more than once.
+# Unknown frontmatter fields and the single-title rule are enforced by `mise run lint:contracts`.
+frontmatter:
+  fields:
+    - name: title
+      type: string
+    - name: status
+      type: string
+      enum: [draft, approved, superseded, retired]
+    - name: date
+      type: date
+      format: date
+structure:
+  - heading:
+      pattern: "^# .+$"
+      regex: true
+    children:
+      - heading: "## When to use"
+        allow_additional: true
+      - heading: "## Before you start"
+        allow_additional: true
+      - heading: "## Steps"
+        allow_additional: true
+      - heading: "## Checks"
+        allow_additional: true
+      - heading: "## Pitfalls"
+        optional: true
+        allow_additional: true
+      - heading: "## References"
+        optional: true
+        allow_additional: true

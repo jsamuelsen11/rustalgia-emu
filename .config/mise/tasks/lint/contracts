@@ -46,6 +46,7 @@ contract_for() {
       docs/adr) echo adr ;;
       docs/requirements) echo requirement ;;
       docs/glossary) echo glossary ;;
+      docs/playbooks) echo playbook ;;
       *) echo none ;;
     esac
     return
@@ -59,6 +60,7 @@ contract_for() {
       ;;
     docs/roadmap) echo roadmap ;;
     docs/glossary) echo glossary ;;
+    docs/playbooks) echo playbook ;;
     docs/adr)
       case "$base" in
         [0-9][0-9][0-9][0-9]-?*.md) echo adr ;;
@@ -120,7 +122,8 @@ check() {
 a subfolder of docs/research/topics/ or docs/research/emulators/, or docs/research/spikes/, \
 each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md), \
 docs/requirements/REQ-NNNN-<slug>.md, \
-docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, and a README.md in any folder. \
+docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, docs/playbooks/<slug>.md, \
+and a README.md in any folder. \
 A new document type needs a contract in $schemas/ and an entry in this script."
       return 0
       ;;
