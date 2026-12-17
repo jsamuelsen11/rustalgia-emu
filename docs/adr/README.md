@@ -29,6 +29,7 @@ One file for each decision, numbered in the order the decisions were made.
 | [0015](0015-boot-every-system-through-one-firmware-interface-and-ship-no-makers-firmware.md) | Firmware: one interface, a class for each system, and a process for replacements |
 | [0016](0016-enforce-the-engineering-rules-with-required-checks.md) | Engineering rules: unsafe code, dependencies, the toolchain, and the test gate |
 | [0017](0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md) | Panics: abort in Rustalgia's apps after a recovery save, unwind elsewhere |
+| [0018](0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md) | Host layering: one Rust library, thin phone shells, one desktop frontend |
 
 ## Conventions
 
