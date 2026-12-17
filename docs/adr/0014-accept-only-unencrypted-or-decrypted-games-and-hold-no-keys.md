@@ -1,6 +1,6 @@
 ---
 title: Accept only unencrypted or decrypted games and hold no keys
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
