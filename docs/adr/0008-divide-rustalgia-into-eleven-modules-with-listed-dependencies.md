@@ -1,6 +1,6 @@
 ---
 title: Divide Rustalgia into eleven modules with listed dependencies
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
