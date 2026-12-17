@@ -14,12 +14,16 @@ structure:
   - heading:
       pattern: "^# .+$"
       regex: true
+    # Every mention of an ADR by number is a link: "ADR 0008" must sit at the start of a link's text.
+    forbidden_text:
+      - pattern: "(^|[^\\[])ADR [0-9]{4}"
+        regex: true
     children:
       - heading: "## Scope"
         allow_additional: true
-      - heading: "## The picture"
+      - heading: "## Overview diagram"
         allow_additional: true
-        # The picture is the point of the section.
+        # The diagram is the point of the section.
         code_blocks:
           - lang: mermaid
             min: 1
@@ -35,7 +39,8 @@ structure:
             required_text:
               - pattern: "\\*\\*Example:\\*\\* \\S"
               - pattern: "\\*\\*Does not:\\*\\* \\S"
-              - pattern: "\\*\\*Decided by:\\*\\* \\S"
+              # The decision is a link, so a reader can open it.
+              - pattern: "\\*\\*Decided by:\\*\\* .*\\]"
       - heading: "## Rules"
         allow_additional: true
       - heading: "## Walk-throughs"
@@ -52,7 +57,7 @@ structure:
                 min: 1
       - heading: "## Decisions"
         allow_additional: true
-      - heading: "## Changes"
+      - heading: "## Change log"
         allow_additional: true
 # A part or a walk-through appears once.
 heading_rules:

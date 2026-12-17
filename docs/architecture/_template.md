@@ -16,6 +16,20 @@ An overview decides nothing.
 Every statement links to the ADR or research note it comes from.
 A choice that is hard to reverse is an ADR; the overview links to it.
 
+Three rules hold in every section:
+
+- **Every mention of an ADR is a link to it,** so a reader can open it without searching.
+  The examples below show the form; the contract fails a "Decided by" line with no link.
+- **No code.**
+  An overview holds no listings, snippets, signatures, or names of types and functions.
+  It says what a part is for; the code says how, and a document that repeats the code goes stale with every change.
+  Where a reader needs that detail, link to the interface specification or to the folder that holds the code.
+- **A diagram that needs a key has one, outside the diagram.**
+  A diagram needs a key when it gives meaning to a colour, an arrow style, or a shape.
+  Put the key straight after the diagram, as a small table or as a Mermaid block of its own,
+  and never inside the diagram's own block, where it changes how the diagram is laid out.
+  A diagram with one kind of box and one kind of arrow needs none.
+
 To use this template:
 
 1. Copy this file to `docs/architecture/<name>.md`.
@@ -36,8 +50,9 @@ To use this template:
 The status values, and who sets each one, are defined under "Status" in `docs/README.md`.
 
 An overview is a living document: it is edited in place, by the process under "Living documents" in `docs/README.md`.
-It changes when an ADR it rests on is added, replaced, or changes status, in the same pull request as that ADR.
-Each change sets `date` and adds a line to "Changes".
+A pull request that makes a statement in it untrue updates it in the same change;
+most often that is an ADR that is added, replaced, or changes status.
+Each change sets `date` and adds a line to "Change log".
 
 ## Scope
 
@@ -59,9 +74,9 @@ Each change sets `date` and adds a line to "Changes".
 > This is the whole of Rustalgia's architecture in one place, for a reader who has not read the ADRs.
 > It decides nothing; every statement links to the ADR it comes from.
 >
-> - A **core** is one emulated console (ADR 0009).
+> - A **core** is one emulated console ([ADR 0009][adr9]).
 
-## The picture
+## Overview diagram
 
 **Purpose:** give the one picture a reader keeps in their head.
 
@@ -69,14 +84,18 @@ Each change sets `date` and adds a line to "Changes".
 
 - A Mermaid diagram of every part the overview covers and how the parts relate.
   Label each box with the part's job in a few plain words.
-- A short list that says how to read the diagram: what an arrow means, and what the groups are.
+- A key, where the diagram needs one, as the rule above describes.
+- Bullets that help the reader read the diagram: what it shows at a high level, anything important,
+  and anything that is not obvious.
+  Do not explain what the diagram already makes plain.
 - A further diagram, under a sub-heading of its own, where one picture cannot carry the topic:
   for example the parts at rest in one and the flow of data in another.
 
 **Leave out:** anything the ADRs do not fix.
 Draw the same arrows as the ADR that fixes them, and no others.
 
-**Length:** one diagram where one is enough, each with three to six bullets.
+**Length:** one diagram where one is enough, each with one to fifteen bullets.
+A simple diagram may need one; use more only when the diagram is complex.
 The contract fails a document with no Mermaid diagram in this section.
 
 **Example:**
@@ -84,14 +103,21 @@ The contract fails a document with no Mermaid diagram in this section.
 ```mermaid
 flowchart BT
   Systems["Systems: one core for each console"]
+  Processors["Processors: the chips that run a game's code"]
   Session["Session: states, rewind, replays, and netplay"]
   Contract["Contract: the shared vocabulary"]
+  Systems --> Processors
   Systems -.-> Contract
+  Processors -.-> Contract
   Session -.-> Contract
 ```
 
-> - A dotted arrow is a dependency on the Contract (ADR 0008).
-> - Session never names a console; it reaches a core only through the Contract (ADR 0008).
+| Arrow | Means |
+|---|---|
+| Solid | May depend on |
+| Dotted | Depends on the Contract |
+
+> - Session never names a console; it reaches a core only through the Contract ([ADR 0008][adr8]).
 
 ## The parts
 
@@ -105,7 +131,7 @@ Each entry holds:
 - `**Example:**` one thing that lives there.
 - `**Does not:**` one thing a reader might expect to find there that belongs to another part, as a rule an ADR states.
   It marks the part's edge: two neighbours are told apart by what each leaves to the other.
-- `**Decided by:**` the ADRs that fix it.
+- `**Decided by:**` the ADRs that fix it, each as a link.
 - A diagram of the part's inside, where it helps.
 
 **Leave out:** crate names, library picks, and detail for one console.
@@ -116,14 +142,14 @@ This section holds only the entries, so in a real overview nothing sits between 
 
 ### Session
 
-What a player can do with a running game on any console: save states, rewind, replays, and netplay (ADR 0008).
+What a player can do with a running game on any console: save states, rewind, replays, and netplay ([ADR 0008][adr8]).
 Each is written once, against the Contract.
 
-**Example:** rewind, which keeps snapshots of the core (ADR 0011).
+**Example:** rewind, which keeps snapshots of the core ([ADR 0011][adr11]).
 
-**Does not:** name a console; it reaches a core only through the Contract (ADR 0008).
+**Does not:** name a console; it reaches a core only through the Contract ([ADR 0008][adr8]).
 
-**Decided by:** ADR 0008 and ADR 0011.
+**Decided by:** [ADR 0008][adr8] and [ADR 0011][adr11].
 
 ## Rules
 
@@ -137,7 +163,7 @@ Each is written once, against the Contract.
 
 **Example:**
 
-> - **One thread owns a machine's state** (ADR 0010).
+> - **One thread owns a machine's state** ([ADR 0010][adr10]).
 
 ## Walk-throughs
 
@@ -147,7 +173,7 @@ Each is written once, against the Contract.
 
 - A Mermaid diagram first: a sequence diagram for a task that happens at run time,
   a flowchart for a task that a person carries out.
-  Add a second diagram where the task has two halves, such as saving and loading.
+  Add a second diagram where the task has two halves, such as saving and loading, and a key where one is needed.
 - Bullets that give the ADR behind each step.
 - Only steps an ADR fixes.
   Where a diagram cannot avoid a step that no ADR covers, a closing line that starts "No ADR covers:" names it,
@@ -171,8 +197,8 @@ sequenceDiagram
   Core-->>Host: the time reached, and the events met
 ```
 
-- The host runs a core until a target time (ADR 0009).
-- The host owns the picture buffer, and the core fills it (ADR 0009).
+- The host runs a core until a target time ([ADR 0009][adr9]).
+- The host owns the picture buffer, and the core fills it ([ADR 0009][adr9]).
 
 ## Decisions
 
@@ -192,14 +218,16 @@ Keep cells short: a table row counts toward the line-length limit.
 
 > | Topic | Decision | Status | ADR |
 > |---|---|---|---|
-> | Modules | Eleven, with listed dependencies | approved | 0008 |
-> | Host layering | One library, thin phone shells, one desktop frontend | provisional | 0018 |
+> | Modules | Eleven, with listed dependencies | approved | [0008][adr8] |
+> | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
 
-## Changes
+## Change log
 
-**Purpose:** show how current the overview is, and what moved it.
+**Purpose:** record what has already changed in the overview, so a reader can see how current it is.
+It is a history, not a list of changes to come.
 
-**Write:** one bullet for each merged change, newest first: the date, what changed, and the ADR that caused it.
+**Write:** one bullet for each merged change, newest first: the date, what changed,
+and the ADR or other change that caused it.
 The first line records which ADRs the first version covers.
 
 **Leave out:** corrections of wording, and anything a reader of the current text does not need.
@@ -208,5 +236,11 @@ The first line records which ADRs the first version covers.
 
 **Example:**
 
-> - 2026-12-20: Engines gained the lockstep test (ADR 0019).
+> - 2026-12-18: host layering became approved ([ADR 0018][adr18]).
 > - 2026-12-17: first version, covering ADRs 0007 to 0018.
+
+[adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
+[adr9]: ../adr/0009-put-every-core-behind-one-trait-contract-with-host-services.md
+[adr10]: ../adr/0010-count-each-machines-time-in-master-clock-ticks.md
+[adr11]: ../adr/0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md
+[adr18]: ../adr/0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md

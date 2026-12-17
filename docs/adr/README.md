@@ -35,8 +35,8 @@ One file for each decision, numbered in the order the decisions were made.
 
 - Files are named `NNNN-<slug>.md`, and start from [`_template.md`](_template.md).
 - One ADR records one decision.
-- A pull request that adds or replaces an ADR updates the architecture overview in the same change,
-  when the ADR changes the picture.
+- A pull request whose ADR makes a statement in an architecture overview untrue updates the overview in the same change,
+  as [the documentation guide](../README.md#living-documents) asks of every change.
 - An approved ADR is never rewritten.
   A new ADR replaces it, and the old one becomes `superseded`.
 - The status values are defined in [the documentation guide](../README.md#status).

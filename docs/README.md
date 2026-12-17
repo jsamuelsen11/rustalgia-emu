@@ -99,13 +99,15 @@ Each is edited in place and is never replaced by a new document.
 |---|---|---|
 | Glossary | A document needs a new term, or a term's meaning changes | The document that needs it |
 | Playbook | The task's steps change, or following it turns up a pitfall | The change to the steps |
-| Architecture overview | An ADR is added, replaced, or changes status | That ADR |
+| Architecture overview | A change makes a statement in it untrue | That change |
 
 - A living document is `draft` until the owner first approves it, and `approved` from then on.
   There is no state for "being updated": the version on `main` is the current one,
   and a change is a pull request until the owner merges it.
 - Each change sets `date` to the day of the change, and the owner approves the change by merging.
-- An architecture overview also adds a line to its "Changes" section, so a reader can see how current it is.
+- A pull request that makes a statement in a living document untrue updates the document in the same change.
+  For an architecture overview that is most often an ADR that is added, replaced, or changes status.
+- An architecture overview also adds a line to its "Change log" section, so a reader can see how current it is.
 - A living document explains and collects; it decides nothing.
   A change that would decide something hard to reverse is an ADR first.
 
