@@ -20,6 +20,7 @@ One file for each decision, numbered in the order the decisions were made.
 | [0006](0006-read-sources-by-tier-under-a-compatibility-test.md) | Which sources may be read, by tier, under a licence compatibility test |
 | [0007](0007-decode-fixed-memory-maps-with-a-matched-decoder.md) | The bus for fixed memory maps: a matched decoder in safe code |
 | [0008](0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md) | The module map: eleven modules and their allowed dependencies |
+| [0009](0009-put-every-core-behind-one-trait-contract-with-host-services.md) | The core boundary: one trait contract, host services, and what crosses |
 
 ## Conventions
 
