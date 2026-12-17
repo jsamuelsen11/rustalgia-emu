@@ -26,6 +26,7 @@ One file for each decision, numbered in the order the decisions were made.
 | [0012](0012-declare-settings-in-each-module-and-store-them-in-the-host-library.md) | Settings: declared by each module, stored in the Host library, handed down |
 | [0013](0013-give-every-processor-an-interpreter-and-one-seam-for-other-engines.md) | The execution engine: an interpreter as reference, one seam, and where engines live |
 | [0014](0014-accept-only-unencrypted-or-decrypted-games-and-hold-no-keys.md) | Protected content: decrypted input only, no decryption code, no keys |
+| [0015](0015-boot-every-system-through-one-firmware-interface-and-ship-no-makers-firmware.md) | Firmware: one interface, a class for each system, and a process for replacements |
 
 ## Conventions
 
