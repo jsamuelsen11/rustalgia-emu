@@ -1,0 +1,58 @@
+# Contract: Architecture overview. The whole system in one place, in plain words and diagrams.
+# Unknown frontmatter fields and the single-title rule are enforced by `mise run lint:contracts`.
+frontmatter:
+  fields:
+    - name: title
+      type: string
+    - name: status
+      type: string
+      enum: [draft, approved]
+    - name: date
+      type: date
+      format: date
+structure:
+  - heading:
+      pattern: "^# .+$"
+      regex: true
+    children:
+      - heading: "## Scope"
+        allow_additional: true
+      - heading: "## The whole system"
+        allow_additional: true
+        # The picture is the point of the section.
+        code_blocks:
+          - lang: mermaid
+            min: 1
+      - heading: "## The modules"
+        children:
+          - heading:
+              pattern: "^### .+$"
+              regex: true
+            count:
+              min: 1
+              max: 0
+            # Every module gives one example, one thing it never does, and the decision that fixes it.
+            required_text:
+              - pattern: "\\*\\*Example:\\*\\* \\S"
+              - pattern: "\\*\\*Never:\\*\\* \\S"
+              - pattern: "\\*\\*Decided by:\\*\\* \\S"
+      - heading: "## Rules for every module"
+        allow_additional: true
+      - heading: "## Walk-throughs"
+        children:
+          - heading:
+              pattern: "^### .+$"
+              regex: true
+            count:
+              min: 1
+              max: 0
+            # A walk-through is a diagram first.
+            code_blocks:
+              - lang: mermaid
+                min: 1
+      - heading: "## Decided and open"
+        allow_additional: true
+# A module or a walk-through appears once.
+heading_rules:
+  unique: true
+  max_depth: 3
