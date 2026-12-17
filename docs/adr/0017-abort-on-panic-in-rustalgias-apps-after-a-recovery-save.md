@@ -1,7 +1,7 @@
 ---
 title: Abort on panic in Rustalgia's apps, after a recovery save
-status: draft
-date: 2026-12-16
+status: approved
+date: 2026-12-17
 ---
 
 # Abort on panic in Rustalgia's apps, after a recovery save
