@@ -1,4 +1,4 @@
-# Contract: Architecture overview. The whole system in one place, in plain words and diagrams.
+# Contract: Architecture overview. A system, or one part of it, in one place, in plain words and diagrams.
 # Unknown frontmatter fields and the single-title rule are enforced by `mise run lint:contracts`.
 frontmatter:
   fields:
@@ -17,13 +17,13 @@ structure:
     children:
       - heading: "## Scope"
         allow_additional: true
-      - heading: "## The whole system"
+      - heading: "## The picture"
         allow_additional: true
         # The picture is the point of the section.
         code_blocks:
           - lang: mermaid
             min: 1
-      - heading: "## The modules"
+      - heading: "## The parts"
         children:
           - heading:
               pattern: "^### .+$"
@@ -31,12 +31,12 @@ structure:
             count:
               min: 1
               max: 0
-            # Every module gives one example, one thing it never does, and the decision that fixes it.
+            # Every part gives one example, one thing it leaves to another part, and the decision that fixes it.
             required_text:
               - pattern: "\\*\\*Example:\\*\\* \\S"
-              - pattern: "\\*\\*Never:\\*\\* \\S"
+              - pattern: "\\*\\*Does not:\\*\\* \\S"
               - pattern: "\\*\\*Decided by:\\*\\* \\S"
-      - heading: "## Rules for every module"
+      - heading: "## Rules"
         allow_additional: true
       - heading: "## Walk-throughs"
         children:
@@ -50,9 +50,11 @@ structure:
             code_blocks:
               - lang: mermaid
                 min: 1
-      - heading: "## Decided and open"
+      - heading: "## Decisions"
         allow_additional: true
-# A module or a walk-through appears once.
+      - heading: "## Changes"
+        allow_additional: true
+# A part or a walk-through appears once.
 heading_rules:
   unique: true
   max_depth: 3
