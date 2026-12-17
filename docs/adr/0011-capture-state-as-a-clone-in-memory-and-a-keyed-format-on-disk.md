@@ -1,6 +1,6 @@
 ---
 title: Capture state as a clone in memory and a keyed format on disk
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
