@@ -10,7 +10,7 @@ This file is the template for an architecture overview.
 An overview shows a whole system, or one whole part of it, in one place: its modules in plain words,
 one diagram of how they fit together, walk-throughs of common tasks, and what is decided against what is still open.
 It is for a reader who has not read the ADRs.
-The examples below are illustrative, and are cut down from `overview.md`.
+The examples below are illustrative.
 
 An overview decides nothing.
 Every statement links to the ADR or research note it comes from, and where those are silent it says "not yet decided".

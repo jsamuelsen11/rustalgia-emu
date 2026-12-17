@@ -17,7 +17,7 @@ AI agents write the documents; the owner reviews and approves them.
 | `research/spikes/` | Reports on throwaway experiments | [research/spikes/README.md](research/spikes/README.md) |
 | `requirements/` | One requirement per file | |
 | `adr/` | Architecture decision records | [adr/README.md](adr/README.md) |
-| `architecture/` | The whole system in one place: an overview of the ADRs | [architecture/README.md](architecture/README.md) |
+| `architecture/` | The whole system in one place: an overview of the ADRs | |
 | `playbooks/` | The steps for tasks that are done more than once | |
 | `designs/` | Designs for work on the repository itself: what to build and why | [designs/README.md](designs/README.md) |
 | `plans/` | Implementation plans that carry out a design | [plans/README.md](plans/README.md) |

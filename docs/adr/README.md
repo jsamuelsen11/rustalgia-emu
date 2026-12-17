@@ -5,7 +5,6 @@
 An architecture decision record (ADR) holds one decision that is hard to reverse, the options that were weighed,
 and what follows from it.
 Research notes map options; an ADR chooses between them.
-The [architecture overview](../architecture/overview.md) shows how the decisions fit together.
 
 ## Layout
 
