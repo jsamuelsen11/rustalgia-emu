@@ -17,6 +17,7 @@ AI agents write the documents; the owner reviews and approves them.
 | `research/spikes/` | Reports on throwaway experiments | [research/spikes/README.md](research/spikes/README.md) |
 | `requirements/` | One requirement per file | |
 | `adr/` | Architecture decision records | [adr/README.md](adr/README.md) |
+| `playbooks/` | The steps for tasks that are done more than once | |
 | `designs/` | Designs for work on the repository itself: what to build and why | [designs/README.md](designs/README.md) |
 | `plans/` | Implementation plans that carry out a design | [plans/README.md](plans/README.md) |
 | `assets/` | Images used by the README and the documents | |
@@ -77,6 +78,7 @@ Which statuses a type may use:
 | ADR | yes | yes | yes | yes | | yes | yes |
 | Roadmap | yes | yes | | | yes | yes | |
 | Glossary | yes | yes | | | | | |
+| Playbook | yes | yes | | | | yes | yes |
 
 A document moves forward only: `draft` to `approved`, then to an end state.
 A `provisional` document sits between the two: it names, in its own text, the later work that will confirm it,
@@ -84,9 +86,10 @@ and it becomes `approved` once that work confirms it, or `superseded` or `reject
 It may be relied on meanwhile, and a roadmap counts it as done.
 An approved document that needs a material change is replaced by a new one, and the old one becomes `superseded`.
 Small corrections to an approved document are made in place.
-The glossary is the exception: it is edited in place as terms are added, and the owner approves each change by merging.
+The glossary and the playbooks are the exceptions: each is edited in place,
+as terms are added or as a task's steps change, and the owner approves each change by merging.
 
 ### Dates
 
 The `date` field is the day the document was last given its current status, written as `YYYY-MM-DD`.
-For the glossary, which is edited in place, it is the day of the last change.
+For the glossary and a playbook, which are edited in place, it is the day of the last change.
