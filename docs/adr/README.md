@@ -24,6 +24,7 @@ One file for each decision, numbered in the order the decisions were made.
 | [0010](0010-count-each-machines-time-in-master-clock-ticks.md) | The time base: master-clock ticks, an event queue, and time from outside |
 | [0011](0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md) | The state format: a clone in memory, a keyed format on disk, and determinism |
 | [0012](0012-declare-settings-in-each-module-and-store-them-in-the-host-library.md) | Settings: declared by each module, stored in the Host library, handed down |
+| [0013](0013-give-every-processor-an-interpreter-and-one-seam-for-other-engines.md) | The execution engine: an interpreter as reference, one seam, and where engines live |
 
 ## Conventions
 
