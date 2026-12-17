@@ -1,6 +1,6 @@
 ---
 title: Boot every system through one firmware interface and ship no maker's firmware
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
