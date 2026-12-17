@@ -1,6 +1,6 @@
 ---
 title: Declare settings in each module and store them in the Host library
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
