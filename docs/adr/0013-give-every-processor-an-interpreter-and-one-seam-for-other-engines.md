@@ -1,6 +1,6 @@
 ---
 title: Give every processor an interpreter and one seam for other engines
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
