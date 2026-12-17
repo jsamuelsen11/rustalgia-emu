@@ -1,6 +1,6 @@
 ---
 title: Put one Rust library under thin phone shells and one desktop frontend
-status: draft
+status: provisional
 date: 2026-12-17
 ---
 
@@ -87,7 +87,7 @@ with a thin Swift shell and a thin Kotlin shell above it on phones,
 and one Rust frontend above it on desktops and the web.
 This is [`R3-09`][r309-rec]'s recommendation, as [`R6-03`][r603-c6] carries it.
 
-**It is to be accepted as provisional.**
+**It is provisional.**
 Two pieces of later work confirm it ([`R6-05`][r605-host]): R5-01's deferred device steps,
 run on an iPhone and an Android phone, and the pacing and overlay checks on Rustalgia's first phone build.
 Until then it may be built on.
