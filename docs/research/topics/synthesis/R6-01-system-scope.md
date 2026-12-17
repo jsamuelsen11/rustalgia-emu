@@ -1,8 +1,8 @@
 ---
 title: System scope
 roadmap_item: R6-01
-status: provisional
-date: 2026-12-13
+status: approved
+date: 2026-12-16
 ---
 
 # System scope
@@ -25,8 +25,12 @@ and PS2 games reach an emulator as plain images.
 And iPhone store builds carry interpreters only, which leaves the GameCube, Wii, PS2, and later out of them.
 
 The note proposes a target order in seven waves, which the owner shaped on 2026-12-13 and treats as tentative:
-the note is provisional until the seed requirements ([`R6-04`][ph6])
-and the first architecture decisions ([`R6-03`][ph6]) show what adding a system takes, and confirm or change the order.
+the note was provisional until the seed requirements ([`R6-04`][ph6])
+and the first architecture decisions ([`R6-03`][ph6]) showed what adding a system takes.
+The owner confirmed the order on 2026-12-16:
+[ADR 0008][adr8] and [ADR 0009][adr9] show that a new system adds one group of crates that implements the core trait,
+with whatever processors and components it lacks, and neither gives a reason to change the waves.
+The order stays a target, and the 3DS's place in it stays provisional.
 The Game Boy is the pilot, because three spikes already built and tested its processor, bus, and test runner,
 it shares the strongest oracles with the NES, and it needs no firmware.
 The Game Boy Advance, NES, and Sega 8-bit systems follow, then the DS, SNES, Genesis, and Nintendo 64;
@@ -527,6 +531,7 @@ The owner reviewed the first draft on 2026-12-13 and decided the following.
 - **The order is a target, not a commitment.**
   It is confirmed or changed once requirements and an architecture show what adding a system involves;
   the note is approved as the record of the evidence.
+  The owner confirmed it unchanged on 2026-12-16, once [ADR 0008][adr8] and [ADR 0009][adr9] existed.
 - **Unencrypted systems first.**
   Each encrypted system is decided on its own, later;
   the table of encrypted systems below is evidence for those decisions, not a recommendation to approve now.
@@ -819,3 +824,5 @@ Every source is a note of this repository, read on 2026-12-13 at commit `234baa1
 [s07]: ../../spikes/R5-07-toy-recompiler.md
 [nx-sum]: ../systems/nintendo/R1-14-nintendo-switch-family.md#summary
 [p04-online]: ../systems/overview/R1-04-primer-modern.md#recommendation-8
+[adr8]: ../../../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
+[adr9]: ../../../adr/0009-put-every-core-behind-one-trait-contract-with-host-services.md

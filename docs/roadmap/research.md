@@ -324,8 +324,8 @@ Done when all are done.
 Each depends on every item in phases 1 to 5.
 
 - [x] **R6-01** System scope: what each system needs, its risks, and a proposed order.
-      Provisional, by the owner on 2026-12-13: its order is a target,
-      confirmed after R6-04 and the first architecture decisions.
+      Approved by the owner on 2026-12-16: its order, a target, is confirmed unchanged by ADRs 0008 and 0009;
+      the 3DS's place stays provisional until its encryption is decided.
 - [x] **R6-02** Quality targets: accuracy, latency, memory, binary size, battery, and startup time.
       Provisional, by the owner on 2026-12-15: its wall-clock floors wait on the Arm reference board, the phones,
       and the latency rig.
@@ -333,8 +333,8 @@ Each depends on every item in phases 1 to 5.
       Provisional, by the owner on 2026-12-15:
       its host-layering candidate waits on the SwiftUI shell running on an iPhone, in R5-01's deferred device runs.
 - [x] **R6-04** Seed requirements, drawn from the feature baseline and the quality targets.
-      Provisional, by the owner on 2026-12-15: its waves wait on R6-01's order being confirmed,
-      and its hardware checks on the reference board, the phones, the latency rig, and a television device.
+      Provisional, by the owner on 2026-12-15: its waves were confirmed with R6-01's order on 2026-12-16,
+      and its hardware checks wait on the reference board, the phones, the latency rig, and a television device.
 - [x] **R6-05** Exit review: what we still do not know, and whether requirements can start.
       Approved by the owner on 2026-12-15.
       The roadmap is completed with it: the deferred items R5-06, R5-10, and R5-12, and the deferred device runs,
