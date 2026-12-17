@@ -1,6 +1,6 @@
 ---
 title: Count each machine's time in master-clock ticks
-status: draft
+status: approved
 date: 2026-12-16
 ---
 
