@@ -13,17 +13,21 @@ It is for a reader who has not read the ADRs.
 The examples below are illustrative.
 
 An overview decides nothing.
-Every statement links to the ADR or research note it comes from.
+A statement that an ADR or research note decides links to it.
+A statement that none covers needs no link, and must not read as a decision.
 A choice that is hard to reverse is an ADR; the overview links to it.
 
 Three rules hold in every section:
 
 - **Every mention of an ADR is a link to it,** so a reader can open it without searching.
-  The examples below show the form; the contract fails a "Decided by" line with no link.
+  The examples below show the form; the contract fails a mention that is not a link.
+  Link where an ADR decides the point, and do not add links for their own sake.
 - **No code.**
   An overview holds no listings, snippets, signatures, or names of types and functions.
   It says what a part is for; the code says how, and a document that repeats the code goes stale with every change.
   Where a reader needs that detail, link to the interface specification or to the folder that holds the code.
+  A fenced block is a Mermaid diagram, or plain text marked `text`, such as a folder layout or a sample of output.
+  The contract fails a block in any other language.
 - **A diagram that needs a key has one, outside the diagram.**
   A diagram needs a key when it gives meaning to a colour, an arrow style, or a shape.
   Put the key straight after the diagram, as a small table or as a Mermaid block of its own,
@@ -132,12 +136,13 @@ Each entry holds:
 - `**Does not:**` one thing a reader might expect to find there that belongs to another part, as a rule an ADR states.
   It marks the part's edge: two neighbours are told apart by what each leaves to the other.
 - `**Decided by:**` the ADRs that fix it, each as a link.
+  Leave the line out for a part that no ADR covers.
 - A diagram of the part's inside, where it helps.
 
 **Leave out:** crate names, library picks, and detail for one console.
 
 **Length:** five to twelve lines for each part.
-The contract fails an entry that lacks any of the three labelled lines.
+The contract fails an entry that lacks an "Example" or a "Does not" line, and a "Decided by" line that holds no link.
 This section holds only the entries, so in a real overview nothing sits between its heading and the first part.
 
 ### Session
@@ -174,10 +179,8 @@ Each is written once, against the Contract.
 - A Mermaid diagram first: a sequence diagram for a task that happens at run time,
   a flowchart for a task that a person carries out.
   Add a second diagram where the task has two halves, such as saving and loading, and a key where one is needed.
-- Bullets that give the ADR behind each step.
-- Only steps an ADR fixes.
-  Where a diagram cannot avoid a step that no ADR covers, a closing line that starts "No ADR covers:" names it,
-  so that the diagram is not read as a decision.
+- Bullets that explain the steps, each with its ADR where one fixes the step.
+  A step that no ADR covers needs no link.
 
 **Leave out:** exact calls and their order of arguments; those belong to an interface specification.
 Steps a person follows belong in a playbook.

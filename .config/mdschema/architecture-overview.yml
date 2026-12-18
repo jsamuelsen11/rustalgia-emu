@@ -1,5 +1,6 @@
 # Contract: Architecture overview. A system, or one part of it, in one place, in plain words and diagrams.
-# Unknown frontmatter fields and the single-title rule are enforced by `mise run lint:contracts`.
+# Unknown frontmatter fields, the single-title rule, and the languages allowed in a fenced block
+# are enforced by `mise run lint:contracts`.
 frontmatter:
   fields:
     - name: title
@@ -18,6 +19,9 @@ structure:
     forbidden_text:
       - pattern: "(^|[^\\[])ADR [0-9]{4}"
         regex: true
+      # A "Decided by" line is optional, but one that is present holds a link.
+      - pattern: "(?m)^\\*\\*Decided by:\\*\\*[^\\[\\n]*$"
+        regex: true
     children:
       - heading: "## Scope"
         allow_additional: true
@@ -35,12 +39,10 @@ structure:
             count:
               min: 1
               max: 0
-            # Every part gives one example, one thing it leaves to another part, and the decision that fixes it.
+            # Every part gives one example and one thing it leaves to another part.
             required_text:
               - pattern: "\\*\\*Example:\\*\\* \\S"
               - pattern: "\\*\\*Does not:\\*\\* \\S"
-              # The decision is a link, so a reader can open it.
-              - pattern: "\\*\\*Decided by:\\*\\* .*\\]"
       - heading: "## Rules"
         allow_additional: true
       - heading: "## Walk-throughs"

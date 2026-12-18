@@ -165,6 +165,25 @@ A new document type needs a contract in $schemas/ and an entry in this script."
     fi
   fi
 
+  # An architecture overview holds no code: a fenced block is a Mermaid diagram or plain text.
+  if [ "$contract" = architecture-overview ]; then
+    problems=$(awk '
+      /^[ \t]*(```|~~~)/ {
+        if (open) { open = 0; next }
+        open = 1
+        lang = $0
+        gsub(/^[ \t]*(`+|~+)[ \t]*|[ \t]+$/, "", lang)
+        if (lang != "mermaid" && lang != "text") {
+          printf "%s:%d: a fenced block marked \"%s\"; an overview allows only mermaid and text\n", FILENAME, NR, lang
+        }
+      }
+    ' "$file")
+    if [ -n "$problems" ]; then
+      printf '%s\n' "$problems" >&2
+      status=1
+    fi
+  fi
+
   [ "$(basename "$file")" = _template.md ] && return 0
 
   # A folder of research notes has a guide, so a new subfolder arrives with its README.md.
