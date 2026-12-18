@@ -119,7 +119,7 @@ flowchart BT
 
 > - Session never names a console; it reaches a core only through the Contract ([ADR 0008][adr8]).
 
-## The parts
+## Diagram parts
 
 **Purpose:** say what each part is for, in words a newcomer can repeat, and where it stops.
 

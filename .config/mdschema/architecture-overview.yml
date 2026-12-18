@@ -27,7 +27,7 @@ structure:
         code_blocks:
           - lang: mermaid
             min: 1
-      - heading: "## The parts"
+      - heading: "## Diagram parts"
         children:
           - heading:
               pattern: "^### .+$"
