@@ -1,0 +1,67 @@
+# Contract: Architecture overview. A system, or one part of it, in one place, in plain words and diagrams.
+# Unknown frontmatter fields, the single-title rule, and the languages allowed in a fenced block
+# are enforced by `mise run lint:contracts`.
+frontmatter:
+  fields:
+    - name: title
+      type: string
+    - name: status
+      type: string
+      enum: [draft, approved]
+    - name: date
+      type: date
+      format: date
+structure:
+  - heading:
+      pattern: "^# .+$"
+      regex: true
+    # Every mention of an ADR by number is a link: "ADR 0008" must sit at the start of a link's text.
+    forbidden_text:
+      - pattern: "(^|[^\\[])ADR [0-9]{4}"
+        regex: true
+      # A "Decided by" line is optional, but one that is present holds a link.
+      - pattern: "(?m)^\\*\\*Decided by:\\*\\*[^\\[\\n]*$"
+        regex: true
+    children:
+      - heading: "## Scope"
+        allow_additional: true
+      - heading: "## Overview diagram"
+        allow_additional: true
+        # The diagram is the point of the section.
+        code_blocks:
+          - lang: mermaid
+            min: 1
+      - heading: "## Diagram parts"
+        children:
+          - heading:
+              pattern: "^### .+$"
+              regex: true
+            count:
+              min: 1
+              max: 0
+            # Every part gives one example and one thing it leaves to another part.
+            required_text:
+              - pattern: "\\*\\*Example:\\*\\* \\S"
+              - pattern: "\\*\\*Does not:\\*\\* \\S"
+      - heading: "## Rules"
+        allow_additional: true
+      - heading: "## Walk-throughs"
+        children:
+          - heading:
+              pattern: "^### .+$"
+              regex: true
+            count:
+              min: 1
+              max: 0
+            # A walk-through is a diagram first.
+            code_blocks:
+              - lang: mermaid
+                min: 1
+      - heading: "## Decisions"
+        allow_additional: true
+      - heading: "## Change log"
+        allow_additional: true
+# A part or a walk-through appears once.
+heading_rules:
+  unique: true
+  max_depth: 3

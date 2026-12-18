@@ -17,6 +17,7 @@ AI agents write the documents; the owner reviews and approves them.
 | `research/spikes/` | Reports on throwaway experiments | [research/spikes/README.md](research/spikes/README.md) |
 | `requirements/` | One requirement per file | |
 | `adr/` | Architecture decision records | [adr/README.md](adr/README.md) |
+| `architecture/` | Overviews of the system, or of one part of it, that explain the ADRs | |
 | `playbooks/` | The steps for tasks that are done more than once | |
 | `designs/` | Designs for work on the repository itself: what to build and why | [designs/README.md](designs/README.md) |
 | `plans/` | Implementation plans that carry out a design | [plans/README.md](plans/README.md) |
@@ -79,6 +80,7 @@ Which statuses a type may use:
 | Roadmap | yes | yes | | | yes | yes | |
 | Glossary | yes | yes | | | | | |
 | Playbook | yes | yes | | | | yes | yes |
+| Architecture overview | yes | yes | | | | | |
 
 A document moves forward only: `draft` to `approved`, then to an end state.
 A `provisional` document sits between the two: it names, in its own text, the later work that will confirm it,
@@ -86,10 +88,30 @@ and it becomes `approved` once that work confirms it, or `superseded` or `reject
 It may be relied on meanwhile, and a roadmap counts it as done.
 An approved document that needs a material change is replaced by a new one, and the old one becomes `superseded`.
 Small corrections to an approved document are made in place.
-The glossary and the playbooks are the exceptions: each is edited in place,
-as terms are added or as a task's steps change, and the owner approves each change by merging.
+The living documents are the exceptions; the next section covers them.
+
+### Living documents
+
+The glossary, the playbooks, and the architecture overviews are living documents.
+Each is edited in place and is never replaced by a new document.
+
+| Type | Changed when | In the same pull request as |
+|---|---|---|
+| Glossary | A document needs a new term, or a term's meaning changes | The document that needs it |
+| Playbook | The task's steps change, or following it turns up a pitfall | The change to the steps |
+| Architecture overview | A change makes a statement in it untrue | That change |
+
+- A living document is `draft` until the owner first approves it, and `approved` from then on.
+  There is no state for "being updated": the version on `main` is the current one,
+  and a change is a pull request until the owner merges it.
+- Each change sets `date` to the day of the change, and the owner approves the change by merging.
+- A pull request that makes a statement in a living document untrue updates the document in the same change.
+  For an architecture overview that is most often an ADR that is added, replaced, or changes status.
+- An architecture overview also adds a line to its "Change log" section, so a reader can see how current it is.
+- A living document explains and collects; it decides nothing.
+  A change that would decide something hard to reverse is an ADR first.
 
 ### Dates
 
 The `date` field is the day the document was last given its current status, written as `YYYY-MM-DD`.
-For the glossary and a playbook, which are edited in place, it is the day of the last change.
+For a living document it is the day of the last change.
