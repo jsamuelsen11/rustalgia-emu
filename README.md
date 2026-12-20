@@ -27,7 +27,7 @@ The [documentation guide](docs/README.md) explains the document types, their str
 | `docs/adr/` | Architecture decision records, named `NNNN-<slug>.md` |
 | `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.md` |
 | `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.md` |
-| `docs/roadmap/` | Roadmaps, starting with the [research roadmap](docs/roadmap/research.md) |
+| `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.md) |
 | `docs/designs/` | Designs for work on the repository itself |
 | `docs/plans/` | Implementation plans that carry out a design |
 | `.config/` | Tool versions, tasks, git hooks, and every tool's configuration |
