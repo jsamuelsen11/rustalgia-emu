@@ -11,7 +11,7 @@ An overview explains the ADRs and decides nothing.
 
 | File | Holds |
 |---|---|
-| [overview.md](overview.md) | The eleven modules, the apps on each platform, the rules, and six walk-throughs |
+| [overview.md](overview.md) | The eleven modules, the apps on each platform, the rules, and five walk-throughs |
 
 An overview of one part of the system is a file of its own, named for the part.
 Subfolders are allowed and follow the same contract.

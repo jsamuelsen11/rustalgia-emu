@@ -472,7 +472,8 @@ sequenceDiagram
 - The core cannot tell a touch from a pad: it reads the same input packet ([ADR 0008][adr8]).
   From there the frame runs as in the first walk-through.
 - Which touch layout is in use is a setting of the app's, stored by the Host library like any other.
-  The layout format is one format, held by the library ([ADR 0018][adr18], provisional).
+  Layouts are described in one format on every platform, held by the library; that is one way to describe a layout,
+  not one layout ([ADR 0018][adr18], provisional).
 - Haptics go the other way: the library asks, and the app drives the phone ([ADR 0018][adr18], provisional).
 - A phone takes a controller too.
   The iPhone app reads controllers and touch, and the Android app reads input events and touch
@@ -502,37 +503,6 @@ sequenceDiagram
 - A value is handed to the module that declared it; no module looks one up ([ADR 0012][adr12]).
 - A setting that changes emulation is an input: a change during a run enters at a frame boundary ([ADR 0012][adr12]).
 - A new console's settings therefore appear on every platform with no change to an app ([ADR 0012][adr12]).
-
-### Adding a console
-
-```mermaid
-flowchart TB
-  start[A console on the roadmap] --> prot{Are its games encrypted or signed?}
-  prot -->|yes| own[It needs an ADR of its own before it is built]
-  prot -->|no| fw[Find its firmware class and its default boot path]
-  own -->|taken up, for decrypted input only| fw
-  fw --> parts[Add the processors and chips it lacks]
-  parts --> core[Write its core in Systems]
-  core --> offer[Add a line in each adapter that offers it]
-  offer --> gate[Pass the required checks]
-  gate --> done[No feature and no shell changes to take it]
-```
-
-- A console whose games are encrypted or signed is decided on its own, in an ADR, before it is built.
-  The DS is the one already decided ([ADR 0014][adr14]).
-- Every console falls into a firmware class, which sets how it boots by default ([ADR 0015][adr15]).
-- A new processor arrives with a plain interpreter and the seam for other engines ([ADR 0013][adr13]).
-- The core is a group of crates in Systems.
-  It implements the core interface, declares its settings and inputs, and calls the host services ([ADR 0009][adr9]).
-- The core chooses how finely its parts keep step, and states its rates as exact fractions ([ADR 0010][adr10]).
-- The core owns all its state by value, and gives each saved field a key that never changes ([ADR 0011][adr11]).
-- Each setting it declares has a stable key and a class: it changes emulation, or it does not ([ADR 0012][adr12]).
-- The core declares whether it needs a recompiler, can use one, or does not need one.
-  A console that needs one is not offered in a build without one, such as an iPhone store build ([ADR 0013][adr13]).
-- The required checks include the four determinism tests ([ADR 0011][adr11]) and the test gate ([ADR 0016][adr16]).
-- No feature module and no shell changes ([ADR 0008][adr8]); each adapter that offers the console gains a line
-  ([ADR 0009][adr9]),
-  and the new console's settings appear in every shell with no change to a shell ([ADR 0012][adr12]).
 
 ## Decisions
 
