@@ -109,19 +109,20 @@ flowchart TD
     desktop["Rust frontend: Windows, Linux, macOS, and the web"]
   end
   shells --> adapters["Adapters: the bridge from each app to the shared code"]
-  adapters --> lib["The shared Rust library: Host library, Session, and Tools"]
-  adapters --> cores["Systems and Engines: the consoles"]
+  adapters --> lib["Host library, with Session and Tools"]
+  adapters --> cores["Systems and Engines: the consoles, and their recompilers"]
 ```
 
 Who does what, from the table in [ADR 0018][adr18], which is the part the phone runs may change:
 
-| Job | Shared library | Desktop frontend | iPhone app | Android app |
+| Job | Shared Rust library | Desktop frontend | iPhone and iPad app | Android app |
 |---|---|---|---|---|
 | Emulation, states, settings | Owns | - | - | - |
 | Picture | Draws | Gives a window | Gives a view | Gives a surface |
-| Sound | Mixes and resamples | The device stream | The audio session | Performance hints |
+| Frame timing | Takes a target time | Present modes, refresh rate | The display link | The frame callback |
+| Sound | Mixes, resamples, buffers | The device stream | The audio session | Performance hints |
 | Input devices | The packet a core reads | Pads and keys | Controllers and touch | Input events and touch |
-| Pacing and input mapping | Decides | Feeds ticks and events | The same | The same |
+| Pacing and input mapping | Decides | Feeds display ticks and events | The same | The same |
 | Files | Takes bytes and descriptors | Pickers and paths | Picker and bookmarks | Storage grants |
 | Life cycle | Pauses, saves, resumes on request | Window events | Scenes, the save deadline | Activity, configuration |
 | Haptics and sensors | Asks | Pad rumble | Haptics and motion | Vibrator and sensors |
@@ -133,10 +134,12 @@ Who does what, from the table in [ADR 0018][adr18], which is the part the phone 
   ([ADR 0018][adr18], provisional).
 - Emulation, states, and emulation settings are the same on every platform.
   A state saved on one loads on every other that offers its console ([ADR 0018][adr18], provisional).
-- Menus, the game library's screens, settings screens, and a phone's touch controls belong to the app,
-  which draws what the Host library holds.
-  The game's picture, and anything drawn over it, belongs to the library ([ADR 0008][adr8]).
-- A player on a phone uses the touch controls or a controller; both walk-throughs are below.
+- Menus, the game library's screens, and settings screens belong to the app,
+  which draws them from what the Host library holds; a phone's touch controls are the app's too.
+  The game's picture, and anything drawn over it, belongs to the library
+  ([ADR 0008][adr8]; the exact line is [ADR 0018][adr18]'s, provisional).
+- A player on a phone uses the touch controls or a controller
+  ([ADR 0018][adr18], provisional); both walk-throughs are below.
 - What the screens look like, and which interface toolkit and graphics stack draw them, are not chosen:
   [ADR 0018][adr18] leaves them to design.
 
@@ -468,14 +471,14 @@ sequenceDiagram
 - The touch controls are the phone app's ([ADR 0008][adr8]), and the app reads the touch
   ([ADR 0018][adr18], provisional).
 - The Host library maps the touch to one of the console's buttons.
-  It is the same mapping that serves a pad or a keyboard, with turbo, hold, and chords ([ADR 0008][adr8]).
-- The core cannot tell a touch from a pad: it reads the same input packet ([ADR 0008][adr8]).
+  The same module maps a pad or a keyboard, with turbo, hold, and chords ([ADR 0008][adr8]).
+- The core never sees the touch: it reads an input packet ([ADR 0008][adr8]) through a host service ([ADR 0009][adr9]).
   From there the frame runs as in the first walk-through.
 - Which touch layout is in use is a setting of the app's, stored by the Host library like any other.
-  Layouts are described in one format on every platform, held by the library; that is one way to describe a layout,
-  not one layout ([ADR 0018][adr18], provisional).
+  The layout format is one format, held by the library ([ADR 0018][adr18], provisional).
+  This document reads that as one way to describe a layout, not as one layout.
 - Haptics go the other way: the library asks, and the app drives the phone ([ADR 0018][adr18], provisional).
-- A phone takes a controller too.
+- An iPhone takes a controller too, and this document reads Android's "input events" the same way.
   The iPhone app reads controllers and touch, and the Android app reads input events and touch
   ([ADR 0018][adr18], provisional); a controller follows the walk-through above.
 
