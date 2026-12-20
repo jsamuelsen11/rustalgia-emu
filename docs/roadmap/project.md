@@ -1,6 +1,6 @@
 ---
 title: Project roadmap
-status: draft
+status: approved
 date: 2026-12-20
 ---
 
