@@ -95,6 +95,51 @@ How to read it, from [ADR 0008][adr8] unless a bullet cites another:
 - Only Adapters join a core, an engine, and the Host library into something that runs.
   A console that is offered is a line in each adapter that offers it ([ADR 0009][adr9]).
 
+### The apps on each platform
+
+The picture above shows the modules.
+This one shows what the top band becomes on each platform ([ADR 0018][adr18], provisional until the phone runs).
+An arrow means "depends on".
+
+```mermaid
+flowchart TD
+  subgraph shells [Shells: one app for each kind of platform]
+    ios["Swift app: iPhone and iPad"]
+    android["Kotlin app: Android"]
+    desktop["Rust frontend: Windows, Linux, macOS, and the web"]
+  end
+  shells --> adapters["Adapters: the bridge from each app to the shared code"]
+  adapters --> lib["The shared Rust library: Host library, Session, and Tools"]
+  adapters --> cores["Systems and Engines: the consoles"]
+```
+
+Who does what, from the table in [ADR 0018][adr18], which is the part the phone runs may change:
+
+| Job | Shared library | Desktop frontend | iPhone app | Android app |
+|---|---|---|---|---|
+| Emulation, states, settings | Owns | - | - | - |
+| Picture | Draws | Gives a window | Gives a view | Gives a surface |
+| Sound | Mixes and resamples | The device stream | The audio session | Performance hints |
+| Input devices | The packet a core reads | Pads and keys | Controllers and touch | Input events and touch |
+| Pacing and input mapping | Decides | Feeds ticks and events | The same | The same |
+| Files | Takes bytes and descriptors | Pickers and paths | Picker and bookmarks | Storage grants |
+| Life cycle | Pauses, saves, resumes on request | Window events | Scenes, the save deadline | Activity, configuration |
+| Haptics and sensors | Asks | Pad rumble | Haptics and motion | Vibrator and sensors |
+
+- Windows and Linux take the Rust frontend. macOS, the web, and Linux handhelds take it as optional hosts
+  ([ADR 0018][adr18], provisional).
+- Each phone gets a native app, so that it uses the platform's own life cycle, storage, input, and frame timing.
+  The app is thin: a feature lives in the shared library, so it is written once and reaches every platform
+  ([ADR 0018][adr18], provisional).
+- Emulation, states, and emulation settings are the same on every platform.
+  A state saved on one loads on every other that offers its console ([ADR 0018][adr18], provisional).
+- Menus, the game library's screens, settings screens, and a phone's touch controls belong to the app,
+  which draws what the Host library holds.
+  The game's picture, and anything drawn over it, belongs to the library ([ADR 0008][adr8]).
+- A player on a phone uses the touch controls or a controller; both walk-throughs are below.
+- What the screens look like, and which interface toolkit and graphics stack draw them, are not chosen:
+  [ADR 0018][adr18] leaves them to design.
+
 ## Diagram parts
 
 ### Contract
@@ -401,6 +446,62 @@ sequenceDiagram
   It reads an input packet, and the console's own controller ports, as the game sees them, are part of the core,
   with shared peripherals in Components ([ADR 0008][adr8]).
 - Rumble goes the other way: the library asks, and the shell drives the device ([ADR 0018][adr18], provisional).
+
+### Playing with touch controls on a phone
+
+```mermaid
+sequenceDiagram
+  participant Player
+  participant Shell as Phone app
+  participant Adapter
+  participant Host as Host library
+  participant Core
+  Note over Shell: shows the touch controls, from the layout in use
+  Player->>Shell: presses the on-screen A button
+  Shell->>Adapter: the touch
+  Adapter->>Host: the same, as an event
+  Note over Host: maps the touch to the console's A button
+  Host->>Core: run until the frame ends
+  Core->>Host: asks for the input recorded for this frame
+```
+
+- The touch controls are the phone app's ([ADR 0008][adr8]), and the app reads the touch
+  ([ADR 0018][adr18], provisional).
+- The Host library maps the touch to one of the console's buttons.
+  It is the same mapping that serves a pad or a keyboard, with turbo, hold, and chords ([ADR 0008][adr8]).
+- The core cannot tell a touch from a pad: it reads the same input packet ([ADR 0008][adr8]).
+  From there the frame runs as in the first walk-through.
+- Which touch layout is in use is a setting of the app's, stored by the Host library like any other.
+  The layout format is one format, held by the library ([ADR 0018][adr18], provisional).
+- Haptics go the other way: the library asks, and the app drives the phone ([ADR 0018][adr18], provisional).
+- A phone takes a controller too.
+  The iPhone app reads controllers and touch, and the Android app reads input events and touch
+  ([ADR 0018][adr18], provisional); a controller follows the walk-through above.
+
+### Showing a settings screen
+
+```mermaid
+sequenceDiagram
+  participant Shell
+  participant Host as Host library
+  participant Core
+  Core->>Host: declares its settings, as typed data
+  Shell->>Host: asks for the declarations and the current values, through an adapter
+  Note over Shell: draws the settings screen from them
+  Shell->>Host: the user's change
+  Note over Host: stores the value
+  Host->>Core: hands the value to the core that declared it
+```
+
+- A core declares its settings as typed data through the Contract, and any shell draws them.
+  A settings screen names no console ([ADR 0008][adr8]).
+- Cores, Session, Tools, and the Host library all declare settings.
+  In Rustalgia's own apps only the Host library stores them ([ADR 0012][adr12]).
+- A shell gets the declarations and the current values from the store, and sends the user's changes back
+  ([ADR 0012][adr12]).
+- A value is handed to the module that declared it; no module looks one up ([ADR 0012][adr12]).
+- A setting that changes emulation is an input: a change during a run enters at a frame boundary ([ADR 0012][adr12]).
+- A new console's settings therefore appear on every platform with no change to an app ([ADR 0012][adr12]).
 
 ### Adding a console
 
