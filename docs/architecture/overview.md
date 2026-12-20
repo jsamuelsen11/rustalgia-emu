@@ -1,7 +1,7 @@
 ---
 title: Architecture overview
-status: draft
-date: 2026-12-17
+status: approved
+date: 2026-12-20
 ---
 
 # Architecture overview
