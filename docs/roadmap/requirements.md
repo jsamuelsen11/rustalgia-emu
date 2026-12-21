@@ -1,7 +1,7 @@
 ---
 title: Requirements roadmap
-status: draft
-date: 2026-12-20
+status: approved
+date: 2026-12-21
 ---
 
 # Requirements roadmap
@@ -196,6 +196,7 @@ One comparison, made for this roadmap on 2026-12-20, found the cases below; each
 
 Eight weaker cases, on F-06, Q-02, Q-14, A-01, A-02, A-20, A-21, and the word "overlay" in I-02 and I-08,
 are in [issue 249][i249], which keeps the whole list for P2-01.
+Each item that owns a case has a sub-issue of that issue, or of [issue 251][i251], listing its cases.
 The ADRs also fix rules that no seed states, such as a promise that old settings keep their meaning,
 and a loader that treats every state file as untrusted;
 an item writes one only if it passes the test under [What counts as a requirement](#what-counts-as-a-requirement).
