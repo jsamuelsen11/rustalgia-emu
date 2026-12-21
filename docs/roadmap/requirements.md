@@ -100,12 +100,16 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   A seed that is turned down gets no file; `rejected` is the status of a file the owner turns down.
   The pull request lists every seed of the item with its file, or with the reason it was merged, split, or turned down.
 - An item is done when each of its files is merged as `approved` or `provisional`, or as `rejected`,
-  and its entries in the list of requirements that wait for a decision are current.
+  its entries in the list of requirements that wait for a decision are current, and the issue it settles,
+  named with the item under [Milestones](#milestones), is closed.
 - A requirement whose check needs a machine the project lacks is also written now and proposed as `provisional`.
   It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
 - [ADRs 0007 to 0018][adrs] are not taken as fixed.
-  Where a seed and an ADR disagree, the pull request puts the question to the owner,
-  the requirement is written as the owner decides, and an issue records what [P2-01][project] must then correct.
+  Where a seed disagrees with an ADR or with a research note, the pull request puts the question to the owner,
+  and the requirement is written as the owner decides.
+  Where an ADR holds a rule that no seed states, the item writes the need behind it, or records why none is needed.
+  The issue an item settles lists its cases of all three kinds.
+  The item ticks each case there, and notes on [issue 249][i249] what [P2-01][project] must then correct.
 - A `low` requirement may name a `high` one whose file a later item writes; it cites the seed until then.
 - An item starts only when the items it depends on are done.
   Work found to belong to a later stage is recorded as an issue.
@@ -196,7 +200,8 @@ One comparison, made for this roadmap on 2026-12-20, found the cases below; each
 
 Eight weaker cases, on F-06, Q-02, Q-14, A-01, A-02, A-20, A-21, and the word "overlay" in I-02 and I-08,
 are in [issue 249][i249], which keeps the whole list for P2-01.
-Each item that owns a case has a sub-issue of that issue, or of [issue 251][i251], listing its cases.
+Each item that owns a case has a sub-issue of that issue, or of [issue 251][i251], listing its cases;
+the item names it under [Milestones](#milestones).
 The ADRs also fix rules that no seed states, such as a promise that old settings keep their meaning,
 and a loader that treats every state file as untrusted;
 an item writes one only if it passes the test under [What counts as a requirement](#what-counts-as-a-requirement).
@@ -494,10 +499,13 @@ These five set the consoles, the hosts, the limits, and the places for data that
 - [ ] **RQ1-02** Platforms: requirements for supported devices, the floors on each, what one optional host needs,
       and what is the same on every host.
       Depends on RQ0-01 and RQ1-01.
+      Settles [issue 253][i253].
 - [ ] **RQ1-03** Legal, privacy and security: requirements for legal limits.
       Depends on RQ1-01.
+      Settles [issue 254][i254].
 - [ ] **RQ1-04** Legal, privacy and security: requirements for privacy and security.
       Depends on RQ1-02.
+      Settles [issue 255][i255].
 - [ ] **RQ1-05** Data and storage: requirements for files and storage.
       Depends on RQ1-02.
 
@@ -507,10 +515,13 @@ Done when every item that has not been dropped is done.
 
 - [ ] **RQ2-01** Emulation: requirements for processors, memory and timing.
       Depends on RQ1-01.
+      Settles [issue 256][i256].
 - [ ] **RQ2-02** Emulation: requirements for picture, sound, and accessories.
       Depends on RQ1-01 and RQ2-01.
+      Settles [issue 257][i257].
 - [ ] **RQ2-03** Features: requirements for states and saves.
       Depends on RQ1-01, RQ1-05, RQ2-01, and RQ2-12.
+      Settles [issue 258][i258].
 - [ ] **RQ2-04** Features: requirements for playing a game: starting and controlling it, controls, speed,
       and the library.
       Depends on RQ1-01, RQ1-02, RQ1-03, RQ1-05, RQ2-12, and RQ2-16.
@@ -519,18 +530,23 @@ Done when every item that has not been dropped is done.
       Depends on RQ1-03, RQ1-04, RQ2-02, RQ2-03, and RQ2-04.
 - [ ] **RQ2-06** Player experience: requirements for accessibility and language.
       Depends on RQ1-02 and RQ2-04.
+      Settles [issue 259][i259].
 - [ ] **RQ2-07** Player experience: requirements for responsiveness, getting into a game, operating it,
       never losing progress, errors and recovery, and diagnostics and support.
       Depends on RQ1-02, RQ1-04, RQ2-03, and RQ2-04.
+      Settles [issue 260][i260].
 - [ ] **RQ2-08** Testing: requirements for the accuracy gate, determinism checks, and performance measurement.
       Depends on RQ1-01, RQ1-02, RQ1-03, RQ2-01, and RQ2-03.
+      Settles [issue 261][i261].
 - [ ] **RQ2-09** Project and engineering: requirements for code rules, dependencies and the toolchain,
       and licences and copied code.
       Depends on RQ1-03 and RQ2-01.
+      Settles [issue 262][i262].
 - [ ] **RQ2-10** Release and distribution: requirements for verifying a release and for the release process.
       Depends on RQ1-03, RQ1-04, RQ2-08, RQ2-09, and RQ2-15.
 - [ ] **RQ2-11** Data and storage: requirements for settings.
       Depends on RQ1-05, RQ2-01, and RQ2-12.
+      Settles [issue 263][i263].
 - [ ] **RQ2-12** Data and storage: requirements for game identity, data about particular games, memory cards,
       and a console's own storage.
       Depends on RQ1-01, RQ1-03, RQ1-05, RQ2-02, and RQ2-16.
@@ -538,11 +554,14 @@ Done when every item that has not been dropped is done.
       Depends on RQ1-02 and RQ2-03.
 - [ ] **RQ2-14** Release and distribution: requirements for store builds, installing, and updating.
       Depends on RQ1-02, RQ1-03, RQ1-04, and RQ2-10.
+      Settles [issue 264][i264].
 - [ ] **RQ2-15** Testing: requirements for what runs on each change and before a release, device coverage,
       hostile input, and test content.
       Depends on RQ1-02, RQ1-03, RQ1-04, and RQ2-08.
+      Settles [issue 265][i265].
 - [ ] **RQ2-16** Emulation: requirements for game files and firmware.
       Depends on RQ1-01, RQ1-03, and RQ1-05.
+      Settles [issue 266][i266].
 - [ ] **RQ2-17** Platforms: requirements for display and sound on the host.
       Depends on RQ1-02 and RQ2-02.
 - [ ] **RQ2-18** Project and engineering: requirements for what may be read, who wrote what,
@@ -551,6 +570,7 @@ Done when every item that has not been dropped is done.
 - [ ] **RQ2-19** Project and engineering: requirements for contributions, money and hosting,
       requests to take something down, and how a document cites.
       Depends on RQ1-03 and RQ2-18.
+      Settles [issue 267][i267].
 - [ ] **RQ2-20** Emulation: requirements for what each console of waves 2 to 7 needs alone.
       Depends on RQ1-01, RQ2-02, RQ2-11, RQ2-12, RQ2-16, and RQ2-17.
 - [ ] **RQ2-21** Features: requirements for the detail of each `could` feature.
@@ -637,6 +657,21 @@ The pull request that writes the requirement marks the entry.
 [adrs]: ../adr/README.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
 [i251]: https://github.com/jsamuelsen11/rustalgia-emu/issues/251
+[i253]: https://github.com/jsamuelsen11/rustalgia-emu/issues/253
+[i254]: https://github.com/jsamuelsen11/rustalgia-emu/issues/254
+[i255]: https://github.com/jsamuelsen11/rustalgia-emu/issues/255
+[i256]: https://github.com/jsamuelsen11/rustalgia-emu/issues/256
+[i257]: https://github.com/jsamuelsen11/rustalgia-emu/issues/257
+[i258]: https://github.com/jsamuelsen11/rustalgia-emu/issues/258
+[i259]: https://github.com/jsamuelsen11/rustalgia-emu/issues/259
+[i260]: https://github.com/jsamuelsen11/rustalgia-emu/issues/260
+[i261]: https://github.com/jsamuelsen11/rustalgia-emu/issues/261
+[i262]: https://github.com/jsamuelsen11/rustalgia-emu/issues/262
+[i263]: https://github.com/jsamuelsen11/rustalgia-emu/issues/263
+[i264]: https://github.com/jsamuelsen11/rustalgia-emu/issues/264
+[i265]: https://github.com/jsamuelsen11/rustalgia-emu/issues/265
+[i266]: https://github.com/jsamuelsen11/rustalgia-emu/issues/266
+[i267]: https://github.com/jsamuelsen11/rustalgia-emu/issues/267
 [project]: project.md
 [r601]: ../research/topics/synthesis/R6-01-system-scope.md
 [r602]: ../research/topics/synthesis/R6-02-quality-targets.md
