@@ -11,6 +11,8 @@ date: 2026-11-17
 
 This file is the template for a requirement.
 A requirement states one thing Rustalgia must do or be, in a way that can be tested.
+It is a living document: it is edited in place, by the process under "Living documents" in `docs/README.md`,
+and each change sets `date` and adds a line to "Change log".
 The example below is illustrative; it is not an accepted requirement.
 
 To use this template:
@@ -34,7 +36,7 @@ To use this template:
 | `level` | `high` for what a user or the project needs. `low` for a technical detail that serves a high one. |
 | `priority` | `must`, `should`, or `could`, as defined below the table. |
 | `status` | `draft` when you open the pull request. Only the owner sets `approved`, `provisional`, or `rejected`. |
-| `date` | The day the status last changed, as `YYYY-MM-DD`. |
+| `date` | The day of the last change, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.
 
@@ -55,6 +57,7 @@ If the statement contains "and", it is probably two requirements.
 - [Acceptance criteria](#acceptance-criteria)
 - [Dependencies](#dependencies)
 - [Notes](#notes)
+- [Change log](#change-log)
 <!-- tocstop -->
 
 ## Statement
@@ -144,3 +147,20 @@ They belong in an ADR.
 
 > - Open: whether the 50 millisecond limit can hold for systems with large memory.
 > - "State" is defined in the glossary.
+
+## Change log
+
+**Purpose:** record what has already changed in the requirement, so a reader can see what it said before, and why.
+It is a history, not a list of changes to come.
+
+**Write:** one bullet for each merged change, newest first: the date, what changed, and what caused the change.
+The first bullet records the first version.
+
+**Leave out:** corrections of spelling and formatting.
+
+**Length:** one line for each change.
+
+**Example:**
+
+> - 2027-03-02: the limit rose from 50 to 80 milliseconds, after the measurement on the first playable build.
+> - 2026-12-21: first version.

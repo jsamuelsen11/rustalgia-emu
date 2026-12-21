@@ -64,3 +64,6 @@ For a roadmap they mean:
 
 Adding, dropping, or reordering items is a normal pull request; the roadmap stays `approved`.
 A change to the Goal or the Scope means a new roadmap, and the old one becomes `superseded`.
+
+A `completed` roadmap is not changed, with one exception.
+Where it lists work that waits, an entry is marked when that work is done; nothing else changes.

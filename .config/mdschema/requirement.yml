@@ -14,7 +14,7 @@ frontmatter:
       enum: [must, should, could]
     - name: status
       type: string
-      enum: [draft, approved, provisional, rejected, superseded, retired]
+      enum: [draft, approved, provisional, rejected, retired]
     - name: date
       type: date
       format: date
@@ -36,4 +36,6 @@ structure:
         allow_additional: true
       - heading: "## Notes"
         optional: true
+        allow_additional: true
+      - heading: "## Change log"
         allow_additional: true
