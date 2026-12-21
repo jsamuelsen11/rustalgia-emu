@@ -14,6 +14,7 @@ date: 2026-12-20
   - [What counts as a requirement](#what-counts-as-a-requirement)
   - [How items work](#how-items-work)
   - [The categories](#the-categories)
+  - [What the research adds to the seeds](#what-the-research-adds-to-the-seeds)
   - [The items](#the-items)
   - [Checks that wait for hardware](#checks-that-wait-for-hardware)
   - [Where a seed and an ADR already disagree](#where-a-seed-and-an-adr-already-disagree)
@@ -38,8 +39,8 @@ It matters because stage 2 checks the architecture against these files, and stag
 ## Scope
 
 - The 106 seed requirements of [R6-04][r604], each turned into a file, merged with another, or turned down.
-- What the seeds lack: the consoles themselves, the host platforms, most of security, licensing, the basics of play,
-  the game library, and how a release is verified and made.
+- What the seeds lack, found by a check of every research note:
+  [What the research adds to the seeds](#what-the-research-adds-to-the-seeds) says how.
 - The requirements that wait, with what brings each back.
 - How a requirement is added or changed once it is written.
 
@@ -93,56 +94,84 @@ It is a decision among the requirements, and [P1-03][project] makes it.
 
 ### The categories
 
-There are eight categories, each about one part of the system or one limit on all of it.
+There are nine categories, each about one part of the system or one limit on all of it.
 Each has sub-categories, and every requirement has its home in one sub-category.
 
 | Category | What it answers |
 |---|---|
 | Emulation | What the emulated machines must do |
 | Features | What a player can do with a game |
+| Data and storage | What Rustalgia keeps for the player, where, and how it stays safe |
 | Player experience | How Rustalgia must feel to use, as outcomes that can be measured |
-| Platforms | Where Rustalgia runs, and the floors it keeps on each device |
+| Platforms | Where Rustalgia runs, the floors it keeps, and how it behaves on each host |
 | Release and distribution | How a release is verified, made, and brought to a user |
 | Testing | What the tests and measurements themselves must do |
 | Project and engineering | Rules on how the code is written and where it comes from |
 | Legal, privacy and security | Limits on the whole product |
 
+### What the research adds to the seeds
+
+R6-04 distilled its seeds from the other notes, and left much out.
+On 2026-12-20 nine readers went through all 136 research notes and listed every need a note implies.
+They found about 1,900 candidate needs before duplicates were removed, and about 1,200 of those had no seed.
+The list was a check on this roadmap and was not kept; each item reads the notes of its sub-categories again.
+
+The check added the Data and storage category, the sub-categories on how Rustalgia behaves on a host, diagnostics,
+and larger estimates for release, testing, and game files.
+
+The research is silent on some needs a player would expect.
+An item writes these with no note behind them, and puts each to the owner:
+
+- Defaults for settings, resetting them, and moving them to another device.
+- A disk that fills or is removed during play.
+- State slots, their names, and saving automatically.
+- Scanning a library, and matching saves to a game whose file was renamed.
+- Restoring from a backup, and what an uninstall leaves behind.
+
 ### The items
 
 A sub-category expected to pass about twelve files has an item of its own, so that no review grows too large.
-The rest of a category is one item, or two where it would otherwise pass about twenty files.
+The rest of a category is split so that an item stays near twenty-five files.
 N1-01 is the exception: its files are one for each console, alike in form, and it may take a pull request for each wave.
 "Seeds" counts the seeds of R6-04 that fall in the item, and "Files" is an estimate of what the item produces.
 
 | Item | Category | The item | Seeds | Files |
 |---|---|---|---|---|
-| N1-01 | Emulation | Consoles and models | 1 | 28 |
-| N1-02 | Platforms | All of it | 11 | 20 |
-| N1-03 | Legal, privacy and security | Legal limits | 10 | 17 |
+| N1-01 | Emulation | Consoles and models | 1 | 30 |
+| N1-02 | Platforms | Devices and floors | 11 | 20 |
+| N1-03 | Legal, privacy and security | Legal limits | 10 | 24 |
 | N1-04 | Legal, privacy and security | Privacy and security | 4 | 12 |
+| N1-05 | Data and storage | Files and storage | 0 | 25 |
 | N2-01 | Emulation | Processors, memory and timing | 11 | 15 |
-| N2-02 | Emulation | Picture, sound, files and accessories | 5 | 20 |
+| N2-02 | Emulation | Picture, sound and accessories | 1 | 16 |
 | N2-03 | Features | States and saves | 8 | 13 |
-| N2-04 | Features | Playing a game | 8 | 18 |
+| N2-04 | Features | Playing a game | 7 | 22 |
 | N2-05 | Features | Rewind, cheats, online play and picture | 13 | 16 |
 | N2-06 | Player experience | Accessibility and language | 10 | 13 |
-| N2-07 | Player experience | Responsiveness and reliability | 10 | 15 |
-| N2-08 | Testing | All of it | 5 | 10 |
-| N2-09 | Project and engineering | All of it | 8 | 10 |
-| N2-10 | Release and distribution | All of it | 2 | 12 |
-| All | | | 106 | 219 |
+| N2-07 | Player experience | Responsiveness, reliability and support | 10 | 21 |
+| N2-08 | Testing | Accuracy, determinism and speed | 5 | 18 |
+| N2-09 | Project and engineering | All of it | 8 | 14 |
+| N2-10 | Release and distribution | Verifying and making a release | 0 | 25 |
+| N2-11 | Data and storage | Settings | 1 | 15 |
+| N2-12 | Data and storage | Game identity and console storage | 0 | 16 |
+| N2-13 | Platforms | Life cycle, heat and memory | 0 | 12 |
+| N2-14 | Release and distribution | Stores, installing and updating | 2 | 20 |
+| N2-15 | Testing | What runs, on which devices, with what | 0 | 18 |
+| N2-16 | Emulation | Game files and firmware | 4 | 22 |
+| N2-17 | Platforms | Display and sound on the host | 0 | 18 |
+| All | | | 106 | 405 |
 
 The sub-categories of each item, the seeds in each, and what the seeds leave out:
 
 - **N1-01, consoles and models.**
-  Which consoles Rustalgia emulates, which models and regions of each, what it takes for one to count as running,
-  and what a console that contains another must do (A-13).
+  Which consoles Rustalgia emulates and which it will not, which models and regions of each,
+  what it takes for one to count as running, and what a console that contains another must do (A-13).
   No seed says which consoles Rustalgia emulates.
   The item writes one requirement for each console of [R6-01][r601]'s seven waves,
   and one for each thing a later console asks of the shared code, such as playing from a disc or a second screen.
   The 3DS and the PSP are proposed as `provisional`; what confirms each is the owner's decision on its encryption,
   which R6-01 asks for.
-- **N1-02, platforms.**
+- **N1-02, devices and floors.**
   - Supported devices: which phones, computers, and other hosts, and from which system versions.
     No seed.
   - Speed floors: Q-04 to Q-07.
@@ -154,36 +183,45 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   What Rustalgia must never contain or do because of the law, and what its own licence asks of every build: P-05, P-06,
   P-08 to P-11, and P-14 to P-17.
   The seeds cover games, firmware, keys, makers' logos and services, dumping guides, and cheat lists.
-  They miss the licence terms of a shipped build and names that are trade marks.
+  They miss the licence terms of a shipped build, patents in media formats, the project's own name and marks,
+  a statement that it is not affiliated with any maker, game artwork, and money.
 - **N1-04, privacy and security.**
   - Privacy: P-01, P-03, and P-04.
   - Security: P-02.
     No seed treats a file as untrusted input: a game, a state, a patch, or a cheat.
+- **N1-05, files and storage.** No seed.
+  - Where things live: games, saves, states, firmware, and settings on each host, by that host's rules.
+  - Reaching the player's files: a folder the player grants, and access that is revoked or lost.
+  - Missing, moved, and damaged files, and storage that fills or is removed.
+  - Lasting data kept apart from caches the system may delete.
+  - Backup, and moving data in and out.
 - **N2-01, processors, memory and timing.**
   What must hold of the emulated machine itself: the same result from the same input, several machines at once,
   a reference for every processor, and what a core lets a feature read or replay.
   A-01 to A-05, A-07, A-09, A-18, A-19, A-21, and A-22.
-- **N2-02, picture, sound, files and accessories.**
+- **N2-02, picture, sound and accessories.**
   - Picture: what a console's video output must reproduce.
     No seed.
   - Sound: A-08.
-  - Game files and firmware: which files Rustalgia reads, and how a game starts with or without firmware.
-    F-12, P-07, P-12, and P-13.
-  - Accessories: what the shared code needs for controllers and memory cards.
+  - Accessories: what the shared code needs for controllers, memory cards, rumble, sensors, a microphone, and a camera,
+    and what is plugged into each port.
     No seed; a link between two machines is a feature, in N2-05.
 - **N2-03, states and saves.**
   States, battery saves, and the promise that an old one still loads.
   F-01 to F-04, and A-14 to A-17.
   Seeds with homes elsewhere touch battery saves: A-16 here gives them a version, A-32 flushes one at a failure,
   and F-22 syncs them.
-  None covers moving a save in or out by hand, or a save's safety when power or storage fails.
+  None covers slots and names for states, saving automatically, or a save's safety when power fails.
 - **N2-04, playing a game.**
-  - Starting and controlling a game: start from a file, pause, reset, and resume after a phone suspends the app.
+  - Starting and controlling a game: the first run, starting from a file, pause, reset,
+    and what the menu in a game must offer.
     No seed; every other seed assumes these.
   - Controls: F-10, F-11, I-12, I-13, and I-15.
+    The seeds miss a mapping that works with no setup, controllers that come and go, shortcuts,
+    and entering text with a controller.
   - Speed: F-08 and I-14.
-  - Library and settings: adding games, finding them, and changing settings.
-    F-06.
+  - Library: adding games, finding them, and what is shown for each.
+    No seed.
 - **N2-05, rewind, cheats, online play and picture.**
   - Rewind, run-ahead and replay: F-07, F-16, and F-17.
   - Cheats and tools: F-05, F-15, and F-19.
@@ -195,7 +233,7 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
     The input aids R6-04 files with these, such as turbo and holds, have their home under controls in N2-04.
   - Language: I-09 to I-11.
     The seeds miss which languages ship.
-- **N2-07, responsiveness and reliability.**
+- **N2-07, responsiveness, reliability and support.**
   - Responsiveness: Q-08 to Q-11, Q-18, and I-08.
   - Getting into a game: Q-17.
   - Operating it by controller, touch, and television remote: I-07.
@@ -203,29 +241,65 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Errors and recovery: A-31.
     The seeds give a failure message only for missing firmware, an encrypted image, and a mismatched state;
     none sets a general rule.
-- **N2-08, testing.**
+  - Diagnostics and support: what a player can hand over with a bug report, and a list of how well each game runs.
+    No seed.
+- **N2-08, accuracy, determinism and speed.**
   - The accuracy gate: Q-01, Q-02, and A-30.
     No seed gives an accuracy aim for consoles graded Weak or for the PS2's graphics chip; W-12 holds that.
   - Determinism checks: A-06.
   - Performance measurement: Q-03.
-  - Checks on real hardware: no seed.
+    The seeds miss one method for measuring speed, on hardware kept for it.
 
   A requirement in another category says how it is checked.
-  This category holds only what the tests and measurements themselves must do.
+  The Testing category holds only what the tests and measurements themselves must do.
 - **N2-09, project and engineering.**
   - Code rules: A-10 to A-12, A-25, and A-26.
   - Dependencies and the toolchain: A-27 to A-29.
   - Licences and copied code: the licences of dependencies, and code taken from elsewhere.
     No seed; A-27 covers only where a dependency is fetched from.
+  - Rules nothing else holds: see below.
 
+  The research holds many rules on how the project is run: what may be read, who wrote what, and how a document cites.
+  [ADRs 0001 to 0006][adrs] and the repository's checks already hold most of them.
+  The item writes a requirement only for a rule that none of those holds, and lists the rest with where each lives.
   A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
-- **N2-10, release and distribution.**
+- **N2-10, verifying and making a release.** No seed.
   - Verifying a release: what must be shown before any release ships.
+  - The release process: versions, signing and the custody of keys, the source offered beside every build,
+    builds that can be reproduced, and what each build must carry.
+- **N2-11, settings.**
+  - How settings are layered: for everything, for one console, and for one game.
+    F-06.
+  - Defaults, resetting, and carrying settings across an update.
     No seed.
-  - The release process: signing, versions, and what each build must carry.
+  - Settings of a console: its region, its model, and the settings a console keeps in its own memory.
     No seed.
+- **N2-12, game identity and console storage.** No seed.
+  - Telling which game a file is, and what kind of save it uses.
+  - Data about particular games: whether Rustalgia ships any, and what it may hold.
+  - Memory cards and a console's own storage: sharing a card between games, and managing what is on it.
+- **N2-13, life cycle, heat and memory.** No seed.
+  - The app's life cycle: being sent to the background, suspended, or ended by the system; rotation and resizing;
+    a call or another interruption.
+  - Heat, and a system that runs short of memory.
+- **N2-14, stores, installing and updating.**
   - Store builds: A-20.
+    The seeds miss the rules of each store and the upkeep each asks every year.
   - Installing and updating: Q-19.
+- **N2-15, what runs, on which devices, with what.** No seed.
+  - What is built and tested on every change, and what before a release.
+  - Device coverage, and checks on real hardware.
+  - Hostile input: testing every reader of a file with malformed data.
+  - Test content: where test programs come from, and their licences.
+- **N2-16, game files and firmware.**
+  Which files Rustalgia reads, and how a game starts with or without firmware.
+  F-12, P-07, P-12, and P-13.
+  The seeds miss discs, games on several discs, archives, patches, and firmware as a file the player supplies:
+  recognising it, and warning when it is the wrong one.
+- **N2-17, display and sound on the host.** No seed.
+  - Showing the picture: shape, scaling, full screen, and the layout of a console with two screens.
+  - Graphics that differ by device: a floor, and what happens on a device below it or with a faulty driver.
+  - Sound devices: choosing one, losing one, and sharing sound with other apps.
 
 ### Checks that wait for hardware
 
@@ -255,8 +329,8 @@ One comparison, made for this roadmap on 2026-12-20, found the cases below; each
 
 | Seed | ADR | What differs | Item |
 |---|---|---|---|
-| F-12, P-13 | 0015 | The Dreamcast starts with no file as a `must` in the ADR; P-13 is `should` | N2-02 |
-| F-12 | 0015 | Nintendo 64 games that use one lock-out chip are not supported | N2-02 |
+| F-12, P-13 | 0015 | The Dreamcast starts with no file as a `must` in the ADR; P-13 is `should` | N2-16 |
+| F-12 | 0015 | Nintendo 64 games that use one lock-out chip are not supported | N2-16 |
 | P-05 | 0014, 0015 | HTTPS and the Dreamcast's scrambling are not decryption code | N1-03 |
 | P-06 | 0014, 0015 | A key is wider: values that authenticate, and lock-out chip values | N1-03 |
 | P-08 | 0014 | Stronger: naming a tool counts as linking to it | N1-03 |
@@ -313,7 +387,7 @@ Nothing else starts before it.
 ### Phase 1: what Rustalgia is
 
 Done when every item that has not been dropped is done.
-These four set the consoles, the hosts, and the limits that every later requirement refers to.
+These five set the consoles, the hosts, the limits, and the places for data that every later requirement refers to.
 
 - [ ] **N1-01** Emulation: requirements for consoles and models.
       Depends on N0-01.
@@ -323,6 +397,8 @@ These four set the consoles, the hosts, and the limits that every later requirem
       Depends on N1-01.
 - [ ] **N1-04** Legal, privacy and security: requirements for privacy and security.
       Depends on N1-02.
+- [ ] **N1-05** Data and storage: requirements for files and storage.
+      Depends on N1-02.
 
 ### Phase 2: what it does, and how well
 
@@ -330,30 +406,44 @@ Done when every item that has not been dropped is done.
 
 - [ ] **N2-01** Emulation: requirements for processors, memory and timing.
       Depends on N1-01.
-- [ ] **N2-02** Emulation: requirements for picture, sound, game files and firmware, and accessories.
-      Depends on N1-01, N1-03, and N2-01.
-- [ ] **N2-03** Features: requirements for states and saves.
+- [ ] **N2-02** Emulation: requirements for picture, sound, and accessories.
       Depends on N1-01 and N2-01.
+- [ ] **N2-03** Features: requirements for states and saves.
+      Depends on N1-01, N1-05, and N2-01.
 - [ ] **N2-04** Features: requirements for playing a game: starting and controlling it, controls, speed,
-      and the library and settings.
-      Depends on N1-01 and N1-02.
+      and the library.
+      Depends on N1-01, N1-02, and N1-05.
 - [ ] **N2-05** Features: requirements for rewind, run-ahead and replay, cheats and tools, achievements, online play,
       links and sync, and picture enhancements.
       Depends on N1-03, N1-04, N2-03, and N2-04.
 - [ ] **N2-06** Player experience: requirements for accessibility and language.
       Depends on N1-02 and N2-04.
 - [ ] **N2-07** Player experience: requirements for responsiveness, getting into a game, operating it,
-      never losing progress, and errors and recovery.
+      never losing progress, errors and recovery, and diagnostics and support.
       Depends on N1-02, N1-04, N2-03, and N2-04.
-- [ ] **N2-08** Testing: requirements for the accuracy gate, determinism checks, performance measurement,
-      and checks on real hardware.
+- [ ] **N2-08** Testing: requirements for the accuracy gate, determinism checks, and performance measurement.
       Depends on N1-01, N1-02, N2-01, and N2-03.
 - [ ] **N2-09** Project and engineering: requirements for code rules, dependencies and the toolchain,
-      and licences and copied code.
+      licences and copied code, and the rules nothing else holds.
       Depends on N1-03 and N2-01.
-- [ ] **N2-10** Release and distribution: requirements for verifying a release, the release process, store builds,
-      and installing and updating.
-      Depends on N1-02, N1-03, N1-04, and N2-08.
+- [ ] **N2-10** Release and distribution: requirements for verifying a release and for the release process.
+      Depends on N1-03, N2-08, and N2-15.
+- [ ] **N2-11** Data and storage: requirements for settings.
+      Depends on N1-05 and N2-01.
+- [ ] **N2-12** Data and storage: requirements for game identity, data about particular games, memory cards,
+      and a console's own storage.
+      Depends on N1-01, N1-03, and N1-05.
+- [ ] **N2-13** Platforms: requirements for the app's life cycle, heat, and low memory.
+      Depends on N1-02 and N2-03.
+- [ ] **N2-14** Release and distribution: requirements for store builds, installing, and updating.
+      Depends on N1-02, N1-03, N1-04, and N2-10.
+- [ ] **N2-15** Testing: requirements for what runs on each change and before a release, device coverage, hostile input,
+      and test content.
+      Depends on N1-02 and N2-08.
+- [ ] **N2-16** Emulation: requirements for game files and firmware.
+      Depends on N1-01, N1-03, and N1-05.
+- [ ] **N2-17** Platforms: requirements for display and sound on the host.
+      Depends on N1-02 and N2-02.
 
 ### Phase 3: the review
 
@@ -371,8 +461,8 @@ An entry is not an item: it has no checkbox, and it does not hold back a phase.
 The entries follow the order of the items; the item named with each keeps it current,
 and the pull request that writes the requirement marks the entry.
 
-- **W-01** (N1-01, for N2-02 too) What one console of waves 2 to 7 needs alone: its accessories, its own file formats,
-  its models and regions, and its screen layouts.
+- **W-01** (N1-01, for N2-02 and N2-16 too) What one console of waves 2 to 7 needs alone: its accessories,
+  its own file formats, its models and regions, and its screen layouts.
   Safe because only that console's core uses it; what a console asks of the shared code is written now.
   Brought back by the design of its wave, in stage 5.
 - **W-02** (N1-01) Consoles in no wave, such as the Atari 2600, the PC Engine, the Neo Geo, the home computers,
@@ -385,7 +475,7 @@ and the pull request that writes the requirement marks the entry.
 - **W-04** (N1-02) What one optional host needs alone, such as storage in a browser.
   Safe because no shared code depends on it, and the memory floors of Q-12 to Q-14 already bind those builds.
   Brought back by the first build for a television or the web.
-- **W-05** (N2-10) Which of the PS1, Nintendo 64, Saturn, and Dreamcast an iPhone store build carries.
+- **W-05** (N2-14) Which of the PS1, Nintendo 64, Saturn, and Dreamcast an iPhone store build carries.
   Safe because each core already declares whether it needs a recompiler (A-22).
   Brought back by the phone runs of [R5-07][s507], with the first phone build.
 - **W-06** (N1-02) A floor for the energy a phone uses during play; R6-02 leaves the figure to a phone measurement.
@@ -412,11 +502,11 @@ and the pull request that writes the requirement marks the entry.
   and for the PS2's graphics chip.
   Safe because Q-01 pins their results against regressions meanwhile.
   Brought back by a measurement in that console's wave.
-- **W-13** (N2-10) What one store or route asks beyond the routes the seeds name, such as Google Play.
+- **W-13** (N2-14) What one store or route asks beyond the routes the seeds name, such as Google Play.
   Safe because what every release must show is written now.
   Brought back by the release roadmap.
 
-Items N1-03, N2-01, N2-07, and N2-09 have nothing that waits.
+The other items have nothing that waits yet.
 
 ## Out of scope
 
@@ -437,9 +527,17 @@ Items N1-03, N2-01, N2-07, and N2-09 have nothing that waits.
 
 ## Risks and open questions
 
-- **More than half the files have no seed behind them.**
-  About 113 of 219 come from this roadmap's reading of what the seeds lack, not from R6-04.
-  Each such file names the research note or ADR it rests on, or the pull request says that none does.
+- **Three files in four have no seed behind them.**
+  About 299 of 405 come from the check of the research notes, not from R6-04.
+  Each such file names the research note it rests on, or says that none does and puts the need to the owner.
+- **The check of the research was coarse.**
+  Its readers skimmed some notes, their lists were not compared with the notes line by line,
+  and the lists were not kept.
+  An item reads its notes again; the estimates above show relative size only.
+- **The research and the seeds disagree in places.**
+  The check met five cases, among them the rate at which a core emits sound (A-08), what a build does at a panic (A-31),
+  and what online play needs against P-02 and P-03.
+  Each item puts its cases to the owner, as it does for a seed and an ADR.
 - **Many architecture seeds may fail the test for a requirement.**
   R6-04 wrote its 32 architecture rules as rules on the code, and the test turns down a rule that picks a design.
   The estimates above assume most pass; an item that turns many down says so, and the count falls.
@@ -451,7 +549,7 @@ Items N1-03, N2-01, N2-07, and N2-09 have nothing that waits.
   Whether a need is a feature or a matter of player experience will be clear only once both hold requirements.
   The guide of N0-01 records each ruling, and a change of home is a small correction.
 - **The size rule is a first guess.**
-  Twelve files to a sub-category and twenty to an item are starting figures.
+  Twelve files to a sub-category and twenty-five to an item are starting figures.
   An item that finds it is too large for one review is split in a normal pull request.
 - **Limits that cut across parts are easy to under-cover.**
   Security, accessibility, and legal limits each keep one home so that each can be checked as a whole,
