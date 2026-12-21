@@ -7,6 +7,40 @@ date: 2026-12-07
 
 # Rust with Kotlin
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [What Android asks of JNI code](#what-android-asks-of-jni-code)
+  - [Hand-written JNI with the jni crate](#hand-written-jni-with-the-jni-crate)
+  - [UniFFI's Kotlin output](#uniffis-kotlin-output)
+  - [The surface](#the-surface)
+  - [Threads, coroutines, and performance hints](#threads-coroutines-and-performance-hints)
+  - [Audio off the JVM](#audio-off-the-jvm)
+  - [Life cycle: configuration changes, saved state, and process death](#life-cycle-configuration-changes-saved-state-and-process-death)
+  - [Panics, errors, and crash reports](#panics-errors-and-crash-reports)
+  - [Building the Rust library: cargo-ndk and Mozilla's plugin](#building-the-rust-library-cargo-ndk-and-mozillas-plugin)
+  - [Gradle, 16 KiB pages, symbols, and ABIs](#gradle-16-kib-pages-symbols-and-abis)
+  - [Caching the build in CI](#caching-the-build-in-ci)
+  - [Who ships Rust in Android apps, and what it cost](#who-ships-rust-in-android-apps-and-what-it-cost)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Binding A: hand-written JNI with the jni crate](#binding-a-hand-written-jni-with-the-jni-crate)
+  - [Binding B: UniFFI-generated Kotlin](#binding-b-uniffi-generated-kotlin)
+  - [Binding C: a GameActivity shell through android-activity](#binding-c-a-gameactivity-shell-through-android-activity)
+  - [Binding D: Binding A for the hot path, UniFFI for the cold surface](#binding-d-binding-a-for-the-hot-path-uniffi-for-the-cold-surface)
+  - [Packaging A: cargo-ndk run from a Gradle task](#packaging-a-cargo-ndk-run-from-a-gradle-task)
+  - [Packaging B: Mozilla's rust-android-gradle plugin](#packaging-b-mozillas-rust-android-gradle-plugin)
+  - [Packaging C: a prebuilt AAR from a separate pipeline](#packaging-c-a-prebuilt-aar-from-a-separate-pipeline)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia's Kotlin app on Android should call the Rust core,

@@ -6,6 +6,24 @@ date: 2026-12-16
 
 # Declare settings in each module and store them in the Host library
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [One configuration module that every module reads](#one-configuration-module-that-every-module-reads)
+  - [Strings declared by the core](#strings-declared-by-the-core)
+  - [One typed record for each core, owned by the frontend](#one-typed-record-for-each-core-owned-by-the-frontend)
+  - [Typed declarations from each module, stored in one place, and handed down](#typed-declarations-from-each-module-stored-in-one-place-and-handed-down)
+- [Decision](#decision)
+  - [Who declares, who stores, who uses](#who-declares-who-stores-who-uses)
+  - [The layers](#the-layers)
+  - [Settings that change emulation](#settings-that-change-emulation)
+  - [Versions](#versions)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 A setting is a value the user may change: a core's accuracy level, the length of rewind, the sound latency.

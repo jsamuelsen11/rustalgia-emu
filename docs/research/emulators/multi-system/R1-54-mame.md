@@ -8,6 +8,34 @@ date: 2026-11-30
 
 # MAME
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and the device model](#parts-and-the-device-model)
+  - [How time advances](#how-time-advances)
+  - [How processors are executed](#how-processors-are-executed)
+  - [Memory](#memory)
+  - [How video is produced](#how-video-is-produced)
+  - [How audio is produced](#how-audio-is-produced)
+  - [How state is saved, rewound, and replayed](#how-state-is-saved-rewound-and-replayed)
+  - [Debugger, scripting, and tools](#debugger-scripting-and-tools)
+  - [Stated policy on accuracy and preservation](#stated-policy-on-accuracy-and-preservation)
+  - [Status, review, and releases](#status-review-and-releases)
+  - [Tests and published results](#tests-and-published-results)
+  - [History and maintenance](#history-and-maintenance)
+  - [Licence and provenance](#licence-and-provenance)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 MAME is a framework that emulates arcade boards, consoles, computers,

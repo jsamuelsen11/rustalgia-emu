@@ -5,6 +5,9 @@ ignore-hidden = false
 [default]
 # Skip words made only of capitals and digits. They are acronyms, licence codes, and statute numbers, not prose.
 extend-ignore-words-re = ["^[A-Z0-9]+$"]
+# Skip the anchor of a link. A contents entry's anchor is its heading with the punctuation removed, so "family's"
+# becomes "familys". The heading text is checked, and the anchor only repeats it.
+extend-ignore-re = ["\\]\\(#[^)\\s]*\\)"]
 
 [default.extend-words]
 # Correctly spelled words that the checker takes for typos. Each maps to itself.

@@ -6,6 +6,26 @@ date: 2026-11-21
 
 # Read sources by tier, under a licence compatibility test
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Keep ADR 0001, and leave the new rules in the notes and the register](#keep-adr-0001-and-leave-the-new-rules-in-the-notes-and-the-register)
+  - [Replace ADR 0001, keeping the open test as a named list](#replace-adr-0001-keeping-the-open-test-as-a-named-list)
+  - [Replace ADR 0001, with the compatibility test as the open test](#replace-adr-0001-with-the-compatibility-test-as-the-open-test)
+- [Decision](#decision)
+  - [Open tier](#open-tier)
+  - [Walled tier](#walled-tier)
+  - [Closed tier](#closed-tier)
+  - [Tainted tier](#tainted-tier)
+  - [Terms](#terms)
+  - [Sources that are not emulators](#sources-that-are-not-emulators)
+  - [Evaluating a new source](#evaluating-a-new-source)
+  - [In every tier](#in-every-tier)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 [ADR 0001](0001-restrict-reading-by-licence-tier.md) sorts every source into four tiers and says what each allows.

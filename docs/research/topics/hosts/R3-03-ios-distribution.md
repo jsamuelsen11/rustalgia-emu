@@ -7,6 +7,36 @@ date: 2026-12-04
 
 # iOS: App Store policy and other distribution routes
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [The guidelines an emulator meets](#the-guidelines-an-emulator-meets)
+  - [How the rule has moved](#how-the-rule-has-moved)
+  - [What reviewed emulator apps show](#what-reviewed-emulator-apps-show)
+  - [Payment and the agreement's code rules](#payment-and-the-agreements-code-rules)
+  - [Apple's terms and the GPL, re-read](#apples-terms-and-the-gpl-re-read)
+  - [Notarization and the EU routes](#notarization-and-the-eu-routes)
+  - [Japan, Brazil, the UK, and the US](#japan-brazil-the-uk-and-the-us)
+  - [Sideloading, TestFlight, and enterprise certificates](#sideloading-testflight-and-enterprise-certificates)
+  - [The account and EU trader status](#the-account-and-eu-trader-status)
+  - [Privacy, export, and age ratings](#privacy-export-and-age-ratings)
+  - [Review, updates, and removal](#review-updates-and-removal)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. The App Store with interpreters only](#1-the-app-store-with-interpreters-only)
+  - [2. An EU, Japanese, and Brazilian marketplace (AltStore PAL)](#2-an-eu-japanese-and-brazilian-marketplace-altstore-pal)
+  - [3. Sideloaded builds for advanced users](#3-sideloaded-builds-for-advanced-users)
+  - [4. No iOS build until the policy settles](#4-no-ios-build-until-the-policy-settles)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia can reach iPhone and iPad users, and what each route demands and risks;

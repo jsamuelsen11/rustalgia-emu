@@ -8,6 +8,26 @@ date: 2026-11-27
 
 # Gambatte
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [The parts, as the prose states them](#the-parts-as-the-prose-states-them)
+  - [What the core offers a host](#what-the-core-offers-a-host)
+  - [Time, the processor, and staying in step](#time-the-processor-and-staying-in-step)
+  - [Hardware modes and boot](#hardware-modes-and-boot)
+  - [Video and audio](#video-and-audio)
+  - [Save states](#save-states)
+  - [What could not be learned](#what-could-not-be-learned)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Gambatte is a Game Boy and Game Boy Color emulator in C++ by one author,

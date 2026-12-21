@@ -7,6 +7,34 @@ date: 2026-12-04
 
 # Android: Play policy, developer verification, and other distribution routes
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Google Play: what the policies bar](#google-play-what-the-policies-bar)
+  - [Google Play: how emulators meet the code rule](#google-play-how-emulators-meet-the-code-rule)
+  - [Google Play: platform, data, payment, and account rules](#google-play-platform-data-payment-and-account-rules)
+  - [Google Play: listings and removals](#google-play-listings-and-removals)
+  - [Developer verification](#developer-verification)
+  - [F-Droid, IzzyOnDroid, and Obtainium](#f-droid-izzyondroid-and-obtainium)
+  - [Other stores, devices, and the EU](#other-stores-devices-and-the-eu)
+  - [Signing keys and the GPL](#signing-keys-and-the-gpl)
+  - [Paid builds and copies](#paid-builds-and-copies)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Google Play](#1-google-play)
+  - [2. F-Droid](#2-f-droid)
+  - [3. Direct downloads with developer verification](#3-direct-downloads-with-developer-verification)
+  - [4. Several routes at once with one signing key](#4-several-routes-at-once-with-one-signing-key)
+  - [5. Handset makers' stores](#5-handset-makers-stores)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia can reach Android users, and what each route demands and risks: Google Play, F-Droid,

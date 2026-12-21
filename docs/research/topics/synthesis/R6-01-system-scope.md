@@ -7,6 +7,34 @@ date: 2026-12-16
 
 # System scope
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The criteria and how each is rated](#the-criteria-and-how-each-is-rated)
+  - [Value: the owner's tiers and what users run](#value-the-owners-tiers-and-what-users-run)
+  - [What each system needs](#what-each-system-needs)
+  - [Systems inside systems](#systems-inside-systems)
+  - [Shared components](#shared-components)
+  - [What must be designed before the first system, and which system tests it](#what-must-be-designed-before-the-first-system-and-which-system-tests-it)
+  - [Legal risk](#legal-risk)
+  - [Test oracles](#test-oracles)
+  - [Host reach](#host-reach)
+  - [Systems the notes hand to this note](#systems-the-notes-hand-to-this-note)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Value first](#1-value-first)
+  - [2. A ladder of shared components](#2-a-ladder-of-shared-components)
+  - [3. Gated waves](#3-gated-waves)
+  - [How the order changes with the weighting](#how-the-order-changes-with-the-weighting)
+  - [What would change the order](#what-would-change-the-order)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what each candidate system needs, what risks it carries,

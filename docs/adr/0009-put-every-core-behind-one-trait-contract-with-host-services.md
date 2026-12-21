@@ -6,6 +6,26 @@ date: 2026-12-16
 
 # Put every core behind one trait contract with host services
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [A libretro-compatible API as the contract](#a-libretro-compatible-api-as-the-contract)
+  - [A Rust trait contract of Rustalgia's own, with a trait for each host service](#a-rust-trait-contract-of-rustalgias-own-with-a-trait-for-each-host-service)
+  - [A C ABI of Rustalgia's own as the contract](#a-c-abi-of-rustalgias-own-as-the-contract)
+  - [A message protocol](#a-message-protocol)
+- [Decision](#decision)
+  - [The shape](#the-shape)
+  - [The call unit](#the-call-unit)
+  - [Ownership](#ownership)
+  - [What a core may not reach](#what-a-core-may-not-reach)
+  - [What crosses](#what-crosses)
+  - [One core inside another](#one-core-inside-another)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 [ADR 0008][adr8] puts a Contract module between the emulated machines and everything that serves them.

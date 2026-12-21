@@ -7,6 +7,39 @@ date: 2026-12-02
 
 # Development patterns
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [One person carries most projects](#one-person-carries-most-projects)
+  - [Review, contribution rules, and AI policies differ widely](#review-contribution-rules-and-ai-policies-differ-widely)
+  - [Tests rarely gate merges, and oracles are often other emulators](#tests-rarely-gate-merges-and-oracles-are-often-other-emulators)
+  - [Accuracy against speed: the early timing grain sets the ceiling](#accuracy-against-speed-the-early-timing-grain-sets-the-ceiling)
+  - [Rewrites follow the timing model, global state, and toolkits](#rewrites-follow-the-timing-model-global-state-and-toolkits)
+  - [Save states break, and few projects promise otherwise](#save-states-break-and-few-projects-promise-otherwise)
+  - [Licences harden, bundled material is common, and enforcement follows money and encryption](#licences-harden-bundled-material-is-common-and-enforcement-follows-money-and-encryption)
+  - [Frontends and platforms: host-free cores aged well, tied frontends badly](#frontends-and-platforms-host-free-cores-aged-well-tied-frontends-badly)
+  - [Knowledge lives in chat, code comments, and stale prose](#knowledge-lives-in-chat-code-comments-and-stale-prose)
+  - [Releases slow while commits continue, and forks keep projects alive](#releases-slow-while-commits-continue-and-forks-keep-projects-alive)
+  - [What the six Rust emulators add](#what-the-six-rust-emulators-add)
+  - [Regrets and their lessons](#regrets-and-their-lessons)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Tests gate merges from the first core](#tests-gate-merges-from-the-first-core)
+  - [Tests added after the cores mature](#tests-added-after-the-cores-mature)
+  - [A written compatibility promise for states and formats](#a-written-compatibility-promise-for-states-and-formats)
+  - [No promise: states tied to the build](#no-promise-states-tied-to-the-build)
+  - [One maintainer's design](#one-maintainers-design)
+  - [Written designs and review by more than one person](#written-designs-and-review-by-more-than-one-person)
+  - [Ecosystem libraries](#ecosystem-libraries)
+  - [House libraries](#house-libraries)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what emulator authors do, what went wrong for them, and what they regret,

@@ -8,6 +8,32 @@ date: 2026-11-27
 
 # mGBA
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts](#parts)
+  - [The boundary between core and frontend](#the-boundary-between-core-and-frontend)
+  - [Threads and pacing](#threads-and-pacing)
+  - [Time](#time)
+  - [Processors](#processors)
+  - [Memory and cartridge hardware](#memory-and-cartridge-hardware)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Saved state](#saved-state)
+  - [Other features](#other-features)
+  - [Tests and continuous integration](#tests-and-continuous-integration)
+  - [Published results](#published-results)
+  - [Project and embedding](#project-and-embedding)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 mGBA is an open-tier emulator of the Game Boy Advance and the Game Boy, maintained by one regular committer,

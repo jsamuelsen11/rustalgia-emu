@@ -19,7 +19,9 @@ To use this template:
    No other fields are allowed.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the first section heading.
+4. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -34,6 +36,17 @@ One ADR records one decision.
 If you are deciding two things, write two ADRs.
 An approved ADR is never rewritten.
 A new ADR replaces it, and the old one becomes `superseded`.
+
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Call each tool directly from the hooks and from CI](#call-each-tool-directly-from-the-hooks-and-from-ci)
+  - [Define each check as a mise task, and call the tasks](#define-each-check-as-a-mise-task-and-call-the-tasks)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
 
 ## Context
 

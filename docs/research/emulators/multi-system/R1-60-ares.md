@@ -8,6 +8,29 @@ date: 2026-12-01
 
 # ares
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and the boundary](#parts-and-the-boundary)
+  - [Time and synchronisation](#time-and-synchronisation)
+  - [Processor execution](#processor-execution)
+  - [Video](#video)
+  - [Audio and pacing](#audio-and-pacing)
+  - [Save states, rewind, and run-ahead](#save-states-rewind-and-run-ahead)
+  - [Games, firmware, and storage](#games-firmware-and-storage)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and practice](#project-history-and-practice)
+  - [Corrections and additions to the surveys](#corrections-and-additions-to-the-surveys)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what [ares][a-repo] does, why it works,

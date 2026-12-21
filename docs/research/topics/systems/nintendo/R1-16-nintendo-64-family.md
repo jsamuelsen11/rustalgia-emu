@@ -7,6 +7,42 @@ date: 2026-11-26
 
 # Nintendo 64: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [Standalone emulators](#standalone-emulators)
+  - [Plugins and components](#plugins-and-components)
+  - [Frontends, libretro cores, and apps](#frontends-libretro-cores-and-apps)
+  - [Historical and official emulators](#historical-and-official-emulators)
+  - [Static recompilation and ports](#static-recompilation-and-ports)
+  - [Techniques across the family](#techniques-across-the-family)
+  - [Tests and published results](#tests-and-published-results)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Legal exposure](#legal-exposure)
+  - [Register re-check and tier calls](#register-re-check-and-tier-calls)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Study ares, and gopher64 under walled rules](#study-ares-and-gopher64-under-walled-rules)
+  - [Add a study of paraLLEl-RDP and paraLLEl-RSP](#add-a-study-of-parallel-rdp-and-parallel-rsp)
+  - [Hardware-backed suites as the oracles](#hardware-backed-suites-as-the-oracles)
+  - [Agreement with Angrylion for pixels](#agreement-with-angrylion-for-pixels)
+  - [A high-level boot with no firmware](#a-high-level-boot-with-no-firmware)
+  - [The user's PIF dump](#the-users-pif-dump)
+  - [Measure the lock-out chip on a console](#measure-the-lock-out-chip-on-a-console)
+  - [Leave CIC-NUS-6105 games unsupported](#leave-cic-nus-6105-games-unsupported)
+  - [64DD from the user's IPL dump](#64dd-from-the-users-ipl-dump)
+  - [Leave the 64DD out](#leave-the-64dd-out)
+  - [Low-level processors with no per-game hacks](#low-level-processors-with-no-per-game-hacks)
+  - [High-level microcode with per-game settings](#high-level-microcode-with-per-game-settings)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the Nintendo 64 and its 64DD disk drive, how each works,

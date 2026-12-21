@@ -7,6 +7,38 @@ date: 2026-12-02
 
 # Input and peripherals
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already record](#what-the-approved-notes-already-record)
+  - [Device range: a long tail behind one standard pad](#device-range-a-long-tail-behind-one-standard-pad)
+  - [What a device presents to the game, and when](#what-a-device-presents-to-the-game-and-when)
+  - [Light guns, pointers, and motion](#light-guns-pointers-and-motion)
+  - [Outputs, microphones, cameras, and accessories](#outputs-microphones-cameras-and-accessories)
+  - [How emulators structure devices, and where state restore bites](#how-emulators-structure-devices-and-where-state-restore-bites)
+  - [Host input APIs](#host-input-apis)
+  - [Mapping layers in the studied frontends](#mapping-layers-in-the-studied-frontends)
+  - [Touch layouts and skins](#touch-layouts-and-skins)
+  - [Haptics and accessibility](#haptics-and-accessibility)
+  - [Recording, the polling point, and lag](#recording-the-polling-point-and-lag)
+  - [What netplay needs from input](#what-netplay-needs-from-input)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. A fixed abstract pad per system](#1-a-fixed-abstract-pad-per-system)
+  - [2. A typed device model per port](#2-a-typed-device-model-per-port)
+  - [3. SDL 3 for host input on every platform](#3-sdl-3-for-host-input-on-every-platform)
+  - [4. Platform APIs for host input](#4-platform-apis-for-host-input)
+  - [5. A declarative touch-layout format of Rustalgia's own](#5-a-declarative-touch-layout-format-of-rustalgias-own)
+  - [6. Importing another app's format as the native one](#6-importing-another-apps-format-as-the-native-one)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should model the input devices a console sees, and how it should map a host's controllers,

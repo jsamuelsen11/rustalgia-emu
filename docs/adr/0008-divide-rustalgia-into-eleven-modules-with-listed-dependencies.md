@@ -6,6 +6,26 @@ date: 2026-12-16
 
 # Divide Rustalgia into eleven modules with listed dependencies
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [One shared framework, with each system built on it](#one-shared-framework-with-each-system-built-on-it)
+  - [A component library, with each system on its own](#a-component-library-with-each-system-on-its-own)
+  - [Independent cores behind one contract](#independent-cores-behind-one-contract)
+  - [A component library, with independent cores behind a contract Rustalgia owns](#a-component-library-with-independent-cores-behind-a-contract-rustalgia-owns)
+- [Decision](#decision)
+  - [The modules](#the-modules)
+  - [The dependency rules](#the-dependency-rules)
+  - [What differs from R6-03's drawing](#what-differs-from-r6-03s-drawing)
+  - [Where controllers and the interface sit](#where-controllers-and-the-interface-sit)
+  - [Where the seeds land](#where-the-seeds-land)
+  - [One frame, as an illustration](#one-frame-as-an-illustration)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Rustalgia has no code yet, and the first core's crates fix where every later part plugs in.

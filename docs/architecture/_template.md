@@ -42,7 +42,9 @@ To use this template:
    No other fields are allowed.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the first section heading.
+4. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -57,6 +59,20 @@ An overview is a living document: it is edited in place, by the process under "L
 A pull request that makes a statement in it untrue updates it in the same change;
 most often that is an ADR that is added, replaced, or changes status.
 Each change sets `date` and adds a line to "Change log".
+
+## Contents
+
+<!-- toc -->
+- [Scope](#scope)
+- [Overview diagram](#overview-diagram)
+- [Diagram parts](#diagram-parts)
+  - [Session](#session)
+- [Rules](#rules)
+- [Walk-throughs](#walk-throughs)
+  - [One frame, from a button press to the screen](#one-frame-from-a-button-press-to-the-screen)
+- [Decisions](#decisions)
+- [Change log](#change-log)
+<!-- tocstop -->
 
 ## Scope
 

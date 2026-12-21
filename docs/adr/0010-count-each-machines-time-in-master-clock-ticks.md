@@ -6,6 +6,25 @@ date: 2026-12-16
 
 # Count each machine's time in master-clock ticks
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Cooperative threads](#cooperative-threads)
+  - [One global event scheduler](#one-global-event-scheduler)
+  - [Catch-up from a leading processor, or lockstep](#catch-up-from-a-leading-processor-or-lockstep)
+  - [Each system's choice, behind one contract and one unit](#each-systems-choice-behind-one-contract-and-one-unit)
+- [Decision](#decision)
+  - [The unit](#the-unit)
+  - [The two shared parts](#the-two-shared-parts)
+  - [Keeping a machine's parts in step](#keeping-a-machines-parts-in-step)
+  - [The run call](#the-run-call)
+  - [Time from outside the machine](#time-from-outside-the-machine)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 [ADR 0009][adr9] has a host run a core "until a target emulated time" and left the unit of that time open.

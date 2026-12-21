@@ -7,6 +7,50 @@ date: 2026-11-21
 
 # Provenance controls for agent-written work
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the agent tool records, and for how long](#what-the-agent-tool-records-and-for-how-long)
+  - [What the tool can enforce, and what it cannot see](#what-the-tool-can-enforce-and-what-it-cannot-see)
+  - [What this repository's controls cover](#what-this-repositorys-controls-cover)
+  - [Provenance records beyond the tool](#provenance-records-beyond-the-tool)
+  - [Walls for agents in practice, and their failures](#walls-for-agents-in-practice-and-their-failures)
+  - [The memory problem](#the-memory-problem)
+  - [Similarity checks](#similarity-checks)
+  - [Litigation and regulation on model memory, access, and output](#litigation-and-regulation-on-model-memory-access-and-output)
+  - [Authorship and ownership of agent-written code and text](#authorship-and-ownership-of-agent-written-code-and-text)
+  - [How other projects treat and record AI involvement](#how-other-projects-treat-and-record-ai-involvement)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Keep what the tool keeps today](#1-keep-what-the-tool-keeps-today)
+  - [2. Retain transcripts privately](#2-retain-transcripts-privately)
+  - [3. Publish transcripts or full fetch archives](#3-publish-transcripts-or-full-fetch-archives)
+  - [4. Log fetches by hash](#4-log-fetches-by-hash)
+  - [5. Disclose in the commit or the pull request](#5-disclose-in-the-commit-or-the-pull-request)
+  - [6. Attribute lines to sessions, or attest builds](#6-attribute-lines-to-sessions-or-attest-builds)
+  - [7. Instruction only](#7-instruction-only)
+  - [8. Deny-list hook, as today](#8-deny-list-hook-as-today)
+  - [9. Harden the same design](#9-harden-the-same-design)
+  - [10. Allow-list network or whole-process sandbox](#10-allow-list-network-or-whole-process-sandbox)
+  - [11. Separate reader and writer sessions with a reviewed handoff](#11-separate-reader-and-writer-sessions-with-a-reviewed-handoff)
+  - [12. No restricted reading at all](#12-no-restricted-reading-at-all)
+  - [13. No similarity checks](#13-no-similarity-checks)
+  - [14. Local comparison against open-tier code](#14-local-comparison-against-open-tier-code)
+  - [15. Segregated job that holds restricted code and reports scores](#15-segregated-job-that-holds-restricted-code-and-reports-scores)
+  - [16. Hosted snippet scan](#16-hosted-snippet-scan)
+  - [17. Indicator audit of the project's own code](#17-indicator-audit-of-the-projects-own-code)
+  - [18. No authorship record](#18-no-authorship-record)
+  - [19. Record the human contribution for each change](#19-record-the-human-contribution-for-each-change)
+  - [20. Mark AI-written regions](#20-mark-ai-written-regions)
+  - [21. Require human writing of core code](#21-require-human-writing-of-core-code)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what can record and control where agent-written work comes from: logs, walls, similarity checks,

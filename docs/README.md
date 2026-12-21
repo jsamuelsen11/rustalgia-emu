@@ -56,6 +56,26 @@ A contract fixes the folder, the filename pattern, the frontmatter fields, and t
 The contracts live in `.config/mdschema/`, and `mise run lint:contracts` checks them.
 `docs/designs/` and `docs/plans/` are exempt, apart from their guides.
 
+### Contents section
+
+Every document, apart from the folder guides and the glossary, has a "Contents" section.
+It is the first section: the first `##` heading, after the title and any lines of metadata under it.
+It lists every `##` and `###` heading as a link, between `<!-- toc -->` and `<!-- tocstop -->` markers:
+
+```markdown
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+  - [A subsection](#a-subsection)
+- [Decision](#decision)
+<!-- tocstop -->
+```
+
+Never edit the list by hand.
+`mise run fmt` writes it from the headings, and `mise run check` fails when it is missing or out of date.
+The structure contracts require the section, and `mise run lint:contracts` checks it in designs and plans.
+
 ### Status
 
 Every document type uses the same words for the same states.

@@ -7,6 +7,32 @@ date: 2026-12-02
 
 # Memory: buses, address maps, and fast access
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the systems ask of a bus](#what-the-systems-ask-of-a-bus)
+  - [How the studied emulators decode addresses](#how-the-studied-emulators-decode-addresses)
+  - [Timing, open bus, and tool views](#timing-open-bus-and-tool-views)
+  - [Mappers, coprocessors, and remapping](#mappers-coprocessors-and-remapping)
+  - [Fast memory through host virtual memory](#fast-memory-through-host-virtual-memory)
+  - [Host support, page size, and the address-space budget](#host-support-page-size-and-the-address-space-budget)
+  - [Guest MMUs and code invalidation](#guest-mmus-and-code-invalidation)
+  - [Ownership in Rust](#ownership-in-rust)
+  - [Dispatch cost in Rust](#dispatch-cost-in-rust)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Handler tables per page with a slow path](#handler-tables-per-page-with-a-slow-path)
+  - [A generated or matched decoder per system](#a-generated-or-matched-decoder-per-system)
+  - [Host-virtual-memory fast memory](#host-virtual-memory-fast-memory)
+  - [A framework of device objects](#a-framework-of-device-objects)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should model buses, address maps,

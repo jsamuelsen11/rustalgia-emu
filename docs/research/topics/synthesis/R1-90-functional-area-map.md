@@ -7,6 +7,30 @@ date: 2026-12-02
 
 # Functional-area map
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The functional areas](#the-functional-areas)
+  - [Technique by emulator and area](#technique-by-emulator-and-area)
+  - [What the multi-system emulators share, and what they never share](#what-the-multi-system-emulators-share-and-what-they-never-share)
+  - [What each system class adds](#what-each-system-class-adds)
+  - [Verification, firmware, per-game data, and tools](#verification-firmware-per-game-data-and-tools)
+  - [Where the core and frontend boundary falls](#where-the-core-and-frontend-boundary-falls)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [One framework with shared components and per-system cores](#one-framework-with-shared-components-and-per-system-cores)
+  - [A component library with independent cores](#a-component-library-with-independent-cores)
+  - [Independent cores behind one frontend contract](#independent-cores-behind-one-frontend-contract)
+  - [A host that bundles other projects' cores](#a-host-that-bundles-other-projects-cores)
+  - [A device-model framework](#a-device-model-framework)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which functional areas every emulator has, which of them the emulators of many systems share,

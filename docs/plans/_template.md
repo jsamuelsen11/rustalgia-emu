@@ -23,11 +23,23 @@ To use this template:
    The writing-plans skill produces it.
 2. Copy this file to `docs/plans/YYYY-MM-DD-<topic>.md`, using the day the plan was started.
 3. Replace the guidance in every section with your content.
-4. Delete this explanation, from "This file is the template" to the "Global Constraints" heading.
+4. Delete this explanation, from "This file is the template" to the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 A plan is a record.
 Once its work is merged it is not updated, and its unticked checkboxes are left as they were.
+
+## Contents
+
+<!-- toc -->
+- [Global Constraints](#global-constraints)
+- [Review Focus](#review-focus)
+- [File Structure](#file-structure)
+- [Tasks](#tasks)
+  - [Task 1: Link checking](#task-1-link-checking)
+<!-- tocstop -->
 
 ## Global Constraints
 

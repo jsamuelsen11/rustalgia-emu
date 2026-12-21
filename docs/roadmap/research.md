@@ -6,6 +6,24 @@ date: 2026-12-15
 
 # Research roadmap
 
+## Contents
+
+<!-- toc -->
+- [Goal](#goal)
+- [Scope](#scope)
+  - [How items work](#how-items-work)
+- [Milestones](#milestones)
+  - [Phase 0: ground rules](#phase-0-ground-rules)
+  - [Phase 1: landscape](#phase-1-landscape)
+  - [Phase 2: cross-cutting engineering](#phase-2-cross-cutting-engineering)
+  - [Phase 3: host platforms](#phase-3-host-platforms)
+  - [Phase 4: technology stack](#phase-4-technology-stack)
+  - [Phase 5: hands-on spikes](#phase-5-hands-on-spikes)
+  - [Phase 6: synthesis](#phase-6-synthesis)
+- [Out of scope](#out-of-scope)
+- [Risks and open questions](#risks-and-open-questions)
+<!-- tocstop -->
+
 ## Goal
 
 Learn what it takes to build Rustalgia before designing any of it.

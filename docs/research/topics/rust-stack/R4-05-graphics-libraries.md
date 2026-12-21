@@ -7,6 +7,35 @@ date: 2026-12-07
 
 # Graphics libraries and their maturity on each host
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [What an emulator renderer asks of the library](#what-an-emulator-renderer-asks-of-the-library)
+  - [wgpu 31 against those needs](#wgpu-31-against-those-needs)
+  - [Android: the profiles against wgpu and the guests](#android-the-profiles-against-wgpu-and-the-guests)
+  - [Apple: Metal, MoltenVK, and KosmicKrisp](#apple-metal-moltenvk-and-kosmickrisp)
+  - [Windows, Linux, and the web](#windows-linux-and-the-web)
+  - [Presentation, pacing, and pipeline caches](#presentation-pacing-and-pipeline-caches)
+  - [Escape hatches below wgpu](#escape-hatches-below-wgpu)
+  - [The lower-level and alternative crates](#the-lower-level-and-alternative-crates)
+  - [How wgpu is tested](#how-wgpu-is-tested)
+  - [Releases, churn, and who ships on wgpu](#releases-churn-and-who-ships-on-wgpu)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. wgpu everywhere](#1-wgpu-everywhere)
+  - [2. wgpu, with a native Metal back end on Apple](#2-wgpu-with-a-native-metal-back-end-on-apple)
+  - [3. Native back ends per host behind Rustalgia's own trait](#3-native-back-ends-per-host-behind-rustalgias-own-trait)
+  - [4. wgpu plus a software renderer](#4-wgpu-plus-a-software-renderer)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which graphics library or libraries Rustalgia should render through on each host,

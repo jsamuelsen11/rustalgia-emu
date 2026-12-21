@@ -7,6 +7,18 @@ date: 2026-12-13
 
 # Build a settings screen in egui and Slint on Android, and prepare the iPhone run
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Run on owner hardware](#run-on-owner-hardware)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We asked whether a six-control settings screen drawn with egui 0.38.0

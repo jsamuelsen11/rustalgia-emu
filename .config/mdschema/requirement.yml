@@ -23,6 +23,8 @@ structure:
       pattern: "^# .+$"
       regex: true
     children:
+      - heading: "## Contents"
+        allow_additional: true
       - heading: "## Statement"
         allow_additional: true
       - heading: "## Rationale"

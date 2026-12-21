@@ -7,6 +7,39 @@ date: 2026-11-21
 
 # Source map
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Game Boy, Game Boy Color, and Game Boy Advance](#game-boy-game-boy-color-and-game-boy-advance)
+  - [NES, SNES, Nintendo 64, and Virtual Boy](#nes-snes-nintendo-64-and-virtual-boy)
+  - [Nintendo DS, DSi, and 3DS](#nintendo-ds-dsi-and-3ds)
+  - [GameCube, Wii, Wii U, Switch, and Switch 2](#gamecube-wii-wii-u-switch-and-switch-2)
+  - [PlayStation family](#playstation-family)
+  - [Sega, arcade, Xbox, and other systems](#sega-arcade-xbox-and-other-systems)
+  - [Processor and chip makers' manuals](#processor-and-chip-makers-manuals)
+  - [Multi-system references and archives](#multi-system-references-and-archives)
+  - [Test suites and test vectors](#test-suites-and-test-vectors)
+  - [Patterns across the hubs](#patterns-across-the-hubs)
+  - [What the evaluation cannot show](#what-the-evaluation-cannot-show)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Hubs with no stated licence or origin: keep open, or wall them](#1-hubs-with-no-stated-licence-or-origin-keep-open-or-wall-them)
+  - [2. Mixed hubs: one tier for the hub, or rules for its pages](#2-mixed-hubs-one-tier-for-the-hub-or-rules-for-its-pages)
+  - [3. Documents by the tainted reference's author that carry no such statement](#3-documents-by-the-tainted-references-author-that-carry-no-such-statement)
+  - [4. Makers' manuals whose notices restrict use](#4-makers-manuals-whose-notices-restrict-use)
+  - [5. Maker documents that survive only as third-party copies](#5-maker-documents-that-survive-only-as-third-party-copies)
+  - [6. Tests with no licence, or with expectations from an emulator](#6-tests-with-no-licence-or-with-expectations-from-an-emulator)
+  - [7. Sources whose own authors name tainted or leaked material](#7-sources-whose-own-authors-name-tainted-or-leaked-material)
+  - [8. How the PlayStation 1 primer gets its facts](#8-how-the-playstation-1-primer-gets-its-facts)
+  - [9. Rules ADR 0001 does not yet state](#9-rules-adr-0001-does-not-yet-state)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks where each system's documentation lives and what each hub says about its licence,

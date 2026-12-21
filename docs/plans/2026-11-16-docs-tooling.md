@@ -17,6 +17,24 @@ betterleaks, committed, editorconfig-checker, shellcheck, shfmt, GitHub Actions,
 
 **Spec:** `docs/designs/2026-11-16-docs-tooling-design.md`
 
+## Contents
+
+<!-- toc -->
+- [Global Constraints](#global-constraints)
+- [Review Focus](#review-focus)
+- [File Structure](#file-structure)
+  - [Task 1: Toolchain and root files](#task-1-toolchain-and-root-files)
+  - [Task 2: Formatters](#task-2-formatters)
+  - [Task 3: Markdown, spelling, and whitespace lint](#task-3-markdown-spelling-and-whitespace-lint)
+  - [Task 4: Structure contracts and coverage](#task-4-structure-contracts-and-coverage)
+  - [Task 5: Prose lint](#task-5-prose-lint)
+  - [Task 6: Links](#task-6-links)
+  - [Task 7: Secrets, workflow checks, and commit messages](#task-7-secrets-workflow-checks-and-commit-messages)
+  - [Task 8: Git hooks](#task-8-git-hooks)
+  - [Task 9: CI, Dependabot, and the pull request](#task-9-ci-dependabot-and-the-pull-request)
+  - [Task 10: GitHub settings](#task-10-github-settings)
+<!-- tocstop -->
+
 ## Global Constraints
 
 - Config lives in `.config/` unless the tool cannot read it from there.

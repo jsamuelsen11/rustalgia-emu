@@ -7,6 +7,36 @@ date: 2026-11-26
 
 # NES and SNES: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the emulators were chosen](#how-the-emulators-were-chosen)
+  - [NES and Famicom emulators](#nes-and-famicom-emulators)
+  - [SNES and Super Famicom emulators](#snes-and-super-famicom-emulators)
+  - [Frontends, mobile, and web](#frontends-mobile-and-web)
+  - [Official emulators by Nintendo](#official-emulators-by-nintendo)
+  - [Firmware](#firmware)
+  - [Legal exposure](#legal-exposure)
+  - [Difficulty and tests](#difficulty-and-tests)
+  - [Register re-checks](#register-re-checks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Emulator studies as the roadmap lists them](#emulator-studies-as-the-roadmap-lists-them)
+  - [Emulator studies with two changes](#emulator-studies-with-two-changes)
+  - [AccuracyCoin and hardware-referenced suites as the NES oracle](#accuracycoin-and-hardware-referenced-suites-as-the-nes-oracle)
+  - [A reference emulator's output as the oracle](#a-reference-emulators-output-as-the-oracle)
+  - [FDS: the user's BIOS](#fds-the-users-bios)
+  - [FDS: Rustalgia's own boot path and disk calls](#fds-rustalgias-own-boot-path-and-disk-calls)
+  - [SNES coprocessors: LLE with the user's chip images](#snes-coprocessors-lle-with-the-users-chip-images)
+  - [SNES coprocessors: Rustalgia's own HLE](#snes-coprocessors-rustalgias-own-hle)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators of the NES and SNES families are popular or respected, what each one's status, licence,

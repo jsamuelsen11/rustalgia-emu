@@ -6,6 +6,18 @@ date: 2026-11-21
 
 # Dual-license the project's documents under the GPL or CC BY-SA 4.0
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Documents under the code's licence](#documents-under-the-codes-licence)
+  - [Documents under CC BY-SA 4.0](#documents-under-cc-by-sa-40)
+  - [Dual licence](#dual-licence)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 The research notes, ADRs, and the source register are covered by the code's licence today.

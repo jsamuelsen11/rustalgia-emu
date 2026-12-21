@@ -6,6 +6,35 @@ date: 2026-12-20
 
 # Architecture overview
 
+## Contents
+
+<!-- toc -->
+- [Scope](#scope)
+- [Overview diagram](#overview-diagram)
+  - [The apps on each platform](#the-apps-on-each-platform)
+- [Diagram parts](#diagram-parts)
+  - [Contract](#contract)
+  - [Processors](#processors)
+  - [Components](#components)
+  - [Systems](#systems)
+  - [Engines](#engines)
+  - [Session](#session)
+  - [Tools](#tools)
+  - [Host library](#host-library)
+  - [Adapters](#adapters)
+  - [Shells](#shells)
+  - [Test harness](#test-harness)
+- [Rules](#rules)
+- [Walk-throughs](#walk-throughs)
+  - [One frame, from a button press to the screen](#one-frame-from-a-button-press-to-the-screen)
+  - [Saving and loading a state](#saving-and-loading-a-state)
+  - [Plugging in a controller](#plugging-in-a-controller)
+  - [Playing with touch controls on a phone](#playing-with-touch-controls-on-a-phone)
+  - [Showing a settings screen](#showing-a-settings-screen)
+- [Decisions](#decisions)
+- [Change log](#change-log)
+<!-- tocstop -->
+
 ## Scope
 
 This is the whole of Rustalgia's architecture in one place, for a reader who has not read the ADRs.

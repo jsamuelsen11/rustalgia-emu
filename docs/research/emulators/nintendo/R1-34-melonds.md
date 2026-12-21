@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # melonDS
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and the boundary](#parts-and-the-boundary)
+  - [Time and synchronisation](#time-and-synchronisation)
+  - [Processor execution and its cost model](#processor-execution-and-its-cost-model)
+  - [Memory map, cartridges, and DSi](#memory-map-cartridges-and-dsi)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Save states and saves](#save-states-and-saves)
+  - [Wireless and debugging](#wireless-and-debugging)
+  - [Tests and published results](#tests-and-published-results)
+  - [Comparison: DualSOUP](#comparison-dualsoup)
+  - [Comparison: the debugger of no$gba](#comparison-the-debugger-of-nogba)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 melonDS is the most used engine for the Nintendo DS and DSi, and the one inside most ports and frontends

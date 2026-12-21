@@ -7,6 +7,17 @@ date: 2026-12-11
 
 # Measure the binary size of two graphics stacks on Android
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We built one emulator core into an Android library with no graphics, with wgpu 31.0.1 on Vulkan and GLES,

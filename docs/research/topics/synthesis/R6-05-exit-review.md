@@ -7,6 +7,29 @@ date: 2026-12-15
 
 # Exit review
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the deferred items leave unknown](#what-the-deferred-items-leave-unknown)
+  - [R6-02's floors that no run has checked](#r6-02s-floors-that-no-run-has-checked)
+  - [Host layering on an iPhone](#host-layering-on-an-iphone)
+  - [The notes' open questions, triaged](#the-notes-open-questions-triaged)
+  - [The entries that block](#the-entries-that-block)
+  - [What the triage changed](#what-the-triage-changed)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. ADRs lead, requirements beside them](#1-adrs-lead-requirements-beside-them)
+  - [2. All ADRs first](#2-all-adrs-first)
+  - [3. All requirements first](#3-all-requirements-first)
+  - [4. Wait for the device runs](#4-wait-for-the-device-runs)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what the research still does not know,

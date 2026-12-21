@@ -8,6 +8,26 @@ date: 2026-11-21
 
 Superseded by [ADR 0006](0006-read-sources-by-tier-under-a-compatibility-test.md).
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Public documents and observation only](#public-documents-and-observation-only)
+  - [Read anything published, write independently](#read-anything-published-write-independently)
+  - [One reader/writer wall for every emulator](#one-readerwriter-wall-for-every-emulator)
+  - [Tiers by licence](#tiers-by-licence)
+- [Decision](#decision)
+  - [Open tier](#open-tier)
+  - [Walled tier](#walled-tier)
+  - [Closed tier](#closed-tier)
+  - [Tainted tier](#tainted-tier)
+  - [Sources that are not emulators](#sources-that-are-not-emulators)
+  - [Evaluating a new source](#evaluating-a-new-source)
+  - [In every tier](#in-every-tier)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Rustalgia studies existing emulators before it designs its own, and AI agents do most of the reading and writing.

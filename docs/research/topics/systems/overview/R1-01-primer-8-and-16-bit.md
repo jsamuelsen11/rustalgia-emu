@@ -7,6 +7,36 @@ date: 2026-11-21
 
 # 8-bit and 16-bit consoles and handhelds: primer
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What accuracy means here](#what-accuracy-means-here)
+  - [Processors](#processors)
+  - [Memory, buses, and cartridges](#memory-buses-and-cartridges)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Timing, synchronisation, and input](#timing-synchronisation-and-input)
+  - [Media, protection, and firmware](#media-protection-and-firmware)
+  - [Open routes for the other systems](#open-routes-for-the-other-systems)
+  - [Tests and their oracles](#tests-and-their-oracles)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Timing granularity](#timing-granularity)
+  - [Lockstep or catch-up](#lockstep-or-catch-up)
+  - [Master-clock or per-component time](#master-clock-or-per-component-time)
+  - [Revisions and models](#revisions-and-models)
+  - [Open bus and hardware faults](#open-bus-and-hardware-faults)
+  - [Test oracles](#test-oracles)
+  - [Firmware](#firmware)
+  - [Colour and sound output](#colour-and-sound-output)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how the consoles and handhelds of the 8-bit and 16-bit era work, and what that asks of an emulator.

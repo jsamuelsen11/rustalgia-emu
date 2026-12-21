@@ -22,7 +22,9 @@ To use this template:
    No other fields are allowed, and `id` must match the filename.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the first section heading.
+4. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -44,6 +46,16 @@ Priority values:
 
 One requirement per file.
 If the statement contains "and", it is probably two requirements.
+
+## Contents
+
+<!-- toc -->
+- [Statement](#statement)
+- [Rationale](#rationale)
+- [Acceptance criteria](#acceptance-criteria)
+- [Dependencies](#dependencies)
+- [Notes](#notes)
+<!-- tocstop -->
 
 ## Statement
 

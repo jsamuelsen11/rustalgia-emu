@@ -6,6 +6,24 @@ date: 2026-12-20
 
 # Project roadmap
 
+## Contents
+
+<!-- toc -->
+- [Goal](#goal)
+- [Scope](#scope)
+  - [How items work](#how-items-work)
+- [Milestones](#milestones)
+  - [Stage 0: research](#stage-0-research)
+  - [Stage 1: requirements](#stage-1-requirements)
+  - [Stage 2: architecture](#stage-2-architecture)
+  - [Stage 3: planning](#stage-3-planning)
+  - [Stage 4: foundation](#stage-4-foundation)
+  - [Stage 5: build waves](#stage-5-build-waves)
+  - [Stage 6: release](#stage-6-release)
+- [Out of scope](#out-of-scope)
+- [Risks and open questions](#risks-and-open-questions)
+<!-- tocstop -->
+
 ## Goal
 
 Rustalgia goes from an idea to a released emulator by seven stages, each started only when what it depends on is done.

@@ -6,6 +6,24 @@ date: 2026-12-16
 
 # Accept only unencrypted or decrypted games and hold no keys
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Emulate only systems whose games are not encrypted](#emulate-only-systems-whose-games-are-not-encrypted)
+  - [Decrypt at run time with keys the user supplies](#decrypt-at-run-time-with-keys-the-user-supplies)
+  - [Embed a published key](#embed-a-published-key)
+  - [Accept only decrypted input](#accept-only-decrypted-input)
+- [Decision](#decision)
+  - [The terms](#the-terms)
+  - [How a system is taken up](#how-a-system-is-taken-up)
+  - [What Rustalgia never contains or does](#what-rustalgia-never-contains-or-does)
+  - [What happens to an encrypted image](#what-happens-to-an-encrypted-image)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Some consoles encrypt their games, so a copy cannot be read without a key.

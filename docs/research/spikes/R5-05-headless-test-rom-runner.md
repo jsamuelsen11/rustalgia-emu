@@ -7,6 +7,17 @@ date: 2026-12-11
 
 # Run public test ROMs headless as a continuous-integration gate
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We asked whether self-checking test ROMs can gate every pull request through one test per ROM,

@@ -6,6 +6,25 @@ date: 2026-12-16
 
 # Enforce the engineering rules with required checks
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Rely on review, with the newest toolchain](#rely-on-review-with-the-newest-toolchain)
+  - [Gates on code and advisories, without audits](#gates-on-code-and-advisories-without-audits)
+  - [Gates on code, and a named reader for every new dependency](#gates-on-code-and-a-named-reader-for-every-new-dependency)
+- [Decision](#decision)
+  - [The gates](#the-gates)
+  - [Unsafe code](#unsafe-code)
+  - [Dependencies](#dependencies)
+  - [Toolchain](#toolchain)
+  - [The test gate](#the-test-gate)
+  - [Two points handed here](#two-points-handed-here)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Some rules cannot belong to one module: where unsafe code may sit, which dependencies may enter,

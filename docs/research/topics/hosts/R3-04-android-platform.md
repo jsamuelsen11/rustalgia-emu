@@ -7,6 +7,40 @@ date: 2026-12-04
 
 # Android: native code, storage, audio, and thermals
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Native code: the NDK, ABIs, and 16 KiB pages](#native-code-the-ndk-abis-and-16-kib-pages)
+  - [Executable memory and Play's rule on code](#executable-memory-and-plays-rule-on-code)
+  - [Activities, JNI threads, and the Rust glue](#activities-jni-threads-and-the-rust-glue)
+  - [Storage by Android version, and the document trees](#storage-by-android-version-and-the-document-trees)
+  - [All files access, app storage, backup, and sync](#all-files-access-app-storage-backup-and-sync)
+  - [How the studied Android ports reach files](#how-the-studied-android-ports-reach-files)
+  - [The audio stack, its paths, and device latency](#the-audio-stack-its-paths-and-device-latency)
+  - [Rust audio crates and two emulators' audio and input](#rust-audio-crates-and-two-emulators-audio-and-input)
+  - [Input and controllers](#input-and-controllers)
+  - [Thermals and performance hints](#thermals-and-performance-hints)
+  - [Memory, the low-memory killer, and device spread](#memory-the-low-memory-killer-and-device-spread)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Activity A: GameActivity with a thin Kotlin shell](#activity-a-gameactivity-with-a-thin-kotlin-shell)
+  - [Activity B: A full Kotlin interface over a native view](#activity-b-a-full-kotlin-interface-over-a-native-view)
+  - [Storage A: Document trees, read in place](#storage-a-document-trees-read-in-place)
+  - [Storage B: Importing into app storage](#storage-b-importing-into-app-storage)
+  - [Audio A: AAudio directly](#audio-a-aaudio-directly)
+  - [Audio B: Oboe](#audio-b-oboe)
+  - [Audio C: cpal](#audio-c-cpal)
+  - [Performance A: ADPF hints and thermal monitoring](#performance-a-adpf-hints-and-thermal-monitoring)
+  - [Performance B: No ADPF](#performance-b-no-adpf)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what Android offers and demands for native code, storage, audio, input, and sustained performance,

@@ -7,6 +7,35 @@ date: 2026-12-02
 
 # Audio: synthesis and resampling
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the hardware asks for](#what-the-hardware-asks-for)
+  - [Point sampling, and filtering every native cycle](#point-sampling-and-filtering-every-native-cycle)
+  - [Band-limited step synthesis](#band-limited-step-synthesis)
+  - [Native-rate chip models, and how exact they are](#native-rate-chip-models-and-how-exact-they-are)
+  - [Programmable DSPs: low against high level](#programmable-dsps-low-against-high-level)
+  - [Resamplers: windowed sinc, polynomials, and pre-filters](#resamplers-windowed-sinc-polynomials-and-pre-filters)
+  - [Mixing sources at different rates](#mixing-sources-at-different-rates)
+  - [What the output stage asks of the core](#what-the-output-stage-asks-of-the-core)
+  - [Rust crates and SIMD](#rust-crates-and-simd)
+  - [How audio is tested](#how-audio-is-tested)
+  - [Licences and provenance of sound cores](#licences-and-provenance-of-sound-cores)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Band-limited step synthesis per channel](#band-limited-step-synthesis-per-channel)
+  - [Every native cycle, then filter and decimate](#every-native-cycle-then-filter-and-decimate)
+  - [Native-rate generation with a high-quality resampler](#native-rate-generation-with-a-high-quality-resampler)
+  - [Per-chip cores from other projects](#per-chip-cores-from-other-projects)
+  - [Own cores written from public descriptions](#own-cores-written-from-public-descriptions)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should synthesise each console's sound and bring it to the host's sample rate,

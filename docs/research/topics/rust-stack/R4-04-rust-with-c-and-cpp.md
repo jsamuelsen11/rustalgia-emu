@@ -7,6 +7,34 @@ date: 2026-12-05
 
 # Rust with C and C++, and reusing existing libraries
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Calling C from Rust, and Rust from C](#calling-c-from-rust-and-rust-from-c)
+  - [Panics, exceptions, and unwinding](#panics-exceptions-and-unwinding)
+  - [Linking and packaging on each host](#linking-and-packaging-on-each-host)
+  - [Binding tools](#binding-tools)
+  - [Checking unsafe code across the boundary](#checking-unsafe-code-across-the-boundary)
+  - [Parsing untrusted files in C](#parsing-untrusted-files-in-c)
+  - [The candidate libraries](#the-candidate-libraries)
+  - [Licences of linked code and of store builds](#licences-of-linked-code-and-of-store-builds)
+  - [Provenance, and what the tools cannot see](#provenance-and-what-the-tools-cannot-see)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Pure Rust only](#1-pure-rust-only)
+  - [2. Rust with selected C libraries behind thin safe wrappers](#2-rust-with-selected-c-libraries-behind-thin-safe-wrappers)
+  - [3. C++ libraries through cxx](#3-c-libraries-through-cxx)
+  - [4. A separate process or a WebAssembly sandbox for untrusted-input parsers](#4-a-separate-process-or-a-webassembly-sandbox-for-untrusted-input-parsers)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 When should Rustalgia reuse a C or C++ library, and how should it bind, build, and govern one?

@@ -8,6 +8,26 @@ date: 2026-12-01
 
 # Single-system emulators written in Rust
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [dust](#dust)
+  - [gopher64](#gopher64)
+  - [rustboyadvance-ng](#rustboyadvance-ng)
+  - [TetaNES](#tetanes)
+  - [MartyPC](#martypc)
+  - [Comparison](#comparison)
+  - [Corrections to the family surveys](#corrections-to-the-family-surveys)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is how five emulators, each for one system and each written in Rust, are put together,

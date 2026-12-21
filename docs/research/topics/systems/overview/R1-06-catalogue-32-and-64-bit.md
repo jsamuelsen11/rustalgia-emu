@@ -7,6 +7,32 @@ date: 2026-11-21
 
 # The 32-bit and 64-bit era: catalogue
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the catalogue is built](#how-the-catalogue-is-built)
+  - [Home consoles](#home-consoles)
+  - [Add-ons and expansion cards](#add-ons-and-expansion-cards)
+  - [Handhelds of the Nintendo families](#handhelds-of-the-nintendo-families)
+  - [Other systems first sold to 2000](#other-systems-first-sold-to-2000)
+  - [Cross-references to other catalogues](#cross-references-to-other-catalogues)
+  - [Emulator hosts and cancelled machines](#emulator-hosts-and-cancelled-machines)
+  - [Boundary cases](#boundary-cases)
+  - [Patterns across the catalogue](#patterns-across-the-catalogue)
+  - [Coverage of sources](#coverage-of-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [How deeply R1-26 studies the rows it takes](#how-deeply-r1-26-studies-the-rows-it-takes)
+  - [Firmware for systems that need it](#firmware-for-systems-that-need-it)
+  - [Systems whose protection is cryptographic](#systems-whose-protection-is-cryptographic)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which dedicated consoles and handhelds were sold in the 32-bit and 64-bit era

@@ -7,6 +7,35 @@ date: 2026-12-03
 
 # Verifying accuracy: test suites, input replays, and compatibility lists
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already establish](#what-the-approved-notes-already-establish)
+  - [Oracles: what a pass is measured against](#oracles-what-a-pass-is-measured-against)
+  - [How a suite reports its verdict](#how-a-suite-reports-its-verdict)
+  - [Processor test vectors](#processor-test-vectors)
+  - [Harnesses in the studied projects, and which ones gate a merge](#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge)
+  - [Engines checked against each other, and fuzzing](#engines-checked-against-each-other-and-fuzzing)
+  - [Input replays and console verification](#input-replays-and-console-verification)
+  - [Test content that may be stored and run](#test-content-that-may-be-stored-and-run)
+  - [Compatibility lists](#compatibility-lists)
+  - [Measuring on hardware: leads for phase 5](#measuring-on-hardware-leads-for-phase-5)
+  - [Legal and provenance risks](#legal-and-provenance-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Public test suites in CI with recorded expected results](#1-public-test-suites-in-ci-with-recorded-expected-results)
+  - [2. Differential testing against reference engines](#2-differential-testing-against-reference-engines)
+  - [3. Replay-based regression with free content](#3-replay-based-regression-with-free-content)
+  - [4. A public compatibility list](#4-a-public-compatibility-list)
+  - [5. A machine results table per release](#5-a-machine-results-table-per-release)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should verify accuracy, on every change and at every release,

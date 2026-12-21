@@ -7,6 +7,33 @@ date: 2026-12-02
 
 # Feature baseline
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the notes can show](#what-the-notes-can-show)
+  - [The popular emulators of each family](#the-popular-emulators-of-each-family)
+  - [Feature matrix](#feature-matrix)
+  - [The baseline: what nearly every popular emulator has](#the-baseline-what-nearly-every-popular-emulator-has)
+  - [Features common in one class](#features-common-in-one-class)
+  - [Rare features, and who has them](#rare-features-and-who-has-them)
+  - [Host platforms, mobile, and store builds](#host-platforms-mobile-and-store-builds)
+  - [Firmware as the user meets it](#firmware-as-the-user-meets-it)
+  - [Features that constrain core design](#features-that-constrain-core-design)
+  - [Disagreements between notes](#disagreements-between-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Parity with the most popular emulator of each family](#parity-with-the-most-popular-emulator-of-each-family)
+  - [A cross-family common core](#a-cross-family-common-core)
+  - [A mobile-first baseline](#a-mobile-first-baseline)
+  - [A staged baseline by release](#a-staged-baseline-by-release)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what users of the popular emulators expect, and how a feature baseline for Rustalgia could be drawn.

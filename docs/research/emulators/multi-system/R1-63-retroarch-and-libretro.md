@@ -8,6 +8,35 @@ date: 2026-12-01
 
 # RetroArch and the libretro API
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [The API: model and entry points](#the-api-model-and-entry-points)
+  - [The API: licence of the header](#the-api-licence-of-the-header)
+  - [The API: versioning and the environment channel](#the-api-versioning-and-the-environment-channel)
+  - [The API: content, timing, video, audio, and input](#the-api-content-timing-video-audio-and-input)
+  - [The API: serialisation and what a state is for](#the-api-serialisation-and-what-a-state-is-for)
+  - [The API: limits of the contract](#the-api-limits-of-the-contract)
+  - [The frontend: parts and the run loop](#the-frontend-parts-and-the-run-loop)
+  - [The frontend: drivers, hosts, and builds](#the-frontend-drivers-hosts-and-builds)
+  - [The frontend: video, shaders, and pacing](#the-frontend-video-shaders-and-pacing)
+  - [The frontend: audio and dynamic rate control](#the-frontend-audio-and-dynamic-rate-control)
+  - [The frontend: save states, rewind, run-ahead, and replay](#the-frontend-save-states-rewind-run-ahead-and-replay)
+  - [The frontend: netplay](#the-frontend-netplay)
+  - [The frontend: content, achievements, and security](#the-frontend-content-achievements-and-security)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and practice](#project-history-and-practice)
+  - [What emulator authors record](#what-emulator-authors-record)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what the libretro API and [RetroArch][ra-repo], its reference frontend, do, why they work,

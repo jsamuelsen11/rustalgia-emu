@@ -24,7 +24,9 @@ To use this template:
    No other fields are allowed, and `roadmap_item` must match the filename.
 4. Replace the guidance in every section with your content.
    Keep the headings and their order.
-5. Delete everything between the title and the first section heading.
+5. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 6. Run `mise run check`.
 
 | Field | Rule |
@@ -40,6 +42,19 @@ The other status values, and who sets each one, are defined under "Status" in `d
 Every claim says how it was checked: read in the project's documentation, observed by running the emulator,
 read in its source, or recalled from memory.
 A claim from memory is marked "(from memory)".
+
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
 
 ## Summary
 

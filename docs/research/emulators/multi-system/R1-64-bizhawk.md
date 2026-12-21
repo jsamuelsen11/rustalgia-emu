@@ -8,6 +8,35 @@ date: 2026-12-01
 
 # BizHawk
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts: one frontend, many cores](#parts-one-frontend-many-cores)
+  - [The core table and core selection](#the-core-table-and-core-selection)
+  - [The sandbox for ported cores](#the-sandbox-for-ported-cores)
+  - [How time advances](#how-time-advances)
+  - [Video, audio, and pacing](#video-audio-and-pacing)
+  - [Save states](#save-states)
+  - [Input movies and determinism](#input-movies-and-determinism)
+  - [Rewind and TAStudio](#rewind-and-tastudio)
+  - [Tools and scripting](#tools-and-scripting)
+  - [The standard: acceptable on TASVideos](#the-standard-acceptable-on-tasvideos)
+  - [Tests and published results](#tests-and-published-results)
+  - [History, hosts, and maintenance](#history-hosts-and-maintenance)
+  - [Licence and provenance](#licence-and-provenance)
+  - [Corrections to the surveys](#corrections-to-the-surveys)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 BizHawk is a multi-system emulator made for tool-assisted speedruns: one frontend, EmuHawk, hosts 49 emulation cores,

@@ -7,6 +7,41 @@ date: 2026-12-07
 
 # Supply chain, minimum Rust version, and the policy on unsafe code
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Advisories, malware, and how fast attacks move](#advisories-malware-and-how-fast-attacks-move)
+  - [cargo-deny and cargo-audit](#cargo-deny-and-cargo-audit)
+  - [Audit sharing: cargo-vet and cargo-crev](#audit-sharing-cargo-vet-and-cargo-crev)
+  - [Lock files, update bots, vendoring, and SBOMs](#lock-files-update-bots-vendoring-and-sboms)
+  - [What the Rust emulators do](#what-the-rust-emulators-do)
+  - [Provenance: crates, the register, and the guard](#provenance-crates-the-register-and-the-guard)
+  - [Licences that need care](#licences-that-need-care)
+  - [The minimum Rust version: Cargo's rules and the resolver](#the-minimum-rust-version-cargos-rules-and-the-resolver)
+  - [Toolchain pins, the release train, and nightly](#toolchain-pins-the-release-train-and-nightly)
+  - [What builders and dependencies need](#what-builders-and-dependencies-need)
+  - [Where an emulator needs unsafe code](#where-an-emulator-needs-unsafe-code)
+  - [Rules and lints that make unsafe code reviewable](#rules-and-lints-that-make-unsafe-code-reviewable)
+  - [Precedents with large unsafe surfaces](#precedents-with-large-unsafe-surfaces)
+  - [Tools that check unsafe code](#tools-that-check-unsafe-code)
+  - [Agent-written code](#agent-written-code)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Supply chain 1: cargo-deny plus cargo-audit only](#supply-chain-1-cargo-deny-plus-cargo-audit-only)
+  - [Supply chain 2: adding cargo-vet with imported audits](#supply-chain-2-adding-cargo-vet-with-imported-audits)
+  - [Toolchain 1: a pinned stable and a minimum of stable minus N](#toolchain-1-a-pinned-stable-and-a-minimum-of-stable-minus-n)
+  - [Toolchain 2: latest stable only](#toolchain-2-latest-stable-only)
+  - [Unsafe 1: forbidden outside named crates, with documented invariants and Miri](#unsafe-1-forbidden-outside-named-crates-with-documented-invariants-and-miri)
+  - [Unsafe 2: allowed with review](#unsafe-2-allowed-with-review)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which supply-chain controls, which policy on the minimum Rust version,

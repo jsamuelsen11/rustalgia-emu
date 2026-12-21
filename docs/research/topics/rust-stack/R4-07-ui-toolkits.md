@@ -7,6 +7,34 @@ date: 2026-12-07
 
 # User interface toolkits
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Churn, maintainers, and the layers underneath](#churn-maintainers-and-the-layers-underneath)
+  - [Debugger needs: docking, large tables, and the game view](#debugger-needs-docking-large-tables-and-the-game-view)
+  - [Desktop chrome: dialogs, menus, scaling, and themes](#desktop-chrome-dialogs-menus-scaling-and-themes)
+  - [Accessibility and text in drawn toolkits](#accessibility-and-text-in-drawn-toolkits)
+  - [The overlay and fullscreen mode](#the-overlay-and-fullscreen-mode)
+  - [Native phone screens over a Rust model](#native-phone-screens-over-a-rust-model)
+  - [Legal risks](#legal-risks)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. egui for the desktop shell, debugger, and overlay](#1-egui-for-the-desktop-shell-debugger-and-overlay)
+  - [2. Slint for the desktop shell, egui for the debugger and overlay](#2-slint-for-the-desktop-shell-egui-for-the-debugger-and-overlay)
+  - [3. iced or another retained toolkit for the shell](#3-iced-or-another-retained-toolkit-for-the-shell)
+  - [4. A small renderer of Rustalgia's own for the overlay](#4-a-small-renderer-of-rustalgias-own-for-the-overlay)
+  - [5. Dear ImGui through Rust bindings for the overlay](#5-dear-imgui-through-rust-bindings-for-the-overlay)
+  - [6. A shared app framework under the phone screens](#6-a-shared-app-framework-under-the-phone-screens)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 [`R3-10`][r310-rec] split Rustalgia's interface into a desktop shell, debugger views,

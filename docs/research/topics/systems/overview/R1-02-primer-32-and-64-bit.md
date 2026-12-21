@@ -7,6 +7,33 @@ date: 2026-11-21
 
 # The 32-bit and 64-bit era: primer
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What accuracy means here](#what-accuracy-means-here)
+  - [Processors](#processors)
+  - [Memory, buses, and save media](#memory-buses-and-save-media)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Timing, synchronisation, and input](#timing-synchronisation-and-input)
+  - [Media, protection, and firmware](#media-protection-and-firmware)
+  - [Tests and their oracles](#tests-and-their-oracles)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Low-level or high-level emulation of microcode and DSPs](#low-level-or-high-level-emulation-of-microcode-and-dsps)
+  - [Interpreter, cached interpreter, or recompiler](#interpreter-cached-interpreter-or-recompiler)
+  - [Cache emulation](#cache-emulation)
+  - [Accurate or enhanced 3D](#accurate-or-enhanced-3d)
+  - [How PlayStation 1 facts are sourced](#how-playstation-1-facts-are-sourced)
+  - [Firmware: required, replaced, or emulated at a high level](#firmware-required-replaced-or-emulated-at-a-high-level)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how the consoles and handhelds of the 32-bit and 64-bit era work, and what that asks of an emulator.

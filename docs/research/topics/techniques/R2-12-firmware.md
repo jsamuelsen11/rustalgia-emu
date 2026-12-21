@@ -7,6 +7,34 @@ date: 2026-12-02
 
 # Firmware: boot ROMs, replacements, and emulating a console's operating system
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Terms and routes](#terms-and-routes)
+  - [What each system boots with](#what-each-system-boots-with)
+  - [Direct boot: where the post-boot state is documented](#direct-boot-where-the-post-boot-state-is-documented)
+  - [What direct boot does not remove](#what-direct-boot-does-not-remove)
+  - [Small BIOSes and whole operating systems](#small-bioses-and-whole-operating-systems)
+  - [Hybrids, and firmware the emulator fetches](#hybrids-and-firmware-the-emulator-fetches)
+  - [Shipped images and other projects' replacements](#shipped-images-and-other-projects-replacements)
+  - [Law and policy for each route](#law-and-policy-for-each-route)
+  - [What a replacement may be written from](#what-a-replacement-may-be-written-from)
+  - [Corrections to earlier notes](#corrections-to-earlier-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Require the user's dump](#1-require-the-users-dump)
+  - [2. Direct boot from a documented post-boot state](#2-direct-boot-from-a-documented-post-boot-state)
+  - [3. Rustalgia's own replacement image, written clean-room](#3-rustalgias-own-replacement-image-written-clean-room)
+  - [4. High-level emulation of system software](#4-high-level-emulation-of-system-software)
+  - [5. The maker's own files, published or from the user's console](#5-the-makers-own-files-published-or-from-the-users-console)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should handle firmware, system by system, within the project's rules and the law:

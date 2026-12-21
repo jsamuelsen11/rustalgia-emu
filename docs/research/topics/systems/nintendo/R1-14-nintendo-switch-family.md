@@ -7,6 +7,36 @@ date: 2026-11-26
 
 # Nintendo Switch and Switch 2: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [The two originals and Skyline](#the-two-originals-and-skyline)
+  - [yuzu's successors](#yuzus-successors)
+  - [Ryujinx's successors](#ryujinxs-successors)
+  - [Independent projects and history](#independent-projects-and-history)
+  - [Switch 2](#switch-2)
+  - [Tiers against the register](#tiers-against-the-register)
+  - [Stores and distribution](#stores-and-distribution)
+  - [Legal exposure](#legal-exposure)
+  - [Which R0-02 options apply](#which-r0-02-options-apply)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and their oracles](#tests-and-their-oracles)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which of the family's emulators the roadmap studies](#which-of-the-familys-emulators-the-roadmap-studies)
+  - [How keys, firmware, and games would be handled](#how-keys-firmware-and-games-would-be-handled)
+  - [Where guest code runs](#where-guest-code-runs)
+  - [What serves as the test oracle](#what-serves-as-the-test-oracle)
+  - [When to take up the Switch 2](#when-to-take-up-the-switch-2)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the Nintendo Switch and Switch 2, what each one's status, licence, tier,

@@ -8,6 +8,28 @@ date: 2026-11-27
 
 # PPSSPP
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and ownership](#parts-and-ownership)
+  - [Time](#time)
+  - [Display, pacing, and latency](#display-pacing-and-latency)
+  - [Processor and memory](#processor-and-memory)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Save states and rewind](#save-states-and-rewind)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and practice](#project-history-and-practice)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what [PPSSPP][pp-repo] does, why it works, and what Rustalgia should learn from it.

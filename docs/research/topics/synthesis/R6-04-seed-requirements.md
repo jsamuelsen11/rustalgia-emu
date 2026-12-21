@@ -7,6 +7,27 @@ date: 2026-12-15
 
 # Seed requirements
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What a seed requirement is](#what-a-seed-requirement-is)
+  - [The waves, and the milestones inside them](#the-waves-and-the-milestones-inside-them)
+  - [What each source hands on](#what-each-source-hands-on)
+  - [What the sources leave without a number](#what-the-sources-leave-without-a-number)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Flat, in the order of the sources](#1-flat-in-the-order-of-the-sources)
+  - [2. By wave](#2-by-wave)
+  - [3. By area, high above low](#3-by-area-high-above-low)
+  - [The seeds](#the-seeds)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which requirements the research already supports, stated so that each can be traced, tested,

@@ -7,6 +7,35 @@ date: 2026-12-02
 
 # CPU execution
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Four strategies, and the terms used here](#four-strategies-and-the-terms-used-here)
+  - [Which systems need which strategy](#which-systems-need-which-strategy)
+  - [Interpreter design: decode tables and dispatch](#interpreter-design-decode-tables-and-dispatch)
+  - [Timing inside an instruction](#timing-inside-an-instruction)
+  - [Cached and IR interpreters](#cached-and-ir-interpreters)
+  - [Recompilers: IR, register allocation, and blocks](#recompilers-ir-register-allocation-and-blocks)
+  - [Self-modifying code and fast memory](#self-modifying-code-and-fast-memory)
+  - [Cycle charges, fallback, and checking engines against each other](#cycle-charges-fallback-and-checking-engines-against-each-other)
+  - [Rust code generators and executable memory](#rust-code-generators-and-executable-memory)
+  - [Host rules for generated code](#host-rules-for-generated-code)
+  - [Ahead-of-time translation](#ahead-of-time-translation)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Plain interpreter only](#1-plain-interpreter-only)
+  - [2. Cached or IR interpreter beside the plain one](#2-cached-or-ir-interpreter-beside-the-plain-one)
+  - [3. A recompiler per processor family, with the interpreter as reference](#3-a-recompiler-per-processor-family-with-the-interpreter-as-reference)
+  - [4. A shared IR recompiler across processor families](#4-a-shared-ir-recompiler-across-processor-families)
+  - [5. Ahead-of-time translation of games](#5-ahead-of-time-translation-of-games)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how an emulator should run guest processor code, which systems need which strategy,

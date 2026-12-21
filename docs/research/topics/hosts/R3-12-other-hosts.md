@@ -7,6 +7,35 @@ date: 2026-12-05
 
 # Other hosts as options: macOS, the web, televisions, and handheld gaming devices
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [macOS: Apple silicon, Rosetta, and the toolchain](#macos-apple-silicon-rosetta-and-the-toolchain)
+  - [macOS: graphics, executable memory, signing, and stores](#macos-graphics-executable-memory-signing-and-stores)
+  - [The web: threads, isolation, and WebAssembly features](#the-web-threads-isolation-and-webassembly-features)
+  - [The web: graphics, audio, files, and generated code](#the-web-graphics-audio-files-and-generated-code)
+  - [The web: hosting risks](#the-web-hosting-risks)
+  - [Televisions: Apple TV, Android TV, and Fire TV](#televisions-apple-tv-android-tv-and-fire-tv)
+  - [Televisions: Samsung, LG, and Xbox](#televisions-samsung-lg-and-xbox)
+  - [Handheld PCs and Android handhelds](#handheld-pcs-and-android-handhelds)
+  - [Dual screens and layout](#dual-screens-and-layout)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. macOS through the desktop frontend](#1-macos-through-the-desktop-frontend)
+  - [2. A web build](#2-a-web-build)
+  - [3. Android TV and tvOS through the phone shells](#3-android-tv-and-tvos-through-the-phone-shells)
+  - [4. Handheld-specific work: controller-first mode and dual screens](#4-handheld-specific-work-controller-first-mode-and-dual-screens)
+  - [5. Samsung and LG televisions through the web build](#5-samsung-and-lg-televisions-through-the-web-build)
+  - [6. Xbox in Developer Mode](#6-xbox-in-developer-mode)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which hosts beyond iOS, Android, Linux, and Windows are worth supporting, at what cost,

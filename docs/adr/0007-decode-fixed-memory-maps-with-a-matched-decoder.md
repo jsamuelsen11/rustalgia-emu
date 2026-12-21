@@ -6,6 +6,18 @@ date: 2026-12-12
 
 # Decode fixed memory maps with a matched decoder
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [A checked page table](#a-checked-page-table)
+  - [A page table of raw pointers](#a-page-table-of-raw-pointers)
+  - [A matched decoder](#a-matched-decoder)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Every emulated processor reads and writes memory through a bus, which decides for each address whether it reaches ROM,

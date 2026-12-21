@@ -7,6 +7,18 @@ date: 2026-12-13
 
 # Measure a toy recompiler against a cached interpreter, and what runs on an iPhone
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Run on owner hardware](#run-on-owner-hardware)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We ran one MIPS I workload through a plain interpreter, three cached ones, an interpreter of a small IR,

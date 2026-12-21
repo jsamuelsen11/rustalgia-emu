@@ -23,6 +23,8 @@ structure:
       - pattern: "(?m)^\\*\\*Decided by:\\*\\*[^\\[\\n]*$"
         regex: true
     children:
+      - heading: "## Contents"
+        allow_additional: true
       - heading: "## Scope"
         allow_additional: true
       - heading: "## Overview diagram"

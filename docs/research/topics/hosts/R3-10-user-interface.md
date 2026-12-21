@@ -7,6 +7,31 @@ date: 2026-12-04
 
 # User interface: one shared interface or a native one for each platform
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [How the studied emulators divide their interfaces](#how-the-studied-emulators-divide-their-interfaces)
+  - [Why interfaces were rewritten](#why-interfaces-were-rewritten)
+  - [What the platform makers ask](#what-the-platform-makers-ask)
+  - [Menus and notices over the game](#menus-and-notices-over-the-game)
+  - [Rust toolkits: hosts, upkeep, and licences](#rust-toolkits-hosts-upkeep-and-licences)
+  - [Accessibility, text, and controller navigation in drawn interfaces](#accessibility-text-and-controller-navigation-in-drawn-interfaces)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. One Rust toolkit on every host](#1-one-rust-toolkit-on-every-host)
+  - [2. A native interface for each platform](#2-a-native-interface-for-each-platform)
+  - [3. A hybrid: native shells, a shared drawn overlay](#3-a-hybrid-native-shells-a-shared-drawn-overlay)
+  - [4. A web-technology interface](#4-a-web-technology-interface)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Should Rustalgia build one interface that runs on every host, or a native interface for each platform, for the library,

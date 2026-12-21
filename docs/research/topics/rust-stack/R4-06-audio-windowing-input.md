@@ -7,6 +7,37 @@ date: 2026-12-07
 
 # Audio, windowing, and input libraries
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Who owns the event loop](#who-owns-the-event-loop)
+  - [Apple's scene life cycle](#apples-scene-life-cycle)
+  - [Frame timing, scaling, and fullscreen](#frame-timing-scaling-and-fullscreen)
+  - [Releases, tiers, and maintenance of the window layers](#releases-tiers-and-maintenance-of-the-window-layers)
+  - [Audio: cpal 0.18](#audio-cpal-018)
+  - [Audio: SDL 3 and the native paths](#audio-sdl-3-and-the-native-paths)
+  - [Real-time priority and resamplers](#real-time-priority-and-resamplers)
+  - [Input: gilrs, SDL 3, and the mapping file](#input-gilrs-sdl-3-and-the-mapping-file)
+  - [Input on the phones, Windows, Linux, and Steam](#input-on-the-phones-windows-linux-and-steam)
+  - [What each combination costs](#what-each-combination-costs)
+  - [The web and a mixed desktop](#the-web-and-a-mixed-desktop)
+  - [Legal risks](#legal-risks)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. SDL 3 for all three on desktop](#1-sdl-3-for-all-three-on-desktop)
+  - [2. winit with cpal and gilrs](#2-winit-with-cpal-and-gilrs)
+  - [3. winit for windows, SDL 3 for input and audio](#3-winit-for-windows-sdl-3-for-input-and-audio)
+  - [4. Native per-host code behind Rustalgia's own traits](#4-native-per-host-code-behind-rustalgias-own-traits)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which windowing, audio, and input libraries Rustalgia's desktop and web frontend should use,

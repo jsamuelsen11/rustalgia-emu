@@ -7,6 +7,47 @@ date: 2026-12-04
 
 # Windows: graphics, audio, input, signing, and ARM64
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Graphics APIs and drivers](#graphics-apis-and-drivers)
+  - [Presentation, fullscreen, and timers](#presentation-fullscreen-and-timers)
+  - [HDR](#hdr)
+  - [Audio](#audio)
+  - [Controller APIs](#controller-apis)
+  - [Controller libraries and Steam](#controller-libraries-and-steam)
+  - [SmartScreen and certificates](#smartscreen-and-certificates)
+  - [Artifact Signing and SignPath](#artifact-signing-and-signpath)
+  - [Store, package managers, and what the emulators ship](#store-package-managers-and-what-the-emulators-ship)
+  - [ARM64: Prism, Arm64EC, and the Rust target](#arm64-prism-arm64ec-and-the-rust-target)
+  - [ARM64: drivers, generated code, test hardware, and audience](#arm64-drivers-generated-code-test-hardware-and-audience)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Graphics 1: Direct3D 12 written directly](#graphics-1-direct3d-12-written-directly)
+  - [Graphics 2: Vulkan as the Windows API](#graphics-2-vulkan-as-the-windows-api)
+  - [Graphics 3: wgpu, with Direct3D 12 as its Windows back end](#graphics-3-wgpu-with-direct3d-12-as-its-windows-back-end)
+  - [Audio 1: WASAPI written directly](#audio-1-wasapi-written-directly)
+  - [Audio 2: cpal](#audio-2-cpal)
+  - [Audio 3: SDL 3's audio](#audio-3-sdl-3s-audio)
+  - [Input 1: GameInput](#input-1-gameinput)
+  - [Input 2: XInput plus HID, through SDL 3](#input-2-xinput-plus-hid-through-sdl-3)
+  - [Signing 1: Artifact Signing](#signing-1-artifact-signing)
+  - [Signing 2: SignPath Foundation](#signing-2-signpath-foundation)
+  - [Signing 3: a bought certificate in a cloud HSM](#signing-3-a-bought-certificate-in-a-cloud-hsm)
+  - [Distribution 1: the Microsoft Store](#distribution-1-the-microsoft-store)
+  - [Distribution 2: direct download and package managers](#distribution-2-direct-download-and-package-managers)
+  - [ARM64 1: a native build from the first release](#arm64-1-a-native-build-from-the-first-release)
+  - [ARM64 2: x64 only, under Prism](#arm64-2-x64-only-under-prism)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what Windows offers an emulator frontend and what it demands of one, on x64 and ARM64,

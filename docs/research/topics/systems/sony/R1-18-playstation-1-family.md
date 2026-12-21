@@ -7,6 +7,36 @@ date: 2026-11-26
 
 # PlayStation 1: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [Emulators that put accuracy first](#emulators-that-put-accuracy-first)
+  - [Emulators that put playability first](#emulators-that-put-playability-first)
+  - [Emulators for debugging and development](#emulators-for-debugging-and-development)
+  - [Historical emulators](#historical-emulators)
+  - [Sony's own emulators](#sonys-own-emulators)
+  - [Newer and Rust emulators](#newer-and-rust-emulators)
+  - [PocketStation, Net Yaroze, and the PS one](#pocketstation-net-yaroze-and-the-ps-one)
+  - [Frontends and stores](#frontends-and-stores)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the PlayStation 1 studies cover](#which-emulators-the-playstation-1-studies-cover)
+  - [Which oracles the PlayStation 1 core is tested against](#which-oracles-the-playstation-1-core-is-tested-against)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [Subchannel data on protected PAL discs](#subchannel-data-on-protected-pal-discs)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the PlayStation 1 family, what each one does,

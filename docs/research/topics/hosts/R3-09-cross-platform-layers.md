@@ -7,6 +7,32 @@ date: 2026-12-04
 
 # Cross-platform layers: one shared layer, Rust libraries, or native code for each platform
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [How the studied emulators reach their hosts](#how-the-studied-emulators-reach-their-hosts)
+  - [What one desktop layer saved, and what it cost](#what-one-desktop-layer-saved-and-what-it-cost)
+  - [What native shells cost on phones](#what-native-shells-cost-on-phones)
+  - [What the platforms require now](#what-the-platforms-require-now)
+  - [The Rust crates, service by service](#the-rust-crates-service-by-service)
+  - [SDL 3 as the whole layer](#sdl-3-as-the-whole-layer)
+  - [Maintenance, churn, and build tools](#maintenance-churn-and-build-tools)
+  - [Licences and legal risks](#licences-and-legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. One shared layer of Rust libraries](#1-one-shared-layer-of-rust-libraries)
+  - [2. SDL 3 as the shared layer](#2-sdl-3-as-the-shared-layer)
+  - [3. A native shell for each platform over the Rust core](#3-a-native-shell-for-each-platform-over-the-rust-core)
+  - [4. A shared Rust layer on desktop and native shells on mobile](#4-a-shared-rust-layer-on-desktop-and-native-shells-on-mobile)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia's frontends should reach iOS, Android, Linux, and Windows, and the optional hosts:

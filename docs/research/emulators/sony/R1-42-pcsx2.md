@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # PCSX2
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and the boundary](#parts-and-the-boundary)
+  - [Time and synchronisation](#time-and-synchronisation)
+  - [The GS and VU1 on their own threads](#the-gs-and-vu1-on-their-own-threads)
+  - [Processor execution](#processor-execution)
+  - [Video](#video)
+  - [Audio and frame pacing](#audio-and-frame-pacing)
+  - [Save states, memory cards, and input recording](#save-states-memory-cards-and-input-recording)
+  - [The game database](#the-game-database)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and governance](#project-history-and-governance)
+  - [Comparison: the ARM64 recompilers of ARMSX2 and LRPS2](#comparison-the-arm64-recompilers-of-armsx2-and-lrps2)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 PCSX2 is the dominant PlayStation 2 emulator and the base of most widely used ones (family survey, [Summary][s-sum]).

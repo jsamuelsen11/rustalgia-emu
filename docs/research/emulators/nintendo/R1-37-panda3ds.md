@@ -8,6 +8,28 @@ date: 2026-11-27
 
 # Panda3DS
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and ownership](#parts-and-ownership)
+  - [Core and frontends](#core-and-frontends)
+  - [Time](#time)
+  - [Processor and memory](#processor-and-memory)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [State, saves, and tools](#state-saves-and-tools)
+  - [Project, build, and tests](#project-build-and-tests)
+  - [Comparison with Tanuki3DS](#comparison-with-tanuki3ds)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 [Panda3DS][p-repo] is a high-level emulator of the Nintendo 3DS, written in C++ and mostly by one person.

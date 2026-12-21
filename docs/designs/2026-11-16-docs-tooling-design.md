@@ -4,6 +4,38 @@
 - **Status:** Draft, awaiting owner approval
 - **Scope:** Tooling, hooks, CI, and GitHub settings for a docs-only repository
 
+## Contents
+
+<!-- toc -->
+- [Intent](#intent)
+- [Goals](#goals)
+- [Non-goals](#non-goals)
+- [Anti-goals](#anti-goals)
+- [Tools](#tools)
+  - [Single owners](#single-owners)
+  - [Known limits](#known-limits)
+- [Repository layout](#repository-layout)
+- [Structure contracts](#structure-contracts)
+  - [Coverage](#coverage)
+  - [Research notes](#research-notes)
+  - [Requirement: `docs/requirements/REQ-NNNN-<slug>.md`](#requirement-docsrequirementsreq-nnnn-slugmd)
+  - [ADR: `docs/adr/NNNN-<slug>.md`](#adr-docsadrnnnn-slugmd)
+  - [Roadmap: `docs/roadmap/*.md`](#roadmap-docsroadmapmd)
+  - [Templates](#templates)
+  - [Folder guide: `README.md` in any folder under `docs/`](#folder-guide-readmemd-in-any-folder-under-docs)
+  - [Not under contract](#not-under-contract)
+- [What each check covers](#what-each-check-covers)
+  - [Starting Vale rules](#starting-vale-rules)
+  - [rumdl settings](#rumdl-settings)
+  - [Line length](#line-length)
+- [Tasks](#tasks)
+- [Hooks](#hooks)
+- [CI](#ci)
+- [GitHub settings](#github-settings)
+- [Proof](#proof)
+- [Left to the builder](#left-to-the-builder)
+<!-- tocstop -->
+
 ## Intent
 
 Rustalgia starts with a long planning phase.

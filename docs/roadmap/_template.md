@@ -21,7 +21,9 @@ To use this template:
    No other fields are allowed.
 4. Replace the guidance in every section with your content.
    Keep the headings and their order.
-5. Delete everything between the title and the "Goal" heading.
+5. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 6. Add the new roadmap to the table in `docs/roadmap/README.md`.
 7. Run `mise run check`.
 
@@ -32,6 +34,17 @@ To use this template:
 | `date` | The day the status last changed, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.
+
+## Contents
+
+<!-- toc -->
+- [Goal](#goal)
+- [Scope](#scope)
+- [Milestones](#milestones)
+  - [Phase 1: core requirements](#phase-1-core-requirements)
+- [Out of scope](#out-of-scope)
+- [Risks and open questions](#risks-and-open-questions)
+<!-- tocstop -->
 
 ## Goal
 

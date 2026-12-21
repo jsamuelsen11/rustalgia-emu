@@ -7,6 +7,37 @@ date: 2026-12-02
 
 # Video: 3D hardware, GPU-backed rendering, and shader compilation
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already establish](#what-the-approved-notes-already-establish)
+  - [How the studied renderers are built](#how-the-studied-renderers-are-built)
+  - [Fixed-function guest hardware on host shaders](#fixed-function-guest-hardware-on-host-shaders)
+  - [Rasterising in compute: paraLLEl-RDP](#rasterising-in-compute-parallel-rdp)
+  - [Why shader compilation stutters](#why-shader-compilation-stutters)
+  - [Answers to stutter](#answers-to-stutter)
+  - [Host APIs and what they can express](#host-apis-and-what-they-can-express)
+  - [Rust graphics crates](#rust-graphics-crates)
+  - [Read-back and copies](#read-back-and-copies)
+  - [Accuracy against enhancement](#accuracy-against-enhancement)
+  - [Legal and provenance findings](#legal-and-provenance-findings)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Software renderer first, GPU path later](#software-renderer-first-gpu-path-later)
+  - [Specialised shaders generated per guest configuration](#specialised-shaders-generated-per-guest-configuration)
+  - [Ubershaders, alone or as a bridge](#ubershaders-alone-or-as-a-bridge)
+  - [Asynchronous compilation with skipped draws](#asynchronous-compilation-with-skipped-draws)
+  - [Low-level compute emulation of the rasteriser](#low-level-compute-emulation-of-the-rasteriser)
+  - [wgpu as the API layer](#wgpu-as-the-api-layer)
+  - [A thin layer over the native APIs](#a-thin-layer-over-the-native-apis)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should render the 3D-era consoles on a host GPU,
