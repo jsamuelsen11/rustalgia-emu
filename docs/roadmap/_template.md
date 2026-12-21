@@ -15,8 +15,8 @@ To use this template:
 
 1. Copy this file to `docs/roadmap/<name>.md`.
    The name is one or two words in lower case, such as `development.md`.
-2. Choose a letter for the item IDs that no other roadmap uses.
-   The research roadmap uses `R`.
+2. Choose one or two letters for the item IDs that no other roadmap uses.
+   The research roadmap uses `R`, and the requirements roadmap uses `RQ`.
 3. Fill in the frontmatter.
    No other fields are allowed.
 4. Replace the guidance in every section with your content.
@@ -95,7 +95,7 @@ The other status values, and who sets each one, are defined under "Status" in `d
 - Under each phase, one line saying when the phase is done.
 - One checkbox line for each item: its ID in bold, what it delivers, and "Depends on" with the IDs it needs.
 
-An ID is the roadmap's letter, the phase number, a hyphen, and two digits, such as `D1-03`.
+An ID is the roadmap's letter or letters, the phase number, a hyphen, and two digits, such as `D1-03`.
 IDs are never reused or renumbered.
 A dropped item is struck through, not deleted.
 

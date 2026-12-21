@@ -50,8 +50,8 @@ For a roadmap they mean:
 ### Items
 
 - Each item is one line with a checkbox and a stable ID, such as `R1-32`.
-- The letter names the roadmap and the first digit names the phase.
-  `R` is the research roadmap, and `N` is the requirements roadmap.
+- The letters before the first digit name the roadmap, and that digit names the phase.
+  `R` is the research roadmap, and `RQ` is the requirements roadmap.
   `P` is the project roadmap, whose steps are called stages so that they are not taken for a phase of another roadmap.
 - IDs are never reused or renumbered.
   A dropped item is struck through, not deleted.
