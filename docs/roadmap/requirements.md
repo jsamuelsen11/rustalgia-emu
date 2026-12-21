@@ -366,7 +366,7 @@ an item writes one only if it passes the test under [What counts as a requiremen
 ### How a requirement is added or changed
 
 A requirement is a living document: it is changed in place, and it keeps a change log.
-That is the owner's decision of 2026-12-21, and the [status rules][status] do not allow it yet; N0-03 changes them.
+That is the owner's decision of 2026-12-21, and the [status rules][status] say how; N0-03 changed them to allow it.
 
 - **Adding:** a new file with the next unused id, as `draft`; the owner approves it by merging.
   This can happen at any stage, in a normal pull request.
@@ -391,7 +391,7 @@ Nothing else starts before them.
       Depends on N0-03.
 - [ ] **N0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
       from the options [R6-01][r601] sets out.
-- [ ] **N0-03** The rules allow a living requirement, in a pull request of its own:
+- [x] **N0-03** The rules allow a living requirement, in a pull request of its own:
       the [documentation guide][status] lists requirements as living documents,
       the template and its contract gain a "Change log" section,
       and the [roadmap guide](README.md#changing-an-approved-roadmap) lets an entry of the waiting list be marked
@@ -557,8 +557,6 @@ The other items have nothing that waits yet.
 - **Requirements that stand alone will repeat what ADRs say.**
   ADRs 0001 to 0018 were written first, and many hold rules that now become requirements too.
   Where the two differ, the requirement is written as the owner decides and [P2-01][project] corrects the ADR.
-- **The rules do not yet allow a living requirement.**
-  Until N0-03 merges, the status rules still ask for a new file on a material change, and no requirement is written.
 - **Many architecture seeds may fail the test for a requirement.**
   R6-04 wrote its 32 architecture rules as rules on the code, and the test asks for the need behind each.
   Several seeds may share one need, so an item may write fewer files than it has seeds; it says which seeds merged.
