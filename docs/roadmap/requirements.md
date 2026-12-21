@@ -18,13 +18,14 @@ date: 2026-12-20
   - [The items](#the-items)
   - [Checks that wait for hardware](#checks-that-wait-for-hardware)
   - [Where a seed and an ADR already disagree](#where-a-seed-and-an-adr-already-disagree)
+  - [Written now, confirmed later](#written-now-confirmed-later)
   - [How a requirement is added or changed](#how-a-requirement-is-added-or-changed)
 - [Milestones](#milestones)
   - [Phase 0: ground rules](#phase-0-ground-rules)
   - [Phase 1: what Rustalgia is](#phase-1-what-rustalgia-is)
   - [Phase 2: what it does, and how well](#phase-2-what-it-does-and-how-well)
   - [Phase 3: the review](#phase-3-the-review)
-  - [Requirements that wait](#requirements-that-wait)
+  - [Requirements that wait for a decision](#requirements-that-wait-for-a-decision)
 - [Out of scope](#out-of-scope)
 - [Risks and open questions](#risks-and-open-questions)
 <!-- tocstop -->
@@ -32,7 +33,7 @@ date: 2026-12-20
 ## Goal
 
 Every requirement that can be written now is a file in `docs/requirements/`, approved or provisional,
-and every requirement that waits is listed here with what brings it back.
+and the few that cannot be written until the owner decides something are listed here with that decision.
 Together the files say what Rustalgia must do, and how a release of it is verified.
 It matters because stage 2 checks the architecture against these files, and stage 3 plans the build from them.
 
@@ -41,7 +42,7 @@ It matters because stage 2 checks the architecture against these files, and stag
 - The 106 seed requirements of [R6-04][r604], each turned into a file, merged with another, or turned down.
 - What the seeds lack, found by a check of every research note:
   [What the research adds to the seeds](#what-the-research-adds-to-the-seeds) says how.
-- The requirements that wait, with what brings each back.
+- What is written now and confirmed later, and the few requirements that wait for a decision of the owner.
 - How a requirement is added or changed once it is written.
 
 This roadmap is stage 1 of the [project roadmap][project], and its items carry the letter `N`.
@@ -78,14 +79,17 @@ It is a decision among the requirements, and [P1-03][project] makes it.
 - An item produces every requirement file of its sub-categories that can be written now, in `docs/requirements/`,
   each started from the [template][req-tpl].
   It may take more than one pull request; the last one ticks the item here.
-- Writing now is the rule.
-  A requirement waits only if no other requirement, check, or shared code depends on it;
-  the item then adds it to [Requirements that wait](#requirements-that-wait).
+- Everything that can be written is written now, so that nothing has to be remembered later.
+  A requirement that later work may change, such as a late console's own needs or a figure nobody has measured,
+  is proposed as `provisional` and names the work that confirms it;
+  [Written now, confirmed later](#written-now-confirmed-later) lists them.
+  A requirement waits only when it cannot be stated until the owner decides something;
+  the item then adds it to [Requirements that wait for a decision](#requirements-that-wait-for-a-decision).
 - A seed that passes the test above becomes one file.
   The pull request lists every seed of the item with its file, or with the reason it was merged, split, or turned down.
 - An item is done when each of its files is merged as `approved` or `provisional`, or as `rejected`,
-  and its entries in the waiting list are current.
-- A requirement whose check needs a machine the project lacks is written now and proposed as `provisional`.
+  and its entries in the list of requirements that wait for a decision are current.
+- A requirement whose check needs a machine the project lacks is also written now and proposed as `provisional`.
   It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
 - [ADRs 0007 to 0018][adrs] are not taken as fixed.
   Where a seed and an ADR disagree, the pull request puts the question to the owner,
@@ -135,36 +139,39 @@ An item writes these with no note behind them, and the owner reviews each:
 A sub-category expected to pass about twelve files has an item of its own, so that no review grows too large.
 The rest of a category is split so that an item stays near twenty-five files.
 The two largest estimates, N2-18 and N2-19, are the least certain, and are split again once their size is known.
-N1-01 is the exception: its files are one for each console, alike in form, and it may take a pull request for each wave.
+N1-01 and N2-20 are the exceptions: their files are alike in form, one console after another,
+and each may take a pull request for each wave.
 "Seeds" counts the seeds of R6-04 that fall in the item, and "Files" is an estimate of what the item produces.
 
 | Item | Category | The item | Seeds | Files |
 |---|---|---|---|---|
 | N1-01 | Emulation | Consoles and models | 1 | 30 |
-| N1-02 | Platforms | Devices and floors | 11 | 20 |
+| N1-02 | Platforms | Devices and floors | 11 | 26 |
 | N1-03 | Legal, privacy and security | Legal limits | 10 | 24 |
-| N1-04 | Legal, privacy and security | Privacy and security | 4 | 12 |
+| N1-04 | Legal, privacy and security | Privacy and security | 4 | 17 |
 | N1-05 | Data and storage | Files and storage | 0 | 25 |
 | N2-01 | Emulation | Processors, memory and timing | 11 | 15 |
 | N2-02 | Emulation | Picture, sound and accessories | 1 | 16 |
-| N2-03 | Features | States and saves | 8 | 13 |
-| N2-04 | Features | Playing a game | 7 | 22 |
-| N2-05 | Features | Rewind, cheats, online play and picture | 13 | 16 |
+| N2-03 | Features | States and saves | 8 | 14 |
+| N2-04 | Features | Playing a game | 7 | 23 |
+| N2-05 | Features | Rewind, cheats, online play and picture | 13 | 17 |
 | N2-06 | Player experience | Accessibility and language | 10 | 13 |
 | N2-07 | Player experience | Responsiveness, reliability and support | 10 | 21 |
-| N2-08 | Testing | Accuracy, determinism and speed | 5 | 18 |
+| N2-08 | Testing | Accuracy, determinism and speed | 5 | 21 |
 | N2-09 | Project and engineering | Code and dependencies | 8 | 20 |
 | N2-10 | Release and distribution | Verifying and making a release | 0 | 25 |
 | N2-11 | Data and storage | Settings | 1 | 15 |
 | N2-12 | Data and storage | Game identity and console storage | 0 | 16 |
 | N2-13 | Platforms | Life cycle, heat and memory | 0 | 12 |
-| N2-14 | Release and distribution | Stores, installing and updating | 2 | 20 |
+| N2-14 | Release and distribution | Stores, installing and updating | 2 | 22 |
 | N2-15 | Testing | What runs, on which devices, with what | 0 | 18 |
 | N2-16 | Emulation | Game files and firmware | 4 | 22 |
 | N2-17 | Platforms | Display and sound on the host | 0 | 18 |
 | N2-18 | Project and engineering | Sources and provenance | 0 | 35 |
 | N2-19 | Project and engineering | Running the project | 0 | 30 |
-| All | | | 106 | 476 |
+| N2-20 | Emulation | Each console's own needs | 0 | 70 |
+| N2-21 | Features | The later features in detail | 0 | 30 |
+| All | | | 106 | 595 |
 
 The sub-categories of each item, the seeds in each, and what the seeds leave out:
 
@@ -182,6 +189,9 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
     No seed states a desktop speed floor for waves 1 to 6; Q-05 only notes R6-02's desktop budget for the Dreamcast,
     3DS, and PSP.
   - Memory, size and idle floors: Q-12 to Q-16.
+    The item adds a floor for the energy a phone uses in play, and which consoles a 1 GB television build carries.
+  - What one optional host needs alone, such as storage in a browser.
+    No seed.
   - The same on every host: A-23 and A-24.
 - **N1-03, legal limits.**
   What Rustalgia must never contain or do because of the law, and what its own licence asks of every build: P-05, P-06,
@@ -193,6 +203,8 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Privacy: P-01, P-03, and P-04.
   - Security: P-02.
     No seed treats a file as untrusted input: a game, a state, a patch, or a cheat.
+  - What a network feature may send, and how a peer is trusted: online play, achievements, and sync.
+    No seed beyond P-01 and P-02.
 - **N1-05, files and storage.** No seed.
   - Where things live: games, saves, states, firmware, and settings on each host, by that host's rules.
   - Reaching the player's files: a folder the player grants, and access that is revoked or lost.
@@ -249,7 +261,8 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
     No seed.
 - **N2-08, accuracy, determinism and speed.**
   - The accuracy gate: Q-01, Q-02, and A-30.
-    No seed gives an accuracy aim for consoles graded Weak or for the PS2's graphics chip; W-12 holds that.
+    No seed gives an accuracy aim for consoles graded Weak or for the PS2's graphics chip; the item writes one for each,
+    as a first figure.
   - Determinism checks: A-06.
   - Performance measurement: Q-03.
     The seeds miss one method for measuring speed, on hardware kept for it.
@@ -282,7 +295,8 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Heat, and a system that runs short of memory.
 - **N2-14, stores, installing and updating.**
   - Store builds: A-20.
-    The seeds miss the rules of each store and the upkeep each asks every year.
+    The seeds miss the rules of each store and the upkeep each asks every year,
+    and which consoles an iPhone store build carries.
   - Installing and updating: Q-19.
 - **N2-15, what runs, on which devices, with what.** No seed.
   - What is built and tested on every change, and what before a release.
@@ -310,6 +324,14 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   The research holds several hundred rules for N2-18 and N2-19, and ADRs and checks already hold many.
   Each is still written as a requirement if it passes the test, since a requirement stands alone.
   A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
+- **N2-20, each console's own needs.** No seed.
+  What one console of waves 2 to 7 needs that no other does: its accessories, its own file formats,
+  its models and regions, and its screen layouts.
+  All are proposed as `provisional`, since the design of a console's wave may change them.
+- **N2-21, the later features in detail.** No seed.
+  What each `could` feature must do once it is built: online play, the link cable, the debugger, scripts, achievements,
+  texture packs, and sync.
+  N2-05 writes one requirement for each feature; this item writes the rest, all proposed as `provisional`.
 
 ### Checks that wait for hardware
 
@@ -363,6 +385,26 @@ The ADRs also fix rules that no seed states, such as a promise that old settings
 and a loader that treats every state file as untrusted;
 an item writes one only if it passes the test under [What counts as a requirement](#what-counts-as-a-requirement).
 
+### Written now, confirmed later
+
+These requirements are written now though later work may change them.
+Each is proposed as `provisional` and names what confirms it; a change is then an edit in place.
+
+| What is written | Item | Confirmed by |
+|---|---|---|
+| What one console of waves 2 to 7 needs alone | N2-20 | The design of its wave, in stage 5 |
+| What one optional host needs alone | N1-02 | The first build for a television or the web |
+| Which consoles an iPhone store build carries | N2-14 | The phone runs of [R5-07][s507] |
+| Which consoles a 1 GB television build carries | N1-02 | A measured build of each core, in its wave |
+| What a network feature may send, and how a peer is trusted | N1-04 | The design of each feature |
+| The detail of each `could` feature | N2-21 | The design of each feature |
+| A floor for the energy a phone uses in play | N1-02 | The phone runs, with the first phone build |
+| How far rewind reaches, a snapshot's time, fast-forward's speed | N2-03 to N2-05 | A measurement in wave 1 |
+| An accuracy aim where test suites are weak | N2-08 | A measurement in that console's wave |
+
+The last three need a figure that no research note gives.
+The item proposes one, says in the file that it is a first figure, and the measurement replaces it.
+
 ### How a requirement is added or changed
 
 A requirement is a living document: it is changed in place, and it keeps a change log.
@@ -370,7 +412,7 @@ That is the owner's decision of 2026-12-21, and the [status rules][status] say h
 
 - **Adding:** a new file with the next unused id, as `draft`; the owner approves it by merging.
   This can happen at any stage, in a normal pull request.
-  If the requirement was waiting, the same pull request marks its entry in the waiting list.
+  If the requirement was waiting for a decision, the same pull request marks its entry in that list.
 - **Changing:** the file is edited in place, whatever the change: its wording, a number, a criterion, or its priority.
   The change sets `date` and adds a line to the file's "Change log": the day, what changed, and why.
   The owner approves the change by merging, and the same pull request updates every document the change makes untrue.
@@ -394,8 +436,8 @@ Nothing else starts before them.
 - [x] **N0-03** The rules allow a living requirement, in a pull request of its own:
       the [documentation guide][status] lists requirements as living documents,
       the template and its contract gain a "Change log" section,
-      and the [roadmap guide](README.md#changing-an-approved-roadmap) lets an entry of the waiting list be marked
-      once this roadmap is `completed`.
+      and the [roadmap guide](README.md#changing-an-approved-roadmap) lets an entry of a list of work
+      that waits be marked once this roadmap is `completed`.
 
 ### Phase 1: what Rustalgia is
 
@@ -462,6 +504,10 @@ Done when every item that has not been dropped is done.
       Depends on N1-03.
 - [ ] **N2-19** Project and engineering: requirements for contributions, money and hosting, and how a document cites.
       Depends on N1-03 and N2-18.
+- [ ] **N2-20** Emulation: requirements for what each console of waves 2 to 7 needs alone.
+      Depends on N1-01, N2-02, N2-16, and N2-17.
+- [ ] **N2-21** Features: requirements for the detail of each `could` feature.
+      Depends on N1-04 and N2-05.
 
 ### Phase 3: the review
 
@@ -469,62 +515,24 @@ Done when the item is done.
 
 - [ ] **N3-01** A review of the whole set: every seed has a file or a recorded reason, no two requirements conflict,
       every `low` requirement names the `high` one it serves, every requirement passes the test for one,
-      and the waiting list is complete.
+      and the list of requirements that wait for a decision is complete.
       Depends on every item of phases 1 and 2.
 
-### Requirements that wait
+### Requirements that wait for a decision
 
-Each entry waits because nothing written now depends on it.
+These cannot be stated until the owner decides something, so `provisional` does not fit them.
 An entry is not an item: it has no checkbox, and it does not hold back a phase.
-The entries follow the order of the items; the item named with each keeps it current,
-and the pull request that writes the requirement marks the entry.
+The pull request that writes the requirement marks the entry.
 
-- **W-01** (N1-01, for N2-02 and N2-16 too) What one console of waves 2 to 7 needs alone: its accessories,
-  its own file formats, its models and regions, and its screen layouts.
-  Safe because only that console's core uses it; what a console asks of the shared code is written now.
-  Brought back by the design of its wave, in stage 5.
-- **W-02** (N1-01) Consoles in no wave, such as the Atari 2600, the PC Engine, the Neo Geo, the home computers,
+- **W-01** (N1-01) Consoles in no wave, such as the Atari 2600, the PC Engine, the Neo Geo, the home computers,
   the arcade boards, and the Wii.
-  Safe because nothing is designed against them; R6-01 only suggests where most would go.
-  Brought back when the development roadmap gives one a wave.
-- **W-03** (N1-01) The encrypted consoles that R6-01 does not take up now, such as DSi mode, the Wii U, and the Vita.
-  Safe because the limits on keys and decryption already bind every console.
-  Brought back by the owner's decision on each one.
-- **W-04** (N1-02) What one optional host needs alone, such as storage in a browser.
-  Safe because no shared code depends on it, and the memory floors of Q-12 to Q-14 already bind those builds.
-  Brought back by the first build for a television or the web.
-- **W-05** (N2-14) Which of the PS1, Nintendo 64, Saturn, and Dreamcast an iPhone store build carries.
-  Safe because each core already declares whether it needs a recompiler (A-22).
-  Brought back by the phone runs of [R5-07][s507], with the first phone build.
-- **W-06** (N1-02) A floor for the energy a phone uses during play; R6-02 leaves the figure to a phone measurement.
-  Safe because Q-16 already forbids work while idle.
-  Brought back by the phone runs, with the first phone build.
-- **W-07** (N1-02) Which consoles a build for a 1 GB television carries, beyond Q-13.
-  Safe because the floor of Q-12 is written now.
-  Brought back by a measured build of each core, in its wave.
-- **W-08** (N1-04) What a network feature may send, and how a peer is trusted: online play, achievements, and sync.
-  Safe because every such feature is `could` with no wave, and P-01 and P-02 already bind them.
-  Brought back when the development roadmap places the feature.
-- **W-09** (N2-03, N2-04, N2-05) The numbers no note gives: how far rewind reaches back, how long a snapshot may take,
-  and how fast fast-forward runs.
-  Safe because the features are written now without them, and nothing else depends on the numbers.
-  Brought back by measurements on the first playable build, in wave 1.
-- **W-10** (N2-05) The detail of each `could` feature, such as online play, the link cable, the debugger, scripts,
-  achievements, texture packs, and sync.
-  Safe because each has its `could` requirement now.
-  Brought back when the development roadmap places the feature; R6-04 puts upscaling and texture packs in wave 3.
-- **W-11** (N2-06) Which languages ship after English.
-  Safe because every string is translatable from the start (I-09).
-  Brought back by the first translation offered, or by the release roadmap.
-- **W-12** (N2-08) An accuracy aim for each console whose test suites R6-01 grades Weak,
-  and for the PS2's graphics chip.
-  Safe because Q-01 pins their results against regressions meanwhile.
-  Brought back by a measurement in that console's wave.
-- **W-13** (N2-14) What one store or route asks beyond the routes the seeds name, such as Google Play.
-  Safe because what every release must show is written now.
-  Brought back by the release roadmap.
-
-The other items have nothing that waits yet.
+  Waits for the owner to give one a wave, in the development roadmap.
+- **W-02** (N1-01) The encrypted consoles that R6-01 does not take up now, such as DSi mode, the Wii U, and the Vita.
+  Waits for the owner's decision on each one; the limits on keys and decryption already bind every console.
+- **W-03** (N2-06) Which languages ship after English.
+  Waits for the owner to choose them; every string is translatable from the start (I-09).
+- **W-04** (N2-14) What a store asks where no research note covers it, such as Google Play.
+  Waits for the owner to choose the store, in the release roadmap.
 
 ## Out of scope
 
@@ -539,12 +547,12 @@ The other items have nothing that waits yet.
 - Schedules and plans.
   The roadmaps hold them.
 - New research.
-  A gap is closed from the notes of the research roadmap, or it becomes an entry in the waiting list.
+  A gap is closed from the notes of the research roadmap, or the requirement is written with no note behind it.
 
 ## Risks and open questions
 
 - **Three files in four have no seed behind them.**
-  About 370 of 476 come from the check of the research notes, not from R6-04.
+  About 489 of 595 come from the check of the research notes, not from R6-04.
   Each such file names the research note it rests on, or says that none does and puts the need to the owner.
 - **The check of the research was coarse.**
   Its readers skimmed some notes, their lists were not compared with the notes line by line,
