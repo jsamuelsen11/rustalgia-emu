@@ -95,7 +95,7 @@ Which statuses a type may use:
 | Type | `draft` | `approved` | `provisional` | `rejected` | `completed` | `superseded` | `retired` |
 |---|---|---|---|---|---|---|---|
 | Research note | yes | yes | yes | | | yes | |
-| Requirement | yes | yes | yes | yes | | yes | yes |
+| Requirement | yes | yes | yes | yes | | | yes |
 | ADR | yes | yes | yes | yes | | yes | yes |
 | Roadmap | yes | yes | | | yes | yes | |
 | Glossary | yes | yes | | | | | |
@@ -112,7 +112,7 @@ The living documents are the exceptions; the next section covers them.
 
 ### Living documents
 
-The glossary, the playbooks, and the architecture overviews are living documents.
+The glossary, the playbooks, the architecture overviews, and the requirements are living documents.
 Each is edited in place and is never replaced by a new document.
 
 | Type | Changed when | In the same pull request as |
@@ -120,16 +120,21 @@ Each is edited in place and is never replaced by a new document.
 | Glossary | A document needs a new term, or a term's meaning changes | The document that needs it |
 | Playbook | The task's steps change, or following it turns up a pitfall | The change to the steps |
 | Architecture overview | A change makes a statement in it untrue | That change |
+| Requirement | The need changes, or later work shows the requirement was wrong | The change that needs it |
 
 - A living document is `draft` until the owner first approves it, and `approved` from then on.
+  A requirement may also be `provisional`, `rejected`, or `retired`; a change never gives it a new file or a new id.
   There is no state for "being updated": the version on `main` is the current one,
   and a change is a pull request until the owner merges it.
 - Each change sets `date` to the day of the change, and the owner approves the change by merging.
 - A pull request that makes a statement in a living document untrue updates the document in the same change.
   For an architecture overview that is most often an ADR that is added, replaced, or changes status.
-- An architecture overview also adds a line to its "Change log" section, so a reader can see how current it is.
+- An architecture overview and a requirement each add a line to their "Change log" section,
+  so a reader can see how current the document is and what it said before.
 - A living document explains and collects; it decides nothing.
   A change that would decide something hard to reverse is an ADR first.
+  A requirement is the exception: it decides what Rustalgia must do, so the owner approves every change to one,
+  and a `provisional` requirement that later work changes is edited in place and not replaced.
 
 ### Dates
 
