@@ -7,6 +7,56 @@ date: 2026-11-21
 
 # Glossary and research conventions
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Quoting: what copyright law allows](#quoting-what-copyright-law-allows)
+  - [Quoting: statutes, judgments, and official texts](#quoting-statutes-judgments-and-official-texts)
+  - [Quoting: licences on the source](#quoting-licences-on-the-source)
+  - [Quoting: what careful publishers do](#quoting-what-careful-publishers-do)
+  - [Constants: single values and short sequences](#constants-single-values-and-short-sequences)
+  - [Constants: tables and collections](#constants-tables-and-collections)
+  - [Constants: how references and projects treat them](#constants-how-references-and-projects-treat-them)
+  - [Pseudo-code and algorithm descriptions: the law](#pseudo-code-and-algorithm-descriptions-the-law)
+  - [Pseudo-code and algorithm descriptions: practice](#pseudo-code-and-algorithm-descriptions-practice)
+  - [Vocabulary: where the terms are contested](#vocabulary-where-the-terms-are-contested)
+  - [Vocabulary: numbers, units, and names](#vocabulary-numbers-units-and-names)
+  - [How projects structure and enforce a glossary](#how-projects-structure-and-enforce-a-glossary)
+  - [Citations: link rot and pinning](#citations-link-rot-and-pinning)
+  - [Citations: archives](#citations-archives)
+  - [Claim status and verification](#claim-status-and-verification)
+  - [The tooling a convention must fit](#the-tooling-a-convention-must-fit)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. One glossary file with a heading for each term](#1-one-glossary-file-with-a-heading-for-each-term)
+  - [2. One glossary file holding a table](#2-one-glossary-file-holding-a-table)
+  - [3. One file for each term](#3-one-file-for-each-term)
+  - [4. Definitions inside each note, with an index](#4-definitions-inside-each-note-with-an-index)
+  - [5. A word list enforced by the prose checker](#5-a-word-list-enforced-by-the-prose-checker)
+  - [6. No quotations](#6-no-quotations)
+  - [7. Short attributed quotations under a numeric cap](#7-short-attributed-quotations-under-a-numeric-cap)
+  - [8. Quotation rules by class of source](#8-quotation-rules-by-class-of-source)
+  - [9. Exact text, marked changes, and a named part](#9-exact-text-marked-changes-and-a-named-part)
+  - [10. Any single value with a cited source](#10-any-single-value-with-a-cited-source)
+  - [11. Values only with a second source or a test](#11-values-only-with-a-second-source-or-a-test)
+  - [12. Tables built in the note's own arrangement](#12-tables-built-in-the-notes-own-arrangement)
+  - [13. No bytes of firmware, with or without an exception for short identifiers](#13-no-bytes-of-firmware-with-or-without-an-exception-for-short-identifiers)
+  - [14. Prose, tables, and diagrams only](#14-prose-tables-and-diagrams-only)
+  - [15. Pseudo-code only from maker documents or the note-taker's own tests](#15-pseudo-code-only-from-maker-documents-or-the-note-takers-own-tests)
+  - [16. Pseudo-code in a neutral notation, from any source](#16-pseudo-code-in-a-neutral-notation-from-any-source)
+  - [17. Tests in place of descriptions](#17-tests-in-place-of-descriptions)
+  - [18. Version pins in the source list](#18-version-pins-in-the-source-list)
+  - [19. Archive copies](#19-archive-copies)
+  - [20. The supporting quotation stored with the citation](#20-the-supporting-quotation-stored-with-the-citation)
+  - [21. A verification record for each claim, or one statement for the note](#21-a-verification-record-for-each-claim-or-one-statement-for-the-note)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what vocabulary the research needs, and what a note may quote, tabulate, and describe.

@@ -7,6 +7,34 @@ date: 2026-12-03
 
 # Netplay and local multiplayer links
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the notes already record](#what-the-notes-already-record)
+  - [Lockstep and host-authoritative input](#lockstep-and-host-authoritative-input)
+  - [Rollback: the libraries and what they ask](#rollback-the-libraries-and-what-they-ask)
+  - [What rollback costs](#what-rollback-costs)
+  - [Desyncs, handshakes, and spectators](#desyncs-handshakes-and-spectators)
+  - [Link hardware and its timing](#link-hardware-and-its-timing)
+  - [Links between instances in one process](#links-between-instances-in-one-process)
+  - [Transport, discovery, and NAT](#transport-discovery-and-nat)
+  - [Mobile hosts](#mobile-hosts)
+  - [Untrusted input from peers](#untrusted-input-from-peers)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Lockstep with input delay](#lockstep-with-input-delay)
+  - [Rollback with prediction](#rollback-with-prediction)
+  - [Host-authoritative streaming of state](#host-authoritative-streaming-of-state)
+  - [Links emulated between instances in one process first](#links-emulated-between-instances-in-one-process-first)
+  - [Real-time link traffic over a network](#real-time-link-traffic-over-a-network)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should offer play over a network and emulated link cables,

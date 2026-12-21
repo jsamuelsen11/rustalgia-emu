@@ -7,6 +7,36 @@ date: 2026-12-05
 
 # Testing: test ROMs, instruction tests, frame comparison, fuzzing, and coverage
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Test content: licences, formats, and what may be vendored](#test-content-licences-formats-and-what-may-be-vendored)
+  - [Where test content can be stored](#where-test-content-can-be-stored)
+  - [Running tests in Rust: libtest, nextest, and data-driven harnesses](#running-tests-in-rust-libtest-nextest-and-data-driven-harnesses)
+  - [How the Rust emulators run their tests](#how-the-rust-emulators-run-their-tests)
+  - [Frame and audio comparison](#frame-and-audio-comparison)
+  - [Differential tests and traces in a harness](#differential-tests-and-traces-in-a-harness)
+  - [Fuzzing engines and continuous services](#fuzzing-engines-and-continuous-services)
+  - [What the emulators fuzz, and with what oracle](#what-the-emulators-fuzz-and-with-what-oracle)
+  - [Coverage, mutation testing, Miri, and sanitisers](#coverage-mutation-testing-miri-and-sanitisers)
+  - [What gates a merge](#what-gates-a-merge)
+  - [Legal and provenance findings](#legal-and-provenance-findings)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Data-driven tests from suites kept in the repository](#1-data-driven-tests-from-suites-kept-in-the-repository)
+  - [2. Suites fetched at pinned commits, checked by hash only](#2-suites-fetched-at-pinned-commits-checked-by-hash-only)
+  - [3. Frame and audio snapshots against hand-checked goldens](#3-frame-and-audio-snapshots-against-hand-checked-goldens)
+  - [4. Continuous fuzzing on OSS-Fuzz](#4-continuous-fuzzing-on-oss-fuzz)
+  - [5. Fuzzing in Rustalgia's own CI and on local machines](#5-fuzzing-in-rustalgias-own-ci-and-on-local-machines)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should test its cores and frontends from the first CPU core onward:

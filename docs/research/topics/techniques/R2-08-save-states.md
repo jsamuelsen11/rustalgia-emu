@@ -7,6 +7,31 @@ date: 2026-12-02
 
 # Save states, determinism, rewind, and run-ahead
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the notes already record](#what-the-notes-already-record)
+  - [Formats, and how long their states last](#formats-and-how-long-their-states-last)
+  - [Rust encodings and their limits](#rust-encodings-and-their-limits)
+  - [Snapshots in memory: clone or serialise](#snapshots-in-memory-clone-or-serialise)
+  - [Rewind](#rewind)
+  - [Run-ahead](#run-ahead)
+  - [What breaks determinism](#what-breaks-determinism)
+  - [How determinism is tested](#how-determinism-is-tested)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Positional binary of live types](#positional-binary-of-live-types)
+  - [Versioned positional records with conversion on load](#versioned-positional-records-with-conversion-on-load)
+  - [Keyed, self-describing format with versions and migrations](#keyed-self-describing-format-with-versions-and-migrations)
+  - [Fast in-memory snapshot plus a durable keyed format](#fast-in-memory-snapshot-plus-a-durable-keyed-format)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should save state so that save states, rewind, run-ahead, replays, and netplay all work,

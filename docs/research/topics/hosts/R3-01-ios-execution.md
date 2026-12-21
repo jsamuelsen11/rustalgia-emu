@@ -7,6 +7,36 @@ date: 2026-12-04
 
 # iOS: the execution model, and what is possible without dynamic recompilation
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Apple's rules on code: guidelines and agreement](#apples-rules-on-code-guidelines-and-agreement)
+  - [Who may hold executable memory on Apple systems](#who-may-hold-executable-memory-on-apple-systems)
+  - [Enforcement below the kernel, and the iOS 26 break](#enforcement-below-the-kernel-and-the-ios-26-break)
+  - [Routes to a recompiler outside the store](#routes-to-a-recompiler-outside-the-store)
+  - [Alternative distribution in the EU and Japan](#alternative-distribution-in-the-eu-and-japan)
+  - [What ships without JIT, and how fast](#what-ships-without-jit-and-how-fast)
+  - [Which systems fit an interpreter's budget](#which-systems-fit-an-interpreters-budget)
+  - [Rust on iOS: targets and packaging](#rust-on-ios-targets-and-packaging)
+  - [Designs that need no executable memory](#designs-that-need-no-executable-memory)
+  - [Legal and policy risks](#legal-and-policy-risks)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. App Store build with interpreters only](#1-app-store-build-with-interpreters-only)
+  - [2. A JIT build for sideloading, beside the store build](#2-a-jit-build-for-sideloading-beside-the-store-build)
+  - [3. EU, Japanese, and Brazilian alternative distribution](#3-eu-japanese-and-brazilian-alternative-distribution)
+  - [4. Ahead-of-time translation linked into the app](#4-ahead-of-time-translation-linked-into-the-app)
+  - [5. Leaving systems that need a recompiler off iOS](#5-leaving-systems-that-need-a-recompiler-off-ios)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks whether Rustalgia can use dynamic recompilation on iOS, and if not,

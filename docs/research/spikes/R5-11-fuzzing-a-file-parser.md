@@ -7,6 +7,19 @@ date: 2026-12-11
 
 # Fuzz the CHD reader for an hour with cargo-fuzz and Bolero
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Follow-up, 2026-12-12](#follow-up-2026-12-12)
+- [Results](#results)
+  - [Follow-up results](#follow-up-results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We fuzzed chd-rs 0.4.0, the CHD reader [`R2-11`][r211] chose,

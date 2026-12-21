@@ -15,7 +15,9 @@ To use this template:
 2. Copy this file to `docs/designs/YYYY-MM-DD-<topic>-design.md`, using the day the design was started.
 3. Replace the guidance in every section with your content.
    Designs have no structure contract, so add sections the work needs; do not drop the ones below.
-4. Delete everything between the three lines under the title and the "Intent" heading.
+4. Delete everything between the three lines under the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Mark each item the author decided with **(call)**.
    Unmarked items were decided by the owner.
 6. Run `mise run check`.
@@ -23,6 +25,19 @@ To use this template:
 The status line has three values: "Draft, awaiting owner approval", "Approved", and "Superseded by" with a path.
 A design is kept current: when the thing it describes changes, the design changes in the same pull request.
 A change to the Intent or the Goals is a new design, and the old one is marked "Superseded by" with the new path.
+
+## Contents
+
+<!-- toc -->
+- [Intent](#intent)
+- [Goals](#goals)
+- [Non-goals](#non-goals)
+- [Anti-goals](#anti-goals)
+- [Design](#design)
+  - [Single owners](#single-owners)
+- [Proof](#proof)
+- [Left to the builder](#left-to-the-builder)
+<!-- tocstop -->
 
 ## Intent
 

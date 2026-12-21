@@ -6,6 +6,23 @@ date: 2026-12-17
 
 # Abort on panic in Rustalgia's apps, after a recovery save
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Unwind everywhere, with a guard at every export](#unwind-everywhere-with-a-guard-at-every-export)
+  - [Abort everywhere](#abort-everywhere)
+  - [Abort in Rustalgia's apps after a recovery save, and unwind elsewhere](#abort-in-rustalgias-apps-after-a-recovery-save-and-unwind-elsewhere)
+- [Decision](#decision)
+  - [What happens at a panic](#what-happens-at-a-panic)
+  - [The panic rule](#the-panic-rule)
+  - [The recovery save](#the-recovery-save)
+  - [One choice R5-11 left to the owner](#one-choice-r5-11-left-to-the-owner)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 A panic is Rust's way of stopping at a bug, such as an index out of range.

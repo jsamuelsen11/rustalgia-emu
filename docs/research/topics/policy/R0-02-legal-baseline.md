@@ -7,6 +7,43 @@ date: 2026-11-21
 
 # Legal baseline
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Emulation case law in the United States](#emulation-case-law-in-the-united-states)
+  - [Anti-circumvention law in the United States](#anti-circumvention-law-in-the-united-states)
+  - [Outside the United States](#outside-the-united-states)
+  - [Firmware, keys, and game copies](#firmware-keys-and-game-copies)
+  - [Takedown and enforcement history](#takedown-and-enforcement-history)
+  - [Patents, recorded as risks](#patents-recorded-as-risks)
+  - [Trade marks and branding, recorded as risks](#trade-marks-and-branding-recorded-as-risks)
+  - [Questions no court was found to have decided](#questions-no-court-was-found-to-have-decided)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Emulate only systems whose games are not encrypted](#1-emulate-only-systems-whose-games-are-not-encrypted)
+  - [2. Emulate an encrypted system and require the user to supply keys](#2-emulate-an-encrypted-system-and-require-the-user-to-supply-keys)
+  - [3. Accept only decrypted input, or embed a published key](#3-accept-only-decrypted-input-or-embed-a-published-key)
+  - [4. Require firmware that the user dumps](#4-require-firmware-that-the-user-dumps)
+  - [5. Replace the firmware](#5-replace-the-firmware)
+  - [6. Point users to firmware the maker publishes](#6-point-users-to-firmware-the-maker-publishes)
+  - [7. Publish, or decline to publish, dumping guides and links](#7-publish-or-decline-to-publish-dumping-guides-and-links)
+  - [8. Take money, or not](#8-take-money-or-not)
+  - [9. Choose where the project is hosted and distributed](#9-choose-where-the-project-is-hosted-and-distributed)
+  - [10. Respond to a claim by contesting, complying, or settling](#10-respond-to-a-claim-by-contesting-complying-or-settling)
+  - [11. Do not read patents](#11-do-not-read-patents)
+  - [12. Read expired patents only, as documentation](#12-read-expired-patents-only-as-documentation)
+  - [13. Leave patented features out until expiry](#13-leave-patented-features-out-until-expiry)
+  - [14. Name the project without a maker's mark, and describe systems in plain words](#14-name-the-project-without-a-makers-mark-and-describe-systems-in-plain-words)
+  - [15. Use no maker logos or game imagery, or use them under a stated position](#15-use-no-maker-logos-or-game-imagery-or-use-them-under-a-stated-position)
+  - [16. Handle boot logos by drawing what the game supplies, or by drawing none](#16-handle-boot-logos-by-drawing-what-the-game-supplies-or-by-drawing-none)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what law and enforcement history constrain an emulator project, building on the clean-room note,

@@ -7,6 +7,19 @@ date: 2026-12-11
 
 # Run a small processor core against public instruction test vectors
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Follow-up, 2026-12-12](#follow-up-2026-12-12)
+- [Results](#results)
+  - [Follow-up results](#follow-up-results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We asked whether a small Rust processor core, built as [`R4-01`][r401] recommends,

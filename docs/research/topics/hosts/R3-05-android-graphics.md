@@ -7,6 +7,34 @@ date: 2026-12-04
 
 # Android: graphics drivers and their differences
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already establish](#what-the-approved-notes-already-establish)
+  - [Vulkan versions: what the platform promises and what the driver reports](#vulkan-versions-what-the-platform-promises-and-what-the-driver-reports)
+  - [Profiles and device share](#profiles-and-device-share)
+  - [OpenGL ES and ANGLE](#opengl-es-and-angle)
+  - [Telling drivers apart](#telling-drivers-apart)
+  - [The bugs emulators work around](#the-bugs-emulators-work-around)
+  - [Custom drivers: Turnip and libadrenotools](#custom-drivers-turnip-and-libadrenotools)
+  - [wgpu and other Rust stacks on Android](#wgpu-and-other-rust-stacks-on-android)
+  - [The surface, rotation, colour, and caches](#the-surface-rotation-colour-and-caches)
+  - [What conformance and testing tools cover](#what-conformance-and-testing-tools-cover)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Vulkan only, with a minimum profile](#1-vulkan-only-with-a-minimum-profile)
+  - [2. Vulkan with an OpenGL ES fallback, on native layers](#2-vulkan-with-an-opengl-es-fallback-on-native-layers)
+  - [3. wgpu across both](#3-wgpu-across-both)
+  - [4. User-supplied custom drivers as an option](#4-user-supplied-custom-drivers-as-an-option)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how much Android GPU drivers differ,

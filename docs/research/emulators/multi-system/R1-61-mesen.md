@@ -8,6 +8,31 @@ date: 2026-12-01
 
 # Mesen
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and the console contract](#parts-and-the-console-contract)
+  - [Threads](#threads)
+  - [Time and synchronisation](#time-and-synchronisation)
+  - [Processors and memory](#processors-and-memory)
+  - [Coprocessors and firmware](#coprocessors-and-firmware)
+  - [The debugger](#the-debugger)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Save states, rewind, movies, and netplay](#save-states-rewind-movies-and-netplay)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and practice](#project-history-and-practice)
+  - [Legal findings](#legal-findings)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what Mesen does, why it works, and what Rustalgia should learn from it.

@@ -6,6 +6,18 @@ date: 2026-11-21
 
 # License Rustalgia under GPL-3.0-or-later
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [GPL-3.0-only](#gpl-30-only)
+  - [GPL-3.0-or-later](#gpl-30-or-later)
+  - [GPL-3.0 with the owner as proxy](#gpl-30-with-the-owner-as-proxy)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 The README says Rustalgia is licensed under "the GNU General Public License v3.0" and does not say which versions apply.

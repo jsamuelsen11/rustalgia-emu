@@ -21,7 +21,9 @@ To use this template:
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
    "Pitfalls" and "References" are optional; delete either if it would be empty.
-4. Delete everything between the title and the first section heading.
+4. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -35,6 +37,17 @@ The other status values, and who sets each one, are defined under "Status" in `d
 A playbook is edited in place when the task changes; it is not replaced by a new document.
 Write one only once the task has been done at least once: steps that nobody has followed are guesses.
 If a step needs a decision that is hard to reverse, that decision is an ADR, and the step links to it.
+
+## Contents
+
+<!-- toc -->
+- [When to use](#when-to-use)
+- [Before you start](#before-you-start)
+- [Steps](#steps)
+- [Checks](#checks)
+- [Pitfalls](#pitfalls)
+- [References](#references)
+<!-- tocstop -->
 
 ## When to use
 

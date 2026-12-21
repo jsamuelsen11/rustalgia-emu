@@ -7,6 +7,34 @@ date: 2026-12-02
 
 # Timing and scheduling
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the systems ask of the time base](#what-the-systems-ask-of-the-time-base)
+  - [Tests and sources that fix the timing](#tests-and-sources-that-fix-the-timing)
+  - [The seven shapes, and the unit each counts](#the-seven-shapes-and-the-unit-each-counts)
+  - [Cooperative threads](#cooperative-threads)
+  - [Catch-up from a leading processor, and lockstep](#catch-up-from-a-leading-processor-and-lockstep)
+  - [Event queues, slot tables, and slices](#event-queues-slot-tables-and-slices)
+  - [Two processors on a shared bus](#two-processors-on-a-shared-bus)
+  - [Rust mechanisms for each model](#rust-mechanisms-for-each-model)
+  - [Determinism, threads, and host time](#determinism-threads-and-host-time)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Cooperative threads](#cooperative-threads-1)
+  - [Catch-up from a leading processor](#catch-up-from-a-leading-processor)
+  - [Lockstep per cycle](#lockstep-per-cycle)
+  - [A global event scheduler with per-domain clocks](#a-global-event-scheduler-with-per-domain-clocks)
+  - [Per-system choice behind one contract](#per-system-choice-behind-one-contract)
+  - [Host threads for guest processors](#host-threads-for-guest-processors)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should advance emulated time across many systems, in what unit,

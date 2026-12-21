@@ -6,6 +6,19 @@ date: 2026-11-21
 
 # Permit conveying Rustalgia through app stores
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [No store permission](#no-store-permission)
+  - [An open section 7 permission](#an-open-section-7-permission)
+  - [A store reservation for the owner](#a-store-reservation-for-the-owner)
+  - [Relicense to a weaker copyleft](#relicense-to-a-weaker-copyleft)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Rustalgia targets iOS and Android, and the app stores add terms of their own.

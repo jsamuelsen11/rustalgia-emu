@@ -7,6 +7,36 @@ date: 2026-11-26
 
 # Home computers: catalogue
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the catalogue is built](#how-the-catalogue-is-built)
+  - [North America](#north-america)
+  - [Britain](#britain)
+  - [Japan and the MSX standard](#japan-and-the-msx-standard)
+  - [Continental Europe](#continental-europe)
+  - [16-bit and 32-bit machines](#16-bit-and-32-bit-machines)
+  - [Minor machines](#minor-machines)
+  - [Eastern Bloc machines](#eastern-bloc-machines)
+  - [Consoles built from home computers](#consoles-built-from-home-computers)
+  - [Boundary cases](#boundary-cases)
+  - [Firmware and its availability](#firmware-and-its-availability)
+  - [Patterns across the catalogue](#patterns-across-the-catalogue)
+  - [Coverage of sources](#coverage-of-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Where the boundary falls](#where-the-boundary-falls)
+  - [Which computers R1-27 covers in depth](#which-computers-r1-27-covers-in-depth)
+  - [One target per family, per standard, or per model](#one-target-per-family-per-standard-or-per-model)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which home computers games were sold for, and what hardware, firmware, and sources each has,

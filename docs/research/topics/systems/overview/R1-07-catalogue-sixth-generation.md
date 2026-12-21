@@ -7,6 +7,33 @@ date: 2026-11-21
 
 # The sixth generation and the move to programmable graphics: catalogue
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the catalogue is built](#how-the-catalogue-is-built)
+  - [Home consoles](#home-consoles)
+  - [Minor and educational home systems](#minor-and-educational-home-systems)
+  - [Handhelds](#handhelds)
+  - [Other dedicated handhelds](#other-dedicated-handhelds)
+  - [Emulator hosts, PC-based systems, and cancelled systems](#emulator-hosts-pc-based-systems-and-cancelled-systems)
+  - [Boundary cases](#boundary-cases)
+  - [Patterns across the catalogue](#patterns-across-the-catalogue)
+  - [Coverage of sources](#coverage-of-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Study every catalogued system, or only those with a survey](#study-every-catalogued-system-or-only-those-with-a-survey)
+  - [One target per family, or one per model](#one-target-per-family-or-one-per-model)
+  - [Placing the 32-bit handhelds of 2001 to 2008](#placing-the-32-bit-handhelds-of-2001-to-2008)
+  - [Treating combined units and the PlayStation TV](#treating-combined-units-and-the-playstation-tv)
+  - [Systems whose only source is Wikipedia](#systems-whose-only-source-is-wikipedia)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which dedicated consoles and handhelds belong to the era of the sixth-generation primer, [R1-03][r103],

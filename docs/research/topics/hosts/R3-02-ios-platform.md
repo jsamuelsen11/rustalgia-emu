@@ -7,6 +7,39 @@ date: 2026-12-04
 
 # iOS: graphics, audio, files, controllers, and app lifecycle
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Devices, the Rust toolchain, and packaging](#devices-the-rust-toolchain-and-packaging)
+  - [Graphics: Metal, its families, and the layers over it](#graphics-metal-its-families-and-the-layers-over-it)
+  - [Presentation, memory, and heat](#presentation-memory-and-heat)
+  - [The audio session and the output path](#the-audio-session-and-the-output-path)
+  - [Controllers, touch, and haptics](#controllers-touch-and-haptics)
+  - [The app lifecycle](#the-app-lifecycle)
+  - [Files, types, and sync](#files-types-and-sync)
+  - [What the iOS emulators do](#what-the-ios-emulators-do)
+  - [Legal and policy risks](#legal-and-policy-risks)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Metal directly](#metal-directly)
+  - [wgpu on its Metal back end](#wgpu-on-its-metal-back-end)
+  - [Vulkan through MoltenVK](#vulkan-through-moltenvk)
+  - [AVAudioEngine with a source node](#avaudioengine-with-a-source-node)
+  - [A RemoteIO audio unit, through cpal or Rustalgia's own](#a-remoteio-audio-unit-through-cpal-or-rustalgias-own)
+  - [Document picker with bookmarks, opened in place](#document-picker-with-bookmarks-opened-in-place)
+  - [Importing files into the container](#importing-files-into-the-container)
+  - [Native Game Controller, with Apple's virtual controller for touch](#native-game-controller-with-apples-virtual-controller-for-touch)
+  - [Rustalgia's own touch overlay](#rustalgias-own-touch-overlay)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what iOS offers and demands for graphics, audio, files, controllers, and the app lifecycle,

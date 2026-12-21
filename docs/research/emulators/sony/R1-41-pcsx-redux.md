@@ -8,6 +8,32 @@ date: 2026-11-27
 
 # PCSX-Redux
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and ancestry](#parts-and-ancestry)
+  - [How time advances](#how-time-advances)
+  - [How the processor is executed](#how-the-processor-is-executed)
+  - [How video is produced](#how-video-is-produced)
+  - [How audio is produced](#how-audio-is-produced)
+  - [How state is saved](#how-state-is-saved)
+  - [Discs, memory cards, and system software](#discs-memory-cards-and-system-software)
+  - [Debugger, scripting, and remote control](#debugger-scripting-and-remote-control)
+  - [Tests and published results](#tests-and-published-results)
+  - [History and maintenance](#history-and-maintenance)
+  - [Licence and provenance](#licence-and-provenance)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 PCSX-Redux is a fork of the PlayStation 1 emulator PCSX, begun in December 2018,

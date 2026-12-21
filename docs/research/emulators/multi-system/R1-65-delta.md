@@ -8,6 +8,37 @@ date: 2026-12-01
 
 # Delta
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and the core boundary](#parts-and-the-core-boundary)
+  - [Cores and their versions](#cores-and-their-versions)
+  - [Processor execution](#processor-execution)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Save states](#save-states)
+  - [Sync](#sync)
+  - [Controller skins and input](#controller-skins-and-input)
+  - [Multiplayer](#multiplayer)
+  - [Host integration](#host-integration)
+  - [Distribution and build variants](#distribution-and-build-variants)
+  - [Tests and the quality process](#tests-and-the-quality-process)
+  - [Store rules as a design constraint](#store-rules-as-a-design-constraint)
+  - [Licence position](#licence-position)
+  - [History and maintenance](#history-and-maintenance)
+  - [Corrections to the surveys](#corrections-to-the-surveys)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Delta is an iOS app that plays seven consoles' games by wrapping seven existing emulators,

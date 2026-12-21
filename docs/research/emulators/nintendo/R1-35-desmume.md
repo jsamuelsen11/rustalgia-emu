@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # DeSmuME
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and frontends](#parts-and-frontends)
+  - [How time advances](#how-time-advances)
+  - [How the processors are executed](#how-the-processors-are-executed)
+  - [How video is produced](#how-video-is-produced)
+  - [How audio is produced](#how-audio-is-produced)
+  - [How state is saved](#how-state-is-saved)
+  - [System software and devices](#system-software-and-devices)
+  - [Tools](#tools)
+  - [History and maintenance](#history-and-maintenance)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 DeSmuME is an emulator of the Nintendo DS and DS Lite that dates from before April 2006 and

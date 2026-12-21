@@ -7,6 +7,42 @@ date: 2026-11-27
 
 # Home computers: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [Multi-system emulators](#multi-system-emulators)
+  - [Commodore 8-bit](#commodore-8-bit)
+  - [Amiga, with the CDTV and CD32](#amiga-with-the-cdtv-and-cd32)
+  - [ZX Spectrum, from the 16K to the Next](#zx-spectrum-from-the-16k-to-the-next)
+  - [Apple II and IIgs](#apple-ii-and-iigs)
+  - [Atari 8-bit and ST](#atari-8-bit-and-st)
+  - [Amstrad CPC, Plus, and GX4000](#amstrad-cpc-plus-and-gx4000)
+  - [MSX, each generation with the R800](#msx-each-generation-with-the-r800)
+  - [BBC Micro and Electron](#bbc-micro-and-electron)
+  - [PC-9801 and X68000](#pc-9801-and-x68000)
+  - [Other machines](#other-machines)
+  - [Boundary: IBM PC compatibles and the classic Macintosh](#boundary-ibm-pc-compatibles-and-the-classic-macintosh)
+  - [Licensed and official distributions](#licensed-and-official-distributions)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap's studies cover](#which-emulators-the-roadmaps-studies-cover)
+  - [Which test oracles to adopt](#which-test-oracles-to-adopt)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [Which formats carry copy-protected disks](#which-formats-carry-copy-protected-disks)
+  - [Which families come first](#which-families-come-first)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the home computers that [R1-09][r109] catalogues, what each does,

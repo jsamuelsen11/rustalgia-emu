@@ -7,6 +7,31 @@ date: 2026-12-15
 
 # Quality targets
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What a target needs](#what-a-target-needs)
+  - [Accuracy](#accuracy)
+  - [Speed](#speed)
+  - [Latency and pacing](#latency-and-pacing)
+  - [Memory](#memory)
+  - [Binary size](#binary-size)
+  - [Battery and heat](#battery-and-heat)
+  - [Startup time](#startup-time)
+  - [What each wave asks of memory](#what-each-wave-asks-of-memory)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Absolute numbers per host class](#1-absolute-numbers-per-host-class)
+  - [2. Parity with a named reference emulator](#2-parity-with-a-named-reference-emulator)
+  - [3. A release floor and a goal, both absolute](#3-a-release-floor-and-a-goal-both-absolute)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what measurable targets Rustalgia should meet for accuracy, speed, latency, memory, binary size, battery,

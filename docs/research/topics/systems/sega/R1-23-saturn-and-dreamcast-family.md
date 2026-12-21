@@ -7,6 +7,37 @@ date: 2026-11-26
 
 # Sega Saturn and Dreamcast: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [Saturn: Mednafen and its descendants](#saturn-mednafen-and-its-descendants)
+  - [Saturn: Ymir](#saturn-ymir)
+  - [Saturn: the Yabause line](#saturn-the-yabause-line)
+  - [Saturn: closed, historical, and newer projects](#saturn-closed-historical-and-newer-projects)
+  - [Dreamcast: Flycast and its forks](#dreamcast-flycast-and-its-forks)
+  - [Dreamcast: Reicast and nullDC](#dreamcast-reicast-and-nulldc)
+  - [Dreamcast: Redream](#dreamcast-redream)
+  - [Dreamcast: Demul, lxdream, Deecy, and historical emulators](#dreamcast-demul-lxdream-deecy-and-historical-emulators)
+  - [Frontends and stores](#frontends-and-stores)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap studies](#which-emulators-the-roadmap-studies)
+  - [Which oracles the family's cores are tested against](#which-oracles-the-familys-cores-are-tested-against)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [Which accuracy target the Saturn takes](#which-accuracy-target-the-saturn-takes)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the Sega Saturn and the Dreamcast, how each works,

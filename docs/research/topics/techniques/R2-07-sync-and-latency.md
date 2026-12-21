@@ -7,6 +7,33 @@ date: 2026-12-02
 
 # Sync: frame pacing, audio and video sync, and latency
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Rates never match, and the clocks drift](#rates-never-match-and-the-clocks-drift)
+  - [What holds the loop in the studied emulators](#what-holds-the-loop-in-the-studied-emulators)
+  - [Bridging a display that runs at another rate](#bridging-a-display-that-runs-at-another-rate)
+  - [Timers, stalls, and reporting](#timers-stalls-and-reporting)
+  - [Where latency comes from](#where-latency-comes-from)
+  - [What cuts latency, link by link](#what-cuts-latency-link-by-link)
+  - [What the hosts offer](#what-the-hosts-offer)
+  - [What pacing asks of the core](#what-pacing-asks-of-the-core)
+  - [Corrections to the studies](#corrections-to-the-studies)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Audio as the clock, frames repeated or dropped](#audio-as-the-clock-frames-repeated-or-dropped)
+  - [The display as the clock, audio steered by rate control](#the-display-as-the-clock-audio-steered-by-rate-control)
+  - [Exact rate with variable refresh](#exact-rate-with-variable-refresh)
+  - [Wall-clock timer as the clock, display at a fixed rate](#wall-clock-timer-as-the-clock-display-at-a-fixed-rate)
+  - [Run-ahead as a latency layer](#run-ahead-as-a-latency-layer)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should pace frames, keep audio and video in step, and keep input latency low,

@@ -7,6 +7,41 @@ date: 2026-12-07
 
 # Workspace layout, build times, and release engineering
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Cargo workspaces: members, inheritance, and lints](#cargo-workspaces-members-inheritance-and-lints)
+  - [Resolvers and feature unification](#resolvers-and-feature-unification)
+  - [How the Rust emulators lay out their workspaces](#how-the-rust-emulators-lay-out-their-workspaces)
+  - [Where build time goes](#where-build-time-goes)
+  - [Linkers, debug information, and profiles](#linkers-debug-information-and-profiles)
+  - [Nightly levers and caching](#nightly-levers-and-caching)
+  - [Version schemes and release cadence](#version-schemes-and-release-cadence)
+  - [Release notes, integrity, and artefacts](#release-notes-integrity-and-artefacts)
+  - [Updaters by host](#updaters-by-host)
+  - [iOS builds: XCFramework, symbols, and size](#ios-builds-xcframework-symbols-and-size)
+  - [Android builds: Gradle, the NDK, and symbols](#android-builds-gradle-the-ndk-and-symbols)
+  - [Store uploads and release tools](#store-uploads-and-release-tools)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Layout 1: many small crates, as R4-01 shapes them](#layout-1-many-small-crates-as-r4-01-shapes-them)
+  - [Layout 2: few large crates](#layout-2-few-large-crates)
+  - [Cadence 1: numbered development builds plus tagged releases](#cadence-1-numbered-development-builds-plus-tagged-releases)
+  - [Cadence 2: tagged releases only](#cadence-2-tagged-releases-only)
+  - [Tooling 1: cargo-dist and release-plz](#tooling-1-cargo-dist-and-release-plz)
+  - [Tooling 2: hand-written release workflows](#tooling-2-hand-written-release-workflows)
+  - [Mobile 1: builds driven from Cargo](#mobile-1-builds-driven-from-cargo)
+  - [Mobile 2: builds driven from Gradle and Xcode](#mobile-2-builds-driven-from-gradle-and-xcode)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should lay out its Cargo workspace, keep its builds fast,

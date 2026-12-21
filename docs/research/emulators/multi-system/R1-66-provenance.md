@@ -8,6 +8,33 @@ date: 2026-12-01
 
 # Provenance
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and shared packages](#parts-and-shared-packages)
+  - [How a core is hosted](#how-a-core-is-hosted)
+  - [Systems, cores, and how current they are](#systems-cores-and-how-current-they-are)
+  - [JIT and the store build](#jit-and-the-store-build)
+  - [What iOS and tvOS impose](#what-ios-and-tvos-impose)
+  - [Video, audio, and pacing](#video-audio-and-pacing)
+  - [Saves, states, and sync](#saves-states-and-sync)
+  - [Skins, controllers, and play with others](#skins-controllers-and-play-with-others)
+  - [Tests and published results](#tests-and-published-results)
+  - [History and maintenance](#history-and-maintenance)
+  - [Licence position](#licence-position)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Provenance is a free emulator app for iPhone, iPad, Apple TV, Mac, and Apple Vision Pro.

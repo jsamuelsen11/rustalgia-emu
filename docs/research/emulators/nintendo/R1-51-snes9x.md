@@ -8,6 +8,31 @@ date: 2026-11-30
 
 # Snes9x
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and ports](#parts-and-ports)
+  - [How the processor is executed](#how-the-processor-is-executed)
+  - [How time advances](#how-time-advances)
+  - [Coprocessors and firmware](#coprocessors-and-firmware)
+  - [How video is produced](#how-video-is-produced)
+  - [How audio is produced](#how-audio-is-produced)
+  - [How state is saved](#how-state-is-saved)
+  - [Per-game hacks and options labelled as hacks](#per-game-hacks-and-options-labelled-as-hacks)
+  - [Tests and published results](#tests-and-published-results)
+  - [History and maintenance](#history-and-maintenance)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Snes9x is an emulator of the SNES (Super Famicom) that has been developed since 1997

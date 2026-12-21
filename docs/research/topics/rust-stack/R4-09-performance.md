@@ -7,6 +7,38 @@ date: 2026-12-05
 
 # Performance: profiling, benchmarking, and build tuning
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Where emulators spend time](#where-emulators-spend-time)
+  - [Arm cores and the budget per guest cycle](#arm-cores-and-the-budget-per-guest-cycle)
+  - [Benchmark harnesses in Rust](#benchmark-harnesses-in-rust)
+  - [Noise on hosted and self-hosted runners](#noise-on-hosted-and-self-hosted-runners)
+  - [A reproducible emulator benchmark: TetaNES's method](#a-reproducible-emulator-benchmark-tetaness-method)
+  - [Benchmark content and units](#benchmark-content-and-units)
+  - [Hosted benchmarking services](#hosted-benchmarking-services)
+  - [Build profiles and code generation](#build-profiles-and-code-generation)
+  - [Target CPUs, profile-guided optimisation, allocators, and size](#target-cpus-profile-guided-optimisation-allocators-and-size)
+  - [Profiling builds and sampling profilers on each host](#profiling-builds-and-sampling-profilers-on-each-host)
+  - [Instrumented profilers, GPU timing, and overlays](#instrumented-profilers-gpu-timing-and-overlays)
+  - [Rust traps on the hot path](#rust-traps-on-the-hot-path)
+  - [Legal and provenance findings](#legal-and-provenance-findings)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Instruction-count benchmarks in CI](#1-instruction-count-benchmarks-in-ci)
+  - [2. Wall-clock benchmarks on dedicated hardware](#2-wall-clock-benchmarks-on-dedicated-hardware)
+  - [3. A hosted benchmarking service](#3-a-hosted-benchmarking-service)
+  - [4. Per-host profiling with platform tools only](#4-per-host-profiling-with-platform-tools-only)
+  - [5. An in-emulator frame-time and profiling overlay](#5-an-in-emulator-frame-time-and-profiling-overlay)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should measure and improve performance, from the first core, on every host.

@@ -8,6 +8,32 @@ date: 2026-11-27
 
 # Play
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and ownership](#parts-and-ownership)
+  - [The high-level layer, from prose and names](#the-high-level-layer-from-prose-and-names)
+  - [Time](#time)
+  - [Idle detection](#idle-detection)
+  - [Threads and control](#threads-and-control)
+  - [Processor execution](#processor-execution)
+  - [The recompiler library](#the-recompiler-library)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [State, saves, and media](#state-saves-and-media)
+  - [Tests and continuous integration](#tests-and-continuous-integration)
+  - [Published results](#published-results)
+  - [Project history and practice](#project-history-and-practice)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 [Play!][play] is a high-level emulator of the PlayStation 2, written in C++, in development since about 2005,

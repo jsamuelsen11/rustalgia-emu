@@ -7,6 +7,18 @@ date: 2026-12-13
 
 # Measure the same core behind generated bindings and a hand-written C interface
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Run on owner hardware](#run-on-owner-hardware)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We put one emulator core behind a hand-written C interface, the jni crate, UniFFI 0.33.0 over JNA,

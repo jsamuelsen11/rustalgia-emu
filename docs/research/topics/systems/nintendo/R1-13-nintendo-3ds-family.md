@@ -7,6 +7,34 @@ date: 2026-11-26
 
 # Nintendo 3DS: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [Citra and the projects that continue it](#citra-and-the-projects-that-continue-it)
+  - [Other high-level emulators](#other-high-level-emulators)
+  - [Low-level emulators](#low-level-emulators)
+  - [Frontends, libretro cores, and phone apps](#frontends-libretro-cores-and-phone-apps)
+  - [Official emulation by Nintendo](#official-emulation-by-nintendo)
+  - [DS and Game Boy Advance modes in 3DS emulators](#ds-and-game-boy-advance-modes-in-3ds-emulators)
+  - [Tests, oracles, and published results](#tests-oracles-and-published-results)
+  - [What makes the family hard](#what-makes-the-family-hard)
+  - [Legal exposure](#legal-exposure)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the emulator studies cover](#which-emulators-the-emulator-studies-cover)
+  - [Which test oracles to adopt](#which-test-oracles-to-adopt)
+  - [How to handle encrypted content](#how-to-handle-encrypted-content)
+  - [How to handle system software](#how-to-handle-system-software)
+  - [How to schedule the cores](#how-to-schedule-the-cores)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the Nintendo 3DS family, what each one is and does,

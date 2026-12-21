@@ -7,6 +7,34 @@ date: 2026-11-26
 
 # GameCube, Wii, and Wii U: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [Dolphin](#dolphin)
+  - [Dolphin's forks and ports](#dolphins-forks-and-ports)
+  - [Cemu and other Wii U emulators](#cemu-and-other-wii-u-emulators)
+  - [Rust emulators and other active projects](#rust-emulators-and-other-active-projects)
+  - [Historical emulators](#historical-emulators)
+  - [Nintendo's own emulation](#nintendos-own-emulation)
+  - [Tests, oracles, and published results](#tests-oracles-and-published-results)
+  - [What makes the family hard](#what-makes-the-family-hard)
+  - [Legal exposure](#legal-exposure)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the emulator studies cover](#which-emulators-the-emulator-studies-cover)
+  - [Which test oracles to adopt](#which-test-oracles-to-adopt)
+  - [How to handle encrypted content](#how-to-handle-encrypted-content)
+  - [How to handle system software and firmware](#how-to-handle-system-software-and-firmware)
+  - [Which systems first](#which-systems-first)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the GameCube, Wii, and Wii U, what each one is and does,

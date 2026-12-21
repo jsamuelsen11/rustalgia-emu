@@ -7,6 +7,34 @@ date: 2026-11-26
 
 # Nintendo DS and DSi: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [Dedicated emulators](#dedicated-emulators)
+  - [Ports, cores, and frontends](#ports-cores-and-frontends)
+  - [Historical emulators and the maker's own](#historical-emulators-and-the-makers-own)
+  - [Host platforms](#host-platforms)
+  - [Techniques across the family](#techniques-across-the-family)
+  - [Tests and published results](#tests-and-published-results)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Legal exposure](#legal-exposure)
+  - [Register re-check](#register-re-check)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the studies cover](#which-emulators-the-studies-cover)
+  - [Which test oracles to adopt](#which-test-oracles-to-adopt)
+  - [How to boot DS software](#how-to-boot-ds-software)
+  - [Whether to emulate the DSi](#whether-to-emulate-the-dsi)
+  - [Which accuracy target](#which-accuracy-target)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the Nintendo DS, DS Lite, DSi, and DSi XL, how each is built and licensed,

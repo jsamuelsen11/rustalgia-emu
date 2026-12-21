@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # Azahar
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts](#parts)
+  - [Core and frontend](#core-and-frontend)
+  - [Time](#time)
+  - [Processor](#processor)
+  - [Memory](#memory)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [State](#state)
+  - [Rooms](#rooms)
+  - [Tests and releases](#tests-and-releases)
+  - [Content, keys, and project](#content-keys-and-project)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 Azahar is the open-tier continuation of Citra and Lime3DS: a high-level emulator of the Nintendo 3DS family for desktop,

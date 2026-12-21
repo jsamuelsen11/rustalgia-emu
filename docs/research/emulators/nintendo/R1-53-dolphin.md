@@ -8,6 +8,29 @@ date: 2026-11-30
 
 # Dolphin
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and ownership](#parts-and-ownership)
+  - [Threads and determinism](#threads-and-determinism)
+  - [Time](#time)
+  - [Processor and memory](#processor-and-memory)
+  - [Video](#video)
+  - [Audio and pacing](#audio-and-pacing)
+  - [Save states, movies, netplay, and storage](#save-states-movies-netplay-and-storage)
+  - [Tests and published results](#tests-and-published-results)
+  - [Project history and practice](#project-history-and-practice)
+  - [Comparison: Lazuli](#comparison-lazuli)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what [Dolphin][d-repo] does, why it works, and what Rustalgia should learn from it.

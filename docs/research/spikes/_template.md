@@ -20,7 +20,9 @@ To use this template:
    No other fields are allowed, and `roadmap_item` must match the filename.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the first section heading.
+4. Delete everything between the title and the "Contents" heading.
+   Keep the "Contents" section.
+   `mise run fmt` writes its list from the headings, so never edit the list by hand.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -35,6 +37,17 @@ The other status values, and who sets each one, are defined under "Status" in `d
 Spike code is thrown away.
 It is never merged into the product, and it uses only freely licensed test software.
 Write the question before you start the experiment, not after.
+
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
 
 ## Summary
 

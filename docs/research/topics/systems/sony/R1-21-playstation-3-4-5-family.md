@@ -7,6 +7,35 @@ date: 2026-11-26
 
 # PlayStation 3, 4, and 5: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [PlayStation 3 emulators](#playstation-3-emulators)
+  - [Ports of RPCS3](#ports-of-rpcs3)
+  - [Static recompilation](#static-recompilation)
+  - [PlayStation 4 emulators](#playstation-4-emulators)
+  - [PlayStation 5 projects](#playstation-5-projects)
+  - [Mobile ports, frontends, and stores](#mobile-ports-frontends-and-stores)
+  - [Sony's own emulation](#sonys-own-emulation)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap studies](#which-emulators-the-roadmap-studies)
+  - [Which oracles the family's cores are tested against](#which-oracles-the-familys-cores-are-tested-against)
+  - [How firmware and encrypted input are handled](#how-firmware-and-encrypted-input-are-handled)
+  - [How far the family is pursued](#how-far-the-family-is-pursued)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the PlayStation 3, PlayStation 4, and PlayStation 5, what each one does,

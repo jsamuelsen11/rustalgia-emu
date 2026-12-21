@@ -7,6 +7,38 @@ date: 2026-12-04
 
 # Accessibility, localisation, and privacy
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Two surfaces: the interface and the game](#two-surfaces-the-interface-and-the-game)
+  - [What each platform gives an interface](#what-each-platform-gives-an-interface)
+  - [What an emulator can add for the game](#what-an-emulator-can-add-for-the-game)
+  - [Guidelines, store labels, and law on accessibility](#guidelines-store-labels-and-law-on-accessibility)
+  - [How the studied emulators translate, and who keeps it up](#how-the-studied-emulators-translate-and-who-keeps-it-up)
+  - [Formats, Rust libraries, and the platforms' catalogues](#formats-rust-libraries-and-the-platforms-catalogues)
+  - [Plurals, right-to-left text, and fonts](#plurals-right-to-left-text-and-fonts)
+  - [Translation platforms and their terms](#translation-platforms-and-their-terms)
+  - [Testing accessibility and translations](#testing-accessibility-and-translations)
+  - [What the studied emulators send](#what-the-studied-emulators-send)
+  - [Store rules on data, beyond R3-03](#store-rules-on-data-beyond-r3-03)
+  - [Privacy law, recorded as risks](#privacy-law-recorded-as-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Platform-native accessibility through native interfaces](#1-platform-native-accessibility-through-native-interfaces)
+  - [2. A Rust toolkit with AccessKit](#2-a-rust-toolkit-with-accesskit)
+  - [3. Fluent](#3-fluent)
+  - [4. gettext](#4-gettext)
+  - [5. No data collection at all](#5-no-data-collection-at-all)
+  - [6. Opt-in crash reports and services](#6-opt-in-crash-reports-and-services)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what Rustalgia must do for accessibility, localisation, and privacy on its hosts,

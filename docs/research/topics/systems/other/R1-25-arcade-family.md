@@ -7,6 +7,42 @@ date: 2026-11-26
 
 # Arcade hardware: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The boards this note covers](#the-boards-this-note-covers)
+  - [The emulators compared](#the-emulators-compared)
+  - [MAME](#mame)
+  - [MAME's libretro cores and forks](#mames-libretro-cores-and-forks)
+  - [FinalBurn Neo and its line](#finalburn-neo-and-its-line)
+  - [Makers' own emulation](#makers-own-emulation)
+  - [Historical dedicated emulators](#historical-dedicated-emulators)
+  - [Supermodel](#supermodel)
+  - [NAOMI, Atomiswave, and Hikaru: Demul and Flycast](#naomi-atomiswave-and-hikaru-demul-and-flycast)
+  - [Dolphin's Triforce support](#dolphins-triforce-support)
+  - [Boards built on the PS2 and PS3](#boards-built-on-the-ps2-and-ps3)
+  - [PC-based boards: loaders and TeknoParrot](#pc-based-boards-loaders-and-teknoparrot)
+  - [Laserdisc games](#laserdisc-games)
+  - [FPGA cores](#fpga-cores)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the arcade studies cover](#which-emulators-the-arcade-studies-cover)
+  - [Which oracles the arcade work is tested against](#which-oracles-the-arcade-work-is-tested-against)
+  - [How encrypted boards are handled](#how-encrypted-boards-are-handled)
+  - [How BIOS sets are handled](#how-bios-sets-are-handled)
+  - [Which boards come first](#which-boards-come-first)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for arcade hardware of every era, what each one does,

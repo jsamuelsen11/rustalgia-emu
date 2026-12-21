@@ -7,6 +7,34 @@ date: 2026-11-21
 
 # 8-bit and 16-bit consoles and handhelds: catalogue
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the catalogue is built](#how-the-catalogue-is-built)
+  - [First generation: dedicated consoles](#first-generation-dedicated-consoles)
+  - [Second generation: home consoles](#second-generation-home-consoles)
+  - [Third generation: home consoles](#third-generation-home-consoles)
+  - [Fourth generation: home consoles](#fourth-generation-home-consoles)
+  - [Add-ons that act as systems](#add-ons-that-act-as-systems)
+  - [Handhelds](#handhelds)
+  - [Boundary cases](#boundary-cases)
+  - [Patterns across the catalogue](#patterns-across-the-catalogue)
+  - [Coverage of sources](#coverage-of-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Study every catalogued system, or only those with a survey](#study-every-catalogued-system-or-only-those-with-a-survey)
+  - [One target per chip family, or one per model](#one-target-per-chip-family-or-one-per-model)
+  - [Family surveys for some of the systems no survey names](#family-surveys-for-some-of-the-systems-no-survey-names)
+  - [How a boundary system is placed](#how-a-boundary-system-is-placed)
+  - [Sources for systems with Wikipedia alone](#sources-for-systems-with-wikipedia-alone)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which dedicated consoles and handhelds were sold in the 8-bit and 16-bit era, and what hardware,

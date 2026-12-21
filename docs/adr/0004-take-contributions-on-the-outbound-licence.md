@@ -6,6 +6,19 @@ date: 2026-11-21
 
 # Take contributions on the outbound licence
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Inbound equals outbound, no sign-off](#inbound-equals-outbound-no-sign-off)
+  - [Inbound equals outbound, with the DCO](#inbound-equals-outbound-with-the-dco)
+  - [A contributor licence agreement](#a-contributor-licence-agreement)
+  - [Assignment](#assignment)
+- [Decision](#decision)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 The contribution guide says a contribution is licensed under GPL-3.0,

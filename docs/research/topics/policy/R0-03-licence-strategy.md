@@ -7,6 +7,54 @@ date: 2026-11-21
 
 # Licence strategy
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Rustalgia's licence as it stands](#rustalgias-licence-as-it-stands)
+  - [What GPL-3.0 asks of a release](#what-gpl-30-asks-of-a-release)
+  - [The User Product clause](#the-user-product-clause)
+  - [Which versions: "only", "or later", or a proxy](#which-versions-only-or-later-or-a-proxy)
+  - [Additional permissions and terms under section 7](#additional-permissions-and-terms-under-section-7)
+  - [Apple's App Store](#apples-app-store)
+  - [Apple outside the App Store](#apple-outside-the-app-store)
+  - [Android](#android)
+  - [What GPL emulators do on the stores](#what-gpl-emulators-do-on-the-stores)
+  - [Contributor terms](#contributor-terms)
+  - [Contributions written by agents](#contributions-written-by-agents)
+  - [Dependency licences](#dependency-licences)
+  - [Licences the open tier does not name](#licences-the-open-tier-does-not-name)
+  - [Test suites with no licence](#test-suites-with-no-licence)
+  - [The repository's documents and data](#the-repositorys-documents-and-data)
+  - [The project name and other licences met](#the-project-name-and-other-licences-met)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. GPL-3.0-only](#1-gpl-30-only)
+  - [2. GPL-3.0-or-later](#2-gpl-30-or-later)
+  - [3. GPL-3.0 with the owner as proxy](#3-gpl-30-with-the-owner-as-proxy)
+  - [4. No store permission](#4-no-store-permission)
+  - [5. An open section 7 permission for stores](#5-an-open-section-7-permission-for-stores)
+  - [6. A store reservation for the author](#6-a-store-reservation-for-the-author)
+  - [7. Relicense to a weaker copyleft](#7-relicense-to-a-weaker-copyleft)
+  - [8. Inbound equals outbound, no sign-off](#8-inbound-equals-outbound-no-sign-off)
+  - [9. Inbound equals outbound, with the DCO](#9-inbound-equals-outbound-with-the-dco)
+  - [10. A contributor licence agreement](#10-a-contributor-licence-agreement)
+  - [11. Assignment](#11-assignment)
+  - [12. Documents under the code's licence](#12-documents-under-the-codes-licence)
+  - [13. Documents under CC BY-SA 4.0](#13-documents-under-cc-by-sa-40)
+  - [14. Documents dual-licensed under the GPL or CC BY-SA 4.0](#14-documents-dual-licensed-under-the-gpl-or-cc-by-sa-40)
+  - [15. Store unlicensed test suites](#15-store-unlicensed-test-suites)
+  - [16. Fetch at test time](#16-fetch-at-test-time)
+  - [17. Use only licensed suites](#17-use-only-licensed-suites)
+  - [18. A README statement only](#18-a-readme-statement-only)
+  - [19. SPDX identifiers and REUSE](#19-spdx-identifiers-and-reuse)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should hold its GPL-3.0 licence: which versions it names, how it reaches app stores,

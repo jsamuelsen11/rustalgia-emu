@@ -7,6 +7,30 @@ date: 2026-12-02
 
 # Video: tile and sprite hardware, and software rendering
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the hardware asks: the grain of a write](#what-the-hardware-asks-the-grain-of-a-write)
+  - [Sprite evaluation and per-line limits](#sprite-evaluation-and-per-line-limits)
+  - [Renderer designs in the studies](#renderer-designs-in-the-studies)
+  - [Enhancements and the hardware path](#enhancements-and-the-hardware-path)
+  - [From frame to screen](#from-frame-to-screen)
+  - [Speed of software rendering in Rust](#speed-of-software-rendering-in-rust)
+  - [Tests for 2D video](#tests-for-2d-video)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Dot renderer](#dot-renderer)
+  - [Scanline renderer with mid-line fallback](#scanline-renderer-with-mid-line-fallback)
+  - [A pair of renderers per chip](#a-pair-of-renderers-per-chip)
+  - [A dot renderer with batched fast paths](#a-dot-renderer-with-batched-fast-paths)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia should render tile and sprite hardware in software,

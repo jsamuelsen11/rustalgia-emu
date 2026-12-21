@@ -7,6 +7,39 @@ date: 2026-11-26
 
 # Other consoles and handhelds: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The systems this note covers](#the-systems-this-note-covers)
+  - [The emulators compared](#the-emulators-compared)
+  - [Multi-system emulators](#multi-system-emulators)
+  - [Atari 2600, 5200, and 7800](#atari-2600-5200-and-7800)
+  - [Atari Lynx and Jaguar](#atari-lynx-and-jaguar)
+  - [Other second-generation systems](#other-second-generation-systems)
+  - [NEC: PC Engine, SuperGrafx, CD-ROM², and PC-FX](#nec-pc-engine-supergrafx-cd-rom²-and-pc-fx)
+  - [SNK: Neo Geo AES, CD, and Pocket](#snk-neo-geo-aes-cd-and-pocket)
+  - [Bandai and Nintendo handhelds](#bandai-and-nintendo-handhelds)
+  - [3DO, CD-i, and the other CD and 32-bit systems](#3do-cd-i-and-the-other-cd-and-32-bit-systems)
+  - [Minor systems](#minor-systems)
+  - [Makers' own emulation](#makers-own-emulation)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap's studies cover](#which-emulators-the-roadmaps-studies-cover)
+  - [Which test oracles to adopt](#which-test-oracles-to-adopt)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [Which systems come first](#which-systems-come-first)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the consoles and handhelds that no other survey names,

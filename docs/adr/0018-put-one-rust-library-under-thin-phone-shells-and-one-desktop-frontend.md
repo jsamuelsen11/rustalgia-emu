@@ -6,6 +6,24 @@ date: 2026-12-17
 
 # Put one Rust library under thin phone shells and one desktop frontend
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [One shared layer of Rust libraries on every host](#one-shared-layer-of-rust-libraries-on-every-host)
+  - [SDL 3 as the shared layer](#sdl-3-as-the-shared-layer)
+  - [A native shell for each platform](#a-native-shell-for-each-platform)
+  - [A shared Rust frontend on desktops, and native shells on phones](#a-shared-rust-frontend-on-desktops-and-native-shells-on-phones)
+- [Decision](#decision)
+  - [The layers](#the-layers)
+  - [Who owns what](#who-owns-what)
+  - [The rules](#the-rules)
+  - [What the phone runs decide](#what-the-phone-runs-decide)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 The host's shape decides which code is shared and which is written once per platform ([`R6-03`][r603-c6]).

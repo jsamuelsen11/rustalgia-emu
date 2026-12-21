@@ -6,6 +6,26 @@ date: 2026-12-16
 
 # Give every processor an interpreter and one seam for other engines
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Interpreters only, with no seam](#interpreters-only-with-no-seam)
+  - [A recompiler for each processor family and host](#a-recompiler-for-each-processor-family-and-host)
+  - [An interpreter as the reference, a seam from the first core, and engines beside it](#an-interpreter-as-the-reference-a-seam-from-the-first-core-and-engines-beside-it)
+  - [Translating games ahead of time](#translating-games-ahead-of-time)
+- [Decision](#decision)
+  - [Where each engine lives](#where-each-engine-lives)
+  - [The seam](#the-seam)
+  - [Blocks and time](#blocks-and-time)
+  - [Which engine runs](#which-engine-runs)
+  - [Engines and state](#engines-and-state)
+  - [The page table](#the-page-table)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 An engine is the code that runs a console's processor.

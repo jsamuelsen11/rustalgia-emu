@@ -7,6 +7,18 @@ date: 2026-12-13
 
 # Run one Rust core inside a Compose app, and prepare the SwiftUI app
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+  - [Run on owner hardware](#run-on-owner-hardware)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We asked whether one Rust core can draw and play sound inside a Compose app and a SwiftUI app,

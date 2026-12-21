@@ -106,6 +106,14 @@ frontmatter_value() {
   ' "$1"
 }
 
+# Prints the first level-2 heading of a file, ignoring fenced code.
+first_section() {
+  awk '
+    /^[ \t]*(```|~~~)/ { fenced = !fenced; next }
+    !fenced && /^## / { print; exit }
+  ' "$1"
+}
+
 check() {
   file=${1#./}
   case "$file" in
@@ -119,7 +127,14 @@ check() {
 
   contract=$(contract_for "$file")
   case "$contract" in
-    exempt) return 0 ;;
+    exempt)
+      # Designs and plans have no contract yet, but each opens with a table of contents.
+      # Remove this check when they get contracts that require the section.
+      if [ "$(first_section "$file")" != "## Contents" ]; then
+        fail "$file" "the first section must be '## Contents'; run mise run fmt to fill in its list"
+      fi
+      return 0
+      ;;
     none)
       fail "$file" "no structure contract covers this path. Valid locations: \
 a subfolder of docs/research/topics/ or docs/research/emulators/, or docs/research/spikes/, \

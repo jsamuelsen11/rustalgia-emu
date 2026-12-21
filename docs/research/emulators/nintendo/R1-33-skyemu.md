@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # SkyEmu
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Project and goals](#project-and-goals)
+  - [Parts and ownership](#parts-and-ownership)
+  - [How a frontend drives a core](#how-a-frontend-drives-a-core)
+  - [Time and synchronisation](#time-and-synchronisation)
+  - [Processor execution](#processor-execution)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [Pacing and threads](#pacing-and-threads)
+  - [State, rewind, and saves](#state-rewind-and-saves)
+  - [Automation](#automation)
+  - [Tests and published results](#tests-and-published-results)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 [SkyEmu][repo] is one author's MIT-licensed emulator of the Game Boy, Game Boy Color, Game Boy Advance (GBA),

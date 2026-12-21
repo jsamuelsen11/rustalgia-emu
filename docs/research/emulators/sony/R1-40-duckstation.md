@@ -8,6 +8,30 @@ date: 2026-11-27
 
 # DuckStation
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [What the prose can and cannot show](#what-the-prose-can-and-cannot-show)
+  - [Parts and frontends](#parts-and-frontends)
+  - [How time advances](#how-time-advances)
+  - [How the processor is executed](#how-the-processor-is-executed)
+  - [How video is produced](#how-video-is-produced)
+  - [How audio is produced](#how-audio-is-produced)
+  - [How state is saved](#how-state-is-saved)
+  - [Tests and published results](#tests-and-published-results)
+  - [History and maintenance](#history-and-maintenance)
+  - [Comparison: SwanStation, the older structure](#comparison-swanstation-the-older-structure)
+  - [Not learnable from prose](#not-learnable-from-prose)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 DuckStation is an emulator of the PlayStation 1 for Windows, Linux, macOS, and Android,

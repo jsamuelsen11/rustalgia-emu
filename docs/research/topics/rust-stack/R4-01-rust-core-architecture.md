@@ -7,6 +7,32 @@ date: 2026-12-04
 
 # Rust architecture patterns for emulator cores
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [What the phase 2 studies ask of a core](#what-the-phase-2-studies-ask-of-a-core)
+  - [Language rules that decide which patterns are sound](#language-rules-that-decide-which-patterns-are-sound)
+  - [Ownership patterns and what each costs](#ownership-patterns-and-what-each-costs)
+  - [Static and dynamic dispatch](#static-and-dynamic-dispatch)
+  - [Sharing processors and chips across systems](#sharing-processors-and-chips-across-systems)
+  - [Generic machine frameworks](#generic-machine-frameworks)
+  - [Crates, features, and targets](#crates-features-and-targets)
+  - [Build profiles, generated tables, and compile cost](#build-profiles-generated-tables-and-compile-cost)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. One crate per system, with shared processor and chip crates](#1-one-crate-per-system-with-shared-processor-and-chip-crates)
+  - [2. A generic machine framework of device objects](#2-a-generic-machine-framework-of-device-objects)
+  - [3. An entity-component or arena design](#3-an-entity-component-or-arena-design)
+  - [4. Generic static composition of whole machines](#4-generic-static-composition-of-whole-machines)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which Rust architecture Rustalgia's emulator cores should follow,

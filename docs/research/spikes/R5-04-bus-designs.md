@@ -7,6 +7,17 @@ date: 2026-12-11
 
 # Benchmark three bus designs on one processor core
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Question](#question)
+- [Method](#method)
+- [Results](#results)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+<!-- tocstop -->
+
 ## Summary
 
 We asked which of three bus designs runs the [`R5-03`][s503] SM83 core fastest: a bounds-checked page table,

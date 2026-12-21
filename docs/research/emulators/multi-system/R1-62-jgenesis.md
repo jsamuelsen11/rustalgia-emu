@@ -8,6 +8,31 @@ date: 2026-12-01
 
 # jgenesis
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Project and history](#project-and-history)
+  - [Parts and ownership](#parts-and-ownership)
+  - [The contract between a core and a frontend](#the-contract-between-a-core-and-a-frontend)
+  - [Time](#time)
+  - [Processors and buses](#processors-and-buses)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [State, rewind, and saves](#state-rewind-and-saves)
+  - [Frontends and threads](#frontends-and-threads)
+  - [Tests and published results](#tests-and-published-results)
+  - [Corrections to the family survey, and provenance findings](#corrections-to-the-family-survey-and-provenance-findings)
+  - [Rust design choices in summary](#rust-design-choices-in-summary)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 The question is what [jgenesis][j-repo] does, why it works, and what Rustalgia should learn from it.

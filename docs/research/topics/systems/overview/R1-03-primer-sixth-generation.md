@@ -7,6 +7,36 @@ date: 2026-11-21
 
 # The sixth generation and the move to programmable graphics: primer
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Processors](#processors)
+  - [Memory, buses, and storage](#memory-buses-and-storage)
+  - [Graphics](#graphics)
+  - [Audio](#audio)
+  - [Timing, synchronisation, and input](#timing-synchronisation-and-input)
+  - [Media, security, and system software](#media-security-and-system-software)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. High-level emulation of system software](#1-high-level-emulation-of-system-software)
+  - [2. Low-level emulation of system software](#2-low-level-emulation-of-system-software)
+  - [3. High-level emulation of audio DSP programs](#3-high-level-emulation-of-audio-dsp-programs)
+  - [4. Low-level emulation of audio DSPs](#4-low-level-emulation-of-audio-dsps)
+  - [5. A specialised host shader for each guest configuration](#5-a-specialised-host-shader-for-each-guest-configuration)
+  - [6. A general shader that interprets the configuration](#6-a-general-shader-that-interprets-the-configuration)
+  - [7. Precision and blending: host fixed function or shader emulation](#7-precision-and-blending-host-fixed-function-or-shader-emulation)
+  - [8. Floating point: host defaults, per-game settings, or bit-exact software](#8-floating-point-host-defaults-per-game-settings-or-bit-exact-software)
+  - [9. Interpreter, block recompiler, or recompiler through an intermediate form](#9-interpreter-block-recompiler-or-recompiler-through-an-intermediate-form)
+  - [10. Host threads for guest processors](#10-host-threads-for-guest-processors)
+  - [11. Plain images only, or content that the user decrypts](#11-plain-images-only-or-content-that-the-user-decrypts)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how the consoles and handhelds of the roadmap's sixth era work, and what that asks of an emulator.

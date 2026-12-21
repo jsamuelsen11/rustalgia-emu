@@ -7,6 +7,35 @@ date: 2026-12-07
 
 # Testing on devices, and the continuous integration matrix
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [What this repository runs today](#what-this-repository-runs-today)
+  - [Hosted runners: what exists and what it costs](#hosted-runners-what-exists-and-what-it-costs)
+  - [What hosted runners can and cannot test](#what-hosted-runners-can-and-cannot-test)
+  - [Rust targets, cross-compilation, and the Apple SDK terms](#rust-targets-cross-compilation-and-the-apple-sdk-terms)
+  - [Caches, triggers, and unreliable hosts](#caches-triggers-and-unreliable-hosts)
+  - [Device farms and their churn](#device-farms-and-their-churn)
+  - [Owned devices and self-hosted runners](#owned-devices-and-self-hosted-runners)
+  - [How the studied projects test on devices](#how-the-studied-projects-test-on-devices)
+  - [Workflow security](#workflow-security)
+  - [Signing keys and release provenance](#signing-keys-and-release-provenance)
+  - [Legal risks](#legal-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Hosted runners only, with simulators and emulators](#1-hosted-runners-only-with-simulators-and-emulators)
+  - [2. Hosted runners plus a device farm for releases](#2-hosted-runners-plus-a-device-farm-for-releases)
+  - [3. A self-hosted device lab](#3-a-self-hosted-device-lab)
+  - [4. Scheduled heavy jobs against per-change gates](#4-scheduled-heavy-jobs-against-per-change-gates)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what Rustalgia should build and test on each change and each release, on which runners and devices,

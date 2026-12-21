@@ -7,6 +7,35 @@ date: 2026-12-05
 
 # Dynamic recompilation in Rust, and designs that avoid it
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Which systems need a recompiler, and in what order](#which-systems-need-a-recompiler-and-in-what-order)
+  - [Cranelift: what it gives an emulator](#cranelift-what-it-gives-an-emulator)
+  - [Cranelift: what it costs](#cranelift-what-it-costs)
+  - [Assemblers and other generators](#assemblers-and-other-generators)
+  - [Executable memory on each host](#executable-memory-on-each-host)
+  - [Unsafe code, unwinding, and debugging generated code](#unsafe-code-unwinding-and-debugging-generated-code)
+  - [Design choices in the studied recompilers](#design-choices-in-the-studied-recompilers)
+  - [Checking a recompiler against its interpreter](#checking-a-recompiler-against-its-interpreter)
+  - [Interpreters that need no code generation](#interpreters-that-need-no-code-generation)
+  - [One IR, two outputs, and the routes that skip run-time translation](#one-ir-two-outputs-and-the-routes-that-skip-run-time-translation)
+  - [Legal and store risks](#legal-and-store-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Cranelift as a shared back end](#1-cranelift-as-a-shared-back-end)
+  - [2. A hand-written emitter per host architecture](#2-a-hand-written-emitter-per-host-architecture)
+  - [3. A shared IR with an interpreter and a JIT back end](#3-a-shared-ir-with-an-interpreter-and-a-jit-back-end)
+  - [4. No recompiler: threaded and cached interpreters only](#4-no-recompiler-threaded-and-cached-interpreters-only)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks whether Rustalgia should build dynamic recompilers in Rust, with which code-generation back end,

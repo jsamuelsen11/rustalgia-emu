@@ -7,6 +7,37 @@ date: 2026-11-26
 
 # Game Boy and Game Boy Color: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the emulators were chosen](#how-the-emulators-were-chosen)
+  - [The emulators at a glance](#the-emulators-at-a-glance)
+  - [Accuracy-led emulators](#accuracy-led-emulators)
+  - [Research and reference emulators](#research-and-reference-emulators)
+  - [Other dedicated emulators](#other-dedicated-emulators)
+  - [Multi-system emulators](#multi-system-emulators)
+  - [Frontends and mobile apps](#frontends-and-mobile-apps)
+  - [Historical and official emulators](#historical-and-official-emulators)
+  - [Techniques across the family](#techniques-across-the-family)
+  - [Test suites, oracles, and published results](#test-suites-oracles-and-published-results)
+  - [Register re-check](#register-re-check)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the studies cover](#which-emulators-the-studies-cover)
+  - [Accuracy target and test oracles](#accuracy-target-and-test-oracles)
+  - [How to start a game](#how-to-start-a-game)
+  - [Colouring monochrome games on the Color](#colouring-monochrome-games-on-the-color)
+  - [Super Game Boy](#super-game-boy)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators of the Game Boy, Game Boy Color, and Super Game Boy are popular or respected,

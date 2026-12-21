@@ -7,6 +7,36 @@ date: 2026-11-26
 
 # Xbox, Xbox 360, and later: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [Original Xbox: low-level emulators](#original-xbox-low-level-emulators)
+  - [Original Xbox: high-level emulators](#original-xbox-high-level-emulators)
+  - [Sega Chihiro in Xbox emulators](#sega-chihiro-in-xbox-emulators)
+  - [Ports, forks, and frontends for the original Xbox](#ports-forks-and-frontends-for-the-original-xbox)
+  - [Xbox 360: Xenia and its forks](#xbox-360-xenia-and-its-forks)
+  - [Xbox 360: other approaches](#xbox-360-other-approaches)
+  - [Xbox One and Series](#xbox-one-and-series)
+  - [Microsoft's own emulators](#microsofts-own-emulators)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap studies](#which-emulators-the-roadmap-studies)
+  - [Which oracles the family's cores are tested against](#which-oracles-the-familys-cores-are-tested-against)
+  - [How firmware, keys, and encrypted input are handled](#how-firmware-keys-and-encrypted-input-are-handled)
+  - [How far the family is pursued](#how-far-the-family-is-pursued)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the original Xbox, the Xbox 360, the Xbox One, and the Xbox Series X and S,

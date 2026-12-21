@@ -7,6 +7,35 @@ date: 2026-12-02
 
 # The boundary between core and frontend
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [The call unit](#the-call-unit)
+  - [Instances and process-wide state](#instances-and-process-wide-state)
+  - [Frames, audio, and input](#frames-audio-and-input)
+  - [Files, firmware, and settings](#files-firmware-and-settings)
+  - [States, memory regions, and session modes](#states-memory-regions-and-session-modes)
+  - [Devices, media, links, and debuggers](#devices-media-links-and-debuggers)
+  - [Errors, threads, and versioning](#errors-threads-and-versioning)
+  - [Crossing languages and hosts](#crossing-languages-and-hosts)
+  - [Binding tools and their licences](#binding-tools-and-their-licences)
+  - [Keeping host crates out of the core](#keeping-host-crates-out-of-the-core)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. A libretro-compatible core API as the contract](#1-a-libretro-compatible-core-api-as-the-contract)
+  - [2. A Rust trait contract of Rustalgia's own, with a libretro adapter](#2-a-rust-trait-contract-of-rustalgias-own-with-a-libretro-adapter)
+  - [3. Per-capability traits beside a small core](#3-per-capability-traits-beside-a-small-core)
+  - [4. A C ABI of Rustalgia's own](#4-a-c-abi-of-rustalgias-own)
+  - [5. A message protocol](#5-a-message-protocol)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks where the boundary between Rustalgia's cores and its frontends should sit, what shape it should take,

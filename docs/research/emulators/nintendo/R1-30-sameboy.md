@@ -8,6 +8,26 @@ date: 2026-11-27
 
 # SameBoy
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Architecture](#architecture)
+  - [Parts and what each owns](#parts-and-what-each-owns)
+  - [The boundary between core and host](#the-boundary-between-core-and-host)
+  - [How time advances](#how-time-advances)
+  - [Processor, memory, and models](#processor-memory-and-models)
+  - [Video](#video)
+  - [Audio](#audio)
+  - [State, rewind, and debugging](#state-rewind-and-debugging)
+- [What works well](#what-works-well)
+- [What works poorly](#what-works-poorly)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 [SameBoy][sb-readme] is an emulator of the Game Boy (DMG) and Game Boy Color (CGB), and,

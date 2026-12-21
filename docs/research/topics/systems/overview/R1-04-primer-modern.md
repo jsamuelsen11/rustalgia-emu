@@ -7,6 +7,36 @@ date: 2026-11-21
 
 # Modern consoles and handhelds, including systems on sale today: primer
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What changed in this era](#what-changed-in-this-era)
+  - [Processors](#processors)
+  - [Memory and storage](#memory-and-storage)
+  - [Graphics](#graphics)
+  - [Audio](#audio)
+  - [Operating systems, services, and security](#operating-systems-services-and-security)
+  - [Timing, threading, and input](#timing-threading-and-input)
+  - [Online services](#online-services)
+  - [Tests and sources](#tests-and-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Emulate the operating system at high level, or run the maker's system software](#emulate-the-operating-system-at-high-level-or-run-the-makers-system-software)
+  - [Where the high-level boundary sits](#where-the-high-level-boundary-sits)
+  - [How guest code is executed](#how-guest-code-is-executed)
+  - [The Cell's SPUs](#the-cells-spus)
+  - [Shader translation and caching](#shader-translation-and-caching)
+  - [Coherence between CPU and GPU memory](#coherence-between-cpu-and-gpu-memory)
+  - [Models, modes, and revisions to present](#models-modes-and-revisions-to-present)
+  - [Audio](#audio-1)
+  - [Online services](#online-services-1)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how the modern era's consoles work and what that asks of an emulator: the PlayStation 3, 4, and 5,

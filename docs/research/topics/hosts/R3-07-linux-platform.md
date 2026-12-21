@@ -7,6 +7,37 @@ date: 2026-12-04
 
 # Linux: display, audio, input, packaging, and handheld devices
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [Wayland is now the default session](#wayland-is-now-the-default-session)
+  - [Wayland protocols and which compositors carry them](#wayland-protocols-and-which-compositors-carry-them)
+  - [GPU drivers and present timing](#gpu-drivers-and-present-timing)
+  - [Audio: PipeWire in front of every older interface](#audio-pipewire-in-front-of-every-older-interface)
+  - [What winit, SDL 3, wgpu, and cpal cover on Linux](#what-winit-sdl-3-wgpu-and-cpal-cover-on-linux)
+  - [Controllers: device nodes, permissions, and two paths to a pad](#controllers-device-nodes-permissions-and-two-paths-to-a-pad)
+  - [Steam Input and handheld input daemons](#steam-input-and-handheld-input-daemons)
+  - [Flathub as the studied emulators use it](#flathub-as-the-studied-emulators-use-it)
+  - [Flathub's rules and the Flatpak sandbox](#flathubs-rules-and-the-flatpak-sandbox)
+  - [AppImage, Snap, and distribution packages](#appimage-snap-and-distribution-packages)
+  - [Steam Deck, SteamOS, and gamescope](#steam-deck-steamos-and-gamescope)
+  - [ARM Linux handhelds and their distributions](#arm-linux-handhelds-and-their-distributions)
+  - [Legal and policy risks](#legal-and-policy-risks)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Flatpak on Flathub first](#1-flatpak-on-flathub-first)
+  - [2. AppImage](#2-appimage)
+  - [3. Distribution packages by others](#3-distribution-packages-by-others)
+  - [4. A build for ARM handheld distributions](#4-a-build-for-arm-handheld-distributions)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what Linux offers and demands of an emulator frontend, and how Rustalgia should package and support it,

@@ -7,6 +7,35 @@ date: 2026-11-21
 
 # Modern consoles and handhelds, including systems on sale today: catalogue
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the catalogue is built](#how-the-catalogue-is-built)
+  - [PlayStation family](#playstation-family)
+  - [Xbox family](#xbox-family)
+  - [Nintendo family](#nintendo-family)
+  - [Other dedicated consoles](#other-dedicated-consoles)
+  - [Emulator hosts](#emulator-hosts)
+  - [Listed under other systems](#listed-under-other-systems)
+  - [Announced and not sold](#announced-and-not-sold)
+  - [Out of scope](#out-of-scope)
+  - [Boundary cases](#boundary-cases)
+  - [Patterns across the catalogue](#patterns-across-the-catalogue)
+  - [Coverage of sources](#coverage-of-sources)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Catalogue every model, or one row per family](#catalogue-every-model-or-one-row-per-family)
+  - [Where a device the roadmap does not name belongs](#where-a-device-the-roadmap-does-not-name-belongs)
+  - [A streaming client in the catalogue](#a-streaming-client-in-the-catalogue)
+  - [Systems on sale](#systems-on-sale)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which dedicated consoles and handhelds were sold from the seventh generation to 2026-11-20,

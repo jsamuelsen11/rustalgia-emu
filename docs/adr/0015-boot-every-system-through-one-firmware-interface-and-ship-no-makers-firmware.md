@@ -6,6 +6,26 @@ date: 2026-12-16
 
 # Boot every system through one firmware interface and ship no maker's firmware
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Require the user's dump](#require-the-users-dump)
+  - [Direct boot from a documented state](#direct-boot-from-a-documented-state)
+  - [A replacement image of Rustalgia's own](#a-replacement-image-of-rustalgias-own)
+  - [High-level emulation of system software](#high-level-emulation-of-system-software)
+  - [The maker's own files](#the-makers-own-files)
+- [Decision](#decision)
+  - [One interface, three paths](#one-interface-three-paths)
+  - [The classes](#the-classes)
+  - [The process for Rustalgia's own services](#the-process-for-rustalgias-own-services)
+  - [What Rustalgia never ships or does](#what-rustalgia-never-ships-or-does)
+  - [The points ADR 0014 handed here](#the-points-adr-0014-handed-here)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 Firmware is the maker's own program inside a console: a BIOS, a boot ROM, or a whole operating system.

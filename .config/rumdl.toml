@@ -21,6 +21,15 @@ front-matter-title = ""
 [MD041]
 front-matter-title = ""
 
+# Every document has a table of contents as its first section; rumdl checks it against the headings and regenerates it.
+# The glossary is exempt, and so are the folder guides, which have no contents section to check.
+[MD073]
+enabled = true
+min-level = 2
+max-level = 3
+
 # GitHub inserts the pull request template into the description box, which has its own title field.
 [per-file-ignores]
 ".github/PULL_REQUEST_TEMPLATE.md" = ["MD041"]
+"docs/glossary/terms.md" = ["MD073"]
+"docs/glossary/_template.md" = ["MD073"]

@@ -7,6 +7,40 @@ date: 2026-12-15
 
 # Early decisions
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What forces a decision early](#what-forces-a-decision-early)
+  - [The module map](#the-module-map)
+  - [The core boundary](#the-core-boundary)
+  - [The time base](#the-time-base)
+  - [The state format](#the-state-format)
+  - [The execution engine's seam](#the-execution-engines-seam)
+  - [Host layering](#host-layering)
+  - [Protected content](#protected-content)
+  - [Firmware](#firmware)
+  - [Engineering rules](#engineering-rules)
+  - [Where the notes conflict](#where-the-notes-conflict)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [How the decisions are cut](#how-the-decisions-are-cut)
+  - [Candidate 1: the module map](#candidate-1-the-module-map)
+  - [Candidate 2: the core boundary](#candidate-2-the-core-boundary)
+  - [Candidate 3: the time base](#candidate-3-the-time-base)
+  - [Candidate 4: the state format](#candidate-4-the-state-format)
+  - [Candidate 5: the execution engine's seam](#candidate-5-the-execution-engines-seam)
+  - [Candidate 6: host layering](#candidate-6-host-layering)
+  - [Candidate 7: protected content](#candidate-7-protected-content)
+  - [Candidate 8: firmware](#candidate-8-firmware)
+  - [Candidate 9: engineering rules](#candidate-9-engineering-rules)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which decisions Rustalgia's constraints force before the first core,

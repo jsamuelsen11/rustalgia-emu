@@ -7,6 +7,38 @@ date: 2026-12-03
 
 # Debugging, tracing, cheats, and achievements
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already record](#what-the-approved-notes-already-record)
+  - [Reaching into the core without slowing it](#reaching-into-the-core-without-slowing-it)
+  - [Breakpoints, conditions, and side-effect-free access](#breakpoints-conditions-and-side-effect-free-access)
+  - [Trace logs, event views, code-data logs, and profilers](#trace-logs-event-views-code-data-logs-and-profilers)
+  - [Traces as test oracles](#traces-as-test-oracles)
+  - [GDB stubs and debugger threads](#gdb-stubs-and-debugger-threads)
+  - [Scripting](#scripting)
+  - [Cheat devices as hardware](#cheat-devices-as-hardware)
+  - [Cheat engines in emulators](#cheat-engines-in-emulators)
+  - [Cheats, states, determinism, and recompilers](#cheats-states-determinism-and-recompilers)
+  - [Achievements: rcheevos and what a host supplies](#achievements-rcheevos-and-what-a-host-supplies)
+  - [Hardcore mode and its enforcement](#hardcore-mode-and-its-enforcement)
+  - [Rust logging and features](#rust-logging-and-features)
+  - [Legal and provenance findings](#legal-and-provenance-findings)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Debug hooks compiled into the core](#1-debug-hooks-compiled-into-the-core)
+  - [2. A separate debug build](#2-a-separate-debug-build)
+  - [3. An external GDB stub only](#3-an-external-gdb-stub-only)
+  - [4. Scripting](#4-scripting)
+  - [5. Frontend tools over a memory map](#5-frontend-tools-over-a-memory-map)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks what debugging, tracing, cheat, and achievement support Rustalgia should build,

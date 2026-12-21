@@ -6,6 +6,24 @@ date: 2026-12-16
 
 # Capture state as a clone in memory and a keyed format on disk
 
+## Contents
+
+<!-- toc -->
+- [Context](#context)
+- [Options considered](#options-considered)
+  - [Positional binary of the live types](#positional-binary-of-the-live-types)
+  - [Versioned positional records, converted on load](#versioned-positional-records-converted-on-load)
+  - [A keyed format with versions and migrations, used for everything](#a-keyed-format-with-versions-and-migrations-used-for-everything)
+  - [A fast snapshot in memory, and a keyed format on disk](#a-fast-snapshot-in-memory-and-a-keyed-format-on-disk)
+- [Decision](#decision)
+  - [The two paths](#the-two-paths)
+  - [What a state file holds](#what-a-state-file-holds)
+  - [Loading](#loading)
+  - [Determinism](#determinism)
+  - [Why](#why)
+- [Consequences](#consequences)
+<!-- tocstop -->
+
 ## Context
 
 A save state is the whole of a running machine, captured so that play can continue from it.

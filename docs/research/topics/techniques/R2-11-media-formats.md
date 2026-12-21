@@ -7,6 +7,37 @@ date: 2026-12-03
 
 # Media and storage formats
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Formats the studied emulators read](#formats-the-studied-emulators-read)
+  - [Cartridge images and their headers](#cartridge-images-and-their-headers)
+  - [Disc images: BIN/CUE and CHD](#disc-images-bincue-and-chd)
+  - [GameCube, Wii, and PSP containers](#gamecube-wii-and-psp-containers)
+  - [Archives, compression, and their terms](#archives-compression-and-their-terms)
+  - [Patches](#patches)
+  - [Save data](#save-data)
+  - [Audio, video, and executable formats in the software](#audio-video-and-executable-formats-in-the-software)
+  - [Rust and C libraries, and their licences](#rust-and-c-libraries-and-their-licences)
+  - [Keys, checks, and provenance by format](#keys-checks-and-provenance-by-format)
+  - [How files reach the core on each host](#how-files-reach-the-core-on-each-host)
+  - [Streaming, mapping, and file contracts](#streaming-mapping-and-file-contracts)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Rustalgia's own reader for every format](#1-rustalgias-own-reader-for-every-format)
+  - [2. Existing Rust crates where licences allow](#2-existing-rust-crates-where-licences-allow)
+  - [3. A Rust reimplementation of CHD](#3-a-rust-reimplementation-of-chd)
+  - [4. Binding libchdr](#4-binding-libchdr)
+  - [5. A virtual file system supplied by the frontend](#5-a-virtual-file-system-supplied-by-the-frontend)
+  - [6. Host paths in the core](#6-host-paths-in-the-core)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which media and storage formats Rustalgia should read and write, through which libraries and interface.

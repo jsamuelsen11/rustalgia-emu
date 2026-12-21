@@ -7,6 +7,35 @@ date: 2026-11-26
 
 # Sega Master System, Game Gear, and Genesis: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [Accuracy-focused Genesis emulators](#accuracy-focused-genesis-emulators)
+  - [Genesis Plus GX and PicoDrive](#genesis-plus-gx-and-picodrive)
+  - [Historical Genesis emulators](#historical-genesis-emulators)
+  - [Other Genesis emulators](#other-genesis-emulators)
+  - [Master System, Game Gear, and SG-1000 emulators](#master-system-game-gear-and-sg-1000-emulators)
+  - [Frontends and phone apps](#frontends-and-phone-apps)
+  - [Sega's own emulation](#segas-own-emulation)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the roadmap studies](#which-emulators-the-roadmap-studies)
+  - [Which oracles the family's cores are tested against](#which-oracles-the-familys-cores-are-tested-against)
+  - [How firmware and boot notices are handled](#how-firmware-and-boot-notices-are-handled)
+  - [Which timing granularity the Genesis needs](#which-timing-granularity-the-genesis-needs)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for Sega's 8-bit and 16-bit family, from the SG-1000 to the Genesis

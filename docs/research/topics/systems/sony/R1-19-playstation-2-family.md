@@ -7,6 +7,38 @@ date: 2026-11-26
 
 # PlayStation 2: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [PCSX2](#pcsx2)
+  - [Other PCSX2 lineages](#other-pcsx2-lineages)
+  - [Play](#play)
+  - [Accuracy work and new emulators](#accuracy-work-and-new-emulators)
+  - [Closed apps on Android](#closed-apps-on-android)
+  - [Historical emulators](#historical-emulators)
+  - [Sony's own emulators](#sonys-own-emulators)
+  - [Frontends, stores, and hosts](#frontends-stores-and-hosts)
+  - [PlayStation 1 mode and the PSX](#playstation-1-mode-and-the-psx)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the PlayStation 2 studies cover](#which-emulators-the-playstation-2-studies-cover)
+  - [Which oracles the PlayStation 2 core is tested against](#which-oracles-the-playstation-2-core-is-tested-against)
+  - [How firmware is handled](#how-firmware-is-handled)
+  - [How the Graphics Synthesizer is rendered](#how-the-graphics-synthesizer-is-rendered)
+  - [Keyed features: MagicGate, DVD video, KELF, and arcade security](#keyed-features-magicgate-dvd-video-kelf-and-arcade-security)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the PlayStation 2 family, what each one does,

@@ -7,6 +7,39 @@ date: 2026-11-19
 
 # Clean-room policy
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [Copyright: what is protected and how copying is proved](#copyright-what-is-protected-and-how-copying-is-proved)
+  - [Reverse engineering and the legal status of a clean room](#reverse-engineering-and-the-legal-status-of-a-clean-room)
+  - [Outside the United States](#outside-the-united-states)
+  - [Trade secrets, contracts, and leaked material](#trade-secrets-contracts-and-leaked-material)
+  - [Policies of reimplementation projects](#policies-of-reimplementation-projects)
+  - [Policies of emulator and decompilation projects](#policies-of-emulator-and-decompilation-projects)
+  - [Source categories and their provenance](#source-categories-and-their-provenance)
+  - [Licences of the emulators on the roadmap](#licences-of-the-emulators-on-the-roadmap)
+  - [When AI agents read and write](#when-ai-agents-read-and-write)
+  - [Note-taking and record-keeping](#note-taking-and-record-keeping)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. Public documents and observation only](#1-public-documents-and-observation-only)
+  - [2. Read source code only where the licence would allow reuse](#2-read-source-code-only-where-the-licence-would-allow-reuse)
+  - [3. Read anything published, write independently](#3-read-anything-published-write-independently)
+  - [4. Separate readers from writers](#4-separate-readers-from-writers)
+  - [5. Functional notes with a source for every claim](#5-functional-notes-with-a-source-for-every-claim)
+  - [6. Tests as the record](#6-tests-as-the-record)
+  - [7. Session-level provenance records](#7-session-level-provenance-records)
+  - [8. Enforce source limits in the agent tooling](#8-enforce-source-limits-in-the-agent-tooling)
+  - [9. Limit or check what AI writes](#9-limit-or-check-what-ai-writes)
+  - [10. Ask contributors what they have seen](#10-ask-contributors-what-they-have-seen)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which sources Rustalgia's researchers and authors may read, and how notes should be taken,

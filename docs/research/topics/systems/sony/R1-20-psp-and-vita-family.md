@@ -7,6 +7,35 @@ date: 2026-11-26
 
 # PSP and PlayStation Vita: family survey
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [How the survey chose and checked emulators](#how-the-survey-chose-and-checked-emulators)
+  - [The emulators compared](#the-emulators-compared)
+  - [PPSSPP](#ppsspp)
+  - [Other PSP emulators](#other-psp-emulators)
+  - [Historical PSP emulators](#historical-psp-emulators)
+  - [Vita3K and its forks](#vita3k-and-its-forks)
+  - [Other Vita emulators](#other-vita-emulators)
+  - [Sony's own emulators, and Adrenaline](#sonys-own-emulators-and-adrenaline)
+  - [Frontends and stores](#frontends-and-stores)
+  - [Legal exposure](#legal-exposure)
+  - [How hard the family is to emulate](#how-hard-the-family-is-to-emulate)
+  - [Tests and published results](#tests-and-published-results)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [Which emulators the family's studies cover](#which-emulators-the-familys-studies-cover)
+  - [Which oracles a PSP core is tested against](#which-oracles-a-psp-core-is-tested-against)
+  - [How encrypted content and firmware are handled](#how-encrypted-content-and-firmware-are-handled)
+  - [What accuracy target the PSP's GE takes](#what-accuracy-target-the-psps-ge-takes)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks which emulators matter for the PSP and PlayStation Vita family, what each one is and does,

@@ -7,6 +7,37 @@ date: 2026-12-07
 
 # Rust with Swift
 
+## Contents
+
+<!-- toc -->
+- [Summary](#summary)
+- [Scope](#scope)
+- [Findings](#findings)
+  - [What the approved notes already settle](#what-the-approved-notes-already-settle)
+  - [What Swift makes of a C interface](#what-swift-makes-of-a-c-interface)
+  - [UniFFI's Swift output](#uniffis-swift-output)
+  - [swift-bridge, C++ interoperability, and other tools](#swift-bridge-c-interoperability-and-other-tools)
+  - [Threads and Swift concurrency](#threads-and-swift-concurrency)
+  - [Frames, the display link, and audio](#frames-the-display-link-and-audio)
+  - [Life cycle, memory warnings, panics, and errors](#life-cycle-memory-warnings-panics-and-errors)
+  - [Packaging for Xcode](#packaging-for-xcode)
+  - [Symbols, debugging, and size](#symbols-debugging-and-size)
+  - [Projects that ship Rust inside Swift apps](#projects-that-ship-rust-inside-swift-apps)
+  - [Legal risks](#legal-risks)
+  - [Corrections to approved notes](#corrections-to-approved-notes)
+- [Options and trade-offs](#options-and-trade-offs)
+  - [1. A hand-written C ABI with cbindgen](#1-a-hand-written-c-abi-with-cbindgen)
+  - [2. UniFFI-generated Swift](#2-uniffi-generated-swift)
+  - [3. swift-bridge](#3-swift-bridge)
+  - [4. Swift's C++ interoperability over a C++ facade](#4-swifts-c-interoperability-over-a-c-facade)
+  - [5. A prebuilt XCFramework in a local Swift package](#5-a-prebuilt-xcframework-in-a-local-swift-package)
+  - [6. Cargo run from Xcode](#6-cargo-run-from-xcode)
+  - [Recommendation](#recommendation)
+- [Implications for Rustalgia](#implications-for-rustalgia)
+- [Open questions](#open-questions)
+- [Sources](#sources)
+<!-- tocstop -->
+
 ## Summary
 
 This note asks how Rustalgia's Swift app on iOS and iPadOS should call the Rust core,
