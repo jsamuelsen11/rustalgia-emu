@@ -59,13 +59,16 @@ The test: if two different designs could both satisfy a statement, it is a requi
 If the statement picks the design, it is not.
 "Every control is reachable with a controller alone" is a requirement; the layout of a settings screen is not.
 
-Two things follow.
+Three things follow.
 
 - There is no category for the user interface.
   What a player must be able to do is a feature, and what every interface must respect is player experience.
 - Some seeds fail the test, mostly among R6-04's architecture rules, which often say how.
-  An item turns such a seed down and names the ADR that holds the rule.
-  If no ADR holds it, the item opens an issue for stage 2.
+  An item rewrites such a seed as the need behind it, and writes that as the requirement.
+  The how is left to stage 2; if no ADR records it, the item opens an issue.
+- A requirement stands alone.
+  It never leans on an ADR, a guide, or a check to say what is required,
+  and a rule that one of those already holds is still written here if it passes the test.
 
 What the first public release includes is also not a requirement.
 It is a decision among the requirements, and [P1-03][project] makes it.
@@ -83,8 +86,7 @@ It is a decision among the requirements, and [P1-03][project] makes it.
 - An item is done when each of its files is merged as `approved` or `provisional`, or as `rejected`,
   and its entries in the waiting list are current.
 - A requirement whose check needs a machine the project lacks is written now and proposed as `provisional`.
-  It names the run or the decision that confirms it;
-  [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
+  It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
 - [ADRs 0007 to 0018][adrs] are not taken as fixed.
   Where a seed and an ADR disagree, the pull request puts the question to the owner,
   the requirement is written as the owner decides, and an issue records what [P2-01][project] must then correct.
@@ -120,7 +122,7 @@ The check added the Data and storage category, the sub-categories on how Rustalg
 and larger estimates for release, testing, and game files.
 
 The research is silent on some needs a player would expect.
-An item writes these with no note behind them, and puts each to the owner:
+An item writes these with no note behind them, and the owner reviews each:
 
 - Defaults for settings, resetting them, and moving them to another device.
 - A disk that fills or is removed during play.
@@ -132,6 +134,7 @@ An item writes these with no note behind them, and puts each to the owner:
 
 A sub-category expected to pass about twelve files has an item of its own, so that no review grows too large.
 The rest of a category is split so that an item stays near twenty-five files.
+The two largest estimates, N2-18 and N2-19, are the least certain, and are split again once their size is known.
 N1-01 is the exception: its files are one for each console, alike in form, and it may take a pull request for each wave.
 "Seeds" counts the seeds of R6-04 that fall in the item, and "Files" is an estimate of what the item produces.
 
@@ -150,7 +153,7 @@ N1-01 is the exception: its files are one for each console, alike in form, and i
 | N2-06 | Player experience | Accessibility and language | 10 | 13 |
 | N2-07 | Player experience | Responsiveness, reliability and support | 10 | 21 |
 | N2-08 | Testing | Accuracy, determinism and speed | 5 | 18 |
-| N2-09 | Project and engineering | All of it | 8 | 14 |
+| N2-09 | Project and engineering | Code and dependencies | 8 | 20 |
 | N2-10 | Release and distribution | Verifying and making a release | 0 | 25 |
 | N2-11 | Data and storage | Settings | 1 | 15 |
 | N2-12 | Data and storage | Game identity and console storage | 0 | 16 |
@@ -159,7 +162,9 @@ N1-01 is the exception: its files are one for each console, alike in form, and i
 | N2-15 | Testing | What runs, on which devices, with what | 0 | 18 |
 | N2-16 | Emulation | Game files and firmware | 4 | 22 |
 | N2-17 | Platforms | Display and sound on the host | 0 | 18 |
-| All | | | 106 | 405 |
+| N2-18 | Project and engineering | Sources and provenance | 0 | 35 |
+| N2-19 | Project and engineering | Running the project | 0 | 30 |
+| All | | | 106 | 476 |
 
 The sub-categories of each item, the seeds in each, and what the seeds leave out:
 
@@ -169,8 +174,7 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   No seed says which consoles Rustalgia emulates.
   The item writes one requirement for each console of [R6-01][r601]'s seven waves,
   and one for each thing a later console asks of the shared code, such as playing from a disc or a second screen.
-  The 3DS and the PSP are proposed as `provisional`; what confirms each is the owner's decision on its encryption,
-  which R6-01 asks for.
+  The owner first decides how the encryption of the 3DS and of the PSP is handled, as R6-01 asks; that is N0-02.
 - **N1-02, devices and floors.**
   - Supported devices: which phones, computers, and other hosts, and from which system versions.
     No seed.
@@ -252,17 +256,11 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
 
   A requirement in another category says how it is checked.
   The Testing category holds only what the tests and measurements themselves must do.
-- **N2-09, project and engineering.**
+- **N2-09, code and dependencies.**
   - Code rules: A-10 to A-12, A-25, and A-26.
   - Dependencies and the toolchain: A-27 to A-29.
   - Licences and copied code: the licences of dependencies, and code taken from elsewhere.
     No seed; A-27 covers only where a dependency is fetched from.
-  - Rules nothing else holds: see below.
-
-  The research holds many rules on how the project is run: what may be read, who wrote what, and how a document cites.
-  [ADRs 0001 to 0006][adrs] and the repository's checks already hold most of them.
-  The item writes a requirement only for a rule that none of those holds, and lists the rest with where each lives.
-  A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
 - **N2-10, verifying and making a release.** No seed.
   - Verifying a release: what must be shown before any release ships.
   - The release process: versions, signing and the custody of keys, the source offered beside every build,
@@ -300,6 +298,18 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Showing the picture: shape, scaling, full screen, and the layout of a console with two screens.
   - Graphics that differ by device: a floor, and what happens on a device below it or with a faulty driver.
   - Sound devices: choosing one, losing one, and sharing sound with other apps.
+- **N2-18, sources and provenance.** No seed.
+  - What may be read, and how a source is judged before it is opened.
+  - Who wrote what: the record of a contribution, and what is disclosed when a tool wrote it.
+  - The checks that guard these rules, and what they must never let through.
+- **N2-19, running the project.** No seed.
+  - Contributions: the terms a contributor accepts.
+  - Money, hosting, and answering a request to take something down.
+  - How a document cites, quotes, and states what was verified.
+
+  The research holds several hundred rules for N2-18 and N2-19, and ADRs and checks already hold many.
+  Each is still written as a requirement if it passes the test, since a requirement stands alone.
+  A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
 
 ### Checks that wait for hardware
 
@@ -355,34 +365,37 @@ an item writes one only if it passes the test under [What counts as a requiremen
 
 ### How a requirement is added or changed
 
-Requirements are not frozen.
-The [status rules][status] apply as follows.
+A requirement is a living document: it is changed in place, and it keeps a change log.
+That is the owner's decision of 2026-12-21, and the [status rules][status] do not allow it yet; N0-03 changes them.
 
 - **Adding:** a new file with the next unused id, as `draft`; the owner approves it by merging.
   This can happen at any stage, in a normal pull request.
   If the requirement was waiting, the same pull request marks its entry in the waiting list.
-- **A small correction:** made in place.
-  It changes no result: a clearer sentence, a link, a dependency, or a note.
-- **A material change:** a new file with a new id; the old one becomes `superseded` and links to the new one.
-  A change is material when something that passed could now fail, or the reverse: the statement, a number,
-  or an acceptance criterion.
-  The same pull request updates every document that cites the old id.
-- **Confirming:** a `provisional` requirement becomes `approved` when the run or the decision it names confirms it,
-  or `superseded` or `rejected` if that changes it.
+- **Changing:** the file is edited in place, whatever the change: its wording, a number, a criterion, or its priority.
+  The change sets `date` and adds a line to the file's "Change log": the day, what changed, and why.
+  The owner approves the change by merging, and the same pull request updates every document the change makes untrue.
+- **Confirming:** a `provisional` requirement becomes `approved` when the run it names confirms it.
+  If the run changes it, the file is changed as above.
 - **Dropping:** the owner sets `retired`, and the id is never reused.
-
-The rules leave three points open; [Risks and open questions](#risks-and-open-questions) recommends an answer to each.
 
 ## Milestones
 
 ### Phase 0: ground rules
 
-Done when the item is done.
-Nothing else starts before it.
+Done when all three items are done.
+Nothing else starts before them.
 
 - [ ] **N0-01** A guide for the folder, `docs/requirements/README.md`: how ids are given, how a file records its seed,
       wave, milestone, category, and sub-category, the test for what counts as a requirement,
       and the rules above for changing one.
+      Depends on N0-03.
+- [ ] **N0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
+      from the options [R6-01][r601] sets out.
+- [ ] **N0-03** The rules allow a living requirement, in a pull request of its own:
+      the [documentation guide][status] lists requirements as living documents,
+      the template and its contract gain a "Change log" section,
+      and the [roadmap guide](README.md#changing-an-approved-roadmap) lets an entry of the waiting list be marked
+      once this roadmap is `completed`.
 
 ### Phase 1: what Rustalgia is
 
@@ -390,7 +403,7 @@ Done when every item that has not been dropped is done.
 These five set the consoles, the hosts, the limits, and the places for data that every later requirement refers to.
 
 - [ ] **N1-01** Emulation: requirements for consoles and models.
-      Depends on N0-01.
+      Depends on N0-01 and N0-02.
 - [ ] **N1-02** Platforms: requirements for supported devices, the floors on each, and what is the same on every host.
       Depends on N0-01.
 - [ ] **N1-03** Legal, privacy and security: requirements for legal limits.
@@ -424,7 +437,7 @@ Done when every item that has not been dropped is done.
 - [ ] **N2-08** Testing: requirements for the accuracy gate, determinism checks, and performance measurement.
       Depends on N1-01, N1-02, N2-01, and N2-03.
 - [ ] **N2-09** Project and engineering: requirements for code rules, dependencies and the toolchain,
-      licences and copied code, and the rules nothing else holds.
+      and licences and copied code.
       Depends on N1-03 and N2-01.
 - [ ] **N2-10** Release and distribution: requirements for verifying a release and for the release process.
       Depends on N1-03, N2-08, and N2-15.
@@ -444,6 +457,11 @@ Done when every item that has not been dropped is done.
       Depends on N1-01, N1-03, and N1-05.
 - [ ] **N2-17** Platforms: requirements for display and sound on the host.
       Depends on N1-02 and N2-02.
+- [ ] **N2-18** Project and engineering: requirements for what may be read, who wrote what,
+      and the checks that guard both.
+      Depends on N1-03.
+- [ ] **N2-19** Project and engineering: requirements for contributions, money and hosting, and how a document cites.
+      Depends on N1-03 and N2-18.
 
 ### Phase 3: the review
 
@@ -518,8 +536,6 @@ The other items have nothing that waits yet.
   A disagreement is recorded as an issue, and [P2-01][project] corrects it.
 - The order of the consoles and what each wave contains.
   R6-01 proposes it, and the development roadmap confirms it.
-- A policy on contributions from outside.
-  R6-03 leaves that to an ADR before the first outside contribution.
 - Schedules and plans.
   The roadmaps hold them.
 - New research.
@@ -528,19 +544,24 @@ The other items have nothing that waits yet.
 ## Risks and open questions
 
 - **Three files in four have no seed behind them.**
-  About 299 of 405 come from the check of the research notes, not from R6-04.
+  About 370 of 476 come from the check of the research notes, not from R6-04.
   Each such file names the research note it rests on, or says that none does and puts the need to the owner.
 - **The check of the research was coarse.**
   Its readers skimmed some notes, their lists were not compared with the notes line by line,
   and the lists were not kept.
   An item reads its notes again; the estimates above show relative size only.
 - **The research and the seeds disagree in places.**
-  The check met five cases, among them the rate at which a core emits sound (A-08), what a build does at a panic (A-31),
-  and what online play needs against P-02 and P-03.
+  The check met six cases, listed in [issue 251][i251],
+  among them the rate at which a core emits sound (A-08) and what a build does at a panic (A-31).
   Each item puts its cases to the owner, as it does for a seed and an ADR.
+- **Requirements that stand alone will repeat what ADRs say.**
+  ADRs 0001 to 0018 were written first, and many hold rules that now become requirements too.
+  Where the two differ, the requirement is written as the owner decides and [P2-01][project] corrects the ADR.
+- **The rules do not yet allow a living requirement.**
+  Until N0-03 merges, the status rules still ask for a new file on a material change, and no requirement is written.
 - **Many architecture seeds may fail the test for a requirement.**
-  R6-04 wrote its 32 architecture rules as rules on the code, and the test turns down a rule that picks a design.
-  The estimates above assume most pass; an item that turns many down says so, and the count falls.
+  R6-04 wrote its 32 architecture rules as rules on the code, and the test asks for the need behind each.
+  Several seeds may share one need, so an item may write fewer files than it has seeds; it says which seeds merged.
 - **Seeds and ADRs already disagree.**
   All but ADR 0007 were written after the seeds, and all before any requirement;
   [Where a seed and an ADR already disagree](#where-a-seed-and-an-adr-already-disagree) lists the cases found.
@@ -556,21 +577,10 @@ The other items have nothing that waits yet.
   and N3-01 looks for conflicts.
 - **The waves are a target, not a commitment.**
   A requirement names its wave in its notes, never in its statement, so a change of order is a small correction.
-- What makes a change to a requirement "material"?
-  The status rules do not say.
-  Recommended: the test under [How a requirement is added or changed](#how-a-requirement-is-added-or-changed),
-  written into the guide of N0-01.
-- Is a change of priority alone material?
-  Recommended: no; it is made in place and approved by merging,
-  because the need is unchanged and a new id would break every reference to it.
-  This needs a line in the status rules of the [documentation guide][status].
-- May the waiting list be edited once this roadmap is `completed`?
-  The roadmap rules cover only an approved one.
-  Recommended: yes, an entry is marked when its requirement is written, and nothing else changes.
-  This needs a line in the [roadmap guide](README.md#changing-an-approved-roadmap).
 
 [adrs]: ../adr/README.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
+[i251]: https://github.com/jsamuelsen11/rustalgia-emu/issues/251
 [project]: project.md
 [r601]: ../research/topics/synthesis/R6-01-system-scope.md
 [r604]: ../research/topics/synthesis/R6-04-seed-requirements.md
