@@ -12,9 +12,10 @@ It does not hold findings or decisions; those go in research notes, requirements
 |---|---|
 | [project.md](project.md) | The stages of the whole project, in order, and what opens and closes each |
 | [research.md](research.md) | Everything to learn before requirements and architecture are written |
+| [requirements.md](requirements.md) | The requirements to write, by category, and the ones that wait |
 
 The project roadmap orders the stages; each stage has a roadmap of its own, added as its own file.
-The research roadmap is the first of those.
+The research roadmap is the first of those, and the requirements roadmap the second.
 
 Every roadmap has the same sections, in this order:
 
@@ -49,8 +50,8 @@ For a roadmap they mean:
 ### Items
 
 - Each item is one line with a checkbox and a stable ID, such as `R1-32`.
-- The letter names the roadmap and the first digit names the phase.
-  `R` is the research roadmap.
+- The letters before the first digit name the roadmap, and that digit names the phase.
+  `R` is the research roadmap, and `RQ` is the requirements roadmap.
   `P` is the project roadmap, whose steps are called stages so that they are not taken for a phase of another roadmap.
 - IDs are never reused or renumbered.
   A dropped item is struck through, not deleted.

@@ -69,16 +69,17 @@ Done when the research roadmap is completed.
 
 ### Stage 1: requirements
 
-Done when the owner has approved the set of requirements, and it says what the first public release must include.
+Done when the owner has approved the set of requirements, and has decided what the first public release must include.
 
-- [ ] **P1-01** A requirements roadmap, `docs/roadmap/requirements.md`, is approved:
+- [x] **P1-01** A requirements roadmap, `docs/roadmap/requirements.md`, is approved:
       it orders the seed requirements of [R6-04][r604] and anything they lack.
       Depends on P0-01.
 - [ ] **P1-02** The requirements roadmap is `completed`:
       every requirement that can be written now is a file in `docs/requirements/`, approved or provisional,
       and each one left for later is listed there with what brings it back.
       Depends on P1-01.
-- [ ] **P1-03** The requirements name what the first public release must include: its consoles, platforms, and features.
+- [ ] **P1-03** The owner has decided what the first public release must include: its consoles, platforms, and features,
+      in an ADR that names the requirements the release must meet.
       Depends on P1-02.
 
 ### Stage 2: architecture
