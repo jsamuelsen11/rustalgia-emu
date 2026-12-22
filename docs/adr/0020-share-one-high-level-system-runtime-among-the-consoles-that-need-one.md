@@ -121,7 +121,7 @@ flowchart TB
 | Handles, mutexes, semaphores, events, and timers, and waiting on them | Its error codes and object limits |
 | A file system over the bytes and directories the host provides | Its paths, archives, and save layout |
 | Heaps in guest memory | Its memory map and regions |
-| Drawing text from a font | Its fonts, made by Rustalgia |
+| Drawing text from a font | Its fonts, in [ADR 0019][adr19]'s order |
 
 - **A console uses only the parts it needs.**
   A small BIOS needs dispatch and test support; a whole operating system needs everything

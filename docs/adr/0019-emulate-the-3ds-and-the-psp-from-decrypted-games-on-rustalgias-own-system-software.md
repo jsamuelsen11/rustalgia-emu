@@ -68,6 +68,8 @@ The owner's decisions, given in an interview on 2026-12-21:
 - The project has no console to test on and will buy none.
 - One ADR covers both consoles.
 - The high-level systems share one runtime, which [ADR 0020][adr20] records.
+- A game's system fonts come from the player's own font file if supplied, else from Rustalgia's own look-alike,
+  else from a plain font of Rustalgia's own.
 
 Left to design: how a core tells a plain title from an encrypted one, each console's services, and its fonts.
 
@@ -179,8 +181,16 @@ as this ADR reads them for these consoles.
   A module or a font the player supplies already plain runs in place of Rustalgia's own, one module at a time,
   behind [ADR 0015][adr15]'s firmware interface, and the path that ran is recorded.
   An encrypted system file is refused like an encrypted title.
-- **Fonts and other system data are Rustalgia's own,** a separate legal item under [ADR 0015][adr15];
-  no maker's data and no other project's replacement data is shipped
+- **Fonts come in three steps** (the owner's decision):
+  1. the player's own plain system font, when one is supplied;
+  2. otherwise a look-alike font of Rustalgia's own,
+     matching the console's font in size first and in shape as far as public material allows,
+     drawn independently and never taken from a maker's font file;
+  3. otherwise a plain font of Rustalgia's own, where a font cannot yet be matched.
+
+  PPSSPP's own fonts, "close in metrics", work for most PSP games ([`R2-12`][r212-hyb]).
+- **Other system data is Rustalgia's own too,** a separate legal item under [ADR 0015][adr15];
+  no maker's data and no other project's replacement data or fonts are shipped
   (other projects' data is closed, inference in [`R2-12`][r212-hyb]).
 - **What the system is written from**, with no console of the project's:
   - 3DS: 3dbrew where a fact does not come from firmware analysis ([`R1-13`][r113-rec]),
@@ -239,6 +249,13 @@ Revisit this if a notice or ruling is found against an emulator that accepts onl
   and Nintendo of Europe's terms bar users who accepted them from emulating the 3DS ([`R1-13`][r113-legal]).
   Rustalgia keeps the player's files optional and ships none.
   Sign: a notice that names an emulator's optional firmware path, or action under those terms.
+- Risk, recorded as a finding: a look-alike font may copy a protected typeface design.
+  The United States does not protect a typeface's design,
+  but the United Kingdom protects one for 25 years after it is first marketed,
+  and the European Union allows it as a registered design ([`R0-04`][r004-const]).
+  By that rule the PSP's fonts would be free in the United Kingdom about 2029 and the 3DS's about 2036 (inference);
+  no note says whether a console font was registered.
+  Sign: a notice that names a font; the look-alike is then replaced by the plain font where it applies.
 - Risk: a store refuses the app because it "can open video games files without the appropriate authorisation",
   as Apple once refused PPSSPP's paid app ([`R1-20`][r120-legal]).
   Sign: a refusal on those grounds; the store builds' item, RQ2-14, weighs it.
@@ -251,6 +268,7 @@ Revisit this if a notice or ruling is found against an emulator that accepts onl
 [r002-open]: ../research/topics/policy/R0-02-legal-baseline.md#questions-no-court-was-found-to-have-decided
 [r002-opt]: ../research/topics/policy/R0-02-legal-baseline.md#options-and-trade-offs
 [r002-rec]: ../research/topics/policy/R0-02-legal-baseline.md#recommendation
+[r004-const]: ../research/topics/policy/R0-04-glossary-and-conventions.md#constants-single-values-and-short-sequences
 [r005-ds]: ../research/topics/policy/R0-05-source-map.md#nintendo-ds-dsi-and-3ds
 [r103-disc]: ../research/topics/systems/overview/R1-03-primer-sixth-generation.md#discs-and-what-arrives-as-a-plain-image
 [r113-enc]: ../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.md#how-to-handle-encrypted-content
