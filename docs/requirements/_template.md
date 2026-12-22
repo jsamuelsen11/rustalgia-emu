@@ -1,6 +1,9 @@
 ---
 id: REQ-0000
 title: Save the full machine state at any moment
+category: features
+subcategory: states-and-saves
+seeds: [F-01]
 level: high
 priority: must
 status: draft
@@ -18,7 +21,8 @@ The example below is illustrative; it is not an accepted requirement.
 To use this template:
 
 1. Copy this file to `docs/requirements/REQ-NNNN-<slug>.md`.
-   `NNNN` is the next unused four-digit number.
+   `NNNN` is the next unused four-digit number on `main`.
+   `docs/requirements/README.md` holds the rules for ids, homes, links, and changes; read it first.
    The slug is a short form of the title in lower case with hyphens, such as `REQ-0001-save-state-any-moment.md`.
 2. Fill in the frontmatter.
    No other fields are allowed, and `id` must match the filename.
@@ -33,9 +37,12 @@ To use this template:
 |---|---|
 | `id` | `REQ-NNNN`, the same as the start of the filename. Never reused, even if the requirement is retired. |
 | `title` | What the system does, starting with a verb. The same text as the heading above. |
+| `category` | One of the nine categories, as the index in `docs/requirements/README.md` gives it. |
+| `subcategory` | One sub-category of that category, as the same index gives it. |
+| `seeds` | Optional. The seeds of R6-04 the requirement comes from, such as `[F-01]`. Leave it out if none. |
 | `level` | `high` for what a user or the project needs. `low` for a technical detail that serves a high one. |
 | `priority` | `must`, `should`, or `could`, as defined below the table. |
-| `status` | `draft` when you open the pull request. Only the owner sets `approved`, `provisional`, or `rejected`. |
+| `status` | `draft` when you open the pull request. Only the owner sets any other value. |
 | `date` | The day of the last change, as `YYYY-MM-DD`. |
 
 The other status values, and who sets each one, are defined under "Status" in `docs/README.md`.
@@ -85,7 +92,10 @@ A second is allowed only to define a term.
 **Write:**
 
 - Who needs this, and what goes wrong without it.
-- The path of each research note, roadmap item, or higher requirement it comes from.
+- A last line that starts `Source:` and links what it rests on: research notes, roadmap items, other requirements,
+  or an issue that records an owner's decision.
+  If no research note supports it, say so in the same line: "no research note; the project's judgement".
+  Never an ADR, a guide, or a check: a requirement does not rest on them.
 
 **Leave out:** how it will be built, and benefits that are not the reason for the requirement.
 
@@ -95,7 +105,7 @@ A second is allowed only to define a term.
 
 > A phone can suspend an app at any moment, and the player expects to resume where they stopped.
 > Rewind and replaying recorded input for tests both depend on the same ability.
-> Source: `docs/research/topics/techniques/R2-08-save-states.md`.
+> Source: [R2-08](../research/topics/techniques/R2-08-save-states.md).
 
 ## Acceptance criteria
 
@@ -119,23 +129,26 @@ If you need more, the requirement is too large; split it.
 
 ## Dependencies
 
-**Purpose:** show what must exist first, and what relies on this.
+**Purpose:** show what must exist first, and the `high` requirement this one serves.
 
-**Write:** the ids of the requirements this one depends on, and of those that depend on it, with one line on each link.
-Delete this section if there are none.
+**Write:** for a `low` requirement, first the one `high` requirement it serves.
+Then the requirements this one depends on, each as a link with one line on why.
+Never list the requirements that depend on this one, so that adding a requirement never edits another.
+Where the `high` requirement has no file yet, name its seed instead.
+Delete this section if there is nothing to list.
 
 **Length:** one line for each link.
 
 **Example:**
 
-> - Needs `REQ-0003`: emulation is deterministic for a given input.
-> - Needed by `REQ-0011`: rewind.
+> - Needs `REQ-0003`, as a link to its file: emulation is deterministic for a given input.
 
 ## Notes
 
 **Purpose:** hold what a reader needs that fits nowhere else.
 
-**Write:** open questions, known limits, and terms defined in the glossary.
+**Write:** open questions, known limits, terms defined in the glossary, that a seed was rewritten as the need behind it,
+and any ADR that also holds the rule.
 Delete this section if it would be empty.
 
 **Leave out:** design ideas.
@@ -154,7 +167,7 @@ They belong in an ADR.
 It is a history, not a list of changes to come.
 
 **Write:** one bullet for each merged change, newest first: the date, what changed, and what caused the change.
-The first bullet records the first version.
+The last bullet records the first version.
 
 **Leave out:** corrections of spelling and formatting.
 

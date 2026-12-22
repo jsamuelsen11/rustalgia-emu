@@ -261,6 +261,31 @@ for id in $duplicates; do
   fail "docs/research" "more than one research note uses the roadmap item $id"
 done
 
+# A requirement's sub-category is a row of the index in the folder guide, under the requirement's category,
+# and the index lists the requirement.
+index="docs/requirements/README.md"
+if [ -f "$index" ]; then
+  pairs=$(awk '
+    /^`category: / { cat = $2; gsub(/[`.]/, "", cat) }
+    /^\|/ && cat != "" {
+      n = split($0, cell, "|")
+      value = cell[3]
+      gsub(/[ `]/, "", value)
+      if (value ~ /^[a-z][a-z0-9-]*$/ && value != "subcategory") print value " " cat
+    }
+  ' "$index")
+  for file in $(git ls-files -- 'docs/requirements/REQ-*.md'); do
+    [ -f "$file" ] || continue
+    sub=$(frontmatter_value "$file" subcategory)
+    cat=$(frontmatter_value "$file" category)
+    if ! printf '%s\n' "$pairs" | grep -qxF -- "$sub $cat"; then
+      fail "$file" "subcategory '$sub' is not a row of the index under category '$cat' in $index"
+    fi
+    id=$(basename "$file" | cut -c1-8)
+    grep -qF -- "$id" "$index" || fail "$file" "the index in $index does not list $id"
+  done
+fi
+
 # A research roadmap item is ticked exactly when its note is approved, provisional, or superseded.
 roadmap="docs/roadmap/research.md"
 if [ -f "$roadmap" ]; then

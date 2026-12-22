@@ -477,8 +477,9 @@ Where two items touch the same subject, this is which holds what:
 
 Done when all three items are done.
 
-- [ ] **RQ0-01** A guide for the folder, `docs/requirements/README.md`: how ids are given, how a file records its seed,
-      category, and sub-category, the test for what counts as a requirement, and the rules above for changing one.
+- [x] **RQ0-01** A guide for the folder, [`docs/requirements/README.md`](../requirements/README.md): how ids are given,
+      how a file records its seed, category, and sub-category, the test for what counts as a requirement,
+      and the rules above for changing one.
       Depends on RQ0-03.
 - [x] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
       from the options [R6-01][r601] sets out.
