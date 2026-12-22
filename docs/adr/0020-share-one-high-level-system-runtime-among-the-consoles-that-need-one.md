@@ -146,7 +146,7 @@ flowchart TB
 [ADR 0008][adr8] gives the firmware area to Systems alone, and [ADR 0015][adr15] says firmware services sit in Systems.
 This ADR moves the shared part of that area into Components; each console's own services stay in Systems.
 No dependency rule changes.
-Neither ADR is edited here: the difference is to be noted on [issue 249][i249], and P2-01 corrects them,
+Neither ADR is edited here: the difference is noted on [issue 249][i249], and P2-01 corrects them,
 as the project roadmap plans for every ADR made before the requirements.
 
 ### Why

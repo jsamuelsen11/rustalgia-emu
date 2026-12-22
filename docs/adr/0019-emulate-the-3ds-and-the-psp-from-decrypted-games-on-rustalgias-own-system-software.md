@@ -210,7 +210,7 @@ as this ADR reads them for these consoles.
 This ADR decides two, by the owner's choice of 2026-12-21,
 and keeps each console's lines apart in its tables so that either can be read alone.
 A change to one console's part supersedes this ADR, and the new ADR restates the other console's part unchanged.
-The difference is to be noted on [issue 249][i249] for P2-01.
+The difference is noted on [issue 249][i249] for P2-01.
 
 ### Why
 
