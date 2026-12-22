@@ -1,10 +1,12 @@
 ---
 title: Divide Rustalgia into eleven modules with listed dependencies
-status: approved
+status: superseded
 date: 2026-12-16
 ---
 
 # Divide Rustalgia into eleven modules with listed dependencies
+
+Superseded by [ADR 0021](0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md).
 
 ## Contents
 

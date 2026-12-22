@@ -19,7 +19,7 @@ One file for each decision, numbered in the order the decisions were made.
 | [0005](0005-dual-license-the-project-documents.md) | The documents' licence: GPL or CC BY-SA 4.0 |
 | [0006](0006-read-sources-by-tier-under-a-compatibility-test.md) | Which sources may be read, by tier, under a licence compatibility test |
 | [0007](0007-decode-fixed-memory-maps-with-a-matched-decoder.md) | The bus for fixed memory maps: a matched decoder in safe code |
-| [0008](0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md) | The module map: eleven modules and their allowed dependencies |
+| [0008](0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md) | The module map: eleven modules and their allowed dependencies; superseded by 0021 |
 | [0009](0009-put-every-core-behind-one-trait-contract-with-host-services.md) | The core boundary: one trait contract, host services, and what crosses |
 | [0010](0010-count-each-machines-time-in-master-clock-ticks.md) | The time base: master-clock ticks, an event queue, and time from outside |
 | [0011](0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md) | The state format: a clone in memory, a keyed format on disk, and determinism |
@@ -30,6 +30,9 @@ One file for each decision, numbered in the order the decisions were made.
 | [0016](0016-enforce-the-engineering-rules-with-required-checks.md) | Engineering rules: unsafe code, dependencies, the toolchain, and the test gate |
 | [0017](0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md) | Panics: abort in Rustalgia's apps after a recovery save, unwind elsewhere |
 | [0018](0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md) | Host layering: one Rust library, thin phone shells, one desktop frontend |
+| [0019](0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md) | The 3DS and the PSP: emulated from decrypted games, on Rustalgia's own system software |
+| [0020](0020-share-one-high-level-system-runtime-among-the-consoles-that-need-one.md) | One high-level system runtime in Components, shared by the consoles that need one |
+| [0021](0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md) | The module map: eleven modules, their allowed dependencies, and the shared system runtime |
 
 ## Conventions
 
