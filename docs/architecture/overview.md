@@ -1,7 +1,7 @@
 ---
 title: Architecture overview
 status: approved
-date: 2026-12-20
+date: 2026-12-21
 ---
 
 # Architecture overview
@@ -31,6 +31,7 @@ date: 2026-12-20
   - [Plugging in a controller](#plugging-in-a-controller)
   - [Playing with touch controls on a phone](#playing-with-touch-controls-on-a-phone)
   - [Showing a settings screen](#showing-a-settings-screen)
+  - [A game calls its console's system](#a-game-calls-its-consoles-system)
 - [Decisions](#decisions)
 - [Change log](#change-log)
 <!-- tocstop -->
@@ -62,16 +63,19 @@ They are not a list of calls: the calls belong to the interface specifications, 
 
 ## Overview diagram
 
-Rustalgia is eleven modules ([ADR 0008][adr8]).
+Rustalgia is eleven modules ([ADR 0021][adr21], a draft that replaces [ADR 0008][adr8] with one change).
 A module is a group of crates with one job.
 Nine of them fall into three bands, and the Contract is the vocabulary they share; the eleventh, the test harness,
-stands beside the bands and is left out of the picture, as [ADR 0008][adr8]'s own diagram leaves it out.
+stands beside the bands and is left out of the picture, as [ADR 0021][adr21]'s own diagram leaves it out.
 
 ```mermaid
 flowchart BT
   subgraph machines [The emulated machines]
     Processors["Processors: the chips that run a game's code"]
-    Components["Components: video and sound chips, and media readers"]
+    subgraph Components [Components: parts that more than one console uses]
+      Chips["Video and sound chips, and media readers"]
+      Runtime["The high-level system runtime, shared by consoles that run Rustalgia's own system software"]
+    end
     Systems["Systems: one core for each console"]
     Engines["Engines: recompilers, faster than an interpreter"]
   end
@@ -110,13 +114,15 @@ flowchart BT
 | Solid | The module at the tail may depend on the module at the head |
 | Dotted | The module depends on the Contract |
 
-How to read it, from [ADR 0008][adr8] unless a bullet cites another:
+How to read it, from [ADR 0021][adr21] unless a bullet cites another:
 
 - The arrows, with two additions that are not drawn, are the complete list:
   a core may depend on a core it hosts or extends,
   and the test harness may depend on the seven modules outside the application.
   Any other dependency fails a check in CI, and nothing is implied by following two arrows.
 - The bottom band is the consoles themselves.
+  Components holds the one high-level system runtime that consoles running Rustalgia's own system software share,
+  drawn as its own box; each console's own services stay in its core in Systems ([ADR 0020][adr20], a draft).
   The middle band is what every console gets, written once.
   The top band is the app around them.
 - Session, Tools, and the Host library never name a console.
@@ -166,7 +172,7 @@ Who does what, from the table in [ADR 0018][adr18], which is the part the phone 
 - Menus, the game library's screens, and settings screens belong to the app,
   which draws them from what the Host library holds; a phone's touch controls are the app's too.
   The game's picture, and anything drawn over it, belongs to the library
-  ([ADR 0008][adr8]; the exact line is [ADR 0018][adr18]'s, provisional).
+  ([ADR 0021][adr21]; the exact line is [ADR 0018][adr18]'s, provisional).
 - A player on a phone uses the touch controls or a controller
   ([ADR 0018][adr18], provisional); both walk-throughs are below.
 - What the screens look like, and which interface toolkit and graphics stack draw them, are not chosen:
@@ -179,17 +185,17 @@ Who does what, from the table in [ADR 0018][adr18], which is the part the phone 
 The words every other module shares: what a host may ask of a core, what a core may ask of its host,
 how time is counted, and how a setting is described.
 It is shared vocabulary, not a layer: a module that uses one of its interfaces depends on it directly
-([ADR 0008][adr8]).
+([ADR 0021][adr21]).
 
 **Example:** the time type, one count of a machine's master-clock ticks ([ADR 0010][adr10]).
 
-**Does not:** depend on another module ([ADR 0008][adr8]).
+**Does not:** depend on another module ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8], with its contents in [ADR 0009][adr9], [ADR 0010][adr10], and [ADR 0012][adr12].
+**Decided by:** [ADR 0021][adr21], with its contents in [ADR 0009][adr9], [ADR 0010][adr10], and [ADR 0012][adr12].
 
 ### Processors
 
-The chips that run a game's code, one crate for each processor family ([ADR 0008][adr8]).
+The chips that run a game's code, one crate for each processor family ([ADR 0021][adr21]).
 Every processor has a plain interpreter,
 which carries out one instruction at a time and is the reference that every faster engine is checked against
 ([ADR 0013][adr13]).
@@ -197,27 +203,30 @@ which carries out one instruction at a time and is the reference that every fast
 **Example:** a processor's plain interpreter; a cached interpreter, if one is written, lives here too
 ([ADR 0013][adr13]).
 
-**Does not:** name a console or a recompiler; the Contract is the only module it may depend on ([ADR 0008][adr8]).
+**Does not:** name a console or a recompiler; the Contract is the only module it may depend on ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0013][adr13].
+**Decided by:** [ADR 0021][adr21] and [ADR 0013][adr13].
 
 ### Components
 
 The other chips and parts that more than one console can use: video and sound chips, the resampler and mixer,
-and readers for game media ([ADR 0008][adr8]).
+and readers for game media ([ADR 0021][adr21]).
+If [ADR 0020][adr20], a draft, is approved,
+it will also hold the one high-level system runtime that every console running Rustalgia's own system software shares:
+call dispatch, service tests, the switch to a player's module, guest threads, kernel objects, files, memory, and text.
 
 **Example:** the resampler.
 It lives here, and the Host library runs it, because a core gives out sound at its own native rate ([ADR 0009][adr9]).
 
-**Does not:** depend on a console; the Contract is the only module it may depend on ([ADR 0008][adr8]).
+**Does not:** depend on a console; the Contract is the only module it may depend on ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8].
+**Decided by:** [ADR 0021][adr21]; the runtime by [ADR 0020][adr20], a draft.
 
 ### Systems
 
 One core for each console.
 A core owns its whole machine, built from processors and components, with the console's firmware services
-([ADR 0008][adr8]).
+([ADR 0021][adr21]); under [ADR 0020][adr20], a draft, those services would use the shared runtime in Components.
 It is a value that one thread owns at a time, and it shares nothing with any other core in the process
 ([ADR 0009][adr9]).
 
@@ -228,7 +237,7 @@ The intent is that it is the same crate when it runs alone and when the SNES cor
 **Does not:** open a file, read the host's clock, draw, play sound, or read a controller itself.
 It asks its host for each through a host service ([ADR 0009][adr9]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0009][adr9]; its bus by [ADR 0007][adr7], its timing by [ADR 0010][adr10],
+**Decided by:** [ADR 0021][adr21] and [ADR 0009][adr9]; its bus by [ADR 0007][adr7], its timing by [ADR 0010][adr10],
 its state by [ADR 0011][adr11], and its boot by [ADR 0015][adr15].
 
 ### Engines
@@ -237,44 +246,44 @@ Faster ways to run a processor than an interpreter.
 The module holds only what makes machine code for the host: recompilers and the crate that manages executable memory
 ([ADR 0013][adr13]).
 An engine plugs into a processor, and an adapter hands it to a core when the build includes it,
-so no core names a recompiler ([ADR 0008][adr8]).
+so no core names a recompiler ([ADR 0021][adr21]).
 
 **Example:** the executable-memory crate, the only crate with unsafe code on code pages ([ADR 0013][adr13]).
 
 **Does not:** appear in an iPhone store build ([ADR 0013][adr13]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0013][adr13].
+**Decided by:** [ADR 0021][adr21] and [ADR 0013][adr13].
 
 ### Session
 
 What a player can do with a running game on any console: save states, rewind, run-ahead, replays, netplay, cheats,
-and achievements ([ADR 0008][adr8]).
+and achievements ([ADR 0021][adr21]).
 Each is written once, against the Contract.
 
 **Example:** rewind, which keeps snapshots of the core; a snapshot is a clone of the core, held in memory
 ([ADR 0011][adr11]).
 
 **Does not:** name a console.
-It also never looks inside a core's saved state, which stays opaque to it ([ADR 0008][adr8]; [ADR 0011][adr11]).
+It also never looks inside a core's saved state, which stays opaque to it ([ADR 0021][adr21]; [ADR 0011][adr11]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0011][adr11].
+**Decided by:** [ADR 0021][adr21] and [ADR 0011][adr11].
 
 ### Tools
 
 What a developer uses to look inside a running game: the debugger, the tracer, scripting, and the debugger protocol
-([ADR 0008][adr8]).
+([ADR 0021][adr21]).
 
 **Example:** the debugger, which uses the Contract's one-instruction step ([ADR 0009][adr9]).
 
 **Does not:** open a file or a socket itself.
-Like Session, it gets them through host services that the Host library provides ([ADR 0008][adr8]).
+Like Session, it gets them through host services that the Host library provides ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8].
+**Decided by:** [ADR 0021][adr21].
 
 ### Host library
 
 The shared part of the app: settings, the game library, pacing, input mapping, drawing the picture, and sound output
-([ADR 0008][adr8]).
+([ADR 0021][adr21]).
 With Session and Tools it is part of the one Rust library under every app Rustalgia ships,
 and a feature lives in that library so that every platform gets it ([ADR 0018][adr18], provisional).
 
@@ -283,22 +292,22 @@ Every module declares its own settings, and in Rustalgia's own apps only the Hos
 ([ADR 0012][adr12]).
 
 **Does not:** name a console.
-It calls whichever core an adapter gave it, through the Contract ([ADR 0008][adr8]).
+It calls whichever core an adapter gave it, through the Contract ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8], [ADR 0012][adr12], and [ADR 0018][adr18], which is provisional.
+**Decided by:** [ADR 0021][adr21], [ADR 0012][adr12], and [ADR 0018][adr18], which is provisional.
 
 ### Adapters
 
 The edges where the shared code meets a shell or another program: the C interface, the bridges to the phone apps,
-libretro, and WebAssembly ([ADR 0008][adr8]; [ADR 0016][adr16]).
+libretro, and WebAssembly ([ADR 0021][adr21]; [ADR 0016][adr16]).
 An adapter is also where a build is put together: it joins the cores, the engines, and the Host library
-([ADR 0008][adr8]).
+([ADR 0021][adr21]).
 
 **Example:** the libretro adapter, through which another project's frontend runs a Rustalgia core ([ADR 0018][adr18]).
 
 **Does not:** name a processor crate; a core offers its own processor's interpreters ([ADR 0013][adr13]).
 
-**Decided by:** [ADR 0008][adr8], [ADR 0009][adr9], and [ADR 0018][adr18].
+**Decided by:** [ADR 0021][adr21], [ADR 0009][adr9], and [ADR 0018][adr18].
 
 ### Shells
 
@@ -306,33 +315,33 @@ The apps a user opens: a Swift app for iOS and iPadOS, a Kotlin app for Android,
 and one Rust frontend for desktops and the web ([ADR 0018][adr18]).
 A shell owns what only the platform can do, such as the app's life cycle, the screen surface, file pickers,
 and touch controls, and it draws the menus and settings screens from what the Host library holds
-([ADR 0008][adr8]; [ADR 0018][adr18]).
+([ADR 0021][adr21]; [ADR 0018][adr18]).
 
-**Example:** the touch controls on a phone ([ADR 0008][adr8]).
+**Example:** the touch controls on a phone ([ADR 0021][adr21]).
 
 **Does not:** decide anything about emulation ([ADR 0018][adr18]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0018][adr18], which is provisional until the phone runs.
+**Decided by:** [ADR 0021][adr21] and [ADR 0018][adr18], which is provisional until the phone runs.
 
 ### Test harness
 
 What proves the rest is right: the list of test suites, the runners, the harness for test vectors, and the fuzz targets
-([ADR 0008][adr8]).
-It may depend on the seven modules outside the application ([ADR 0008][adr8]).
+([ADR 0021][adr21]).
+It may depend on the seven modules outside the application ([ADR 0021][adr21]).
 
 **Example:** the fuzz target for the loader of state files, which treats every state file as untrusted input
 ([ADR 0011][adr11]).
 
 **Does not:** need a firmware file to run the tests that a pull request must pass ([ADR 0016][adr16]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0016][adr16].
+**Decided by:** [ADR 0021][adr21] and [ADR 0016][adr16].
 
 ## Rules
 
 These rules belong to no single module.
 Each is one line here; the ADR holds the rule in full.
 
-- **Dependencies run only where the module map lists them,** and CI fails any other ([ADR 0008][adr8]).
+- **Dependencies run only where the module map lists them,** and CI fails any other ([ADR 0021][adr21]).
 - **Nothing below Adapters holds process-wide state,** so several machines can run in one process ([ADR 0009][adr9]).
 - **Each machine counts time in ticks of its own master clock,** as a whole number.
   No floating-point number carries time, and there is no unit shared by all consoles ([ADR 0010][adr10]).
@@ -386,7 +395,7 @@ sequenceDiagram
 
 - The shell reads the touch and passes it in with the display's ticks.
   The library, not the shell, decides when the core runs ([ADR 0018][adr18], provisional).
-- The Host library turns a touch, a key, or a pad button into one of the console's buttons ([ADR 0008][adr8]).
+- The Host library turns a touch, a key, or a pad button into one of the console's buttons ([ADR 0021][adr21]).
 - Input is recorded for each frame at the frame's boundary, and the core reads it at the emulated moment the game does
   ([ADR 0009][adr9]).
 - The host runs a core until a target time, and "run one frame" is that same call ([ADR 0009][adr9]).
@@ -395,7 +404,7 @@ sequenceDiagram
   The core's sound is at its native rate, and the Host library resamples it ([ADR 0009][adr9]).
 - Every return from the run call is a point where a snapshot can be taken ([ADR 0010][adr10]).
   The host keeps one even when rewind is off, for the recovery save ([ADR 0017][adr17]).
-- The diagram follows the one in [ADR 0008][adr8], which is an illustration there too.
+- The diagram follows the one in [ADR 0021][adr21], which is an illustration there too.
 
 ### Saving and loading a state
 
@@ -449,7 +458,7 @@ sequenceDiagram
   A firmware image is never copied into a state either ([ADR 0015][adr15]).
 - Session owns the file, and the core converts its own keyed state, because Session names no console.
   On loading, the order is convert, apply the state's emulation settings, then restore ([ADR 0011][adr11]).
-- Session reaches files through host services that the Host library provides ([ADR 0008][adr8]).
+- Session reaches files through host services that the Host library provides ([ADR 0021][adr21]).
 - A state brings its emulation settings as a whole set.
   The core holds the values in force, so after any restore the host reads them back from the core ([ADR 0012][adr12]).
 
@@ -473,10 +482,10 @@ sequenceDiagram
 - A shell reads the device: pads and keys on desktops, controllers and touch on phones ([ADR 0018][adr18], provisional).
 - A core declares its inputs through the Contract
   ([ADR 0009][adr9]),
-  and the Host library maps a pad, a keyboard, or a touch to them, with turbo, hold, and chords ([ADR 0008][adr8]).
+  and the Host library maps a pad, a keyboard, or a touch to them, with turbo, hold, and chords ([ADR 0021][adr21]).
 - The core never sees the pad.
   It reads an input packet, and the console's own controller ports, as the game sees them, are part of the core,
-  with shared peripherals in Components ([ADR 0008][adr8]).
+  with shared peripherals in Components ([ADR 0021][adr21]).
 - Rumble goes the other way: the library asks, and the shell drives the device ([ADR 0018][adr18], provisional).
 
 ### Playing with touch controls on a phone
@@ -497,11 +506,11 @@ sequenceDiagram
   Core->>Host: asks for the input recorded for this frame
 ```
 
-- The touch controls are the phone app's ([ADR 0008][adr8]), and the app reads the touch
+- The touch controls are the phone app's ([ADR 0021][adr21]), and the app reads the touch
   ([ADR 0018][adr18], provisional).
 - The Host library maps the touch to one of the console's buttons.
-  The same module maps a pad or a keyboard, with turbo, hold, and chords ([ADR 0008][adr8]).
-- The core never sees the touch: it reads an input packet ([ADR 0008][adr8]) through a host service ([ADR 0009][adr9]).
+  The same module maps a pad or a keyboard, with turbo, hold, and chords ([ADR 0021][adr21]).
+- The core never sees the touch: it reads an input packet ([ADR 0021][adr21]) through a host service ([ADR 0009][adr9]).
   From there the frame runs as in the first walk-through.
 - Which touch layout is in use is a setting of the app's, stored by the Host library like any other.
   The layout format is one format, held by the library ([ADR 0018][adr18], provisional).
@@ -527,7 +536,7 @@ sequenceDiagram
 ```
 
 - A core declares its settings as typed data through the Contract, and any shell draws them.
-  A settings screen names no console ([ADR 0008][adr8]).
+  A settings screen names no console ([ADR 0021][adr21]).
 - Cores, Session, Tools, and the Host library all declare settings.
   In Rustalgia's own apps only the Host library stores them ([ADR 0012][adr12]).
 - A shell gets the declarations and the current values from the store, and sends the user's changes back
@@ -536,12 +545,47 @@ sequenceDiagram
 - A setting that changes emulation is an input: a change during a run enters at a frame boundary ([ADR 0012][adr12]).
 - A new console's settings therefore appear on every platform with no change to an app ([ADR 0012][adr12]).
 
+### A game calls its console's system
+
+This walk-through rests on [ADR 0020][adr20], a draft, and on [ADR 0015][adr15].
+
+```mermaid
+sequenceDiagram
+  participant CPU as Processor
+  participant Core as The console's core, in Systems
+  participant RT as The runtime, in Components
+  participant Host as Host library
+  CPU->>Core: the game makes a system call
+  Core->>RT: the call's number, with access to registers and memory
+  Note over RT: finds the number in the console's table, and traces the call
+  alt the player supplied that module, already plain
+    RT->>Core: run the player's module as code
+  else Rustalgia's own service
+    RT->>Core: run the console's own service
+  else no service is written
+    Note over RT: reports the unwritten call
+  end
+  Core->>RT: the service opens a save file
+  RT->>Host: asks for the bytes, through a host service
+  Host-->>RT: the bytes
+  RT-->>Core: the result, its cost in ticks, and which path ran
+  Core-->>CPU: the game continues
+```
+
+- The runtime holds what consoles share: dispatch, the switch to a player's module, threads, kernel objects, files,
+  memory, and text; the console's crate holds its table and what each call does ([ADR 0020][adr20], a draft).
+- The switch works module by module, behind the firmware interface, and the path that ran is recorded
+  ([ADR 0015][adr15]; [ADR 0020][adr20], a draft).
+- Files reach the runtime as bytes from the host, never as a path ([ADR 0009][adr9]).
+- A call's cost is a chosen number of master-clock ticks
+  ([ADR 0010][adr10]), and the runtime's objects are part of the machine's state ([ADR 0011][adr11]).
+
 ## Decisions
 
 | Topic | Decision | Status | ADR |
 |---|---|---|---|
 | Bus for fixed memory maps | A matched decoder in safe code | approved | [0007][adr7] |
-| Modules | Eleven, with listed dependencies | approved | [0008][adr8] |
+| Modules | Eleven, with listed dependencies and a shared runtime; replaces [0008][adr8] | draft | [0021][adr21] |
 | Core boundary | One contract, with host services | approved | [0009][adr9] |
 | Time | Master-clock ticks, for each machine | approved | [0010][adr10] |
 | State | A clone in memory, a keyed format on disk | approved | [0011][adr11] |
@@ -552,13 +596,19 @@ sequenceDiagram
 | Engineering rules | Held by required checks | approved | [0016][adr16] |
 | Panics | Abort in the apps, after a recovery save | approved | [0017][adr17] |
 | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
+| The 3DS and the PSP | Emulated from decrypted games, on Rustalgia's own system software | draft | [0019][adr19] |
+| High-level system runtime | One, in Components, shared by the consoles that need one | draft | [0020][adr20] |
 
 ## Change log
 
 - 2026-12-17: first version, covering [ADR 0007][adr7] to [ADR 0018][adr18].
+- 2026-12-21: [ADR 0021][adr21] replaces [ADR 0008][adr8] as the module map, and is cited in its place;
+  added [ADR 0019][adr19] and [ADR 0020][adr20]; the runtime under Components, in the module diagram,
+  and in a new walk-through.
 
 [adr7]: ../adr/0007-decode-fixed-memory-maps-with-a-matched-decoder.md
 [adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
+[adr21]: ../adr/0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md
 [adr9]: ../adr/0009-put-every-core-behind-one-trait-contract-with-host-services.md
 [adr10]: ../adr/0010-count-each-machines-time-in-master-clock-ticks.md
 [adr11]: ../adr/0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md
@@ -569,3 +619,5 @@ sequenceDiagram
 [adr16]: ../adr/0016-enforce-the-engineering-rules-with-required-checks.md
 [adr17]: ../adr/0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md
 [adr18]: ../adr/0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md
+[adr19]: ../adr/0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
+[adr20]: ../adr/0020-share-one-high-level-system-runtime-among-the-consoles-that-need-one.md

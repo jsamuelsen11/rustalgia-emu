@@ -104,7 +104,7 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   named with the item under [Milestones](#milestones), is closed.
 - A requirement whose check needs a machine the project lacks is also written now and proposed as `provisional`.
   It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
-- [ADRs 0007 to 0018][adrs] are not taken as fixed.
+- [ADRs 0007 to 0021][adrs] are not taken as fixed.
   Where a seed disagrees with an ADR or with a research note, the pull request puts the question to the owner,
   and the requirement is written as the owner decides.
   Where an ADR holds a rule that no seed states, the item writes the need behind it, or records why none is needed.
@@ -189,7 +189,7 @@ One comparison, made for this roadmap on 2026-12-20, found the cases below; each
 | P-16 | 0015 | Wider, to dumps; a patch the user supplies is allowed | RQ1-03 |
 | P-04 | 0017 | The crash file is part of the panic rule, not a `should` | RQ1-04 |
 | Q-11 | 0009 | The core reports one figure of five; the host measures the rest | RQ2-07 |
-| A-12 | 0008 | A listed set of dependencies, not directions; the map changed | RQ2-09 |
+| A-12 | 0008, 0021 | A listed set of dependencies, not directions; the map changed | RQ2-09 |
 | A-14, F-04 | 0011 | Two kinds of version; a conversion only when a meaning changes | RQ2-03 |
 | A-15 | 0011 | An older core version converts; it is not refused | RQ2-03 |
 | A-17 | 0011 | Stronger: a snapshot at any return of the run call | RQ2-03 |
@@ -481,8 +481,9 @@ Done when all three items are done.
       how a file records its seed, category, and sub-category, the test for what counts as a requirement,
       and the rules above for changing one.
       Depends on RQ0-03.
-- [ ] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
+- [x] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
       from the options [R6-01][r601] sets out.
+      [ADR 0019][adr19] records it, as a draft until the owner approves it.
 - [x] **RQ0-03** The rules allow a living requirement, in a pull request of its own,
       done ahead of this roadmap's approval at the owner's request:
       the [documentation guide][living] lists requirements as living documents,
@@ -656,6 +657,7 @@ The pull request that writes the requirement marks the entry.
   A change of order therefore changes no requirement.
 
 [adrs]: ../adr/README.md
+[adr19]: ../adr/0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
 [i251]: https://github.com/jsamuelsen11/rustalgia-emu/issues/251
 [i253]: https://github.com/jsamuelsen11/rustalgia-emu/issues/253

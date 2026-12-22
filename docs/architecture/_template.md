@@ -137,7 +137,7 @@ flowchart BT
 | Solid | May depend on |
 | Dotted | Depends on the Contract |
 
-> - Session never names a console; it reaches a core only through the Contract ([ADR 0008][adr8]).
+> - Session never names a console; it reaches a core only through the Contract ([ADR 0021][adr21]).
 
 ## Diagram parts
 
@@ -163,14 +163,14 @@ This section holds only the entries, so in a real overview nothing sits between 
 
 ### Session
 
-What a player can do with a running game on any console: save states, rewind, replays, and netplay ([ADR 0008][adr8]).
+What a player can do with a running game on any console: save states, rewind, replays, and netplay ([ADR 0021][adr21]).
 Each is written once, against the Contract.
 
 **Example:** rewind, which keeps snapshots of the core ([ADR 0011][adr11]).
 
-**Does not:** name a console; it reaches a core only through the Contract ([ADR 0008][adr8]).
+**Does not:** name a console; it reaches a core only through the Contract ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0008][adr8] and [ADR 0011][adr11].
+**Decided by:** [ADR 0021][adr21] and [ADR 0011][adr11].
 
 ## Rules
 
@@ -237,7 +237,7 @@ Keep cells short: a table row counts toward the line-length limit.
 
 > | Topic | Decision | Status | ADR |
 > |---|---|---|---|
-> | Modules | Eleven, with listed dependencies | approved | [0008][adr8] |
+> | Modules | Eleven, with listed dependencies | draft | [0021][adr21] |
 > | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
 
 ## Change log
@@ -258,7 +258,7 @@ The first line records which ADRs the first version covers.
 > - 2026-12-18: host layering became approved ([ADR 0018][adr18]).
 > - 2026-12-17: first version, covering ADRs 0007 to 0018.
 
-[adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
+[adr21]: ../adr/0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md
 [adr9]: ../adr/0009-put-every-core-behind-one-trait-contract-with-host-services.md
 [adr10]: ../adr/0010-count-each-machines-time-in-master-clock-ticks.md
 [adr11]: ../adr/0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md
