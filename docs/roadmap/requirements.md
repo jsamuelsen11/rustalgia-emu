@@ -656,7 +656,7 @@ The pull request that writes the requirement marks the entry.
   A change of order therefore changes no requirement.
 
 [adrs]: ../adr/README.md
-[adr19]: ../adr/0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md
+[adr19]: ../adr/0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
 [i251]: https://github.com/jsamuelsen11/rustalgia-emu/issues/251
 [i253]: https://github.com/jsamuelsen11/rustalgia-emu/issues/253

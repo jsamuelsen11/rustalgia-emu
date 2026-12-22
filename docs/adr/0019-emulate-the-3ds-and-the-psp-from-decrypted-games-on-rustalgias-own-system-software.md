@@ -1,10 +1,10 @@
 ---
-title: Take up the 3DS and the PSP on decrypted input and Rustalgia's own system software
+title: Emulate the 3DS and the PSP from decrypted games on Rustalgia's own system software
 status: draft
 date: 2026-12-21
 ---
 
-# Take up the 3DS and the PSP on decrypted input and Rustalgia's own system software
+# Emulate the 3DS and the PSP from decrypted games on Rustalgia's own system software
 
 ## Contents
 
@@ -12,8 +12,11 @@ date: 2026-12-21
 
 ## Context
 
-The 3DS and the PSP are the first protected systems after the DS that the target order takes up:
+The 3DS and the PSP are the first protected systems after the DS that the target order would emulate:
 the 3DS alone in wave 4, and the PSP in wave 6 ([`R6-01`][r601-rec]).
+A protected system is one whose retail games are encrypted or signed ([ADR 0014][adr14]).
+To take a system up, in ADR 0014's and R6-01's words, is to decide to build Rustalgia's emulator of it;
+this ADR says "emulate".
 [ADR 0014][adr14] requires a decision for each protected system before it is built,
 recording what the system protects and what counts as decrypted input for it,
 and [ADR 0015][adr15] leaves the default firmware path of an encrypted system to the same decision.
@@ -57,7 +60,7 @@ and no maker's firmware and no other project's replacement is shipped
 
 The owner's decisions, given in an interview on 2026-12-21:
 
-- Both consoles are taken up: the 3DS, a must-have for the owner, in wave 4, and the PSP in wave 6.
+- Rustalgia emulates both consoles: the 3DS, a must-have for the owner, in wave 4, and the PSP in wave 6.
 - Both accept decrypted input only, with no keys, no signature checks, and no downloads.
   The owner accepts that most PSP dumps players hold today will be refused.
 - Both run Rustalgia's own high-level system software, built only from open sources and published tests,
@@ -74,7 +77,7 @@ Two questions are weighed: how encrypted games are handled, from [`R0-02`][r002-
 and what runs in place of the maker's system software, from [`R2-12`][r212-rec]'s routes;
 [`R1-13`][r113-enc] and [`R1-20`][r120-enc] weigh both for each console.
 
-### Do not take them up now
+### Do not emulate them now
 
 - **What:** leave both consoles in the list of encrypted consoles that wait for a decision.
 - **For:** no circumvention filing, judgment, or notice describes an emulator of unencrypted systems only.
@@ -122,7 +125,7 @@ and what runs in place of the maker's system software, from [`R2-12`][r212-rec]'
 
 ## Decision
 
-We will take up the 3DS and the PSP, accept only decrypted input for each,
+We will emulate the 3DS and the PSP, accept only decrypted input for each,
 and run each on Rustalgia's own high-level system software, with the player's own plain system files as an option.
 This is [`R0-02`][r002-rec]'s recommendation for an encrypted system,
 and the content and system-software recommendations of [`R1-13`][r113-rec] and [`R1-20`][r120-rec],

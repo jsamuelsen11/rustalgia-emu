@@ -179,7 +179,7 @@ or if the runtime needs a processor's own types.
 [adr11]: 0011-capture-state-as-a-clone-in-memory-and-a-keyed-format-on-disk.md
 [adr14]: 0014-accept-only-unencrypted-or-decrypted-games-and-hold-no-keys.md
 [adr15]: 0015-boot-every-system-through-one-firmware-interface-and-ship-no-makers-firmware.md
-[adr19]: 0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md
+[adr19]: 0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
 [r113-rec]: ../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.md#recommendation
 [r212-os]: ../research/topics/techniques/R2-12-firmware.md#small-bioses-and-whole-operating-systems

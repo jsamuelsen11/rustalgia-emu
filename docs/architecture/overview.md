@@ -71,7 +71,7 @@ stands beside the bands and is left out of the picture, as [ADR 0008][adr8]'s ow
 flowchart BT
   subgraph machines [The emulated machines]
     Processors["Processors: the chips that run a game's code"]
-    Components["Components: video and sound chips, and media readers"]
+    Components["Components: video and sound chips, media readers, and the high-level system runtime"]
     Systems["Systems: one core for each console"]
     Engines["Engines: recompilers, faster than an interpreter"]
   end
@@ -117,6 +117,8 @@ How to read it, from [ADR 0008][adr8] unless a bullet cites another:
   and the test harness may depend on the seven modules outside the application.
   Any other dependency fails a check in CI, and nothing is implied by following two arrows.
 - The bottom band is the consoles themselves.
+  Components also holds the one high-level system runtime that consoles running Rustalgia's own system software share;
+  each console's own services stay in its core in Systems ([ADR 0020][adr20], a draft).
   The middle band is what every console gets, written once.
   The top band is the app around them.
 - Session, Tools, and the Host library never name a console.
@@ -555,7 +557,7 @@ sequenceDiagram
 | Engineering rules | Held by required checks | approved | [0016][adr16] |
 | Panics | Abort in the apps, after a recovery save | approved | [0017][adr17] |
 | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
-| The 3DS and the PSP | Taken up on decrypted input and Rustalgia's own system software | draft | [0019][adr19] |
+| The 3DS and the PSP | Emulated from decrypted games, on Rustalgia's own system software | draft | [0019][adr19] |
 | High-level system runtime | One, in Components, shared by the consoles that need one | draft | [0020][adr20] |
 
 ## Change log
@@ -575,5 +577,5 @@ sequenceDiagram
 [adr16]: ../adr/0016-enforce-the-engineering-rules-with-required-checks.md
 [adr17]: ../adr/0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md
 [adr18]: ../adr/0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md
-[adr19]: ../adr/0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md
+[adr19]: ../adr/0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
 [adr20]: ../adr/0020-share-one-high-level-system-runtime-among-the-consoles-that-need-one.md
