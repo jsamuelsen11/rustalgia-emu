@@ -204,6 +204,7 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
   Its pull request puts each such file to the owner by name.
 - **A file never rests on an ADR, a guide, or a check** to say what is required.
   It may name one in "Notes" as where the rule is also held.
+  Other documents cite requirements, not the reverse, unless a special need comes up.
 
 ### What counts as a requirement
 
@@ -231,11 +232,11 @@ They show the test; the item that owns each seed decides its file.
   The second names three records but is one need, that a recording reproduces its run, so it stays one file.
 - **A-12 says how, and is rewritten as the need behind it.**
   "Crates must depend on one another only in the directions of the module map."
-  Crates and a module map are a design, from [ADR 0008][adr8].
+  Crates and a module map are a design, from [ADR 0021][adr21].
   The need is that a console can be added without changing what serves every console:
   "Adding a console must not require a change to any feature that serves every console."
   A layered workspace, a plug-in system, or one repository for each console could each satisfy it.
-  The module map stays the design that meets it, in ADR 0008.
+  The module map stays the design that meets it, in ADR 0021.
 
 When a seed is rewritten, the file says so in "Notes", and the item opens an issue if no ADR records the how.
 This guide reads each example; the item that owns the seed may decide otherwise.
@@ -303,7 +304,7 @@ Only the owner approves, by merging.
 The "Change log" is a history, newest first, so its last line records the first version.
 A fix of spelling or formatting adds no line.
 
-[adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
+[adr21]: ../adr/0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md
 [glossary]: ../glossary/README.md
 [living]: ../README.md#living-documents
 [project]: ../roadmap/project.md
