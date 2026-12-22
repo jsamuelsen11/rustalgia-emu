@@ -6,6 +6,24 @@ frontmatter:
       type: string
     - name: title
       type: string
+    - name: category
+      type: string
+      enum:
+        - emulation
+        - features
+        - data-and-storage
+        - player-experience
+        - platforms
+        - release-and-distribution
+        - testing
+        - project-and-engineering
+        - legal-privacy-and-security
+    # The sub-categories are listed in the index of docs/requirements/README.md.
+    - name: subcategory
+      type: string
+    # Seed ids from R6-04, such as [F-01]; [] when the file comes from no seed.
+    - name: seeds
+      type: array
     - name: level
       type: string
       enum: [high, low]
