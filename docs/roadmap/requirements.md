@@ -60,30 +60,11 @@ Changing them is a normal pull request, and does not count as a change of Scope 
 
 ### What counts as a requirement
 
-A requirement says what the system must do, or a limit that the system or the project must keep.
-How the system does it is design, and belongs to stage 2 and to the design of each wave.
-
-The test: if two different designs could both satisfy a statement, it is a requirement.
-If the statement picks the design, it is not.
-"Every control is reachable with a controller alone" is a requirement; the layout of a settings screen is not.
-
-Four things follow.
-
-- There is no category for the user interface.
-  What a player must be able to do is a feature, and what every interface must respect is player experience.
-- Some seeds fail the test, mostly among R6-04's architecture rules, which often say how.
-  An item rewrites such a seed as the need behind it, and writes that as the requirement.
-  The how is left to stage 2; if no ADR records it, the item opens an issue.
-- The requirements stand apart from every other type of document.
-  A requirement never leans on an ADR, a guide, or a check to say what is required,
-  and a rule that one of those already holds is still written here if it passes the test.
-  Other documents cite requirements, not the reverse, unless a special need comes up.
-- Requirements do build on each other.
-  One names the requirements it depends on and the `high` one it serves, and says a thing once:
-  where two would repeat the same words, one holds them and the other links to it.
-
-What the first public release includes is also not a requirement.
-It is a decision among the requirements, and [P1-03][project] makes it.
+The [folder guide][guide-test] holds the test, with worked examples from the seeds,
+and the rulings on where each requirement belongs.
+In short: a requirement says what, and design says how.
+A seed that says how is rewritten as the need behind it; the how is left to stage 2,
+and the item opens an issue if no ADR records it.
 
 ### How items work
 
@@ -96,8 +77,7 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   [Written now, confirmed later](#written-now-confirmed-later) lists them.
   A requirement waits only when it cannot be stated until the owner decides something;
   the item then adds it to [Requirements that wait for a decision](#requirements-that-wait-for-a-decision).
-- A seed that passes the test above becomes one file, or several where it holds more than one need.
-  A seed that is turned down gets no file; `rejected` is the status of a file the owner turns down.
+- Each seed of the item becomes files, or is merged or turned down, as the [folder guide][guide] says.
   The pull request lists every seed of the item with its file, or with the reason it was merged, split, or turned down.
 - An item is done when each of its files is merged as `approved` or `provisional`, or as `rejected`,
   its entries in the list of requirements that wait for a decision are current, and the issue it settles,
@@ -110,26 +90,14 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   Where an ADR holds a rule that no seed states, the item writes the need behind it, or records why none is needed.
   The issue an item settles lists its cases of all three kinds.
   The item ticks each case there, and notes on [issue 249][i249] what [P2-01][project] must then correct.
-- A `low` requirement may name a `high` one whose file a later item writes; it cites the seed until then.
 - An item starts only when the items it depends on are done.
   Work found to belong to a later stage is recorded as an issue.
 
 ### The categories
 
-There are nine categories, each about one part of the system or one limit on all of it.
-Each has sub-categories, and every requirement has its home in one sub-category.
-
-| Category | What it answers |
-|---|---|
-| Emulation | What the emulated machines must do |
-| Features | What a player can do with a game |
-| Data and storage | What Rustalgia keeps for the player, where, and how it stays safe |
-| Player experience | How Rustalgia must feel to use, as outcomes that can be measured |
-| Platforms | Where Rustalgia runs, the floors it keeps, and how it behaves on each host |
-| Release and distribution | How a release is verified, made, and brought to a user |
-| Testing | What the tests and measurements themselves must do |
-| Project and engineering | Rules on how the code is written, where it comes from, and how the project is run |
-| Legal, privacy and security | Limits on the whole product |
+There are nine categories, each about one part of the system or one limit on all of it,
+and every requirement has its home in one sub-category.
+The [folder guide's index][guide-index] lists each category, what it answers, and its sub-categories.
 
 ### What the research adds to the seeds
 
@@ -142,9 +110,7 @@ The check added the Data and storage category, the sub-categories on how Rustalg
 and larger estimates for release, testing, and game files.
 
 The research is silent on some needs a player would expect.
-Not every requirement has to come from research.
-An item writes these from the project's own judgement, says in the file that no note is behind it,
-and the owner reviews each:
+An item writes these as the [folder guide][guide] says for a file that no note supports:
 
 - Defaults for settings, resetting them, and moving them to another device (RQ2-11).
 - A disk that fills or is removed during play (RQ1-05).
@@ -204,7 +170,7 @@ Each item that owns a case has a sub-issue of that issue, or of [issue 251][i251
 the item names it under [Milestones](#milestones).
 The ADRs also fix rules that no seed states, such as a promise that old settings keep their meaning,
 and a loader that treats every state file as untrusted;
-an item writes one only if it passes the test under [What counts as a requirement](#what-counts-as-a-requirement).
+an item writes one only if it passes the [folder guide's test][guide-test].
 
 ### Written now, confirmed later
 
@@ -228,19 +194,8 @@ The item proposes one, says in the file that it is a first figure, and the measu
 ### How a requirement is added or changed
 
 A requirement is a living document: it is changed in place, and it keeps a change log.
-That is the owner's decision of 2026-12-21, and the [rules for living documents][living] say how;
-RQ0-03 changed them to allow it.
-
-- **Adding:** a new file with the next unused id, as `draft`; the owner approves it by merging.
-  This can happen at any stage, in a normal pull request.
-  If the requirement was waiting for a decision, the same pull request marks its entry in that list.
-- **Changing:** the file is edited in place, whatever the change: its wording, a number, a criterion, or its priority.
-  The change sets `date` and adds a line to the file's "Change log": the day, what changed, and why.
-  The owner approves the change by merging, and the same pull request updates every document the change makes untrue.
-- **Confirming:** a `provisional` requirement becomes `approved` when the work it names confirms it.
-  If that work changes it, the file is changed as above.
-  A check that recurs, such as Q-19's before each Android release, confirms it the first time it passes.
-- **Dropping:** the owner sets `retired`, and the id is never reused.
+That is the owner's decision of 2026-12-21; RQ0-03 changed the [rules for living documents][living] to allow it,
+and the [folder guide][guide-change] says how a requirement is added, changed, confirmed, and dropped.
 
 ## Milestones
 
@@ -291,10 +246,10 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   what it takes for one to count as running, and what a console that contains another must do.
   No seed says which consoles Rustalgia emulates.
   Each requirement says that Rustalgia emulates a console, and what counts as running it.
-  It does not say when the console is built: the order is a plan, and the development roadmap holds it.
+  It does not say when the console is built ([folder guide][guide-home]).
   The item writes one requirement for each console [R6-01][r601] proposes for its seven waves,
   and one for each thing a later console asks of the shared code, such as playing from a disc or a second screen.
-  The owner first decides how the encryption of the 3DS and of the PSP is handled, as R6-01 asks; that is RQ0-02.
+  How the encryption of the 3DS and of the PSP is handled is decided in [ADR 0019][adr19], from RQ0-02.
 - **RQ1-02, devices and floors.**
   - Supported devices: which phones, computers, and other hosts, and from which system versions.
     No seed.
@@ -363,7 +318,7 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Picture enhancements: F-09, F-20, and F-21.
 - **RQ2-06, accessibility and language.**
   - Accessibility: I-01 to I-06, and I-16.
-    The input aids R6-04 files with these, such as turbo and holds, have their home under controls in RQ2-04.
+    The input aids R6-04 files with these live under controls in RQ2-04, as the [folder guide][guide-home] rules.
   - Language: I-09 to I-11.
     The seeds miss which languages ship.
 - **RQ2-07, responsiveness, reliability and support.**
@@ -386,8 +341,7 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Performance measurement: Q-03.
     Q-04 and Q-05, in RQ1-02, name the board and the method; this item holds what the measurement itself must do.
 
-  A requirement in another category says how it is checked.
-  The Testing category holds only what the tests and measurements themselves must do.
+  What else belongs in Testing is ruled in the [folder guide][guide-home].
 - **RQ2-09, code and dependencies.**
   - Code rules: A-10 to A-12, A-25, and A-26.
   - Dependencies and the toolchain: A-27 to A-29.
@@ -653,8 +607,7 @@ The pull request that writes the requirement marks the entry.
   Security, accessibility, and legal limits each keep one home so that each can be checked as a whole,
   and RQ3-01 looks for conflicts.
 - **The waves are a target, not a commitment.**
-  No requirement names a wave: when a thing is built is a plan, and the development roadmap holds it.
-  A change of order therefore changes no requirement.
+  No requirement names a wave ([folder guide][guide-home]), so a change of order changes no requirement.
 
 [adrs]: ../adr/README.md
 [adr19]: ../adr/0019-emulate-the-3ds-and-the-psp-from-decrypted-games-on-rustalgias-own-system-software.md
@@ -683,3 +636,8 @@ The pull request that writes the requirement marks the entry.
 [req-tpl]: ../requirements/_template.md
 [s507]: ../research/spikes/R5-07-toy-recompiler.md
 [living]: ../README.md#living-documents
+[guide]: ../requirements/README.md
+[guide-test]: ../requirements/README.md#what-counts-as-a-requirement
+[guide-home]: ../requirements/README.md#where-a-requirement-belongs
+[guide-index]: ../requirements/README.md#index
+[guide-change]: ../requirements/README.md#adding-and-changing-a-requirement
