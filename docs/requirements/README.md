@@ -137,6 +137,8 @@ What the tests and measurements themselves must do.
 | Device coverage | `device-coverage` | RQ2-15 | None yet |
 | Hostile input | `hostile-input` | RQ2-15 | None yet |
 | Test content | `test-content` | RQ2-15 | None yet |
+| Kinds of test | `kinds-of-test` | RQ4-01 | None yet |
+| Tests for every console, and for some | `console-tests` | RQ4-02 | None yet |
 
 #### Project and engineering
 
