@@ -1,6 +1,6 @@
 ---
 title: Emulate the 3DS and the PSP from decrypted games on Rustalgia's own system software
-status: draft
+status: approved
 date: 2026-12-21
 ---
 

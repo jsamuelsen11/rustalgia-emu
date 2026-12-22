@@ -1,6 +1,6 @@
 ---
 title: Share one high-level system runtime among the consoles that need one
-status: draft
+status: approved
 date: 2026-12-21
 ---
 
