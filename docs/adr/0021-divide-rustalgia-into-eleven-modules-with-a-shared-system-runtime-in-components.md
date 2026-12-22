@@ -1,6 +1,6 @@
 ---
 title: Divide Rustalgia into eleven modules, with a shared system runtime in Components
-status: draft
+status: approved
 date: 2026-12-21
 ---
 

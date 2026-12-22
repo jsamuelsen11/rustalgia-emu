@@ -437,7 +437,7 @@ Done when all three items are done.
       Depends on RQ0-03.
 - [x] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
       from the options [R6-01][r601] sets out.
-      [ADR 0019][adr19] records it, as a draft until the owner approves it.
+      [ADR 0019][adr19] records it.
 - [x] **RQ0-03** The rules allow a living requirement, in a pull request of its own,
       done ahead of this roadmap's approval at the owner's request:
       the [documentation guide][living] lists requirements as living documents,

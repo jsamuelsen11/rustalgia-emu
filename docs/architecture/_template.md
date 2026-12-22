@@ -237,7 +237,7 @@ Keep cells short: a table row counts toward the line-length limit.
 
 > | Topic | Decision | Status | ADR |
 > |---|---|---|---|
-> | Modules | Eleven, with listed dependencies | draft | [0021][adr21] |
+> | Modules | Eleven, with listed dependencies | approved | [0021][adr21] |
 > | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
 
 ## Change log

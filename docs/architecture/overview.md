@@ -63,7 +63,7 @@ They are not a list of calls: the calls belong to the interface specifications, 
 
 ## Overview diagram
 
-Rustalgia is eleven modules ([ADR 0021][adr21], a draft that replaces [ADR 0008][adr8] with one change).
+Rustalgia is eleven modules ([ADR 0021][adr21], which replaces [ADR 0008][adr8] with one change).
 A module is a group of crates with one job.
 Nine of them fall into three bands, and the Contract is the vocabulary they share; the eleventh, the test harness,
 stands beside the bands and is left out of the picture, as [ADR 0021][adr21]'s own diagram leaves it out.
@@ -122,7 +122,7 @@ How to read it, from [ADR 0021][adr21] unless a bullet cites another:
   Any other dependency fails a check in CI, and nothing is implied by following two arrows.
 - The bottom band is the consoles themselves.
   Components holds the one high-level system runtime that consoles running Rustalgia's own system software share,
-  drawn as its own box; each console's own services stay in its core in Systems ([ADR 0020][adr20], a draft).
+  drawn as its own box; each console's own services stay in its core in Systems ([ADR 0020][adr20]).
   The middle band is what every console gets, written once.
   The top band is the app around them.
 - Session, Tools, and the Host library never name a console.
@@ -211,22 +211,22 @@ which carries out one instruction at a time and is the reference that every fast
 
 The other chips and parts that more than one console can use: video and sound chips, the resampler and mixer,
 and readers for game media ([ADR 0021][adr21]).
-If [ADR 0020][adr20], a draft, is approved,
-it will also hold the one high-level system runtime that every console running Rustalgia's own system software shares:
-call dispatch, service tests, the switch to a player's module, guest threads, kernel objects, files, memory, and text.
+It also holds the one high-level system runtime that every console running Rustalgia's own system software shares:
+call dispatch, service tests, the switch to a player's module, guest threads, kernel objects, files, memory, and text
+([ADR 0020][adr20]).
 
 **Example:** the resampler.
 It lives here, and the Host library runs it, because a core gives out sound at its own native rate ([ADR 0009][adr9]).
 
 **Does not:** depend on a console; the Contract is the only module it may depend on ([ADR 0021][adr21]).
 
-**Decided by:** [ADR 0021][adr21]; the runtime by [ADR 0020][adr20], a draft.
+**Decided by:** [ADR 0021][adr21]; the runtime by [ADR 0020][adr20].
 
 ### Systems
 
 One core for each console.
 A core owns its whole machine, built from processors and components, with the console's firmware services
-([ADR 0021][adr21]); under [ADR 0020][adr20], a draft, those services would use the shared runtime in Components.
+([ADR 0021][adr21]); those services use the shared runtime in Components ([ADR 0020][adr20]).
 It is a value that one thread owns at a time, and it shares nothing with any other core in the process
 ([ADR 0009][adr9]).
 
@@ -547,7 +547,7 @@ sequenceDiagram
 
 ### A game calls its console's system
 
-This walk-through rests on [ADR 0020][adr20], a draft, and on [ADR 0015][adr15].
+This walk-through rests on [ADR 0020][adr20] and on [ADR 0015][adr15].
 
 ```mermaid
 sequenceDiagram
@@ -573,9 +573,9 @@ sequenceDiagram
 ```
 
 - The runtime holds what consoles share: dispatch, the switch to a player's module, threads, kernel objects, files,
-  memory, and text; the console's crate holds its table and what each call does ([ADR 0020][adr20], a draft).
+  memory, and text; the console's crate holds its table and what each call does ([ADR 0020][adr20]).
 - The switch works module by module, behind the firmware interface, and the path that ran is recorded
-  ([ADR 0015][adr15]; [ADR 0020][adr20], a draft).
+  ([ADR 0015][adr15]; [ADR 0020][adr20]).
 - Files reach the runtime as bytes from the host, never as a path ([ADR 0009][adr9]).
 - A call's cost is a chosen number of master-clock ticks
   ([ADR 0010][adr10]), and the runtime's objects are part of the machine's state ([ADR 0011][adr11]).
@@ -585,7 +585,7 @@ sequenceDiagram
 | Topic | Decision | Status | ADR |
 |---|---|---|---|
 | Bus for fixed memory maps | A matched decoder in safe code | approved | [0007][adr7] |
-| Modules | Eleven, with listed dependencies and a shared runtime; replaces [0008][adr8] | draft | [0021][adr21] |
+| Modules | Eleven, with listed dependencies and a shared runtime; replaces [0008][adr8] | approved | [0021][adr21] |
 | Core boundary | One contract, with host services | approved | [0009][adr9] |
 | Time | Master-clock ticks, for each machine | approved | [0010][adr10] |
 | State | A clone in memory, a keyed format on disk | approved | [0011][adr11] |
@@ -596,12 +596,13 @@ sequenceDiagram
 | Engineering rules | Held by required checks | approved | [0016][adr16] |
 | Panics | Abort in the apps, after a recovery save | approved | [0017][adr17] |
 | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
-| The 3DS and the PSP | Emulated from decrypted games, on Rustalgia's own system software | draft | [0019][adr19] |
-| High-level system runtime | One, in Components, shared by the consoles that need one | draft | [0020][adr20] |
+| The 3DS and the PSP | Emulated from decrypted games, on Rustalgia's own system software | approved | [0019][adr19] |
+| High-level system runtime | One, in Components, shared by the consoles that need one | approved | [0020][adr20] |
 
 ## Change log
 
 - 2026-12-17: first version, covering [ADR 0007][adr7] to [ADR 0018][adr18].
+- 2026-12-21: ADRs [0019][adr19], [0020][adr20], and [0021][adr21] approved; the runtime is no longer conditional.
 - 2026-12-21: [ADR 0021][adr21] replaces [ADR 0008][adr8] as the module map, and is cited in its place;
   added [ADR 0019][adr19] and [ADR 0020][adr20]; the runtime under Components, in the module diagram,
   and in a new walk-through.
