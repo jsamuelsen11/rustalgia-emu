@@ -31,6 +31,7 @@ date: 2026-12-21
   - [Plugging in a controller](#plugging-in-a-controller)
   - [Playing with touch controls on a phone](#playing-with-touch-controls-on-a-phone)
   - [Showing a settings screen](#showing-a-settings-screen)
+  - [A game calls its console's system](#a-game-calls-its-consoles-system)
 - [Decisions](#decisions)
 - [Change log](#change-log)
 <!-- tocstop -->
@@ -71,7 +72,10 @@ stands beside the bands and is left out of the picture, as [ADR 0008][adr8]'s ow
 flowchart BT
   subgraph machines [The emulated machines]
     Processors["Processors: the chips that run a game's code"]
-    Components["Components: video and sound chips, media readers, and the high-level system runtime"]
+    subgraph Components [Components: parts that more than one console uses]
+      Chips["Video and sound chips, and media readers"]
+      Runtime["The high-level system runtime, shared by consoles that run Rustalgia's own system software"]
+    end
     Systems["Systems: one core for each console"]
     Engines["Engines: recompilers, faster than an interpreter"]
   end
@@ -117,8 +121,8 @@ How to read it, from [ADR 0008][adr8] unless a bullet cites another:
   and the test harness may depend on the seven modules outside the application.
   Any other dependency fails a check in CI, and nothing is implied by following two arrows.
 - The bottom band is the consoles themselves.
-  Components also holds the one high-level system runtime that consoles running Rustalgia's own system software share;
-  each console's own services stay in its core in Systems ([ADR 0020][adr20], a draft).
+  Components holds the one high-level system runtime that consoles running Rustalgia's own system software share,
+  drawn as its own box; each console's own services stay in its core in Systems ([ADR 0020][adr20], a draft).
   The middle band is what every console gets, written once.
   The top band is the app around them.
 - Session, Tools, and the Host library never name a console.
@@ -541,6 +545,41 @@ sequenceDiagram
 - A setting that changes emulation is an input: a change during a run enters at a frame boundary ([ADR 0012][adr12]).
 - A new console's settings therefore appear on every platform with no change to an app ([ADR 0012][adr12]).
 
+### A game calls its console's system
+
+This walk-through rests on [ADR 0020][adr20], a draft, and on [ADR 0015][adr15].
+
+```mermaid
+sequenceDiagram
+  participant CPU as Processor
+  participant Core as The console's core, in Systems
+  participant RT as The runtime, in Components
+  participant Host as Host library
+  CPU->>Core: the game makes a system call
+  Core->>RT: the call's number, with access to registers and memory
+  Note over RT: finds the number in the console's table, and traces the call
+  alt the player supplied that module, already plain
+    RT->>Core: run the player's module as code
+  else Rustalgia's own service
+    RT->>Core: run the console's own service
+  else no service is written
+    Note over RT: reports the unwritten call
+  end
+  Core->>RT: the service opens a save file
+  RT->>Host: asks for the bytes, through a host service
+  Host-->>RT: the bytes
+  RT-->>Core: the result, its cost in ticks, and which path ran
+  Core-->>CPU: the game continues
+```
+
+- The runtime holds what consoles share: dispatch, the switch to a player's module, threads, kernel objects, files,
+  memory, and text; the console's crate holds its table and what each call does ([ADR 0020][adr20], a draft).
+- The switch works module by module, behind the firmware interface, and the path that ran is recorded
+  ([ADR 0015][adr15]; [ADR 0020][adr20], a draft).
+- Files reach the runtime as bytes from the host, never as a path ([ADR 0009][adr9]).
+- A call's cost is a chosen number of master-clock ticks
+  ([ADR 0010][adr10]), and the runtime's objects are part of the machine's state ([ADR 0011][adr11]).
+
 ## Decisions
 
 | Topic | Decision | Status | ADR |
@@ -563,7 +602,8 @@ sequenceDiagram
 ## Change log
 
 - 2026-12-17: first version, covering [ADR 0007][adr7] to [ADR 0018][adr18].
-- 2026-12-21: added [ADR 0019][adr19] and [ADR 0020][adr20], and the runtime under Components.
+- 2026-12-21: added [ADR 0019][adr19] and [ADR 0020][adr20]; the runtime under Components, in the module diagram,
+  and in a new walk-through.
 
 [adr7]: ../adr/0007-decode-fixed-memory-maps-with-a-matched-decoder.md
 [adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
