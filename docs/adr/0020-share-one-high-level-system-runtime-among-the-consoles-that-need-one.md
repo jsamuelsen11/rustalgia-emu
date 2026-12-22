@@ -146,7 +146,8 @@ flowchart TB
 [ADR 0008][adr8] gives the firmware area to Systems alone, and [ADR 0015][adr15] says firmware services sit in Systems.
 This ADR moves the shared part of that area into Components; each console's own services stay in Systems.
 No dependency rule changes.
-Neither ADR is edited here: the difference is noted on [issue 249][i249], and P2-01 corrects them,
+The owner chose on 2026-12-21 to replace ADR 0008 now: [ADR 0021][adr21] restates the module map with this change.
+ADR 0015 is not edited here: the difference is noted on [issue 249][i249], and P2-01 corrects it,
 as the project roadmap plans for every ADR made before the requirements.
 
 ### Why
@@ -166,13 +167,15 @@ or if the runtime needs a processor's own types.
 - Easier: one place to check that every high-level service has its test and runs deterministically.
 - Harder: threads, objects, and files are first used by the 3DS, so the first whole operating system may reshape them.
 - Harder: a change to the runtime reaches every console that uses it, and each console's tests guard it.
-- Work created: the runtime in design; the architecture overview names it in Components;
-  a requirement for the need behind it, written by RQ2-09, the item for code rules; and the note on [issue 249][i249].
+- Work created: the runtime in design; [ADR 0021][adr21], which replaces ADR 0008;
+  the architecture overview names it in Components; a requirement for the need behind it, written by RQ2-09,
+  the item for code rules; and the note on [issue 249][i249].
 - Risk: console-specific cases creep into the runtime.
   Sign: a runtime item that names a console, or a branch on which console is running.
 - Risk: the shared design fits a small BIOS and fails a whole operating system.
   Sign: the 3DS or PSP core works around the runtime instead of using it.
 
+[adr21]: 0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.md
 [adr8]: 0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
 [adr9]: 0009-put-every-core-behind-one-trait-contract-with-host-services.md
 [adr10]: 0010-count-each-machines-time-in-master-clock-ticks.md

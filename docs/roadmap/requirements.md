@@ -104,7 +104,7 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   named with the item under [Milestones](#milestones), is closed.
 - A requirement whose check needs a machine the project lacks is also written now and proposed as `provisional`.
   It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
-- [ADRs 0007 to 0020][adrs] are not taken as fixed.
+- [ADRs 0007 to 0021][adrs] are not taken as fixed.
   Where a seed disagrees with an ADR or with a research note, the pull request puts the question to the owner,
   and the requirement is written as the owner decides.
   Where an ADR holds a rule that no seed states, the item writes the need behind it, or records why none is needed.
@@ -189,7 +189,7 @@ One comparison, made for this roadmap on 2026-12-20, found the cases below; each
 | P-16 | 0015 | Wider, to dumps; a patch the user supplies is allowed | RQ1-03 |
 | P-04 | 0017 | The crash file is part of the panic rule, not a `should` | RQ1-04 |
 | Q-11 | 0009 | The core reports one figure of five; the host measures the rest | RQ2-07 |
-| A-12 | 0008 | A listed set of dependencies, not directions; the map changed | RQ2-09 |
+| A-12 | 0008, 0021 | A listed set of dependencies, not directions; the map changed | RQ2-09 |
 | A-14, F-04 | 0011 | Two kinds of version; a conversion only when a meaning changes | RQ2-03 |
 | A-15 | 0011 | An older core version converts; it is not refused | RQ2-03 |
 | A-17 | 0011 | Stronger: a snapshot at any return of the run call | RQ2-03 |

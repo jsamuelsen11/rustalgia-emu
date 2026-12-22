@@ -86,7 +86,7 @@ Done when the owner has approved the set of requirements, and has decided what t
 
 Done when every requirement is covered by a decision that applies to the whole system, or is marked as left to a wave.
 
-- [ ] **P2-01** [ADRs 0007 to 0020](../adr/README.md)
+- [ ] **P2-01** [ADRs 0007 to 0021](../adr/README.md)
       and the [architecture overview](../architecture/overview.md) are checked against the approved requirements,
       and any that does not fit is replaced or corrected.
       Depends on P1-02.
@@ -148,7 +148,7 @@ A release does not wait for every wave: the first one needs only the waves that 
 ## Risks and open questions
 
 - **Architecture was written before requirements.**
-  ADRs 0007 to 0020 and the overview exist already,
+  ADRs 0007 to 0021 and the overview exist already,
   by the owner's choice of 2026-12-15 to decide the hardest things to reverse first.
   P2-01 checks them against the requirements.
 - **Work drifts ahead of its stage.**
