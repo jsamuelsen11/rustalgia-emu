@@ -39,7 +39,7 @@ To use this template:
 | `title` | What the system does, starting with a verb. The same text as the heading above. |
 | `category` | One of the nine categories, as the index in `docs/requirements/README.md` gives it. |
 | `subcategory` | One sub-category of that category, as the same index gives it. |
-| `seeds` | The seeds of R6-04 the requirement comes from, such as `[F-01]`, or `[]` for none. |
+| `seeds` | Optional. The seeds of R6-04 the requirement comes from, such as `[F-01]`. Leave it out if none. |
 | `level` | `high` for what a user or the project needs. `low` for a technical detail that serves a high one. |
 | `priority` | `must`, `should`, or `could`, as defined below the table. |
 | `status` | `draft` when you open the pull request. Only the owner sets any other value. |

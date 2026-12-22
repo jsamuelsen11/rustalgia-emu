@@ -188,9 +188,12 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
 |---|---|
 | `category` | One of the nine categories, as the index gives it |
 | `subcategory` | One sub-category of that category, as the index gives it |
-| `seeds` | The seeds of [R6-04][r604] the file comes from, such as `[F-01]`, or `[]` for none |
+| `seeds` | The seeds of [R6-04][r604] the file comes from, such as `[F-01]`; left out when it comes from none |
 | "Rationale" | A last line that starts `Source:` and links what the need rests on |
 
+- **A requirement need not come from a seed.**
+  The owner, an item, or later work may raise a need that no seed or research note holds;
+  its file leaves `seeds` out and says what it rests on in its `Source:` line (the owner's decision of 2026-12-21).
 - **A seed can lead to several files,** where it holds more than one need, and each lists it.
   Seeds merged into one file are all listed in it.
   A seed that is turned down is in no file; the pull request of its item records why.

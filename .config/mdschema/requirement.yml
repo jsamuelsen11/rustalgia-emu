@@ -21,9 +21,10 @@ frontmatter:
     # The sub-categories are listed in the index of docs/requirements/README.md.
     - name: subcategory
       type: string
-    # Seed ids from R6-04, such as [F-01]; [] when the file comes from no seed.
+    # Seed ids from R6-04, such as [F-01]. Left out when the file comes from no seed.
     - name: seeds
       type: array
+      optional: true
     - name: level
       type: string
       enum: [high, low]
