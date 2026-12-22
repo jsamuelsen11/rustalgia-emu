@@ -104,7 +104,7 @@ It is a decision among the requirements, and [P1-03][project] makes it.
   named with the item under [Milestones](#milestones), is closed.
 - A requirement whose check needs a machine the project lacks is also written now and proposed as `provisional`.
   It names the run that confirms it; [Checks that wait for hardware](#checks-that-wait-for-hardware) lists them.
-- [ADRs 0007 to 0018][adrs] are not taken as fixed.
+- [ADRs 0007 to 0020][adrs] are not taken as fixed.
   Where a seed disagrees with an ADR or with a research note, the pull request puts the question to the owner,
   and the requirement is written as the owner decides.
   Where an ADR holds a rule that no seed states, the item writes the need behind it, or records why none is needed.
@@ -480,8 +480,9 @@ Done when all three items are done.
 - [ ] **RQ0-01** A guide for the folder, `docs/requirements/README.md`: how ids are given, how a file records its seed,
       category, and sub-category, the test for what counts as a requirement, and the rules above for changing one.
       Depends on RQ0-03.
-- [ ] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
+- [x] **RQ0-02** The owner has decided how the encryption of the 3DS and of the PSP is handled,
       from the options [R6-01][r601] sets out.
+      [ADR 0019][adr19] records it, as a draft until the owner approves it.
 - [x] **RQ0-03** The rules allow a living requirement, in a pull request of its own,
       done ahead of this roadmap's approval at the owner's request:
       the [documentation guide][living] lists requirements as living documents,
@@ -655,6 +656,7 @@ The pull request that writes the requirement marks the entry.
   A change of order therefore changes no requirement.
 
 [adrs]: ../adr/README.md
+[adr19]: ../adr/0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md
 [i249]: https://github.com/jsamuelsen11/rustalgia-emu/issues/249
 [i251]: https://github.com/jsamuelsen11/rustalgia-emu/issues/251
 [i253]: https://github.com/jsamuelsen11/rustalgia-emu/issues/253

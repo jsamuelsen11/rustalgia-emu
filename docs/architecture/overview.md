@@ -1,7 +1,7 @@
 ---
 title: Architecture overview
 status: approved
-date: 2026-12-20
+date: 2026-12-21
 ---
 
 # Architecture overview
@@ -205,19 +205,22 @@ which carries out one instruction at a time and is the reference that every fast
 
 The other chips and parts that more than one console can use: video and sound chips, the resampler and mixer,
 and readers for game media ([ADR 0008][adr8]).
+If [ADR 0020][adr20], a draft, is approved,
+it will also hold the one high-level system runtime that every console running Rustalgia's own system software shares:
+call dispatch, service tests, the switch to a player's module, guest threads, kernel objects, files, memory, and text.
 
 **Example:** the resampler.
 It lives here, and the Host library runs it, because a core gives out sound at its own native rate ([ADR 0009][adr9]).
 
 **Does not:** depend on a console; the Contract is the only module it may depend on ([ADR 0008][adr8]).
 
-**Decided by:** [ADR 0008][adr8].
+**Decided by:** [ADR 0008][adr8]; the runtime by [ADR 0020][adr20], a draft.
 
 ### Systems
 
 One core for each console.
 A core owns its whole machine, built from processors and components, with the console's firmware services
-([ADR 0008][adr8]).
+([ADR 0008][adr8]); under [ADR 0020][adr20], a draft, those services would use the shared runtime in Components.
 It is a value that one thread owns at a time, and it shares nothing with any other core in the process
 ([ADR 0009][adr9]).
 
@@ -552,10 +555,13 @@ sequenceDiagram
 | Engineering rules | Held by required checks | approved | [0016][adr16] |
 | Panics | Abort in the apps, after a recovery save | approved | [0017][adr17] |
 | Host layering | One library, thin phone shells, one desktop frontend | provisional | [0018][adr18] |
+| The 3DS and the PSP | Taken up on decrypted input and Rustalgia's own system software | draft | [0019][adr19] |
+| High-level system runtime | One, in Components, shared by the consoles that need one | draft | [0020][adr20] |
 
 ## Change log
 
 - 2026-12-17: first version, covering [ADR 0007][adr7] to [ADR 0018][adr18].
+- 2026-12-21: added [ADR 0019][adr19] and [ADR 0020][adr20], and the runtime under Components.
 
 [adr7]: ../adr/0007-decode-fixed-memory-maps-with-a-matched-decoder.md
 [adr8]: ../adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies.md
@@ -569,3 +575,5 @@ sequenceDiagram
 [adr16]: ../adr/0016-enforce-the-engineering-rules-with-required-checks.md
 [adr17]: ../adr/0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md
 [adr18]: ../adr/0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md
+[adr19]: ../adr/0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md
+[adr20]: ../adr/0020-share-one-high-level-system-runtime-among-the-consoles-that-need-one.md

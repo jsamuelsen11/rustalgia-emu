@@ -30,6 +30,8 @@ One file for each decision, numbered in the order the decisions were made.
 | [0016](0016-enforce-the-engineering-rules-with-required-checks.md) | Engineering rules: unsafe code, dependencies, the toolchain, and the test gate |
 | [0017](0017-abort-on-panic-in-rustalgias-apps-after-a-recovery-save.md) | Panics: abort in Rustalgia's apps after a recovery save, unwind elsewhere |
 | [0018](0018-put-one-rust-library-under-thin-phone-shells-and-one-desktop-frontend.md) | Host layering: one Rust library, thin phone shells, one desktop frontend |
+| [0019](0019-take-up-the-3ds-and-the-psp-on-decrypted-input-and-own-system-software.md) | The 3DS and the PSP: taken up, on decrypted input and Rustalgia's own system software |
+| [0020](0020-share-one-high-level-system-runtime-among-the-consoles-that-need-one.md) | One high-level system runtime in Components, shared by the consoles that need one |
 
 ## Conventions
 
