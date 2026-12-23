@@ -36,6 +36,8 @@ What the emulated machines must do.
 | | `consoles-and-models` | | [REQ-0005](REQ-0005-emulate-the-game-boy.md), [REQ-0006](REQ-0006-emulate-the-game-boy-color.md), [REQ-0007](REQ-0007-emulate-the-game-boy-advance.md), [REQ-0008](REQ-0008-emulate-the-nes.md) |
 | | `consoles-and-models` | | [REQ-0009](REQ-0009-emulate-the-sg-1000.md), [REQ-0010](REQ-0010-emulate-the-master-system.md), [REQ-0011](REQ-0011-emulate-the-game-gear.md), [REQ-0012](REQ-0012-emulate-the-ds.md) |
 | | `consoles-and-models` | | [REQ-0013](REQ-0013-emulate-the-snes.md), [REQ-0014](REQ-0014-emulate-the-genesis.md), [REQ-0015](REQ-0015-emulate-the-nintendo-64.md), [REQ-0016](REQ-0016-emulate-the-3ds.md) |
+| | `consoles-and-models` | | [REQ-0017](REQ-0017-emulate-the-ps1.md), [REQ-0018](REQ-0018-emulate-the-sega-cd.md), [REQ-0019](REQ-0019-emulate-the-32x.md), [REQ-0020](REQ-0020-emulate-the-saturn.md) |
+| | `consoles-and-models` | | [REQ-0021](REQ-0021-emulate-the-dreamcast.md), [REQ-0022](REQ-0022-emulate-the-psp.md), [REQ-0023](REQ-0023-emulate-the-gamecube.md), [REQ-0024](REQ-0024-emulate-the-ps2.md) |
 | Processors, memory and timing | `processors-memory-and-timing` | RQ2-01 | None yet |
 | Picture | `picture` | RQ2-02 | None yet |
 | Sound | `sound` | RQ2-02 | None yet |

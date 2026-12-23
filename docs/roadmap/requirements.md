@@ -582,8 +582,14 @@ The pull request that writes the requirement marks the entry.
 - **W-01** (RQ1-01) Consoles in no wave, such as the Atari 2600, the PC Engine, the Neo Geo, the home computers,
   the arcade boards, and the Wii.
   Waits for the owner to give one a wave, in the development roadmap.
+  RQ1-01 wrote a requirement for each of the 20 consoles in a wave (REQ-0005 to REQ-0024), and none for these.
+  The owner also left these to wait on 2026-12-22: the 64DD, the Satellaview, and the SuFami Turbo,
+  add-ons with games of their own.
+  The console files name what else they leave here: the SC-3000, the PocketStation,
+  and the arcade boards built on the Saturn, the Dreamcast, the GameCube, and the PS2.
 - **W-02** (RQ1-01) The encrypted consoles that R6-01 does not take up now, such as DSi mode, the Wii U, and the Vita.
   Waits for the owner's decision on each one; the limits on keys and decryption already bind every console.
+  RQ1-01 wrote none; REQ-0012 says the DSi is not a model of the DS and waits here.
 - **W-03** (RQ2-06) Which languages ship after English.
   Waits for the owner to choose them; every string is translatable from the start (I-09).
 - **W-04** (RQ2-14) What a store asks where no research note covers it, such as Google Play.
