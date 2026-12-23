@@ -209,6 +209,14 @@ Software made, usually by hobbyists, for a console without its maker's licence.
 
 - **Basis:** the glossary's own wording; WiiBrew's glossary uses the word without defining it.
 
+### host
+
+A kind of device or system that Rustalgia runs on: a phone, a computer, a handheld, a television, a web browser,
+or another project's [frontend](#frontend) that loads Rustalgia as a [core](#core).
+
+- **Elsewhere:** the research notes also use the word for the one machine an emulator is running on.
+- **Basis:** the glossary's own wording; the requirements of the `platforms` category, from REQ-0025.
+
 ### hub
 
 A site or document that the developers of a system's emulators treat as a standing reference for that system.
