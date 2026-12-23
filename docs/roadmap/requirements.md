@@ -475,7 +475,7 @@ These five set the consoles, the hosts, the limits, and the places for data that
 
 - [x] **RQ1-01** Emulation: requirements for consoles and models.
       Depends on RQ0-01 and RQ0-02.
-- [ ] **RQ1-02** Platforms: requirements for supported devices, the floors on each, what one optional host needs,
+- [x] **RQ1-02** Platforms: requirements for supported devices, the floors on each, what one optional host needs,
       and what is the same on every host.
       Depends on RQ0-01 and RQ1-01.
       Settles [issue 253][i253].

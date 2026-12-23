@@ -6,7 +6,7 @@ subcategory: speed-floors
 seeds: [Q-05]
 level: high
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

@@ -5,7 +5,7 @@ category: platforms
 subcategory: supported-devices
 level: low
 priority: must
-status: draft
+status: approved
 date: 2026-12-23
 ---
 

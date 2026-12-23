@@ -5,7 +5,7 @@ category: platforms
 subcategory: supported-devices
 level: high
 priority: could
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

@@ -5,7 +5,7 @@ category: platforms
 subcategory: television-build-consoles
 level: low
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

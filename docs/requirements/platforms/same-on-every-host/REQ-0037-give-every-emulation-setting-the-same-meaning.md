@@ -6,7 +6,7 @@ subcategory: same-on-every-host
 seeds: [A-23]
 level: high
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 
