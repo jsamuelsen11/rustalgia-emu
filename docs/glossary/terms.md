@@ -1,7 +1,7 @@
 ---
 title: Glossary
 status: approved
-date: 2026-11-21
+date: 2026-12-23
 ---
 
 # Glossary
@@ -31,6 +31,13 @@ It is not one scale: a note says which behaviour is compared, and how it was mea
   mGBA's author writes that there is no simple metric for it (mGBA blog, 2017).
 - **See also:** [cycle accuracy](#cycle-accuracy).
 - **Basis:** `R0-04`, "Vocabulary: where the terms are contested".
+
+### benchmark set
+
+The programs the project keeps to measure the speed and memory of one emulated console.
+It holds no commercial game.
+
+- **Basis:** the glossary's own wording; `R4-09` and `R6-02` call it the corpus.
 
 ### BIOS
 
@@ -97,6 +104,13 @@ The part of an emulator that models one system, apart from the [frontend](#front
   the standard vocabulary uses "core" for a processing unit in a processor (SEVOCAB, recorded in `R0-04`).
   A note qualifies those senses, as in "processor core".
 - **Basis:** the research roadmap, items `R4-01` and `R5-01`; ares' usage, recorded in `R0-04`.
+
+### core time
+
+The time the emulation of a console takes to produce one frame, without drawing the picture or playing the sound.
+
+- **See also:** [core](#core).
+- **Basis:** the glossary's own wording; `R6-02` and `R4-09` measure speed this way.
 
 ### cycle
 
@@ -185,12 +199,28 @@ and the stored part of [system software](#system-software); a game and a player'
   other projects use it for all updatable system software (`R0-04`).
 - **Basis:** the research roadmap, item `R2-12`; `R0-04`.
 
+### flagship phone
+
+A phone whose processor was the fastest phone processor on sale in the year the phone was launched,
+launched no more than two years before the release being checked.
+A check on one uses an iPhone and an Android phone.
+
+- **See also:** [mid phone](#mid-phone).
+- **Basis:** the owner's decision of 2026-12-23; `R6-02` uses the words without defining them.
+
 ### frontend
 
 The part of an emulator that connects a [core](#core) to the host: video, audio, input, files, and the user interface.
 
 - **Elsewhere:** MAME uses "front-end" for a separate program that launches the emulator (`R0-04`).
 - **Basis:** the research roadmap, item `R2-10`; libretro's usage, recorded in `R0-04`.
+
+### full speed
+
+An emulated console running at the rate of the real one: over the measured time,
+each of its frames is ready within the console's own frame time, and none is late.
+
+- **Basis:** the glossary's own wording; `R6-02` and `R4-09` use the words without defining them.
 
 ### high-level emulation
 
@@ -260,6 +290,14 @@ It needs a copy of that code.
 - **See also:** [high-level emulation](#high-level-emulation).
 - **Basis:** mGBA's usage, recorded in `R0-04`.
 
+### mid phone
+
+An Android phone whose processor is not of its processor maker's fastest line,
+launched no more than three years before the release being checked.
+
+- **See also:** [flagship phone](#flagship-phone).
+- **Basis:** the owner's decision of 2026-12-23; `R6-02` uses the words without defining them.
+
 ### open tier
 
 The tier of a source whose licence lets its code be combined with GPL-3.0 code.
@@ -308,6 +346,18 @@ It may read the code of the walled emulator it studies, and writes functional de
 - **Elsewhere:** the source guard lets a reader session open every walled repository; the narrower rule is ADR 0006's.
 - **See also:** [writer](#writer), [walled tier](#walled-tier).
 - **Basis:** ADR 0006, "Walled tier".
+
+### reference board
+
+A board with a Cortex-A76-class processor at 2.4 GHz, such as a Raspberry Pi 5, on which speed floors are measured.
+
+- **Basis:** `R6-02`, the owner's decision of 2026-12-14.
+
+### reference computer
+
+A computer with an Intel Core i7-9850H processor, or one of equal speed, on which speed floors are measured.
+
+- **Basis:** the owner's decision of 2026-12-23; the spike reports name this machine.
 
 ### research note
 

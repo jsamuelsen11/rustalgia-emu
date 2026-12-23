@@ -189,9 +189,10 @@ Each is proposed as `provisional` and names what confirms it; a change is then a
 | The detail of each `could` feature | RQ2-21 | The design of each feature |
 | A floor for the energy a phone uses in play | RQ1-02 | The phone runs, with the first phone build |
 | The oldest Linux, macOS, tvOS, and browsers supported | RQ1-02 | The first build for each host |
+| A speed floor for every console on a computer | RQ1-02 | The first record of each console on that computer |
 | How far rewind reaches, a snapshot's time, fast-forward's speed | RQ2-03 to RQ2-05 | A measurement in wave 1 |
 
-The last three need a figure that no research note gives.
+The last four need a figure that no research note gives.
 The item proposes one, says in the file that it is a first figure, and the measurement replaces it.
 
 ### How a requirement is added or changed
