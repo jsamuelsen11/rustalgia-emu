@@ -7,173 +7,42 @@ Together they say what Rustalgia must do, and how a release of it is verified.
 A requirement says what; how it is done is design, in the ADRs and the design of each wave.
 
 The [requirements roadmap][roadmap] plans which files are written, and in what order.
-This guide holds the rules every file follows, and the index of every file by category.
+This guide holds the rules every file follows, and the categories; each category's guide lists its sub-categories.
 
 ## Layout
 
-Every file sits at the top of this folder, named `REQ-NNNN-<slug>.md`, and starts from [`_template.md`](_template.md).
-There are no subfolders: a file's category and sub-category, its home, are in its frontmatter,
-so moving a requirement to another home changes one field and never its path.
+A requirement sits in the folder of its category, and within it in the folder of its sub-category:
+`<category>/<subcategory>/REQ-NNNN-<slug>.md`, started from [`_template.md`](_template.md).
+The folder names are the values of the file's `category` and `subcategory`,
+which the file also carries in its frontmatter (the owner's decisions of 2026-12-22 and 2026-12-23).
 
-### Index
+| Category | What it holds |
+|---|---|
+| [`emulation`](emulation/README.md) | What the emulated machines must do |
+| [`features`](features/README.md) | What a player can do with a game |
+| [`data-and-storage`](data-and-storage/README.md) | What Rustalgia keeps for the player, where, and how it stays safe |
+| [`player-experience`](player-experience/README.md) | How Rustalgia must feel to use, as outcomes that can be measured |
+| [`platforms`](platforms/README.md) | Where Rustalgia runs, the floors it keeps, and how it behaves on each host |
+| [`release-and-distribution`](release-and-distribution/README.md) | How a release is verified, made, and brought to a user |
+| [`testing`](testing/README.md) | What the tests and measurements themselves must do |
+| [`project-and-engineering`](project-and-engineering/README.md) | How the code is written, where it comes from, and how the project is run |
+| [`legal-privacy-and-security`](legal-privacy-and-security/README.md) | Limits on the whole product |
 
-The index lists every requirement under its sub-category, so a reader finds all of one sub-category in one table row.
-The pull request that adds a file, or changes its sub-category, updates its row,
-and `mise run lint:contracts` fails when a file's `subcategory` is not in the index, sits under another category,
-or the index does not list the file.
-Each table gives a sub-category's name, the value its files carry in `subcategory`, the roadmap item that writes it,
-and its files.
-A sub-category with more files than one row holds goes on in the next row, which repeats only the value.
+### Guides
 
-#### Emulation
+Every folder has a guide, so a reader finds a sub-category's requirements in one list.
 
-`category: emulation`.
-What the emulated machines must do.
+- **A category's guide lists its sub-categories:** each one's name, its folder, the roadmap item that writes it,
+  and a link to its guide once it has one.
+- **A sub-category's folder is made with its first requirement,** and brings its guide in the same pull request;
+  the category guide's row then links to it.
+- **A sub-category's guide lists its requirements,** each by id and title.
+  The pull request that adds a requirement adds its row.
+- **A folder has no limit on how many requirements it holds.**
+  A sub-category that grows too large is split in a pull request of its own, started by the owner.
 
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Consoles and models | `consoles-and-models` | RQ1-01 | [REQ-0001](REQ-0001-play-a-game-with-no-set-up.md), [REQ-0002](REQ-0002-join-a-console-to-another.md), [REQ-0003](REQ-0003-play-a-game-from-a-disc.md), [REQ-0004](REQ-0004-show-every-screen-of-a-console.md) |
-| | `consoles-and-models` | | [REQ-0005](REQ-0005-emulate-the-game-boy.md), [REQ-0006](REQ-0006-emulate-the-game-boy-color.md), [REQ-0007](REQ-0007-emulate-the-game-boy-advance.md), [REQ-0008](REQ-0008-emulate-the-nes.md) |
-| | `consoles-and-models` | | [REQ-0009](REQ-0009-emulate-the-sg-1000.md), [REQ-0010](REQ-0010-emulate-the-master-system.md), [REQ-0011](REQ-0011-emulate-the-game-gear.md), [REQ-0012](REQ-0012-emulate-the-ds.md) |
-| | `consoles-and-models` | | [REQ-0013](REQ-0013-emulate-the-snes.md), [REQ-0014](REQ-0014-emulate-the-genesis.md), [REQ-0015](REQ-0015-emulate-the-nintendo-64.md), [REQ-0016](REQ-0016-emulate-the-3ds.md) |
-| | `consoles-and-models` | | [REQ-0017](REQ-0017-emulate-the-ps1.md), [REQ-0018](REQ-0018-emulate-the-sega-cd.md), [REQ-0019](REQ-0019-emulate-the-32x.md), [REQ-0020](REQ-0020-emulate-the-saturn.md) |
-| | `consoles-and-models` | | [REQ-0021](REQ-0021-emulate-the-dreamcast.md), [REQ-0022](REQ-0022-emulate-the-psp.md), [REQ-0023](REQ-0023-emulate-the-gamecube.md), [REQ-0024](REQ-0024-emulate-the-ps2.md) |
-| Processors, memory and timing | `processors-memory-and-timing` | RQ2-01 | None yet |
-| Picture | `picture` | RQ2-02 | None yet |
-| Sound | `sound` | RQ2-02 | None yet |
-| Accessories | `accessories` | RQ2-02 | None yet |
-| Game files and firmware | `game-files-and-firmware` | RQ2-16 | None yet |
-| Each console's own needs | `console-own-needs` | RQ2-20 | None yet |
-
-#### Features
-
-`category: features`.
-What a player can do with a game.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| States and saves | `states-and-saves` | RQ2-03 | None yet |
-| Starting and controlling a game | `starting-and-controlling` | RQ2-04 | None yet |
-| Controls | `controls` | RQ2-04 | None yet |
-| Speed | `speed` | RQ2-04 | None yet |
-| Library | `library` | RQ2-04 | None yet |
-| Rewind, run-ahead and replay | `rewind-run-ahead-and-replay` | RQ2-05, RQ2-21 | None yet |
-| Cheats and tools | `cheats-and-tools` | RQ2-05, RQ2-21 | None yet |
-| Achievements | `achievements` | RQ2-05, RQ2-21 | None yet |
-| Online play, links and sync | `online-play-links-and-sync` | RQ2-05, RQ2-21 | None yet |
-| Picture enhancements | `picture-enhancements` | RQ2-05, RQ2-21 | None yet |
-
-#### Data and storage
-
-`category: data-and-storage`.
-What Rustalgia keeps for the player, where, and how it stays safe.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Where things live | `where-things-live` | RQ1-05 | None yet |
-| Reaching the player's files | `reaching-the-players-files` | RQ1-05 | None yet |
-| Missing, moved and damaged files, and full or removed storage | `missing-and-damaged-files` | RQ1-05 | None yet |
-| Lasting data and caches | `lasting-data-and-caches` | RQ1-05 | None yet |
-| Backup, and moving data in and out | `backup-and-moving-data` | RQ1-05 | None yet |
-| How settings are layered | `settings-layers` | RQ2-11 | None yet |
-| Defaults, resetting, and settings across an update | `settings-defaults` | RQ2-11 | None yet |
-| Settings of a console | `console-settings` | RQ2-11 | None yet |
-| Telling which game a file is, and what kind of save it uses | `game-identity` | RQ2-12 | None yet |
-| Data about particular games | `game-data` | RQ2-12 | None yet |
-| Memory cards and a console's own storage | `memory-cards-and-console-storage` | RQ2-12 | None yet |
-
-#### Player experience
-
-`category: player-experience`.
-How Rustalgia must feel to use, as outcomes that can be measured.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Accessibility | `accessibility` | RQ2-06 | None yet |
-| Language | `language` | RQ2-06 | None yet |
-| Responsiveness | `responsiveness` | RQ2-07 | None yet |
-| Getting into a game | `getting-into-a-game` | RQ2-07 | None yet |
-| Operating it by controller, touch, and television remote | `operating-it` | RQ2-07 | None yet |
-| Never losing progress | `never-losing-progress` | RQ2-07 | None yet |
-| Errors and recovery | `errors-and-recovery` | RQ2-07 | None yet |
-| Diagnostics and support | `diagnostics-and-support` | RQ2-07 | None yet |
-
-#### Platforms
-
-`category: platforms`.
-Where Rustalgia runs, the floors it keeps, and how it behaves on each host.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Supported devices | `supported-devices` | RQ1-02 | None yet |
-| Speed floors | `speed-floors` | RQ1-02 | None yet |
-| Memory, size and idle floors | `memory-size-and-idle-floors` | RQ1-02 | None yet |
-| Which consoles a 1 GB television build carries | `television-build-consoles` | RQ1-02 | None yet |
-| What one optional host needs alone | `optional-hosts` | RQ1-02 | None yet |
-| The same on every host | `same-on-every-host` | RQ1-02 | None yet |
-| The app's life cycle | `life-cycle` | RQ2-13 | None yet |
-| Heat and low memory | `heat-and-low-memory` | RQ2-13 | None yet |
-| Showing the picture | `showing-the-picture` | RQ2-17 | None yet |
-| Graphics that differ by device | `graphics-by-device` | RQ2-17 | None yet |
-| Sound devices | `sound-devices` | RQ2-17 | None yet |
-
-#### Release and distribution
-
-`category: release-and-distribution`.
-How a release is verified, made, and brought to a user.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Verifying a release | `verifying-a-release` | RQ2-10 | None yet |
-| The release process | `release-process` | RQ2-10 | None yet |
-| Store builds | `store-builds` | RQ2-14 | None yet |
-| Installing and updating | `installing-and-updating` | RQ2-14 | None yet |
-
-#### Testing
-
-`category: testing`.
-What the tests and measurements themselves must do.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| The accuracy gate | `accuracy-gate` | RQ2-08 | None yet |
-| Determinism checks | `determinism-checks` | RQ2-08 | None yet |
-| Performance measurement | `performance-measurement` | RQ2-08 | None yet |
-| What runs on each change and before a release | `what-runs-when` | RQ2-15 | None yet |
-| Device coverage | `device-coverage` | RQ2-15 | None yet |
-| Hostile input | `hostile-input` | RQ2-15 | None yet |
-| Test content | `test-content` | RQ2-15 | None yet |
-| Kinds of test | `kinds-of-test` | RQ4-01 | None yet |
-| Tests for every console, and for some | `console-tests` | RQ4-02 | None yet |
-
-#### Project and engineering
-
-`category: project-and-engineering`.
-Rules on how the code is written, where it comes from, and how the project is run.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Code rules | `code-rules` | RQ2-09 | None yet |
-| Dependencies and the toolchain | `dependencies-and-toolchain` | RQ2-09 | None yet |
-| Licences and copied code | `licences-and-copied-code` | RQ2-09 | None yet |
-| What may be read | `what-may-be-read` | RQ2-18 | None yet |
-| Who wrote what | `who-wrote-what` | RQ2-18 | None yet |
-| The checks that guard both | `guarding-checks` | RQ2-18 | None yet |
-| Contributions | `contributions` | RQ2-19 | None yet |
-| Money, hosting, and takedown requests | `money-hosting-and-takedowns` | RQ2-19 | None yet |
-| How a document cites and states what was verified | `citing-and-verifying` | RQ2-19 | None yet |
-
-#### Legal, privacy and security
-
-`category: legal-privacy-and-security`.
-Limits on the whole product.
-
-| Sub-category | `subcategory` | Item | Files |
-|---|---|---|---|
-| Legal limits | `legal-limits` | RQ1-03 | None yet |
-| Privacy | `privacy` | RQ1-04 | None yet |
-| Security | `security` | RQ1-04 | None yet |
-| What a network feature may send, and how a peer is trusted | `network-features` | RQ1-04 | None yet |
+`mise run lint:contracts` fails a requirement whose `category` or `subcategory` differs from its folders,
+whose sub-category is not a row of its category's guide, or whose folder's guide is missing or does not list it.
 
 ## Conventions
 
@@ -186,6 +55,8 @@ Limits on the whole product.
   the later one renumbers its own files before it merges.
 - **An id is never reused,** even for a file that is `rejected` or `retired`.
 - **The filename never changes once merged,** even when the title does, so that links to it keep working.
+  A file that moves to another home keeps its filename and moves to that home's folder;
+  the pull request that moves it fixes every link to it, and the link check catches one it misses.
   The slug is a short form of the first title.
 
 ### What a file records
@@ -194,8 +65,8 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
 
 | Field or place | Holds |
 |---|---|
-| `category` | One of the nine categories, as the index gives it |
-| `subcategory` | One sub-category of that category, as the index gives it |
+| `category` | One of the nine categories, the name of the file's category folder |
+| `subcategory` | One sub-category of that category, as its guide gives it; the name of the file's folder |
 | `seeds` | The seeds of [R6-04][r604] the file comes from, such as `[F-01]`; left out when it comes from none |
 | "Rationale" | A last line that starts `Source:` and links what the need rests on |
 
@@ -276,7 +147,8 @@ The roadmap's [list of shared subjects][roadmap-shared] says which item holds wh
 
 **Sub-categories change by pull request.**
 A value is the sub-category's name in lower case with hyphens, shortened where the name is long.
-Adding, splitting, or renaming one changes its index row and the `subcategory` of each of its files.
+Adding, splitting, or renaming one changes its row in the category's guide, its folder,
+and the `subcategory` of each of its files.
 A rename changes no meaning, so it adds no "Change log" line; moving a file to another home does.
 
 ### Links, and saying a thing once

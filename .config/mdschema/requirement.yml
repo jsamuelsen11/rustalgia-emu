@@ -18,7 +18,8 @@ frontmatter:
         - testing
         - project-and-engineering
         - legal-privacy-and-security
-    # The sub-categories are listed in the index of docs/requirements/README.md.
+    # The sub-categories are listed in the guide of each category folder, docs/requirements/<category>/README.md.
+    # Both values are also the names of the folders that hold the file, and lint:contracts checks they agree.
     - name: subcategory
       type: string
     # Seed ids from R6-04, such as [F-01]. Left out when the file comes from no seed.

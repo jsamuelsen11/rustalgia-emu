@@ -70,7 +70,9 @@ contract_for() {
         *) echo none ;;
       esac
       ;;
-    docs/requirements)
+    # A requirement sits in its category's folder, in its sub-category's folder, and no deeper.
+    docs/requirements/*/*/*) echo none ;;
+    docs/requirements/?*/?*)
       case "$base" in
         REQ-[0-9][0-9][0-9][0-9]-?*.md) echo requirement ;;
         *) echo none ;;
@@ -139,7 +141,7 @@ check() {
       fail "$file" "no structure contract covers this path. Valid locations: \
 a subfolder of docs/research/topics/ or docs/research/emulators/, or docs/research/spikes/, \
 each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md), \
-docs/requirements/REQ-NNNN-<slug>.md, \
+docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.md, \
 docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, docs/playbooks/<slug>.md, \
 docs/architecture/<name>.md or a subfolder of it, and a README.md in any folder. \
 A new document type needs a contract in $schemas/ and an entry in this script."
@@ -210,6 +212,20 @@ A new document type needs a contract in $schemas/ and an entry in this script."
       ;;
   esac
 
+  # A folder of requirements has a guide, and the folders are the requirement's category and sub-category.
+  if [ "$contract" = requirement ]; then
+    dir=$(dirname "$file")
+    if [ ! -f "$dir/README.md" ]; then
+      fail "$file" "the folder $dir has no README.md; a folder of requirements needs a guide"
+    fi
+    sub=$(basename "$dir")
+    cat=$(basename "$(dirname "$dir")")
+    value=$(frontmatter_value "$file" category)
+    [ "$value" = "$cat" ] || fail "$file" "frontmatter category '$value' does not match its folder '$cat'"
+    value=$(frontmatter_value "$file" subcategory)
+    [ "$value" = "$sub" ] || fail "$file" "frontmatter subcategory '$value' does not match its folder '$sub'"
+  fi
+
   # The id in the frontmatter must equal the id at the start of the filename.
   case "$contract" in
     requirement)
@@ -243,8 +259,9 @@ else
 fi
 
 # A requirement id, an ADR number, or a roadmap item must belong to one file.
-duplicates=$(git ls-files -- 'docs/requirements/REQ-*.md' \
-  | sed -n 's|^docs/requirements/\(REQ-[0-9][0-9][0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
+requirements=$(git ls-files -- 'docs/requirements/' | grep '/REQ-[0-9][0-9][0-9][0-9]-[^/]*\.md$' || true)
+duplicates=$(printf '%s\n' "$requirements" \
+  | sed -n 's|^.*/\(REQ-[0-9][0-9][0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
 for id in $duplicates; do
   fail "docs/requirements" "more than one requirement uses the id $id"
 done
@@ -261,30 +278,31 @@ for id in $duplicates; do
   fail "docs/research" "more than one research note uses the roadmap item $id"
 done
 
-# A requirement's sub-category is a row of the index in the folder guide, under the requirement's category,
-# and the index lists the requirement.
-index="docs/requirements/README.md"
-if [ -f "$index" ]; then
-  pairs=$(awk '
-    /^`category: / { cat = $2; gsub(/[`.]/, "", cat) }
-    /^\|/ && cat != "" {
-      n = split($0, cell, "|")
+# A requirement's sub-category is a row of its category's guide, and its own folder's guide lists it.
+for file in $requirements; do
+  [ -f "$file" ] || continue
+  [ "$(contract_for "$file")" = requirement ] || continue
+  dir=$(dirname "$file")
+  guide="$(dirname "$dir")/README.md"
+  if [ ! -f "$guide" ]; then
+    fail "$file" "the category folder $(dirname "$dir") has no README.md listing its sub-categories"
+    continue
+  fi
+  rows=$(awk '
+    /^\|/ {
+      split($0, cell, "|")
       value = cell[3]
       gsub(/[ `]/, "", value)
-      if (value ~ /^[a-z][a-z0-9-]*$/ && value != "subcategory") print value " " cat
+      if (value ~ /^[a-z][a-z0-9-]*$/) print value
     }
-  ' "$index")
-  for file in $(git ls-files -- 'docs/requirements/REQ-*.md'); do
-    [ -f "$file" ] || continue
-    sub=$(frontmatter_value "$file" subcategory)
-    cat=$(frontmatter_value "$file" category)
-    if ! printf '%s\n' "$pairs" | grep -qxF -- "$sub $cat"; then
-      fail "$file" "subcategory '$sub' is not a row of the index under category '$cat' in $index"
-    fi
-    id=$(basename "$file" | cut -c1-8)
-    grep -qF -- "$id" "$index" || fail "$file" "the index in $index does not list $id"
-  done
-fi
+  ' "$guide")
+  sub=$(basename "$dir")
+  printf '%s\n' "$rows" | grep -qxF -- "$sub" || fail "$file" "sub-category '$sub' is not a row of $guide"
+  id=$(basename "$file" | cut -c1-8)
+  if [ -f "$dir/README.md" ]; then
+    grep -qF -- "[$id]" "$dir/README.md" || fail "$file" "the guide $dir/README.md does not list $id"
+  fi
+done
 
 # A research roadmap item is ticked exactly when its note is approved, provisional, or superseded.
 roadmap="docs/roadmap/research.md"

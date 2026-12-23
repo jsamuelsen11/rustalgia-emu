@@ -20,7 +20,10 @@ The example below is illustrative; it is not an accepted requirement.
 
 To use this template:
 
-1. Copy this file to `docs/requirements/REQ-NNNN-<slug>.md`.
+1. Copy this file to `docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.md`.
+   The folders are named for the file's category and sub-category.
+   If the sub-category's folder does not exist yet, make it, with a guide, as `docs/requirements/README.md` says.
+   Add the file's row to the folder's guide.
    `NNNN` is the next unused four-digit number on `main`.
    `docs/requirements/README.md` holds the rules for ids, homes, links, and changes; read it first.
    The slug is a short form of the title in lower case with hyphens, such as `REQ-0001-save-state-any-moment.md`.
@@ -37,8 +40,8 @@ To use this template:
 |---|---|
 | `id` | `REQ-NNNN`, the same as the start of the filename. Never reused, even if the requirement is retired. |
 | `title` | What the system does, starting with a verb. The same text as the heading above. |
-| `category` | One of the nine categories, as the index in `docs/requirements/README.md` gives it. |
-| `subcategory` | One sub-category of that category, as the same index gives it. |
+| `category` | One of the nine categories, as `docs/requirements/README.md` gives it. The same as the category folder. |
+| `subcategory` | One sub-category of that category, as the category's guide gives it. The same as the file's folder. |
 | `seeds` | Optional. The seeds of R6-04 the requirement comes from, such as `[F-01]`. Leave it out if none. |
 | `level` | `high` for what a user or the project needs. `low` for a technical detail that serves a high one. |
 | `priority` | `must`, `should`, or `could`, as defined below the table. |
