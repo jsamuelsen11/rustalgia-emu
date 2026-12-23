@@ -98,7 +98,7 @@ and the item opens an issue if no ADR records it.
 
 There are nine categories, each about one part of the system or one limit on all of it,
 and every requirement has its home in one sub-category.
-The [folder guide's index][guide-index] lists each category, what it answers, and its sub-categories.
+The [folder guide][guide-index] lists each category and what it answers, and each category's guide its sub-categories.
 
 ### What the research adds to the seeds
 
@@ -678,5 +678,5 @@ The pull request that writes the requirement marks the entry.
 [guide]: ../requirements/README.md
 [guide-test]: ../requirements/README.md#what-counts-as-a-requirement
 [guide-home]: ../requirements/README.md#where-a-requirement-belongs
-[guide-index]: ../requirements/README.md#index
+[guide-index]: ../requirements/README.md#layout
 [guide-change]: ../requirements/README.md#adding-and-changing-a-requirement

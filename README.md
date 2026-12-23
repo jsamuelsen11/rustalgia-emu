@@ -23,7 +23,7 @@ The [documentation guide](docs/README.md) explains the document types, their str
 | `docs/research/topics/` | Studies of policy, systems, techniques, hosts, and the Rust stack, grouped by subject |
 | `docs/research/emulators/` | Studies of existing emulators, grouped by maker |
 | `docs/research/spikes/` | Reports on throwaway experiments |
-| `docs/requirements/` | One requirement per file, named `REQ-NNNN-<slug>.md` |
+| `docs/requirements/` | One requirement per file, named `<category>/<subcategory>/REQ-NNNN-<slug>.md` |
 | `docs/adr/` | Architecture decision records, named `NNNN-<slug>.md` |
 | `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.md` |
 | `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.md` |

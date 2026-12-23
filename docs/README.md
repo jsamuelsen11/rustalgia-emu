@@ -15,7 +15,7 @@ AI agents write the documents; the owner reviews and approves them.
 | `research/topics/<subject>/` | Topic studies, grouped by subject | [research/topics/README.md](research/topics/README.md) |
 | `research/emulators/<maker>/` | Studies of existing emulators, grouped by maker | [research/emulators/README.md](research/emulators/README.md) |
 | `research/spikes/` | Reports on throwaway experiments | [research/spikes/README.md](research/spikes/README.md) |
-| `requirements/` | One requirement per file, and an index by category | [requirements/README.md](requirements/README.md) |
+| `requirements/<category>/<subcategory>/` | Requirements, one to a file, by category | [requirements/README.md](requirements/README.md) |
 | `adr/` | Architecture decision records | [adr/README.md](adr/README.md) |
 | `architecture/` | Overviews of the system, or of one part of it, that explain the ADRs | [architecture/README.md](architecture/README.md) |
 | `playbooks/` | The steps for tasks that are done more than once | |
