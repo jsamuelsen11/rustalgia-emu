@@ -33,7 +33,9 @@ What the emulated machines must do.
 | Sub-category | `subcategory` | Item | Files |
 |---|---|---|---|
 | Consoles and models | `consoles-and-models` | RQ1-01 | [REQ-0001](REQ-0001-play-a-game-with-no-set-up.md), [REQ-0002](REQ-0002-join-a-console-to-another.md), [REQ-0003](REQ-0003-play-a-game-from-a-disc.md), [REQ-0004](REQ-0004-show-every-screen-of-a-console.md) |
-| | `consoles-and-models` | | [REQ-0005](REQ-0005-emulate-the-game-boy.md), [REQ-0006](REQ-0006-emulate-the-game-boy-color.md) |
+| | `consoles-and-models` | | [REQ-0005](REQ-0005-emulate-the-game-boy.md), [REQ-0006](REQ-0006-emulate-the-game-boy-color.md), [REQ-0007](REQ-0007-emulate-the-game-boy-advance.md), [REQ-0008](REQ-0008-emulate-the-nes.md) |
+| | `consoles-and-models` | | [REQ-0009](REQ-0009-emulate-the-sg-1000.md), [REQ-0010](REQ-0010-emulate-the-master-system.md), [REQ-0011](REQ-0011-emulate-the-game-gear.md), [REQ-0012](REQ-0012-emulate-the-ds.md) |
+| | `consoles-and-models` | | [REQ-0013](REQ-0013-emulate-the-snes.md), [REQ-0014](REQ-0014-emulate-the-genesis.md), [REQ-0015](REQ-0015-emulate-the-nintendo-64.md), [REQ-0016](REQ-0016-emulate-the-3ds.md) |
 | Processors, memory and timing | `processors-memory-and-timing` | RQ2-01 | None yet |
 | Picture | `picture` | RQ2-02 | None yet |
 | Sound | `sound` | RQ2-02 | None yet |
