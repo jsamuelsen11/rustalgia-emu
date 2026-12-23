@@ -23,6 +23,7 @@ and `mise run lint:contracts` fails when a file's `subcategory` is not in the in
 or the index does not list the file.
 Each table gives a sub-category's name, the value its files carry in `subcategory`, the roadmap item that writes it,
 and its files.
+A sub-category with more files than one row holds goes on in the next row, which repeats only the value.
 
 #### Emulation
 
@@ -31,7 +32,8 @@ What the emulated machines must do.
 
 | Sub-category | `subcategory` | Item | Files |
 |---|---|---|---|
-| Consoles and models | `consoles-and-models` | RQ1-01 | None yet |
+| Consoles and models | `consoles-and-models` | RQ1-01 | [REQ-0001](REQ-0001-play-a-game-with-no-set-up.md), [REQ-0002](REQ-0002-join-a-console-to-another.md), [REQ-0003](REQ-0003-play-a-game-from-a-disc.md), [REQ-0004](REQ-0004-show-every-screen-of-a-console.md) |
+| | `consoles-and-models` | | [REQ-0005](REQ-0005-emulate-the-game-boy.md), [REQ-0006](REQ-0006-emulate-the-game-boy-color.md) |
 | Processors, memory and timing | `processors-memory-and-timing` | RQ2-01 | None yet |
 | Picture | `picture` | RQ2-02 | None yet |
 | Sound | `sound` | RQ2-02 | None yet |
