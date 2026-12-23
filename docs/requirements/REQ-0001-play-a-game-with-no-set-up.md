@@ -33,8 +33,8 @@ To play a game is to start it, show its picture, play its sound, take its contro
   a game that does not work.
 - A BIOS or firmware file is the hardest thing to ask of a player: finding one takes an expert.
   So no console may need one, though the research would have some consoles require it ([`R2-12`][r212-rec]).
-- Source: no research note; the owner's decision in [issue 276][i276].
-  [`R2-12`][r212-rec] says which consoles can start with no file today.
+- Source: no research note; the owner's decision of 2026-12-22. [`R2-12`][r212-rec] says
+  which consoles can start with no file today.
 
 ## Acceptance criteria
 
@@ -68,6 +68,5 @@ To play a game is to start it, show its picture, play its sound, take its contro
 
 - 2026-12-22: first version.
 
-[i276]: https://github.com/jsamuelsen11/rustalgia-emu/issues/276
 [r212-rec]: ../research/topics/techniques/R2-12-firmware.md#recommendation
 [roadmap]: ../roadmap/requirements.md

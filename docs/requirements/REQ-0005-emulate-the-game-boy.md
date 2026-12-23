@@ -30,7 +30,7 @@ Rustalgia must emulate the Game Boy, as one model, and play a game made for it i
 
 - The owner requires the Game Boy ([`R6-01`][r601-value]).
 - One model is emulated, because what matters is that games play, not which model runs them (the owner's decision).
-- Source: [`R1-10`][r110-rec]; [`R1-10`][r110-tests]; [`R6-01`][r601-value]; the owner's decision in [issue 276][i276].
+- Source: [`R1-10`][r110-rec]; [`R1-10`][r110-tests]; [`R6-01`][r601-value]; the owner's decision of 2026-12-22.
 
 ## Acceptance criteria
 
@@ -64,7 +64,6 @@ Rustalgia must emulate the Game Boy, as one model, and play a game made for it i
 
 - 2026-12-22: first version.
 
-[i276]: https://github.com/jsamuelsen11/rustalgia-emu/issues/276
 [r110-rec]: ../research/topics/systems/nintendo/R1-10-game-boy-family.md#recommendation
 [r110-tests]: ../research/topics/systems/nintendo/R1-10-game-boy-family.md#test-suites-oracles-and-published-results
 [r601-value]: ../research/topics/synthesis/R6-01-system-scope.md#value-the-owners-tiers-and-what-users-run

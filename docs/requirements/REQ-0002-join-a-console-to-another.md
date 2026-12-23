@@ -39,7 +39,7 @@ wherever the original hardware joined the two.
 - One general ability is asked for, not one for each pair (the owner's decision).
   The research finds that what every console shares must allow it ([`R6-01`][r601-nest]).
 - Source: [`R6-01`][r601-nest]; [`R1-10`][r110-sgb]; [`R1-16`][r116-imp]; [`R1-12`][r112-scope];
-  the owner's decision in [issue 276][i276].
+  the owner's decision of 2026-12-22.
 
 ## Acceptance criteria
 
@@ -65,7 +65,7 @@ wherever the original hardware joined the two.
 - A game is otherwise played on its own console.
   A Game Boy game runs as a Game Boy game and a PS1 game as a PS1 game,
   so a later console's mode for older games is not emulated as a mode of its own.
-  The owner confirmed this on 2026-12-22 ([issue 276][i276]).
+  The owner confirmed this on 2026-12-22.
 - The pairs named above are examples; each console's own requirement says what it joins to.
 - A link between two machines that each run their own game, such as a link cable, is a feature, for RQ2-05.
 - That a console held inside another gives the results it gives alone is seed A-13, for RQ2-01.
@@ -74,7 +74,6 @@ wherever the original hardware joined the two.
 
 - 2026-12-22: first version.
 
-[i276]: https://github.com/jsamuelsen11/rustalgia-emu/issues/276
 [r110-sgb]: ../research/topics/systems/nintendo/R1-10-game-boy-family.md#super-game-boy
 [r112-scope]: ../research/topics/systems/nintendo/R1-12-nintendo-ds-family.md#scope
 [r116-imp]: ../research/topics/systems/nintendo/R1-16-nintendo-64-family.md#implications-for-rustalgia
