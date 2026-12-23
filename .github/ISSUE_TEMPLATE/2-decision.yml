@@ -8,9 +8,10 @@ body:
       value: |
         Use this when work cannot go on without a choice that is hard to reverse, changes scope,
         or is the owner's by rule.
-        A choice that is hard to reverse is recorded as an ADR in `docs/adr/`.
         Write it so that it can be answered in one reply.
-        Do not use it to record a choice already made; that goes in the document it changes.
+        Do not use it to record a choice already made. Once the owner has answered:
+        a big choice, one that is hard to reverse or that shapes later work, is recorded as an ADR in `docs/adr/`;
+        a small choice is cited in the document it changes, in words with its day.
   - type: textarea
     id: question
     attributes:

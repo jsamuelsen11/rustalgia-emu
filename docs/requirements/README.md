@@ -207,6 +207,7 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
 - **An owner's decision is cited in words, with its day,** and not as a link to an issue.
   The file says what was decided, and "Notes" says which research note or ADR it departs from, if any.
   The pull request lists the decision under "Decisions for you", and the owner's merge of the approval is its record.
+  A decision that is hard to reverse or that shapes later work also has an ADR, which "Notes" names.
   An issue is for a question that is still open.
 - **A file never rests on an ADR, a guide, or a check** to say what is required.
   It may name one in "Notes" as where the rule is also held.
