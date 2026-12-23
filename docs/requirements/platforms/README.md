@@ -12,12 +12,12 @@ A folder's guide lists its requirements.
 
 | Sub-category | Folder | Item | Guide |
 |---|---|---|---|
-| Supported devices | `supported-devices` | RQ1-02 | None yet |
+| Supported devices | `supported-devices` | RQ1-02 | [Guide](supported-devices/README.md) |
 | Speed floors | `speed-floors` | RQ1-02 | None yet |
 | Memory, size and idle floors | `memory-size-and-idle-floors` | RQ1-02 | None yet |
 | Which consoles a 1 GB television build carries | `television-build-consoles` | RQ1-02 | None yet |
 | What one optional host needs alone | `optional-hosts` | RQ1-02 | None yet |
-| The same on every host | `same-on-every-host` | RQ1-02 | None yet |
+| The same on every host | `same-on-every-host` | RQ1-02 | [Guide](same-on-every-host/README.md) |
 | The app's life cycle | `life-cycle` | RQ2-13 | None yet |
 | Heat and low memory | `heat-and-low-memory` | RQ2-13 | None yet |
 | Showing the picture | `showing-the-picture` | RQ2-17 | None yet |

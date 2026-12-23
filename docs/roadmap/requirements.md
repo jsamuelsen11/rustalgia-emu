@@ -134,6 +134,7 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | A replay on four hosts, and frame hashes in CI | A-01 | First phone build; the workspace's CI |
 | A television emulator at 1 GB, then a device | Q-12, Q-13 | First television build |
 | A Play-certified phone | Q-19 | Before each Android release |
+| A device of each host, where the project lacks one | No seed: REQ-0025 to REQ-0032 | First build for each host |
 
 A check also needs its consoles to exist.
 Q-05 is first checked in wave 2, Q-06 and Q-13 in wave 4, and Q-07 in wave 7, on a desktop too.
@@ -187,9 +188,10 @@ Each is proposed as `provisional` and names what confirms it; a change is then a
 | What a network feature may send, and how a peer is trusted | RQ1-04 | The design of each feature |
 | The detail of each `could` feature | RQ2-21 | The design of each feature |
 | A floor for the energy a phone uses in play | RQ1-02 | The phone runs, with the first phone build |
+| The oldest Linux, macOS, tvOS, and browsers supported | RQ1-02 | The first build for each host |
 | How far rewind reaches, a snapshot's time, fast-forward's speed | RQ2-03 to RQ2-05 | A measurement in wave 1 |
 
-The last two need a figure that no research note gives.
+The last three need a figure that no research note gives.
 The item proposes one, says in the file that it is a first figure, and the measurement replaces it.
 
 ### How a requirement is added or changed
@@ -594,6 +596,11 @@ The pull request that writes the requirement marks the entry.
   Waits for the owner to choose them; every string is translatable from the start (I-09).
 - **W-04** (RQ2-14) What a store asks where no research note covers it, such as Google Play.
   Waits for the owner to choose the store, in the release roadmap.
+- **W-05** (RQ1-02) Hosts that RQ1-02 wrote no requirement for: the Linux systems of small Arm handhelds, Fire TV,
+  the televisions of Samsung and LG, the Xbox, and the Vision Pro.
+  Waits for the owner to take one up; the owner named the hosts to support on 2026-12-23 (REQ-0025 to REQ-0033).
+  R3-12 recommends against an Xbox build,
+  and R3-07 recommends the small Arm handhelds only once the cores that fit them exist.
 
 ## Out of scope
 
