@@ -25,6 +25,7 @@ date: 2026-12-21
   - [Phase 1: what Rustalgia is](#phase-1-what-rustalgia-is)
   - [Phase 2: what it does, and how well](#phase-2-what-it-does-and-how-well)
   - [Phase 3: the review](#phase-3-the-review)
+  - [Phase 4: how it is all tested](#phase-4-how-it-is-all-tested)
   - [Requirements that wait for a decision](#requirements-that-wait-for-a-decision)
 - [Out of scope](#out-of-scope)
 - [Risks and open questions](#risks-and-open-questions)
@@ -204,9 +205,11 @@ and the [folder guide][guide-change] says how a requirement is added, changed, c
 A sub-category expected to pass about twelve files has an item of its own, so that no review grows too large.
 The rest of a category is split so that an item stays near twenty-five files.
 RQ2-21 is a third: one group of files for each feature.
-The estimates of RQ2-10, RQ2-18, and RQ2-19 are the least certain, and each is split again once its size is known.
+The estimates of RQ2-10, RQ2-18, and RQ2-19 are the least certain of those the check produced,
+and each is split again once its size is known.
 RQ1-01 and RQ2-20 are the exceptions: their files are alike in form, one console after another,
 and each may take a pull request for each wave.
+The estimates of RQ4-01 and RQ4-02 are guesses: no check of the research stands behind them.
 "Seeds" counts the seeds of R6-04 that fall in the item, and "Files" is an estimate of what the item produces.
 
 | Item | Category | The item | Seeds | Files |
@@ -237,7 +240,9 @@ and each may take a pull request for each wave.
 | RQ2-19 | Project and engineering | Running the project | 0 | 30 |
 | RQ2-20 | Emulation | Each console's own needs | 0 | 70 |
 | RQ2-21 | Features | The later features in detail | 0 | 30 |
-| All | | | 106 | 595 |
+| RQ4-01 | Testing | Kinds of test | 0 | 10 |
+| RQ4-02 | Testing | Tests for every console, and for some | 0 | 12 |
+| All | | | 106 | 617 |
 
 The sub-categories of each item, the seeds in each, and what the seeds leave out:
 
@@ -247,6 +252,7 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   No seed says which consoles Rustalgia emulates.
   Each requirement says that Rustalgia emulates a console, and what counts as running it.
   It does not say when the console is built ([folder guide][guide-home]).
+  Each also says that the console meets the test requirements that apply to it; RQ4-02 writes those.
   The item writes one requirement for each console [R6-01][r601] proposes for its seven waves,
   and one for each thing a later console asks of the shared code, such as playing from a disc or a second screen.
   How the encryption of the 3DS and of the PSP is handled is decided in [ADR 0019][adr19], from RQ0-02.
@@ -409,6 +415,16 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   What each `could` feature must do once it is built: online play, the link cable, the debugger, scripts, achievements,
   run-ahead, input recording, upscaling, texture packs, and sync.
   RQ2-05 writes one requirement for each feature; this item writes the rest, all proposed as `provisional`.
+- **RQ4-01, kinds of test.** No seed.
+  Which kinds of test Rustalgia has, and what each must cover: unit tests; component tests,
+  such as the interface against a stand-in for the code behind it, and that code against a stand-in for the interface;
+  tests against a live dependency; and performance tests.
+  The item also settles whether contract tests apply, since they check an interface to something outside Rustalgia.
+  The owner raised this need on 2026-12-22; no research note was read for it.
+- **RQ4-02, tests for every console, and for some.** No seed.
+  The base set of tests that every console must pass, and the tests that only some consoles, or one, must pass.
+  The console files of RQ1-01 say, of tests, only that a console meets the test requirements that apply to it;
+  this item writes those requirements.
 
 Where two items touch the same subject, this is which holds what:
 
@@ -425,6 +441,10 @@ Where two items touch the same subject, this is which holds what:
 - **Crashes:** RQ1-04 holds what crash data may contain and where it goes; RQ2-07 what a player can hand over.
 - **Losing progress:** RQ2-07 holds the promise; RQ1-05, RQ2-03, and RQ2-13 each hold the cases in their own area.
 - **Checks on hardware:** RQ2-08 holds the hardware a speed measurement runs on, and RQ2-15 which devices are covered.
+- **Tests:** RQ2-08 holds the accuracy gate, the determinism checks, and the performance measurement;
+  RQ2-15 holds when tests run, on which devices, and with what content; RQ4-01 holds the kinds of test,
+  and RQ4-02 which tests a console must pass.
+  RQ4-01 says that performance tests exist and what they cover; RQ2-08 says what a measurement must do.
 - **Which consoles a build carries:** RQ1-02 holds the television build, and RQ2-14 the iPhone store build.
 
 ### Phase 0: ground rules
@@ -539,7 +559,19 @@ Done when the item is done.
 - [ ] **RQ3-01** A review of the whole set: every seed has a file or a recorded reason, no two requirements conflict,
       every `low` requirement names the `high` one it serves, every requirement passes the test for one,
       and the list of requirements that wait for a decision is complete.
+      Depends on every item of phases 1, 2, and 4.
+
+### Phase 4: how it is all tested
+
+Done when every item that has not been dropped is done.
+The owner added this phase on 2026-12-22.
+It is written after phases 1 and 2, because a test checks a requirement that must exist first, and before the review:
+ids are never renumbered, so the review keeps its place as phase 3 and waits for this phase.
+
+- [ ] **RQ4-01** Testing: requirements for the kinds of test, and what each must cover.
       Depends on every item of phases 1 and 2.
+- [ ] **RQ4-02** Testing: requirements for the tests every console must pass, and the tests only some must pass.
+      Depends on RQ4-01.
 
 ### Requirements that wait for a decision
 
@@ -577,7 +609,8 @@ The pull request that writes the requirement marks the entry.
 ## Risks and open questions
 
 - **About five files in six have no seed behind them.**
-  By estimate, about 489 of 595 come from the check of the research notes, not from R6-04.
+  By estimate, about 489 of 617 come from the check of the research notes, and 22 from the owner's addition of phase 4,
+  not from R6-04.
   Each such file names the research note it rests on, or says that none does and puts the need to the owner.
   The check of the research was coarse.
   Its readers skimmed some notes, their lists were not compared with the notes line by line,
