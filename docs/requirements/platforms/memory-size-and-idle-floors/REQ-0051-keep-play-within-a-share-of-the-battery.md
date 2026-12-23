@@ -5,7 +5,7 @@ category: platforms
 subcategory: memory-size-and-idle-floors
 level: high
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

@@ -6,7 +6,7 @@ subcategory: memory-size-and-idle-floors
 seeds: [Q-15]
 level: high
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

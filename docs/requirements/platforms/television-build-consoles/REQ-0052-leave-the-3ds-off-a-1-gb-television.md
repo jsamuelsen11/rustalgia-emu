@@ -6,7 +6,7 @@ subcategory: television-build-consoles
 seeds: [Q-13]
 level: low
 priority: must
-status: draft
+status: provisional
 date: 2026-12-23
 ---
 

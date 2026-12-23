@@ -5,7 +5,7 @@ category: platforms
 subcategory: same-on-every-host
 level: low
 priority: must
-status: draft
+status: approved
 date: 2026-12-23
 ---
 
