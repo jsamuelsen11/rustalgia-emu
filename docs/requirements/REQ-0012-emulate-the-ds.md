@@ -5,7 +5,7 @@ category: emulation
 subcategory: consoles-and-models
 level: high
 priority: must
-status: draft
+status: approved
 date: 2026-12-22
 ---
 
