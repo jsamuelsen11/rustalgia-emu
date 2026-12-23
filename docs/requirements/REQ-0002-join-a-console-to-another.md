@@ -65,7 +65,7 @@ wherever the original hardware joined the two.
 - A game is otherwise played on its own console.
   A Game Boy game runs as a Game Boy game and a PS1 game as a PS1 game,
   so a later console's mode for older games is not emulated as a mode of its own.
-  The owner was told this on 2026-12-22, with the decision above, and did not object.
+  The owner confirmed this on 2026-12-22 ([issue 276][i276]).
 - The pairs named above are examples; each console's own requirement says what it joins to.
 - A link between two machines that each run their own game, such as a link cable, is a feature, for RQ2-05.
 - That a console held inside another gives the results it gives alone is seed A-13, for RQ2-01.
