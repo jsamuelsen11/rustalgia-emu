@@ -40,6 +40,8 @@ Read `README.md` and `docs/README.md` before writing anything.
 - Do not start a task issue that lacks the `agent-ready` label.
 - When a choice belongs to the owner, open a decision issue or ask.
   Carry on with work that does not depend on the answer.
+- Open an issue only for a question that is still open.
+  A decision the owner has made is recorded in the document it changes and in its pull request.
 - An issue you open follows the headings of the matching form in `.github/ISSUE_TEMPLATE/`.
 - Never approve or merge a pull request.
 

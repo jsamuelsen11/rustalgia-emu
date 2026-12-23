@@ -199,11 +199,15 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
 - **A seed can lead to several files,** where it holds more than one need, and each lists it.
   Seeds merged into one file are all listed in it.
   A seed that is turned down is in no file; the pull request of its item records why.
-- **A source is** a research note, a roadmap item, another requirement, or an issue that records an owner's decision.
+- **A source is** a research note, a roadmap item, another requirement, or the owner's decision.
   A seed's file cites the notes behind the seed, as R6-04 gives them, not R6-04 alone.
 - **A file that no research note supports says so** in the same line, beside any other source: "Source:
-  no research note; the project's judgement", or "…; the owner's decision in" an issue.
+  no research note; the project's judgement", or "…; the owner's decision of" a day.
   Its pull request puts each such file to the owner by name.
+- **An owner's decision is cited in words, with its day,** and not as a link to an issue.
+  The file says what was decided, and "Notes" says which research note or ADR it departs from, if any.
+  The pull request lists the decision under "Decisions for you", and the owner's merge of the approval is its record.
+  An issue is for a question that is still open.
 - **A file never rests on an ADR, a guide, or a check** to say what is required.
   It may name one in "Notes" as where the rule is also held.
   Other documents cite requirements, not the reverse, unless a special need comes up.

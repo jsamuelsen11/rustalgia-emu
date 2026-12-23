@@ -93,7 +93,7 @@ A second is allowed only to define a term.
 
 - Who needs this, and what goes wrong without it.
 - A last line that starts `Source:` and links what it rests on: research notes, roadmap items, other requirements,
-  or an issue that records an owner's decision.
+  or the owner's decision, in words with its day, such as "the owner's decision of 2026-12-22".
   If no research note supports it, say so in the same line: "no research note; the project's judgement".
   Never an ADR, a guide, or a check: a requirement does not rest on them.
 

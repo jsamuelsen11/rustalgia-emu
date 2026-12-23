@@ -10,6 +10,7 @@ body:
         or is the owner's by rule.
         A choice that is hard to reverse is recorded as an ADR in `docs/adr/`.
         Write it so that it can be answered in one reply.
+        Do not use it to record a choice already made; that goes in the document it changes.
   - type: textarea
     id: question
     attributes:
