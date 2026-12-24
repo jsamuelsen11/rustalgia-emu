@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+#MISE description="Build the site and serve it at http://localhost:4321/rustalgia-emu/ (flags such as --open pass on)"
+#MISE depends=["site:build"]
+set -eu
+
+cd site
+exec pnpm exec astro preview "$@"
