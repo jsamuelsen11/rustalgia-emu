@@ -1,0 +1,51 @@
+---
+// GitHub Pages serves this page for every wrong address, at any depth, so each address on it starts with the prefix.
+import TopBar from '../components/TopBar.astro';
+import Base from '../layouts/Base.astro';
+import { getDocRefs } from '../lib/doc-refs';
+import { pageUrl } from '../lib/urls';
+---
+
+<Base title="Page not found | Rustalgia">
+  <TopBar routes={await getDocRefs()} />
+  <main id="content">
+    <h1>Page not found</h1>
+    <p>There is no page at this address. It may have moved.</p>
+    <ul>
+      <li>
+        <a href={pageUrl('')}>Go to the home page</a>
+      </li>
+      <li>
+        <a href={pageUrl('guide/')}>Read the guide to the documents</a>
+      </li>
+    </ul>
+    <!-- Without scripts there is no search to open, so the search's script shows the button. -->
+    <button type="button" data-search-open hidden aria-haspopup="dialog">
+      Search the documents
+    </button>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+  }
+
+  h1 {
+    color: var(--color-accent);
+    line-height: 1.25;
+  }
+
+  button {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-action);
+    border-radius: 0.4rem;
+    background: var(--color-action);
+    color: var(--color-page);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

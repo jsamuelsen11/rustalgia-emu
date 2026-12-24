@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+#MISE description="Lint the wording of the built site's own pages (optional argument: the built folder)"
+#MISE depends=["site:build"]
+set -eu
+
+# Vale cannot read .astro files (see lint:vale), so the wording written in the site's code is read here, as built.
+# The other pages are documents, which lint:vale reads in their sources. A missing page fails the task.
+dist=${1:-site/dist}
+for page in index.html 404.html; do
+  test -f "$dist/$page" || {
+    echo "$dist/$page is missing" >&2
+    exit 1
+  }
+done
+vale --config .config/vale.ini -- "$dist/index.html" "$dist/404.html"

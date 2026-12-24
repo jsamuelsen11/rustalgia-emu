@@ -1,15 +1,81 @@
 ---
+import Consoles from '../components/landing/Consoles.astro';
+import Counts from '../components/landing/Counts.astro';
+import Hero from '../components/landing/Hero.astro';
+import Path from '../components/landing/Path.astro';
+import Progress from '../components/landing/Progress.astro';
+import Recent from '../components/landing/Recent.astro';
+import SiteFooter from '../components/landing/SiteFooter.astro';
 import TopBar from '../components/TopBar.astro';
 import Base from '../layouts/Base.astro';
-import { getDocRefs } from '../lib/doc-refs';
+import { checkConsoles } from '../lib/consoles';
+import { getDocRecords } from '../lib/doc-refs';
 
-const routes = await getDocRefs();
+const records = await getDocRecords();
+checkConsoles(records);
 ---
 
 <Base title="Rustalgia">
-  <TopBar routes={routes} />
-  <main id="content" class="page">
-    <h1>Rustalgia</h1>
-    <p>The documentation site is under construction.</p>
+  <TopBar routes={records} />
+  <main id="content" class="landing">
+    <Hero />
+    <Path />
+    <Counts records={records} />
+    <Progress records={records} />
+    <Recent records={records} />
+    <Consoles records={records} />
   </main>
+  <SiteFooter records={records} />
 </Base>
+
+<style>
+  .landing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
+  }
+</style>
+
+<!-- These reach into the parts, which the scoping attribute does not. -->
+<style is:global>
+  .landing :is(h2, h3) {
+    color: var(--color-accent);
+    line-height: 1.25;
+  }
+
+  .landing section {
+    scroll-margin-top: calc(var(--stuck) + 1rem);
+  }
+
+  .landing section > h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  /* A grid of boxes, each at least `--tile-width` wide. */
+  .landing .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-width), 100%), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .landing .tile {
+    position: relative;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-panel);
+  }
+
+  /* The whole box is the link's target. */
+  .landing .tile a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+</style>

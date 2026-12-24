@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
 import mermaid from 'astro-mermaid';
@@ -19,6 +20,12 @@ export default defineConfig({
   site: 'https://jsamuelsen11.github.io',
   base: BASE,
   trailingSlash: 'always',
+  // `astro dev` serves files of site/ only, unless told otherwise; the landing page's banner is in docs/assets/.
+  vite: {
+    server: {
+      fs: { allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('assets/', DOCS_URL))] },
+    },
+  },
   // MDX extends the markdown configuration by default, so `docLinks` and `termMarks` run on the documents.
   // Pagefind indexes dist/ after the build; only elements inside `data-pagefind-body` are indexed.
   // Mermaid redraws every diagram when `data-theme` changes on <html>, which the theme toggle sets.

@@ -7,11 +7,14 @@ import { hastToHtml, mdxToHast, type HastNode } from 'satteri';
 import { describe, expect, it } from 'vitest';
 import { citedBy, linkedRoutes } from '../src/lib/backlinks';
 import { docIdOf } from '../src/lib/doc-ids';
+import { CONSOLES, NOT_CONSOLES } from '../src/lib/consoles';
 import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
 import { EVERYDAY_WORDS, GLOSSARY_ROUTE } from '../src/lib/glossary';
+import { countsByKind, recentDocs, statusMeanings } from '../src/lib/landing';
 import { routeFor } from '../src/lib/routes';
+import { STATUSES } from '../src/lib/status';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const DOCS = fileURLToPath(DOCS_URL);
@@ -252,17 +255,28 @@ describe('a page without an index table', () => {
   });
 });
 
+/** A one-word field of a document's frontmatter, with or without quotes and a comment, as YAML allows. */
+function field(frontmatter: string, name: string): string | undefined {
+  return new RegExp(`^${name}:\\s*["']?([\\w-]+)["']?\\s*(?:#.*)?$`, 'm').exec(frontmatter)?.[1];
+}
+
 /** Every document, with its text read from its file, as the site's code reads it. */
 async function records(): Promise<DocRecord[]> {
   return (await listDocuments()).map((docPath): DocRecord => {
     const id = docIdOf(docPath);
+    const text = readFileSync(`${DOCS}${docPath}`, 'utf8');
+    const [frontmatter = ''] = /^---\n[\s\S]*?\n---\n/.exec(text) ?? [];
+    const status = STATUSES.find((word) => word === field(frontmatter, 'status'));
+    const date = field(frontmatter, 'date');
     return {
       ...(id === undefined ? {} : { id }),
+      ...(status === undefined ? {} : { status }),
+      ...(date === undefined ? {} : { date }),
       route: routeFor(docPath),
       title: docPath,
       docPath,
       kind: kindOf(docPath),
-      source: readFileSync(`${DOCS}${docPath}`, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, ''),
+      source: text.slice(frontmatter.length),
     };
   });
 }
@@ -320,6 +334,201 @@ describe('the "Cited by" section', async () => {
     const uncited = all.find((record) => !map.has(record.route));
     expect(uncited).toBeDefined();
     expect(page(uncited?.route ?? '')('.cited-by')).toHaveLength(0);
+  });
+});
+
+describe('the landing page', async () => {
+  const $ = page('');
+  const all = await records();
+  const texts = (selector: string): string[] =>
+    $(selector)
+      .map((_, element) => $(element).text().replace(/\s+/g, ' ').trim())
+      .get();
+  const text = (selector: string): string => texts(selector).join(' ');
+  const hrefs = (selector: string): (string | undefined)[] =>
+    $(selector)
+      .map((_, link) => $(link).attr('href'))
+      .get();
+
+  it('has its seven parts in order', () => {
+    const parts = $('main > *, main ~ *').not('script');
+    expect(parts.map((_, part) => $(part).attr('data-part') ?? part.tagName).get()).toEqual([
+      'hero',
+      'path',
+      'counts',
+      'progress',
+      'recent',
+      'consoles',
+      'footer',
+    ]);
+    expect(
+      $('main h2, footer h2')
+        .not('[data-part="path"] h2')
+        .map((_, heading) => $(heading).text())
+        .get(),
+    ).toEqual(['The documents', 'Progress', 'Recently changed', 'Consoles in scope', 'What the status words mean']);
+  });
+
+  it('opens with the banner, named as in the README, in four widths, and two buttons', () => {
+    const readme = readFileSync(`${DOCS}../README.md`, 'utf8');
+    const banner = $('[data-part="hero"] img');
+    expect(banner.attr('alt')).toBe(/!\[(.+)\]\(docs\/assets\/banner\.webp\)/.exec(readme)?.[1]);
+    const files = (banner.attr('srcset') ?? '').split(', ').map((entry) => entry.split(' '));
+    expect(files.map(([, width]) => width)).toEqual(['480w', '800w', '1200w', '1600w']);
+    for (const [file = ''] of files) {
+      expect(existsSync(join(DIST, file.replace(`${BASE}/`, ''))), file).toBe(true);
+    }
+    expect(hrefs('[data-part="hero"] a')).toEqual([`${BASE}/guide/`, '#consoles']);
+    expect($('main #consoles')).toHaveLength(1);
+  });
+
+  it('says what the project is, that it is being planned, and what the buttons do', () => {
+    expect(texts('[data-part="hero"] :is(h1, p:not(.buttons), .buttons a)')).toEqual([
+      'Rustalgia',
+      'Planning phase',
+      'An open-source, multi-console emulator, written in Rust, that brings generations of gaming back to life.',
+      'There is no emulator yet. This site holds the documents that plan it.',
+      'Start here',
+      'See the consoles',
+    ]);
+  });
+
+  it("has the five cards of the learner's path, each of which links to its section", () => {
+    const cards = $('[data-part="path"] li')
+      .map((_, card) => [[$(card).find('h2').text().trim(), $(card).find('p').text(), $(card).find('a').attr('href')]])
+      .get();
+    expect(cards).toEqual([
+      ['What it is', 'The project in plain words, and how its documents are laid out.', `${BASE}/guide/`],
+      ['What it must do', 'The requirements, one to a page, by category.', `${BASE}/requirements/`],
+      [
+        'How it is built',
+        'The modules, how they fit together, and the decisions behind them.',
+        `${BASE}/architecture/`,
+      ],
+      ['Why', 'What we learned about consoles, emulators, techniques, and platforms.', `${BASE}/research/`],
+      ['How the work is run', 'The roadmaps, designs, and plans.', `${BASE}/roadmap/`],
+    ]);
+  });
+
+  it('counts the files of each kind, and leaves out no kind that has one', () => {
+    const files = Map.groupBy(
+      all.filter(({ kind }) => kind !== 'guide'),
+      ({ docPath }) => docPath.split('/')[0] ?? '',
+    );
+    const shown = $('[data-part="counts"] li')
+      .map((_, item) => {
+        const folder = ($(item).find('a').attr('href') ?? '').replace(`${BASE}/`, '').split('/')[0] ?? '';
+        return { folder, count: Number($(item).find('.count').text()) };
+      })
+      .get();
+    const expected = [...files].map(([folder, { length }]) => ({ folder, count: length }));
+    const byFolder = (a: { folder: string }, b: { folder: string }): number => a.folder.localeCompare(b.folder);
+    expect(shown.toSorted(byFolder)).toEqual(expected.toSorted(byFolder));
+    expect(hrefs('[data-part="counts"] a')).toEqual(countsByKind(all).map(({ href }) => `${BASE}/${href}`));
+  });
+
+  it("shows each roadmap's progress as the checkboxes of its page, less the items struck through", () => {
+    const roadmaps = all.filter(({ kind }) => kind === 'roadmap');
+    const expected = roadmaps.flatMap(({ route, status }) => {
+      const $roadmap = page(route);
+      const items = $roadmap('.prose li:has(> input[type="checkbox"], > p > input[type="checkbox"])').filter(
+        (_, item) => !/^\s*<del>/.test(($roadmap(item).html() ?? '').replace(/^\s*(<p>)?\s*<input[^>]*>/, '')),
+      );
+      const done = items.filter(':has(> input[checked], > p > input[checked])').length;
+      return items.length === 0 ? [] : [{ href: `${BASE}/${route}`, status, done, total: items.length }];
+    });
+    const shown = $('[data-part="progress"] li')
+      .map((_, item) => {
+        const bar = $(item).find('progress');
+        const [, done, total] = /(\d+) of (\d+) items done/.exec($(item).text()) ?? [];
+        expect([bar.attr('value'), bar.attr('max')]).toEqual([done, total]);
+        expect(bar.attr('aria-label')).toBe($(item).find('a').text());
+        return {
+          href: $(item).find('a').attr('href'),
+          status: $(item).find('.badge').text(),
+          done: Number(done),
+          total: Number(total),
+        };
+      })
+      .get();
+    expect(shown.length).toBeGreaterThan(0);
+    expect(shown).toEqual(expected);
+  });
+
+  it('lists the eight documents changed last, each with the status and date of its file', () => {
+    const shown = $('[data-part="recent"] li')
+      .map((_, item) => ({
+        href: $(item).find('a').attr('href'),
+        status: $(item).find('.badge').text(),
+        date: $(item).find('time').attr('datetime'),
+      }))
+      .get();
+    expect(shown).toHaveLength(8);
+    expect(shown).toEqual(
+      recentDocs(all, 8).map(({ route, status, date }) => ({ href: `${BASE}/${route}`, status, date })),
+    );
+  });
+
+  it('has a tile for each console, under its maker, that links to the requirement with its name', () => {
+    const expected = all.filter(
+      ({ docPath, id = '', kind, status = '' }) =>
+        docPath.includes('/consoles-and-models/') &&
+        kind === 'requirement' &&
+        !NOT_CONSOLES.includes(id) &&
+        !['rejected', 'retired'].includes(status),
+    );
+    expect(hrefs('#consoles li a').toSorted()).toEqual(expected.map(({ route }) => `${BASE}/${route}`).toSorted());
+    const names = CONSOLES.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
+    for (const link of $('#consoles li a').get()) {
+      const name = $(link).text().trim();
+      const title = page(($(link).attr('href') ?? '').replace(`${BASE}/`, ''))('title').text();
+      // The longest name that fits, so that a tile for the Game Boy cannot lead to the Game Boy Color.
+      expect(names.find((candidate) => title.includes(candidate))).toBe(name);
+      const maker = $(link).closest('ul').prev('h3').text();
+      expect(maker).toBe(CONSOLES.find((console) => console.name === name)?.maker);
+    }
+  });
+
+  it('ends with the meaning of each status, the licences, and the repository', () => {
+    const guide = all.find(({ route }) => route === 'guide/')?.source ?? '';
+    const meanings = $('footer dt')
+      .map((_, term) => ({ status: $(term).text().trim(), meaning: $(term).next('dd').text() }))
+      .get();
+    expect(meanings).toEqual(statusMeanings(guide));
+    expect(text('footer')).toContain('AI agents write the documents; the owner reviews and approves them.');
+    expect(text('footer')).toContain(
+      'The code is under GPL-3.0-or-later, and the documents are also under CC BY-SA 4.0.',
+    );
+    expect(hrefs('footer a')).toContain('https://github.com/jsamuelsen11/rustalgia-emu');
+  });
+
+  it('is complete without scripts: nothing in it is hidden, and it has no control that needs one', () => {
+    expect($('main, footer').find('[hidden], button, input, select, dialog, template')).toHaveLength(0);
+  });
+});
+
+describe('the page for a wrong address', () => {
+  const $ = load(readFileSync(join(DIST, '404.html'), 'utf8'));
+
+  it('says so, and leads to the landing page and to the guide', () => {
+    expect($('main h1').text()).toBe('Page not found');
+    expect($('main').text().replace(/\s+/g, ' ')).toContain('There is no page at this address. It may have moved.');
+    const links = $('main a').map((_, link) => $(link).attr('href'));
+    expect(links.get()).toEqual([`${BASE}/`, `${BASE}/guide/`]);
+  });
+
+  it('works at any depth: each address on it carries the prefix or names a host', () => {
+    const addresses = $('[href], [src]').map((_, element) => $(element).attr('href') ?? $(element).attr('src'));
+    expect(addresses.length).toBeGreaterThan(10);
+    for (const address of addresses.get()) {
+      expect(address === '#content' || /^(\/rustalgia-emu\/|https:\/\/)/.test(address), address).toBe(true);
+    }
+    expect($('style').text()).not.toMatch(/url\((?!["']?(\/rustalgia-emu\/|data:))/);
+  });
+
+  it('hides its search button until scripts run', () => {
+    expect($('main button')).toHaveLength(1);
+    expect($('main button').is('[data-search-open][hidden]')).toBe(true);
   });
 });
 

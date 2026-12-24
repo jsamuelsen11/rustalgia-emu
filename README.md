@@ -59,7 +59,7 @@ This installs every tool at the version recorded in `.config/mise.lock` and inst
 | `mise run fmt:check` | Fails if a formatter would change a file |
 | `mise run lint` | Runs every linter, including internal link checks |
 | `mise run links` | Checks internal and external links |
-| `mise run site` | Builds the documentation site and checks its types, tests, markup, links, and pages in a browser |
+| `mise run site` | Builds the site and checks its types, tests, markup, links, wording, and pages in a browser |
 | `mise run site:browser` | Tests the built site in a browser; the first run downloads one of about 300 MB |
 | `mise run site:preview` | Builds the site and serves it at `http://localhost:4321/rustalgia-emu/` |
 | `mise run security` | Scans for secrets and audits the CI workflows |

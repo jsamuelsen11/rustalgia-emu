@@ -1,6 +1,7 @@
 ---
 // Search opens from the top bar and with Ctrl K or Command K. Exact identifiers come from `doc-ids.json`,
 // everything else from Pagefind. Hidden until the script runs: without scripts there is nothing to open.
+// Any other button of a page with `data-search-open` and `hidden` opens it too.
 import { BASE } from '../lib/doc-links';
 import { pageUrl } from '../lib/urls';
 ---
@@ -193,7 +194,9 @@ import { pageUrl } from '../lib/urls';
   const MAX_RESULTS = 10;
 
   const dialog = document.querySelector<HTMLDialogElement>('[data-search]');
-  const opener = document.querySelector<HTMLButtonElement>('[data-search-open]');
+  const openers = document.querySelectorAll<HTMLButtonElement>('[data-search-open]');
+  // The top bar's own button comes first on every page.
+  const [opener] = openers;
   const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
   const closer = dialog?.querySelector<HTMLButtonElement>('[data-search-close]');
   const status = dialog?.querySelector<HTMLElement>('[data-search-status]');
@@ -366,8 +369,10 @@ import { pageUrl } from '../lib/urls';
 
     const links = (): HTMLAnchorElement[] => [...list.querySelectorAll('a')];
 
-    opener.hidden = false;
-    opener.addEventListener('click', open);
+    for (const button of openers) {
+      button.hidden = false;
+      button.addEventListener('click', open);
+    }
     closer.addEventListener('click', () => {
       dialog.close();
     });
@@ -377,7 +382,8 @@ import { pageUrl } from '../lib/urls';
         dialog.close();
       }
     });
-    // Opened by the shortcut with nothing focused, the browser has nowhere to return focus to; the button is the place.
+    // Opened by the shortcut with nothing focused, the browser has nowhere to return focus to; the top bar's button
+    // is the place.
     dialog.addEventListener('close', () => {
       if (document.activeElement === document.body) {
         opener.focus();

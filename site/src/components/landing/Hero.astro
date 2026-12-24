@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import banner from '../../../../docs/assets/banner.webp';
+import { pageUrl } from '../../lib/urls';
+
+// On a phone the picture is drawn 3.8 times as wide as its frame, which shows only the crab; see the style below.
+const SIZES = '(width < 40rem) 380vw, (width < 72rem) 100vw, 72rem';
+---
+
+<section class="hero" data-part="hero">
+  <div class="banner">
+    <Image
+      src={banner}
+      alt="Rustalgia: a multi-console emulator written in Rust"
+      widths={[480, 800, 1200, 1600]}
+      sizes={SIZES}
+      priority
+    />
+  </div>
+  <div class="title">
+    <h1>Rustalgia</h1>
+    <p class="tag">Planning phase</p>
+  </div>
+  <p class="lead">
+    An open-source, multi-console emulator, written in Rust, that brings generations of gaming back to life.
+  </p>
+  <p>There is no emulator yet. This site holds the documents that plan it.</p>
+  <p class="buttons">
+    <a class="main-button" href={pageUrl('guide/')}>
+      Start here
+    </a>
+    <a href="#consoles">See the consoles</a>
+  </p>
+</section>
+
+<style>
+  .banner {
+    overflow: hidden;
+    border-radius: 0.4rem;
+  }
+
+  .banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /*
+   * The whole banner would be too small to make out on a phone, so its frame shows only the crab: the part of the
+   * 1600 by 533 picture that is 420 wide and 270 high, 450 from its left and 180 from its top.
+   */
+  @media (width < 40rem) {
+    .banner {
+      aspect-ratio: 420 / 270;
+    }
+
+    .banner img {
+      width: calc(100% * 1600 / 420);
+      max-width: none;
+      margin: calc(-100% * 180 / 420) 0 0 calc(-100% * 450 / 420);
+    }
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .tag {
+    margin: 0;
+    padding: 0.1rem 0.75rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .lead {
+    max-width: 45rem;
+    font-size: 1.25rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .buttons a {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-action);
+    border-radius: 0.4rem;
+    color: var(--color-action);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .buttons .main-button {
+    background: var(--color-action);
+    color: var(--color-page);
+  }
+</style>
