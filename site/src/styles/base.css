@@ -27,6 +27,47 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Text only a screen reader needs. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The first thing a keyboard reaches; it shows only while focused. */
+.skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--color-panel);
+  color: var(--color-accent);
+  transform: translateY(-100%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/*
+ * The space the sticky top bar takes at the top of the screen. The bar's script publishes its height, which changes
+ * when it wraps; without scripts the bar does not stick, so nothing needs to clear it. A narrow screen does not
+ * stick it either.
+ */
+:root {
+  --stuck: var(--topbar-height, 0px);
+}
+
+@media (width <= 60rem) {
+  :root {
+    --stuck: 0px;
+  }
+}
+
 /* The page: sidebar, document, outline. */
 .page {
   display: grid;
@@ -40,9 +81,9 @@ summary:focus-visible {
 .side,
 .toc {
   position: sticky;
-  top: 4rem;
+  top: calc(var(--stuck) + 1rem);
   align-self: start;
-  max-height: calc(100vh - 5rem);
+  max-height: calc(100vh - var(--stuck) - 2rem);
   overflow-y: auto;
 }
 
@@ -105,13 +146,13 @@ summary:focus-visible {
 .prose h3 {
   color: var(--color-accent);
   line-height: 1.25;
-  scroll-margin-top: 4rem;
+  scroll-margin-top: calc(var(--stuck) + 1rem);
 }
 
 .prose h4,
 .prose h5,
 .prose h6 {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: calc(var(--stuck) + 1rem);
 }
 
 .prose pre {

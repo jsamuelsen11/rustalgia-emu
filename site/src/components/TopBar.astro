@@ -62,8 +62,6 @@ const entries = SECTIONS.map((section) => ({
 
 <style>
   .topbar {
-    position: sticky;
-    top: 0;
     z-index: 10;
     display: flex;
     flex-wrap: wrap;
@@ -160,49 +158,123 @@ const entries = SECTIONS.map((section) => ({
       position: static;
       flex-basis: 100%;
     }
+  }
 
-    .topbar {
+  /* With scripts, the button's aria-expanded is the only thing that opens a menu. */
+  .more[aria-expanded='true'] + .menu {
+    display: block;
+  }
+</style>
+
+<!-- These depend on the page's root element, which the scoping attribute does not reach. -->
+<style is:global>
+  /* The bar sticks only when its script runs to publish its height, which the page's sticky panels clear. */
+  html[data-js] .topbar {
+    position: sticky;
+    top: 0;
+  }
+
+  @media (width <= 60rem) {
+    html[data-js] .topbar {
       position: static;
     }
   }
 
-  /* Open on keyboard focus anywhere inside, when the button was clicked, and on pointer hover. */
-  .entry:focus-within > .menu,
-  .more[aria-expanded='true'] + .menu {
+  /* Without scripts nothing can set aria-expanded, so focus inside an entry, or the pointer over it, opens its menu. */
+  html:not([data-js]) .topbar .entry:focus-within > .menu {
     display: block;
   }
 
   @media (hover: hover) {
-    .entry:hover > .menu {
+    html:not([data-js]) .topbar .entry:hover > .menu {
       display: block;
     }
   }
 </style>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-more]');
-  const closeAll = (except?: HTMLButtonElement) => {
-    for (const button of buttons) {
-      if (button !== except) {
-        button.setAttribute('aria-expanded', 'false');
+  const entries = document.querySelectorAll<HTMLElement>('[data-entry]');
+  const caretOf = (entry: Element): HTMLButtonElement | null => entry.querySelector<HTMLButtonElement>('[data-more]');
+  const isOpen = (button: HTMLButtonElement): boolean => button.getAttribute('aria-expanded') === 'true';
+  /** The buttons whose menu was opened on purpose, by a click or a key, so the pointer leaving does not close it. */
+  const pinned = new WeakSet<HTMLButtonElement>();
+  const setOpen = (button: HTMLButtonElement, open: boolean): void => {
+    button.setAttribute('aria-expanded', String(open));
+    if (!open) {
+      pinned.delete(button);
+    }
+  };
+  const closeAll = (except?: Element): void => {
+    for (const entry of entries) {
+      const button = caretOf(entry);
+      if (button && entry !== except) {
+        setOpen(button, false);
       }
     }
   };
-  for (const button of buttons) {
+
+  for (const entry of entries) {
+    const button = caretOf(entry);
+    if (!button) {
+      continue;
+    }
     button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      closeAll(button);
-      button.setAttribute('aria-expanded', String(open));
+      closeAll(entry);
+      // A menu the pointer opened by hovering is kept by a click; it is closed by the next one.
+      if (isOpen(button) && pinned.has(button)) {
+        setOpen(button, false);
+      } else {
+        setOpen(button, true);
+        pinned.add(button);
+      }
+    });
+    // The pointer opens and closes the menu through the same attribute, so what shows is what is announced.
+    entry.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') {
+        closeAll(entry);
+        setOpen(button, true);
+      }
+    });
+    entry.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !pinned.has(button)) {
+        setOpen(button, false);
+      }
+    });
+    // Focus moving out of the entry, by Tab or by a click elsewhere, closes it.
+    entry.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node) || !entry.contains(event.relatedTarget)) {
+        setOpen(button, false);
+      }
     });
   }
+
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Node) || !event.target.parentElement?.closest('[data-entry]')) {
       closeAll();
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeAll();
+    if (event.key !== 'Escape') {
+      return;
+    }
+    for (const entry of entries) {
+      const button = caretOf(entry);
+      if (button && isOpen(button)) {
+        setOpen(button, false);
+        if (entry.contains(document.activeElement)) {
+          button.focus();
+        }
+      }
     }
   });
+
+  // The sticky bar wraps to more rows on a narrower screen; the page's sticky panels and headings clear its height.
+  const bar = document.querySelector<HTMLElement>('.topbar');
+  if (bar) {
+    const publish = (): void => {
+      document.documentElement.style.setProperty('--topbar-height', `${bar.offsetHeight}px`);
+    };
+    new ResizeObserver(publish).observe(bar);
+    publish();
+  }
 </script>
