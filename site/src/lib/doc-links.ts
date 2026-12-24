@@ -52,9 +52,10 @@ export const docLinks = defineMdastPlugin({
   },
 });
 
-function docPathOf(fileURL: URL | undefined): string {
+/** The path, relative to `docs/`, of the document being compiled. */
+export function docPathOf(fileURL: URL | undefined): string {
   if (fileURL === undefined) {
-    throw new Error('doc-links: the document has no file address');
+    throw new Error('The document being compiled has no file address');
   }
   return posix.relative(DOCS_ROOT, fileURLToPath(fileURL));
 }

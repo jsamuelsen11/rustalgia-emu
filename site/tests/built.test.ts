@@ -10,6 +10,7 @@ import { docIdOf } from '../src/lib/doc-ids';
 import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
+import { EVERYDAY_WORDS, GLOSSARY_ROUTE } from '../src/lib/glossary';
 import { routeFor } from '../src/lib/routes';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -336,6 +337,64 @@ describe('doc-ids.json', () => {
 
   it('keeps the requirement of the same number under its own key', () => {
     expect(index['req-0009']?.[0]?.route).toMatch(/\/req-0009-/);
+  });
+});
+
+describe('the glossary', async () => {
+  const terms = JSON.parse(readFileSync(join(DIST, 'glossary.json'), 'utf8')) as Record<
+    string,
+    { name: string; definition: string }
+  >;
+  const routes = (await listDocuments()).map(routeFor);
+  const plain = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+  it('has in glossary.json each entry of its page, under the id of its heading, with the text that follows it', () => {
+    const $ = page(GLOSSARY_ROUTE);
+    const entries = $('.prose h3').get();
+    expect(entries.length).toBeGreaterThan(0);
+    expect(Object.keys(terms)).toEqual(entries.map((heading) => $(heading).attr('id')));
+    for (const heading of entries) {
+      const term = terms[$(heading).attr('id') ?? ''];
+      expect(term?.name).toBe($(heading).text());
+      expect(plain($(heading).next().text())).not.toBe('');
+      expect(term?.definition.startsWith(plain($(heading).next().text())), term?.name).toBe(true);
+    }
+  });
+
+  /** Each page's links that the site made, by the slug they point at. */
+  const marks = routes.map((route) => {
+    const html = readFileSync(join(DIST, route, 'index.html'), 'utf8');
+    const $ = load(html);
+    const slugs = $('a.term')
+      .map((_, link) => ($(link).attr('href') ?? '').replace(`${BASE}/${GLOSSARY_ROUTE}#`, ''))
+      .get();
+    return {
+      route,
+      html,
+      slugs,
+      misplaced: $('a.term').not('.prose a.term').add(':is(h1, h2, h3, h4, h5, h6) a.term'),
+    };
+  });
+
+  it('is linked from a page once for each term, to its entry, and from no heading or link', () => {
+    expect(marks.flatMap(({ slugs }) => slugs).length).toBeGreaterThan(0);
+    for (const { route, html, slugs, misplaced } of marks) {
+      expect(slugs, route).toEqual([...new Set(slugs)]);
+      expect(
+        slugs.filter((slug) => terms[slug] === undefined),
+        route,
+      ).toEqual([]);
+      expect(misplaced, route).toHaveLength(0);
+      // A parser takes a link out of a link, so nesting is looked for in the text: each link closes before the next.
+      expect((html.match(/<a[ >]|<\/a>/g) ?? []).join('').replaceAll(/<a[ >]<\/a>/g, ''), route).toBe('');
+    }
+  });
+
+  it('is not linked for an everyday word, nor from its own page', () => {
+    const everyday = Object.keys(terms).filter((slug) => EVERYDAY_WORDS.includes(terms[slug]?.name ?? ''));
+    expect(everyday).toHaveLength(EVERYDAY_WORDS.length);
+    expect(marks.flatMap(({ slugs }) => slugs).filter((slug) => everyday.includes(slug))).toEqual([]);
+    expect(marks.find(({ route }) => route === GLOSSARY_ROUTE)?.slugs).toEqual([]);
   });
 });
 

@@ -1,0 +1,248 @@
+---
+// The card with a glossary term's definition. One element serves every link in `.prose` to a glossary entry.
+// Until the script has the definitions, and without scripts, those links are plain links and the card stays closed.
+import { GLOSSARY_ROUTE } from '../lib/glossary';
+import { pageUrl } from '../lib/urls';
+---
+
+<div
+  id="term-card"
+  class="term-card"
+  popover="manual"
+  data-term-card
+  data-pagefind-ignore
+  data-glossary={pageUrl(GLOSSARY_ROUTE)}
+  data-terms-url={pageUrl('glossary.json')}
+>
+  <p class="name" data-term-name></p>
+  <p data-term-definition></p>
+  <p data-term-more hidden>
+    <a href={pageUrl(GLOSSARY_ROUTE)}>Open in the glossary</a>
+  </p>
+</div>
+
+<style>
+  /*
+   * On a narrow screen, and in a browser without anchor positioning, the card is fixed to the bottom of the screen,
+   * or to the top when the term is in the lower half. It is never higher than half the screen, so it leaves the
+   * term in view, and beside a term one of the two sides always has room for it.
+   */
+  .term-card {
+    inset: auto 1rem 1rem;
+    width: auto;
+    max-width: 24rem;
+    max-height: calc(50dvh - 2rem);
+    margin: 0;
+    padding: 0.75rem 1rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-panel);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+  }
+
+  .term-card[data-side='top'] {
+    inset: 1rem 1rem auto;
+  }
+
+  .term-card p {
+    margin: 0;
+  }
+
+  .term-card p + p {
+    margin-top: 0.25rem;
+  }
+
+  .term-card .name {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (width > 40rem) {
+    @supports (anchor-name: --term) and (position-area: block-end) {
+      .term-card,
+      .term-card[data-side='top'] {
+        position-anchor: --term;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks:
+          flip-block,
+          flip-inline,
+          flip-block flip-inline;
+        inset: auto;
+        width: max-content;
+        margin-block: 0.25rem;
+      }
+    }
+  }
+</style>
+
+<!-- The term is in the document, where the scoping attribute does not reach. -->
+<style is:global>
+  [data-term-open] {
+    anchor-name: --term;
+  }
+</style>
+
+<script>
+  type Definitions = Record<string, { name: string; definition: string }>;
+  /** What opened the card, which decides what closes it. */
+  type Opener = 'mouse' | 'focus' | 'touch';
+
+  const OPEN_AFTER = 150;
+  const CLOSE_AFTER = 200;
+
+  const card = document.querySelector<HTMLElement>('[data-term-card]');
+  const nameLine = card?.querySelector<HTMLElement>('[data-term-name]');
+  const definitionLine = card?.querySelector<HTMLElement>('[data-term-definition]');
+  const more = card?.querySelector<HTMLElement>('[data-term-more]');
+  const moreLink = more?.querySelector('a');
+
+  if (card && nameLine && definitionLine && more && moreLink) {
+    const glossary = card.dataset['glossary'] ?? '';
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.prose a[href*="#"]')].filter(
+      (link) => link.origin === location.origin && link.pathname === glossary,
+    );
+
+    let current: HTMLAnchorElement | undefined;
+    let openedBy: Opener = 'mouse';
+    let timer: number | undefined;
+
+    const close = (): void => {
+      clearTimeout(timer);
+      if (current) {
+        card.hidePopover();
+        current.removeAttribute('aria-describedby');
+        delete current.dataset['termOpen'];
+        current = undefined;
+      }
+    };
+
+    /** Puts a card that is fixed to the screen in the half where the term is not. */
+    const place = (): void => {
+      if (current) {
+        const box = current.getBoundingClientRect();
+        card.dataset['side'] = (box.top + box.bottom) / 2 > window.innerHeight / 2 ? 'top' : 'bottom';
+      }
+    };
+
+    const open = (link: HTMLAnchorElement, term: Definitions[string], opener: Opener): void => {
+      close();
+      current = link;
+      openedBy = opener;
+      nameLine.textContent = term.name;
+      definitionLine.textContent = term.definition;
+      moreLink.href = link.href;
+      more.hidden = opener !== 'touch';
+      place();
+      link.dataset['termOpen'] = '';
+      link.setAttribute('aria-describedby', card.id);
+      card.showPopover();
+      card.scrollTop = 0;
+    };
+
+    const leave = (): void => {
+      clearTimeout(timer);
+      if (current && openedBy === 'mouse') {
+        timer = window.setTimeout(close, CLOSE_AFTER);
+      }
+    };
+
+    const listen = (link: HTMLAnchorElement, term: Definitions[string]): void => {
+      let pressedBy = '';
+      link.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') {
+          return;
+        }
+        clearTimeout(timer);
+        if (current !== link) {
+          timer = window.setTimeout(() => {
+            open(link, term, 'mouse');
+          }, OPEN_AFTER);
+        }
+      });
+      link.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'touch') {
+          leave();
+        }
+      });
+      const openIfFocused = (): void => {
+        // A press also focuses the link; only the keyboard's focus is visible.
+        if (link.matches(':focus-visible')) {
+          open(link, term, 'focus');
+        }
+      };
+      link.addEventListener('focus', openIfFocused);
+      link.addEventListener('blur', () => {
+        if (current === link && openedBy === 'focus') {
+          close();
+        }
+      });
+      link.addEventListener('pointerdown', (event) => {
+        pressedBy = event.pointerType;
+      });
+      link.addEventListener('click', (event) => {
+        // A click made with Enter has no detail, whatever pressed the link before.
+        if (pressedBy === 'touch' && event.detail > 0 && !(current === link && openedBy === 'touch')) {
+          event.preventDefault();
+          open(link, term, 'touch');
+        } else {
+          close();
+        }
+      });
+      // The focus may have come before the definitions.
+      openIfFocused();
+    };
+
+    const start = async (): Promise<void> => {
+      let definitions: Definitions;
+      try {
+        const response = await fetch(card.dataset['termsUrl'] ?? '');
+        if (!response.ok) {
+          return;
+        }
+        definitions = (await response.json()) as Definitions;
+      } catch {
+        // The terms stay plain links.
+        return;
+      }
+      for (const link of links) {
+        const term = definitions[link.hash.slice(1)];
+        if (term) {
+          listen(link, term);
+        }
+      }
+      card.addEventListener('pointerenter', () => {
+        clearTimeout(timer);
+      });
+      card.addEventListener('pointerleave', leave);
+      moreLink.addEventListener('click', close);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          close();
+        }
+      });
+      window.addEventListener('scroll', place, { passive: true });
+      window.addEventListener('resize', place, { passive: true });
+      // A finger that scrolls ends in `pointercancel`, so this is a tap.
+      // On a screen with a mouse too, a click elsewhere also closes a card that a tap opened.
+      document.addEventListener('pointerup', (event) => {
+        const target = event.target as Node;
+        const closes = event.pointerType === 'touch' || openedBy === 'touch';
+        if (closes && !card.contains(target) && !current?.contains(target)) {
+          close();
+        }
+      });
+    };
+
+    if (links.length > 0) {
+      // Safari has no `requestIdleCallback`.
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => void start());
+      } else {
+        setTimeout(() => void start(), 200);
+      }
+    }
+  }
+</script>

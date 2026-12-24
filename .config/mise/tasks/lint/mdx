@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-#MISE description="Check that MDX documents compile and hold no imports or expressions"
+#MISE description="Check that MDX documents compile and hold no imports, expressions, or components"
 #MISE depends=["site:install"]
 set -eu
 
