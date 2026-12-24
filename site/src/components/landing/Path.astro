@@ -1,0 +1,60 @@
+---
+// The learner's path: a card for each section of the site, in the order to read them.
+import { pageUrl } from '../../lib/urls';
+
+const CARDS = [
+  {
+    title: 'What it is',
+    text: 'The project in plain words, and how its documents are laid out.',
+    href: 'guide/',
+  },
+  {
+    title: 'What it must do',
+    text: 'The requirements, one to a page, by category.',
+    href: 'requirements/',
+  },
+  {
+    title: 'How it is built',
+    text: 'The modules, how they fit together, and the decisions behind them.',
+    href: 'architecture/',
+  },
+  {
+    title: 'Why',
+    text: 'What we learned about consoles, emulators, techniques, and platforms.',
+    href: 'research/',
+  },
+  {
+    title: 'How the work is run',
+    text: 'The roadmaps, designs, and plans.',
+    href: 'roadmap/',
+  },
+];
+---
+
+<section aria-label="Where to start" data-part="path">
+  <ul class="tiles">
+    {CARDS.map(({ title, text, href }) => (
+      <li class="tile">
+        <h2>
+          <a href={pageUrl(href)}>{title}</a>
+        </h2>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .tiles {
+    --tile-width: 12rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+</style>

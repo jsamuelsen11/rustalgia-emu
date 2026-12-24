@@ -1,0 +1,35 @@
+---
+// The page has run `checkConsoles`, so every console listed has its requirement.
+import { CONSOLES } from '../../lib/consoles';
+import type { DocRecord } from '../../lib/doc-records';
+import { pageUrl } from '../../lib/urls';
+
+interface Props {
+  records: DocRecord[];
+}
+
+const routes = new Map(Astro.props.records.map(({ id, route }) => [id, route]));
+const makers = [...Map.groupBy(CONSOLES, ({ maker }) => maker)];
+---
+
+<section id="consoles" aria-labelledby="consoles-heading" data-part="consoles">
+  <h2 id="consoles-heading">Consoles in scope</h2>
+  {makers.map(([maker, consoles]) => (
+    <>
+      <h3>{maker}</h3>
+      <ul class="tiles">
+        {consoles.map(({ id, name }) => (
+          <li class="tile">
+            <a href={pageUrl(routes.get(id) ?? '')}>{name}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</section>
+
+<style>
+  .tiles {
+    --tile-width: 9rem;
+  }
+</style>

@@ -42,13 +42,14 @@ export const EVERYDAY_WORDS = [
   'writer',
 ];
 
-function childrenOf(node: MdastNode): readonly MdastNode[] {
+export function childrenOf(node: MdastNode): readonly MdastNode[] {
   return 'children' in node ? node.children : [];
 }
 
 const BLOCKS = new Set(['paragraph', 'list', 'listItem']);
 
-function textOf(node: MdastNode): string {
+/** The words of a node, without their formatting. */
+export function textOf(node: MdastNode): string {
   if ('value' in node) {
     return node.value;
   }

@@ -1,0 +1,16 @@
+---
+import type { DocRecord } from '../../lib/doc-records';
+import { recentDocs } from '../../lib/landing';
+import DocList from '../DocList.astro';
+
+interface Props {
+  records: DocRecord[];
+}
+
+const SHOWN = 8;
+---
+
+<section aria-labelledby="recent" data-part="recent">
+  <h2 id="recent">Recently changed</h2>
+  <DocList docs={recentDocs(Astro.props.records, SHOWN)} dated />
+</section>

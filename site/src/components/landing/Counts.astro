@@ -1,0 +1,38 @@
+---
+import type { DocRecord } from '../../lib/doc-records';
+import { countsByKind } from '../../lib/landing';
+import { pageUrl } from '../../lib/urls';
+
+interface Props {
+  records: DocRecord[];
+}
+
+const counts = countsByKind(Astro.props.records);
+---
+
+<section aria-labelledby="documents" data-part="counts">
+  <h2 id="documents">The documents</h2>
+  <ul class="tiles">
+    {counts.map(({ label, count, href }) => (
+      <li class="tile">
+        <a href={pageUrl(href)}>
+          <span class="count">{count}</span> {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .tiles {
+    --tile-width: 9rem;
+  }
+
+  .count {
+    display: block;
+    color: var(--color-text);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+</style>

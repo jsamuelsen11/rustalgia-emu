@@ -1,0 +1,70 @@
+---
+import type { DocRecord } from '../../lib/doc-records';
+import { statusMeanings } from '../../lib/landing';
+import { REPOSITORY, sourceUrl } from '../../lib/urls';
+import StatusBadge from '../StatusBadge.astro';
+
+interface Props {
+  records: DocRecord[];
+}
+
+const guide = Astro.props.records.find(({ route }) => route === 'guide/');
+const meanings = statusMeanings(guide?.source ?? '');
+---
+
+<footer>
+  <div class="inner">
+    <p>AI agents write the documents; the owner reviews and approves them.</p>
+    <h2>What the status words mean</h2>
+    <dl>
+      {meanings.map(({ status, meaning }) => (
+        <div>
+          <dt>
+            <StatusBadge status={status} />
+          </dt>
+          <dd>{meaning}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      The code is under <a href={sourceUrl('LICENSE')}>GPL-3.0-or-later</a>, and the documents are also under{' '}
+      <a href={sourceUrl('LICENSES/CC-BY-SA-4.0.txt')}>CC BY-SA 4.0</a>.
+    </p>
+    <p>
+      <a href={REPOSITORY}>The repository on GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--color-line);
+    background: var(--color-panel);
+  }
+
+  .inner {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

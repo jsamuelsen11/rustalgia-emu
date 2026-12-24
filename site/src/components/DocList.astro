@@ -5,9 +5,11 @@ import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   docs: DocRecord[];
+  /** Adds each document's date. */
+  dated?: boolean;
 }
 
-const { docs } = Astro.props;
+const { docs, dated = false } = Astro.props;
 ---
 
 <ul>
@@ -15,6 +17,7 @@ const { docs } = Astro.props;
     <li>
       <a href={pageUrl(doc.route)}>{doc.title}</a>
       {doc.status && <StatusBadge status={doc.status} />}
+      {dated && doc.date && <time datetime={doc.date}>{doc.date}</time>}
     </li>
   ))}
 </ul>
@@ -32,5 +35,10 @@ const { docs } = Astro.props;
     gap: 0.25rem 0.75rem;
     align-items: baseline;
     padding: 0.25rem 0;
+  }
+
+  time {
+    color: var(--color-muted);
+    font-size: 0.9rem;
   }
 </style>

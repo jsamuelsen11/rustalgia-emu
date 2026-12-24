@@ -1,0 +1,67 @@
+---
+import type { DocRecord } from '../../lib/doc-records';
+import { progressOf } from '../../lib/progress';
+import { pageUrl } from '../../lib/urls';
+import StatusBadge from '../StatusBadge.astro';
+
+interface Props {
+  records: DocRecord[];
+}
+
+const roadmaps = Astro.props.records
+  .filter(({ kind }) => kind === 'roadmap')
+  .map((roadmap) => ({ ...roadmap, ...progressOf(roadmap.source) }))
+  .filter(({ total }) => total > 0)
+  .toSorted((a, b) => (a.route < b.route ? -1 : 1));
+---
+
+<section aria-labelledby="progress" data-part="progress">
+  <h2 id="progress">Progress</h2>
+  <ul>
+    {roadmaps.map(({ route, title, status, done, total }) => (
+      <li>
+        <div class="name">
+          <a href={pageUrl(route)}>{title}</a>
+          {status && <StatusBadge status={status} />}
+        </div>
+        <progress value={done} max={total} aria-label={title} />
+        <span>{`${String(done)} of ${String(total)} items done`}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr) 13rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+  }
+
+  progress {
+    width: 100%;
+    accent-color: var(--color-action);
+  }
+
+  @media (width < 48rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
