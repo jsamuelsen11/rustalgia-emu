@@ -52,6 +52,8 @@ An agent that opens an issue through the API writes the same headings as the mat
 3. Make the change.
    Put new documents in the folder for their type; each type has a structure contract.
 4. Run `mise run check`.
+   It also builds the documentation site, so every document must build into a page.
+   Run `mise run site:preview` to read your change as a page.
 5. Open a pull request and fill in the template.
 
 Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/).
