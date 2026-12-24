@@ -507,6 +507,31 @@ describe('the landing page', async () => {
   });
 });
 
+describe('the page for a wrong address', () => {
+  const $ = load(readFileSync(join(DIST, '404.html'), 'utf8'));
+
+  it('says so, and leads to the landing page and to the guide', () => {
+    expect($('main h1').text()).toBe('Page not found');
+    expect($('main').text().replace(/\s+/g, ' ')).toContain('There is no page at this address. It may have moved.');
+    const links = $('main a').map((_, link) => $(link).attr('href'));
+    expect(links.get()).toEqual([`${BASE}/`, `${BASE}/guide/`]);
+  });
+
+  it('works at any depth: each address on it carries the prefix or names a host', () => {
+    const addresses = $('[href], [src]').map((_, element) => $(element).attr('href') ?? $(element).attr('src'));
+    expect(addresses.length).toBeGreaterThan(10);
+    for (const address of addresses.get()) {
+      expect(address === '#content' || /^(\/rustalgia-emu\/|https:\/\/)/.test(address), address).toBe(true);
+    }
+    expect($('style').text()).not.toMatch(/url\((?!["']?(\/rustalgia-emu\/|data:))/);
+  });
+
+  it('hides its search button until scripts run', () => {
+    expect($('main button')).toHaveLength(1);
+    expect($('main button').is('[data-search-open][hidden]')).toBe(true);
+  });
+});
+
 describe('doc-ids.json', () => {
   const index = JSON.parse(readFileSync(join(DIST, 'doc-ids.json'), 'utf8')) as Record<
     string,

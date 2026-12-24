@@ -8,6 +8,7 @@ import { expectAccessible } from './axe';
 const PAGES = [
   // The landing page.
   '',
+  '404.html',
   'guide/',
   'adr/',
   'requirements/',
