@@ -1,0 +1,643 @@
+# Documentation Site Look Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL:
+> use superpowers:subagent-driven-development (recommended)
+> or superpowers:executing-plans to implement this plan task-by-task.
+> Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Finish the documentation site: the landing page, the index pages, "Cited by", the glossary hover,
+and a look that the owner accepts.
+
+**Architecture:** Small pure modules in `site/src/lib/` turn the document collection into counts, progress, tables,
+backlinks, and glossary terms at build time, and components print them, so nothing is listed by hand.
+Scripts only add to pages that already read correctly without them.
+A new browser test task checks behaviour and accessibility in both modes and at two widths.
+The look comes last, with a stop at which the owner sees it and can change it.
+
+**Tech Stack:** Astro 7 with its Fonts and Image features, `@astrojs/mdx`, `satteri`, Fontsource packages,
+Playwright with axe, Vale, and the tools of the first two plans.
+
+**Spec:** `docs/designs/2026-12-23-docs-site-design.mdx`
+
+This is the last of three plans, and covers steps 4 and 5 of the design's order of work.
+The first, `docs/plans/2026-12-23-docs-site-core.mdx`, built the site.
+The second, `docs/plans/2026-12-24-docs-site-mdx.mdx`, converted the documents.
+
+## Owner Decisions
+
+The owner made these on 2026-12-24, from pictures of the options.
+
+- **Typefaces:** Jersey 25 for the logo and headings, Source Sans 3 for text.
+- **Logo:** a new pixel crab, drawn for the site as a vector, also used as the favicon.
+- **Index pages:** the table goes on the folder guide's own page, under its title, and the whole guide follows,
+  word for word.
+- **Glossary:** the site marks the first use of each term on a page.
+  Everyday words are left out by a short list, and no document changes.
+
+## Trial Results
+
+Trials ran on 2026-12-24 in copies outside the repository.
+
+- A plugin for the site's Markdown engine marked 1,276 terms on 191 of 247 pages, about 7 to a page.
+  An entry of `mdastPlugins` may be a function that returns a plugin, called once for each document,
+  so "first use" can be tracked safely.
+- Passing `components` with an `h1` to `<Content />` puts a table under a guide's title without touching the document.
+  MDX needs `optimize: { ignoreElementNames: ['h1'] }` for it.
+- The Fonts feature took both typefaces from installed packages with `remote: false`.
+  Source Sans 3 needs two entries with one `cssVariable`, the second with `file: 'wght-italic.css'`.
+  A warning that italic is not supported still prints, but the italic files are built and declared.
+- The highlighter's `css-variables` theme left four inline properties on pages: `color`, `background-color`,
+  `overflow-x`, and our own custom properties.
+- Vale read the built `404.html` with our configuration and refused planted filler words.
+- Reading every link in all 247 documents took 0.3 seconds.
+  Leaving out folder guides, 107 documents are cited by more than 10 others, and 74 by none.
+- axe scanned 12 pages in both modes, at 1280 and 360 pixels, in about 17 seconds as four processes.
+  A partial sweep managed 96 scans in 77 seconds, so all pages are too many for each check.
+- axe found these faults, and Task 1 fixes them:
+
+| Fault | Where |
+|---|---|
+| Orange text on cream has a contrast of 4.18, below 4.5 | Current sidebar and outline links, light mode |
+| The sidebar's carets are 20 pixels wide, below 24 | Every page with a sidebar, wide screens |
+| Task list checkboxes have no label | Roadmaps |
+| A diagram that scrolls sideways cannot be reached by keyboard | Pages with wide diagrams |
+| Grey text on grey inside a diagram has a contrast of 4.43 | R4-02, dark mode |
+
+## Tool Choices
+
+Facts come from the tools' documentation, their type definitions, or the npm registry, read on 2026-12-24.
+
+| Job | Choice | Weighed against |
+|---|---|---|
+| Accessibility rules | axe, through `@axe-core/playwright` 4.14 | pa11y-ci, Lighthouse CI |
+| Browser tests | `@playwright/test` 1.66, with its own headless Chromium | Vitest browser mode, installed Chrome |
+| Fonts | Astro's Fonts feature with Fontsource packages | Google Fonts, font files in the repository |
+| Glossary card | The browser's popover and CSS anchor positioning | Floating UI, tippy.js, `interestfor` |
+| Prose on the landing page | Vale on the built HTML | Wording in a data file, Vale on `.astro` |
+| Code colours | Shiki's `css-variables` theme | A light and dark pair of themes |
+| Logo | A hand-drawn SVG | A crop of the banner |
+
+The reasons:
+
+- **Playwright and axe** drive real pages by pointer, key, and touch, and fail on a rule.
+  Lighthouse gives scores; pa11y-ci scans pages but cannot test the hover.
+  Vitest's browser mode is made for components, not for a served site.
+  Playwright's own browser is fixed by the lockfile, which an installed Chrome is not.
+  It takes about 300 MB of disk, once.
+- **Fontsource packages** are locked, updated by Dependabot, and need no network during a build.
+- **The popover** works in every current browser.
+  Anchor positioning reached all of them only this month,
+  so an older browser shows the card fixed at the bottom of the screen.
+  `interestfor` works only in Chromium, and tippy.js has had no release since 2021.
+  Floating UI would add a library for what the browser now does.
+- **Vale on the built page** reads exactly what a visitor reads.
+  It has no grammar for `.astro`, and moving the wording to a data file would only serve the linter.
+- **`css-variables`** has fewer colours than a full theme, but they are the site's own and change with the mode.
+  Today code is always dark.
+
+## Global Constraints
+
+- No document under `docs/` is edited, except this plan.
+  Folder guides keep their wording.
+- Documents import nothing and use no components; features come from the site's code.
+- Everything the site's own code lists, counts, or links is generated at build time.
+  The two lists kept by hand, the consoles and the everyday words, are checked at build time.
+- Every page reads correctly without scripts, in the light scheme.
+- Two modes of one scheme: Warm paper is light and the default, Cozy night is dark.
+- Status colours are the same in both modes: green for `approved`, gold for `draft` and `provisional`,
+  grey for `superseded`, `retired`, and `completed`, red for `rejected`.
+- Text has a contrast of at least 4.5 to 1 in both modes.
+- The build uses no network, and pages load nothing from another host.
+- Every new check is shown to fail on a broken sample before it is trusted, and no existing check is weakened.
+- No line in any tracked text file exceeds 120 characters.
+- `git add -A` comes before `mise run check`, which reads only tracked files.
+- Scratch copies live outside the repository, run their own `pnpm install`, and are deleted afterwards.
+  Never run it in a copy whose `node_modules` is a symlink.
+- `astro preview` goes to the background under an AI agent; `--ignore-lock` keeps it in the foreground.
+- Each pull request starts from `main` after the one before it is merged.
+
+## Review Focus
+
+1. **A console that is turned down.**
+   If a console's requirement becomes `rejected` or `retired`, the landing page must stop showing it as in scope.
+   Task 5 fails the build until the list is corrected.
+2. **Coming back to a filtered table.**
+   The browser restores the filter's fields on "Back", so the rows must match them.
+   Task 2 tests it.
+3. **A term at the edge of a phone's screen.**
+   The card must stay inside 360 pixels and not cover the term.
+   Task 4 tests it.
+4. **A document that half the repository cites.**
+   ADR 0006 is cited by 91 documents, folder guides left out, and its page must not end in a wall of links.
+   Task 3 tests it.
+5. **A reader without scripts.**
+   Tables show every row and no dead controls, terms are plain links, and the landing page is complete.
+   Tasks 2, 4, and 5 test it.
+
+## File Structure
+
+Paths are under `site/` unless they start with a dot or name a root file.
+
+| Path | Responsibility |
+|---|---|
+| `.config/mise/tasks/site/browser` | Installs the locked browser if missing, then runs the browser tests |
+| `.config/mise/tasks/site/prose` | Vale on `dist/index.html` and `dist/404.html` |
+| `.config/mise.toml` | Adds both tasks to `site` |
+| `playwright.config.ts`, `tests/browser/*.spec.ts` | Browser tests: accessibility, search, tables, glossary |
+| `src/lib/doc-records.ts` | `DocKind`, `DocRecord`, `kindOf` |
+| `src/lib/doc-refs.ts` | Adds `getDocRecords()`, built once per build |
+| `src/lib/progress.ts` | Counts a roadmap's checkboxes |
+| `src/lib/doc-index.ts` | The four index tables: columns, rows, and the filter |
+| `src/lib/backlinks.ts` | Links in a document's source, and who cites whom |
+| `src/lib/glossary.ts` | Terms, the everyday words, and the plugin that marks terms |
+| `src/lib/landing.ts` | Counts by type, recent documents, and status meanings |
+| `src/lib/consoles.ts` | The console list and its check |
+| `src/lib/task-labels.ts` | The plugin that labels task list checkboxes |
+| `src/components/IndexHeading.astro`, `IndexTable.astro` | A guide's title with its table under it |
+| `src/components/CitedBy.astro`, `TermCard.astro`, `Logo.astro` | One part of the page each |
+| `src/components/landing/*.astro` | One component for each of the landing page's seven parts |
+| `src/pages/index.astro`, `404.astro` | The landing page and the page for a wrong address |
+| `src/pages/glossary.json.ts`, `font-licences.txt.ts` | Definitions for the card, and the fonts' licences |
+| `src/scripts/scrollable.ts` | Lets a keyboard reach a panel that scrolls sideways |
+| `src/assets/crab.svg` | The logo and the favicon |
+| `README.md` | The new checks, and the everyday words list |
+
+## Tasks
+
+| Pull request | Tasks | Title |
+|---|---|---|
+| 1 | 1 | `build: test the site in a browser and fix what axe finds` |
+| 2 | 2 and 3 | `feat: add index tables and cited-by lists to the site` |
+| 3 | 4 | `feat: show glossary definitions on the site` |
+| 4 | 5 and 6 | `feat: add the landing page and a not-found page` |
+| 5 | 7, 8, and 9 | `feat: give the site its final look` |
+
+Task 10 runs after the last merge.
+Each pull request follows the template, lists every change under `.config/` with its reason,
+and gives the time `mise run check` takes before and after.
+
+### Task 1: Browser tests, and the faults axe found
+
+**Files:**
+
+- Create: `playwright.config.ts`, `tests/browser/a11y.spec.ts`, `tests/browser/search.spec.ts`,
+  `src/lib/task-labels.ts`, `src/scripts/scrollable.ts`, `.config/mise/tasks/site/browser`
+- Modify: `package.json`, `astro.config.ts`, `src/styles/tokens.css`, `src/components/SidebarNode.astro`,
+  `Outline.astro`, `Search.astro`, `src/layouts/Base.astro`, `tests/built.test.ts`, `.gitignore`, `.config/mise.toml`,
+  `README.md`
+
+**Interfaces:**
+
+- Produces: `mise run site:browser`, which depends on `site:build` and is part of `site`.
+  It runs `playwright install --only-shell chromium`, then `playwright test`.
+- Produces: four Playwright projects, `light-wide`, `light-phone`, `dark-wide`, and `dark-phone`:
+  1280 and 360 pixels wide, with `colorScheme` set.
+  The phone projects set `hasTouch`.
+- Produces, in `a11y.spec.ts`: `PAGES`, the list that later tasks add to.
+- [ ] **Step 1: Set up Playwright.**
+      `webServer` runs `pnpm exec astro preview --ignore-lock --port 4322` and waits for `/rustalgia-emu/guide/`.
+      `reuseExistingServer` is false, so a stale server is never tested.
+      `.gitignore` gains the report folders.
+- [ ] **Step 2: Write the accessibility test.**
+      Each page in `PAGES` is scanned with the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`,
+      and `best-practice`, after its diagrams have drawn, and must have no violation.
+      The pages: `guide/`, `adr/`, `requirements/`, `research/`, `roadmap/`, `roadmap/research/`, `glossary/terms/`,
+      ADR 0009, R4-02, `REQ-0005`, and the site's design.
+- [ ] **Step 3: Write the search test.**
+      Typing `REQ-0042`, `0009`, and `R2-10` each gives that document as the first result, by its address.
+      With requests for `pagefind/` blocked, `REQ-0042` still gives its document.
+- [ ] **Step 4: Run them.** `mise run site:browser`.
+      Expected: search passes, and accessibility fails with the five faults in "Trial Results".
+- [ ] **Step 5: Fix the faults.**
+      `--color-action` becomes `#ad4310` in light mode, which gives 5.38 on the page and 4.98 on a panel.
+      The caret grows to 24 by 24 pixels.
+      `taskLabels`, an entry of `hastPlugins`, gives each checkbox the `aria-label` "Done" or "Not done".
+      `scrollable.ts` gives `tabindex="0"`, `role="region"`,
+      and a label to each table or diagram in `.prose` that is wider than its box, and removes them when it fits.
+      The diagram's grey text is set through Mermaid's `themeCSS`, with the site's colour tokens.
+- [ ] **Step 6: Fix three smaller faults.**
+      `astro-mermaid` gets `enableLog: false`.
+      Search shows exact identifiers at once and does not wait for Pagefind.
+      The outline marks its last entry when the page is scrolled to the end; add a browser test for it.
+- [ ] **Step 7: Make `built.test.ts` read its expected values from the source.**
+      ADR 0009's date and the design's title come from the documents, not from constants.
+- [ ] **Step 8: Run all pages once,** in shards run in parallel, by setting `A11Y_ALL=1`,
+      which replaces `PAGES` with every page in `dist/`.
+      Fix what it finds.
+      It is not part of `mise run check`, because it takes several minutes.
+- [ ] **Step 9: Prove failure** in a scratch copy: restore the old orange, and separately remove a checkbox's label.
+      Expected: `site:browser` exits non-zero and names the rule each time.
+- [ ] **Step 10: Add the task to the README's tables, run every check, and commit.**
+      Expected in CI: the `site` job passes.
+      If Chromium lacks a system library there, add `playwright install-deps chromium` to that job alone.
+
+### Task 2: Index tables
+
+**Files:**
+
+- Create: `src/lib/doc-records.ts`, `src/lib/progress.ts`, `src/lib/doc-index.ts`, a unit test for each,
+  `src/components/IndexHeading.astro`, `src/components/IndexTable.astro`, `tests/browser/index-table.spec.ts`
+- Modify: `src/lib/doc-refs.ts`, `src/content.config.ts`, `src/pages/[...slug].astro`, `astro.config.ts`,
+  `tests/built.test.ts`
+
+**Interfaces:**
+
+- Produces: `type DocKind`, one of `guide`, `requirement`, `decision`, `research`, `roadmap`, `architecture`,
+  `glossary`, `design`, `plan`, `playbook`.
+- Produces: `kindOf(docPath: string): DocKind`.
+  Any `index.mdx` is a `guide`; a folder it does not know throws, naming the path.
+- Produces: `DocRecord`, which is `DocRef` with `docPath: string`, `kind: DocKind`, `source: string`,
+  and the optional strings `id`, `date`, `category`, and `priority`.
+  `id` comes from `docIdOf`; `date` is `YYYY-MM-DD`.
+- Produces: `getDocRecords(): Promise<DocRecord[]>`.
+- Produces: `progressOf(source: string): { done: number; total: number }`.
+- Produces: `indexFor(route: string, records: DocRecord[]): DocIndex | undefined`,
+  and `matches(row: { text: string; status: string }, query: string, status: string): boolean`.
+
+The tables:
+
+| Page | Name | Columns | Order |
+|---|---|---|---|
+| `requirements/` | All requirements | Id, title, category, priority, status, date | By id |
+| `adr/` | All decisions | Id, title, status, date | Newest id first |
+| `research/` | All research notes | Id, title, folder, status, date | By id |
+| `roadmap/` | All roadmaps | Title, progress, status, date | By file name |
+
+- [ ] **Step 1: Write the failing unit tests.**
+
+```ts
+expect(kindOf('adr/0009-x.mdx')).toBe('decision');
+expect(kindOf('adr/index.mdx')).toBe('guide');
+expect(kindOf('research/topics/hosts/R3-01-x.mdx')).toBe('research');
+expect(() => kindOf('recipes/soup.mdx')).toThrow(/recipes\/soup\.mdx/);
+
+expect(progressOf('- [x] a\n- [ ] b\n- [ ] ~~dropped~~\n')).toEqual({ done: 1, total: 2 });
+expect(progressOf('```md\n- [ ] example\n```\n')).toEqual({ done: 0, total: 0 });
+
+expect(indexFor('adr/', records)?.rows.map((row) => row.id)).toEqual(['0021', '0009']);
+expect(indexFor('adr/0009-x/', records)).toBeUndefined();
+
+const row = { text: 'REQ-0005 Emulate the Game Boy emulation', status: 'approved' };
+expect(matches(row, 'game  EMULATE', '')).toBe(true);
+expect(matches(row, 'game', 'draft')).toBe(false);
+expect(matches(row, 'saturn', '')).toBe(false);
+```
+
+- [ ] **Step 2: Run them.** `mise run site:test`.
+      Expected: fail, the modules do not exist.
+- [ ] **Step 3: Implement the three modules and `getDocRecords`.**
+      Every word of the query must appear in the row's text, in any order and any case.
+      The collection's schema names `category` and `priority` as optional strings.
+- [ ] **Step 4: Build the components.**
+      `[...slug].astro` passes `components={{ h1: IndexHeading }}` to `<Content />` only when `indexFor` gives a table.
+      `IndexHeading` prints the guide's own `h1` with its id, then `IndexTable`.
+      The table sits in a labelled region with `data-pagefind-ignore`, at most 70% of the screen high,
+      with a header row that stays in view.
+      Titles link to the documents, and statuses use `StatusBadge`.
+      Below 40rem a row becomes two lines, the id and status above the title, and the other columns are hidden.
+- [ ] **Step 5: Add the filter.**
+      A text field, a list of the statuses present with their counts, and a line such as "12 of 57",
+      announced through `role="status"`.
+      The controls are `hidden` in the HTML and shown by the script.
+      The script also filters on the `pageshow` event, for "Back".
+- [ ] **Step 6: Test the built pages.**
+      Each table has one row for each document of its kind.
+      The words of each guide, less the table, equal the words of its source file.
+      The controls are `hidden`.
+- [ ] **Step 7: Test in the browser.**
+      Filtering decisions by `superseded` shows only those rows, and by `zzz` shows "No documents match."
+      After following a row and going back, the shown rows match the fields.
+      Add `requirements/` with a filter set to the accessibility test.
+- [ ] **Step 8: Run every check and commit.**
+      `feat: add filterable index tables to four folder guides`
+
+### Task 3: Cited by
+
+**Files:**
+
+- Create: `src/lib/backlinks.ts`, `src/lib/backlinks.test.ts`, `src/components/CitedBy.astro`
+- Modify: `src/layouts/DocLayout.astro`, `tests/built.test.ts`
+
+**Interfaces:**
+
+- Consumes: `DocRecord`, `getDocRecords`, `rewriteLink`.
+- Produces: `linkedRoutes(source: string, docPath: string): string[]`, the routes of the documents it links to,
+  each once.
+  It reads links and reference definitions with `satteri`, so a link in code does not count.
+- Produces: `citedBy(records: DocRecord[]): Map<string, DocRecord[]>`, keyed by route.
+- [ ] **Step 1: Write the failing tests.**
+
+```ts
+const links = '[a](0008-z.mdx#x) [b](0008-z.mdx) `[c](0007-y.mdx)` [d](https://example.org) [e][r]';
+const source = `${links}\n\n[r]: index.mdx\n`;
+expect(linkedRoutes(source, 'adr/0009-x.mdx')).toEqual(['adr/0008-z/', 'adr/']);
+```
+
+```text
+  citedBy: a document that links to itself is not listed.
+  citedBy: a folder guide is never listed as citing, because a guide lists its whole folder.
+  citedBy: citing documents are ordered by kind (decision, requirement, architecture, research, then the rest), then id.
+```
+
+- [ ] **Step 2: Run them.** Expected: fail.
+      Then implement the module, and run them again.
+      Expected: pass.
+- [ ] **Step 3: Build `CitedBy.astro`,** between the document and the previous and next links.
+      It is a section headed "Cited by", with the count, and each entry has its title and status.
+      The first 10 show, and the rest are in a `details` element, such as "Show 81 more".
+      A document that nothing cites has no section.
+      It sits outside `data-pagefind-body`.
+- [ ] **Step 4: Test the built pages.**
+      ADR 0006 shows 10 entries outside `details` and the rest inside, and none is a folder guide.
+      For every page, each listed document's source does link to it.
+      A document that `citedBy` leaves out of its map has no section.
+- [ ] **Step 5: Run every check and commit.**
+      `feat: list the documents that cite each document`
+
+### Task 4: Glossary definitions
+
+**Files:**
+
+- Create: `src/lib/glossary.ts`, `src/lib/glossary.test.ts`, `src/pages/glossary.json.ts`,
+  `src/components/TermCard.astro`, `tests/browser/glossary.spec.ts`
+- Modify: `astro.config.ts`, `src/layouts/DocLayout.astro`, `scripts/check-mdx.mjs`, `scripts/check-mdx.test.mjs`,
+  `tests/built.test.ts`, `README.md`
+
+**Interfaces:**
+
+- Produces: `parseGlossary(source: string): Term[]`, where `Term` holds the strings `name`, `slug`, and `definition`.
+  The definition is the entry's text before its first labelled line, as plain text.
+- Produces: `EVERYDAY_WORDS`: `accuracy`, `core`, `dump`, `emulator`, `finding`, `host`, `hub`, `image`, `item`, `lead`,
+  `option`, `prose`, `reader`, `spike`, `tier`, `writer`.
+- Produces: `markedTerms(terms: Term[]): Term[]`, which throws if an everyday word is not in the glossary.
+- Produces: `termMarks(terms: Term[])`, an entry of `mdastPlugins` that returns a new plugin for each document.
+- Produces: `glossary.json`, a map from slug to name and definition.
+
+**How the card works:**
+
+| Reader uses | Opens | Closes |
+|---|---|---|
+| Mouse | After the pointer rests on the term for 150 ms | 200 ms after it leaves the term and the card, or Escape |
+| Keyboard | When Tab reaches the term | When focus leaves, or Escape, which leaves focus on the term |
+| Touch | On the first tap, which does not follow the link | On a tap elsewhere |
+| No scripts | Never; the term is a link to its glossary entry | |
+
+Enter, a mouse click, or a second tap follows the link to the glossary.
+A card opened by touch also holds a link, "Open in the glossary".
+While open, the card is the term's `aria-describedby`.
+
+- [ ] **Step 1: Write the failing tests** for `parseGlossary`, `markedTerms`, and `termMarks`,
+      with a short sample glossary.
+
+```text
+  "A save state, then a save state."      only the first is a link
+  "Save states are kept."                 marked: case and a plural "s" are ignored
+  "A cycle accuracy claim."               one link, to cycle-accuracy, and none to cycle
+  "## Firmware", "[firmware](x.mdx)", and "`firmware`"   none is marked
+  "the firmwares' bioses"                 firmware is marked; "bioses" is not
+  Two documents compiled one after the other: each marks its own first use
+  A page under glossary/                  nothing is marked
+  An everyday word missing from the glossary: throws, naming the word
+```
+
+- [ ] **Step 2: Run them.** Expected: fail.
+      Then implement the module.
+      Longer names match first.
+      A marked term is a link with the class `term` to `/rustalgia-emu/glossary/terms/#<slug>`.
+- [ ] **Step 3: Publish `glossary.json`, and build `TermCard.astro`.**
+      One `popover="manual"` element for the page, filled with text, never with HTML.
+      It serves every link in `.prose` to a glossary entry, marked by the site or written by an author.
+      The file is fetched when a page with such a link is idle.
+      If it cannot be loaded, the terms stay plain links.
+      CSS anchor positioning places the card and flips it at an edge; without that support, and below 40rem,
+      it is fixed to the bottom of the screen, or to the top when the term is in the lower half.
+- [ ] **Step 4: Refuse components in documents.**
+      The design's list of components is still empty, so `problemsIn` reports every JSX element.
+      Add tests: `<start/>` and `Use <b>this</b>.` each give one problem that quotes the tag and says to put it in code.
+      `mise run lint:mdx` must still pass on every document.
+- [ ] **Step 5: Test the built pages.**
+      Every slug in `glossary.json` is a heading id on `glossary/terms/`.
+      No page has two marked links to one term, and none is inside a heading or a link.
+- [ ] **Step 6: Test in the browser,** each row of the table above.
+      Also: the pointer can move onto the card without closing it;
+      at 360 pixels the card is inside the screen and does not overlap the term; axe passes with a card open.
+- [ ] **Step 7: Read the marks.**
+      List each term with its count and three sentences that use it.
+      A term used mostly in another sense joins `EVERYDAY_WORDS`.
+      Put the final list and the counts in the pull request.
+- [ ] **Step 8: Say in the README** where the everyday words are, and when a new term belongs there.
+      Run every check and commit.
+      `feat: show a glossary term's definition where it is used`
+
+### Task 5: The landing page
+
+**Files:**
+
+- Create: `src/lib/landing.ts`, `src/lib/consoles.ts`, a unit test for each, `src/components/landing/Hero.astro`,
+  `Path.astro`, `Counts.astro`, `Progress.astro`, `Recent.astro`, `Consoles.astro`, `SiteFooter.astro`
+- Modify: `src/pages/index.astro`, `tests/built.test.ts`, `tests/browser/a11y.spec.ts`
+
+**Interfaces:**
+
+- Consumes: `getDocRecords`, `progressOf`, `StatusBadge`.
+- Produces: `countsByKind(records: DocRecord[]): { kind: DocKind; label: string; count: number; href: string }[]`.
+  Folder guides are not counted, and a kind with no documents is left out.
+- Produces: `recentDocs(records: DocRecord[], limit: number): DocRecord[]`, those with a status, newest `date` first,
+  then by route.
+- Produces: `statusMeanings(guideSource: string): { status: Status; meaning: string }[]`,
+  read from the "Status" table of `docs/index.mdx`; it throws if a status has no row.
+- Produces: `CONSOLES: { id: string; name: string; maker: string }[]`, `NOT_CONSOLES: string[]`,
+  and `checkConsoles(records: DocRecord[]): void`.
+
+**The parts, in the design's order, with their wording:**
+
+1. **Hero.**
+   The banner, then the heading "Rustalgia", the tag "Planning phase", and: "An open-source, multi-console emulator,
+   written in Rust, that brings generations of gaming back to life."
+   Then: "There is no emulator yet.
+   This site holds the documents that plan it."
+   Two buttons: "Start here" to `guide/`, and "See the consoles" to `#consoles`.
+2. **The learner's path,** five cards:
+
+| Card | Text | Links to |
+|---|---|---|
+| What it is | The project in plain words, and how its documents are laid out. | `guide/` |
+| What it must do | The requirements, one to a page, by category. | `requirements/` |
+| How it is built | The modules, how they fit together, and the decisions behind them. | `architecture/` |
+| Why | What we learned about consoles, emulators, techniques, and platforms. | `research/` |
+| How the work is run | The roadmaps, designs, and plans. | `roadmap/` |
+
+3. **"The documents":** a count for each kind, linking to its index page, or to its folder guide if it has none.
+4. **"Progress":** each roadmap's title, status, a `progress` element, and "116 of 119 items done".
+   A roadmap with no items is left out.
+5. **"Recently changed":** eight documents, with status and date.
+6. **"Consoles in scope",** with the id `consoles`: tiles grouped by maker, each linking to its requirement.
+7. **Footer:** "AI agents write the documents; the owner reviews and approves them.",
+   the status words with their meanings, the licences
+   (GPL-3.0-or-later for the code, and also CC BY-SA 4.0 for the documents), and a link to the repository.
+
+**The consoles,** each the `REQ-` number and the display name:
+
+| Maker | Consoles |
+|---|---|
+| Nintendo | 0005 Game Boy, 0006 Game Boy Color, 0007 Game Boy Advance, 0012 DS, 0016 3DS |
+| Nintendo | 0008 NES, 0013 SNES, 0015 Nintendo 64, 0023 GameCube |
+| Sega | 0009 SG-1000, 0010 Master System, 0011 Game Gear, 0014 Genesis |
+| Sega | 0018 Sega CD, 0019 32X, 0020 Saturn, 0021 Dreamcast |
+| Sony | 0017 PS1, 0024 PS2, 0022 PSP |
+| Not a console | 0001, 0002, 0003, 0004 |
+
+`recentDocs` uses the `date` field and not git's history.
+The MDX conversion touched every file, and CI fetches only the last commit.
+
+- [ ] **Step 1: Write the failing unit tests** for the functions above.
+      `checkConsoles` has four, each expecting an error that names the id and says what to do:
+      a listed id with no document; a requirement in `consoles-and-models/` in neither list;
+      a listed console whose requirement is `rejected` or `retired`; an id in both lists.
+      A turned-down requirement in neither list passes.
+- [ ] **Step 2: Run them.** Expected: fail.
+      Then implement the modules.
+- [ ] **Step 3: Build the components and the page.**
+      `index.astro` calls `checkConsoles` first.
+      The banner comes from `docs/assets/banner.webp` through Astro's `Image`, with widths of 480, 800, 1200,
+      and 1600 and the README's alternative text.
+      Below 40rem it is cropped around the crab, so the crab stays large enough to see.
+- [ ] **Step 4: Test the built page.** The seven parts come in order.
+      Each count equals the number of files of that kind.
+      There are 20 tiles, and each links to a page whose title holds the display name.
+      Every roadmap's numbers equal its checkboxes.
+- [ ] **Step 5: Prove failure** in a scratch copy: rename one console id, and separately add a requirement file.
+      Expected: `site:build` fails both times and names the id.
+- [ ] **Step 6: Add the page to the accessibility test, run every check, and commit.** `feat: add the landing page`
+
+### Task 6: A not-found page, and linting the site's own wording
+
+**Files:**
+
+- Create: `src/pages/404.astro`, `.config/mise/tasks/site/prose`
+- Modify: `.config/mise.toml`, `.config/mise/tasks/lint/vale`, `tests/built.test.ts`, `tests/browser/a11y.spec.ts`,
+  `README.md`
+
+**Interfaces:**
+
+- Produces: `mise run site:prose`, which depends on `site:build` and is part of `site`.
+- [ ] **Step 1: Write the page.**
+      GitHub Pages serves `404.html` for any wrong address on the site.
+      It has the top bar, the heading "Page not found", and "There is no page at this address.
+      It may have moved.", then links to the landing page and to `guide/`, and a button that opens search.
+      Every address on it carries the prefix, because it is served at any depth.
+- [ ] **Step 2: Add `site:prose`.**
+      It runs Vale with `.config/vale.ini` on `site/dist/index.html` and `site/dist/404.html`.
+      The comment in `lint/vale` says that this task reads the site's wording.
+- [ ] **Step 3: Prove failure** in a scratch copy, with the word `simply` in the hero.
+      Expected: `site:prose` exits non-zero and names the word.
+- [ ] **Step 4: Test the built page:** `404.html` exists, every link on it starts with `/rustalgia-emu/` or `https://`,
+      and Pagefind's page count is still the number of documents.
+      Add it to the accessibility test.
+- [ ] **Step 5: Run every check and commit.**
+      `feat: add a not-found page and lint the site's wording`
+
+### Task 7: Draft the look
+
+**Files:**
+
+- Create: `src/assets/crab.svg`, `src/components/Logo.astro`, `src/pages/font-licences.txt.ts`
+- Modify: `package.json`, `astro.config.ts`, `src/styles/tokens.css`, `src/styles/base.css`, `src/layouts/Base.astro`,
+  every component with styles, `.htmlvalidate.mjs`, `tests/built.test.ts`
+
+**Interfaces:**
+
+- Produces: the CSS properties `--font-display`, `--font-body`, and `--astro-code-*`, beside the colour tokens.
+- [ ] **Step 1: Add the typefaces.**
+      `@fontsource/jersey-25`, and `@fontsource-variable/source-sans-3` in normal and italic,
+      set up as in "Trial Results", with the subset `latin`, and `latin-ext` as well for text.
+      Only the text typeface is preloaded.
+      Jersey 25 has one weight, so headings use `font-weight: 400` and `font-synthesis: none`.
+      It is for the logo and levels one to three; smaller headings use the text typeface in bold.
+- [ ] **Step 2: Publish the fonts' licences.**
+      `font-licences.txt` holds the `LICENSE` file of both packages, and the footer links to it as "Fonts".
+- [ ] **Step 3: Draw the crab** on a grid of 16 by 16, in flat colours, with no background.
+      It must be recognisable at 16 pixels on both modes' panels.
+      `Logo.astro` prints it beside the name, hidden from screen readers.
+      `Base.astro` links the same file as the favicon.
+- [ ] **Step 4: Colour the code.**
+      Set the highlighter's theme to `css-variables`, and define its variables for both modes in `tokens.css`,
+      each at least 4.5 to 1 on a panel.
+      Remove `font-weight` and `text-decoration` from the inline styles that `.htmlvalidate.mjs` allows.
+- [ ] **Step 5: Style every part** in both modes, from the design's "Look": spacing, sizes, the top bar, cards, tiles,
+      tables, badges, the search dialog, the term card, and quotations.
+      Use the tokens only; no component names a colour.
+      Lines of text stay under 80 characters.
+      Motion is off when the system asks for less.
+- [ ] **Step 6: Test.**
+      Each page declares both typefaces, and no `src`, `srcset`, or stylesheet address leaves the site.
+      `mise run check` passes, axe included.
+- [ ] **Step 7: Commit on the branch, and open no pull request yet.**
+      `feat: add the typefaces, the logo, and the colours of the site`
+
+### Task 8: Stop, and show the owner
+
+**Files:** none.
+
+- [ ] **Step 1: Take the pictures.**
+      The landing page and ADR 0009, in both modes, at 1280 and at 360 pixels wide: eight pictures of whole pages.
+      Add the logo and the favicon at their real sizes.
+- [ ] **Step 2: Show them on one private page,** and say how to see the real thing:
+      `mise run site:preview` on this branch, or `mise run site:preview --host` to open it on a phone at home.
+- [ ] **Step 3: Ask one question at a time,** each with its pictures: the landing page, the document page,
+      the colours of each mode, the typefaces, and the logo.
+      Each can be accepted or changed.
+- [ ] **Step 4: Wait.**
+      Do not start Task 9, open the pull request, or do other work on the look until the owner has answered.
+
+### Task 9: Change it until it is right
+
+**Files:** those of Task 7, as the answers require.
+
+- [ ] **Step 1: Make the changes the owner asked for.**
+      A change to a typeface, the logo, or a colour is in scope.
+      One that needs a new feature or a new hero is written up and put to the owner first.
+- [ ] **Step 2: Repeat Task 8** with new pictures beside the old ones, as often as needed.
+      Go on only when the owner says that the look is right.
+- [ ] **Step 3: Check the other pages in the accepted look:** the four index pages, a requirement, a design,
+      a research note with code, the glossary, search, and the not-found page, in both modes and at both widths.
+- [ ] **Step 4: Run the accessibility test on every page,** as in Task 1 Step 8.
+      Expected: no violation.
+- [ ] **Step 5: Run every check, commit, and open the pull request.**
+      It quotes the owner's acceptance, with its day, and holds the final pictures.
+
+### Task 10: After the last merge
+
+**Files:** none in the repository.
+
+- [ ] **Step 1: Check the deployed site:** the landing page, a wrong address, one index page, one term, and the favicon.
+- [ ] **Step 2: Ask the owner to run the design's test** on the deployed site.
+      Searching for `REQ-0042`, `0009`, and `R2-10` must each give that document first.
+      Ask them also to open the site on their phone, tap one term, and filter one table.
+- [ ] **Step 3: Confirm that `mise run check` passes on `main`.**
+- [ ] **Step 4: Ask the owner whether they accept the look of the live site.**
+      Other document work stays paused until they say yes.
+      When they do, tell them that it can resume, and update the memory notes that say it is paused.
+- [ ] **Step 5: Delete** the scratch copies, the pictures, and the built output that is no longer needed.
+
+## Deferred Items
+
+What the first two plans left for this one, and what happens to it:
+
+| Item | Outcome |
+|---|---|
+| Orange text on cream is too faint | Task 1 |
+| Accessibility checks with axe | Task 1, on every check; every page in Tasks 1 and 9 |
+| Tests that hold a date and a title | Task 1 |
+| Mermaid's log messages | Task 1 |
+| Exact search results wait for Pagefind | Task 1 |
+| The outline never marks a short last section | Task 1 |
+| `lint:mdx` accepts `<start/>` | Task 4 |
+| `optimize` and components for plain elements | Task 2, with `ignoreElementNames` |
+| No page for a wrong address | Task 6 |
+| Linting the landing page's wording | Task 6 |
+| No favicon | Task 7 |
+| Inline styles that the HTML check allows | Task 7 |
+| Mermaid's own placeholder styles | Not done. They show only while a diagram loads |
+| `cheerio` brings a deprecated package | Not done. It is used only in tests, and a fix belongs to `cheerio` |
+| A long Dependabot title for one package | Not done. It is rare, and the owner can shorten the title |
