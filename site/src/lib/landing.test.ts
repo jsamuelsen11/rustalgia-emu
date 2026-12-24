@@ -76,4 +76,11 @@ describe('statusMeanings', () => {
     expect(() => statusMeanings(guide(STATUSES.filter((status) => status !== 'retired')))).toThrow(/"retired"/);
     expect(() => statusMeanings('# Guide\n')).toThrow(/"draft"/);
   });
+
+  it('reads no table of a later section', () => {
+    const elsewhere = guide(STATUSES).replace('Words.', 'Words.\n\n### Elsewhere');
+    expect(() => statusMeanings(elsewhere)).toThrow(/"draft"/);
+    const under = guide(STATUSES).replace('Words.', 'Words.\n\n#### The words');
+    expect(statusMeanings(under)).toHaveLength(STATUSES.length);
+  });
 });

@@ -52,11 +52,16 @@ export function recentDocs(records: DocRecord[], limit: number): DocRecord[] {
     .slice(0, limit);
 }
 
-/** What each status means, from the first table under the "Status" heading of `docs/index.mdx`. */
+/** What each status means, from the first table in the "Status" section of `docs/index.mdx`. */
 export function statusMeanings(guideSource: string): { status: Status; meaning: string }[] {
   const nodes = mdxToMdast(guideSource).children;
-  const heading = nodes.findIndex((node) => node.type === 'heading' && textOf(node) === 'Status');
-  const table = heading === -1 ? undefined : nodes.slice(heading).find((node) => node.type === 'table');
+  const at = nodes.findIndex((node) => node.type === 'heading' && textOf(node) === 'Status');
+  const heading = nodes[at];
+  const depth = heading?.type === 'heading' ? heading.depth : 0;
+  const rest = nodes.slice(at + 1);
+  const end = rest.findIndex((node) => node.type === 'heading' && node.depth <= depth);
+  const section = heading === undefined ? [] : rest.slice(0, end === -1 ? undefined : end);
+  const table = section.find((node) => node.type === 'table');
   const rows = table === undefined ? [] : childrenOf(table).map((row) => childrenOf(row).map(textOf));
   return STATUSES.map((status) => {
     const meaning = rows.find(([word]) => word === status)?.[1];

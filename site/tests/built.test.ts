@@ -255,14 +255,19 @@ describe('a page without an index table', () => {
   });
 });
 
+/** A one-word field of a document's frontmatter, with or without quotes and a comment, as YAML allows. */
+function field(frontmatter: string, name: string): string | undefined {
+  return new RegExp(`^${name}:\\s*["']?([\\w-]+)["']?\\s*(?:#.*)?$`, 'm').exec(frontmatter)?.[1];
+}
+
 /** Every document, with its text read from its file, as the site's code reads it. */
 async function records(): Promise<DocRecord[]> {
   return (await listDocuments()).map((docPath): DocRecord => {
     const id = docIdOf(docPath);
     const text = readFileSync(`${DOCS}${docPath}`, 'utf8');
     const [frontmatter = ''] = /^---\n[\s\S]*?\n---\n/.exec(text) ?? [];
-    const status = STATUSES.find((word) => frontmatter.includes(`\nstatus: ${word}\n`));
-    const date = /^date: (\S+)$/m.exec(frontmatter)?.[1];
+    const status = STATUSES.find((word) => word === field(frontmatter, 'status'));
+    const date = field(frontmatter, 'date');
     return {
       ...(id === undefined ? {} : { id }),
       ...(status === undefined ? {} : { status }),
@@ -335,7 +340,11 @@ describe('the "Cited by" section', async () => {
 describe('the landing page', async () => {
   const $ = page('');
   const all = await records();
-  const text = (selector: string): string => $(selector).text().replace(/\s+/g, ' ').trim();
+  const texts = (selector: string): string[] =>
+    $(selector)
+      .map((_, element) => $(element).text().replace(/\s+/g, ' ').trim())
+      .get();
+  const text = (selector: string): string => texts(selector).join(' ');
   const hrefs = (selector: string): (string | undefined)[] =>
     $(selector)
       .map((_, link) => $(link).attr('href'))
@@ -369,21 +378,41 @@ describe('the landing page', async () => {
     for (const [file = ''] of files) {
       expect(existsSync(join(DIST, file.replace(`${BASE}/`, ''))), file).toBe(true);
     }
-    expect(text('h1')).toBe('Rustalgia');
     expect(hrefs('[data-part="hero"] a')).toEqual([`${BASE}/guide/`, '#consoles']);
     expect($('main #consoles')).toHaveLength(1);
   });
 
-  it('has five cards, each of which links to a page', () => {
-    const links = hrefs('[data-part="path"] li a');
-    expect(links).toEqual(
-      ['guide', 'requirements', 'architecture', 'research', 'roadmap'].map((folder) => `${BASE}/${folder}/`),
-    );
+  it('says what the project is, that it is being planned, and what the buttons do', () => {
+    expect(texts('[data-part="hero"] :is(h1, p:not(.buttons), .buttons a)')).toEqual([
+      'Rustalgia',
+      'Planning phase',
+      'An open-source, multi-console emulator, written in Rust, that brings generations of gaming back to life.',
+      'There is no emulator yet. This site holds the documents that plan it.',
+      'Start here',
+      'See the consoles',
+    ]);
+  });
+
+  it("has the five cards of the learner's path, each of which links to its section", () => {
+    const cards = $('[data-part="path"] li')
+      .map((_, card) => [[$(card).find('h2').text().trim(), $(card).find('p').text(), $(card).find('a').attr('href')]])
+      .get();
+    expect(cards).toEqual([
+      ['What it is', 'The project in plain words, and how its documents are laid out.', `${BASE}/guide/`],
+      ['What it must do', 'The requirements, one to a page, by category.', `${BASE}/requirements/`],
+      [
+        'How it is built',
+        'The modules, how they fit together, and the decisions behind them.',
+        `${BASE}/architecture/`,
+      ],
+      ['Why', 'What we learned about consoles, emulators, techniques, and platforms.', `${BASE}/research/`],
+      ['How the work is run', 'The roadmaps, designs, and plans.', `${BASE}/roadmap/`],
+    ]);
   });
 
   it('counts the files of each kind, and leaves out no kind that has one', () => {
     const files = Map.groupBy(
-      all.filter(({ docPath }) => !docPath.endsWith('index.mdx')),
+      all.filter(({ kind }) => kind !== 'guide'),
       ({ docPath }) => docPath.split('/')[0] ?? '',
     );
     const shown = $('[data-part="counts"] li')
