@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { listDocuments } from '../lib/docs-source';
+import { assertUniqueRoutes } from '../lib/routes';
+
+export async function getStaticPaths() {
+  // The collection's id is the route, so two colliding documents would merge into one entry before this runs.
+  // The check therefore lists the files itself, with the same folder and pattern as the loader.
+  assertUniqueRoutes(await listDocuments());
+  const entries = await getCollection('docs');
+  return Promise.all(
+    entries.map(async (entry) => {
+      const { Content, headings } = await render(entry);
+      const heading = headings.find((candidate) => candidate.depth === 1);
+      return {
+        params: { slug: entry.id.replace(/\/$/, '') },
+        props: { Content, title: entry.data.title ?? heading?.text ?? entry.id },
+      };
+    }),
+  );
+}
+
+interface Props {
+  Content: Awaited<ReturnType<typeof render>>['Content'];
+  title: string;
+}
+
+const { Content, title } = Astro.props;
+---
+
+<Base title={title}>
+  <main>
+    <Content />
+  </main>
+</Base>

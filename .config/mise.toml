@@ -16,14 +16,16 @@ shfmt = "latest"
 "aqua:Latias94/merman" = "latest"
 "aqua:jackchuka/mdschema" = "latest"
 "pipx:reuse" = "latest"
+node = "24"
+pnpm = "12"
 
 [tasks.fmt]
 description = "Rewrite files with every formatter"
-depends = ["fmt:rumdl", "fmt:dprint", "fmt:shfmt"]
+depends = ["fmt:rumdl", "fmt:dprint", "fmt:shfmt", "fmt:prettier"]
 
 [tasks."fmt:check"]
 description = "Fail if any formatter would change a file"
-depends = ["fmt:rumdl --check", "fmt:dprint --check", "fmt:shfmt --check"]
+depends = ["fmt:rumdl --check", "fmt:dprint --check", "fmt:shfmt --check", "fmt:prettier --check"]
 
 [tasks.lint]
 description = "Run every linter"
@@ -39,6 +41,9 @@ depends = [
   "lint:shellcheck",
   "lint:reuse",
   "lint:guard",
+  "lint:eslint",
+  "lint:stylelint",
+  "lint:mdx",
   "links:offline",
 ]
 
@@ -55,4 +60,4 @@ description = "Run every pull request check except the title, without changing f
 depends = ["fmt:check", "lint", "security"]
 
 [hooks]
-postinstall = "lefthook install"
+postinstall = ["lefthook install", "mise run site:install"]

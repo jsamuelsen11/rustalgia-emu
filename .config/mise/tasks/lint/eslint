@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+#MISE description="Lint the site's Astro, TypeScript and JavaScript"
+#MISE depends=["site:sync"]
+set -eu
+
+# Arguments are repository paths; the tool runs inside site/.
+cd site
+if [ "$#" -eq 0 ]; then
+  git ls-files -z -- '*.astro' '*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' \
+    | xargs -0 -r pnpm exec eslint --max-warnings 0 --
+else
+  for file; do
+    set -- "$@" "${file#site/}"
+    shift
+  done
+  pnpm exec eslint --max-warnings 0 -- "$@"
+fi

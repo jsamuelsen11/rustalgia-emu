@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+#MISE description="Install the site's packages from its lockfile"
+set -eu
+
+cd site
+exec pnpm install --frozen-lockfile

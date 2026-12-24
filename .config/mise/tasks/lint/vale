@@ -2,8 +2,12 @@
 #MISE description="Lint prose"
 set -eu
 
+# Vale reads comments in code only through a downloaded grammar, and has none for .astro,
+# so the site's code is left to its own linters. Keep this list in step with lefthook.yml.
 if [ "$#" -eq 0 ]; then
-  git ls-files -z -- ':!LICENSE' ':!LICENSES/' ':!*.lock' | xargs -0 -r vale --config .config/vale.ini --
+  git ls-files -z -- ':!LICENSE' ':!LICENSES/' ':!*.lock' ':(exclude,glob)**/pnpm-lock.yaml' \
+    | grep -zEv '^site/.*\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|astro|css)$' \
+    | xargs -0 -r vale --config .config/vale.ini --
 else
   vale --config .config/vale.ini -- "$@"
 fi

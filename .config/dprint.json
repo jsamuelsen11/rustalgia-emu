@@ -4,7 +4,7 @@
   "json": {},
   "toml": {},
   "yaml": {},
-  "excludes": ["**/*.lock"],
+  "excludes": ["**/*.lock", "**/pnpm-lock.yaml"],
   "plugins": [
     "npm:@dprint/json@0.26.0",
     "npm:@dprint/toml@0.10.0",

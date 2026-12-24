@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+#MISE description="Build the documentation site into site/dist"
+#MISE depends=["site:install"]
+set -eu
+
+cd site
+exec pnpm exec astro build

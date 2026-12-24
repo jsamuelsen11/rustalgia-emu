@@ -6,6 +6,8 @@ glob_matcher: doublestar
 
 pre-commit:
   piped: true
+  # The site's tasks depend on site:install. The format group runs first, so its prettier job installs
+  # the packages once; the parallel lint jobs after it rely on that and must not install at the same time.
   jobs:
     - name: format
       group:
@@ -17,11 +19,20 @@ pre-commit:
             stage_fixed: true
           - name: dprint
             glob: "**/*.{yml,yaml,json,jsonc,toml}"
+            # dprint's own excludes apply to explicit paths too, and it exits 14 when none is left.
+            # Keep this in step with "excludes" in dprint.json.
+            exclude:
+              - "**/*.lock"
+              - "**/pnpm-lock.yaml"
             run: mise run fmt:dprint -- {staged_files}
             stage_fixed: true
           - name: shfmt
             glob: ".config/mise/tasks/**/*"
             run: mise run fmt:shfmt -- {staged_files}
+            stage_fixed: true
+          - name: prettier
+            glob: "site/**/*.{astro,ts,tsx,mts,cts,js,jsx,mjs,cjs,css}"
+            run: mise run fmt:prettier -- {staged_files}
             stage_fixed: true
 
     - name: lint
@@ -48,6 +59,17 @@ pre-commit:
               - LICENSE
               - "LICENSES/**"
               - "**/*.lock"
+              - "**/pnpm-lock.yaml"
+              - "site/**/*.ts"
+              - "site/**/*.tsx"
+              - "site/**/*.mts"
+              - "site/**/*.cts"
+              - "site/**/*.js"
+              - "site/**/*.jsx"
+              - "site/**/*.mjs"
+              - "site/**/*.cjs"
+              - "site/**/*.astro"
+              - "site/**/*.css"
             run: mise run lint:vale -- {staged_files}
           - name: typos
             run: mise run lint:typos -- {staged_files}
@@ -59,6 +81,15 @@ pre-commit:
           - name: shellcheck
             glob: ".config/mise/tasks/**/*"
             run: mise run lint:shellcheck -- {staged_files}
+          - name: eslint
+            glob: "site/**/*.{astro,ts,tsx,mts,cts,js,jsx,mjs,cjs}"
+            run: mise run lint:eslint -- {staged_files}
+          - name: stylelint
+            glob: "site/**/*.{astro,css}"
+            run: mise run lint:stylelint -- {staged_files}
+          - name: mdx
+            glob: "docs/**/*.mdx"
+            run: mise run lint:mdx -- {staged_files}
 
     - name: security
       group:

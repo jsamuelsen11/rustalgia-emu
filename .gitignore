@@ -147,6 +147,11 @@ Pods/
 *.rpm
 *.flatpak
 
+# The documentation site.
+site/node_modules/
+site/dist/
+site/.astro/
+
 # Generic build folders and archives.
 build/
 dist/
