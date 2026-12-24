@@ -55,9 +55,13 @@ run = "mise run links -- --offline"
 description = "Run every security scan"
 depends = ["security:betterleaks", "security:zizmor"]
 
+[tasks.site]
+description = "Build the documentation site and check it: types, tests, markup, and links"
+depends = ["site:build", "site:types", "site:test", "site:html", "site:links"]
+
 [tasks.check]
 description = "Run every pull request check except the title, without changing files"
-depends = ["fmt:check", "lint", "security"]
+depends = ["fmt:check", "lint", "security", "site"]
 
 [hooks]
 postinstall = ["lefthook install", "mise run site:install"]

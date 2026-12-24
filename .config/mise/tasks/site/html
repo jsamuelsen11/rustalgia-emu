@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+#MISE description="Validate the markup of the built site (optional argument: the built folder)"
+#MISE depends=["site:build"]
+set -eu
+
+# The configuration lives in site/ because its plugins and rules load from site/node_modules.
+dist=$(cd "${1:-site/dist}" && pwd)
+cd site
+exec pnpm exec html-validate --config .htmlvalidate.mjs "$dist/**/*.html"

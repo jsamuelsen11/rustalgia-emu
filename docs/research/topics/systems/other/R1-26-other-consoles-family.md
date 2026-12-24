@@ -20,7 +20,7 @@ date: 2026-11-26
   - [Atari 2600, 5200, and 7800](#atari-2600-5200-and-7800)
   - [Atari Lynx and Jaguar](#atari-lynx-and-jaguar)
   - [Other second-generation systems](#other-second-generation-systems)
-  - [NEC: PC Engine, SuperGrafx, CD-ROM², and PC-FX](#nec-pc-engine-supergrafx-cd-rom²-and-pc-fx)
+  - [NEC: PC Engine, SuperGrafx, CD-ROM2, and PC-FX](#nec-pc-engine-supergrafx-cd-rom2-and-pc-fx)
   - [SNK: Neo Geo AES, CD, and Pocket](#snk-neo-geo-aes-cd-and-pocket)
   - [Bandai and Nintendo handhelds](#bandai-and-nintendo-handhelds)
   - [3DO, CD-i, and the other CD and 32-bit systems](#3do-cd-i-and-the-other-cd-and-32-bit-systems)
@@ -367,7 +367,7 @@ Sources by row: each project's README, licence file, metadata, site, or libretro
   The Astrocade, Studio II, APF, Super Cassette Vision, and the first-generation consoles have only MAME named
   (from memory).
 
-### NEC: PC Engine, SuperGrafx, CD-ROM², and PC-FX
+### NEC: PC Engine, SuperGrafx, CD-ROM2, and PC-FX
 
 - [Geargrafx][ggx] claims "Accurate emulation supporting the entire HuCard PCE / SGX catalog", CD-ROM²,
   Super and Arcade CD-ROM², and LaserActive LD-ROM², with a debugger and an embedded MCP server;

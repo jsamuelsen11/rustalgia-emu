@@ -30,6 +30,20 @@ command = "mise"
 args = ["run", "links"]
 
 [[configurations]]
+id = "user:site"
+name = "Build and check the site"
+kind = "shell"
+command = "mise"
+args = ["run", "site"]
+
+[[configurations]]
+id = "user:site-preview"
+name = "Preview the site"
+kind = "shell"
+command = "mise"
+args = ["run", "site:preview"]
+
+[[configurations]]
 id = "user:source-guard-tests"
 name = "Test the source guard"
 kind = "shell"

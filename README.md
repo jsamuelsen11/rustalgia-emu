@@ -8,6 +8,8 @@
 Built with a focus on accuracy, performance, modular architecture, and cross-platform support.
 Relive the classics, rewritten in Rust. 🎮
 
+The documents are also published as a site at <https://jsamuelsen11.github.io/rustalgia-emu/>.
+
 ## Status
 
 Rustalgia is in its planning phase.
@@ -56,8 +58,10 @@ This installs every tool at the version recorded in `.config/mise.lock` and inst
 | `mise run fmt:check` | Fails if a formatter would change a file |
 | `mise run lint` | Runs every linter, including internal link checks |
 | `mise run links` | Checks internal and external links |
+| `mise run site` | Builds the documentation site and checks its types, tests, markup, and links |
+| `mise run site:preview` | Builds the site and serves it at `http://localhost:4321/rustalgia-emu/` |
 | `mise run security` | Scans for secrets and audits the CI workflows |
-| `mise run check` | Runs every pull request check except the title, without changing files |
+| `mise run check` | Runs every pull request check except the title; it writes only ignored build output |
 | `mise run pin` | Pins GitHub Actions to commit SHAs |
 | `mise run label-pr` | Sets a pull request's labels; needs `GH_REPO` and `PR_NUMBER` |
 
@@ -136,12 +140,14 @@ Install plugins with the `/plugin` command in Claude Code.
 
 ### Continuous integration
 
-Each pull request runs the `format`, `lint`, `security`, and `pr-title` jobs.
+Each pull request runs the `format`, `lint`, `security`, `site`, and `pr-title` jobs.
 `lint` checks internal links and heading anchors; it does not fetch external pages.
 The `gate` job passes when all of them succeed, and it is the one check a merge requires.
 A weekly job, `.github/workflows/links.yml`, checks external links,
 so a site that refuses or times out never blocks a pull request.
 Run `mise run links` to check them locally.
+
+A push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys it to GitHub Pages.
 
 A separate `label` job sets each pull request's labels: the kind of change from its title, the areas from its files,
 `controls` when it touches `.github/`, `.config/`, or `.claude/`,

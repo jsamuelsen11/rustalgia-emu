@@ -20,6 +20,7 @@ Read `README.md` and `docs/README.md` before writing anything.
 
 - Run `mise run check` before saying work is done.
   Run `mise run fmt` to fix formatting.
+- `mise run check` builds the site; a document must build into a page.
 - Never skip the git hooks with `--no-verify`, and never weaken a check to make a document pass.
   Fix the document.
 - Changes reach `main` through pull requests.
