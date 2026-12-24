@@ -9,7 +9,7 @@ if [ "${1:-}" = "--offline" ]; then
 fi
 
 if [ "$#" -eq 0 ]; then
-  git ls-files -z -- '*.md' | xargs -0 -r lychee --config .config/lychee.toml $offline --
+  git ls-files -z -- '*.md' '*.mdx' | xargs -0 -r lychee --config .config/lychee.toml $offline --
 else
   lychee --config .config/lychee.toml $offline -- "$@"
 fi

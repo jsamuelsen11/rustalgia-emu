@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { problemsIn } from './check-mdx.mjs';
+
+describe('problemsIn', () => {
+  it('accepts code, escapes, and comments', () => {
+    expect(problemsIn('# T\n\nPlain `{x}` and \\{y\\} and \\<z\\>. {/* a note */}\n')).toEqual([]);
+    expect(problemsIn('---\ntitle: T\n---\n\n# T\n\n{/* a note */}\n')).toEqual([]);
+    expect(problemsIn('# T\n\n```js\nimport x from "y";\n```\n')).toEqual([]);
+  });
+
+  it('refuses an import or an export', () => {
+    expect(problemsIn('import x from "./y.js"\n\n# T\n')[0]).toMatch(/import/);
+    expect(problemsIn('export const a = 1\n\n# T\n')[0]).toMatch(/export/);
+  });
+
+  it('refuses an expression and says how to write a brace', () => {
+    expect(problemsIn('# T\n\nUse {0} here.\n')[0]).toMatch(/\{0\}.*code/);
+    expect(problemsIn('# T\n\n{1 + 1}\n')[0]).toMatch(/\{1 \+ 1\}.*code/);
+    expect(problemsIn('# T\n\nAn empty {} pair.\n')[0]).toMatch(/\{\}.*code/);
+  });
+
+  it('reports every expression with its line', () => {
+    const problems = problemsIn('---\ntitle: T\n---\n\n# T\n\nUse {0} here.\n\n{1 + 1}\n');
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toMatch(/^7:5: /);
+    expect(problems[1]).toMatch(/^9:1: /);
+  });
+
+  it('reports a syntax error once', () => {
+    expect(problemsIn('# T\n\nUse <placeholder> here.\n')).toHaveLength(1);
+  });
+});
