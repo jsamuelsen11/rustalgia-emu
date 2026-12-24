@@ -4,6 +4,11 @@ import mermaid from 'astro-mermaid';
 import pagefind from 'astro-pagefind';
 import { defineConfig } from 'astro/config';
 import { BASE, docLinks } from './src/lib/doc-links';
+import { tableHeaders } from './src/lib/table-headers';
+import { taskLabels } from './src/lib/task-labels';
+
+// Mermaid's grey for the text on an arrow has too little contrast in the dark mode, so it takes the site's text colour.
+const DIAGRAM_CSS = '.edgeLabel, .edgeLabel p, .edgeLabel span { color: var(--color-text); }';
 
 export default defineConfig({
   site: 'https://jsamuelsen11.github.io',
@@ -14,8 +19,28 @@ export default defineConfig({
   // Mermaid redraws every diagram when `data-theme` changes on <html>, which the theme toggle sets.
   // `optimize` makes MDX write a task list's checkbox as `<input>`, not `<input/>`, which keeps the HTML check's
   // `void-style` rule passing.
-  integrations: [mermaid({ autoTheme: true }), mdx({ optimize: true }), pagefind()],
+  integrations: [
+    mermaid({ autoTheme: true, enableLog: false, mermaidConfig: { themeCSS: DIAGRAM_CSS } }),
+    mdx({ optimize: true }),
+    pagefind(),
+  ],
   markdown: {
-    processor: satteri({ mdastPlugins: [docLinks] }),
+    shikiConfig: {
+      transformers: [
+        {
+          // The highlighter's theme writes comments in a grey with a contrast of 3.04 on its background; this has 4.77.
+          // It matches one colour of the present theme, and goes when the theme becomes `css-variables`.
+          name: 'readable-comments',
+          tokens(lines) {
+            for (const token of lines.flat()) {
+              if (token.color?.toLowerCase() === '#6a737d') {
+                token.color = '#8b949e';
+              }
+            }
+          },
+        },
+      ],
+    },
+    processor: satteri({ mdastPlugins: [docLinks], hastPlugins: [taskLabels, tableHeaders] }),
   },
 });

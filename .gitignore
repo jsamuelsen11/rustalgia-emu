@@ -151,6 +151,8 @@ Pods/
 site/node_modules/
 site/dist/
 site/.astro/
+site/test-results/
+site/playwright-report/
 
 # Generic build folders and archives.
 build/

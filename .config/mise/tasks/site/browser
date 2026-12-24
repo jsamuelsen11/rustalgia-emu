@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+#MISE description="Test the built site in a browser: accessibility, search, and the outline (arguments: Playwright's)"
+#MISE depends=["site:build"]
+set -eu
+
+# The browser is the one the lockfile's Playwright expects: about 300 MB, downloaded once.
+# A11Y_ALL=1 scans every page, which takes several minutes.
+cd site
+pnpm exec playwright install --only-shell chromium
+exec pnpm exec playwright test "$@"

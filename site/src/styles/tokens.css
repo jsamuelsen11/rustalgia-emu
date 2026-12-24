@@ -5,7 +5,7 @@
   --color-page: #fbf5e6;
   --color-panel: #f5ecd6;
   --color-text: #2a2140;
-  --color-action: #c8501a;
+  --color-action: #ad4310;
   --color-accent: #5b3f9e;
   --color-line: color-mix(in srgb, var(--color-text) 20%, transparent);
   --color-muted: color-mix(in srgb, var(--color-text) 70%, var(--color-page));

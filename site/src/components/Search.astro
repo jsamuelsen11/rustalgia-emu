@@ -156,7 +156,7 @@ import { pageUrl } from '../lib/urls';
 
   .search .results mark {
     background: color-mix(in srgb, var(--color-action) 30%, transparent);
-    color: inherit;
+    color: var(--color-text);
   }
 </style>
 
@@ -164,11 +164,17 @@ import { pageUrl } from '../lib/urls';
   import { lookupIds } from '../lib/doc-ids';
   import type { DocRef } from '../lib/nav';
 
+  interface Found {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
   interface PagefindResult {
-    data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }>;
+    data: () => Promise<Found>;
   }
   interface Pagefind {
     options: (options: Record<string, unknown>) => Promise<void>;
+    destroy: () => Promise<void>;
     debouncedSearch: (
       query: string,
       options?: Record<string, unknown>,
@@ -198,7 +204,7 @@ import { pageUrl } from '../lib/urls';
     const idsUrl = dialog.dataset['idsUrl'] ?? '';
     const pagefindUrl = dialog.dataset['pagefindUrl'] ?? '';
     let ids: Promise<Record<string, DocRef[]>> | undefined;
-    let pagefind: Promise<Pagefind | undefined> | undefined;
+    let pagefind: Promise<Pagefind> | undefined;
     let latest = 0;
     const pageUrl = (route: string): string => `${base}/${route}`;
 
@@ -218,18 +224,35 @@ import { pageUrl } from '../lib/urls';
       return ids;
     };
 
-    const loadPagefind = (): Promise<Pagefind | undefined> => {
-      pagefind ??= (import(/* @vite-ignore */ pagefindUrl) as Promise<Pagefind>).then(
-        async (loaded) => {
-          await loaded.options({ baseUrl: `${base}/` });
-          return loaded;
-        },
-        () => {
-          pagefind = undefined;
-          return undefined;
-        },
-      );
+    const loadPagefind = (): Promise<Pagefind> => {
+      pagefind ??= (async () => {
+        // Pagefind leaves a promise of its own unhandled when its index is missing, so the index is looked for first.
+        const entry = await fetch(new URL('pagefind-entry.json', new URL(pagefindUrl, location.href)));
+        if (!entry.ok) {
+          throw new Error(`pagefind-entry.json answered ${entry.status}`);
+        }
+        const loaded = (await import(/* @vite-ignore */ pagefindUrl)) as Pagefind;
+        // The module outlives a failed load, and keeps an index that failed until it is told to let go.
+        await loaded.destroy();
+        await loaded.options({ baseUrl: `${base}/` });
+        return loaded;
+      })();
       return pagefind;
+    };
+
+    /** What Pagefind finds, or undefined when its script or its index cannot be read. */
+    const findText = async (query: string): Promise<Found[] | undefined> => {
+      const loading = loadPagefind();
+      try {
+        const search = await (await loading).debouncedSearch(query);
+        return await Promise.all((search?.results ?? []).slice(0, MAX_RESULTS).map((result) => result.data()));
+      } catch {
+        // As above, a failed load is not kept.
+        if (pagefind === loading) {
+          pagefind = undefined;
+        }
+        return undefined;
+      }
     };
 
     /** Two addresses are one document when their paths match once a trailing slash or index.html is ignored. */
@@ -252,29 +275,30 @@ import { pageUrl } from '../lib/urls';
       return span;
     };
 
-    const render = (hits: Hit[], message: string): void => {
-      list.replaceChildren(
-        ...hits.map((hit) => {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = hit.url;
-          const title = document.createElement('span');
-          title.className = 'title';
-          title.append(hit.title);
-          if (hit.pinned) {
-            const note = document.createElement('span');
-            note.className = 'pinned';
-            note.textContent = 'Exact identifier';
-            title.append(note);
-          }
-          link.append(title);
-          if (hit.excerpt !== undefined) {
-            link.append(excerptOf(hit.excerpt));
-          }
-          item.append(link);
-          return item;
-        }),
-      );
+    const itemsFor = (hits: Hit[]): HTMLLIElement[] =>
+      hits.map((hit) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = hit.url;
+        const title = document.createElement('span');
+        title.className = 'title';
+        title.append(hit.title);
+        if (hit.pinned) {
+          const note = document.createElement('span');
+          note.className = 'pinned';
+          note.textContent = 'Exact identifier';
+          title.append(note);
+        }
+        link.append(title);
+        if (hit.excerpt !== undefined) {
+          link.append(excerptOf(hit.excerpt));
+        }
+        item.append(link);
+        return item;
+      });
+
+    const show = (hits: Hit[], message: string): void => {
+      list.replaceChildren(...itemsFor(hits));
       status.textContent = message;
     };
 
@@ -282,7 +306,7 @@ import { pageUrl } from '../lib/urls';
       const query = input.value.trim();
       const turn = ++latest;
       if (query === '') {
-        render([], '');
+        show([], '');
         return;
       }
       const pinned: Hit[] = lookupIds(query, await loadIds()).map((ref) => ({
@@ -293,31 +317,39 @@ import { pageUrl } from '../lib/urls';
       if (turn !== latest) {
         return;
       }
-      const engine = await loadPagefind();
-      const search = await engine?.debouncedSearch(query);
+      // An exact identifier needs no index, so it shows at once. What Pagefind finds is added below it, and the
+      // items already shown stay in place, because one of them may have the focus.
+      // An identifier of an earlier query goes at once too; other results stay until the new ones replace them.
+      if (pinned.length > 0 || list.querySelector('.pinned') !== null) {
+        show(pinned, '');
+      }
+      const found = await findText(query);
       if (turn !== latest) {
         return;
       }
-      if (engine === undefined) {
-        render(pinned, pinned.length > 0 ? '' : 'Full-text search is not available on this page.');
-        return;
-      }
-      const found = await Promise.all((search?.results ?? []).slice(0, MAX_RESULTS).map((result) => result.data()));
-      if (turn !== latest) {
+      if (found === undefined) {
+        if (pinned.length === 0) {
+          show([], '');
+        }
+        status.textContent = 'Full-text search is not available on this page.';
         return;
       }
       const seen = new Set(pinned.map((hit) => key(hit.url)));
-      const hits = [...pinned];
+      const others: Hit[] = [];
       for (const data of found) {
         if (!seen.has(key(data.url))) {
           seen.add(key(data.url));
-          hits.push({ url: data.url, title: data.meta.title ?? data.url, pinned: false, excerpt: data.excerpt });
+          others.push({ url: data.url, title: data.meta.title ?? data.url, pinned: false, excerpt: data.excerpt });
         }
       }
-      render(
-        hits,
-        hits.length === 0 ? 'No documents match.' : `${hits.length} ${hits.length === 1 ? 'result' : 'results'}`,
-      );
+      const total = pinned.length + others.length;
+      const message = total === 0 ? 'No documents match.' : `${total} ${total === 1 ? 'result' : 'results'}`;
+      if (pinned.length > 0) {
+        list.append(...itemsFor(others));
+        status.textContent = message;
+      } else {
+        show(others, message);
+      }
     };
 
     const open = (): void => {
@@ -325,7 +357,10 @@ import { pageUrl } from '../lib/urls';
         dialog.showModal();
         input.select();
         void loadIds();
-        void loadPagefind();
+        // A failure here is reported by the search that follows.
+        loadPagefind().catch(() => {
+          pagefind = undefined;
+        });
       }
     };
 
