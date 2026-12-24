@@ -20,6 +20,8 @@ for (const [query, route] of [
   test(`gives the document of ${query} first`, async ({ page }) => {
     const results = await search(page, query);
     await expect(results.first()).toHaveAttribute('href', `${BASE}/${route}`);
+    // Pinned as an identifier, not merely ranked first by Pagefind.
+    await expect(results.first()).toContainText('Exact identifier');
   });
 }
 
@@ -47,6 +49,35 @@ test('shows an identifier before Pagefind answers, and keeps focus on it when th
   await expect(results.nth(1)).toBeVisible();
   await expect(results.first()).toBeFocused();
   await expect(results.first()).toHaveAttribute('href', `${BASE}/${REQ_42}`);
+});
+
+test('takes an identifier away when the next query has none, before Pagefind answers', async ({ page }) => {
+  // Never answered: the requests hang until the page closes.
+  await page.route('**/pagefind/**', () => undefined);
+  const results = await search(page, 'REQ-0042');
+  await expect(results).toHaveCount(1);
+  await page.getByRole('searchbox').fill('save states');
+  await expect(results).toHaveCount(0);
+});
+
+test('says when the index cannot load, keeps an identifier, and searches once the index is back', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  // Pagefind's scripts load; the files of its index do not.
+  const index = /\/pagefind\/(?!pagefind(-worker)?\.js)/;
+  await page.route(index, (route) => route.abort());
+  const results = await search(page, 'REQ-0042');
+  const status = page.locator('[data-search-status]');
+  const unavailable = 'Full-text search is not available on this page.';
+  await expect(status).toHaveText(unavailable);
+  await expect(results).toHaveCount(1);
+  await page.getByRole('searchbox').fill('save states');
+  await expect(results).toHaveCount(0);
+  await expect(status).toHaveText(unavailable);
+  expect(errors).toEqual([]);
+  await page.unroute(index);
+  await page.getByRole('searchbox').fill('save state');
+  await expect(results.first()).toBeVisible();
 });
 
 test('has no accessibility fault with its results open', async ({ page }) => {

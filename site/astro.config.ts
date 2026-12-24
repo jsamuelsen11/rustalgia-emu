@@ -29,6 +29,7 @@ export default defineConfig({
       transformers: [
         {
           // The highlighter's theme writes comments in a grey with a contrast of 3.04 on its background; this has 4.77.
+          // It matches one colour of the present theme, and goes when the theme becomes `css-variables`.
           name: 'readable-comments',
           tokens(lines) {
             for (const token of lines.flat()) {
