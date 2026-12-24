@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 #MISE description="Lint the site's Astro, TypeScript and JavaScript"
-#MISE depends=["site:install"]
+#MISE depends=["site:sync"]
 set -eu
 
 # Arguments are repository paths; the tool runs inside site/.
