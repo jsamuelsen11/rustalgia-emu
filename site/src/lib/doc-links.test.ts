@@ -34,4 +34,11 @@ describe('rewriteLink', () => {
   it('leaves other files inside docs/ as given', () => {
     expect(rewriteLink('../assets/banner.webp', from, base)).toBe('../assets/banner.webp');
   });
+
+  it('works the same from an MDX document', () => {
+    const mdx = 'adr/0009-x.mdx';
+    expect(rewriteLink('0008-z.mdx', mdx, base)).toBe('/rustalgia-emu/adr/0008-z/');
+    expect(rewriteLink('index.mdx', mdx, base)).toBe('/rustalgia-emu/adr/');
+    expect(rewriteLink('../index.mdx#status', mdx, base)).toBe('/rustalgia-emu/guide/#status');
+  });
 });
