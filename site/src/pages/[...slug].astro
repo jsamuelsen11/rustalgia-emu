@@ -14,6 +14,10 @@ export async function getStaticPaths() {
   const entries = await getCollection('docs');
   return Promise.all(
     entries.map(async (entry) => {
+      // getStaticPaths runs apart from the rest of this file, so the check is written inside it.
+      if (entry.filePath === undefined) {
+        throw new Error(`The loader gave no file path for ${entry.id}, so the link to it on GitHub cannot be made`);
+      }
       const { Content, headings } = await render(entry);
       return {
         params: { slug: entry.id.replace(/\/$/, '') },
@@ -22,7 +26,7 @@ export async function getStaticPaths() {
           headings,
           route: entry.id,
           // The loader's path is relative to the project folder, `site/`; GitHub wants it from the repository root.
-          filePath: entry.filePath === undefined ? undefined : posix.join('site', entry.filePath),
+          filePath: posix.join('site', entry.filePath),
           title: titleOf(entry.id, entry.data.title, headings),
           status: entry.data.status,
           date: entry.data.date,
@@ -36,7 +40,7 @@ interface Props {
   Content: Awaited<ReturnType<typeof render>>['Content'];
   headings: Awaited<ReturnType<typeof render>>['headings'];
   route: string;
-  filePath: string | undefined;
+  filePath: string;
   title: string;
   status: Status | undefined;
   date: Date | undefined;
@@ -45,6 +49,6 @@ interface Props {
 const { Content, headings, route, filePath, title, status, date } = Astro.props;
 ---
 
-<DocLayout title={title} route={route} filePath={filePath ?? ''} headings={headings} status={status} date={date}>
+<DocLayout title={title} route={route} filePath={filePath} headings={headings} status={status} date={date}>
   <Content />
 </DocLayout>
