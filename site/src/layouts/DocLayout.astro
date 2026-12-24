@@ -1,0 +1,51 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Outline from '../components/Outline.astro';
+import PrevNext from '../components/PrevNext.astro';
+import Sidebar from '../components/Sidebar.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import TopBar from '../components/TopBar.astro';
+import { getDocRefs } from '../lib/doc-refs';
+import { breadcrumbs, neighbours } from '../lib/nav';
+import type { Status } from '../lib/status';
+import { sourceUrl } from '../lib/urls';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  route: string;
+  /** The document's file, relative to the repository root. */
+  filePath: string;
+  headings: { depth: number; slug: string; text: string }[];
+  status?: Status | undefined;
+  date?: Date | undefined;
+}
+
+const { title, route, filePath, headings, status, date } = Astro.props;
+const routes = await getDocRefs();
+const { prev, next } = neighbours(route, routes);
+---
+
+<Base title={`${title} | Rustalgia`}>
+  <TopBar routes={routes} current={route} />
+  <div class="page">
+    <aside class="side">
+      <Sidebar route={route} routes={routes} />
+    </aside>
+    <article class="doc">
+      <Breadcrumbs trail={breadcrumbs(route, title)} />
+      <p class="meta">
+        {status && <StatusBadge status={status} />}
+        {date && <time datetime={date.toISOString().slice(0, 10)}>{date.toISOString().slice(0, 10)}</time>}
+        <a href={sourceUrl(filePath)}>View the file on GitHub</a>
+      </p>
+      <div class="prose">
+        <slot />
+      </div>
+      <PrevNext prev={prev} next={next} />
+    </article>
+    <aside class="toc">
+      <Outline headings={headings} />
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,68 @@
+---
+import type { NavNode } from '../lib/nav';
+import { pageUrl } from '../lib/urls';
+import SidebarNode from './SidebarNode.astro';
+
+interface Props {
+  node: NavNode;
+  /** The route of the page being shown. */
+  route: string;
+}
+
+const { node, route } = Astro.props;
+/** True when the node is the page, or holds it somewhere below. */
+const holds = (candidate: NavNode): boolean => candidate.route === route || candidate.children.some(holds);
+const current = node.route === route;
+---
+
+<li>
+  {node.children.length > 0 ? (
+    <details open={holds(node)}>
+      <summary>
+        <a href={pageUrl(node.route)} aria-current={current ? 'page' : undefined}>
+          {node.title}
+        </a>
+      </summary>
+      <ul>
+        {node.children.map((child) => (
+          <SidebarNode node={child} route={route} />
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <a href={pageUrl(node.route)} aria-current={current ? 'page' : undefined}>
+      {node.title}
+    </a>
+  )}
+</li>
+
+<style>
+  li {
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.15rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a[aria-current] {
+    color: var(--color-action);
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+</style>

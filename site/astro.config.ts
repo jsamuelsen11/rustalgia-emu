@@ -1,5 +1,6 @@
 import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
+import mermaid from 'astro-mermaid';
 import { defineConfig } from 'astro/config';
 import { BASE, docLinks } from './src/lib/doc-links';
 
@@ -8,7 +9,8 @@ export default defineConfig({
   base: BASE,
   trailingSlash: 'always',
   // MDX extends the markdown configuration by default, so `docLinks` also runs on .mdx documents.
-  integrations: [mdx()],
+  // Mermaid redraws every diagram when `data-theme` changes on <html>, which the theme toggle sets.
+  integrations: [mermaid({ autoTheme: true }), mdx()],
   markdown: {
     processor: satteri({ mdastPlugins: [docLinks] }),
   },

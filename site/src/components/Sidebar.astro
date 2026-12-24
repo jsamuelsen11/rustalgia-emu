@@ -1,0 +1,39 @@
+---
+import { sectionOf, sidebarFor, type DocRef } from '../lib/nav';
+import SidebarNode from './SidebarNode.astro';
+
+interface Props {
+  route: string;
+  routes: DocRef[];
+}
+
+const { route, routes } = Astro.props;
+const label = sectionOf(route).label;
+const tree = sidebarFor(route, routes);
+---
+
+<details class="fold sidebar" data-fold open>
+  <summary>{label} pages</summary>
+  <nav aria-label={`${label} pages`}>
+    <ul>
+      {tree.map((node) => (
+        <SidebarNode node={node} route={route} />
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  nav {
+    font-size: 0.95rem;
+  }
+</style>
+
+<script>
+  import '../scripts/fold';
+</script>

@@ -1,0 +1,150 @@
+/* Structure and readable type. The typefaces and the final look come later. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+
+/* The page: sidebar, document, outline. */
+.page {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr) 14rem;
+  gap: 2rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.side,
+.toc {
+  position: sticky;
+  top: 4rem;
+  align-self: start;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+}
+
+.doc {
+  min-width: 0;
+  max-width: 50rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* The sidebar and the outline fold into a menu on a narrow screen. */
+.fold > summary {
+  display: none;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.4rem;
+  background: var(--color-panel);
+  cursor: pointer;
+}
+
+@media (width <= 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .side,
+  .toc {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .toc {
+    order: -1;
+  }
+
+  .side {
+    order: -2;
+  }
+
+  .fold > summary {
+    display: block;
+  }
+}
+
+/* The document body. */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  color: var(--color-accent);
+  line-height: 1.25;
+  scroll-margin-top: 4rem;
+}
+
+.prose h4,
+.prose h5,
+.prose h6 {
+  scroll-margin-top: 4rem;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--color-panel);
+}
+
+.prose code {
+  font-size: 0.9em;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-line);
+}
+
+.prose img,
+.prose svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose pre.mermaid {
+  background: transparent;
+  text-align: center;
+}

@@ -1,8 +1,11 @@
 ---
+import { posix } from 'node:path';
 import { getCollection, render } from 'astro:content';
-import Base from '../layouts/Base.astro';
+import DocLayout from '../layouts/DocLayout.astro';
+import { titleOf } from '../lib/doc-refs';
 import { listDocuments } from '../lib/docs-source';
 import { assertUniqueRoutes } from '../lib/routes';
+import type { Status } from '../lib/status';
 
 export async function getStaticPaths() {
   // The collection's id is the route, so two colliding documents would merge into one entry before this runs.
@@ -12,10 +15,18 @@ export async function getStaticPaths() {
   return Promise.all(
     entries.map(async (entry) => {
       const { Content, headings } = await render(entry);
-      const heading = headings.find((candidate) => candidate.depth === 1);
       return {
         params: { slug: entry.id.replace(/\/$/, '') },
-        props: { Content, title: entry.data.title ?? heading?.text ?? entry.id },
+        props: {
+          Content,
+          headings,
+          route: entry.id,
+          // The loader's path is relative to the project folder, `site/`; GitHub wants it from the repository root.
+          filePath: entry.filePath === undefined ? undefined : posix.join('site', entry.filePath),
+          title: titleOf(entry.id, entry.data.title, headings),
+          status: entry.data.status,
+          date: entry.data.date,
+        },
       };
     }),
   );
@@ -23,14 +34,17 @@ export async function getStaticPaths() {
 
 interface Props {
   Content: Awaited<ReturnType<typeof render>>['Content'];
+  headings: Awaited<ReturnType<typeof render>>['headings'];
+  route: string;
+  filePath: string | undefined;
   title: string;
+  status: Status | undefined;
+  date: Date | undefined;
 }
 
-const { Content, title } = Astro.props;
+const { Content, headings, route, filePath, title, status, date } = Astro.props;
 ---
 
-<Base title={title}>
-  <main>
-    <Content />
-  </main>
-</Base>
+<DocLayout title={title} route={route} filePath={filePath ?? ''} headings={headings} status={status} date={date}>
+  <Content />
+</DocLayout>

@@ -1,0 +1,27 @@
+---
+import type { Status } from '../lib/status';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+// Superseded, retired, and completed share one grey; the word itself says which.
+const tone = ['superseded', 'retired', 'completed'].includes(status) ? 'inactive' : status;
+---
+
+<span class="badge" style={`--tone: var(--status-${tone}); --tone-text: var(--status-${tone}-text)`}>
+  {status}
+</span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--tone);
+    color: var(--tone-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>

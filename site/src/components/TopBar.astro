@@ -1,0 +1,206 @@
+---
+import { SECTIONS, dropdownFor, sectionOf, type DocRef } from '../lib/nav';
+import { REPOSITORY, pageUrl } from '../lib/urls';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  routes: DocRef[];
+  /** The route of the page being shown; its section is marked as current. */
+  current?: string | undefined;
+}
+
+const { routes, current } = Astro.props;
+const here = current === undefined ? undefined : sectionOf(current);
+const entries = SECTIONS.map((section) => ({
+  section,
+  menu: dropdownFor(section, routes),
+  isCurrent: section === here,
+}));
+---
+
+<header class="topbar">
+  <a class="logo" href={pageUrl('')}>
+    Rustalgia
+  </a>
+  <nav aria-label="Sections">
+    <ul class="sections">
+      {entries.map(({ section, menu, isCurrent }) => (
+        <li class="entry" data-entry>
+          <a href={pageUrl(section.href)} aria-current={isCurrent ? 'true' : undefined}>
+            {section.label}
+          </a>
+          {menu.length > 0 && (
+            <>
+              <button
+                type="button"
+                class="more"
+                aria-expanded="false"
+                aria-controls={`menu-${section.label.toLowerCase()}`}
+                aria-label={`${section.label} pages`}
+                data-more
+              />
+              <ul class="menu" id={`menu-${section.label.toLowerCase()}`}>
+                {menu.map((item) => (
+                  <li>
+                    <a href={pageUrl(item.href)}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="tools">
+    <a href={REPOSITORY}>GitHub</a>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-panel);
+  }
+
+  .logo {
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .entry > a {
+    padding: 0.4rem 0.25rem 0.4rem 0.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .entry > a[aria-current] {
+    border-bottom: 2px solid var(--color-action);
+  }
+
+  .more {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .more::before {
+    content: '\25BE';
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-panel);
+    list-style: none;
+  }
+
+  .menu a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .menu a:hover,
+  .menu a:focus-visible {
+    background: var(--color-page);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+  }
+
+  @media (width <= 60rem) {
+    /* On a phone a dropdown would run off the screen, so an opened one unfolds in place under its entry. */
+    .menu {
+      position: static;
+      flex-basis: 100%;
+    }
+
+    .topbar {
+      position: static;
+    }
+  }
+
+  /* Open on keyboard focus anywhere inside, when the button was clicked, and on pointer hover. */
+  .entry:focus-within > .menu,
+  .more[aria-expanded='true'] + .menu {
+    display: block;
+  }
+
+  @media (hover: hover) {
+    .entry:hover > .menu {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-more]');
+  const closeAll = (except?: HTMLButtonElement) => {
+    for (const button of buttons) {
+      if (button !== except) {
+        button.setAttribute('aria-expanded', 'false');
+      }
+    }
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeAll(button);
+      button.setAttribute('aria-expanded', String(open));
+    });
+  }
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Node) || !event.target.parentElement?.closest('[data-entry]')) {
+      closeAll();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeAll();
+    }
+  });
+</script>

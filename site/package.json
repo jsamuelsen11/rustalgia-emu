@@ -9,12 +9,15 @@
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/mdx": "^8.2.1",
     "astro": "7.5.3",
+    "astro-mermaid": "^2.2.2",
+    "mermaid": "^12.4.1",
     "tinyglobby": "^0.2.17"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
+    "cheerio": "^1.2.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",

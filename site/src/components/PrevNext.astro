@@ -1,0 +1,57 @@
+---
+import type { DocRef } from '../lib/nav';
+import { pageUrl } from '../lib/urls';
+
+interface Props {
+  prev?: DocRef | undefined;
+  next?: DocRef | undefined;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{(prev ?? next) && (
+  <nav class="prev-next" aria-label="Previous and next">
+    {prev ? (
+      <a class="prev" href={pageUrl(prev.route)} rel="prev">
+        <small>Previous</small>
+        {prev.title}
+      </a>
+    ) : (
+      <span />
+    )}
+    {next && (
+      <a class="next" href={pageUrl(next.route)} rel="next">
+        <small>Next</small>
+        {next.title}
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  .prev-next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-panel);
+  }
+
+  small {
+    display: block;
+    color: var(--color-muted);
+  }
+
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+</style>
