@@ -1,5 +1,6 @@
 /** Every document as a `DocRef`, for the navigation, and as a `DocRecord`, for the lists. Built once per build. */
 import { getCollection, render } from 'astro:content';
+import { citedBy } from './backlinks';
 import { docIdOf } from './doc-ids';
 import { kindOf, type DocRecord } from './doc-records';
 import { docPathOf } from './docs-source';
@@ -11,6 +12,7 @@ export function titleOf(route: string, title: string | undefined, headings: { de
 }
 
 let cached: Promise<DocRef[]> | undefined;
+let cachedCitedBy: Promise<Map<string, DocRecord[]>> | undefined;
 let cachedRecords: Promise<DocRecord[]> | undefined;
 
 export function getDocRefs(): Promise<DocRef[]> {
@@ -55,4 +57,10 @@ export function getDocRecords(): Promise<DocRecord[]> {
     });
   })();
   return cachedRecords;
+}
+
+/** Who cites each route, worked out once per build from the links of every document. */
+export function getCitedBy(): Promise<Map<string, DocRecord[]>> {
+  cachedCitedBy ??= getDocRecords().then(citedBy);
+  return cachedCitedBy;
 }

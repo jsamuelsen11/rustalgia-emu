@@ -1,0 +1,79 @@
+---
+import type { DocRecord } from '../lib/doc-records';
+import { pageUrl } from '../lib/urls';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  /** The documents that link to this page, in the order to show them. */
+  citing: DocRecord[];
+}
+
+const SHOWN = 10;
+
+const { citing } = Astro.props;
+const first = citing.slice(0, SHOWN);
+const rest = citing.slice(SHOWN);
+---
+
+{citing.length > 0 && (
+  <section class="cited-by" aria-labelledby="cited-by-heading" data-pagefind-ignore>
+    <h2 id="cited-by-heading">
+      Cited by <span class="count">{citing.length}</span>
+    </h2>
+    <ul>
+      {first.map((doc) => (
+        <li>
+          <a href={pageUrl(doc.route)}>{doc.title}</a>
+          {doc.status && <StatusBadge status={doc.status} />}
+        </li>
+      ))}
+    </ul>
+    {rest.length > 0 && (
+      <details>
+        <summary>Show {rest.length} more</summary>
+        <ul>
+          {rest.map((doc) => (
+            <li>
+              <a href={pageUrl(doc.route)}>{doc.title}</a>
+              {doc.status && <StatusBadge status={doc.status} />}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </section>
+)}
+
+<style>
+  .cited-by {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .count {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  ul {
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding: 0.25rem 0;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--color-accent);
+  }
+</style>

@@ -37,3 +37,10 @@ for (const route of process.env['A11Y_ALL'] === '1' ? everyPage() : PAGES) {
     await expectAccessible(page);
   });
 }
+
+test('has no accessibility fault with the list of citing documents open: /adr/0006', async ({ page }) => {
+  await page.goto('adr/0006-read-sources-by-tier-under-a-compatibility-test/');
+  await page.locator('.cited-by details > summary').click();
+  await expect(page.locator('.cited-by details')).toHaveAttribute('open', '');
+  await expectAccessible(page);
+});

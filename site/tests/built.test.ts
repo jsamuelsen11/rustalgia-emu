@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { load, type CheerioAPI } from 'cheerio';
 import { hastToHtml, mdxToHast } from 'satteri';
 import { describe, expect, it } from 'vitest';
+import { citedBy, linkedRoutes } from '../src/lib/backlinks';
+import { docIdOf } from '../src/lib/doc-ids';
+import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
 import { routeFor } from '../src/lib/routes';
@@ -37,6 +40,7 @@ function folderStartingWith(parent: string, prefix: string): string {
   return found;
 }
 
+const ADR_6 = `adr/${folderStartingWith('adr', '0006-')}`;
 const ADR_9 = `adr/${folderStartingWith('adr', '0009-')}`;
 const DESIGN = 'designs/2026-12-23-docs-site-design';
 
@@ -233,6 +237,77 @@ describe('a page without an index table', () => {
       expect(page(route)('[data-index]'), route).toHaveLength(0);
       expect(page(route)('.prose > h1[id]'), route).toHaveLength(1);
     }
+  });
+});
+
+/** Every document, with its text read from its file, as the site's code reads it. */
+async function records(): Promise<DocRecord[]> {
+  return (await listDocuments()).map((docPath): DocRecord => {
+    const id = docIdOf(docPath);
+    return {
+      ...(id === undefined ? {} : { id }),
+      route: routeFor(docPath),
+      title: docPath,
+      docPath,
+      kind: kindOf(docPath),
+      source: readFileSync(`${DOCS}${docPath}`, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, ''),
+    };
+  });
+}
+
+describe('the "Cited by" section', async () => {
+  const all = await records();
+  const map = citedBy(all);
+
+  it('shows 10 entries of ADR 0006 and the rest in a details element, and lists no folder guide', () => {
+    const $ = page(ADR_6);
+    const section = $('main section.cited-by');
+    expect(section).toHaveLength(1);
+    const total = map.get(`${ADR_6}/`)?.length ?? 0;
+    expect(total).toBeGreaterThan(10);
+    expect(section.find('h2').text()).toBe(`Cited by ${String(total)}`);
+    expect(section.find(':scope > ul > li')).toHaveLength(10);
+    expect(section.find('details > ul > li')).toHaveLength(total - 10);
+    expect(section.find('details > summary').text()).toBe(`Show ${String(total - 10)} more`);
+    const listed = section
+      .find('li a')
+      .map((_, link) => $(link).attr('href'))
+      .get();
+    expect(listed).toHaveLength(total);
+    const guides = all.filter((record) => record.kind === 'guide').map((record) => `${BASE}/${record.route}`);
+    expect(listed.filter((href) => guides.includes(href))).toEqual([]);
+  });
+
+  it('lists on every page the documents whose sources link to it, and has no section where none do', () => {
+    for (const record of all) {
+      const $page = page(record.route);
+      const section = $page('section.cited-by');
+      const expected = map.get(record.route) ?? [];
+      expect(section, record.route).toHaveLength(expected.length === 0 ? 0 : 1);
+      const listed = section
+        .find('li a')
+        .map((_, link) => $page(link).attr('href'))
+        .get();
+      expect(listed, record.route).toEqual(expected.map((citing) => `${BASE}/${citing.route}`));
+      for (const citing of expected) {
+        expect(linkedRoutes(citing.source, citing.docPath), `${citing.docPath} to ${record.route}`).toContain(
+          record.route,
+        );
+      }
+    }
+  }, 30_000);
+
+  it('keeps the section out of the search index and out of the outline', () => {
+    const $page = page(ADR_6);
+    expect($page('section.cited-by').closest('[data-pagefind-ignore]')).toHaveLength(1);
+    expect($page('main [data-pagefind-body] .cited-by')).toHaveLength(0);
+    expect($page('.outline a[href]').filter((_, link) => /cited/i.test($page(link).text()))).toHaveLength(0);
+  });
+
+  it('shows no section on a page that nothing cites', () => {
+    const uncited = all.find((record) => !map.has(record.route));
+    expect(uncited).toBeDefined();
+    expect(page(uncited?.route ?? '')('.cited-by')).toHaveLength(0);
   });
 });
 
