@@ -1,17 +1,13 @@
 ---
-import { readdirSync } from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { listDocuments } from '../lib/docs-source';
 import { assertUniqueRoutes } from '../lib/routes';
 
 export async function getStaticPaths() {
   // The collection's id is the route, so two colliding documents would merge into one entry before this runs.
-  // The check therefore reads the files themselves, from the same folder the loader reads.
-  assertUniqueRoutes(
-    readdirSync('../docs', { recursive: true, encoding: 'utf8' })
-      .filter((path) => /\.mdx?$/i.test(path))
-      .sort(),
-  );
+  // The check therefore lists the files itself, with the same folder and pattern as the loader.
+  assertUniqueRoutes(await listDocuments());
   const entries = await getCollection('docs');
   return Promise.all(
     entries.map(async (entry) => {

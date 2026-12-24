@@ -2,6 +2,7 @@
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineMdastPlugin } from 'satteri';
+import { DOCS_URL } from './docs-source';
 import { isPage, routeFor } from './routes';
 
 /** The prefix the site is served under; `astro.config.ts` reads it from here. */
@@ -10,7 +11,7 @@ export const BASE = '/rustalgia-emu';
 /** Where the repository lives on GitHub: the target of links to files that have no page. */
 const REPOSITORY = 'https://github.com/jsamuelsen11/rustalgia-emu';
 
-const DOCS_ROOT = fileURLToPath(new URL('../../../docs/', import.meta.url));
+const DOCS_ROOT = fileURLToPath(DOCS_URL);
 const EXTENSION = /\.(?:md|mdx)$/i;
 const SCHEME = /^(?:[a-z][a-z0-9+.-]*:|\/)/i;
 
