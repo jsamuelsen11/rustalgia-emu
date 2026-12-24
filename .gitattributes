@@ -12,3 +12,4 @@
 
 # Generated files: collapsed by default in GitHub pull request diffs.
 .config/mise.lock linguist-generated
+site/pnpm-lock.yaml linguist-generated

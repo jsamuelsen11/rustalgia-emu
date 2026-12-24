@@ -11,9 +11,9 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Rustalgia authors"
 SPDX-License-Identifier = "GPL-3.0-or-later OR CC-BY-SA-4.0"
 
-# Code: scripts and hooks are under the code's licence only.
+# Code: scripts, hooks, and the documentation site are under the code's licence only.
 [[annotations]]
-path = [".claude/hooks/*.sh", ".config/mise/tasks/**"]
+path = [".claude/hooks/*.sh", ".config/mise/tasks/**", "site/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The Rustalgia authors"
 SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -48,6 +48,7 @@ pre-commit:
               - LICENSE
               - "LICENSES/**"
               - "**/*.lock"
+              - "**/pnpm-lock.yaml"
             run: mise run lint:vale -- {staged_files}
           - name: typos
             run: mise run lint:typos -- {staged_files}

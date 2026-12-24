@@ -2,6 +2,7 @@
   "Exclude": [
     "^LICENSE$",
     "^LICENSES/",
-    "\\.lock$"
+    "\\.lock$",
+    "(^|/)pnpm-lock\\.yaml$"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "name": "rustalgia-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

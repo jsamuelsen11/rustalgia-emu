@@ -16,6 +16,8 @@ shfmt = "latest"
 "aqua:Latias94/merman" = "latest"
 "aqua:jackchuka/mdschema" = "latest"
 "pipx:reuse" = "latest"
+node = "24"
+pnpm = "12"
 
 [tasks.fmt]
 description = "Rewrite files with every formatter"
@@ -55,4 +57,4 @@ description = "Run every pull request check except the title, without changing f
 depends = ["fmt:check", "lint", "security"]
 
 [hooks]
-postinstall = "lefthook install"
+postinstall = ["lefthook install", "mise run site:install"]
