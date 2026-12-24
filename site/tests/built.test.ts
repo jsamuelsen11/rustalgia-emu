@@ -2,10 +2,15 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { load } from 'cheerio';
+import { load, type CheerioAPI } from 'cheerio';
+import { hastToHtml, mdxToHast, type HastNode } from 'satteri';
 import { describe, expect, it } from 'vitest';
+import { citedBy, linkedRoutes } from '../src/lib/backlinks';
+import { docIdOf } from '../src/lib/doc-ids';
+import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
+import { routeFor } from '../src/lib/routes';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const DOCS = fileURLToPath(DOCS_URL);
@@ -35,6 +40,7 @@ function folderStartingWith(parent: string, prefix: string): string {
   return found;
 }
 
+const ADR_6 = `adr/${folderStartingWith('adr', '0006-')}`;
 const ADR_9 = `adr/${folderStartingWith('adr', '0009-')}`;
 const DESIGN = 'designs/2026-12-23-docs-site-design';
 
@@ -170,6 +176,149 @@ describe('the research roadmap', () => {
     expect(done.length).toBeGreaterThan(0);
     expect(boxes.filter('[checked][aria-label="Done"]')).toHaveLength(done.length);
     expect(boxes.filter(':not([checked])[aria-label="Not done"]')).toHaveLength(boxes.length - done.length);
+  });
+});
+
+/** The words a reader sees in an element, with the end of a block or a cell also ending a word. */
+function words($: CheerioAPI, selector: string): string[] {
+  const part = $(selector).clone();
+  part.find('h1, h2, h3, h4, h5, h6, p, li, th, td, pre, summary').append(' ');
+  return part.text().split(/\s+/).filter(Boolean);
+}
+
+/** HTML tags in MDX, such as `<kbd>`, as ordinary elements; `hastToHtml` would drop them with the text in them. */
+function withTags(node: HastNode): HastNode {
+  if (!('children' in node)) {
+    return node;
+  }
+  const children = node.children.map(withTags);
+  return node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement'
+    ? ({ type: 'element', tagName: node.name ?? 'span', properties: {}, children } as HastNode)
+    : ({ ...node, children } as HastNode);
+}
+
+describe.each([
+  { folder: 'requirements', name: 'All requirements' },
+  { folder: 'adr', name: 'All decisions' },
+  { folder: 'research', name: 'All research notes' },
+  { folder: 'roadmap', name: 'All roadmaps' },
+])('the index table of $folder/', async ({ folder, name }) => {
+  const $ = page(folder);
+  const documents = (await listDocuments()).filter(
+    (path) => path.startsWith(`${folder}/`) && !path.endsWith('/index.mdx'),
+  );
+
+  it('has one row for each document, which links to it', () => {
+    const links = $('[data-index] tbody tr')
+      .map((_, row) => $(row).find('a').attr('href'))
+      .get();
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.toSorted()).toEqual(documents.map((path) => `${BASE}/${routeFor(path)}`).toSorted());
+    expect($('[data-index] tbody tr[hidden]')).toHaveLength(0);
+  });
+
+  it('is a named region under the title, left out of the search index', () => {
+    const region = $('.prose > h1[id] + [data-index]');
+    expect(region).toHaveLength(1);
+    expect(region.is('section[data-pagefind-ignore]')).toBe(true);
+    expect(region.attr('aria-label')).toBe(name);
+    expect(region.find('th').length).toBeGreaterThan(0);
+    expect(region.find('th:not([scope="col"])')).toHaveLength(0);
+  });
+
+  it('keeps its filter hidden until scripts run', () => {
+    expect($('[data-index-filter]')).toHaveLength(1);
+    expect($('[data-index-filter]').is('[hidden]')).toBe(true);
+    expect($('[data-index] :is(input, select, [role="status"])').not('[data-index-filter] *')).toHaveLength(0);
+  });
+
+  it('leaves the words of the guide as they are in its file', () => {
+    const guide = page(folder);
+    guide('[data-index]').remove();
+    const tree = mdxToHast(source(`${folder}/index`), { features: { smartPunctuation: true } });
+    const inFile = load(`<main>${hastToHtml(withTags(tree))}</main>`);
+    expect(words(inFile, 'main').length).toBeGreaterThan(100);
+    expect(words(guide, '.prose')).toEqual(words(inFile, 'main'));
+  });
+});
+
+describe('a page without an index table', () => {
+  it('has none: a guide of another folder, and a document', () => {
+    for (const route of ['designs', 'research/topics', ADR_9]) {
+      expect(page(route)('[data-index]'), route).toHaveLength(0);
+      expect(page(route)('.prose > h1[id]'), route).toHaveLength(1);
+    }
+  });
+});
+
+/** Every document, with its text read from its file, as the site's code reads it. */
+async function records(): Promise<DocRecord[]> {
+  return (await listDocuments()).map((docPath): DocRecord => {
+    const id = docIdOf(docPath);
+    return {
+      ...(id === undefined ? {} : { id }),
+      route: routeFor(docPath),
+      title: docPath,
+      docPath,
+      kind: kindOf(docPath),
+      source: readFileSync(`${DOCS}${docPath}`, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, ''),
+    };
+  });
+}
+
+describe('the "Cited by" section', async () => {
+  const all = await records();
+  const map = citedBy(all);
+
+  it('shows 10 entries of ADR 0006 and the rest in a details element, and lists no folder guide', () => {
+    const $ = page(ADR_6);
+    const section = $('main section.cited-by');
+    expect(section).toHaveLength(1);
+    const total = map.get(`${ADR_6}/`)?.length ?? 0;
+    expect(total).toBeGreaterThan(10);
+    expect(section.find('h2').text()).toBe(`Cited by ${String(total)}`);
+    expect(section.find(':scope > ul > li')).toHaveLength(10);
+    expect(section.find('details > ul > li')).toHaveLength(total - 10);
+    expect(section.find('details > summary').text()).toBe(`Show ${String(total - 10)} more`);
+    const listed = section
+      .find('li a')
+      .map((_, link) => $(link).attr('href'))
+      .get();
+    expect(listed).toHaveLength(total);
+    const guides = all.filter((record) => record.kind === 'guide').map((record) => `${BASE}/${record.route}`);
+    expect(listed.filter((href) => guides.includes(href))).toEqual([]);
+  });
+
+  it('lists on every page the documents whose sources link to it, and has no section where none do', () => {
+    // Each source is parsed once, not once for each document it cites.
+    const links = new Map(all.map((record) => [record.route, linkedRoutes(record.source, record.docPath)]));
+    for (const record of all) {
+      const $page = page(record.route);
+      const section = $page('section.cited-by');
+      const expected = map.get(record.route) ?? [];
+      expect(section, record.route).toHaveLength(expected.length === 0 ? 0 : 1);
+      const listed = section
+        .find('li a')
+        .map((_, link) => $page(link).attr('href'))
+        .get();
+      expect(listed, record.route).toEqual(expected.map((citing) => `${BASE}/${citing.route}`));
+      for (const citing of expected) {
+        expect(links.get(citing.route), `${citing.docPath} to ${record.route}`).toContain(record.route);
+      }
+    }
+  }, 15_000);
+
+  it('keeps the section out of the search index and out of the outline', () => {
+    const $page = page(ADR_6);
+    expect($page('section.cited-by').closest('[data-pagefind-ignore]')).toHaveLength(1);
+    expect($page('main [data-pagefind-body] .cited-by')).toHaveLength(0);
+    expect($page('.outline a[href]').filter((_, link) => /cited/i.test($page(link).text()))).toHaveLength(0);
+  });
+
+  it('shows no section on a page that nothing cites', () => {
+    const uncited = all.find((record) => !map.has(record.route));
+    expect(uncited).toBeDefined();
+    expect(page(uncited?.route ?? '')('.cited-by')).toHaveLength(0);
   });
 });
 

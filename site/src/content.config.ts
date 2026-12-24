@@ -9,7 +9,7 @@ import { STATUSES } from './lib/status';
 const status = z.enum(STATUSES);
 
 // Every field is optional: folder guides, designs, and plans carry no frontmatter.
-// Other fields (id, category, roadmap_item, and so on) pass through untouched.
+// Other fields (id, subcategory, roadmap_item, and so on) pass through untouched.
 const docs = defineCollection({
   loader: glob({
     base: DOCS_URL,
@@ -20,6 +20,8 @@ const docs = defineCollection({
     title: z.string().optional(),
     status: status.optional(),
     date: z.coerce.date().optional(),
+    category: z.string().optional(),
+    priority: z.string().optional(),
   }),
 });
 

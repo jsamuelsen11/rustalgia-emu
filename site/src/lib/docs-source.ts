@@ -13,3 +13,12 @@ export async function listDocuments(): Promise<string[]> {
   const paths = await glob(DOC_PATTERN, { cwd: fileURLToPath(DOCS_URL), expandDirectories: false });
   return paths.sort();
 }
+
+/** A collection entry's file path, which is relative to `site/`, as a path relative to `docs/`. */
+export function docPathOf(filePath: string): string {
+  const prefix = '../docs/';
+  if (!filePath.startsWith(prefix)) {
+    throw new Error(`${filePath} is not a file of docs/`);
+  }
+  return filePath.slice(prefix.length);
+}

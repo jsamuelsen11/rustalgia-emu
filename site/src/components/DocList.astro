@@ -1,0 +1,36 @@
+---
+import type { DocRecord } from '../lib/doc-records';
+import { pageUrl } from '../lib/urls';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  docs: DocRecord[];
+}
+
+const { docs } = Astro.props;
+---
+
+<ul>
+  {docs.map((doc) => (
+    <li>
+      <a href={pageUrl(doc.route)}>{doc.title}</a>
+      {doc.status && <StatusBadge status={doc.status} />}
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    margin: 0.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding: 0.25rem 0;
+  }
+</style>

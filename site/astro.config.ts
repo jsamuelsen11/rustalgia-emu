@@ -18,10 +18,10 @@ export default defineConfig({
   // Pagefind indexes dist/ after the build; only elements inside `data-pagefind-body` are indexed.
   // Mermaid redraws every diagram when `data-theme` changes on <html>, which the theme toggle sets.
   // `optimize` makes MDX write a task list's checkbox as `<input>`, not `<input/>`, which keeps the HTML check's
-  // `void-style` rule passing.
+  // `void-style` rule passing. It leaves `h1` alone, because a folder guide's title is printed by `IndexHeading`.
   integrations: [
     mermaid({ autoTheme: true, enableLog: false, mermaidConfig: { themeCSS: DIAGRAM_CSS } }),
-    mdx({ optimize: true }),
+    mdx({ optimize: { ignoreElementNames: ['h1'] } }),
     pagefind(),
   ],
   markdown: {

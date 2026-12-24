@@ -1,10 +1,11 @@
 /**
  * Lets a keyboard reach a table or a diagram that is wider than its box, so the arrow keys can scroll it.
  * One that fits takes no focus, so Tab does not stop where there is nothing to do.
+ * An index table is left out: its own box scrolls, and the links in it take the focus.
  * A table keeps its own role: `role="region"` on it would hide its rows and columns from a screen reader.
  */
 const KINDS = [
-  { selector: '.prose table', name: 'Table', role: undefined },
+  { selector: '.prose table:not([data-index] table)', name: 'Table', role: undefined },
   { selector: '.prose pre.mermaid', name: 'Diagram', role: 'region' },
 ];
 

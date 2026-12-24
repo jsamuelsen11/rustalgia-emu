@@ -1,11 +1,12 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CitedBy from '../components/CitedBy.astro';
 import Outline from '../components/Outline.astro';
 import PrevNext from '../components/PrevNext.astro';
 import Sidebar from '../components/Sidebar.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import TopBar from '../components/TopBar.astro';
-import { getDocRefs } from '../lib/doc-refs';
+import { getCitedBy, getDocRefs } from '../lib/doc-refs';
 import { breadcrumbs, neighbours } from '../lib/nav';
 import type { Status } from '../lib/status';
 import { sourceUrl } from '../lib/urls';
@@ -24,6 +25,7 @@ interface Props {
 const { title, route, filePath, headings, status, date } = Astro.props;
 const routes = await getDocRefs();
 const { prev, next } = neighbours(route, routes);
+const citing = (await getCitedBy()).get(route) ?? [];
 ---
 
 <Base title={`${title} | Rustalgia`}>
@@ -42,6 +44,7 @@ const { prev, next } = neighbours(route, routes);
       <div class="prose" data-pagefind-body>
         <slot />
       </div>
+      <CitedBy citing={citing} />
       <div data-pagefind-ignore>
         <PrevNext prev={prev} next={next} />
       </div>

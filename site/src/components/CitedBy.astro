@@ -1,0 +1,50 @@
+---
+import type { DocRecord } from '../lib/doc-records';
+import DocList from './DocList.astro';
+
+interface Props {
+  /** The documents that link to this page, in the order to show them. */
+  citing: DocRecord[];
+}
+
+const SHOWN = 10;
+
+const { citing } = Astro.props;
+const first = citing.slice(0, SHOWN);
+const rest = citing.slice(SHOWN);
+---
+
+{citing.length > 0 && (
+  <section class="cited-by" aria-labelledby="cited-by-heading" data-pagefind-ignore>
+    <h2 id="cited-by-heading">
+      Cited by <span class="count">{citing.length}</span>
+    </h2>
+    <DocList docs={first} />
+    {rest.length > 0 && (
+      <details>
+        <summary>Show {rest.length} more</summary>
+        <DocList docs={rest} />
+      </details>
+    )}
+  </section>
+)}
+
+<style>
+  .cited-by {
+    margin-top: 3rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .count {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--color-accent);
+  }
+</style>

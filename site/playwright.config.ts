@@ -6,14 +6,6 @@ const ORIGIN = 'http://localhost:4322';
 const WIDE = { viewport: { width: 1280, height: 800 } };
 const PHONE = { viewport: { width: 360, height: 740 }, hasTouch: true };
 
-// When another check fails, mise ends this run with SIGTERM. Playwright would then stop at once and leave its server
-// behind, holding the port; on SIGINT it stops the server first. Worker processes read this file too and need nothing.
-if (process.env['TEST_WORKER_INDEX'] === undefined) {
-  process.once('SIGTERM', () => {
-    process.kill(process.pid, 'SIGINT');
-  });
-}
-
 export default defineConfig({
   testDir: 'tests/browser',
   fullyParallel: true,
@@ -32,7 +24,10 @@ export default defineConfig({
   ],
   webServer: {
     // Under an AI agent, `astro preview` goes to the background unless it ignores its lock.
-    command: 'pnpm exec astro preview --ignore-lock --port 4322',
+    // Playwright holds this command's stdin. It closes however Playwright ends, SIGKILL included, and the server stops.
+    command:
+      'exec 3<&0; { cat <&3; kill -- -$$; } >/dev/null 2>&1 & ' +
+      'exec pnpm exec astro preview --ignore-lock --port 4322',
     url: `${ORIGIN}${BASE}/guide/`,
     // A server left over from an earlier run could serve an older build, so it is an error and is never tested.
     reuseExistingServer: false,
