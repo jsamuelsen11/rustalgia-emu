@@ -8,7 +8,8 @@
 Built with a focus on accuracy, performance, modular architecture, and cross-platform support.
 Relive the classics, rewritten in Rust. 🎮
 
-The documents are also published as a site at <https://jsamuelsen11.github.io/rustalgia-emu/>.
+Read the documents on the site, at <https://jsamuelsen11.github.io/rustalgia-emu/>.
+They are MDX files, and GitHub shows those as source text.
 
 ## Status
 
@@ -25,10 +26,10 @@ The [documentation guide](docs/index.mdx) explains the document types, their str
 | `docs/research/topics/` | Studies of policy, systems, techniques, hosts, and the Rust stack, grouped by subject |
 | `docs/research/emulators/` | Studies of existing emulators, grouped by maker |
 | `docs/research/spikes/` | Reports on throwaway experiments |
-| `docs/requirements/` | One requirement per file, named `<category>/<subcategory>/REQ-NNNN-<slug>.md` |
-| `docs/adr/` | Architecture decision records, named `NNNN-<slug>.md` |
-| `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.md` |
-| `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.md` |
+| `docs/requirements/` | One requirement per file, named `<category>/<subcategory>/REQ-NNNN-<slug>.mdx` |
+| `docs/adr/` | Architecture decision records, named `NNNN-<slug>.mdx` |
+| `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.mdx` |
+| `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.mdx` |
 | `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.mdx) |
 | `docs/designs/` | Designs for work on the repository itself |
 | `docs/plans/` | Implementation plans that carry out a design |
@@ -72,8 +73,9 @@ Run `mise tasks` to list them.
 
 | Check | Tool |
 |---|---|
-| Markdown formatting and lint | rumdl |
-| Markdown line length, including tables and code blocks | `lint:line-length` |
+| Markdown and MDX formatting and lint | rumdl |
+| Markdown and MDX line length, including tables and code blocks | `lint:line-length` |
+| MDX syntax, with no imports or expressions | `lint:mdx` |
 | Mermaid diagrams parse | merman |
 | Document structure | mdschema, through `lint:contracts` |
 | Prose | Vale |
@@ -91,7 +93,7 @@ No line in a tracked text file may be longer than 120 characters.
 
 ### Document structure
 
-Every Markdown file under `docs/` must match a structure contract.
+Every document under `docs/` is an MDX file and must match a structure contract.
 The exemptions are `docs/designs/` and `docs/plans/`, which hold free-form design documents and plans.
 A contract fixes the folder, the frontmatter fields, and the order of the sections for one type of document.
 The contracts live in `.config/mdschema/`.

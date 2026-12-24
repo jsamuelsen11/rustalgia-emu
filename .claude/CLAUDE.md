@@ -6,13 +6,14 @@ Read `README.md` and `docs/index.mdx` before writing anything.
 
 ## Where documents go
 
-- Designs from the brainstorming skill go in `docs/designs/YYYY-MM-DD-<topic>-design.md`.
+- Designs from the brainstorming skill go in `docs/designs/YYYY-MM-DD-<topic>-design.mdx`.
   Do not use the skill's default, `docs/superpowers/specs/`.
-- Plans from the writing-plans skill go in `docs/plans/YYYY-MM-DD-<topic>.md`.
+- Plans from the writing-plans skill go in `docs/plans/YYYY-MM-DD-<topic>.mdx`.
   Do not use the skill's default, `docs/superpowers/plans/`.
 - Every other document under `docs/` must match a structure contract.
   `docs/index.mdx` lists the types.
-- Start every new document from the `_template.md` in its folder, and follow its guidance for each section.
+- Every document under `docs/` is MDX, follows the "MDX" section of `docs/index.mdx`, and must build into a page.
+- Start every new document from the `_template.mdx` in its folder, and follow its guidance for each section.
 - A new type of document needs a contract in `.config/mdschema/` and an entry in `.config/mise/tasks/lint/contracts`,
   in the same change.
 
@@ -20,7 +21,7 @@ Read `README.md` and `docs/index.mdx` before writing anything.
 
 - Run `mise run check` before saying work is done.
   Run `mise run fmt` to fix formatting.
-- `mise run check` builds the site; a document must build into a page.
+- `mise run check` builds the site, so a document that does not build fails it.
 - Never skip the git hooks with `--no-verify`, and never weaken a check to make a document pass.
   Fix the document.
 - Changes reach `main` through pull requests.

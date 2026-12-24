@@ -8,7 +8,7 @@ body:
     attributes:
       label: Document
       description: Path or link, with the section heading if it helps.
-      placeholder: "docs/adr/0003-renderer-backend.md, Consequences"
+      placeholder: "docs/adr/0003-renderer-backend.mdx, Consequences"
     validations:
       required: true
   - type: dropdown

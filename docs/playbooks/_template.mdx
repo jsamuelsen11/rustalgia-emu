@@ -14,16 +14,14 @@ The examples below are illustrative and describe this repository's tooling.
 
 To use this template:
 
-1. Copy this file to `docs/playbooks/<slug>.md`.
-   The slug is the title in lower case with hyphens, such as `add-a-document-type.md`.
+1. Copy this file to `docs/playbooks/<slug>.mdx`.
+   The slug is the title in lower case with hyphens, such as `add-a-document-type.mdx`.
 2. Fill in the frontmatter.
    No other fields are allowed.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
    "Pitfalls" and "References" are optional; delete either if it would be empty.
-4. Delete everything between the title and the "Contents" heading.
-   Keep the "Contents" section.
-   `mise run fmt` writes its list from the headings, so never edit the list by hand.
+4. Delete everything between the title and the "When to use" heading.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -57,7 +55,7 @@ If a step needs a decision that is hard to reverse, that decision is an ADR, and
 
 > Use this when a document does not fit any existing type and more of its kind will follow.
 > At the end, the new type has a folder, a template, and a structure contract that `mise run check` enforces.
-> A second document of an existing type needs none of this: copy that type's `_template.md`.
+> A second document of an existing type needs none of this: copy that type's `_template.mdx`.
 
 ## Before you start
 
@@ -100,7 +98,7 @@ If two readers could follow a step and end in different places, split it.
 > 1. Write the contract as `.config/mdschema/<type>.yml`: the frontmatter fields, then the sections in order.
 > 2. Add the folder to `contract_for` in `.config/mise/tasks/lint/contracts`,
 >    once for the template and once for documents, and add the path to the message that lists valid locations.
-> 3. Write `docs/<folder>/_template.md`, with guidance and an example for each section.
+> 3. Write `docs/<folder>/_template.mdx`, with guidance and an example for each section.
 > 4. Add the type to the layout table and the status table in `docs/index.mdx`, and to the table in `README.md`.
 > 5. Run `git add` on the new files, then `mise run check`.
 

@@ -26,7 +26,7 @@ AI agents write the documents; the owner reviews and approves them.
 A folder gets a guide when its first document is added.
 The guide is the way into the folder: it lists the documents or the subfolders that the folder holds.
 
-Every document type has a `_template.md` in its folder; a research note's template is in its kind folder,
+Every document type has a `_template.mdx` in its folder; a research note's template is in its kind folder,
 such as `research/topics/`.
 Copy it to start a new document; it explains each field and section and gives an example of each.
 
@@ -56,25 +56,21 @@ A contract fixes the folder, the filename pattern, the frontmatter fields, and t
 The contracts live in `.config/mdschema/`, and `mise run lint:contracts` checks them.
 `docs/designs/` and `docs/plans/` are exempt, apart from their guides.
 
-### Contents section
+### MDX
 
-Every document, apart from the folder guides and the glossary, has a "Contents" section.
-It is the first section: the first `##` heading, after the title and any lines of metadata under it.
-It lists every `##` and `###` heading as a link, between `<!-- toc -->` and `<!-- tocstop -->` markers:
+Documents are written in MDX: Markdown in which `<` starts a component and `{` starts an expression.
+They are read on the site, because GitHub shows their source.
 
-```markdown
-## Contents
+- A document ends in `.mdx`, a folder's guide is `index.mdx`, and a template is `_template.mdx`.
+- In prose, `<` and `{` go in code, or are written `\<` and `\{`.
+- A comment is `{/* like this */}`, and a web address is `[text](https://example.org)`, never in angle brackets.
+- Code goes in a fenced block, because MDX reads an indented one as a paragraph.
+- A document imports nothing and uses no components.
+  The layout can hand components to every document, and that list is empty today.
+- A link names the file, with `.mdx`; the site turns it into the page's address.
+- No list of contents is written: the site draws the outline from the headings.
 
-<!-- toc -->
-- [Context](#context)
-  - [A subsection](#a-subsection)
-- [Decision](#decision)
-<!-- tocstop -->
-```
-
-Never edit the list by hand.
-`mise run fmt` writes it from the headings, and `mise run check` fails when it is missing or out of date.
-The structure contracts require the section, and `mise run lint:contracts` checks it in designs and plans.
+`mise run lint:mdx` checks the syntax, and `mise run site:preview` shows the page.
 
 ### Status
 

@@ -246,7 +246,7 @@ New checks, each a mise task run by the hooks and by CI like the others:
 | Type check of the site's code | Errors in components and plugins |
 | Links in the built site | A rewritten link or anchor that leads nowhere |
 | Format and lint of the site's code | Style drift; one tool owns each rule |
-| MDX syntax of each staged document | The same errors as the site build, at commit and in a moment |
+| MDX syntax of each staged document | Syntax errors, imports, exports, and expressions, at commit and in a moment |
 
 - The site build joins the `needs` list of the `gate` job, so it is required to merge.
 - **(call)** The build runs at push and in CI, not at commit, because it is too slow for a commit hook.

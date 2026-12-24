@@ -20,20 +20,18 @@ The example below is illustrative; it is not an accepted requirement.
 
 To use this template:
 
-1. Copy this file to `docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.md`.
+1. Copy this file to `docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.mdx`.
    The folders are named for the file's category and sub-category.
    If the sub-category's folder does not exist yet, make it, with a guide, as `docs/requirements/index.mdx` says.
    Add the file's row to the folder's guide.
    `NNNN` is the next unused four-digit number on `main`.
    `docs/requirements/index.mdx` holds the rules for ids, homes, links, and changes; read it first.
-   The slug is a short form of the title in lower case with hyphens, such as `REQ-0001-save-state-any-moment.md`.
+   The slug is a short form of the title in lower case with hyphens, such as `REQ-0001-save-state-any-moment.mdx`.
 2. Fill in the frontmatter.
    No other fields are allowed, and `id` must match the filename.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the "Contents" heading.
-   Keep the "Contents" section.
-   `mise run fmt` writes its list from the headings, so never edit the list by hand.
+4. Delete everything between the title and the "Statement" heading.
 5. Run `mise run check`.
 
 | Field | Rule |

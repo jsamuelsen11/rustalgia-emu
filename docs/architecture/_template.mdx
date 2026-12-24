@@ -36,15 +36,13 @@ Three rules hold in every section:
 
 To use this template:
 
-1. Copy this file to `docs/architecture/<name>.md`.
-   The overview of the whole system is `overview.md`; an overview of one part is named for that part.
+1. Copy this file to `docs/architecture/<name>.mdx`.
+   The overview of the whole system is `overview.mdx`; an overview of one part is named for that part.
 2. Fill in the frontmatter.
    No other fields are allowed.
 3. Replace the guidance in every section with your content.
    Keep the headings and their order.
-4. Delete everything between the title and the "Contents" heading.
-   Keep the "Contents" section.
-   `mise run fmt` writes its list from the headings, so never edit the list by hand.
+4. Delete everything between the title and the "Scope" heading.
 5. Run `mise run check`.
 
 | Field | Rule |
@@ -67,7 +65,7 @@ Each change sets `date` and adds a line to "Change log".
 **Write:**
 
 - What it shows, in one or two sentences.
-  For an overview of one part, say where that part sits in the whole, and link to `overview.md`.
+  For an overview of one part, say where that part sits in the whole, and link to `overview.mdx`.
 - That it decides nothing, and that the ADRs win where the two disagree.
 - The few words the reader needs before the first diagram, each with the ADR that defines it.
 

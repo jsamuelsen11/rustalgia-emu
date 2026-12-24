@@ -51,9 +51,11 @@ An agent that opens an issue through the API writes the same headings as the mat
 2. Run `mise install` once to install the tools and the git hooks.
 3. Make the change.
    Put new documents in the folder for their type; each type has a structure contract.
+   Documents are MDX files that end in `.mdx`;
+   the "MDX" section of the [documentation guide](../docs/index.mdx#mdx) says how to write one.
 4. Run `mise run check`.
    It also builds the documentation site, so every document must build into a page.
-   Run `mise run site:preview` to read your change as a page.
+   Run `mise run site:preview` to read your change as a page, because GitHub shows MDX as source text.
 5. Open a pull request and fill in the template.
 
 Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/).
