@@ -4,17 +4,24 @@
 export default {
   extends: ['html-validate:recommended'],
   rules: {
-    // Astro's code highlighter (Shiki) writes the colours of every highlighted token as a style attribute on
-    // <pre> and on each <span> (for example style="color:#79B8FF;font-weight:bold"). The rule cannot be limited
-    // to those elements. Our own components use inline styles only for custom properties, which the rule allows.
-    'no-inline-style': 'off',
+    // Astro's code highlighter (Shiki) writes each token's colours as a style attribute on <pre> and on every <span>,
+    // for example style="color:#79B8FF;font-weight:bold" and style="background-color:#24292e;overflow-x: auto;".
+    // Only the properties found in the built site are allowed (checked 2026-12-24 over every page); any other inline
+    // style still fails. Custom properties stay allowed (the rule's default), which our StatusBadge uses.
+    // astro-mermaid draws diagrams in the browser, so its styles are not in the built pages.
+    'no-inline-style': [
+      'error',
+      { allowedProperties: ['color', 'background-color', 'overflow-x', 'font-weight', 'text-decoration'] },
+    ],
 
     // Astro's heading slugger turns "1. App Store build" into the id "1-app-store-build...", which starts with a
-    // digit. HTML 5 allows it; the strict HTML 4 rule does not. Relaxed mode keeps every other id check.
+    // digit. HTML 5 allows it; the strict HTML 4 rule does not. Relaxed mode checks only that every id is
+    // non-empty and has no whitespace, so it applies to all ids, not just these.
     'valid-id': ['error', { relaxed: true }],
 
-    // The title of a page is the document's own title plus the site name. Many ADR and research titles are one
-    // sentence (the longest page title is 101 characters), and documents are not edited for the site.
+    // The owner's decision of 2026-12-24: keep this limit. A page title is the document's own title plus the site
+    // name, and titles are document content (the longest is 101 characters), so the site does not shorten them.
+    // Search results may truncate a long title.
     'long-title': ['error', { maxlength: 110 }],
   },
 };

@@ -11,7 +11,6 @@
     "astro": "7.5.3",
     "astro-mermaid": "^2.2.2",
     "astro-pagefind": "^2.0.1",
-    "github-slugger": "2.0.0",
     "mermaid": "^12.4.1",
     "tinyglobby": "^0.2.17"
   },

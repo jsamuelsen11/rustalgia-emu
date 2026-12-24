@@ -12,12 +12,6 @@ describe('rewriteLink', () => {
     expect(rewriteLink('0008-z.mdx', from, base)).toBe('/rustalgia-emu/adr/0008-z/');
   });
 
-  it('spells an anchor as the heading ids are, without characters the slugger drops', () => {
-    expect(rewriteLink('#nec-cd-rom²-and-pc-fx', from, base)).toBe('#nec-cd-rom-and-pc-fx');
-    expect(rewriteLink('#nec-cd-rom%C2%B2-and-pc-fx', from, base)).toBe('#nec-cd-rom-and-pc-fx');
-    expect(rewriteLink('0008-z.md#a-cd-rom²', from, base)).toBe('/rustalgia-emu/adr/0008-z/#a-cd-rom');
-  });
-
   it('points a folder guide at its folder, and the root guide at /guide/', () => {
     expect(rewriteLink('README.md', from, base)).toBe('/rustalgia-emu/adr/');
     expect(rewriteLink('../README.md#status', from, base)).toBe('/rustalgia-emu/guide/#status');

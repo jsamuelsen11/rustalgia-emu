@@ -12,5 +12,5 @@ root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT INT TERM
 ln -s "$dist" "$root/rustalgia-emu"
 
-exec lychee --offline --include-fragments --index-files index.html --no-progress --root-dir "$root" \
+lychee --offline --include-fragments --index-files index.html --no-progress --root-dir "$root" \
   --format detailed -- "$dist"

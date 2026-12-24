@@ -23,9 +23,6 @@ importers:
       astro-pagefind:
         specifier: ^2.0.1
         version: 2.0.1(astro@7.5.3(@types/node@26.6.12)(@typescript-eslint/types@8.77.0)(yaml@2.9.1))
-      github-slugger:
-        specifier: 2.0.0
-        version: 2.0.0
       mermaid:
         specifier: ^12.4.1
         version: 12.4.1
