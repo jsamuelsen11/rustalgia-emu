@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+#MISE description="Check internal links and heading anchors in the built site (optional argument: the built folder)"
+#MISE depends=["site:build"]
+set -eu
+
+# lychee reads the built folder offline. The site is served under /rustalgia-emu, so a link such as
+# /rustalgia-emu/adr/ must resolve inside the folder: a temporary folder holds a link of that name to the
+# built folder and is the root for absolute links. Settings are flags, not .config/lychee.toml, whose
+# exclusions were written for the sources and must not hide a failure in the built site.
+dist=$(cd "${1:-site/dist}" && pwd)
+root=$(mktemp -d)
+trap 'rm -rf "$root"' EXIT INT TERM
+ln -s "$dist" "$root/rustalgia-emu"
+
+exec lychee --offline --include-fragments --index-files index.html --no-progress --root-dir "$root" \
+  --format detailed -- "$dist"

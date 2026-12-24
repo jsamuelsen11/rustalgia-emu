@@ -29,7 +29,7 @@ const { prev, next } = neighbours(route, routes);
 <Base title={`${title} | Rustalgia`}>
   <TopBar routes={routes} current={route} />
   <div class="page">
-    <aside class="side" data-pagefind-ignore>
+    <aside class="side" aria-label="Section" data-pagefind-ignore>
       <Sidebar route={route} routes={routes} />
     </aside>
     <main id="content" class="doc">
@@ -46,7 +46,7 @@ const { prev, next } = neighbours(route, routes);
         <PrevNext prev={prev} next={next} />
       </div>
     </main>
-    <aside class="toc" data-pagefind-ignore>
+    <aside class="toc" aria-label="Outline" data-pagefind-ignore>
       <Outline headings={headings} />
     </aside>
   </div>

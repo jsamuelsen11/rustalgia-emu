@@ -8,3 +8,12 @@ updates:
       default-days: 7
     commit-message:
       prefix: ci
+  # The site's packages. An update changes how the site is built, so its commits are `build`, as the tool setup was.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
