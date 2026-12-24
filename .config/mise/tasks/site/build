@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 #MISE description="Build the documentation site into site/dist"
-#MISE depends=["site:install"]
+#MISE depends=["site:sync"]
 set -eu
 
 cd site

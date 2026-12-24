@@ -59,9 +59,9 @@ This installs every tool at the version recorded in `.config/mise.lock` and inst
 | `mise run lint` | Runs every linter, including internal link checks |
 | `mise run links` | Checks internal and external links |
 | `mise run site` | Builds the documentation site and checks its types, tests, markup, and links |
-| `mise run site:preview` | Builds the site and serves it at <http://localhost:4321/rustalgia-emu/> |
+| `mise run site:preview` | Builds the site and serves it at `http://localhost:4321/rustalgia-emu/` |
 | `mise run security` | Scans for secrets and audits the CI workflows |
-| `mise run check` | Runs every pull request check except the title, without changing files |
+| `mise run check` | Runs every pull request check except the title; it writes only ignored build output |
 | `mise run pin` | Pins GitHub Actions to commit SHAs |
 | `mise run label-pr` | Sets a pull request's labels; needs `GH_REPO` and `PR_NUMBER` |
 

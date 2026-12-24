@@ -1,13 +1,15 @@
 // html-validate settings for the built site (site/dist), read by `mise run site:html`.
 // The file is .mjs, not .json, so each change from the recommended rules can carry its reason.
-// A rule is changed only for markup that a tool generates or for document content, never for our own components.
+// A rule is changed only for markup that a tool generates or for document content. Our own components are not
+// exempt in principle, but a rule's options apply to every element, so a review must catch an inline style there.
 export default {
   extends: ['html-validate:recommended'],
   rules: {
     // Astro's code highlighter (Shiki) writes each token's colours as a style attribute on <pre> and on every <span>,
     // for example style="color:#79B8FF;font-weight:bold" and style="background-color:#24292e;overflow-x: auto;".
     // Only the properties found in the built site are allowed (checked 2026-12-24 over every page); any other inline
-    // style still fails. Custom properties stay allowed (the rule's default), which our StatusBadge uses.
+    // style still fails. The list could shrink if Shiki's CSS-variable output (its `css-variables` theme) is used.
+    // Custom properties stay allowed (the rule's default), which our StatusBadge uses.
     // astro-mermaid draws diagrams in the browser, so its styles are not in the built pages.
     'no-inline-style': [
       'error',

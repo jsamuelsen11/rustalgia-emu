@@ -17,3 +17,11 @@ updates:
       default-days: 7
     commit-message:
       prefix: build
+    # Grouped, so each pull request has a short title, such as "build: bump the site-dev group in /site with 12
+    # updates" (about 60 characters; the title check allows 72). One package's own title can be longer than that.
+    # Two groups keep the packages that shape the built pages apart from the tools that only check them.
+    groups:
+      site-prod:
+        dependency-type: production
+      site-dev:
+        dependency-type: development
