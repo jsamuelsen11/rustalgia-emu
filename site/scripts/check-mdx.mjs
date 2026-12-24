@@ -8,8 +8,9 @@ const ONLY_COMMENTS = /^\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)+$/;
 
 /**
  * The problems of one document, each as "<line>:<column>: <message>"; empty for a valid document.
- * Besides syntax errors these are imports, exports, and expressions. They compile, so nothing else reports
- * them, but `{0}` in a sentence would show on the page as `0`.
+ * Besides syntax errors these are imports, exports, expressions, and components. They compile, so nothing else
+ * reports them, but `{0}` in a sentence would show on the page as `0`, and `<start/>` as nothing.
+ * The design's list of components that a document may use is empty, so every tag is refused.
  *
  * @param {string} source
  * @returns {string[]}
@@ -35,24 +36,21 @@ export function problemsIn(source) {
       report(`{${node.value}}`, (text) => `${text} is read as an expression; put it in code, or write \\{ and \\}`);
     }
   };
-  const attributes = (node) => {
-    for (const attribute of node.attributes) {
-      if (attribute.type === 'mdxJsxExpressionAttribute') {
-        expression(attribute);
-      } else if (attribute.value?.type === 'mdxJsxAttributeValueExpression') {
-        expression(attribute.value);
-      }
-    }
+  // The node has no text of its own, so the opening tag is read from the source; `<>` has no name.
+  const component = (node) => {
+    const start = `<${node.name ?? ''}`;
+    const tag = source.slice(from).match(new RegExp(`${RegExp.escape(start)}(?![\\w.:-])[^>]*>`))?.[0] ?? `${start}>`;
+    report(tag, (text) => `${text} is read as a component; put it in code, or write \\<`);
   };
   const refuse = defineMdastPlugin({
-    name: 'refuse-expressions',
+    name: 'refuse-code',
     mdxjsEsm(node) {
       report(node.value, (text) => `"${text}" is an import or export; put it in code, or reword the line`);
     },
     mdxFlowExpression: expression,
     mdxTextExpression: expression,
-    mdxJsxFlowElement: attributes,
-    mdxJsxTextElement: attributes,
+    mdxJsxFlowElement: component,
+    mdxJsxTextElement: component,
   });
 
   try {

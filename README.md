@@ -76,7 +76,7 @@ Run `mise tasks` to list them.
 |---|---|
 | Markdown and MDX formatting and lint | rumdl |
 | Markdown and MDX line length, including tables and code blocks | `lint:line-length` |
-| MDX syntax, with no imports or expressions | `lint:mdx` |
+| MDX syntax, with no imports, expressions, or components | `lint:mdx` |
 | Mermaid diagrams parse | merman |
 | Document structure | mdschema, through `lint:contracts` |
 | Prose | Vale |
@@ -85,7 +85,7 @@ Run `mise tasks` to list them.
 | YAML, JSON, and TOML formatting | dprint |
 | Whitespace, line endings, and line length | editorconfig-checker |
 | Shell scripts | shellcheck, shfmt |
-| The site in a browser: accessibility, search, and the outline | Playwright with axe |
+| The site in a browser: accessibility, search, tables, the outline, and glossary cards | Playwright with axe |
 | The source guard's behaviour and the register's format | `lint:guard` |
 | CI workflows | actionlint, zizmor |
 | Secrets | betterleaks |
@@ -102,6 +102,16 @@ The contracts live in `.config/mdschema/`.
 
 A document in the wrong folder, with a missing or extra section, or with an unknown frontmatter field fails the check.
 A new type of document needs a new contract in the same change.
+
+### Glossary terms on the site
+
+The site links the first use of each [glossary](docs/glossary/terms.mdx) term on a page to its entry,
+and shows the definition in a card.
+No document marks a term itself.
+
+Everyday words are left out by the list `EVERYDAY_WORDS` in `site/src/lib/glossary.ts`.
+Add a new term to it when the documents use the word mostly in another sense, or on nearly every page.
+A term that is renamed or removed in the glossary must change there too, or the build fails.
 
 ### Git hooks
 

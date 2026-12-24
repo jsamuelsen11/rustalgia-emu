@@ -142,6 +142,13 @@ summary:focus-visible,
   overflow-wrap: anywhere;
 }
 
+/* A glossary term the site marked: quieter than a link an author wrote. */
+.prose .term {
+  color: inherit;
+  text-decoration: underline dotted var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
 .prose h1,
 .prose h2,
 .prose h3 {

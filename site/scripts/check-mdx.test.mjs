@@ -26,6 +26,24 @@ describe('problemsIn', () => {
     expect(problemsIn('# T\n\n<b {...x}>y</b>\n')[0]).toMatch(/\{\.\.\.x\}.*code/);
   });
 
+  it('refuses a component or a tag, and says how to write one', () => {
+    for (const [source, tag] of [
+      ['# T\n\n<start/>\n', '<start/>'],
+      ['# T\n\nUse <b>this</b>.\n', '<b>'],
+      ['# T\n\n<Note title="x">\n\nText.\n\n</Note>\n', '<Note title="x">'],
+      ['# T\n\nUse <>this</>.\n', '<>'],
+    ]) {
+      const problems = problemsIn(source);
+      expect(problems, source).toHaveLength(1);
+      expect(problems[0]).toMatch(/^3:\d+: .*put it in code/);
+      expect(problems[0]).toContain(tag);
+    }
+    expect(problemsIn('# T\n\nUse <b>one</b>, <b>two</b>.\n').map((problem) => problem.split(' ')[0])).toEqual([
+      '3:5:',
+      '3:17:',
+    ]);
+  });
+
   it('says how to write a brace that does not parse', () => {
     expect(problemsIn('# T\n\nA lone { here.\n')[0]).toMatch(/^3:.*code/);
     expect(problemsIn('# T\n\nSend {"a": 1} here.\n')[0]).toMatch(/^3:.*code/);

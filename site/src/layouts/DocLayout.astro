@@ -5,6 +5,7 @@ import Outline from '../components/Outline.astro';
 import PrevNext from '../components/PrevNext.astro';
 import Sidebar from '../components/Sidebar.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import TermCard from '../components/TermCard.astro';
 import TopBar from '../components/TopBar.astro';
 import { getCitedBy, getDocRefs } from '../lib/doc-refs';
 import { breadcrumbs, neighbours } from '../lib/nav';
@@ -44,6 +45,7 @@ const citing = (await getCitedBy()).get(route) ?? [];
       <div class="prose" data-pagefind-body>
         <slot />
       </div>
+      <TermCard />
       <CitedBy citing={citing} />
       <div data-pagefind-ignore>
         <PrevNext prev={prev} next={next} />
