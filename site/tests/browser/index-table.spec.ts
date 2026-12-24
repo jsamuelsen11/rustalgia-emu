@@ -1,0 +1,132 @@
+/** The index tables: the filter, coming back to one, and the two-line rows of a phone. */
+import { expect, test, type Page } from '@playwright/test';
+import { expectAccessible } from './axe';
+
+/** The rows a reader sees. The first row of the table is its header. */
+const rows = (page: Page) => page.locator('[data-index] tbody tr:visible');
+const text = (page: Page) => page.getByRole('searchbox', { name: 'Filter by text' });
+const status = (page: Page) => page.getByRole('combobox', { name: 'Status' });
+const count = (page: Page) => page.locator('[data-index]').getByRole('status');
+
+test('filters decisions by status, by text, and by both', async ({ page }) => {
+  await page.goto('adr/');
+  const total = await rows(page).count();
+  await expect(count(page)).toHaveText(`${String(total)} of ${String(total)}`);
+
+  await status(page).selectOption('superseded');
+  await expect(count(page)).not.toHaveText(`${String(total)} of ${String(total)}`);
+  const superseded = await rows(page).count();
+  expect(superseded).toBeGreaterThan(0);
+  await expect(rows(page).locator('.badge', { hasText: /^\s*superseded\s*$/ })).toHaveCount(superseded);
+  await expect(count(page)).toHaveText(`${String(superseded)} of ${String(total)}`);
+  // The list gives the same number beside the status.
+  await expect(status(page).locator('option:checked')).toHaveText(`superseded (${String(superseded)})`);
+
+  await text(page).fill('MODULES eleven');
+  await expect(rows(page)).toHaveCount(1);
+  await expect(rows(page)).toContainText('0008');
+
+  await text(page).fill('zzz');
+  await expect(rows(page)).toHaveCount(0);
+  await expect(count(page)).toHaveText('No documents match.');
+
+  await text(page).fill('');
+  await status(page).selectOption('');
+  await expect(rows(page)).toHaveCount(total);
+});
+
+test('shows the rows that match its fields after going back to it', async ({ page }) => {
+  await page.goto('adr/');
+  await status(page).selectOption('approved');
+  await text(page).fill('core');
+  await expect(rows(page).first()).toContainText(/core/i);
+  const shown = await rows(page).allInnerTexts();
+  const message = await count(page).innerText();
+  await rows(page).first().getByRole('link').click();
+  await expect(page).toHaveURL(/\/adr\/\d{4}-/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/adr\/$/);
+  await expect(text(page)).toHaveValue('core');
+  await expect(status(page)).toHaveValue('approved');
+  await expect(count(page)).toHaveText(message);
+  expect(await rows(page).allInnerTexts()).toEqual(shown);
+});
+
+test('keeps its header in view, and at most 70% of the screen high', async ({ page }) => {
+  await page.goto('requirements/');
+  const table = page.getByRole('table', { name: 'All requirements' });
+  const scroller = page.locator('[data-index-scroller]');
+  await rows(page).last().getByRole('link').scrollIntoViewIfNeeded();
+  expect(await scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  const box = await scroller.boundingBox();
+  const header = await table.getByRole('columnheader', { name: 'Title' }).boundingBox();
+  const screen = page.viewportSize();
+  if (box === null || header === null || screen === null) {
+    throw new Error('The table is not on the screen');
+  }
+  expect(box.height).toBeLessThanOrEqual(screen.height * 0.7 + 1);
+  expect(header.y).toBeGreaterThanOrEqual(box.y - 1);
+  expect(header.y).toBeLessThan(box.y + 40);
+  // The script for wide tables leaves this one alone.
+  await expect(page.locator('[data-index] [tabindex]')).toHaveCount(0);
+});
+
+test('fits its box sideways at any width, with whole words in its cells', async ({ page }, info) => {
+  test.skip(info.project.name !== 'light-wide', 'the test sets the widths itself');
+  for (const route of ['requirements/', 'adr/', 'research/', 'roadmap/']) {
+    await page.goto(route);
+    for (const width of [320, 640, 720, 960, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const excess = await page
+        .locator('[data-index-scroller]')
+        .evaluate((element) => element.scrollWidth - element.clientWidth);
+      expect(excess, `${route} at ${String(width)}`).toBe(0);
+    }
+  }
+  await page.goto('requirements/');
+  // One line high: "emulation" is not cut in two.
+  const line = await rows(page)
+    .first()
+    .locator('td')
+    .nth(2)
+    .evaluate((cell) => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return new Set([...range.getClientRects()].map((box) => box.top)).size;
+    });
+  expect(line).toBe(1);
+});
+
+test('gives a row two lines on a phone, and stays a table', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('phone'), 'only a narrow screen has two-line rows');
+  await page.goto('requirements/');
+  const row = page.getByRole('table', { name: 'All requirements' }).getByRole('row').nth(1);
+  await expect(row.getByRole('cell')).toHaveCount(3);
+  const [id, title, badge] = await Promise.all(
+    [0, 1, 2].map((position) => row.getByRole('cell').nth(position).boundingBox()),
+  );
+  if (!id || !title || !badge) {
+    throw new Error('The row is not on the screen');
+  }
+  expect(Math.abs(id.y - badge.y)).toBeLessThan(5);
+  expect(title.y).toBeGreaterThanOrEqual(id.y + id.height - 1);
+});
+
+test('has no accessibility fault with a filter set', async ({ page }) => {
+  await page.goto('requirements/');
+  await status(page).selectOption('approved');
+  await text(page).fill('emulate');
+  await expect(count(page)).toHaveText(/^\d+ of \d+$/);
+  await expect(rows(page).first()).toBeVisible();
+  await expectAccessible(page);
+});
+
+test('shows every row and no filter without scripts', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL ?? '' });
+  const page = await context.newPage();
+  await page.goto('roadmap/');
+  await expect(rows(page)).toHaveCount(await page.locator('[data-index] tbody tr').count());
+  await expect(rows(page).first()).toBeVisible();
+  await expect(page.locator('[data-index-filter]')).toBeHidden();
+  await context.close();
+});

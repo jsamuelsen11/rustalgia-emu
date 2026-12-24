@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { matches } from './row-filter';
+
+describe('matches', () => {
+  const row = { text: 'REQ-0005 Emulate the Game Boy emulation', status: 'approved' };
+
+  it('finds every word of the query, in any order and any case', () => {
+    expect(matches(row, 'game  EMULATE', '')).toBe(true);
+    expect(matches(row, 'req-0005', '')).toBe(true);
+    expect(matches(row, 'saturn', '')).toBe(false);
+    expect(matches(row, 'game saturn', '')).toBe(false);
+  });
+
+  it('wants the status too, when one is chosen', () => {
+    expect(matches(row, 'game', 'approved')).toBe(true);
+    expect(matches(row, 'game', 'draft')).toBe(false);
+  });
+
+  it('lets every row through when nothing is asked', () => {
+    expect(matches(row, ' ', '')).toBe(true);
+  });
+});

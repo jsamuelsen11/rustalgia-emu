@@ -2,10 +2,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { load } from 'cheerio';
+import { load, type CheerioAPI } from 'cheerio';
+import { hastToHtml, mdxToHast } from 'satteri';
 import { describe, expect, it } from 'vitest';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
+import { routeFor } from '../src/lib/routes';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const DOCS = fileURLToPath(DOCS_URL);
@@ -170,6 +172,67 @@ describe('the research roadmap', () => {
     expect(done.length).toBeGreaterThan(0);
     expect(boxes.filter('[checked][aria-label="Done"]')).toHaveLength(done.length);
     expect(boxes.filter(':not([checked])[aria-label="Not done"]')).toHaveLength(boxes.length - done.length);
+  });
+});
+
+/** The words a reader sees in an element, with the end of a block or a cell also ending a word. */
+function words($: CheerioAPI, selector: string): string[] {
+  const part = $(selector).clone();
+  part.find('h1, h2, h3, h4, h5, h6, p, li, th, td, pre').append(' ');
+  return part.text().split(/\s+/).filter(Boolean);
+}
+
+describe.each([
+  { folder: 'requirements', name: 'All requirements' },
+  { folder: 'adr', name: 'All decisions' },
+  { folder: 'research', name: 'All research notes' },
+  { folder: 'roadmap', name: 'All roadmaps' },
+])('the index table of $folder/', async ({ folder, name }) => {
+  const $ = page(folder);
+  const documents = (await listDocuments()).filter(
+    (path) => path.startsWith(`${folder}/`) && !path.endsWith('/index.mdx'),
+  );
+
+  it('has one row for each document, which links to it', () => {
+    const links = $('[data-index] tbody tr')
+      .map((_, row) => $(row).find('a').attr('href'))
+      .get();
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.toSorted()).toEqual(documents.map((path) => `${BASE}/${routeFor(path)}`).toSorted());
+    expect($('[data-index] tbody tr[hidden]')).toHaveLength(0);
+  });
+
+  it('is a named region under the title, left out of the search index', () => {
+    const region = $('.prose > h1[id] + [data-index]');
+    expect(region).toHaveLength(1);
+    expect(region.is('section[data-pagefind-ignore]')).toBe(true);
+    expect(region.attr('aria-label')).toBe(name);
+    expect(region.find('th').length).toBeGreaterThan(0);
+    expect(region.find('th:not([scope="col"])')).toHaveLength(0);
+  });
+
+  it('keeps its filter hidden until scripts run', () => {
+    expect($('[data-index-filter]')).toHaveLength(1);
+    expect($('[data-index-filter]').is('[hidden]')).toBe(true);
+    expect($('[data-index] :is(input, select, [role="status"])').not('[data-index-filter] *')).toHaveLength(0);
+  });
+
+  it('leaves the words of the guide as they are in its file', () => {
+    const guide = page(folder);
+    guide('[data-index]').remove();
+    const tree = mdxToHast(source(`${folder}/index`), { features: { smartPunctuation: true } });
+    const inFile = load(`<main>${hastToHtml(tree)}</main>`);
+    expect(words(inFile, 'main').length).toBeGreaterThan(100);
+    expect(words(guide, '.prose')).toEqual(words(inFile, 'main'));
+  });
+});
+
+describe('a page without an index table', () => {
+  it('has none: a guide of another folder, and a document', () => {
+    for (const route of ['designs', 'research/topics', ADR_9]) {
+      expect(page(route)('[data-index]'), route).toHaveLength(0);
+      expect(page(route)('.prose > h1[id]'), route).toHaveLength(1);
+    }
   });
 });
 

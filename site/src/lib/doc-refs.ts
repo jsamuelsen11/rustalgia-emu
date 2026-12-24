@@ -1,5 +1,8 @@
-/** Every document as a `DocRef`, for the navigation. Built once per build. */
+/** Every document as a `DocRef`, for the navigation, and as a `DocRecord`, for the lists. Built once per build. */
 import { getCollection, render } from 'astro:content';
+import { docIdOf } from './doc-ids';
+import { kindOf, type DocRecord } from './doc-records';
+import { docPathOf } from './docs-source';
 import type { DocRef } from './nav';
 
 /** A document's title: its frontmatter, else its first heading, else its route. */
@@ -8,6 +11,7 @@ export function titleOf(route: string, title: string | undefined, headings: { de
 }
 
 let cached: Promise<DocRef[]> | undefined;
+let cachedRecords: Promise<DocRecord[]> | undefined;
 
 export function getDocRefs(): Promise<DocRef[]> {
   cached ??= (async () => {
@@ -25,4 +29,30 @@ export function getDocRefs(): Promise<DocRef[]> {
     );
   })();
   return cached;
+}
+
+export function getDocRecords(): Promise<DocRecord[]> {
+  cachedRecords ??= (async () => {
+    const refs = new Map((await getDocRefs()).map((ref) => [ref.route, ref]));
+    return (await getCollection('docs')).map((entry): DocRecord => {
+      const ref = refs.get(entry.id);
+      if (ref === undefined || entry.filePath === undefined || entry.body === undefined) {
+        throw new Error(`The loader gave no title, file path, or text for ${entry.id}`);
+      }
+      const docPath = docPathOf(entry.filePath);
+      const id = docIdOf(docPath);
+      const { date, category, priority } = entry.data;
+      return {
+        ...ref,
+        docPath,
+        kind: kindOf(docPath),
+        source: entry.body,
+        ...(id === undefined ? {} : { id }),
+        ...(date === undefined ? {} : { date: date.toISOString().slice(0, 10) }),
+        ...(category === undefined ? {} : { category }),
+        ...(priority === undefined ? {} : { priority }),
+      };
+    });
+  })();
+  return cachedRecords;
 }

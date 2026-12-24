@@ -1,0 +1,18 @@
+---
+// The title of a folder guide with the folder's table under it. It stands in for the `h1` that the guide's MDX makes,
+// so the guide itself needs no component and no change.
+import type { HTMLAttributes } from 'astro/types';
+import { indexFor } from '../lib/doc-index';
+import { getDocRecords } from '../lib/doc-refs';
+import IndexTable from './IndexTable.astro';
+
+type Props = HTMLAttributes<'h1'>;
+
+// MDX passes only the heading's own attributes, so the page is known by its address.
+const index = indexFor(`${Astro.params['slug'] ?? ''}/`, await getDocRecords());
+---
+
+<h1 {...Astro.props}>
+  <slot />
+</h1>
+{index && <IndexTable index={index} />}

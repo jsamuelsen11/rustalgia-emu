@@ -1,0 +1,231 @@
+---
+// Every document of one kind, in a table that can be filtered. The filter is hidden until the script runs: without
+// scripts the table shows every row.
+import type { DocIndex } from '../lib/doc-index';
+import { pageUrl } from '../lib/urls';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  index: DocIndex;
+}
+
+const { name, columns, rows, statuses } = Astro.props.index;
+---
+
+<section class="index" aria-label={name} data-index data-pagefind-ignore>
+  <div class="filter" data-index-filter hidden>
+    <label>
+      Filter by text
+      <input type="search" name="index-text" spellcheck="false" data-index-text />
+    </label>
+    <label>
+      Status
+      <select name="index-status" data-index-status>
+        <option value="">any ({rows.length})</option>
+        {statuses.map(({ status, count }) => (
+          <option value={status}>{`${status} (${String(count)})`}</option>
+        ))}
+      </select>
+    </label>
+    <p class="count" role="status" data-index-count>{`${String(rows.length)} of ${String(rows.length)}`}</p>
+  </div>
+  <div class="scroller" data-index-scroller>
+    <table aria-label={name}>
+      <thead>
+        <tr>
+          {columns.map(({ key, label }) => (
+            <th scope="col" class={key}>
+              {label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr data-status={row.status ?? ''}>
+            {columns.map(({ key }) => (
+              <td class={key}>
+                {key === 'title' ? (
+                  <a href={pageUrl(row.route)}>{row.title}</a>
+                ) : key === 'status' ? (
+                  row.status && <StatusBadge status={row.status} />
+                ) : (
+                  row[key]
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <!-- Inside the section, so that everything the table adds to a guide is in one element. -->
+  <script>
+    import { matches } from '../lib/row-filter';
+
+    const index = document.querySelector<HTMLElement>('[data-index]');
+    const filter = index?.querySelector<HTMLElement>('[data-index-filter]');
+    const text = index?.querySelector<HTMLInputElement>('[data-index-text]');
+    const status = index?.querySelector<HTMLSelectElement>('[data-index-status]');
+    const count = index?.querySelector<HTMLElement>('[data-index-count]');
+
+    if (index && filter && text && status && count) {
+      const rows = [...index.querySelectorAll<HTMLTableRowElement>('tbody tr')].map((element) => ({
+        element,
+        // The cells apart, so that no word runs from the end of one into the next.
+        text: [...element.cells].map((cell) => cell.textContent.trim()).join(' '),
+        status: element.dataset['status'] ?? '',
+      }));
+      const apply = (): void => {
+        let shown = 0;
+        for (const row of rows) {
+          const visible = matches(row, text.value, status.value);
+          row.element.hidden = !visible;
+          shown += visible ? 1 : 0;
+        }
+        const message = shown === 0 ? 'No documents match.' : `${String(shown)} of ${String(rows.length)}`;
+        // A screen reader reads the line out when it is written, so it is written only when it changes.
+        if (count.textContent !== message) {
+          count.textContent = message;
+        }
+      };
+      filter.hidden = false;
+      filter.addEventListener('input', apply);
+      // On "Back" the browser fills the fields in again after this script has run, and says so with no other event.
+      window.addEventListener('pageshow', apply);
+      apply();
+    }
+  </script>
+</section>
+
+<style>
+  .index {
+    /* The table adapts to its own width: beside the sidebar and the outline it can be narrow on a wide screen. */
+    container-type: inline-size;
+    margin-block: 1rem 2rem;
+  }
+
+  .filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .filter label {
+    display: grid;
+    font-size: 0.9rem;
+  }
+
+  .filter :is(input, select) {
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-panel);
+    color: inherit;
+    font: inherit;
+  }
+
+  .count {
+    margin: 0;
+    line-height: 2.25rem;
+  }
+
+  .scroller {
+    /* The links inside the box are where it scrolls to, below the header row that stays in view. */
+    --header-height: 2.5rem;
+
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    scroll-padding-top: var(--header-height);
+  }
+
+  /* A table of a document scrolls sideways in its own box, which would keep the header from staying in view here. */
+  .scroller table {
+    display: table;
+    width: 100%;
+    overflow: visible;
+    border-spacing: 0;
+    border-collapse: separate;
+
+    /* The document's `anywhere` would let a narrow column break its words in two. */
+    overflow-wrap: break-word;
+  }
+
+  .scroller :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .scroller tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .scroller thead {
+    position: sticky;
+    top: 0;
+    background: var(--color-panel);
+  }
+
+  .scroller th {
+    height: var(--header-height);
+    vertical-align: middle;
+  }
+
+  .id,
+  .status,
+  .progress,
+  .date {
+    white-space: nowrap;
+  }
+
+  /* Two lines to a row: the identifier and the status, then the title. */
+  @container (width < 40rem) {
+    .scroller {
+      --header-height: 4rem;
+    }
+
+    .scroller :is(table, thead, tbody) {
+      display: block;
+    }
+
+    .scroller tr:not([hidden]) {
+      display: grid;
+      grid-template:
+        'id status' auto
+        'title title' auto / 1fr auto;
+      gap: 0 1rem;
+      padding: 0.35rem 0.75rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .scroller :is(th, td) {
+      height: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    .scroller :is(.category, .priority, .folder, .progress, .date) {
+      display: none;
+    }
+
+    .id {
+      grid-area: id;
+    }
+
+    .title {
+      grid-area: title;
+    }
+
+    .status {
+      grid-area: status;
+    }
+  }
+</style>

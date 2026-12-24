@@ -1,8 +1,10 @@
 ---
 import { posix } from 'node:path';
 import { getCollection, render } from 'astro:content';
+import IndexHeading from '../components/IndexHeading.astro';
 import DocLayout from '../layouts/DocLayout.astro';
-import { titleOf } from '../lib/doc-refs';
+import { indexFor } from '../lib/doc-index';
+import { getDocRecords, titleOf } from '../lib/doc-refs';
 import { listDocuments } from '../lib/docs-source';
 import { assertUniqueRoutes } from '../lib/routes';
 import type { Status } from '../lib/status';
@@ -47,8 +49,11 @@ interface Props {
 }
 
 const { Content, headings, route, filePath, title, status, date } = Astro.props;
+// Only a guide with an index table has its title printed by a component.
+const hasIndex = indexFor(route, await getDocRecords()) !== undefined;
+const components: Record<string, unknown> = hasIndex ? { h1: IndexHeading } : {};
 ---
 
 <DocLayout title={title} route={route} filePath={filePath} headings={headings} status={status} date={date}>
-  <Content />
+  <Content components={components} />
 </DocLayout>
