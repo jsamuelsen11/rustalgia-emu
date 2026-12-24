@@ -26,12 +26,6 @@ export default defineConfig(
     languageOptions: typedLanguageOptions({ project: true, extraFileExtensions: ['.astro'] }),
   },
   {
-    // Astro types every template expression as `any`, so a `.map` that returns markup is an unsafe return by
-    // construction. This rule cannot hold in a template; it still applies to the script of the component.
-    files: ['**/*.astro'],
-    rules: { '@typescript-eslint/no-unsafe-return': 'off' },
-  },
-  {
     // Scripts and configuration files in plain JavaScript run in Node and sit outside the TypeScript program.
     files: ['**/*.{js,jsx,mjs,cjs}'],
     extends: [tseslint.configs.disableTypeChecked],

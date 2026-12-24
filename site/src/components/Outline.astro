@@ -55,35 +55,31 @@ const items = Astro.props.headings.filter((heading) => heading.depth === 2 || he
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.outline a[href^="#"]')) {
     links.set(decodeURIComponent(link.hash.slice(1)), link);
   }
-  const visible = new Set<string>();
+  const headings = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+  // The section being read is the last heading that has reached the upper part of the screen, and it stays
+  // marked until the next heading gets there.
   const mark = () => {
-    // The first heading, in page order, that is in view is the section being read.
-    const first = [...links.keys()].find((id) => visible.has(id));
+    const line = window.innerHeight * 0.3;
+    const current = headings.findLast((heading) => heading.getBoundingClientRect().top <= line);
     for (const [id, link] of links) {
-      if (id === first) {
+      if (id === current?.id) {
         link.setAttribute('aria-current', 'true');
       } else {
         link.removeAttribute('aria-current');
       }
     }
   };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          visible.add(entry.target.id);
-        } else {
-          visible.delete(entry.target.id);
-        }
-      }
-      mark();
-    },
-    { rootMargin: '0px 0px -70% 0px' },
-  );
-  for (const id of links.keys()) {
-    const heading = document.getElementById(id);
-    if (heading) {
-      observer.observe(heading);
+  let queued = false;
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
     }
-  }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  mark();
 </script>
