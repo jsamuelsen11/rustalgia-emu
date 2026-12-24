@@ -1,0 +1,191 @@
+/** Checks on the built site in dist/, read as the static HTML a browser receives, with scripts not run. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { load } from 'cheerio';
+import { describe, expect, it } from 'vitest';
+import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
+import { BASE } from '../src/lib/doc-links';
+
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const DOCS = fileURLToPath(DOCS_URL);
+
+function page(route: string) {
+  return load(readFileSync(join(DIST, route, 'index.html'), 'utf8'));
+}
+
+function folderStartingWith(parent: string, prefix: string): string {
+  const found = readdirSync(join(DIST, parent)).find((name) => name.startsWith(prefix));
+  if (found === undefined) {
+    throw new Error(`No page under ${parent} starts with ${prefix}`);
+  }
+  return found;
+}
+
+const ADR_9 = `adr/${folderStartingWith('adr', '0009-')}`;
+const ADR_9_SOURCE = `${DOCS}${ADR_9.replace(/\/$/, '')}.md`;
+const DESIGN = 'designs/2026-12-23-docs-site-design';
+
+describe('ADR 0009', () => {
+  const $ = page(ADR_9);
+
+  it('shows its status in a badge that reads approved', () => {
+    expect($('.meta .badge').text()).toBe('approved');
+  });
+
+  it('shows a date and a link to the file on GitHub', () => {
+    expect($('.meta time').attr('datetime')).toBe('2026-12-16');
+    const source = $('.meta a').attr('href');
+    expect(source).toMatch(/^https:\/\/github\.com\/jsamuelsen11\/rustalgia-emu\/blob\/main\/docs\/adr\/0009-.*\.md$/);
+  });
+
+  it('lists the decisions in the sidebar, with ADR 0010 and no research note', () => {
+    const links = $('.sidebar a')
+      .map((_, link) => $(link).attr('href'))
+      .get();
+    expect(links.some((href) => href.startsWith(`${BASE}/adr/0010-`))).toBe(true);
+    expect(links.some((href) => href.startsWith(`${BASE}/research/`))).toBe(false);
+    expect($('.sidebar a[aria-current="page"]').attr('href')).toBe(`${BASE}/${ADR_9}/`);
+  });
+
+  it('has an outline whose links are the ids of its level-two and level-three headings', () => {
+    const outline = $('.outline a')
+      .map((_, link) => $(link).attr('href')?.slice(1))
+      .get();
+    const headings = $('.prose h2, .prose h3')
+      .map((_, heading) => $(heading).attr('id'))
+      .get();
+    expect(headings.length).toBeGreaterThan(3);
+    expect(outline).toEqual(headings);
+  });
+
+  it('sets no colour mode without scripts, so the light scheme applies', () => {
+    expect($('html').attr('data-theme')).toBeUndefined();
+  });
+
+  it('has six top-bar entries that are plain links', () => {
+    const entries = $('.sections > li > a');
+    expect(entries.map((_, link) => $(link).text()).get()).toEqual([
+      'Overview',
+      'Requirements',
+      'Architecture',
+      'Research',
+      'Project',
+      'Glossary',
+    ]);
+    for (const link of entries.get()) {
+      expect($(link).attr('href')).toMatch(new RegExp(`^${BASE}/[a-z/-]+/$`));
+    }
+    expect($('.sections > li > a[aria-current]').text()).toBe('Architecture');
+  });
+
+  it('keeps every dropdown item a plain link', () => {
+    expect($('.menu a').length).toBeGreaterThan(10);
+    for (const link of $('.menu a').get()) {
+      expect($(link).attr('href')).toMatch(new RegExp(`^${BASE}/`));
+    }
+  });
+
+  it('puts the article in the main landmark, which the skip link before everything else points at', () => {
+    expect($('main')).toHaveLength(1);
+    expect($('main').attr('id')).toBe('content');
+    expect($('main [data-pagefind-body]')).toHaveLength(1);
+    const skip = $('body > :first-child');
+    expect(skip.is('a.skip')).toBe(true);
+    expect(skip.attr('href')).toBe('#content');
+  });
+
+  it('keeps a link out of the sidebar summaries, which hold only a caret and its label', () => {
+    expect($('.sidebar summary a')).toHaveLength(0);
+    expect($('.sidebar details > summary').length).toBeGreaterThan(0);
+    for (const summary of $('.sidebar details > summary').get()) {
+      expect($(summary).children('.visually-hidden')).toHaveLength(1);
+    }
+  });
+
+  it('has its Mermaid sources as text', () => {
+    const fences = readFileSync(ADR_9_SOURCE, 'utf8').match(/^```mermaid$/gm) ?? [];
+    const blocks = $('pre.mermaid');
+    expect(fences.length).toBeGreaterThan(0);
+    expect(blocks).toHaveLength(fences.length);
+    for (const block of blocks.get()) {
+      expect($(block).text()).toMatch(/^\s*(flowchart|graph|sequenceDiagram|stateDiagram|classDiagram)/);
+    }
+  });
+
+  it('marks the body for the search index and the navigation to be left out of it', () => {
+    expect($('[data-pagefind-body]')).toHaveLength(1);
+    expect($('[data-pagefind-body]').is('.prose')).toBe(true);
+    expect($('[data-pagefind-body] [data-pagefind-ignore]')).toHaveLength(0);
+    for (const selector of ['.topbar', '.side', '.toc', '.prev-next']) {
+      expect($(selector).closest('[data-pagefind-ignore]'), selector).toHaveLength(1);
+    }
+    // The sidebar and the outline sit outside the body, so the body's text has none of their links.
+    expect($('[data-pagefind-body] .sidebar, [data-pagefind-body] .outline')).toHaveLength(0);
+  });
+
+  it('has breadcrumbs from Architecture through Decisions to the page, and its neighbours', () => {
+    expect(
+      $('.breadcrumbs li')
+        .map((_, item) => $(item).text().trim())
+        .get()
+        .slice(0, 2),
+    ).toEqual(['Architecture', 'Decisions']);
+    expect($('.prev-next a[rel="prev"]').attr('href')).toContain(`${BASE}/adr/0008-`);
+    expect($('.prev-next a[rel="next"]').attr('href')).toContain(`${BASE}/adr/0010-`);
+  });
+});
+
+describe('the design of the site', () => {
+  const $ = page(DESIGN);
+
+  it('takes its title from its first heading', () => {
+    const heading = $('.prose h1').first().text();
+    expect(heading).toBe('A documentation site on GitHub Pages');
+    expect($('title').text()).toBe(`${heading} | Rustalgia`);
+  });
+
+  it('shows no status badge', () => {
+    expect($('.badge')).toHaveLength(0);
+  });
+});
+
+describe('doc-ids.json', () => {
+  const index = JSON.parse(readFileSync(join(DIST, 'doc-ids.json'), 'utf8')) as Record<
+    string,
+    { route: string; title: string }[]
+  >;
+
+  it('maps an ADR number, a requirement, and a research item to their documents', () => {
+    expect(index['0009']?.map((doc) => doc.route)).toEqual([`${ADR_9}/`]);
+    expect(index['req-0042']?.[0]?.route).toMatch(/^requirements\/.*\/req-0042-/);
+    expect(index['r2-10']?.[0]?.route).toMatch(/^research\/topics\/.*\/r2-10-/);
+  });
+
+  it('keeps the requirement of the same number under its own key', () => {
+    expect(index['req-0009']?.[0]?.route).toMatch(/\/req-0009-/);
+  });
+});
+
+describe('the search dialog', () => {
+  it('is in the top bar, hidden until scripts run, and left out of the index', () => {
+    const $ = page(ADR_9);
+    expect($('.tools [data-search-open][hidden]')).toHaveLength(1);
+    expect($('dialog[data-search]').closest('[data-pagefind-ignore]')).toHaveLength(1);
+    expect($('dialog[data-search]').attr('data-ids-url')).toBe(`${BASE}/doc-ids.json`);
+    expect($('dialog[data-search]').attr('data-pagefind-url')).toBe(`${BASE}/pagefind/pagefind.js`);
+  });
+});
+
+describe('the search index', () => {
+  it('has the Pagefind script and entry, and a page for every document', async () => {
+    expect(existsSync(join(DIST, 'pagefind', 'pagefind.js'))).toBe(true);
+    const entryPath = join(DIST, 'pagefind', 'pagefind-entry.json');
+    expect(existsSync(entryPath)).toBe(true);
+    const entry = JSON.parse(readFileSync(entryPath, 'utf8')) as {
+      languages: Record<string, { page_count: number }>;
+    };
+    const indexed = Object.values(entry.languages).reduce((sum, language) => sum + language.page_count, 0);
+    expect(indexed).toBe((await listDocuments()).length);
+  });
+});

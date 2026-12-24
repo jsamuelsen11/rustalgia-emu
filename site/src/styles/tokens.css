@@ -1,0 +1,34 @@
+/* Colour tokens. Warm paper is the default; Cozy night applies when <html> has data-theme="dark". */
+:root {
+  color-scheme: light;
+
+  --color-page: #fbf5e6;
+  --color-panel: #f5ecd6;
+  --color-text: #2a2140;
+  --color-action: #c8501a;
+  --color-accent: #5b3f9e;
+  --color-line: color-mix(in srgb, var(--color-text) 20%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-text) 70%, var(--color-page));
+
+  /* Status colours are the same in both modes. */
+  --status-approved: #2e7d4a;
+  --status-approved-text: #fff;
+  --status-draft: #e0a82e;
+  --status-draft-text: #2a2140;
+  --status-provisional: var(--status-draft);
+  --status-provisional-text: var(--status-draft-text);
+  --status-inactive: #6b6b7b;
+  --status-inactive-text: #fff;
+  --status-rejected: #b3362c;
+  --status-rejected-text: #fff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #1b1533;
+  --color-panel: #241c44;
+  --color-text: #efe9dc;
+  --color-action: #ff7a2f;
+  --color-accent: #ffc94a;
+}

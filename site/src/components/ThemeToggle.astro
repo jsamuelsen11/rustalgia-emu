@@ -1,0 +1,45 @@
+---
+// Hidden until the script runs: without scripts the light scheme applies and there is nothing to switch.
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle hidden aria-pressed="false">
+  Dark mode
+</button>
+
+<style>
+  .theme-toggle {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .theme-toggle[aria-pressed='true'] {
+    border-color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (button) {
+    const root = document.documentElement;
+    const sync = () => {
+      button.setAttribute('aria-pressed', String(root.dataset['theme'] === 'dark'));
+    };
+    button.hidden = false;
+    sync();
+    button.addEventListener('click', () => {
+      const next = root.dataset['theme'] === 'dark' ? 'light' : 'dark';
+      root.dataset['theme'] = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage can be blocked; the choice then lasts for this page only.
+      }
+      sync();
+    });
+  }
+</script>

@@ -1,0 +1,42 @@
+---
+import type { Link } from '../lib/nav';
+import { pageUrl } from '../lib/urls';
+
+interface Props {
+  trail: Link[];
+}
+
+const { trail } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((crumb, index) => (
+      <li>
+        {index === trail.length - 1 ? (
+          <span aria-current="page">{crumb.label}</span>
+        ) : (
+          <a href={pageUrl(crumb.href)}>{crumb.label}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  li + li::before {
+    content: '/';
+    margin-right: 0.25rem;
+    color: var(--color-muted);
+  }
+</style>

@@ -1,10 +1,13 @@
 import { defineConfig } from 'vitest/config';
 
-// The default run is the unit tests beside the source. The tests of the built site, under tests/,
-// need a build first and get their own project when they are added.
+// Two projects. `unit` is the tests beside the source and needs nothing built: `vitest run --project unit`.
+// `built` reads the HTML in dist/, so `mise run site:test` builds first.
 export default defineConfig({
   test: {
-    include: ['src/**/*.test.ts'],
     passWithNoTests: true,
+    projects: [
+      { test: { name: 'unit', include: ['src/**/*.test.ts'] } },
+      { test: { name: 'built', include: ['tests/**/*.test.ts'] } },
+    ],
   },
 });

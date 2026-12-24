@@ -1,0 +1,85 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const items = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{items.length > 0 && (
+  <details class="fold outline" data-fold open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <ul>
+        {items.map((heading) => (
+          <li class={heading.depth === 3 ? 'deep' : undefined}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+)}
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  li {
+    padding: 0.15rem 0;
+  }
+
+  .deep {
+    padding-left: 1rem;
+  }
+
+  a {
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current] {
+    color: var(--color-action);
+  }
+</style>
+
+<script>
+  import '../scripts/fold';
+
+  const links = new Map<string, HTMLAnchorElement>();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.outline a[href^="#"]')) {
+    links.set(decodeURIComponent(link.hash.slice(1)), link);
+  }
+  const headings = [...links.keys()].flatMap((id) => document.getElementById(id) ?? []);
+  // The section being read is the last heading that has reached the upper part of the screen, and it stays
+  // marked until the next heading gets there.
+  const mark = () => {
+    const line = window.innerHeight * 0.3;
+    const current = headings.findLast((heading) => heading.getBoundingClientRect().top <= line);
+    for (const [id, link] of links) {
+      if (id === current?.id) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  };
+  let queued = false;
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  mark();
+</script>

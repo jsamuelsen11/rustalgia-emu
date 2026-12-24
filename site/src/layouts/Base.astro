@@ -1,4 +1,7 @@
 ---
+import '../styles/tokens.css';
+import '../styles/base.css';
+
 interface Props {
   title: string;
 }
@@ -12,8 +15,27 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <!-- Marks that scripts run; sets the colour mode before the first paint, from the stored choice or the system. -->
+    <script is:inline>
+      (() => {
+        document.documentElement.dataset.js = '';
+        let mode = null;
+        try {
+          mode = localStorage.getItem('theme');
+        } catch {
+          // Storage can be blocked; fall through to the system's choice.
+        }
+        if (mode !== 'light' && mode !== 'dark') {
+          mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = mode;
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>
