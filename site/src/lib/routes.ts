@@ -1,7 +1,7 @@
 /** Where a document's page lives. Paths are relative to `docs/`; results carry no base prefix. */
 
-const EXTENSION = /\.(?:md|mdx)$/i;
-const FOLDER_GUIDE = /^(?:README|index)$/i;
+const EXTENSION = /\.mdx$/;
+const FOLDER_GUIDE = 'index';
 
 /** True for every document that gets a page: a template is a starting point, not a document. */
 export function isPage(docPath: string): boolean {
@@ -15,7 +15,7 @@ export function routeFor(docPath: string): string {
   const cut = withoutExtension.lastIndexOf('/');
   const folder = withoutExtension.slice(0, cut + 1);
   const name = withoutExtension.slice(cut + 1);
-  if (FOLDER_GUIDE.test(name)) {
+  if (name === FOLDER_GUIDE) {
     return folder === '' ? 'guide/' : folder.toLowerCase();
   }
   return `${folder}${name}/`.toLowerCase();

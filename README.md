@@ -17,7 +17,7 @@ The repository holds documentation and the tooling that checks it; there is no e
 
 ## Repository layout
 
-The [documentation guide](docs/README.md) explains the document types, their structure, and their status values.
+The [documentation guide](docs/index.mdx) explains the document types, their structure, and their status values.
 
 | Path | Holds |
 |---|---|
@@ -29,7 +29,7 @@ The [documentation guide](docs/README.md) explains the document types, their str
 | `docs/adr/` | Architecture decision records, named `NNNN-<slug>.md` |
 | `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.md` |
 | `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.md` |
-| `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.md) |
+| `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.mdx) |
 | `docs/designs/` | Designs for work on the repository itself |
 | `docs/plans/` | Implementation plans that carry out a design |
 | `.config/` | Tool versions, tasks, git hooks, and every tool's configuration |
@@ -167,7 +167,7 @@ under the Creative Commons Attribution-ShareAlike 4.0 licence (`GPL-3.0-or-later
 Quotations in the documents stay under their sources' terms.
 [REUSE.toml](REUSE.toml) declares each file's licence in SPDX form, and `mise run lint:reuse` checks it.
 
-The decisions are recorded in ADRs [0002](docs/adr/0002-license-under-gpl-3-0-or-later.md),
-[0003](docs/adr/0003-permit-conveying-through-app-stores.md),
-[0004](docs/adr/0004-take-contributions-on-the-outbound-licence.md),
-and [0005](docs/adr/0005-dual-license-the-project-documents.md).
+The decisions are recorded in ADRs [0002](docs/adr/0002-license-under-gpl-3-0-or-later.mdx),
+[0003](docs/adr/0003-permit-conveying-through-app-stores.mdx),
+[0004](docs/adr/0004-take-contributions-on-the-outbound-licence.mdx),
+and [0005](docs/adr/0005-dual-license-the-project-documents.mdx).

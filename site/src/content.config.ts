@@ -5,7 +5,7 @@ import { DOCS_URL, DOC_PATTERN } from './lib/docs-source';
 import { routeFor } from './lib/routes';
 import { STATUSES } from './lib/status';
 
-// The words of docs/README.md, "Status". An unknown word fails the build and names the file and the field.
+// The words of docs/index.mdx, "Status". An unknown word fails the build and names the file and the field.
 const status = z.enum(STATUSES);
 
 // Every field is optional: folder guides, designs, and plans carry no frontmatter.

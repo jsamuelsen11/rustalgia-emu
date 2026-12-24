@@ -18,7 +18,7 @@ frontmatter:
         - testing
         - project-and-engineering
         - legal-privacy-and-security
-    # The sub-categories are listed in the guide of each category folder, docs/requirements/<category>/README.md.
+    # The sub-categories are listed in the guide of each category folder, docs/requirements/<category>/index.mdx.
     # Both values are also the names of the folders that hold the file, and lint:contracts checks they agree.
     - name: subcategory
       type: string
@@ -43,8 +43,6 @@ structure:
       pattern: "^# .+$"
       regex: true
     children:
-      - heading: "## Contents"
-        allow_additional: true
       - heading: "## Statement"
         allow_additional: true
       - heading: "## Rationale"

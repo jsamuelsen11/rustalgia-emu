@@ -1,4 +1,4 @@
-/** Rewrites links between documents, written for GitHub's file view, into the site's page addresses. */
+/** Rewrites links between documents, written as paths to files, into the site's page addresses. */
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineMdastPlugin } from 'satteri';
@@ -12,7 +12,7 @@ export const BASE = '/rustalgia-emu';
 export const REPOSITORY = 'https://github.com/jsamuelsen11/rustalgia-emu';
 
 const DOCS_ROOT = fileURLToPath(DOCS_URL);
-const EXTENSION = /\.(?:md|mdx)$/i;
+const EXTENSION = /\.mdx$/;
 const SCHEME = /^(?:[a-z][a-z0-9+.-]*:|\/)/i;
 
 function onGitHub(repoPath: string, rest: string): string {

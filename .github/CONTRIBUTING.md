@@ -21,7 +21,7 @@ These protect the project and are not negotiable.
 - Your contribution is licensed on the project's own terms: the [GNU General Public License](../LICENSE),
   version 3 or any later version, with the permissions in [LICENSE-EXCEPTIONS](../LICENSE-EXCEPTIONS).
   A contribution to the documents, the source register, or the configuration is also licensed under CC BY-SA 4.0.
-  See [ADR 0004](../docs/adr/0004-take-contributions-on-the-outbound-licence.md).
+  See [ADR 0004](../docs/adr/0004-take-contributions-on-the-outbound-licence.mdx).
 - Agents never add a `Signed-off-by` line.
   A human sign-off under the Developer Certificate of Origin will be required from the first outside contribution.
 

@@ -2,19 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { rewriteLink } from './doc-links';
 
 const base = '/rustalgia-emu';
-const from = 'adr/0009-x.md';
+const from = 'adr/0009-x.mdx';
 
 describe('rewriteLink', () => {
   it('points a link to another document at its page, keeping the anchor', () => {
-    expect(rewriteLink('../research/topics/R4-01-y.md#recommendation', from, base)).toBe(
+    expect(rewriteLink('../research/topics/R4-01-y.mdx#recommendation', from, base)).toBe(
       '/rustalgia-emu/research/topics/r4-01-y/#recommendation',
     );
     expect(rewriteLink('0008-z.mdx', from, base)).toBe('/rustalgia-emu/adr/0008-z/');
   });
 
   it('points a folder guide at its folder, and the root guide at /guide/', () => {
-    expect(rewriteLink('README.md', from, base)).toBe('/rustalgia-emu/adr/');
-    expect(rewriteLink('../README.md#status', from, base)).toBe('/rustalgia-emu/guide/#status');
+    expect(rewriteLink('index.mdx', from, base)).toBe('/rustalgia-emu/adr/');
+    expect(rewriteLink('../index.mdx#status', from, base)).toBe('/rustalgia-emu/guide/#status');
   });
 
   it('leaves anchors and absolute addresses alone', () => {
@@ -23,8 +23,8 @@ describe('rewriteLink', () => {
   });
 
   it('sends templates and files outside docs/ to GitHub', () => {
-    expect(rewriteLink('_template.md', from, base)).toMatch(
-      /^https:\/\/github\.com\/.+\/blob\/main\/docs\/adr\/_template\.md$/,
+    expect(rewriteLink('_template.mdx', from, base)).toMatch(
+      /^https:\/\/github\.com\/.+\/blob\/main\/docs\/adr\/_template\.mdx$/,
     );
     expect(rewriteLink('../../.claude/hooks/source-guard.sh', from, base)).toMatch(
       /\/blob\/main\/\.claude\/hooks\/source-guard\.sh$/,
@@ -35,10 +35,7 @@ describe('rewriteLink', () => {
     expect(rewriteLink('../assets/banner.webp', from, base)).toBe('../assets/banner.webp');
   });
 
-  it('works the same from an MDX document', () => {
-    const mdx = 'adr/0009-x.mdx';
-    expect(rewriteLink('0008-z.mdx', mdx, base)).toBe('/rustalgia-emu/adr/0008-z/');
-    expect(rewriteLink('index.mdx', mdx, base)).toBe('/rustalgia-emu/adr/');
-    expect(rewriteLink('../index.mdx#status', mdx, base)).toBe('/rustalgia-emu/guide/#status');
+  it('leaves a link to an old .md name as given, so the link check reports it', () => {
+    expect(rewriteLink('0008-z.md', from, base)).toBe('0008-z.md');
   });
 });
