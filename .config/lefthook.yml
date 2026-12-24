@@ -49,6 +49,16 @@ pre-commit:
               - "LICENSES/**"
               - "**/*.lock"
               - "**/pnpm-lock.yaml"
+              - "site/**/*.ts"
+              - "site/**/*.tsx"
+              - "site/**/*.mts"
+              - "site/**/*.cts"
+              - "site/**/*.js"
+              - "site/**/*.jsx"
+              - "site/**/*.mjs"
+              - "site/**/*.cjs"
+              - "site/**/*.astro"
+              - "site/**/*.css"
             run: mise run lint:vale -- {staged_files}
           - name: typos
             run: mise run lint:typos -- {staged_files}
