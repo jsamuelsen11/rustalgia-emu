@@ -12,7 +12,9 @@ fi
 # Arguments are repository paths; the tool runs inside site/.
 cd site
 if [ "$#" -eq 0 ]; then
-  git ls-files -z -- '*.astro' '*.ts' '*.mjs' '*.css' | xargs -0 -r pnpm exec prettier "$mode" --
+  git ls-files -z -- '*.astro' '*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' \
+    '*.css' \
+    | xargs -0 -r pnpm exec prettier "$mode" --
 else
   for file; do
     set -- "$@" "${file#site/}"

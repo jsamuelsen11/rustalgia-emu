@@ -18,7 +18,7 @@ export default defineConfig(
   eslintPluginAstro.configs['flat/recommended'],
   eslintPluginAstro.configs['flat/jsx-a11y-strict'],
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: typedLanguageOptions({ projectService: true }),
   },
   {
@@ -26,8 +26,8 @@ export default defineConfig(
     languageOptions: typedLanguageOptions({ project: true, extraFileExtensions: ['.astro'] }),
   },
   {
-    // Scripts and configuration files run in Node and sit outside the TypeScript program.
-    files: ['**/*.mjs'],
+    // Scripts and configuration files in plain JavaScript run in Node and sit outside the TypeScript program.
+    files: ['**/*.{js,jsx,mjs,cjs}'],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { globals: globals.node },
   },
