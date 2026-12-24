@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+#MISE description="Run the site's unit tests once"
+#MISE depends=["site:install"]
+set -eu
+
+cd site
+exec pnpm exec vitest run

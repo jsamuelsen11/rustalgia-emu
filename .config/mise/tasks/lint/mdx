@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+#MISE description="Check that MDX documents compile"
+#MISE depends=["site:install"]
+set -eu
+
+# Arguments are repository paths; the script runs inside site/, so each path gains a "../" prefix.
+cd site
+if [ "$#" -eq 0 ]; then
+  git ls-files -z -- '../docs/*.mdx' | xargs -0 -r node scripts/check-mdx.mjs
+else
+  for file; do
+    set -- "$@" "../$file"
+    shift
+  done
+  node scripts/check-mdx.mjs "$@"
+fi

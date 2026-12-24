@@ -1,0 +1,14 @@
+# Generated and installed output.
+dist/
+.astro/
+node_modules/
+pnpm-lock.yaml
+
+# Other tools own these file types.
+*.json
+*.jsonc
+*.yml
+*.yaml
+*.toml
+*.md
+*.mdx

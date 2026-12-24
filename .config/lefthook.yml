@@ -23,6 +23,10 @@ pre-commit:
             glob: ".config/mise/tasks/**/*"
             run: mise run fmt:shfmt -- {staged_files}
             stage_fixed: true
+          - name: prettier
+            glob: "site/**/*.{astro,ts,mjs,css}"
+            run: mise run fmt:prettier -- {staged_files}
+            stage_fixed: true
 
     - name: lint
       group:
@@ -70,6 +74,15 @@ pre-commit:
           - name: shellcheck
             glob: ".config/mise/tasks/**/*"
             run: mise run lint:shellcheck -- {staged_files}
+          - name: eslint
+            glob: "site/**/*.{astro,ts,mjs}"
+            run: mise run lint:eslint -- {staged_files}
+          - name: stylelint
+            glob: "site/**/*.{astro,css}"
+            run: mise run lint:stylelint -- {staged_files}
+          - name: mdx
+            glob: "docs/**/*.mdx"
+            run: mise run lint:mdx -- {staged_files}
 
     - name: security
       group:
