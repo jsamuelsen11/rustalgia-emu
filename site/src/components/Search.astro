@@ -156,7 +156,7 @@ import { pageUrl } from '../lib/urls';
 
   .search .results mark {
     background: color-mix(in srgb, var(--color-action) 30%, transparent);
-    color: inherit;
+    color: var(--color-text);
   }
 </style>
 
@@ -252,29 +252,30 @@ import { pageUrl } from '../lib/urls';
       return span;
     };
 
-    const render = (hits: Hit[], message: string): void => {
-      list.replaceChildren(
-        ...hits.map((hit) => {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = hit.url;
-          const title = document.createElement('span');
-          title.className = 'title';
-          title.append(hit.title);
-          if (hit.pinned) {
-            const note = document.createElement('span');
-            note.className = 'pinned';
-            note.textContent = 'Exact identifier';
-            title.append(note);
-          }
-          link.append(title);
-          if (hit.excerpt !== undefined) {
-            link.append(excerptOf(hit.excerpt));
-          }
-          item.append(link);
-          return item;
-        }),
-      );
+    const itemsFor = (hits: Hit[]): HTMLLIElement[] =>
+      hits.map((hit) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = hit.url;
+        const title = document.createElement('span');
+        title.className = 'title';
+        title.append(hit.title);
+        if (hit.pinned) {
+          const note = document.createElement('span');
+          note.className = 'pinned';
+          note.textContent = 'Exact identifier';
+          title.append(note);
+        }
+        link.append(title);
+        if (hit.excerpt !== undefined) {
+          link.append(excerptOf(hit.excerpt));
+        }
+        item.append(link);
+        return item;
+      });
+
+    const show = (hits: Hit[], message: string): void => {
+      list.replaceChildren(...itemsFor(hits));
       status.textContent = message;
     };
 
@@ -282,7 +283,7 @@ import { pageUrl } from '../lib/urls';
       const query = input.value.trim();
       const turn = ++latest;
       if (query === '') {
-        render([], '');
+        show([], '');
         return;
       }
       const pinned: Hit[] = lookupIds(query, await loadIds()).map((ref) => ({
@@ -293,13 +294,20 @@ import { pageUrl } from '../lib/urls';
       if (turn !== latest) {
         return;
       }
+      // An exact identifier needs no index, so it shows at once. What Pagefind finds is added below it, and the
+      // items already shown stay in place, because one of them may have the focus.
+      if (pinned.length > 0) {
+        show(pinned, '');
+      }
       const engine = await loadPagefind();
       const search = await engine?.debouncedSearch(query);
       if (turn !== latest) {
         return;
       }
       if (engine === undefined) {
-        render(pinned, pinned.length > 0 ? '' : 'Full-text search is not available on this page.');
+        if (pinned.length === 0) {
+          show([], 'Full-text search is not available on this page.');
+        }
         return;
       }
       const found = await Promise.all((search?.results ?? []).slice(0, MAX_RESULTS).map((result) => result.data()));
@@ -307,17 +315,21 @@ import { pageUrl } from '../lib/urls';
         return;
       }
       const seen = new Set(pinned.map((hit) => key(hit.url)));
-      const hits = [...pinned];
+      const others: Hit[] = [];
       for (const data of found) {
         if (!seen.has(key(data.url))) {
           seen.add(key(data.url));
-          hits.push({ url: data.url, title: data.meta.title ?? data.url, pinned: false, excerpt: data.excerpt });
+          others.push({ url: data.url, title: data.meta.title ?? data.url, pinned: false, excerpt: data.excerpt });
         }
       }
-      render(
-        hits,
-        hits.length === 0 ? 'No documents match.' : `${hits.length} ${hits.length === 1 ? 'result' : 'results'}`,
-      );
+      const total = pinned.length + others.length;
+      const message = total === 0 ? 'No documents match.' : `${total} ${total === 1 ? 'result' : 'results'}`;
+      if (pinned.length > 0) {
+        list.append(...itemsFor(others));
+        status.textContent = message;
+      } else {
+        show(others, message);
+      }
     };
 
     const open = (): void => {

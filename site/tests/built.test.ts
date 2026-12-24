@@ -14,6 +14,19 @@ function page(route: string) {
   return load(readFileSync(join(DIST, route, 'index.html'), 'utf8'));
 }
 
+function source(route: string): string {
+  return readFileSync(`${DOCS}${route}.mdx`, 'utf8');
+}
+
+/** What a pattern's first group finds in a document's source. */
+function inSource(route: string, pattern: RegExp): string {
+  const found = pattern.exec(source(route))?.[1];
+  if (found === undefined) {
+    throw new Error(`${route}.mdx has nothing that matches ${pattern.source}`);
+  }
+  return found;
+}
+
 function folderStartingWith(parent: string, prefix: string): string {
   const found = readdirSync(join(DIST, parent)).find((name) => name.startsWith(prefix));
   if (found === undefined) {
@@ -23,7 +36,6 @@ function folderStartingWith(parent: string, prefix: string): string {
 }
 
 const ADR_9 = `adr/${folderStartingWith('adr', '0009-')}`;
-const ADR_9_SOURCE = `${DOCS}${ADR_9.replace(/\/$/, '')}.mdx`;
 const DESIGN = 'designs/2026-12-23-docs-site-design';
 
 describe('ADR 0009', () => {
@@ -34,9 +46,10 @@ describe('ADR 0009', () => {
   });
 
   it('shows a date and a link to the file on GitHub', () => {
-    expect($('.meta time').attr('datetime')).toBe('2026-12-16');
-    const source = $('.meta a').attr('href');
-    expect(source).toMatch(/^https:\/\/github\.com\/jsamuelsen11\/rustalgia-emu\/blob\/main\/docs\/adr\/0009-.*\.mdx$/);
+    expect($('.meta time').attr('datetime')).toBe(inSource(ADR_9, /^date: (\S+)$/m));
+    expect($('.meta a').attr('href')).toMatch(
+      /^https:\/\/github\.com\/jsamuelsen11\/rustalgia-emu\/blob\/main\/docs\/adr\/0009-.*\.mdx$/,
+    );
   });
 
   it('lists the decisions in the sidebar, with ADR 0010 and no research note', () => {
@@ -104,7 +117,7 @@ describe('ADR 0009', () => {
   });
 
   it('has its Mermaid sources as text', () => {
-    const fences = readFileSync(ADR_9_SOURCE, 'utf8').match(/^```mermaid$/gm) ?? [];
+    const fences = source(ADR_9).match(/^```mermaid$/gm) ?? [];
     const blocks = $('pre.mermaid');
     expect(fences.length).toBeGreaterThan(0);
     expect(blocks).toHaveLength(fences.length);
@@ -141,12 +154,22 @@ describe('the design of the site', () => {
 
   it('takes its title from its first heading', () => {
     const heading = $('.prose h1').first().text();
-    expect(heading).toBe('A documentation site on GitHub Pages');
+    expect(heading).toBe(inSource(DESIGN, /^# (.+)$/m));
     expect($('title').text()).toBe(`${heading} | Rustalgia`);
   });
 
   it('shows no status badge', () => {
     expect($('.badge')).toHaveLength(0);
+  });
+});
+
+describe('the research roadmap', () => {
+  it('names every checkbox of its task lists by its state', () => {
+    const boxes = page('roadmap/research')('.prose input[type="checkbox"]');
+    const done = source('roadmap/research').match(/^\s*- \[x\] /gm) ?? [];
+    expect(done.length).toBeGreaterThan(0);
+    expect(boxes.filter('[checked][aria-label="Done"]')).toHaveLength(done.length);
+    expect(boxes.filter(':not([checked])[aria-label="Not done"]')).toHaveLength(boxes.length - done.length);
   });
 });
 
