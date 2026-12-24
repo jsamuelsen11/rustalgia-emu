@@ -1,0 +1,360 @@
+---
+// Search opens from the top bar and with Ctrl K or Command K. Exact identifiers come from `doc-ids.json`,
+// everything else from Pagefind. Hidden until the script runs: without scripts there is nothing to open.
+import { BASE } from '../lib/doc-links';
+import { pageUrl } from '../lib/urls';
+---
+
+<button
+  type="button"
+  class="search-open"
+  data-search-open
+  hidden
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K Meta+K"
+>
+  Search
+</button>
+
+<dialog
+  class="search"
+  data-search
+  data-pagefind-ignore
+  data-base={BASE}
+  data-ids-url={pageUrl('doc-ids.json')}
+  data-pagefind-url={pageUrl('pagefind/pagefind.js')}
+  aria-labelledby="search-title"
+>
+  <h2 id="search-title" class="visually-hidden">
+    Search the documents
+  </h2>
+  <div class="field">
+    <input
+      type="text"
+      role="searchbox"
+      class="query"
+      data-search-input
+      aria-label="Search the documents"
+      placeholder="Words, or an identifier such as REQ-0042, 0009 or R2-10"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="button" class="close" data-search-close>
+      Close
+    </button>
+  </div>
+  <p class="status" role="status" data-search-status></p>
+  <ul class="results" data-search-results></ul>
+</dialog>
+
+<style>
+  .search-open {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .search {
+    width: min(42rem, calc(100vw - 2rem));
+    max-height: 80vh;
+    margin-top: 10vh;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: var(--color-panel);
+    color: var(--color-text);
+  }
+
+  .search::backdrop {
+    background: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+
+  .search[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .field {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .query {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-page);
+    color: inherit;
+    font: inherit;
+  }
+
+  .close {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .status {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .results {
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+</style>
+
+<!-- The results are made by the script, so the scoping attribute would not reach them. -->
+<style is:global>
+  .search .results a {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.4rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .search .results a:hover,
+  .search .results a:focus-visible {
+    background: var(--color-page);
+  }
+
+  .search .results .title {
+    display: block;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .search .results .pinned {
+    margin-left: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  .search .results .excerpt {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .search .results mark {
+    background: color-mix(in srgb, var(--color-action) 30%, transparent);
+    color: inherit;
+  }
+</style>
+
+<script>
+  import { lookupIds } from '../lib/doc-ids';
+  import type { DocRef } from '../lib/nav';
+
+  interface PagefindResult {
+    data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }>;
+  }
+  interface Pagefind {
+    options: (options: Record<string, unknown>) => Promise<void>;
+    debouncedSearch: (
+      query: string,
+      options?: Record<string, unknown>,
+      wait?: number,
+    ) => Promise<{
+      results: PagefindResult[];
+    } | null>;
+  }
+  interface Hit {
+    url: string;
+    title: string;
+    pinned: boolean;
+    excerpt?: string;
+  }
+
+  const MAX_RESULTS = 10;
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-search-open]');
+  const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
+  const closer = dialog?.querySelector<HTMLButtonElement>('[data-search-close]');
+  const status = dialog?.querySelector<HTMLElement>('[data-search-status]');
+  const list = dialog?.querySelector<HTMLUListElement>('[data-search-results]');
+
+  if (dialog && opener && input && closer && status && list) {
+    const base = dialog.dataset['base'] ?? '';
+    const idsUrl = dialog.dataset['idsUrl'] ?? '';
+    const pagefindUrl = dialog.dataset['pagefindUrl'] ?? '';
+    let ids: Promise<Record<string, DocRef[]>> | undefined;
+    let pagefind: Promise<Pagefind | undefined> | undefined;
+    let latest = 0;
+    const pageUrl = (route: string): string => `${base}/${route}`;
+
+    const loadIds = (): Promise<Record<string, DocRef[]>> =>
+      (ids ??= fetch(idsUrl)
+        .then((response) => (response.ok ? (response.json() as Promise<Record<string, DocRef[]>>) : {}))
+        .catch(() => ({})));
+
+    const loadPagefind = (): Promise<Pagefind | undefined> =>
+      (pagefind ??= (import(/* @vite-ignore */ pagefindUrl) as Promise<Pagefind>).then(
+        async (loaded) => {
+          await loaded.options({ baseUrl: `${base}/` });
+          return loaded;
+        },
+        () => undefined,
+      ));
+
+    /** Two addresses are one document when their paths match once a trailing slash or index.html is ignored. */
+    const key = (url: string): string =>
+      new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+
+    /** The excerpt as text and `<mark>` elements only, whatever else Pagefind's excerpt holds. */
+    const excerptOf = (html: string): HTMLSpanElement => {
+      const span = document.createElement('span');
+      span.className = 'excerpt';
+      for (const node of new DOMParser().parseFromString(html, 'text/html').body.childNodes) {
+        if (node instanceof HTMLElement && node.tagName === 'MARK') {
+          const mark = document.createElement('mark');
+          mark.textContent = node.textContent;
+          span.append(mark);
+        } else {
+          span.append(node.textContent ?? '');
+        }
+      }
+      return span;
+    };
+
+    const render = (hits: Hit[], message: string): void => {
+      list.replaceChildren(
+        ...hits.map((hit) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = hit.url;
+          const title = document.createElement('span');
+          title.className = 'title';
+          title.append(hit.title);
+          if (hit.pinned) {
+            const note = document.createElement('span');
+            note.className = 'pinned';
+            note.textContent = 'Exact identifier';
+            title.append(note);
+          }
+          link.append(title);
+          if (hit.excerpt !== undefined) {
+            link.append(excerptOf(hit.excerpt));
+          }
+          item.append(link);
+          return item;
+        }),
+      );
+      status.textContent = message;
+    };
+
+    const run = async (): Promise<void> => {
+      const query = input.value.trim();
+      const turn = ++latest;
+      if (query === '') {
+        render([], '');
+        return;
+      }
+      const pinned: Hit[] = lookupIds(query, await loadIds()).map((ref) => ({
+        url: pageUrl(ref.route),
+        title: ref.title,
+        pinned: true,
+      }));
+      if (turn !== latest) {
+        return;
+      }
+      const engine = await loadPagefind();
+      const search = await engine?.debouncedSearch(query);
+      if (turn !== latest) {
+        return;
+      }
+      if (engine === undefined) {
+        render(pinned, pinned.length > 0 ? '' : 'Full-text search is not available on this page.');
+        return;
+      }
+      const found = await Promise.all((search?.results ?? []).slice(0, MAX_RESULTS).map((result) => result.data()));
+      if (turn !== latest) {
+        return;
+      }
+      const seen = new Set(pinned.map((hit) => key(hit.url)));
+      const hits = [...pinned];
+      for (const data of found) {
+        if (!seen.has(key(data.url))) {
+          seen.add(key(data.url));
+          hits.push({ url: data.url, title: data.meta.title ?? data.url, pinned: false, excerpt: data.excerpt });
+        }
+      }
+      render(hits, hits.length === 0 ? 'No documents match.' : `${hits.length} documents`);
+    };
+
+    const open = (): void => {
+      if (!dialog.open) {
+        dialog.showModal();
+        input.select();
+        void loadIds();
+        void loadPagefind();
+      }
+    };
+
+    const links = (): HTMLAnchorElement[] => [...list.querySelectorAll('a')];
+
+    opener.hidden = false;
+    opener.addEventListener('click', open);
+    closer.addEventListener('click', () => {
+      dialog.close();
+    });
+    // A click on the backdrop lands on the dialog itself, outside its padding box's children.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+    // Opened by the shortcut with nothing focused, the browser has nowhere to return focus to; the button is the place.
+    dialog.addEventListener('close', () => {
+      if (document.activeElement === document.body) {
+        opener.focus();
+      }
+    });
+    input.addEventListener('input', () => {
+      void run();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      const items = links();
+      const at = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (event.key === 'ArrowDown' && items.length > 0) {
+        event.preventDefault();
+        items[Math.min(at + 1, items.length - 1)]?.focus();
+      } else if (event.key === 'ArrowUp' && at >= 0) {
+        event.preventDefault();
+        (at === 0 ? input : items[at - 1])?.focus();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        open();
+      }
+    });
+  }
+</script>

@@ -96,6 +96,17 @@ describe('ADR 0009', () => {
     }
   });
 
+  it('marks the body for the search index and the navigation to be left out of it', () => {
+    expect($('[data-pagefind-body]')).toHaveLength(1);
+    expect($('[data-pagefind-body]').is('.prose')).toBe(true);
+    expect($('[data-pagefind-body] [data-pagefind-ignore]')).toHaveLength(0);
+    for (const selector of ['.topbar', '.side', '.toc', '.prev-next']) {
+      expect($(selector).closest('[data-pagefind-ignore]'), selector).toHaveLength(1);
+    }
+    // The sidebar and the outline sit outside the body, so the body's text has none of their links.
+    expect($('[data-pagefind-body] .sidebar, [data-pagefind-body] .outline')).toHaveLength(0);
+  });
+
   it('has breadcrumbs from Architecture through Decisions to the page, and its neighbours', () => {
     expect(
       $('.breadcrumbs li')
@@ -119,5 +130,32 @@ describe('the design of the site', () => {
 
   it('shows no status badge', () => {
     expect($('.badge')).toHaveLength(0);
+  });
+});
+
+describe('doc-ids.json', () => {
+  const index = JSON.parse(readFileSync(join(DIST, 'doc-ids.json'), 'utf8')) as Record<
+    string,
+    { route: string; title: string }[]
+  >;
+
+  it('maps an ADR number, a requirement, and a research item to their documents', () => {
+    expect(index['0009']?.map((doc) => doc.route)).toEqual([`${ADR_9}/`]);
+    expect(index['req-0042']?.[0]?.route).toMatch(/^requirements\/.*\/req-0042-/);
+    expect(index['r2-10']?.[0]?.route).toMatch(/^research\/topics\/.*\/r2-10-/);
+  });
+
+  it('keeps the requirement of the same number under its own key', () => {
+    expect(index['req-0009']?.[0]?.route).toMatch(/\/req-0009-/);
+  });
+});
+
+describe('the search dialog', () => {
+  it('is in the top bar, hidden until scripts run, and left out of the index', () => {
+    const $ = page(ADR_9);
+    expect($('.tools [data-search-open][hidden]')).toHaveLength(1);
+    expect($('dialog[data-search]').closest('[data-pagefind-ignore]')).toHaveLength(1);
+    expect($('dialog[data-search]').attr('data-ids-url')).toBe(`${BASE}/doc-ids.json`);
+    expect($('dialog[data-search]').attr('data-pagefind-url')).toBe(`${BASE}/pagefind/pagefind.js`);
   });
 });

@@ -1,6 +1,7 @@
 ---
 import { SECTIONS, dropdownFor, sectionOf, type DocRef } from '../lib/nav';
 import { REPOSITORY, pageUrl } from '../lib/urls';
+import Search from './Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -18,7 +19,7 @@ const entries = SECTIONS.map((section) => ({
 }));
 ---
 
-<header class="topbar">
+<header class="topbar" data-pagefind-ignore>
   <a class="logo" href={pageUrl('')}>
     Rustalgia
   </a>
@@ -54,6 +55,7 @@ const entries = SECTIONS.map((section) => ({
   </nav>
   <div class="tools">
     <a href={REPOSITORY}>GitHub</a>
+    <Search />
     <ThemeToggle />
   </div>
 </header>

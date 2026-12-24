@@ -29,7 +29,7 @@ const { prev, next } = neighbours(route, routes);
 <Base title={`${title} | Rustalgia`}>
   <TopBar routes={routes} current={route} />
   <div class="page">
-    <aside class="side">
+    <aside class="side" data-pagefind-ignore>
       <Sidebar route={route} routes={routes} />
     </aside>
     <article class="doc">
@@ -39,12 +39,14 @@ const { prev, next } = neighbours(route, routes);
         {date && <time datetime={date.toISOString().slice(0, 10)}>{date.toISOString().slice(0, 10)}</time>}
         <a href={sourceUrl(filePath)}>View the file on GitHub</a>
       </p>
-      <div class="prose">
+      <div class="prose" data-pagefind-body>
         <slot />
       </div>
-      <PrevNext prev={prev} next={next} />
+      <div data-pagefind-ignore>
+        <PrevNext prev={prev} next={next} />
+      </div>
     </article>
-    <aside class="toc">
+    <aside class="toc" data-pagefind-ignore>
       <Outline headings={headings} />
     </aside>
   </div>
