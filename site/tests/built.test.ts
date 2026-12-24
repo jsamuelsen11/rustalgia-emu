@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, type CheerioAPI } from 'cheerio';
-import { hastToHtml, mdxToHast } from 'satteri';
+import { hastToHtml, mdxToHast, type HastNode } from 'satteri';
 import { describe, expect, it } from 'vitest';
 import { citedBy, linkedRoutes } from '../src/lib/backlinks';
 import { docIdOf } from '../src/lib/doc-ids';
@@ -182,8 +182,19 @@ describe('the research roadmap', () => {
 /** The words a reader sees in an element, with the end of a block or a cell also ending a word. */
 function words($: CheerioAPI, selector: string): string[] {
   const part = $(selector).clone();
-  part.find('h1, h2, h3, h4, h5, h6, p, li, th, td, pre').append(' ');
+  part.find('h1, h2, h3, h4, h5, h6, p, li, th, td, pre, summary').append(' ');
   return part.text().split(/\s+/).filter(Boolean);
+}
+
+/** HTML tags in MDX, such as `<kbd>`, as ordinary elements; `hastToHtml` would drop them with the text in them. */
+function withTags(node: HastNode): HastNode {
+  if (!('children' in node)) {
+    return node;
+  }
+  const children = node.children.map(withTags);
+  return node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement'
+    ? ({ type: 'element', tagName: node.name ?? 'span', properties: {}, children } as HastNode)
+    : ({ ...node, children } as HastNode);
 }
 
 describe.each([
@@ -225,7 +236,7 @@ describe.each([
     const guide = page(folder);
     guide('[data-index]').remove();
     const tree = mdxToHast(source(`${folder}/index`), { features: { smartPunctuation: true } });
-    const inFile = load(`<main>${hastToHtml(tree)}</main>`);
+    const inFile = load(`<main>${hastToHtml(withTags(tree))}</main>`);
     expect(words(inFile, 'main').length).toBeGreaterThan(100);
     expect(words(guide, '.prose')).toEqual(words(inFile, 'main'));
   });
@@ -279,6 +290,8 @@ describe('the "Cited by" section', async () => {
   });
 
   it('lists on every page the documents whose sources link to it, and has no section where none do', () => {
+    // Each source is parsed once, not once for each document it cites.
+    const links = new Map(all.map((record) => [record.route, linkedRoutes(record.source, record.docPath)]));
     for (const record of all) {
       const $page = page(record.route);
       const section = $page('section.cited-by');
@@ -290,12 +303,10 @@ describe('the "Cited by" section', async () => {
         .get();
       expect(listed, record.route).toEqual(expected.map((citing) => `${BASE}/${citing.route}`));
       for (const citing of expected) {
-        expect(linkedRoutes(citing.source, citing.docPath), `${citing.docPath} to ${record.route}`).toContain(
-          record.route,
-        );
+        expect(links.get(citing.route), `${citing.docPath} to ${record.route}`).toContain(record.route);
       }
     }
-  }, 30_000);
+  }, 15_000);
 
   it('keeps the section out of the search index and out of the outline', () => {
     const $page = page(ADR_6);

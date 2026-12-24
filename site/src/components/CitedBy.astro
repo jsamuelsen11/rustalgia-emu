@@ -1,7 +1,6 @@
 ---
 import type { DocRecord } from '../lib/doc-records';
-import { pageUrl } from '../lib/urls';
-import StatusBadge from './StatusBadge.astro';
+import DocList from './DocList.astro';
 
 interface Props {
   /** The documents that link to this page, in the order to show them. */
@@ -20,25 +19,11 @@ const rest = citing.slice(SHOWN);
     <h2 id="cited-by-heading">
       Cited by <span class="count">{citing.length}</span>
     </h2>
-    <ul>
-      {first.map((doc) => (
-        <li>
-          <a href={pageUrl(doc.route)}>{doc.title}</a>
-          {doc.status && <StatusBadge status={doc.status} />}
-        </li>
-      ))}
-    </ul>
+    <DocList docs={first} />
     {rest.length > 0 && (
       <details>
         <summary>Show {rest.length} more</summary>
-        <ul>
-          {rest.map((doc) => (
-            <li>
-              <a href={pageUrl(doc.route)}>{doc.title}</a>
-              {doc.status && <StatusBadge status={doc.status} />}
-            </li>
-          ))}
-        </ul>
+        <DocList docs={rest} />
       </details>
     )}
   </section>
@@ -56,20 +41,6 @@ const rest = citing.slice(SHOWN);
   .count {
     color: var(--color-muted);
     font-weight: 400;
-  }
-
-  ul {
-    margin: 0.5rem 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    align-items: baseline;
-    padding: 0.25rem 0;
   }
 
   summary {

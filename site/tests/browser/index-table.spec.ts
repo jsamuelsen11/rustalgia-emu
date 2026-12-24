@@ -8,6 +8,16 @@ const text = (page: Page) => page.getByRole('searchbox', { name: 'Filter by text
 const status = (page: Page) => page.getByRole('combobox', { name: 'Status' });
 const count = (page: Page) => page.locator('[data-index]').getByRole('status');
 
+/** The first row's text in a column, and its status: what a test asks for comes from the page, as documents change. */
+const cell = (page: Page, column: 'id' | 'title') => rows(page).first().locator(`td.${column}`).innerText();
+const statusOfFirst = async (page: Page) => (await rows(page).first().getAttribute('data-status')) ?? '';
+
+const WIDTHS = [320, 640, 720, 960, 1024, 1280, 1440];
+
+/** How far the table sticks out of its box sideways. */
+const excess = (page: Page) =>
+  page.locator('[data-index-scroller]').evaluate((element) => element.scrollWidth - element.clientWidth);
+
 test('filters decisions by status, by text, and by both', async ({ page }) => {
   await page.goto('adr/');
   const total = await rows(page).count();
@@ -22,9 +32,12 @@ test('filters decisions by status, by text, and by both', async ({ page }) => {
   // The list gives the same number beside the status.
   await expect(status(page).locator('option:checked')).toHaveText(`superseded (${String(superseded)})`);
 
-  await text(page).fill('MODULES eleven');
-  await expect(rows(page)).toHaveCount(1);
-  await expect(rows(page)).toContainText('0008');
+  const id = await cell(page, 'id');
+  const word = (await cell(page, 'title')).split(/\s+/)[0] ?? '';
+  await text(page).fill(`${word.toUpperCase()} ${id}`);
+  await expect(rows(page).filter({ hasText: id }).first()).toBeVisible();
+  await expect(rows(page).filter({ hasNotText: id })).toHaveCount(0);
+  await expect(rows(page).filter({ hasNotText: word })).toHaveCount(0);
 
   await text(page).fill('zzz');
   await expect(rows(page)).toHaveCount(0);
@@ -37,17 +50,20 @@ test('filters decisions by status, by text, and by both', async ({ page }) => {
 
 test('shows the rows that match its fields after going back to it', async ({ page }) => {
   await page.goto('adr/');
-  await status(page).selectOption('approved');
-  await text(page).fill('core');
-  await expect(rows(page).first()).toContainText(/core/i);
+  const total = await rows(page).count();
+  const [chosen, id] = [await statusOfFirst(page), await cell(page, 'id')];
+  await status(page).selectOption(chosen);
+  await text(page).fill(id);
+  await expect(rows(page).filter({ hasNotText: id })).toHaveCount(0);
+  await expect(count(page)).not.toHaveText(`${String(total)} of ${String(total)}`);
   const shown = await rows(page).allInnerTexts();
   const message = await count(page).innerText();
   await rows(page).first().getByRole('link').click();
   await expect(page).toHaveURL(/\/adr\/\d{4}-/);
   await page.goBack();
   await expect(page).toHaveURL(/\/adr\/$/);
-  await expect(text(page)).toHaveValue('core');
-  await expect(status(page)).toHaveValue('approved');
+  await expect(text(page)).toHaveValue(id);
+  await expect(status(page)).toHaveValue(chosen);
   await expect(count(page)).toHaveText(message);
   expect(await rows(page).allInnerTexts()).toEqual(shown);
 });
@@ -75,26 +91,55 @@ test('fits its box sideways at any width, with whole words in its cells', async 
   test.skip(info.project.name !== 'light-wide', 'the test sets the widths itself');
   for (const route of ['requirements/', 'adr/', 'research/', 'roadmap/']) {
     await page.goto(route);
-    for (const width of [320, 640, 720, 960, 1024, 1280, 1440]) {
+    for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 800 });
-      const excess = await page
-        .locator('[data-index-scroller]')
-        .evaluate((element) => element.scrollWidth - element.clientWidth);
-      expect(excess, `${route} at ${String(width)}`).toBe(0);
+      expect(await excess(page), `${route} at ${String(width)}`).toBe(0);
     }
   }
   await page.goto('requirements/');
-  // One line high: "emulation" is not cut in two.
-  const line = await rows(page)
-    .first()
-    .locator('td')
-    .nth(2)
-    .evaluate((cell) => {
-      const range = document.createRange();
-      range.selectNodeContents(cell);
-      return new Set([...range.getClientRects()].map((box) => box.top)).size;
-    });
-  expect(line).toBe(1);
+  // A value of one word is one line high: "emulation" is not cut in two.
+  const cut = await page.locator('[data-index] :is(td.category, td.priority)').evaluateAll((cells) =>
+    cells
+      .filter((element) => /^\w+$/.test(element.textContent.trim()))
+      .filter((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set([...range.getClientRects()].map((box) => box.top)).size > 1;
+      })
+      .map((element) => element.textContent.trim()),
+  );
+  expect(cut).toEqual([]);
+});
+
+test('fits its box sideways whatever words a title has', async ({ page }, info) => {
+  test.skip(info.project.name !== 'light-wide', 'the test sets the widths itself');
+  await page.goto('requirements/');
+  for (const title of [
+    'Support internationalization configuration',
+    'Replace SetUnhandledExceptionFilterForTheWholeProcess_and_RestoreItAfterwards',
+  ]) {
+    await rows(page)
+      .first()
+      .getByRole('link')
+      .evaluate((link, words) => {
+        link.textContent = words;
+      }, title);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await excess(page), `"${title}" at ${String(width)}`).toBe(0);
+    }
+  }
+});
+
+test('prints every row, and no filter', async ({ page }) => {
+  await page.goto('requirements/');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('[data-index-filter]')).toBeHidden();
+  const hidden = await page.locator('[data-index-scroller]').evaluate((element) => ({
+    overflow: getComputedStyle(element).overflowY,
+    below: element.scrollHeight - element.clientHeight,
+  }));
+  expect(hidden).toEqual({ overflow: 'visible', below: 0 });
 });
 
 test('gives a row two lines on a phone, and stays a table', async ({ page }, info) => {
@@ -114,8 +159,8 @@ test('gives a row two lines on a phone, and stays a table', async ({ page }, inf
 
 test('has no accessibility fault with a filter set', async ({ page }) => {
   await page.goto('requirements/');
-  await status(page).selectOption('approved');
-  await text(page).fill('emulate');
+  await status(page).selectOption(await statusOfFirst(page));
+  await text(page).fill('REQ');
   await expect(count(page)).toHaveText(/^\d+ of \d+$/);
   await expect(rows(page).first()).toBeVisible();
   await expectAccessible(page);

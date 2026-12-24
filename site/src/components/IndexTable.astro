@@ -157,6 +157,11 @@ const { name, columns, rows, statuses } = Astro.props.index;
     overflow-wrap: break-word;
   }
 
+  /* Only a title may give way: a long word in one is cut before the table grows wider than its box. */
+  .scroller .title a {
+    overflow-wrap: anywhere;
+  }
+
   .scroller :is(th, td) {
     border: 0;
     border-bottom: 1px solid var(--color-line);
@@ -226,6 +231,18 @@ const { name, columns, rows, statuses } = Astro.props.index;
 
     .status {
       grid-area: status;
+    }
+  }
+
+  /* Paper does not scroll, and has nothing to filter with. */
+  @media print {
+    .scroller {
+      max-height: none;
+      overflow: visible;
+    }
+
+    .filter:not([hidden]) {
+      display: none;
     }
   }
 </style>
