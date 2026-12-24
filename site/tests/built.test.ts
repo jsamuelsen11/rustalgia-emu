@@ -1,10 +1,10 @@
 /** Checks on the built site in dist/, read as the static HTML a browser receives, with scripts not run. */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { describe, expect, it } from 'vitest';
-import { DOCS_URL } from '../src/lib/docs-source';
+import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -86,6 +86,23 @@ describe('ADR 0009', () => {
     }
   });
 
+  it('puts the article in the main landmark, which the skip link before everything else points at', () => {
+    expect($('main')).toHaveLength(1);
+    expect($('main').attr('id')).toBe('content');
+    expect($('main [data-pagefind-body]')).toHaveLength(1);
+    const skip = $('body > :first-child');
+    expect(skip.is('a.skip')).toBe(true);
+    expect(skip.attr('href')).toBe('#content');
+  });
+
+  it('keeps a link out of the sidebar summaries, which hold only a caret and its label', () => {
+    expect($('.sidebar summary a')).toHaveLength(0);
+    expect($('.sidebar details > summary').length).toBeGreaterThan(0);
+    for (const summary of $('.sidebar details > summary').get()) {
+      expect($(summary).children('.visually-hidden')).toHaveLength(1);
+    }
+  });
+
   it('has its Mermaid sources as text', () => {
     const fences = readFileSync(ADR_9_SOURCE, 'utf8').match(/^```mermaid$/gm) ?? [];
     const blocks = $('pre.mermaid');
@@ -157,5 +174,18 @@ describe('the search dialog', () => {
     expect($('dialog[data-search]').closest('[data-pagefind-ignore]')).toHaveLength(1);
     expect($('dialog[data-search]').attr('data-ids-url')).toBe(`${BASE}/doc-ids.json`);
     expect($('dialog[data-search]').attr('data-pagefind-url')).toBe(`${BASE}/pagefind/pagefind.js`);
+  });
+});
+
+describe('the search index', () => {
+  it('has the Pagefind script and entry, and a page for every document', async () => {
+    expect(existsSync(join(DIST, 'pagefind', 'pagefind.js'))).toBe(true);
+    const entryPath = join(DIST, 'pagefind', 'pagefind-entry.json');
+    expect(existsSync(entryPath)).toBe(true);
+    const entry = JSON.parse(readFileSync(entryPath, 'utf8')) as {
+      languages: Record<string, { page_count: number }>;
+    };
+    const indexed = Object.values(entry.languages).reduce((sum, language) => sum + language.page_count, 0);
+    expect(indexed).toBe((await listDocuments()).length);
   });
 });

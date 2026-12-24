@@ -32,7 +32,7 @@ const { prev, next } = neighbours(route, routes);
     <aside class="side" data-pagefind-ignore>
       <Sidebar route={route} routes={routes} />
     </aside>
-    <article class="doc">
+    <main id="content" class="doc">
       <Breadcrumbs trail={breadcrumbs(route, title)} />
       <p class="meta">
         {status && <StatusBadge status={status} />}
@@ -45,7 +45,7 @@ const { prev, next } = neighbours(route, routes);
       <div data-pagefind-ignore>
         <PrevNext prev={prev} next={next} />
       </div>
-    </article>
+    </main>
     <aside class="toc" data-pagefind-ignore>
       <Outline headings={headings} />
     </aside>
