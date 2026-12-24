@@ -119,6 +119,14 @@ import { pageUrl } from '../lib/urls';
       }
     };
 
+    /** Puts a card that is fixed to the screen in the half where the term is not. */
+    const place = (): void => {
+      if (current) {
+        const box = current.getBoundingClientRect();
+        card.dataset['side'] = (box.top + box.bottom) / 2 > window.innerHeight / 2 ? 'top' : 'bottom';
+      }
+    };
+
     const open = (link: HTMLAnchorElement, term: Definitions[string], opener: Opener): void => {
       close();
       current = link;
@@ -127,8 +135,7 @@ import { pageUrl } from '../lib/urls';
       definitionLine.textContent = term.definition;
       moreLink.href = link.href;
       more.hidden = opener !== 'touch';
-      const box = link.getBoundingClientRect();
-      card.dataset['side'] = (box.top + box.bottom) / 2 > window.innerHeight / 2 ? 'top' : 'bottom';
+      place();
       link.dataset['termOpen'] = '';
       link.setAttribute('aria-describedby', card.id);
       card.showPopover();
@@ -160,12 +167,13 @@ import { pageUrl } from '../lib/urls';
           leave();
         }
       });
-      link.addEventListener('focus', () => {
+      const openIfFocused = (): void => {
         // A press also focuses the link; only the keyboard's focus is visible.
         if (link.matches(':focus-visible')) {
           open(link, term, 'focus');
         }
-      });
+      };
+      link.addEventListener('focus', openIfFocused);
       link.addEventListener('blur', () => {
         if (current === link && openedBy === 'focus') {
           close();
@@ -176,13 +184,15 @@ import { pageUrl } from '../lib/urls';
       });
       link.addEventListener('click', (event) => {
         // A click made with Enter has no detail, whatever pressed the link before.
-        if (pressedBy === 'touch' && event.detail > 0 && current !== link) {
+        if (pressedBy === 'touch' && event.detail > 0 && !(current === link && openedBy === 'touch')) {
           event.preventDefault();
           open(link, term, 'touch');
         } else {
           close();
         }
       });
+      // The focus may have come before the definitions.
+      openIfFocused();
     };
 
     const start = async (): Promise<void> => {
@@ -213,10 +223,14 @@ import { pageUrl } from '../lib/urls';
           close();
         }
       });
+      window.addEventListener('scroll', place, { passive: true });
+      window.addEventListener('resize', place, { passive: true });
       // A finger that scrolls ends in `pointercancel`, so this is a tap.
+      // On a screen with a mouse too, a click elsewhere also closes a card that a tap opened.
       document.addEventListener('pointerup', (event) => {
         const target = event.target as Node;
-        if (event.pointerType === 'touch' && !card.contains(target) && !current?.contains(target)) {
+        const closes = event.pointerType === 'touch' || openedBy === 'touch';
+        if (closes && !card.contains(target) && !current?.contains(target)) {
           close();
         }
       });

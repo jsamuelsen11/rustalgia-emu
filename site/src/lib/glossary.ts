@@ -1,6 +1,6 @@
 /** The glossary's terms, and the plugin that links the first use of each on a page to its entry. */
 import { defineMdastPlugin, mdxToMdast, type MdastNode, type MdastPluginEntry } from 'satteri';
-import { BASE, docPathOf } from './doc-links';
+import { BASE, docPathOf, rewriteLink } from './doc-links';
 
 export interface Term {
   name: string;
@@ -12,6 +12,9 @@ export interface Term {
 
 /** The glossary's page. An entry's address adds `#` and its slug. */
 export const GLOSSARY_ROUTE = 'glossary/terms/';
+
+/** The address of an entry, but for its slug. */
+const ENTRY = `${BASE}/${GLOSSARY_ROUTE}#`;
 
 /**
  * Terms the site does not mark, because the documents use the word mostly in another sense, or on nearly every page.
@@ -116,18 +119,42 @@ function patternFor(terms: Term[]): RegExp {
 /**
  * An entry of `mdastPlugins` that links the first use of each term to the glossary, with the class `term`.
  * Headings, links, and code are left alone, and so are the pages of the glossary itself.
+ * An author's link to an entry is a use too: when it comes first, the term is not linked again.
  */
 export function termMarks(terms: Term[]): MdastPluginEntry {
   const slugs = new Map(terms.map((term) => [term.name.toLowerCase(), term.slug]));
   const pattern = patternFor(terms);
   // The engine calls this once for each document, so each has its own `seen`.
   return ({ fileURL }) => {
-    if (docPathOf(fileURL).startsWith('glossary/')) {
+    const docPath = docPathOf(fileURL);
+    if (docPath.startsWith('glossary/')) {
       return undefined;
     }
     const seen = new Set<string>();
+    const see = (url: string): void => {
+      // An address that `docLinks` has rewritten stays as it is.
+      const address = rewriteLink(url, docPath, BASE);
+      if (address.startsWith(ENTRY)) {
+        seen.add(address.slice(ENTRY.length));
+      }
+    };
+    // The addresses of links written as `[text][label]`, which stand at the end of a document.
+    const definitions = new Map<string, string>();
     return defineMdastPlugin({
       name: 'term-marks',
+      before(root) {
+        for (const node of root.children) {
+          if (node.type === 'definition') {
+            definitions.set(node.identifier, node.url);
+          }
+        }
+      },
+      link(node) {
+        see(node.url);
+      },
+      linkReference(node) {
+        see(definitions.get(node.identifier) ?? '');
+      },
       text(node, ctx) {
         for (let up = ctx.parent(node) as MdastNode | undefined; up !== undefined; up = ctx.parent(up)) {
           if (up.type === 'heading' || up.type === 'link' || up.type === 'linkReference') {
@@ -146,7 +173,7 @@ export function termMarks(terms: Term[]): MdastPluginEntry {
             { type: 'text', value: node.value.slice(from, match.index) },
             {
               type: 'link',
-              url: `${BASE}/${GLOSSARY_ROUTE}#${slug}`,
+              url: `${ENTRY}${slug}`,
               children: [{ type: 'text', value: match[0] }],
               data: { hProperties: { className: ['term'] } },
             },

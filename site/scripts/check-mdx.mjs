@@ -6,6 +6,9 @@ import { defineMdastPlugin, mdxToJs } from 'satteri';
 // A comment is the one expression a document may hold: {/* like this */}.
 const ONLY_COMMENTS = /^\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)+$/;
 
+// An opening tag, up to the first > that is not inside an attribute's value.
+const OPENING_TAG = /^<(?:"[^"]*"|'[^']*'|\{[^}]*\}|[^>"'{])*>/;
+
 /**
  * The problems of one document, each as "<line>:<column>: <message>"; empty for a valid document.
  * Besides syntax errors these are imports, exports, expressions, and components. They compile, so nothing else
@@ -18,34 +21,28 @@ const ONLY_COMMENTS = /^\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)+$/;
 export function problemsIn(source) {
   /** @type {string[]} */
   const problems = [];
-  // The engine gives these nodes no position, so each is searched for, from where the last one was found.
-  // Text that also appears earlier, such as in a code block, is reported at that earlier line.
-  let from = 0;
 
-  /** @param {string} text @param {(quoted: string) => string} message */
-  const report = (text, message) => {
-    const found = source.indexOf(text, from);
-    const at = found === -1 ? from : found;
-    from = found === -1 ? from : found + text.length;
-    const before = source.slice(0, at).split('\n');
-    const quoted = text.replace(/\s+/g, ' ');
-    problems.push(`${before.length}:${(before.at(-1) ?? '').length + 1}: ${message(quoted)}`);
+  /** @param {(quoted: string) => string} message */
+  const report = (node, text, message) => {
+    const { line, column } = node.position.start;
+    problems.push(`${line}:${column}: ${message(text.replace(/\s+/g, ' '))}`);
   };
   const expression = (node) => {
     if (!ONLY_COMMENTS.test(node.value)) {
-      report(`{${node.value}}`, (text) => `${text} is read as an expression; put it in code, or write \\{ and \\}`);
+      const message = (text) => `${text} is read as an expression; put it in code, or write \\{ and \\}`;
+      report(node, `{${node.value}}`, message);
     }
   };
-  // The node has no text of its own, so the opening tag is read from the source; `<>` has no name.
   const component = (node) => {
-    const start = `<${node.name ?? ''}`;
-    const tag = source.slice(from).match(new RegExp(`${RegExp.escape(start)}(?![\\w.:-])[^>]*>`))?.[0] ?? `${start}>`;
-    report(tag, (text) => `${text} is read as a component; put it in code, or write \\<`);
+    const element = source.slice(node.position.start.offset, node.position.end.offset);
+    const message = (text) => `${text} is read as a component; put it in code, or write \\<`;
+    report(node, OPENING_TAG.exec(element)?.[0] ?? element, message);
   };
   const refuse = defineMdastPlugin({
     name: 'refuse-code',
+    options: { position: true },
     mdxjsEsm(node) {
-      report(node.value, (text) => `"${text}" is an import or export; put it in code, or reword the line`);
+      report(node, node.value, (text) => `"${text}" is an import or export; put it in code, or reword the line`);
     },
     mdxFlowExpression: expression,
     mdxTextExpression: expression,

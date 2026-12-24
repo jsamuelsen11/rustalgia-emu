@@ -70,6 +70,36 @@ async function expectDefinitionOf(page: Page, link: Locator, term: Terms[string]
   await expect(page.locator('[aria-describedby="term-card"]')).toHaveCount(1);
 }
 
+/** Scrolls until the middle of the link is at a height of the screen, in pixels from its top. */
+async function scrollTo(link: Locator, centre: number): Promise<void> {
+  await link.evaluate((element, y) => {
+    const box = element.getBoundingClientRect();
+    window.scrollBy({ top: (box.top + box.bottom) / 2 - y, behavior: 'instant' });
+  }, centre);
+}
+
+/** Waits until the open card is inside the screen and beside the link, whose middle is at the given height. */
+async function expectClear(page: Page, link: Locator, centre: number): Promise<void> {
+  const screen = page.viewportSize();
+  await expect(card(page)).toBeVisible();
+  await expect
+    .poll(
+      async () => {
+        const [box, term] = [await card(page).boundingBox(), await link.boundingBox()];
+        if (box === null || term === null || screen === null) {
+          return 'the card or the term is not on the page';
+        }
+        return {
+          termInPlace: Math.abs(term.y + term.height / 2 - centre) < 2,
+          inside: box.x >= 0 && box.y >= 0 && box.x + box.width <= screen.width && box.y + box.height <= screen.height,
+          clear: box.y >= term.y + term.height - 1 || box.y + box.height <= term.y + 1,
+        };
+      },
+      `the term at ${String(centre)} pixels of ${String(screen?.height)}`,
+    )
+    .toEqual({ termInPlace: true, inside: true, clear: true });
+}
+
 test.describe('with a mouse', () => {
   test.skip(({ hasTouch }) => hasTouch, 'a phone has no mouse');
   test.beforeEach(async ({ page }) => {
@@ -182,6 +212,32 @@ test.describe('by touch', () => {
     await expect(page).toHaveURL(new RegExp(`/glossary/terms/#${slugs[0]}$`));
   });
 
+  test('closes on a mouse click elsewhere, for a screen that has both', async ({ page }) => {
+    await open(page);
+    await ready(page);
+    await first(page).tap();
+    await expect(card(page)).toBeVisible();
+    await page.getByRole('heading', { level: 1 }).click();
+    await expect(card(page)).toBeHidden();
+  });
+
+  for (const opener of ['focus', 'mouse']) {
+    test(`does not follow the link on the first tap of a card opened by ${opener}`, async ({ page }) => {
+      const { slugs, terms } = await open(page);
+      await ready(page);
+      const address = page.url();
+      await (opener === 'focus' ? first(page).focus() : first(page).hover());
+      await expect(card(page)).toBeVisible();
+      await expect(more(page)).toBeHidden();
+      await first(page).tap();
+      await expectDefinitionOf(page, first(page), terms[slugs[0]]);
+      await expect(more(page)).toBeVisible();
+      expect(page.url()).toBe(address);
+      await first(page).tap();
+      await expect(page).toHaveURL(new RegExp(`/glossary/terms/#${slugs[0]}$`));
+    });
+  }
+
   test('has a link to the glossary in the card, and no accessibility fault', async ({ page }) => {
     const { slugs } = await open(page);
     await ready(page);
@@ -214,30 +270,71 @@ for (const width of [360, 700, 1280]) {
       await ready(page);
       for (const link of [first(page), second(page)]) {
         for (const part of [0.1, 0.3, 0.45, 0.55, 0.7, 0.95]) {
-          await link.evaluate((element, centre) => {
-            const box = element.getBoundingClientRect();
-            window.scrollBy({ top: (box.top + box.bottom) / 2 - centre, behavior: 'instant' });
+          await scrollTo(link, height * part);
+          await link.evaluate((element) => {
             element.focus({ preventScroll: true });
-          }, height * part);
-          await expect(card(page)).toBeVisible();
-          const [box, term] = [await card(page).boundingBox(), await link.boundingBox()];
-          if (box === null || term === null) {
-            throw new Error('The card or the term is not on the page');
-          }
-          const where = `${String(part)} of the height`;
-          expect(Math.abs(term.y + term.height / 2 - height * part), where).toBeLessThan(2);
-          expect(box.x, where).toBeGreaterThanOrEqual(0);
-          expect(box.y, where).toBeGreaterThanOrEqual(0);
-          expect(box.x + box.width, where).toBeLessThanOrEqual(width);
-          expect(box.y + box.height, where).toBeLessThanOrEqual(height);
-          expect(box.y >= term.y + term.height - 1 || box.y + box.height <= term.y + 1, where).toBe(true);
+          });
+          await expectClear(page, link, height * part);
           await link.blur();
           await expect(card(page)).toBeHidden();
         }
       }
     });
+
+    test(`keeps clear of a term at the ${align} that scrolls, at ${String(width)} pixels`, async ({ page }, info) => {
+      test.skip(!info.project.name.startsWith('light'), 'the colours do not move the card');
+      test.skip(info.project.name.endsWith('phone') !== (width === 360), 'the widths are shared out');
+      await open(page, `margin: 740px 0; text-align: ${align}`);
+      await ready(page);
+      for (const height of [740, 360]) {
+        await page.setViewportSize({ width, height });
+        await scrollTo(first(page), height * 0.9);
+        await first(page).evaluate((element) => {
+          element.focus({ preventScroll: true });
+        });
+        // The card opens once, and stays open while the term crosses the screen upwards and back.
+        for (const part of [0.9, 0.7, 0.55, 0.51, 0.49, 0.45, 0.3, 0.1, 0.3, 0.45, 0.49, 0.51, 0.55, 0.7, 0.9]) {
+          await scrollTo(first(page), height * part);
+          await expectClear(page, first(page), height * part);
+        }
+        await first(page).blur();
+      }
+    });
   }
 }
+
+test('keeps clear of the term when the screen becomes lower', async ({ page }) => {
+  const width = page.viewportSize()?.width ?? 0;
+  await page.setViewportSize({ width, height: 740 });
+  await open(page, 'margin: 740px 0');
+  await ready(page);
+  await scrollTo(first(page), 250);
+  await first(page).evaluate((element) => {
+    element.focus({ preventScroll: true });
+  });
+  await expectClear(page, first(page), 250);
+  // 250 pixels is above the middle of the first screen, and below the middle of the second.
+  await page.setViewportSize({ width, height: 400 });
+  await expectClear(page, first(page), 250);
+});
+
+test('opens for a term that had the focus before the definitions arrived', async ({ page }) => {
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/glossary.json', async (route) => {
+    await held;
+    await route.continue();
+  });
+  const asked = page.waitForRequest('**/glossary.json');
+  const { slugs, terms } = await open(page);
+  await asked;
+  await first(page).focus();
+  await expect(card(page)).toBeHidden();
+  release();
+  await expectDefinitionOf(page, first(page), terms[slugs[0]]);
+});
 
 test('shows a definition as text, whatever it holds', async ({ page }) => {
   const [slug] = await longest(page);

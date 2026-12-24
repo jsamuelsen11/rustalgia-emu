@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { markdownToHtml, type MarkdownToHtmlResult } from 'satteri';
 import { describe, expect, it } from 'vitest';
+import { docLinks } from './doc-links';
 import { DOCS_URL } from './docs-source';
 import { EVERYDAY_WORDS, markedTerms, parseGlossary, termMarks, type Term } from './glossary';
 
@@ -146,6 +147,29 @@ describe('termMarks', () => {
       expect(compile(source).marked, source).toEqual([]);
     }
     expect(compile('## Firmware\n\nThe firmware.').marked).toEqual([`firmware -> ${to('firmware')}`]);
+  });
+
+  it("takes an author's link to an entry as the first use, when it comes first", () => {
+    const entry = '../glossary/terms.mdx#firmware';
+    for (const [link, rest] of [
+      [`[firmware](${entry})`, ''],
+      ["[the maker's code][fw]", `\n\n[fw]: ${entry}`],
+      [`[firmware](${to('firmware')})`, ''],
+    ] as const) {
+      expect(compile(`The ${link}, then firmware, then a BIOS.${rest}`).marked, link).toEqual([
+        `BIOS -> ${to('bios')}`,
+      ]);
+      expect(compile(`Some firmware, then the ${link}.${rest}`).marked, link).toEqual([
+        `firmware -> ${to('firmware')}`,
+      ]);
+    }
+    expect(compile('See the [glossary](../glossary/terms.mdx), then firmware.').marked).toHaveLength(1);
+    expect(compile('See [another page](x.mdx#firmware), then firmware.').marked).toHaveLength(1);
+  });
+
+  it("knows an author's link also after `docLinks` rewrote it", () => {
+    const source = 'The [code][fw], then firmware.\n\n[fw]: ../glossary/terms.mdx#firmware';
+    expect(compile(source, [docLinks, termMarks(TERMS)]).marked).toEqual([]);
   });
 
   it('marks whole words only', () => {
