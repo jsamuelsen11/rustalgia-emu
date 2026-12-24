@@ -1,5 +1,5 @@
 # Source register: every source that has been evaluated, and its tier.
-# The rule and the evaluation steps are in docs/adr/0006-read-sources-by-tier-under-a-compatibility-test.md.
+# The rule and the evaluation steps are in docs/adr/0006-read-sources-by-tier-under-a-compatibility-test.mdx.
 # source-guard.sh reads this file and blocks the walled, closed, and tainted entries.
 #
 # One source per line, six fields separated by " | ":
@@ -197,7 +197,7 @@ open | nesdev.org/wiki | disclaimer: public domain; none set | origin not stated
 open | 3dbrew.org | none stated | reverse engineering; bars NDA material, rule dated 2011 | 2026-11-19 | Copyrights page
 open | wiibrew.org | none stated | bars leaked kit content; origin not stated | 2026-11-19 | Policy page, rights setting
 
-# ---- Added by the source map (R0-05), docs/research/topics/policy/R0-05-source-map.md. ----
+# ---- Added by the source map (R0-05), docs/research/topics/policy/R0-05-source-map.mdx. ----
 # A web address is matched as written: "example.org/wiki" does not match "www.example.org/wiki".
 # "none stated" means none on the pages read; the note lists the pages.
 # How the guard matches (source-guard.sh states the full rules; changed by issue #32 on 2026-11-27):

@@ -25,7 +25,7 @@ research_notes_contract() {
 # Prints the contract name for a path, "exempt", or "none".
 contract_for() {
   base=$(basename "$1")
-  if [ "$base" = README.md ]; then
+  if [ "$base" = index.mdx ]; then
     echo folder-guide
     return
   fi
@@ -37,7 +37,7 @@ contract_for() {
   esac
   # A template is checked against its folder's contract, but not against the filename and id rules.
   # Each kind of research note has one template, at the top of its kind folder.
-  if [ "$base" = _template.md ]; then
+  if [ "$base" = _template.mdx ]; then
     case "$(dirname "$1")" in
       docs/research/emulators) echo emulator-study ;;
       docs/research/topics) echo topic-study ;;
@@ -55,7 +55,7 @@ contract_for() {
   case "$(dirname "$1")" in
     docs/research/*)
       case "$base" in
-        R[0-9]-[0-9][0-9]-?*.md) research_notes_contract "$(dirname "$1")" ;;
+        R[0-9]-[0-9][0-9]-?*.mdx) research_notes_contract "$(dirname "$1")" ;;
         *) echo none ;;
       esac
       ;;
@@ -66,7 +66,7 @@ contract_for() {
     docs/architecture | docs/architecture/?*) echo architecture-overview ;;
     docs/adr)
       case "$base" in
-        [0-9][0-9][0-9][0-9]-?*.md) echo adr ;;
+        [0-9][0-9][0-9][0-9]-?*.mdx) echo adr ;;
         *) echo none ;;
       esac
       ;;
@@ -74,7 +74,7 @@ contract_for() {
     docs/requirements/*/*/*) echo none ;;
     docs/requirements/?*/?*)
       case "$base" in
-        REQ-[0-9][0-9][0-9][0-9]-?*.md) echo requirement ;;
+        REQ-[0-9][0-9][0-9][0-9]-?*.mdx) echo requirement ;;
         *) echo none ;;
       esac
       ;;
@@ -108,42 +108,37 @@ frontmatter_value() {
   ' "$1"
 }
 
-# Prints the first level-2 heading of a file, ignoring fenced code.
-first_section() {
-  awk '
-    /^[ \t]*(```|~~~)/ { fenced = !fenced; next }
-    !fenced && /^## / { print; exit }
-  ' "$1"
-}
-
 check() {
   file=${1#./}
   case "$file" in
-    docs/*.md) ;;
+    docs/*.mdx) ;;
     docs/*.[mM][dD] | docs/*.[mM][aA][rR][kK][dD][oO][wW][nN] | docs/*.[mM][dD][xX])
-      fail "$file" "documents under docs/ must use the lower-case .md extension"
+      fail "$file" "documents under docs/ must use the lower-case .mdx extension"
       return 0
       ;;
     *) return 0 ;;
   esac
 
-  contract=$(contract_for "$file")
-  case "$contract" in
-    exempt)
-      # Designs and plans have no contract yet, but each opens with a table of contents.
-      # Remove this check when they get contracts that require the section.
-      if [ "$(first_section "$file")" != "## Contents" ]; then
-        fail "$file" "the first section must be '## Contents'; run mise run fmt to fill in its list"
-      fi
+  # Checked for every folder, because designs and plans have no contract that would refuse the name.
+  case "$(basename "$file")" in
+    index.mdx) ;;
+    [rR][eE][aA][dD][mM][eE].mdx | [iI][nN][dD][eE][xX].mdx)
+      fail "$file" "a folder's guide is named index.mdx"
       return 0
       ;;
+  esac
+
+  contract=$(contract_for "$file")
+  case "$contract" in
+    # Designs and plans have no contract yet.
+    exempt) return 0 ;;
     none)
       fail "$file" "no structure contract covers this path. Valid locations: \
 a subfolder of docs/research/topics/ or docs/research/emulators/, or docs/research/spikes/, \
-each holding R<phase>-<nn>-<slug>.md (for example docs/research/emulators/nintendo/R1-32-mgba.md), \
-docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.md, \
-docs/adr/NNNN-<slug>.md, docs/roadmap/<name>.md, docs/glossary/<name>.md, docs/playbooks/<slug>.md, \
-docs/architecture/<name>.md or a subfolder of it, and a README.md in any folder. \
+each holding R<phase>-<nn>-<slug>.mdx (for example docs/research/emulators/nintendo/R1-32-mgba.mdx), \
+docs/requirements/<category>/<subcategory>/REQ-NNNN-<slug>.mdx, \
+docs/adr/NNNN-<slug>.mdx, docs/roadmap/<name>.mdx, docs/glossary/<name>.mdx, docs/playbooks/<slug>.mdx, \
+docs/architecture/<name>.mdx or a subfolder of it, and an index.mdx in any folder. \
 A new document type needs a contract in $schemas/ and an entry in this script."
       return 0
       ;;
@@ -201,13 +196,13 @@ A new document type needs a contract in $schemas/ and an entry in this script."
     fi
   fi
 
-  [ "$(basename "$file")" = _template.md ] && return 0
+  [ "$(basename "$file")" = _template.mdx ] && return 0
 
-  # A folder of research notes has a guide, so a new subfolder arrives with its README.md.
+  # A folder of research notes has a guide, so a new subfolder arrives with its index.mdx.
   case "$contract" in
     emulator-study | topic-study | spike-report)
-      if [ ! -f "$(dirname "$file")/README.md" ]; then
-        fail "$file" "the folder $(dirname "$file") has no README.md; a folder of research notes needs a guide"
+      if [ ! -f "$(dirname "$file")/index.mdx" ]; then
+        fail "$file" "the folder $(dirname "$file") has no index.mdx; a folder of research notes needs a guide"
       fi
       ;;
   esac
@@ -215,8 +210,8 @@ A new document type needs a contract in $schemas/ and an entry in this script."
   # A folder of requirements has a guide, and the folders are the requirement's category and sub-category.
   if [ "$contract" = requirement ]; then
     dir=$(dirname "$file")
-    if [ ! -f "$dir/README.md" ]; then
-      fail "$file" "the folder $dir has no README.md; a folder of requirements needs a guide"
+    if [ ! -f "$dir/index.mdx" ]; then
+      fail "$file" "the folder $dir has no index.mdx; a folder of requirements needs a guide"
     fi
     sub=$(basename "$dir")
     cat=$(basename "$(dirname "$dir")")
@@ -259,20 +254,20 @@ else
 fi
 
 # A requirement id, an ADR number, or a roadmap item must belong to one file.
-requirements=$(git ls-files -- 'docs/requirements/' | grep '/REQ-[0-9][0-9][0-9][0-9]-[^/]*\.md$' || true)
+requirements=$(git ls-files -- 'docs/requirements/' | grep '/REQ-[0-9][0-9][0-9][0-9]-[^/]*\.mdx$' || true)
 duplicates=$(printf '%s\n' "$requirements" \
   | sed -n 's|^.*/\(REQ-[0-9][0-9][0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
 for id in $duplicates; do
   fail "docs/requirements" "more than one requirement uses the id $id"
 done
 
-duplicates=$(git ls-files -- 'docs/adr/*.md' \
+duplicates=$(git ls-files -- 'docs/adr/*.mdx' \
   | sed -n 's|^docs/adr/\([0-9][0-9][0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
 for id in $duplicates; do
   fail "docs/adr" "more than one ADR uses the number $id"
 done
 
-duplicates=$(git ls-files -- 'docs/research/*.md' \
+duplicates=$(git ls-files -- 'docs/research/*.mdx' \
   | sed -n 's|^docs/research/[a-z/-]*/\(R[0-9]-[0-9][0-9]\)-.*|\1|p' | sort | uniq -d)
 for id in $duplicates; do
   fail "docs/research" "more than one research note uses the roadmap item $id"
@@ -283,9 +278,9 @@ for file in $requirements; do
   [ -f "$file" ] || continue
   [ "$(contract_for "$file")" = requirement ] || continue
   dir=$(dirname "$file")
-  guide="$(dirname "$dir")/README.md"
+  guide="$(dirname "$dir")/index.mdx"
   if [ ! -f "$guide" ]; then
-    fail "$file" "the category folder $(dirname "$dir") has no README.md listing its sub-categories"
+    fail "$file" "the category folder $(dirname "$dir") has no index.mdx listing its sub-categories"
     continue
   fi
   rows=$(awk '
@@ -299,16 +294,16 @@ for file in $requirements; do
   sub=$(basename "$dir")
   printf '%s\n' "$rows" | grep -qxF -- "$sub" || fail "$file" "sub-category '$sub' is not a row of $guide"
   id=$(basename "$file" | cut -c1-8)
-  if [ -f "$dir/README.md" ]; then
-    grep -qF -- "[$id]" "$dir/README.md" || fail "$file" "the guide $dir/README.md does not list $id"
+  if [ -f "$dir/index.mdx" ]; then
+    grep -qF -- "[$id]" "$dir/index.mdx" || fail "$file" "the guide $dir/index.mdx does not list $id"
   fi
 done
 
 # A research roadmap item is ticked exactly when its note is approved, provisional, or superseded.
-roadmap="docs/roadmap/research.md"
+roadmap="docs/roadmap/research.mdx"
 if [ -f "$roadmap" ]; then
   notes=$(mktemp)
-  git ls-files -- 'docs/research/*.md' >"$notes"
+  git ls-files -- 'docs/research/*.mdx' >"$notes"
   while IFS= read -r note; do
     id=$(basename "$note" | cut -c1-5)
     case "$id" in

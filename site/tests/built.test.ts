@@ -23,7 +23,7 @@ function folderStartingWith(parent: string, prefix: string): string {
 }
 
 const ADR_9 = `adr/${folderStartingWith('adr', '0009-')}`;
-const ADR_9_SOURCE = `${DOCS}${ADR_9.replace(/\/$/, '')}.md`;
+const ADR_9_SOURCE = `${DOCS}${ADR_9.replace(/\/$/, '')}.mdx`;
 const DESIGN = 'designs/2026-12-23-docs-site-design';
 
 describe('ADR 0009', () => {
@@ -36,7 +36,7 @@ describe('ADR 0009', () => {
   it('shows a date and a link to the file on GitHub', () => {
     expect($('.meta time').attr('datetime')).toBe('2026-12-16');
     const source = $('.meta a').attr('href');
-    expect(source).toMatch(/^https:\/\/github\.com\/jsamuelsen11\/rustalgia-emu\/blob\/main\/docs\/adr\/0009-.*\.md$/);
+    expect(source).toMatch(/^https:\/\/github\.com\/jsamuelsen11\/rustalgia-emu\/blob\/main\/docs\/adr\/0009-.*\.mdx$/);
   });
 
   it('lists the decisions in the sidebar, with ADR 0010 and no research note', () => {

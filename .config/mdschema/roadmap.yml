@@ -15,8 +15,6 @@ structure:
       pattern: "^# .+$"
       regex: true
     children:
-      - heading: "## Contents"
-        allow_additional: true
       - heading: "## Goal"
         allow_additional: true
       - heading: "## Scope"

@@ -2,17 +2,18 @@
 
 Rustalgia is in its planning phase.
 The repository holds documentation and the tooling that checks it.
-Read `README.md` and `docs/README.md` before writing anything.
+Read `README.md` and `docs/index.mdx` before writing anything.
 
 ## Where documents go
 
-- Designs from the brainstorming skill go in `docs/designs/YYYY-MM-DD-<topic>-design.md`.
+- Designs from the brainstorming skill go in `docs/designs/YYYY-MM-DD-<topic>-design.mdx`.
   Do not use the skill's default, `docs/superpowers/specs/`.
-- Plans from the writing-plans skill go in `docs/plans/YYYY-MM-DD-<topic>.md`.
+- Plans from the writing-plans skill go in `docs/plans/YYYY-MM-DD-<topic>.mdx`.
   Do not use the skill's default, `docs/superpowers/plans/`.
 - Every other document under `docs/` must match a structure contract.
-  `docs/README.md` lists the types.
-- Start every new document from the `_template.md` in its folder, and follow its guidance for each section.
+  `docs/index.mdx` lists the types.
+- Every document under `docs/` is MDX, follows the "MDX" section of `docs/index.mdx`, and must build into a page.
+- Start every new document from the `_template.mdx` in its folder, and follow its guidance for each section.
 - A new type of document needs a contract in `.config/mdschema/` and an entry in `.config/mise/tasks/lint/contracts`,
   in the same change.
 
@@ -20,7 +21,7 @@ Read `README.md` and `docs/README.md` before writing anything.
 
 - Run `mise run check` before saying work is done.
   Run `mise run fmt` to fix formatting.
-- `mise run check` builds the site; a document must build into a page.
+- `mise run check` builds the site, so a document that does not build fails it.
 - Never skip the git hooks with `--no-verify`, and never weaken a check to make a document pass.
   Fix the document.
 - Changes reach `main` through pull requests.
@@ -29,7 +30,7 @@ Read `README.md` and `docs/README.md` before writing anything.
 - Tool configuration goes in `.config/` unless the tool cannot read it from there.
 - Write short documents with a clear structure.
   Lead with what matters, and leave out filler.
-- Use the status values defined in `docs/README.md`.
+- Use the status values defined in `docs/index.mdx`.
   A document starts as `draft`; only the owner approves it.
 
 ## Pull requests and issues
@@ -50,7 +51,7 @@ Read `README.md` and `docs/README.md` before writing anything.
 
 ## Research
 
-- The research roadmap is `docs/roadmap/research.md`.
+- The research roadmap is `docs/roadmap/research.mdx`.
   Each item produces one note, named for the item.
 - Research keeps every system, platform, and technique in scope, and solves questions as they come up.
   - A gap in the evidence is closed by finding the answer: another source, a test, or a calculation.
@@ -66,7 +67,7 @@ Read `README.md` and `docs/README.md` before writing anything.
 
 ## Sources
 
-`docs/adr/0006-read-sources-by-tier-under-a-compatibility-test.md` decides what may be read.
+`docs/adr/0006-read-sources-by-tier-under-a-compatibility-test.mdx` decides what may be read.
 Read it before opening any emulator's repository.
 
 - Open tier, a licence compatible with GPL-3.0: read anything, including code.

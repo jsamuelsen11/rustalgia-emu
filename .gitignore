@@ -4,7 +4,7 @@
 # --- Copyrighted and secret material: never commit ---------------------------
 
 # Game images and dumps. Freely licensed test software will get its own folder and an exception here.
-# The Mega Drive extension ".md" is left out, because every document here uses it.
+# The Mega Drive extension ".md" is left out, because the README and the files under .github/ use it.
 *.gb
 *.gbc
 *.gba

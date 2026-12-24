@@ -21,7 +21,7 @@ These protect the project and are not negotiable.
 - Your contribution is licensed on the project's own terms: the [GNU General Public License](../LICENSE),
   version 3 or any later version, with the permissions in [LICENSE-EXCEPTIONS](../LICENSE-EXCEPTIONS).
   A contribution to the documents, the source register, or the configuration is also licensed under CC BY-SA 4.0.
-  See [ADR 0004](../docs/adr/0004-take-contributions-on-the-outbound-licence.md).
+  See [ADR 0004](../docs/adr/0004-take-contributions-on-the-outbound-licence.mdx).
 - Agents never add a `Signed-off-by` line.
   A human sign-off under the Developer Certificate of Origin will be required from the first outside contribution.
 
@@ -51,9 +51,11 @@ An agent that opens an issue through the API writes the same headings as the mat
 2. Run `mise install` once to install the tools and the git hooks.
 3. Make the change.
    Put new documents in the folder for their type; each type has a structure contract.
+   Documents are MDX files that end in `.mdx`;
+   the "MDX" section of the [documentation guide](../docs/index.mdx#mdx) says how to write one.
 4. Run `mise run check`.
    It also builds the documentation site, so every document must build into a page.
-   Run `mise run site:preview` to read your change as a page.
+   Run `mise run site:preview` to read your change as a page, because GitHub shows MDX as source text.
 5. Open a pull request and fill in the template.
 
 Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/).

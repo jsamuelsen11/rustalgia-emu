@@ -6,7 +6,7 @@ import { glob } from 'tinyglobby';
 export const DOCS_URL = new URL('../../../docs/', import.meta.url);
 
 /** The files of `docs/` that are documents. A template is not a document. */
-export const DOC_PATTERN = ['**/*.{md,mdx}', '!**/_template.*'];
+export const DOC_PATTERN = ['**/*.mdx', '!**/_template.*'];
 
 /** The paths of all documents, relative to `docs/`, found with the options the collection loader uses. */
 export async function listDocuments(): Promise<string[]> {

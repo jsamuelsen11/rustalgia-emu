@@ -7,7 +7,7 @@ set -eu
 # Two exemptions: a line that is one unbreakable token, and length that comes only from a link destination.
 
 if [ "$#" -eq 0 ]; then
-  git ls-files -z -- '*.md' | xargs -0 -r "$0"
+  git ls-files -z -- '*.md' '*.mdx' | xargs -0 -r "$0"
   exit
 fi
 

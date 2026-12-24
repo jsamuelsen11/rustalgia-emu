@@ -1,4 +1,4 @@
-# Contract: Folder guide. A README.md that explains what a docs folder holds.
+# Contract: Folder guide. An index.mdx that explains what a docs folder holds.
 # It has no frontmatter; `mise run lint:contracts` rejects any frontmatter field.
 structure:
   - heading:

@@ -8,7 +8,8 @@
 Built with a focus on accuracy, performance, modular architecture, and cross-platform support.
 Relive the classics, rewritten in Rust. 🎮
 
-The documents are also published as a site at <https://jsamuelsen11.github.io/rustalgia-emu/>.
+Read the documents on the site, at <https://jsamuelsen11.github.io/rustalgia-emu/>.
+They are MDX files, and GitHub shows those as source text.
 
 ## Status
 
@@ -17,7 +18,7 @@ The repository holds documentation and the tooling that checks it; there is no e
 
 ## Repository layout
 
-The [documentation guide](docs/README.md) explains the document types, their structure, and their status values.
+The [documentation guide](docs/index.mdx) explains the document types, their structure, and their status values.
 
 | Path | Holds |
 |---|---|
@@ -25,11 +26,11 @@ The [documentation guide](docs/README.md) explains the document types, their str
 | `docs/research/topics/` | Studies of policy, systems, techniques, hosts, and the Rust stack, grouped by subject |
 | `docs/research/emulators/` | Studies of existing emulators, grouped by maker |
 | `docs/research/spikes/` | Reports on throwaway experiments |
-| `docs/requirements/` | One requirement per file, named `<category>/<subcategory>/REQ-NNNN-<slug>.md` |
-| `docs/adr/` | Architecture decision records, named `NNNN-<slug>.md` |
-| `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.md` |
-| `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.md` |
-| `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.md) |
+| `docs/requirements/` | One requirement per file, named `<category>/<subcategory>/REQ-NNNN-<slug>.mdx` |
+| `docs/adr/` | Architecture decision records, named `NNNN-<slug>.mdx` |
+| `docs/architecture/` | Overviews of the system, or of one part of it, that explain the ADRs, named `<name>.mdx` |
+| `docs/playbooks/` | The steps for tasks that are done more than once, named `<slug>.mdx` |
+| `docs/roadmap/` | Roadmaps, starting with the [project roadmap](docs/roadmap/project.mdx) |
 | `docs/designs/` | Designs for work on the repository itself |
 | `docs/plans/` | Implementation plans that carry out a design |
 | `.config/` | Tool versions, tasks, git hooks, and every tool's configuration |
@@ -72,8 +73,9 @@ Run `mise tasks` to list them.
 
 | Check | Tool |
 |---|---|
-| Markdown formatting and lint | rumdl |
-| Markdown line length, including tables and code blocks | `lint:line-length` |
+| Markdown and MDX formatting and lint | rumdl |
+| Markdown and MDX line length, including tables and code blocks | `lint:line-length` |
+| MDX syntax, with no imports or expressions | `lint:mdx` |
 | Mermaid diagrams parse | merman |
 | Document structure | mdschema, through `lint:contracts` |
 | Prose | Vale |
@@ -91,7 +93,7 @@ No line in a tracked text file may be longer than 120 characters.
 
 ### Document structure
 
-Every Markdown file under `docs/` must match a structure contract.
+Every document under `docs/` is an MDX file and must match a structure contract.
 The exemptions are `docs/designs/` and `docs/plans/`, which hold free-form design documents and plans.
 A contract fixes the folder, the frontmatter fields, and the order of the sections for one type of document.
 The contracts live in `.config/mdschema/`.
@@ -167,7 +169,7 @@ under the Creative Commons Attribution-ShareAlike 4.0 licence (`GPL-3.0-or-later
 Quotations in the documents stay under their sources' terms.
 [REUSE.toml](REUSE.toml) declares each file's licence in SPDX form, and `mise run lint:reuse` checks it.
 
-The decisions are recorded in ADRs [0002](docs/adr/0002-license-under-gpl-3-0-or-later.md),
-[0003](docs/adr/0003-permit-conveying-through-app-stores.md),
-[0004](docs/adr/0004-take-contributions-on-the-outbound-licence.md),
-and [0005](docs/adr/0005-dual-license-the-project-documents.md).
+The decisions are recorded in ADRs [0002](docs/adr/0002-license-under-gpl-3-0-or-later.mdx),
+[0003](docs/adr/0003-permit-conveying-through-app-stores.mdx),
+[0004](docs/adr/0004-take-contributions-on-the-outbound-licence.mdx),
+and [0005](docs/adr/0005-dual-license-the-project-documents.mdx).

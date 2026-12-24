@@ -1,5 +1,5 @@
 # Preferred glossary terms. The glossary fills this map: "discouraged term: preferred term".
-# Each key is a form that docs/glossary/terms.md lists under "Avoid".
+# Each key is a form that docs/glossary/terms.mdx lists under "Avoid".
 # A form goes here only when no document needs to quote it outside a code span.
 extends: substitution
 message: "Use '%s' instead of '%s'."
