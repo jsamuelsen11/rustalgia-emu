@@ -119,6 +119,15 @@ check() {
     *) return 0 ;;
   esac
 
+  # Checked for every folder, because designs and plans have no contract that would refuse the name.
+  case "$(basename "$file")" in
+    index.mdx) ;;
+    [rR][eE][aA][dD][mM][eE].mdx | [iI][nN][dD][eE][xX].mdx)
+      fail "$file" "a folder's guide is named index.mdx"
+      return 0
+      ;;
+  esac
+
   contract=$(contract_for "$file")
   case "$contract" in
     # Designs and plans have no contract yet.

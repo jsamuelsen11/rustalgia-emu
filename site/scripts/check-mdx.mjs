@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { defineMdastPlugin, mdxToJs } from 'satteri';
 
 // A comment is the one expression a document may hold: {/* like this */}.
-const ONLY_COMMENTS = /^\s*(?:\/\*[\s\S]*?\*\/\s*)+$/;
+const ONLY_COMMENTS = /^\s*(?:\/\*(?:(?!\*\/)[\s\S])*\*\/\s*)+$/;
 
 /**
  * The problems of one document, each as "<line>:<column>: <message>"; empty for a valid document.
@@ -35,6 +35,15 @@ export function problemsIn(source) {
       report(`{${node.value}}`, (text) => `${text} is read as an expression; put it in code, or write \\{ and \\}`);
     }
   };
+  const attributes = (node) => {
+    for (const attribute of node.attributes) {
+      if (attribute.type === 'mdxJsxExpressionAttribute') {
+        expression(attribute);
+      } else if (attribute.value?.type === 'mdxJsxAttributeValueExpression') {
+        expression(attribute.value);
+      }
+    }
+  };
   const refuse = defineMdastPlugin({
     name: 'refuse-expressions',
     mdxjsEsm(node) {
@@ -42,6 +51,8 @@ export function problemsIn(source) {
     },
     mdxFlowExpression: expression,
     mdxTextExpression: expression,
+    mdxJsxFlowElement: attributes,
+    mdxJsxTextElement: attributes,
   });
 
   try {
@@ -49,7 +60,8 @@ export function problemsIn(source) {
   } catch (error) {
     // The engine's message starts with "<line>:<column>: "; keep that as the location.
     const text = (error instanceof Error ? error.message : String(error)).split('\n')[0] ?? '';
-    problems.push(/^\d+:\d+: /.test(text) ? text : `1:1: ${text}`);
+    const located = /^\d+:\d+: /.test(text) ? text : `1:1: ${text}`;
+    problems.push(`${located}; a { or < in prose goes in code, or is written \\{ or \\<`);
   }
   return problems;
 }

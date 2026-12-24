@@ -19,6 +19,19 @@ describe('problemsIn', () => {
     expect(problemsIn('# T\n\nAn empty {} pair.\n')[0]).toMatch(/\{\}.*code/);
   });
 
+  it('refuses an expression between comments or in an attribute', () => {
+    expect(problemsIn('# T\n\nSo {/* a */ 1 /* b */} here.\n')).toHaveLength(1);
+    expect(problemsIn('# T\n\nSo {/* a */ /* b */} here.\n')).toEqual([]);
+    expect(problemsIn('# T\n\nSo <b title={1 + 1}>x</b> here.\n')[0]).toMatch(/\{1 \+ 1\}.*code/);
+    expect(problemsIn('# T\n\n<b {...x}>y</b>\n')[0]).toMatch(/\{\.\.\.x\}.*code/);
+  });
+
+  it('says how to write a brace that does not parse', () => {
+    expect(problemsIn('# T\n\nA lone { here.\n')[0]).toMatch(/^3:.*code/);
+    expect(problemsIn('# T\n\nSend {"a": 1} here.\n')[0]).toMatch(/^3:.*code/);
+    expect(problemsIn('# T\n\nA lone } here.\n')).toEqual([]);
+  });
+
   it('reports every expression with its line', () => {
     const problems = problemsIn('---\ntitle: T\n---\n\n# T\n\nUse {0} here.\n\n{1 + 1}\n');
     expect(problems).toHaveLength(2);
