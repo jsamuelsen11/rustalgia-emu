@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONSOLES, NOT_CONSOLES, checkConsoles } from './consoles';
+import { CONSOLES, NOT_CONSOLES, NOT_PLANNED, POSSIBLE_LATER, SCOPE_NOTE, checkConsoles } from './consoles';
 import type { DocRecord } from './doc-records';
 import type { Status } from './status';
 
@@ -9,7 +9,17 @@ function requirement(id: string, status: Status = 'approved'): DocRecord {
 }
 
 const LISTED = [...CONSOLES.map(({ id }) => id), ...NOT_CONSOLES];
-const records = LISTED.map((id) => requirement(id));
+const OTHERS = [...POSSIBLE_LATER, ...NOT_PLANNED];
+
+function note(id: string): DocRecord {
+  const docPath = `research/topics/systems/x/${id}-x.mdx`;
+  return { ...requirement(id), docPath, route: `${docPath}/`, kind: 'research' };
+}
+
+const records = [
+  ...LISTED.map((id) => requirement(id)),
+  ...[...new Set([SCOPE_NOTE, ...OTHERS.map((system) => system.note)])].map((id) => note(id)),
+];
 const [first] = CONSOLES;
 const id = first?.id ?? '';
 
@@ -48,6 +58,38 @@ describe('checkConsoles', () => {
       }).toThrow(new RegExp(`${id}.*both.*remove it from one`));
     } finally {
       NOT_CONSOLES.pop();
+    }
+  });
+
+  it.each([POSSIBLE_LATER, NOT_PLANNED])('rejects a system whose research note has no document', (...systems) => {
+    const { name, note: missing } = systems[0] ?? { name: '', note: '' };
+    expect(() => {
+      checkConsoles(records.filter((record) => record.id !== missing));
+    }).toThrow(new RegExp(`links ${name} to ${missing}.*correct the note`));
+  });
+
+  it('rejects a system that links to a document of another kind', () => {
+    const { name, note: other } = OTHERS[0] ?? { name: '', note: '' };
+    const changed = records.map((record) => (record.id === other ? { ...record, kind: 'decision' as const } : record));
+    expect(() => {
+      checkConsoles(changed);
+    }).toThrow(new RegExp(`links ${name} to ${other}.*no research note`));
+  });
+
+  it('rejects a missing note on the scope', () => {
+    expect(() => {
+      checkConsoles(records.filter(({ id: each }) => each !== SCOPE_NOTE));
+    }).toThrow(new RegExp(`${SCOPE_NOTE}.*correct SCOPE_NOTE`));
+  });
+
+  it('rejects a system that is in two lists, as when it gets a requirement', () => {
+    NOT_PLANNED.push({ note: OTHERS[0]?.note ?? '', name: first?.name ?? '', maker: 'x' });
+    try {
+      expect(() => {
+        checkConsoles(records);
+      }).toThrow(new RegExp(`${first?.name ?? ''} twice.*where it belongs`));
+    } finally {
+      NOT_PLANNED.pop();
     }
   });
 

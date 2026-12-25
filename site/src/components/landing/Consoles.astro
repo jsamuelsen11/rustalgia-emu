@@ -1,6 +1,7 @@
 ---
-// The page has run `checkConsoles`, so every console listed has its requirement.
-import { CONSOLES } from '../../lib/consoles';
+// The systems of the site in three groups: in scope, possible later, and not planned for now.
+// The page has run `checkConsoles`, so every system listed has the document it links to.
+import { CONSOLES, NOT_PLANNED, POSSIBLE_LATER, SCOPE_NOTE } from '../../lib/consoles';
 import type { DocRecord } from '../../lib/doc-records';
 import { pageUrl } from '../../lib/urls';
 
@@ -9,26 +10,79 @@ interface Props {
 }
 
 const routes = new Map(Astro.props.records.map(({ id, route }) => [id, route]));
-const makers = [...Map.groupBy(CONSOLES, ({ maker }) => maker)];
+const byMaker = <T extends { maker: string }>(systems: T[]) => [...Map.groupBy(systems, ({ maker }) => maker)];
+
+/** The name in parts, so that a long one such as PocketStation can break before a capital inside it. */
+const parts = (name: string): string[] => name.split(/(?<=[a-z])(?=[A-Z])/);
+
+const groups = [
+  { key: 'consoles', title: 'Consoles in scope', makers: byMaker(CONSOLES) },
+  {
+    key: 'possible-later',
+    title: 'Possible later',
+    lead: {
+      before:
+        'These wait for a place in the build order, and none is promised. Each links to what the research found. The ',
+      link: 'research on systems',
+      href: 'research/topics/systems/',
+      after: ' covers many more.',
+    },
+    makers: byMaker(POSSIBLE_LATER.map(({ note, ...system }) => ({ id: note, ...system }))),
+  },
+  {
+    key: 'not-planned',
+    title: 'Not planned for now',
+    lead: {
+      before: 'The ',
+      link: 'system scope',
+      href: routes.get(SCOPE_NOTE) ?? '',
+      after:
+        ' does not take these up for now. The main reasons are legal risk, games that need the keys or files of a ' +
+        'console, and no good way to test an emulator. None is ruled out for good.',
+    },
+    makers: byMaker(NOT_PLANNED.map(({ note, ...system }) => ({ id: note, ...system }))),
+  },
+];
 ---
 
-<section id="consoles" aria-labelledby="consoles-heading" data-part="consoles">
-  <h2 id="consoles-heading">Consoles in scope</h2>
-  {makers.map(([maker, consoles]) => (
-    <>
-      <h3>{maker}</h3>
-      <ul class="tiles">
-        {consoles.map(({ id, name }) => (
-          <li class="tile">
-            <a href={pageUrl(routes.get(id) ?? '')}>{name}</a>
-          </li>
-        ))}
-      </ul>
-    </>
-  ))}
-</section>
+{groups.map(({ key, title, lead, makers }) => (
+  <section id={key} aria-labelledby={`${key}-heading`} data-part={key}>
+    <h2 id={`${key}-heading`}>{title}</h2>
+    {lead && (
+      <p>
+        {lead.before}
+        <a href={pageUrl(lead.href)}>{lead.link}</a>
+        {lead.after}
+      </p>
+    )}
+    {makers.map(([maker, systems]) => (
+      <>
+        <h3>{maker}</h3>
+        <ul class="tiles">
+          {systems.map(({ id, name }) => (
+            <li class="tile">
+              <a href={pageUrl(routes.get(id) ?? '')}>
+                {parts(name).map((part, at) => (
+                  <>
+                    {at > 0 && <wbr />}
+                    {part}
+                  </>
+                ))}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+))}
 
 <style>
+  p {
+    max-width: var(--measure);
+    margin: 0;
+  }
+
   h3 {
     margin: 1.5rem 0 0;
   }
@@ -64,9 +118,9 @@ const makers = [...Map.groupBy(CONSOLES, ({ maker }) => maker)];
   }
 
   .tile a {
-    display: grid;
     flex: 1;
     align-content: center;
+    min-width: 0;
     padding: 0.2rem 0.4rem;
     border-top: 4px solid var(--tone);
     background: var(--color-panel);
