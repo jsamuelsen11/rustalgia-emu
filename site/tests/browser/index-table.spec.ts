@@ -185,6 +185,15 @@ test('shows how far each roadmap is in the rows of a phone', async ({ page }, in
   await expectAccessible(page);
 });
 
+test('finds a roadmap by the words of its progress', async ({ page }) => {
+  await page.goto('roadmap/');
+  const progress = (await rows(page).first().locator('td.progress').innerText()).replace(/ items done$/, '');
+  await text(page).fill(`${progress} items done`);
+  // The digits may stand in another row too, so the test asks only for this one.
+  await expect(count(page)).toHaveText(/^\d+ of \d+$/);
+  await expect(rows(page).filter({ hasText: progress })).not.toHaveCount(0);
+});
+
 test('has no accessibility fault with a filter set', async ({ page }) => {
   await page.goto('requirements/');
   await status(page).selectOption(await statusOfFirst(page));

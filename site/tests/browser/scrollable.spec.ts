@@ -18,9 +18,14 @@ const drawings = (page: Page) =>
       );
       const sizes = words.map((element) => parseFloat(getComputedStyle(element).fontSize));
       const scale = box.width / svg.viewBox.baseVal.width;
+      const { paddingLeft, paddingRight } = getComputedStyle(panel);
+      const room = panel.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
       return {
         words: Math.min(...sizes) * scale,
+        // The same words if the drawing were shrunk to fit.
+        fitted: Math.min(...sizes) * Math.min(1, room / svg.viewBox.baseVal.width),
         scale,
+        height: box.height,
         overflow: panel.scrollWidth - panel.clientWidth,
         // Where it starts, seen from its frame: a start left of the frame cannot be scrolled to.
         start: box.left + panel.scrollLeft - panel.getBoundingClientRect().left,
@@ -93,32 +98,38 @@ test('a wide diagram keeps its words readable on a phone, and scrolls, also when
   await expect(first.locator('svg')).not.toHaveAttribute('id', before ?? '');
   await expect(page.locator('pre.mermaid:not([data-processed])')).toHaveCount(0);
   await check();
+  // Drawing it again keeps the place it was scrolled to.
+  await first.evaluate((panel) => {
+    panel.scrollLeft = 0;
+  });
   await first.focus();
-  await page.keyboard.press('End');
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => first.evaluate((panel) => panel.scrollLeft)).toBeGreaterThan(0);
 });
 
-test('a diagram scrolls only where its words would be too small, and is never enlarged', async ({ page }) => {
-  await page.goto(ADR);
-  await diagramsDrawn(page);
-  for (const width of [360, 700, 961, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await expect
-      .poll(async () => (await drawings(page)).every(({ overflow, named }) => named === overflow > 0))
-      .toBe(true);
-    for (const { words, scale, overflow } of await drawings(page)) {
-      expect(words).toBeGreaterThanOrEqual(12.99);
-      expect(scale).toBeLessThanOrEqual(1.001);
-      // One that scrolls is no larger than its words need.
-      if (overflow > 0) {
-        expect(words).toBeLessThan(13.1);
+test('a diagram scrolls only where fitting it makes its words too small, and is never enlarged', async ({ page }) => {
+  for (const route of [ADR, 'adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies/']) {
+    await page.goto(route);
+    await diagramsDrawn(page);
+    for (const width of [360, 700, 960, 961, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect
+        .poll(async () => (await drawings(page)).every(({ overflow, named }) => named === overflow > 0))
+        .toBe(true);
+      // Beside the sidebar, words of 11 pixels still do; a narrower window asks for 13.
+      const least = width > 960 ? 11 : 13;
+      for (const { words, fitted, scale, overflow } of await drawings(page)) {
+        const wanted = fitted < least ? 13 : fitted;
+        expect(words, `${route} at ${String(width)}`).toBeCloseTo(wanted, 1);
+        expect(overflow > 0, `${route} at ${String(width)}`).toBe(fitted < least);
+        expect(scale).toBeLessThanOrEqual(1.001);
       }
+      expect(await beyondPage(page)).toBe(0);
     }
-    expect(await beyondPage(page)).toBe(0);
+    // At 1280 the first page needs no scrolling, and the second does.
+    const scrolling = (await drawings(page)).filter(({ overflow }) => overflow > 0);
+    expect(scrolling).toHaveLength(route === ADR ? 0 : 2);
   }
-  // The last one fits a wide screen at its own size.
-  expect((await drawings(page)).at(-1)).toMatchObject({ overflow: 0, named: false });
 });
 
 test('a wide diagram fits the paper', async ({ page }) => {
@@ -129,4 +140,23 @@ test('a wide diagram fits the paper', async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     expect((await drawings(page)).map(({ overflow }) => overflow)).toEqual([0, 0, 0]);
   }
+  // On a page too low for them they shrink further, to nine tenths of its height.
+  await page.setViewportSize({ width: 700, height: 300 });
+  for (const { height, overflow } of await drawings(page)) {
+    expect(height).toBeLessThanOrEqual(270.1);
+    expect(overflow).toBe(0);
+  }
+});
+
+test('a drawing whose size the browser does not tell is left alone', async ({ page }) => {
+  const errors: Error[] = [];
+  page.on('pageerror', (error) => errors.push(error));
+  await page.addInitScript(() => {
+    Object.defineProperty(SVGAnimatedRect.prototype, 'baseVal', { get: () => null });
+  });
+  await page.goto(ADR);
+  await diagramsDrawn(page);
+  await expect(page.locator('.prose pre.mermaid > svg')).toHaveCount(3);
+  await expect(page.locator('.prose pre.mermaid > svg[style*="--"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

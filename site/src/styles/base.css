@@ -570,9 +570,24 @@ details:not([open]) > summary::before {
   justify-content: safe center;
 }
 
-/* It shrinks to fit only as far as its words stay readable; diagram-size.ts works out the width. */
+/*
+ * It shrinks to fit only as far as its words stay readable, and scrolls when that is too wide. diagram-size.ts gives
+ * the widths at which its smallest words are 13 and 11 pixels high.
+ */
 .prose pre.mermaid > svg {
-  min-width: var(--least-width, 0);
+  min-width: var(--width-at-13, 0);
+}
+
+/*
+ * Beside the sidebar it scrolls only when fitting would take its words under 11 pixels, and is then drawn with words
+ * of 13. `100%` is the room in the box. With room for words of 11 the difference is negative, and the least width is
+ * 0. Without it the difference is positive, and is multiplied to be larger than any drawing, so `min()` gives the
+ * width at 13.
+ */
+@media (width > 60rem) {
+  .prose pre.mermaid > svg {
+    min-width: min(var(--width-at-13, 0px), max(0px, (var(--width-at-11, 0px) - 100%) * 9999));
+  }
 }
 
 /* Paper does not scroll, so there a diagram fits the page, and stays on one. */
