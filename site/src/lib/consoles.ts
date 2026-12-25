@@ -47,8 +47,8 @@ export interface OtherSystem {
 /**
  * Systems that wait for the owner to give them a place in the build order. They are those that R6-01 leaves for later
  * ("Tier 3") without calling them "not planned", and those that W-01 of the requirements roadmap names.
- * Left out are what R6-01 would leave out, the PSX video recorder and the arcade boards built on a PC, and the
- * boards it does not name.
+ * Left out are the PSX video recorder and the arcade boards built on a PC, as R6-01 says; the boards that it does not
+ * name; and the Chihiro, whose console, the Xbox, is not planned.
  */
 export const POSSIBLE_LATER: OtherSystem[] = [
   { note: 'R1-26', name: 'Virtual Boy', maker: 'Nintendo' },
