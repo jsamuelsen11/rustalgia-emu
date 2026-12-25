@@ -1,0 +1,58 @@
+---
+id: REQ-0076
+title: Use a name the project may use in a store
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Use a name the project may use in a store
+
+## Statement
+
+Rustalgia must be offered in a store only under a name that is cleared.
+A name is cleared when a search of the trade mark registers of the United States, the European Union,
+and the United Kingdom finds no conflict, and, where the name holds the word "Rust",
+the Rust Foundation has agreed to it in writing or has said that its agreement is not needed.
+A conflict is a live mark, for software or games, that is the same or near enough to be confused with the name.
+
+## Rationale
+
+- "Rust" is a trade mark of the Rust Foundation.
+  Its policy allows the word in the name of a repository about the language,
+  and asks for written permission to use it inside another trade mark, perhaps for a fee ([`R0-03`][r003-name]).
+  A store listing may be such a use (inference, in [`R0-03`][r003-name]).
+- No register has been searched for "Rustalgia"; a web search found no other product of that name
+  (secondary, in [`R0-03`][r003-name]).
+- A change of name after people know the app costs more than one before (the project's judgement).
+- Source: [`R0-03`][r003-name]; [`R0-03`][r003-rec]; [`R0-03`][r003-open]; [`R3-03`][r303-imp];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a store page, when it is offered, then a dated record shows the search of all three registers and its result.
+- Given the same page and a name that holds the word "Rust", when it is offered,
+  then a record holds the Rust Foundation's written agreement,
+  or its statement that none is needed and the day it was given.
+- Given a search that finds a conflict, or an answer that refuses, when a store page is prepared,
+  then it carries another name, cleared in the same way.
+- Given a store page whose name lacks a record it needs, when it is checked, then the check fails.
+
+## Notes
+
+- The owner asks the Rust Foundation.
+  A name without the word needs no answer from the foundation.
+- **Legal risk:** a search of three registers does not find a mark registered elsewhere, or one used and not registered.
+- The repository may keep its name, which the foundation's policy allows ([`R0-03`][r003-rec]).
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r003-name]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#the-project-name-and-other-licences-met
+[r003-open]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#open-questions
+[r003-rec]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#recommendation
+[r303-imp]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#implications-for-rustalgia

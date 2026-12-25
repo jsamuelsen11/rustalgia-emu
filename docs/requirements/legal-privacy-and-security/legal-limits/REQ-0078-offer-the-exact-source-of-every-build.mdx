@@ -1,0 +1,64 @@
+---
+id: REQ-0078
+title: Offer the exact source of every build
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Offer the exact source of every build
+
+## Statement
+
+Rustalgia must offer, beside every build that the public can get, the complete source of that same build,
+free of charge and for as long as the build is offered.
+Complete means all the source needed to make, install, run, and change the build,
+with its scripts and the source of the libraries built into it, but not the system's own libraries or general tools,
+such as a compiler.
+
+## Rationale
+
+- The licence asks this of whoever gives out a build ([`R0-03`][r003-asks]).
+  Test builds offered to the public count too (inference, in [`R0-03`][r003-asks]).
+- A link to the newest source is not enough, as it does not say which source made the build
+  (inference, in [`R0-03`][r003-asks]).
+- Source: [`R0-03`][r003-asks]; [`R0-03`][r003-imp]; [`R3-06`][r306-imp].
+
+## Acceptance criteria
+
+- Given any build offered to the public, test builds included, when a person looks where they got it,
+  then they find its source, or clear directions to it,
+  in a format that is publicly documented and needs no password or key to open.
+- Given a build in a store, when its page and its screen about Rustalgia are read,
+  then the page leads to the source of the version offered there,
+  and the screen names its own exact version and leads to the source of that one.
+- Given that source and no other help from the project,
+  when a person follows its instructions on a clean computer with the tools the instructions name,
+  then they get a build that runs.
+- Given a build whose source is missing, or is that of another version, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0077`][req77]: without the source, nobody can change Rustalgia.
+
+## Notes
+
+- A changed build may need a signature of the person's own to run on a phone; the project owes nobody its signing key
+  (inference, in [`R3-06`][r306-keys]).
+- A device sold with Rustalgia already on it would bring more duties, for whoever sells it
+  (inference, in [`R0-03`][r003-user]).
+- How a release shows that the source matches is for RQ2-10.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r003-imp]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#implications-for-rustalgia
+[r003-user]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#the-user-product-clause
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[req77]: REQ-0077-leave-everyone-free-to-change-and-share.mdx

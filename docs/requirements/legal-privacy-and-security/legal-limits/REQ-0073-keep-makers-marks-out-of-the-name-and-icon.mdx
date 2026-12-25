@@ -1,0 +1,53 @@
+---
+id: REQ-0073
+title: Keep makers' marks out of the name and icon
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Keep makers' marks out of the name and icon
+
+## Statement
+
+Rustalgia must use no mark of a console maker or of a game, and nothing likely to be mistaken for one,
+in its name or its icon.
+A mark is the name or the logo of a maker, of a console, or of a game.
+
+## Rationale
+
+- Stores are stricter than courts here (inference, in [`R0-02`][r002-design]).
+  Apple bars another developer's icon, brand, or product name from an app's icon or name without approval,
+  and Google may suspend an app whose use of a mark is likely to confuse ([`R0-02`][r002-design]).
+- One emulator changed its icon after another company complained ([`R0-02`][r002-design]),
+  and another left Google's store after a complaint about a mark ([`R3-06`][r306-list]).
+- Source: [`R0-02`][r002-design]; [`R0-02`][r002-o14]; [`R3-03`][r303-meet]; [`R3-06`][r306-list].
+
+## Acceptance criteria
+
+- Given the name of Rustalgia on each host and in each store, when it is reviewed, then it holds no name of a maker,
+  a console, or a game.
+- Given each icon that Rustalgia ships, when it is reviewed, then it holds no logo of a maker, a console, or a game,
+  and nothing likely to be mistaken for one.
+- Given a name in a store of the form "Rustalgia" with a console's name added, when it is reviewed,
+  then the review fails.
+
+## Notes
+
+- The name "Rustalgia" holds no maker's mark ([`R0-02`][r002-rec]).
+  Whether it is free to use is [`REQ-0076`][req76]'s question.
+- **Legal risk:** a company that is no console maker can complain too, as happened to that emulator's icon.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-design]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#design-rights-stores-and-project-names
+[r002-o14]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#14-name-the-project-without-a-makers-mark-and-describe-systems-in-plain-words
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r303-meet]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
+[r306-list]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-listings-and-removals
+[req76]: REQ-0076-use-a-name-the-project-may-use.mdx

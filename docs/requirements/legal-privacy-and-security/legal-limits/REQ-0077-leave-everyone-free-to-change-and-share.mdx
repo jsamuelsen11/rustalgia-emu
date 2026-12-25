@@ -1,0 +1,56 @@
+---
+id: REQ-0077
+title: Leave everyone free to change and share Rustalgia
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Leave everyone free to change and share Rustalgia
+
+## Statement
+
+Rustalgia must be given to everyone under the GNU General Public License, version 3 or any later version,
+and the project must add nothing that stops a person from changing it, sharing it, or running a changed copy.
+
+## Rationale
+
+- The licence lets anyone copy and change the program, and bars further restrictions ([`R0-03`][r003-asks]).
+- A store can offer to add such a restriction.
+  One of Google's options stops a changed copy from running, which the licence does not allow
+  (inference, in [`R3-06`][r306-keys]).
+- Apple's terms conflict with the licence,
+  so the project gives a permission to share Rustalgia through stores ([`R0-03`][r003-rec]).
+- Source: [`R0-03`][r003-asks]; [`R0-03`][r003-perm]; [`R0-03`][r003-rec]; [`R3-06`][r306-keys].
+
+## Acceptance criteria
+
+- Given each build and its store page, when the terms the project gives with it are read, then they are this licence,
+  the project's permission for stores, and its term on the name "Rustalgia",
+  and nothing else limits what the licence allows.
+- Given a copy changed and built from the published source,
+  when it is run on a host that lets a person run their own programs, then it runs, and no part of Rustalgia refuses it.
+- Given a store's option that stops changed copies, when the settings of the store are read, then it is off.
+- Given a build that checks whether it was changed and refuses to run, when it is checked, then the check fails.
+
+## Notes
+
+- A store's or a device's own rules on what a person may install are not the project's to change.
+  A person keeps their rights through the published source (inference, in [`R3-03`][r303-gpl]).
+- A changed copy has no right to the name "Rustalgia" from this licence, by a term that the project adds.
+- **Legal risk:** the permission does not reach code of other projects unless its holders grant the same;
+  that is for RQ2-09.
+- ADRs 0002 and 0003 also hold this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r003-perm]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#additional-permissions-and-terms-under-section-7
+[r003-rec]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#recommendation
+[r303-gpl]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#apples-terms-and-the-gpl-re-read
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl

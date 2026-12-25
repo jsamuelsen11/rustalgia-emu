@@ -1,0 +1,55 @@
+---
+id: REQ-0079
+title: Show the licence in every build
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Show the licence in every build
+
+## Statement
+
+Rustalgia must carry its legal notices in every build, and show them on a screen of its own where it has one.
+The legal notices are the copyright notice, the statement that there is no warranty,
+the statement that anyone may share Rustalgia under its licence, the text of the licence,
+and the text of the permission and the term that the project adds to it.
+
+## Rationale
+
+- Each copy has to carry the licence and its notices ([`R0-03`][r003-asks]).
+- A changed copy has to show such notices only if Rustalgia does, so showing them passes the duty on to every copy
+  (inference, in [`R0-03`][r003-asks]).
+- Source: [`R0-03`][r003-asks]; [`R0-03`][r003-imp]; [`R3-03`][r303-imp]; [`R3-06`][r306-imp].
+
+## Acceptance criteria
+
+- Given a build with a screen of its own and no network, when the player opens its page about Rustalgia,
+  then all the notices can be read.
+- Given a build with no screen of its own, such as a core for a libretro frontend, when its package is opened,
+  then the notices are in it as text.
+- Given the licence text in a build, when it is compared with the published text, then the two are the same.
+- Given a build that lacks one of the notices, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0077`][req77]: a person who is not told of their rights cannot use them.
+
+## Notes
+
+- The notices of the libraries that Rustalgia uses are for RQ2-09.
+- How a release shows that it holds the notices is for RQ2-10.
+- ADR 0003 also asks for this screen, for store builds.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r003-imp]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#implications-for-rustalgia
+[r303-imp]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#implications-for-rustalgia
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[req77]: REQ-0077-leave-everyone-free-to-change-and-share.mdx
