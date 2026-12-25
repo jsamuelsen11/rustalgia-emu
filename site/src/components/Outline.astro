@@ -43,13 +43,13 @@ const items = Astro.props.headings.filter((heading) => heading.depth === 2 || he
   }
 
   a:hover {
-    color: var(--color-action);
+    color: var(--color-action-text);
   }
 
   a[aria-current] {
     border-left-color: var(--color-action);
     background: var(--color-panel);
-    color: var(--color-action);
+    color: var(--color-action-text);
     font-weight: 600;
   }
 

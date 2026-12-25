@@ -12,15 +12,22 @@
   --color-panel: #f5ecd6;
   --color-raised: #fffaf0;
 
-  /* Each of these has a contrast of at least 4.5 on every surface. */
+  /*
+   * The colours of words. Each has a contrast of at least 4.5 on every surface, but `--color-action-text` only 4.26
+   * on the sunken one, where no link stands.
+   */
   --color-text: #2a2140;
   --color-muted: #62587a;
-  --color-action: #ad4310;
   --color-accent: #5b3f9e;
+  --color-action-text: #b8440c;
 
-  /* What is written on the action colour, and the side of a button that shows it can be pressed. */
-  --color-on-action: #fffaf0;
-  --color-action-side: #6e2706;
+  /*
+   * The action colour as a fill or a mark, never for words: at least 3 on every surface. Then what is written on it,
+   * at 4.59, and the side of a button that shows it can be pressed.
+   */
+  --color-action: #ca4d0a;
+  --color-on-action: #fff;
+  --color-action-side: #8a3207;
 
   /* The edge of a control or a card, at least 3 to 1 on every surface; the line only divides, and is faint. */
   --color-edge: #7d6c98;
@@ -138,8 +145,9 @@
     --color-raised: #2e2457;
     --color-text: #efe9dc;
     --color-muted: #b9b0cc;
-    --color-action: #ff7a2f;
     --color-accent: #ffc94a;
+    --color-action-text: #ff7a2f;
+    --color-action: #ff7a2f;
     --color-on-action: #1b1533;
     --color-action-side: #a8430f;
     --color-edge: #8472c4;

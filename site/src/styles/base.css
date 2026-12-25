@@ -70,7 +70,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-action);
+  color: var(--color-action-text);
   text-decoration-thickness: 2px;
 }
 
@@ -117,7 +117,7 @@ time {
 
 .button:hover {
   box-shadow: var(--frame-action);
-  color: var(--color-action);
+  color: var(--color-action-text);
 }
 
 .button-main,
@@ -418,6 +418,11 @@ details:not([open]) > summary::before {
 .prose li::marker {
   color: var(--color-action);
   font-weight: 600;
+}
+
+/* A number is read; a square is only a mark. */
+.prose ol > li::marker {
+  color: var(--color-action-text);
 }
 
 .prose hr {
