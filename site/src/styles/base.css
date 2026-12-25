@@ -715,7 +715,7 @@ details:not([open]) > summary::before {
 
     /* A long title fills its line, where it is broken into even lines beside the panels. */
     .prose > h1 {
-      text-wrap: pretty;
+      text-wrap: wrap;
     }
 
     .doc > :not(.prose, [popover]),

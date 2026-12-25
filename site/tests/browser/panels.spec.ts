@@ -204,6 +204,18 @@ test.describe('beside the document', () => {
     }
   });
 
+  for (const { name } of PANELS) {
+    test(`the text and the title grow with only the ${name} closed`, async ({ page }) => {
+      await stored(page, { [name]: 'closed' });
+      await page.goto(ADR);
+      const { width } = await boxOf(page, '.doc');
+      expect(width).toBeGreaterThan(704);
+      for (const selector of ['.prose > p', '.prose > h1']) {
+        expect(Math.abs((await boxOf(page, selector)).width - Math.min(width, TEXT)), selector).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
   test('a long title fills its line when a panel is closed', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     const firstLine = () =>
@@ -229,6 +241,7 @@ test.describe('beside the document', () => {
     for (const width of [961, 1280, 1600]) {
       await page.setViewportSize({ width, height: 900 });
       const wide = { TABLE: 0, PRE: 0 };
+      const beyond = { TABLE: 0, PRE: 0 };
       for (const route of ['research/emulators/sega/r1-52-flycast/', 'research/spikes/r5-02-binding-costs/']) {
         await page.goto(route);
         const doc = await boxOf(page, '.doc');
@@ -249,6 +262,7 @@ test.describe('beside the document', () => {
             wide[kind] += 1;
           }
           if (box.width > text.width) {
+            beyond[kind] += 1;
             expect(Math.abs(box.x + box.width / 2 - (text.x + text.width / 2))).toBeLessThanOrEqual(1);
           } else {
             expect(Math.abs(box.x - 2 - text.x)).toBeLessThanOrEqual(1);
@@ -258,6 +272,11 @@ test.describe('beside the document', () => {
       // Counted apart: a table wraps its words, so it can stay narrow where code, which does not, grows.
       expect(wide.TABLE, `tables at ${String(width)}`).toBeGreaterThan(0);
       expect(wide.PRE, `code at ${String(width)}`).toBeGreaterThan(0);
+      // At 961 the text fills the document, so nothing can be wider than it.
+      if (width > 961) {
+        expect(beyond.TABLE, `tables beyond the text at ${String(width)}`).toBeGreaterThan(0);
+        expect(beyond.PRE, `code beyond the text at ${String(width)}`).toBeGreaterThan(0);
+      }
     }
   });
 
