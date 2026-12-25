@@ -1,6 +1,7 @@
 ---
 import { sectionOf, sidebarFor, type DocRef } from '../lib/nav';
 import SidebarNode from './SidebarNode.astro';
+import SidePanel from './SidePanel.astro';
 
 interface Props {
   route: string;
@@ -12,28 +13,18 @@ const label = sectionOf(route).label;
 const tree = sidebarFor(route, routes);
 ---
 
-<details class="fold sidebar" data-fold open>
-  <summary>{label} pages</summary>
-  <nav aria-label={`${label} pages`}>
-    <ul>
-      {tree.map((node) => (
-        <SidebarNode node={node} route={route} />
-      ))}
-    </ul>
-  </nav>
-</details>
+<SidePanel panel="sidebar" label={`${label} pages`} what="the list of pages">
+  <ul>
+    {tree.map((node) => (
+      <SidebarNode node={node} route={route} />
+    ))}
+  </ul>
+</SidePanel>
 
 <style>
   ul {
     margin: 0;
     padding: 0;
-  }
-
-  nav {
     line-height: 1.35;
   }
 </style>
-
-<script>
-  import '../scripts/fold';
-</script>

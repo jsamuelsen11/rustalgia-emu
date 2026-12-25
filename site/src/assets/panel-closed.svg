@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" shape-rendering="crispEdges">
+  <!-- A mask: only its shape is used. A window with an empty panel on its left. -->
+  <path d="M0 0h9v1h-9zM0 1h1v7h-1zM3 1h1v7h-1zM8 1h1v7h-1zM0 8h9v1h-9z" />
+</svg>

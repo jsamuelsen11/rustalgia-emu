@@ -1,4 +1,6 @@
 ---
+import SidePanel from './SidePanel.astro';
+
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
 }
@@ -7,18 +9,15 @@ const items = Astro.props.headings.filter((heading) => heading.depth === 2 || he
 ---
 
 {items.length > 0 && (
-  <details class="fold outline" data-fold open>
-    <summary>On this page</summary>
-    <nav aria-label="On this page">
-      <ul>
-        {items.map((heading) => (
-          <li class={heading.depth === 3 ? 'deep' : undefined}>
-            <a href={`#${heading.slug}`}>{heading.text}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </details>
+  <SidePanel panel="outline" label="On this page" what="the outline">
+    <ul>
+      {items.map((heading) => (
+        <li class={heading.depth === 3 ? 'deep' : undefined}>
+          <a href={`#${heading.slug}`}>{heading.text}</a>
+        </li>
+      ))}
+    </ul>
+  </SidePanel>
 )}
 
 <style>
@@ -57,11 +56,16 @@ const items = Astro.props.headings.filter((heading) => heading.depth === 2 || he
   a:focus-visible {
     outline-offset: -3px;
   }
+
+  /* With the reader's own colours every line would look the same, so only the current entry keeps its line. */
+  @media (forced-colors: active) {
+    a:not([aria-current]) {
+      border-left-color: Canvas;
+    }
+  }
 </style>
 
 <script>
-  import '../scripts/fold';
-
   const root = document.documentElement;
   const links = new Map<string, HTMLAnchorElement>();
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.outline a[href^="#"]')) {

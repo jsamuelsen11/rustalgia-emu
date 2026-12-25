@@ -34,6 +34,13 @@ const drawings = (page: Page) =>
     }),
   );
 
+/** How many diagrams the page has, drawn or not. A page without one would try nothing. */
+async function diagramCount(page: Page): Promise<number> {
+  const count = await page.locator('.prose pre.mermaid').count();
+  expect(count).toBeGreaterThan(0);
+  return count;
+}
+
 const beyondPage = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
@@ -75,9 +82,10 @@ test('a wide diagram keeps its words readable on a phone, and scrolls, also when
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto(ADR);
   await diagramsDrawn(page);
+  const count = await diagramCount(page);
   const check = async () => {
     // The names are given a moment after the drawing.
-    await expect(page.getByRole('region', { name: /^Diagram \d+: ./ })).toHaveCount(3);
+    await expect(page.getByRole('region', { name: /^Diagram \d+: ./ })).toHaveCount(count);
     for (const { words, scale, overflow, start, named } of await drawings(page)) {
       expect(words).toBeGreaterThanOrEqual(12.99);
       expect(scale).toBeLessThanOrEqual(1.001);
@@ -137,11 +145,14 @@ test('a diagram scrolls only where fitting it makes its words too small, and is 
 
 test('a wide diagram fits the paper', async ({ page }) => {
   await page.goto(ADR);
+  const count = await diagramCount(page);
   await diagramsDrawn(page);
   await page.emulateMedia({ media: 'print' });
   for (const width of [360, 700]) {
     await page.setViewportSize({ width, height: 1000 });
-    expect((await drawings(page)).map(({ overflow }) => overflow)).toEqual([0, 0, 0]);
+    const drawn = await drawings(page);
+    expect(drawn).toHaveLength(count);
+    expect(drawn.filter(({ overflow }) => overflow !== 0)).toEqual([]);
   }
   // On a page too low for them they shrink further, to nine tenths of its height.
   await page.setViewportSize({ width: 700, height: 300 });
@@ -159,7 +170,7 @@ test('a drawing whose size the browser does not tell is left alone', async ({ pa
   });
   await page.goto(ADR);
   await diagramsDrawn(page);
-  await expect(page.locator('.prose pre.mermaid > svg')).toHaveCount(3);
+  await expect(page.locator('.prose pre.mermaid > svg')).toHaveCount(await diagramCount(page));
   await expect(page.locator('.prose pre.mermaid > svg[style*="--"]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

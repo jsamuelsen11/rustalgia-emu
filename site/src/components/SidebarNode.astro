@@ -96,4 +96,12 @@ const current = node.route === route;
   summary::-webkit-details-marker {
     display: none;
   }
+
+  /* The mark of the current page is a shadow otherwise. The padding keeps its text in line with the others. */
+  @media (forced-colors: active) {
+    a[aria-current] {
+      padding-left: calc(1.75rem - 4px);
+      border-left: 4px solid;
+    }
+  }
 </style>
