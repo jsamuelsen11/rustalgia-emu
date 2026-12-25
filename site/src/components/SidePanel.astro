@@ -1,0 +1,41 @@
+---
+// A panel beside the document. On a wide screen it stands open, and its button closes it to a slim one in the same
+// place; on a narrow screen it folds into a button with its label. scripts/fold.ts keeps the reader's choice.
+interface Props {
+  /** Also the name under which the choice is stored; Base.astro reads it before the page is drawn. */
+  panel: 'sidebar' | 'outline';
+  label: string;
+  /** What the button of the wide screen hides and shows, as in "Hide the outline". */
+  what: string;
+}
+
+const { panel, label, what } = Astro.props;
+---
+
+<details class={`fold ${panel}`} data-panel={panel} open>
+  <summary>
+    <span class="icon" aria-hidden="true"></span>
+    <span class="name">{label}</span>
+    <span class="hide" title={`Hide ${what}`}>
+      Hide {what}
+    </span>
+    <span class="show" title={`Show ${what}`}>
+      Show {what}
+    </span>
+  </summary>
+  {/* Runs before the list below is read, so a closed panel is never drawn open. fold.ts has the same rule. */}
+  <script is:inline>
+    (() => {
+      const panel = document.currentScript.parentElement;
+      const closed = document.documentElement.dataset[panel.dataset.panel] === 'closed';
+      panel.open = !closed && !matchMedia('(max-width: 60rem)').matches;
+    })();
+  </script>
+  <nav aria-label={label}>
+    <slot />
+  </nav>
+</details>
+
+<script>
+  import '../scripts/fold';
+</script>

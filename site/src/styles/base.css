@@ -258,8 +258,12 @@ time {
  * under 80rem the columns beside it narrow with the window, to leave it most of the width.
  */
 .page {
+  --sidebar: clamp(13rem, 21.25vw, 17rem);
+  --document: 44rem;
+  --outline: clamp(11rem, 18.125vw, 14.5rem);
+
   display: grid;
-  grid-template-columns: clamp(13rem, 21.25vw, 17rem) minmax(0, 44rem) clamp(11rem, 18.125vw, 14.5rem);
+  grid-template-columns: var(--sidebar) minmax(0, var(--document)) var(--outline);
   justify-content: space-between;
   gap: clamp(1.75rem, 3.4375vw, 2.75rem);
   max-width: 88rem;
@@ -267,14 +271,25 @@ time {
   padding: 1.5rem 1rem 4rem;
 }
 
+/*
+ * A closed panel leaves a column as wide as its button, and the document takes the room. 76rem is all there is with
+ * both closed on the widest page, and only 16 of the site's 500 tables are wider.
+ */
+[data-sidebar='closed'] .page {
+  --sidebar: 2.25rem;
+  --document: 76rem;
+}
+
+[data-outline='closed'] .page {
+  --document: 76rem;
+  --outline: 2.25rem;
+}
+
 .side,
 .toc {
   position: sticky;
   top: calc(var(--stuck) + 1rem);
   align-self: start;
-  max-height: calc(100vh - var(--stuck) - 2rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .doc {
@@ -290,7 +305,10 @@ time {
   color: var(--color-muted);
 }
 
-/* The sidebar and the outline fold into a menu on a narrow screen. */
+/*
+ * The sidebar and the outline. On a wide screen each has a small button at its outer edge that closes it, shown only
+ * when scripts run. On a narrow screen they fold into a menu, and the button has the panel's label.
+ */
 .fold > summary {
   display: none;
   align-items: center;
@@ -324,6 +342,68 @@ details:not([open]) > summary::before {
   rotate: -90deg;
 }
 
+@media screen and (width > 60rem) {
+  .outline > summary {
+    margin-left: auto;
+  }
+
+  .fold > summary:hover {
+    box-shadow: var(--frame-action);
+    color: var(--color-action-text);
+  }
+
+  html[data-js] .fold > summary {
+    display: grid;
+    position: relative;
+    place-content: center;
+    width: 2rem;
+    min-height: 2rem;
+    margin-bottom: 0.75rem;
+    padding: 0;
+  }
+
+  .fold > summary::before,
+  .fold > summary > .name,
+  .fold[open] > summary > .show,
+  .fold:not([open]) > summary > .hide {
+    display: none;
+  }
+
+  /* The words cover the button, out of sight, so that the pointer finds their `title` anywhere on it. */
+  .fold > summary > :is(.hide, .show) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+  }
+
+  /* The list scrolls below its button, which stays in sight. */
+  .fold > nav {
+    max-height: calc(100vh - var(--stuck) - 5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  /* Out of the page, so that the browser's search does not open a panel the reader has closed. */
+  .fold:not([open]) > nav {
+    display: none;
+  }
+}
+
+/* The picture on the button: a window with the panel in it, or without it. The outline's is the same, mirrored. */
+.outline .icon {
+  scale: -1 1;
+}
+
+.fold .icon {
+  --icon: url('../assets/panel-closed.svg');
+}
+
+.fold[open] .icon {
+  --icon: url('../assets/panel-open.svg');
+}
+
 @media (width <= 60rem) {
   .page {
     grid-template-columns: minmax(0, 1fr);
@@ -334,8 +414,6 @@ details:not([open]) > summary::before {
   .side,
   .toc {
     position: static;
-    max-height: none;
-    overflow: visible;
   }
 
   .toc {
@@ -348,6 +426,10 @@ details:not([open]) > summary::before {
 
   .fold > summary {
     display: flex;
+  }
+
+  .fold > summary > :is(.icon, .hide, .show) {
+    display: none;
   }
 
   .fold[open] > nav {
@@ -608,6 +690,44 @@ details:not([open]) > summary::before {
   .prose pre.mermaid > svg {
     min-width: 0;
     max-height: 90vh;
+  }
+}
+
+/*
+ * With a side panel closed the document can be wider than the 44rem it has beside both. The text then stays in a
+ * column of 44rem in the middle of it, and only tables, diagrams, and code reach out to both sides, as far as they
+ * need. A percentage here is of the document's width, so the gutter is 0 where there is no more than 44rem.
+ */
+@media screen and (width > 60rem) {
+  :is([data-sidebar='closed'], [data-outline='closed']) .page {
+    --gutter: max(0px, (100% - 44rem) / 2);
+
+    .doc > :not(.prose, [popover]),
+    .prose > :not(pre, table, blockquote, [data-index]) {
+      margin-inline: var(--gutter);
+    }
+
+    .prose > :is(pre:not(.mermaid), table, blockquote) {
+      margin-inline: calc(var(--gutter) + 2px);
+    }
+
+    /* It starts where the text does, and moves out by half of what it has over 44rem. The percentage is of itself. */
+    .prose > :is(pre:not(.mermaid), table) {
+      width: fit-content;
+      max-width: calc(100% - 4px);
+      translate: min(0px, (44rem - 4px - 100%) / 2);
+    }
+
+    .prose > pre:not(.mermaid) {
+      min-width: min(100% - 4px, 44rem - 4px);
+    }
+  }
+}
+
+/* There is nothing to press on paper. */
+@media print {
+  .fold > summary {
+    display: none;
   }
 }
 
