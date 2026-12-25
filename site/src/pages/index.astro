@@ -32,33 +32,61 @@ checkConsoles(records);
   .landing {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 3.5rem;
     max-width: 74rem;
     margin: 0 auto;
-    padding: 1rem 1rem 3rem;
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  @media (width >= 60rem) {
+    .landing {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 4rem;
+    }
   }
 </style>
 
 <!-- These reach into the parts, which the scoping attribute does not. -->
 <style is:global>
-  .landing :is(h2, h3) {
-    color: var(--color-accent);
-    line-height: 1.25;
-  }
-
   .landing section {
     scroll-margin-top: calc(var(--stuck) + 1rem);
   }
 
+  .landing > [data-part] {
+    grid-column: 1 / -1;
+  }
+
+  /* Side by side where there is room, as one is short and the other is narrow. */
+  @media (width >= 60rem) {
+    .landing > [data-part='progress'] {
+      grid-column: 1;
+    }
+
+    .landing > [data-part='recent'] {
+      grid-column: 2;
+    }
+  }
+
+  /* A dotted rule in steps of a pixel runs from the heading to the edge. */
   .landing section > h2 {
-    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .landing section > h2::after {
+    content: '';
+    flex: 1;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--color-edge) 0 4px, transparent 4px 12px);
   }
 
   /* A grid of boxes, each at least `--tile-width` wide. */
   .landing .tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-width), 100%), 1fr));
-    gap: 0.75rem;
+    gap: var(--tile-gap, 1.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -66,10 +94,45 @@ checkConsoles(records);
 
   .landing .tile {
     position: relative;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: var(--color-panel);
+    margin: 2px;
+    padding: 0.9rem 1.1rem 1.1rem;
+    background: var(--color-raised);
+    box-shadow: var(--frame-tall);
+  }
+
+  /* A tile may show a colour of the banner, in turn; it only decorates. */
+  .landing .tile:nth-child(5n + 1) {
+    --tone: var(--tone-rust);
+  }
+
+  .landing .tile:nth-child(5n + 2) {
+    --tone: var(--tone-gold);
+  }
+
+  .landing .tile:nth-child(5n + 3) {
+    --tone: var(--tone-leaf);
+  }
+
+  .landing .tile:nth-child(5n + 4) {
+    --tone: var(--tone-sky);
+  }
+
+  .landing .tile:nth-child(5n) {
+    --tone: var(--tone-violet);
+  }
+
+  .landing .tile:hover {
+    box-shadow: var(--frame-action-tall);
+    transform: translateY(-4px);
+  }
+
+  .landing .tile a {
+    text-decoration: none;
+  }
+
+  .landing .tile a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
   /* The whole box is the link's target. */
@@ -77,5 +140,14 @@ checkConsoles(records);
     content: '';
     position: absolute;
     inset: 0;
+  }
+
+  .landing .tile a:focus-visible {
+    outline: none;
+  }
+
+  .landing .tile:has(a:focus-visible) {
+    outline: 3px solid var(--color-action);
+    outline-offset: 4px;
   }
 </style>

@@ -24,21 +24,35 @@ const { docs, dated = false } = Astro.props;
 
 <style>
   ul {
-    margin: 0.5rem 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* The title takes the room there is; the status and the date keep to the end of the line, or go below it. */
   li {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
+    gap: 0.2rem 1rem;
     align-items: baseline;
-    padding: 0.25rem 0;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+
+  a {
+    flex: 1 1 18rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
   }
 
   time {
     color: var(--color-muted);
-    font-size: 0.9rem;
   }
 </style>

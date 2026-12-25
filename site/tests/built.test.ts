@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, type CheerioAPI } from 'cheerio';
 import { hastToHtml, mdxToHast, type HastNode } from 'satteri';
+import { globSync } from 'tinyglobby';
 import { describe, expect, it } from 'vitest';
 import { citedBy, linkedRoutes } from '../src/lib/backlinks';
 import { docIdOf } from '../src/lib/doc-ids';
@@ -504,6 +505,108 @@ describe('the landing page', async () => {
 
   it('is complete without scripts: nothing in it is hidden, and it has no control that needs one', () => {
     expect($('main, footer').find('[hidden], button, input, select, dialog, template')).toHaveLength(0);
+  });
+});
+
+describe('the look of every page', async () => {
+  const pages = ['404.html', ...(await listDocuments()).map((path) => `${routeFor(path)}index.html`), 'index.html'];
+  const read = pages.map((path) => ({ path, $: load(readFileSync(join(DIST, path), 'utf8')) }));
+  /** Whether an address on the site is that of a file in dist/. */
+  const isFile = (address: string): boolean =>
+    address.startsWith(`${BASE}/`) && existsSync(join(DIST, address.slice(BASE.length)));
+  const packages = ['@fontsource/jersey-25', '@fontsource-variable/source-sans-3'];
+
+  it('declares both typefaces, the text one upright and italic, from files of the site', () => {
+    for (const { path, $ } of read) {
+      const faces =
+        $('style')
+          .text()
+          .match(/@font-face\s*\{[^}]*\}/g) ?? [];
+      const own = faces.filter((face) => face.includes('url('));
+      expect(own.filter((face) => /font-family:\s*"?Jersey 25/.test(face)).length, path).toBeGreaterThan(0);
+      const text = own.filter((face) => /font-family:\s*"?Source Sans 3/.test(face));
+      expect(
+        text.some((face) => /font-style:\s*normal/.test(face)),
+        path,
+      ).toBe(true);
+      expect(
+        text.some((face) => /font-style:\s*italic/.test(face)),
+        path,
+      ).toBe(true);
+      const files = own.flatMap((face) => [...face.matchAll(/url\(["']?([^"')]+)/g)].map(([, file = '']) => file));
+      expect(
+        files.filter((file) => !isFile(file)),
+        path,
+      ).toEqual([]);
+    }
+  });
+
+  it('preloads the upright text typeface and no other', () => {
+    for (const { path, $ } of read) {
+      const preloads = $('link[rel="preload"][as="font"]');
+      expect(preloads, path).toHaveLength(1);
+      const face = (
+        $('style')
+          .text()
+          .match(/@font-face\s*\{[^}]*\}/g) ?? []
+      ).find((rule) => rule.includes(preloads.attr('href') ?? 'none'));
+      expect(face, path).toMatch(/font-family:\s*"?Source Sans 3/);
+      expect(face, path).toMatch(/font-style:\s*normal/);
+    }
+  });
+
+  it('loads no picture, script, font, or stylesheet from another host', () => {
+    for (const { path, $ } of read) {
+      const loaded = $('[src], [srcset], link:not([rel="canonical"])')
+        .map((_, element) => [
+          $(element).attr('src'),
+          $(element).is('link') ? $(element).attr('href') : undefined,
+          ...($(element).attr('srcset') ?? '').split(', ').map((entry) => entry.split(' ')[0]),
+        ])
+        .get()
+        .filter((address): address is string => Boolean(address));
+      expect(loaded.length, path).toBeGreaterThan(0);
+      expect(
+        loaded.filter((address) => !isFile(address)),
+        path,
+      ).toEqual([]);
+    }
+    for (const file of globSync('**/*.css', { cwd: DIST })) {
+      const text = readFileSync(join(DIST, file), 'utf8');
+      expect(text, file).not.toMatch(/@import|url\(\s*["']?(https?:)?\/\//);
+    }
+  });
+
+  it('shows the crab beside the name, hidden from screen readers, and as the icon of the page', () => {
+    for (const { path, $ } of read) {
+      const icon = $('link[rel="icon"]');
+      expect(icon.attr('type'), path).toBe('image/svg+xml');
+      expect(isFile(icon.attr('href') ?? ''), path).toBe(true);
+      expect($('.topbar .logo').text().trim(), path).toBe('Rustalgia');
+      expect($('.topbar .logo img[alt=""]').attr('src'), path).toBe(icon.attr('href'));
+    }
+  });
+
+  it('publishes the licence of each typeface, which the footer links to', () => {
+    const published = readFileSync(join(DIST, 'font-licences.txt'), 'utf8');
+    for (const name of packages) {
+      const licence = readFileSync(fileURLToPath(new URL(`../node_modules/${name}/LICENSE`, import.meta.url)), 'utf8');
+      expect(licence).toContain('SIL Open Font License');
+      expect(published, name).toContain(licence.trim());
+    }
+    const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Fonts');
+    expect(link.attr('href')).toBe(`${BASE}/font-licences.txt`);
+  });
+
+  it("colours code with the site's own properties, so that it follows the mode", () => {
+    const styles = read.flatMap(({ $ }) =>
+      $('pre.astro-code, pre.astro-code span[style]')
+        .map((_, element) => $(element).attr('style'))
+        .get(),
+    );
+    expect(styles.length).toBeGreaterThan(0);
+    const colours = styles.flatMap((style) => [...style.matchAll(/color:\s*([^;]+)/g)].map(([, colour]) => colour));
+    expect(colours.filter((colour) => !/^var\(--astro-code-[a-z-]+\)$/.test(colour ?? ''))).toEqual([]);
   });
 });
 

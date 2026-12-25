@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges">
+  <!-- A mask: only its shape is used, and the page gives it a colour. -->
+  <path d="M2 0h4v1h-4zM1 1h2v1h-2zM5 1h2v1h-2zM0 2h2v4h-2zM6 2h2v4h-2zM1 6h2v1h-2zM5 6h3v1h-3z" />
+  <path d="M2 7h7v1h-7zM7 8h3v1h-3zM8 9h3v1h-3zM9 10h3v1h-3zM10 11h2v1h-2z" />
+</svg>

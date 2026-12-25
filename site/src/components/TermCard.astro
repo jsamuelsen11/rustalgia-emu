@@ -33,14 +33,14 @@ import { pageUrl } from '../lib/urls';
     max-width: 24rem;
     max-height: calc(50dvh - 2rem);
     margin: 0;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1.1rem 0.9rem;
     overflow-y: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: var(--color-panel);
+    border: 0;
+    border-top: 4px solid var(--color-action);
+    background: var(--color-raised);
+    box-shadow: var(--frame-tall);
     color: var(--color-text);
-    font-size: 0.95rem;
-    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+    line-height: 1.45;
   }
 
   .term-card[data-side='top'] {
@@ -57,7 +57,10 @@ import { pageUrl } from '../lib/urls';
 
   .term-card .name {
     color: var(--color-accent);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-synthesis: none;
+    font-size: 1.5625rem;
+    line-height: 1.1;
   }
 
   @media (width > 40rem) {
@@ -72,7 +75,7 @@ import { pageUrl } from '../lib/urls';
           flip-block flip-inline;
         inset: auto;
         width: max-content;
-        margin-block: 0.25rem;
+        margin-block: 0.4rem 0.75rem;
       }
     }
   }

@@ -8,13 +8,14 @@ import { pageUrl } from '../lib/urls';
 
 <button
   type="button"
-  class="search-open"
+  class="button search-open"
   data-search-open
   hidden
   aria-haspopup="dialog"
   aria-keyshortcuts="Control+K Meta+K"
 >
-  Search
+  <span class="icon" aria-hidden="true"></span>
+  <span class="label">Search</span>
 </button>
 
 <dialog
@@ -33,14 +34,14 @@ import { pageUrl } from '../lib/urls';
     <input
       type="text"
       role="searchbox"
-      class="query"
+      class="input query"
       data-search-input
       aria-label="Search the documents"
       placeholder="Words, or an identifier such as REQ-0042, 0009 or R2-10"
       autocomplete="off"
       spellcheck="false"
     />
-    <button type="button" class="close" data-search-close>
+    <button type="button" class="button close" data-search-close>
       Close
     </button>
   </div>
@@ -49,68 +50,56 @@ import { pageUrl } from '../lib/urls';
 </dialog>
 
 <style>
-  .search-open {
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
+  .search-open .icon {
+    --icon: url('../assets/lens.svg');
+  }
+
+  @media (width <= 60rem) {
+    .search-open {
+      padding-inline: 0.5rem;
+    }
   }
 
   .search {
-    width: min(42rem, calc(100vw - 2rem));
+    width: min(44rem, calc(100vw - 1.5rem));
     max-height: 80vh;
     margin-top: 10vh;
-    padding: 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.6rem;
+    padding: 1.25rem;
+    border: 0;
     background: var(--color-panel);
+    box-shadow: var(--frame);
     color: var(--color-text);
   }
 
   .search::backdrop {
-    background: color-mix(in srgb, var(--color-text) 45%, transparent);
+    background: var(--color-veil);
   }
 
   .search[open] {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .field {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .query {
     flex: 1;
-    min-width: 0;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: var(--color-page);
-    color: inherit;
-    font: inherit;
+    height: 2.75rem;
+    padding-inline: 0.8rem;
+    font-size: 1.125rem;
   }
 
   .close {
     flex: none;
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
   }
 
   .status {
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.9rem;
   }
 
   .results {
@@ -118,45 +107,63 @@ import { pageUrl } from '../lib/urls';
     padding: 0;
     overflow-y: auto;
     list-style: none;
+    scrollbar-width: thin;
+  }
+
+  @media (forced-colors: active) {
+    .search {
+      border: 1px solid;
+    }
   }
 </style>
 
 <!-- The results are made by the script, so the scoping attribute would not reach them. -->
 <style is:global>
+  .search .results li + li {
+    border-top: 1px solid var(--color-line);
+  }
+
   .search .results a {
     display: block;
-    padding: 0.5rem 0.6rem;
-    border-radius: 0.4rem;
+    padding: 0.6rem 0.9rem 0.7rem;
+    border-left: 4px solid transparent;
     color: inherit;
     text-decoration: none;
   }
 
   .search .results a:hover,
   .search .results a:focus-visible {
-    background: var(--color-page);
+    border-left-color: var(--color-action);
+    background: var(--color-raised);
+  }
+
+  .search .results a:focus-visible {
+    outline-offset: -3px;
   }
 
   .search .results .title {
     display: block;
     color: var(--color-accent);
+    font-size: 1.125rem;
     font-weight: 600;
+    line-height: 1.35;
   }
 
   .search .results .pinned {
-    margin-left: 0.5rem;
-    color: var(--color-muted);
-    font-size: 0.8rem;
-    font-weight: 400;
+    margin-left: 0.6rem;
+    padding: 0.05rem 0.45rem;
+    background: var(--color-mark);
+    color: var(--color-text);
+    font-size: 0.9rem;
   }
 
   .search .results .excerpt {
     display: block;
     color: var(--color-muted);
-    font-size: 0.9rem;
   }
 
   .search .results mark {
-    background: color-mix(in srgb, var(--color-action) 30%, transparent);
+    background: var(--color-mark);
     color: var(--color-text);
   }
 </style>
@@ -355,8 +362,12 @@ import { pageUrl } from '../lib/urls';
       }
     };
 
-    const open = (): void => {
+    /** What the focus returns to: the button that was clicked, or what had the focus when the shortcut was pressed. */
+    let origin: HTMLElement | undefined;
+
+    const open = (from: Element | null): void => {
       if (!dialog.open) {
+        origin = from instanceof HTMLElement && from !== document.body ? from : opener;
         dialog.showModal();
         input.select();
         void loadIds();
@@ -371,7 +382,9 @@ import { pageUrl } from '../lib/urls';
 
     for (const button of openers) {
       button.hidden = false;
-      button.addEventListener('click', open);
+      button.addEventListener('click', () => {
+        open(button);
+      });
     }
     closer.addEventListener('click', () => {
       dialog.close();
@@ -382,12 +395,10 @@ import { pageUrl } from '../lib/urls';
         dialog.close();
       }
     });
-    // Opened by the shortcut with nothing focused, the browser has nowhere to return focus to; the top bar's button
-    // is the place.
+    // The browser returns the focus to what had it before, but Safari does not focus a button that is clicked.
+    // With nothing focused when the shortcut was pressed, the top bar's button is the place.
     dialog.addEventListener('close', () => {
-      if (document.activeElement === document.body) {
-        opener.focus();
-      }
+      origin?.focus();
     });
     input.addEventListener('input', () => {
       void run();
@@ -406,7 +417,7 @@ import { pageUrl } from '../lib/urls';
     document.addEventListener('keydown', (event) => {
       if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        open();
+        open(document.activeElement);
       }
     });
   }

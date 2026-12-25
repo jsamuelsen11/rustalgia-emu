@@ -6,11 +6,16 @@ test('a table takes focus only while it is wider than its box, and stays a table
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('research/emulators/sega/r1-52-flycast/');
   const wide = page.locator('.prose table[tabindex="0"]');
-  await expect(wide).toHaveCount(1);
-  await expect(page.getByRole('table', { name: /^Table \d+: ./ })).toHaveCount(1);
-  await wide.focus();
+  await expect(wide).not.toHaveCount(0);
+  // Each that is wider than its box, and no other, takes the focus and has a name.
+  const overflowing = await page
+    .locator('.prose table')
+    .evaluateAll((tables) => tables.filter((table) => table.scrollWidth > table.clientWidth).length);
+  await expect(wide).toHaveCount(overflowing);
+  await expect(page.getByRole('table', { name: /^Table \d+: ./ })).toHaveCount(overflowing);
+  await wide.first().focus();
   await page.keyboard.press('ArrowRight');
-  await expect.poll(() => wide.evaluate((table) => table.scrollLeft)).toBeGreaterThan(0);
+  await expect.poll(() => wide.first().evaluate((table) => table.scrollLeft)).toBeGreaterThan(0);
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(page.locator('.prose table[tabindex], .prose table[aria-label]')).toHaveCount(0);
 });

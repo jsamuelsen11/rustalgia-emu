@@ -22,7 +22,7 @@ const rest = citing.slice(SHOWN);
     <DocList docs={first} />
     {rest.length > 0 && (
       <details>
-        <summary>Show {rest.length} more</summary>
+        <summary class="caret">Show {rest.length} more</summary>
         <DocList docs={rest} />
       </details>
     )}
@@ -31,20 +31,36 @@ const rest = citing.slice(SHOWN);
 
 <style>
   .cited-by {
-    margin-top: 3rem;
+    margin-top: 4rem;
+    padding: 1.25rem 1.5rem 1rem;
+    background: var(--color-panel);
   }
 
   h2 {
-    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.5625rem;
   }
 
   .count {
     color: var(--color-muted);
-    font-weight: 400;
   }
 
   summary {
-    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2rem;
     color: var(--color-accent);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--color-action);
   }
 </style>

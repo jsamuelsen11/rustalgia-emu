@@ -1,14 +1,48 @@
-/* Colour tokens. Warm paper is the default; Cozy night applies when <html> has data-theme="dark". */
+/*
+ * The site's tokens. Warm paper is the default; Cozy night applies when <html> has data-theme="dark".
+ * Every colour of the site is named here, and no component names one: Stylelint checks that.
+ * `--font-display` and `--font-body` come from the Fonts feature, set up in astro.config.ts.
+ */
 :root {
   color-scheme: light;
 
+  /* Surfaces, from the lowest to the highest. */
+  --color-sunken: #efe3c6;
   --color-page: #fbf5e6;
   --color-panel: #f5ecd6;
+  --color-raised: #fffaf0;
+
+  /* Each of these has a contrast of at least 4.5 on every surface. */
   --color-text: #2a2140;
+  --color-muted: #62587a;
   --color-action: #ad4310;
   --color-accent: #5b3f9e;
-  --color-line: color-mix(in srgb, var(--color-text) 20%, transparent);
-  --color-muted: color-mix(in srgb, var(--color-text) 70%, var(--color-page));
+
+  /* What is written on the action colour, and the side of a button that shows it can be pressed. */
+  --color-on-action: #fffaf0;
+  --color-action-side: #6e2706;
+
+  /* The edge of a control or a card, at least 3 to 1 on every surface; the line only divides, and is faint. */
+  --color-edge: #7d6c98;
+  --color-line: #dccfb4;
+  --color-shade: #d9caa8;
+  --color-veil: rgb(42 33 64 / 60%);
+  --color-mark: #ffdc8a;
+
+  /* The shelf that the consoles stand on. */
+  --color-plank: #a5673f;
+  --color-plank-side: #7a4527;
+
+  /* Colours of the banner that only decorate. The same in both modes, and what is written on one is dark. */
+  --color-on-tone: #2a2140;
+  --tone-rust: #ee7a42;
+  --tone-gold: #eeb035;
+  --tone-violet: #ab8ce8;
+  --tone-leaf: #7dbb5e;
+  --tone-sky: #6aa5ec;
+
+  /* Three stripes, 6 pixels high in all, along the top bar and the footer. */
+  --stripes: linear-gradient(var(--tone-gold) 0 2px, var(--tone-rust) 2px 4px, var(--tone-violet) 4px);
 
   /* Status colours are the same in both modes. */
   --status-approved: #2e7d4a;
@@ -21,14 +55,107 @@
   --status-inactive-text: #fff;
   --status-rejected: #b3362c;
   --status-rejected-text: #fff;
+
+  /* Code. The highlighter writes these names into the pages; each has at least 4.5 on every surface. */
+  --astro-code-foreground: var(--color-text);
+  --astro-code-background: var(--color-panel);
+  --astro-code-token-comment: #6a5f78;
+  --astro-code-token-keyword: #8b2c7d;
+  --astro-code-token-string: #36652a;
+  --astro-code-token-string-expression: #2f6660;
+  --astro-code-token-constant: #9c3d10;
+  --astro-code-token-function: #2a559e;
+  --astro-code-token-parameter: #7a4a12;
+  --astro-code-token-punctuation: #5c5072;
+  --astro-code-token-link: var(--color-accent);
+  --astro-code-token-inserted: #36652a;
+  --astro-code-token-deleted: #a32b22;
+  --astro-code-token-changed: #7a4a12;
+
+  /* Code has no typeface of its own: the reader's system has a good one. */
+  --font-code: ui-monospace, 'Cascadia Code', 'SF Mono', menlo, consolas, 'DejaVu Sans Mono', monospace;
+
+  /*
+   * The pixel frame: four hard shadows, one to a side, so the corners are missing as on a sprite.
+   * It takes no room in the layout. `--frame-tall` has a side below it, as something that stands up from the page.
+   */
+  --frame: 0 -2px var(--color-edge), 0 2px var(--color-edge), -2px 0 var(--color-edge), 2px 0 var(--color-edge);
+  --frame-tall: var(--frame), 0 6px var(--color-shade);
+  --frame-action:
+    0 -2px var(--color-action), 0 2px var(--color-action), -2px 0 var(--color-action), 2px 0 var(--color-action);
+  --frame-action-tall: var(--frame-action), 0 6px var(--color-shade);
+
+  /* A caret and a tick in steps of a pixel, for `clip-path`. */
+  --pixel-caret: polygon(
+    0 0,
+    100% 0,
+    100% 33.3%,
+    80% 33.3%,
+    80% 66.6%,
+    60% 66.6%,
+    60% 100%,
+    40% 100%,
+    40% 66.6%,
+    20% 66.6%,
+    20% 33.3%,
+    0 33.3%
+  );
+  --pixel-tick: polygon(
+    80% 10%,
+    100% 10%,
+    100% 40%,
+    80% 40%,
+    80% 60%,
+    60% 60%,
+    60% 80%,
+    40% 80%,
+    40% 100%,
+    20% 100%,
+    20% 80%,
+    0 80%,
+    0 50%,
+    20% 50%,
+    20% 60%,
+    40% 60%,
+    40% 50%,
+    60% 50%,
+    60% 30%,
+    80% 30%
+  );
+
+  /* The width of a column of text: about 70 characters to a line, and under 80, by measurement. */
+  --measure: 35.25rem;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
+  --color-sunken: #150f2a;
   --color-page: #1b1533;
   --color-panel: #241c44;
+  --color-raised: #2e2457;
   --color-text: #efe9dc;
+  --color-muted: #b9b0cc;
   --color-action: #ff7a2f;
   --color-accent: #ffc94a;
+  --color-on-action: #1b1533;
+  --color-action-side: #a8430f;
+  --color-edge: #8472c4;
+  --color-line: #40346e;
+  --color-shade: #0e0920;
+  --color-veil: rgb(8 5 20 / 75%);
+  --color-mark: #6b4a1a;
+  --color-plank: #7d4a30;
+  --color-plank-side: #4d2a1c;
+  --astro-code-token-comment: #a79dc2;
+  --astro-code-token-keyword: #e29bf0;
+  --astro-code-token-string: #a4d68a;
+  --astro-code-token-string-expression: #83d6c6;
+  --astro-code-token-constant: #ffab70;
+  --astro-code-token-function: #8cc0ff;
+  --astro-code-token-parameter: #f2cf86;
+  --astro-code-token-punctuation: #c4bbdc;
+  --astro-code-token-inserted: #a4d68a;
+  --astro-code-token-deleted: #ff9d92;
+  --astro-code-token-changed: #f2cf86;
 }
