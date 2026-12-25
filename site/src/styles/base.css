@@ -564,6 +564,27 @@ details:not([open]) > summary::before {
   box-shadow: var(--frame);
   font-family: var(--font-body);
   text-align: center;
+  scrollbar-width: thin;
+
+  /* In the middle while it fits; one that is wider starts at the left edge, where scrolling can reach all of it. */
+  justify-content: safe center;
+}
+
+/* It shrinks to fit only as far as its words stay readable; diagram-size.ts works out the width. */
+.prose pre.mermaid > svg {
+  min-width: var(--least-width, 0);
+}
+
+/* Paper does not scroll, so there a diagram fits the page, and stays on one. */
+@media print {
+  .prose pre.mermaid {
+    break-inside: avoid;
+  }
+
+  .prose pre.mermaid > svg {
+    min-width: 0;
+    max-height: 90vh;
+  }
 }
 
 /* Until it is drawn, and without scripts, a diagram is its source. */

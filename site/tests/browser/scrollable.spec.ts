@@ -1,6 +1,36 @@
 /** A keyboard can reach and scroll a table or a diagram that is wider than its box; one that fits is passed by. */
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { diagramsDrawn } from './axe';
+
+const ADR = 'adr/0009-put-every-core-behind-one-trait-contract-with-host-services/';
+
+/** Of each diagram: the height of its smallest words as drawn, its widths, and how much of it is out of sight. */
+const drawings = (page: Page) =>
+  page.locator('.prose pre.mermaid').evaluateAll((panels) =>
+    panels.map((panel) => {
+      const svg = panel.querySelector('svg');
+      if (svg === null) {
+        throw new Error('a diagram is not drawn');
+      }
+      const box = svg.getBoundingClientRect();
+      const words = [...svg.querySelectorAll('text, tspan, span, p')].filter((element) =>
+        [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim() !== ''),
+      );
+      const sizes = words.map((element) => parseFloat(getComputedStyle(element).fontSize));
+      const scale = box.width / svg.viewBox.baseVal.width;
+      return {
+        words: Math.min(...sizes) * scale,
+        scale,
+        overflow: panel.scrollWidth - panel.clientWidth,
+        // Where it starts, seen from its frame: a start left of the frame cannot be scrolled to.
+        start: box.left + panel.scrollLeft - panel.getBoundingClientRect().left,
+        named: panel.matches('[tabindex="0"][role="region"][aria-label^="Diagram "]'),
+      };
+    }),
+  );
+
+const beyondPage = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 test('a table takes focus only while it is wider than its box, and stays a table', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -21,11 +51,12 @@ test('a table takes focus only while it is wider than its box, and stays a table
 });
 
 test('a diagram is a named region only while it is wider than its box', async ({ page }) => {
-  await page.goto('research/topics/rust-stack/r4-02-rust-with-swift/');
+  // On a wide screen the diagram of this page fits at its own size.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('research/emulators/multi-system/r1-61-mesen/');
   await diagramsDrawn(page);
   const region = page.getByRole('region', { name: /^Diagram 1: ./ });
   await expect(region).toHaveCount(0);
-  // Mermaid shrinks its drawings to fit, so the test widens one.
   const style = await page.addStyleTag({ content: '.prose pre.mermaid > svg { min-width: 100rem; }' });
   await expect(region).toHaveAttribute('tabindex', '0');
   await style.evaluate((element) => {
@@ -33,4 +64,69 @@ test('a diagram is a named region only while it is wider than its box', async ({
   });
   await expect(region).toHaveCount(0);
   await expect(page.locator('.prose pre.mermaid[tabindex], .prose pre.mermaid[aria-label]')).toHaveCount(0);
+});
+
+test('a wide diagram keeps its words readable on a phone, and scrolls, also when drawn again', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(ADR);
+  await diagramsDrawn(page);
+  const check = async () => {
+    // The names are given a moment after the drawing.
+    await expect(page.getByRole('region', { name: /^Diagram \d+: ./ })).toHaveCount(3);
+    for (const { words, scale, overflow, start, named } of await drawings(page)) {
+      expect(words).toBeGreaterThanOrEqual(12.99);
+      expect(scale).toBeLessThanOrEqual(1.001);
+      expect(overflow).toBeGreaterThan(0);
+      expect(start).toBeGreaterThanOrEqual(0);
+      expect(named).toBe(true);
+    }
+    expect(await beyondPage(page)).toBe(0);
+  };
+  await check();
+  const first = page.locator('.prose pre.mermaid').first();
+  await first.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => first.evaluate((panel) => panel.scrollLeft)).toBeGreaterThan(0);
+
+  const before = await first.locator('svg').getAttribute('id');
+  await page.getByRole('button', { name: 'Dark mode' }).click();
+  await expect(first.locator('svg')).not.toHaveAttribute('id', before ?? '');
+  await expect(page.locator('pre.mermaid:not([data-processed])')).toHaveCount(0);
+  await check();
+  await first.focus();
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => first.evaluate((panel) => panel.scrollLeft)).toBeGreaterThan(0);
+});
+
+test('a diagram scrolls only where its words would be too small, and is never enlarged', async ({ page }) => {
+  await page.goto(ADR);
+  await diagramsDrawn(page);
+  for (const width of [360, 700, 961, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect
+      .poll(async () => (await drawings(page)).every(({ overflow, named }) => named === overflow > 0))
+      .toBe(true);
+    for (const { words, scale, overflow } of await drawings(page)) {
+      expect(words).toBeGreaterThanOrEqual(12.99);
+      expect(scale).toBeLessThanOrEqual(1.001);
+      // One that scrolls is no larger than its words need.
+      if (overflow > 0) {
+        expect(words).toBeLessThan(13.1);
+      }
+    }
+    expect(await beyondPage(page)).toBe(0);
+  }
+  // The last one fits a wide screen at its own size.
+  expect((await drawings(page)).at(-1)).toMatchObject({ overflow: 0, named: false });
+});
+
+test('a wide diagram fits the paper', async ({ page }) => {
+  await page.goto(ADR);
+  await diagramsDrawn(page);
+  await page.emulateMedia({ media: 'print' });
+  for (const width of [360, 700]) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect((await drawings(page)).map(({ overflow }) => overflow)).toEqual([0, 0, 0]);
+  }
 });

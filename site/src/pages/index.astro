@@ -150,6 +150,13 @@ checkConsoles(records);
     .landing .tile:hover a::after {
       bottom: -4px;
     }
+
+    /* There the tile has a border of 1px, and the place is measured from inside it. */
+    @media (forced-colors: active) {
+      .landing .tile:hover a::after {
+        bottom: -5px;
+      }
+    }
   }
 
   .landing .tile a:focus-visible {

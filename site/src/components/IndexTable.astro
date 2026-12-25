@@ -217,7 +217,10 @@ const { name, columns, rows, statuses } = Astro.props.index;
     white-space: nowrap;
   }
 
-  /* Two lines to a row: the identifier and the status, then the title. */
+  /*
+   * Two lines to a row: the identifier and the status, then the title. A roadmap has no identifier, and its progress
+   * takes that place.
+   */
   @container (width < 40rem) {
     .scroller {
       --header-height: 4rem;
@@ -247,12 +250,18 @@ const { name, columns, rows, statuses } = Astro.props.index;
       border: 0;
     }
 
-    .scroller :is(.category, .priority, .folder, .progress, .date) {
+    .scroller :is(.category, .priority, .folder, .date) {
       display: none;
     }
 
-    .id {
+    .id,
+    .progress {
       grid-area: id;
+    }
+
+    /* Away from its heading a bare "5 of 32" does not say what it counts. */
+    td.progress:not(:empty)::after {
+      content: ' items done';
     }
 
     .title {

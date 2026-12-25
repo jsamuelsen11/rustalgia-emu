@@ -35,19 +35,22 @@ test('a press near the top edge of a large button counts', async ({ page }) => {
   }
 });
 
-test('a card stays raised while the pointer is at its bottom edge', async ({ page }) => {
-  await page.goto('');
-  for (const part of ['path', 'counts', 'consoles']) {
-    const card = page.locator(`[data-part="${part}"] .tile`).first();
-    await card.scrollIntoViewIfNeeded();
-    const box = await settledBox(card);
-    const edge = box.y + box.height - 1;
-    await page.mouse.move(box.x + box.width / 2, edge);
-    await expect.poll(async () => (await settledBox(card)).y).toBeCloseTo(box.y - 4, 1);
-    await page.mouse.move(box.x + box.width / 2 + 1, edge);
-    expect(await card.evaluate((element) => element.matches(':hover'))).toBe(true);
-  }
-});
+for (const forcedColors of ['none', 'active'] as const) {
+  test(`a card stays raised at its bottom edge, with forced colours ${forcedColors}`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors });
+    await page.goto('');
+    for (const part of ['path', 'counts', 'consoles']) {
+      const card = page.locator(`[data-part="${part}"] .tile`).first();
+      await card.scrollIntoViewIfNeeded();
+      const box = await settledBox(card);
+      const edge = box.y + box.height - 1;
+      await page.mouse.move(box.x + box.width / 2, edge);
+      await expect.poll(async () => (await settledBox(card)).y).toBeCloseTo(box.y - 4, 1);
+      await page.mouse.move(box.x + box.width / 2 + 1, edge);
+      expect(await card.evaluate((element) => element.matches(':hover'))).toBe(true);
+    }
+  });
+}
 
 test('nothing moves for a reader who asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -157,6 +157,34 @@ test('gives a row two lines on a phone, and stays a table', async ({ page }, inf
   expect(title.y).toBeGreaterThanOrEqual(id.y + id.height - 1);
 });
 
+test('shows how far each roadmap is in the rows of a phone', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('phone'), 'only a narrow screen has two-line rows');
+  await page.goto('roadmap/');
+  const table = page.getByRole('table', { name: 'All roadmaps' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Title', 'Progress', 'Status']);
+  const all = await rows(page).all();
+  expect(all.length).toBeGreaterThan(0);
+  for (const row of all) {
+    // Read out in this order: the title, the progress in full, the status.
+    await expect(row.getByRole('cell')).toHaveCount(3);
+    await expect(row.getByRole('cell').nth(0).getByRole('link')).toBeVisible();
+    await expect(row.getByRole('cell').nth(1)).toHaveAccessibleName(/^\d+ of \d+ items done$/);
+    await expect(row.getByRole('cell').nth(2).locator('.badge')).toBeVisible();
+    const [title, progress, badge] = await Promise.all(
+      [0, 1, 2].map((position) => row.getByRole('cell').nth(position).boundingBox()),
+    );
+    if (!title || !progress || !badge) {
+      throw new Error('The row is not on the screen');
+    }
+    // The progress is on one line, beside the status and above the title.
+    expect(progress.height).toBeLessThan(30);
+    expect(progress.x + progress.width).toBeLessThanOrEqual(badge.x);
+    expect(title.y).toBeGreaterThanOrEqual(progress.y + progress.height - 1);
+  }
+  expect(await excess(page)).toBe(0);
+  await expectAccessible(page);
+});
+
 test('has no accessibility fault with a filter set', async ({ page }) => {
   await page.goto('requirements/');
   await status(page).selectOption(await statusOfFirst(page));
