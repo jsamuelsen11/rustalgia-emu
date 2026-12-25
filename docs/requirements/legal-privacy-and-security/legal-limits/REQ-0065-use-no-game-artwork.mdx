@@ -14,7 +14,8 @@ date: 2026-12-25
 ## Statement
 
 Rustalgia must neither ship, download, nor point to artwork of a game.
-Artwork is a cover, a screenshot, a character, or a logo from a game that is sold.
+Artwork is a cover, a screenshot, a character, or a logo from a game that is sold;
+the project's own banner does not count as artwork.
 
 ## Rationale
 
@@ -23,15 +24,16 @@ Artwork is a cover, a screenshot, a character, or a logo from a game that is sol
   and Apple's agreement requires a right to all the content in an app ([`R3-03`][r303-pay]).
 - The only ruling found that favours an emulator's use of screenshots is limited to advertising
   that compares products ([`R0-02`][r002-img]).
-- The owner decided on 2026-12-25 that Rustalgia does not download covers, even when the player asks.
+- The owner decided on 2026-12-25 that Rustalgia does not download covers, even when the player asks,
+  and that the banner of the website and the README stays as it is.
 - Source: [`R3-06`][r306-pol]; [`R3-03`][r303-pay]; [`R0-02`][r002-img]; the owner's decision of 2026-12-25.
 
 ## Acceptance criteria
 
 - Given a build, when its files are listed, then none is artwork of a game.
 - Given a library of games and a network, when the player browses it, then Rustalgia requests no artwork.
-- Given the project's website and store pages, when they are reviewed, then every picture shows Rustalgia itself,
-  a test program, or homebrew whose licence allows it.
+- Given the project's website and store pages, when they are reviewed, then every picture is the project's own banner,
+  or shows Rustalgia itself, a test program, or homebrew whose licence allows it.
 - Given the links in the app, the website, and the store pages, when they are listed,
   then none leads to a collection of artwork.
 - Given a picture that the player adds to a game, when the library is shown, then that picture is shown.
@@ -48,6 +50,7 @@ Artwork is a cover, a screenshot, a character, or a logo from a game that is sol
 
 ## Change log
 
+- 2026-12-25: the project's own banner is allowed, by the owner's decision of that day.
 - 2026-12-25: first version.
 
 [r002-img]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#imagery-and-makers-guidelines

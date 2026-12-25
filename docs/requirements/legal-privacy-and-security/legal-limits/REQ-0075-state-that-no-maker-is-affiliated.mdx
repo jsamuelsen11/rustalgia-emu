@@ -1,0 +1,54 @@
+---
+id: REQ-0075
+title: State that no maker is affiliated with Rustalgia
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# State that no maker is affiliated with Rustalgia
+
+## Statement
+
+Rustalgia must state, wherever a person decides to get it or looks up what it is,
+that it is not affiliated with or endorsed by any console maker, and that the consoles' names belong to their owners.
+
+## Rationale
+
+- A person who reads a console's name beside Rustalgia's could take it for the maker's product.
+  Six of the ten emulator projects read make such a statement ([`R0-02`][r002-design]).
+- The statement helps and does not decide a dispute ([`R0-02`][r002-o14]).
+- Source: [`R0-02`][r002-design]; [`R0-02`][r002-o14]; [`R0-02`][r002-rec]; [`R3-03`][r303-show].
+
+## Acceptance criteria
+
+- Given the store page of each store, the website's first page, the README,
+  and each page of the project that offers a download, when each is read, then it holds the statement.
+- Given a build with a screen of its own and no network, when the player opens its page about Rustalgia,
+  then the statement is shown.
+- Given a build with no screen of its own, when its package is opened, then the statement is in it as text.
+- Given a new console or a new maker, when it is added, then the statement is still true without a change,
+  or changes with it.
+- Given a store page without the statement, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0073`][req73]: both keep Rustalgia from being taken for a maker's product.
+
+## Notes
+
+- The README does not hold the statement on 2026-12-25.
+- The languages of the statement follow those of the page it is on, which are for RQ2-06.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-design]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#design-rights-stores-and-project-names
+[r002-o14]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#14-name-the-project-without-a-makers-mark-and-describe-systems-in-plain-words
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r303-show]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#what-reviewed-emulator-apps-show
+[req73]: REQ-0073-keep-makers-marks-out-of-the-name-and-icon.mdx
