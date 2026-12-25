@@ -56,6 +56,13 @@ const items = Astro.props.headings.filter((heading) => heading.depth === 2 || he
   a:focus-visible {
     outline-offset: -3px;
   }
+
+  /* With the reader's own colours every line would look the same, so only the current entry keeps its line. */
+  @media (forced-colors: active) {
+    a:not([aria-current]) {
+      border-left-color: Canvas;
+    }
+  }
 </style>
 
 <script>

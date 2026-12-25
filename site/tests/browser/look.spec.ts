@@ -98,6 +98,27 @@ test('in the colours of the reader the top bar marks the current section', async
   expect(tops.filter(([other]) => other === top).length).toBeGreaterThan(1);
 });
 
+test('in the colours of the reader the outline and the sidebar mark the current entry', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('adr/0009-put-every-core-behind-one-trait-contract-with-host-services/');
+  await page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  });
+  for (const panel of ['outline', 'sidebar']) {
+    const edges = (selector: string) =>
+      page.locator(`.${panel} ${selector}`).evaluateAll((links) =>
+        links.map((link) => {
+          const { borderLeftWidth, borderLeftColor } = getComputedStyle(link);
+          // An edge in the colour of the page is not seen.
+          const page = getComputedStyle(document.documentElement).backgroundColor;
+          return borderLeftWidth !== '0px' && borderLeftColor !== page;
+        }),
+      );
+    await expect.poll(() => edges('a[aria-current]'), panel).toEqual([true]);
+    expect(new Set(await edges('a:not([aria-current])')), panel).toEqual(new Set([false]));
+  }
+});
+
 test('in the colours of the reader the carets of the breadcrumbs show', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('research/emulators/sega/r1-52-flycast/');
