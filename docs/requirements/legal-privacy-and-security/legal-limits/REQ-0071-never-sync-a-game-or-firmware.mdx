@@ -1,0 +1,54 @@
+---
+id: REQ-0071
+title: Never sync a game or firmware between devices
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-15]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Never sync a game or firmware between devices
+
+## Statement
+
+Rustalgia must never copy a game or a firmware file from one device to another.
+
+## Rationale
+
+- Two emulators sync games through a cloud service, and one of them firmware too.
+  The research records both as a legal risk, because each sync makes and sends copies
+  ([`R1-65`][r165-sync]; [`R1-66`][r166-sync]).
+- A sync of saves does what a player needs, so that a game goes on from another device, with less risk
+  (inference, in [`R1-66`][r166-sync]).
+- Source: [`R1-65`][r165-sync]; [`R1-66`][r166-sync]; [`R1-92`][r192-imp].
+
+## Acceptance criteria
+
+- Given the kinds of file that a sync can send, when they are listed, then none is a game or firmware.
+- Given a sync between two devices, and a game on only one, when the sync ends,
+  then the game is not on the other device.
+- Given a save for a game that the second device lacks, when the sync ends,
+  then the save is kept and the game is shown as missing.
+- Given a build whose sync can send a game, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0063`][req63]: Rustalgia hands no game to anyone, on any device.
+
+## Notes
+
+- A player may copy files by other means, and may open a game from storage that several devices reach.
+- Sync itself is for RQ2-05, and what it may send is for RQ1-04.
+- ADR 0014 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[r166-sync]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#saves-states-and-sync
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[req63]: REQ-0063-ship-no-game.mdx

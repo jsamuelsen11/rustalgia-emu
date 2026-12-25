@@ -1,0 +1,62 @@
+---
+id: REQ-0069
+title: Never alter a player's file to pass a console's check
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-16]
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Never alter a player's file to pass a console's check
+
+## Statement
+
+Rustalgia must never, on its own initiative, alter a game or a firmware file to get past a check that a console makes,
+such as a check of its region.
+
+## Rationale
+
+- Some consoles refuse a game from another region, or one that does not look genuine (from memory).
+  One emulator patches the check as a game runs, which the research reads as a deliberate way around a lock
+  (inference, in [`R1-23`][r123-legal]).
+- Games of every region must still start ([`REQ-0001`][req1]).
+  Rustalgia's own start-up software can leave a check out, which alters nobody's file.
+- The owner decided on 2026-12-25 that this is allowed, and that a patch the player adds is the player's choice.
+- Source: [`R1-23`][r123-legal]; [`R1-23`][r123-rec]; [`R1-92`][r192-imp]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a game or a firmware file from the player, and no patch or cheat added, when Rustalgia loads it,
+  then nothing in it has been changed to pass a check.
+- Given the settings and the code of each console, when they are reviewed,
+  then none changes a game or a firmware file to pass a check.
+- Given test programs for two regions and no firmware file, when each is opened, then each starts.
+- Given a patch that the player adds, when the game starts, then the patch is applied.
+- Given the player's own firmware file, and a test program that it refuses, when the program is opened,
+  then it is refused, and Rustalgia does not alter the file.
+
+## Dependencies
+
+- Needs [`REQ-0001`][req1]: a game starts with no region chosen.
+
+## Notes
+
+- **Legal risk:** no court was found to have decided whether software
+  that never runs such a check gets around a protection ([`R0-02`][r002-q]).
+- Unpacking a compressed file, or undoing a Dreamcast program's scrambling, is not a change to pass a check.
+- Reading what a disc holds, so that a game's own check of it passes, alters nothing and is allowed.
+- How a patch is added is for RQ2-16, and cheats are for RQ2-05.
+- ADR 0015 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-q]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#questions-no-court-was-found-to-have-decided
+[r123-legal]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#legal-exposure
+[r123-rec]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#recommendation
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx

@@ -1,0 +1,47 @@
+---
+id: REQ-0063
+title: Ship no game
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Ship no game
+
+## Statement
+
+Rustalgia must ship no game, in a build or on its website, whether the game is sold or free.
+
+## Rationale
+
+- Google's agreement bars material shipped without its owner's permission, and a bundled game would breach it
+  (inference, in [`R3-06`][r306-pol]).
+- A free game invites doubt as well.
+  Apple removed the emulator PPSSPP from its store over free games it offered,
+  though its author says they could be shared ([`R3-03`][r303-rev]).
+- The owner decided on 2026-12-25 that free games are left out too.
+- Source: [`R3-06`][r306-pol]; [`R3-03`][r303-rev]; [`R3-12`][r312-imp]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a build for any host, when its files are listed, then none is a game or a part of one.
+- Given a web build and the project's website, when the files they serve are listed, then none is a game.
+- Given a first start with no file from the player, when Rustalgia opens, then its library is empty.
+- Given a build that holds a homebrew game, when it is checked, then the check fails.
+
+## Notes
+
+- Test programs that the project uses while it builds Rustalgia do not reach a player; they are for RQ2-15.
+- The research rules out games only for a web build ([`R3-12`][r312-imp]).
+  For every other build, leaving out free games is the owner's decision.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r306-pol]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[r303-rev]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#what-reviewed-emulator-apps-show
+[r312-imp]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#implications-for-rustalgia

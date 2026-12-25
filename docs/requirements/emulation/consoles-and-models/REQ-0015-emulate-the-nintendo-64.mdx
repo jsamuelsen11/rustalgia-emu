@@ -6,14 +6,15 @@ subcategory: consoles-and-models
 level: high
 priority: must
 status: approved
-date: 2026-12-22
+date: 2026-12-25
 ---
 
 # Emulate the Nintendo 64
 
 ## Statement
 
-Rustalgia must emulate the Nintendo 64, as one model, and play a game made for it in any region.
+Rustalgia must emulate the Nintendo 64, as one model, and play a game made for it in any region,
+except a game that uses the lock-out chip CIC-NUS-6105 and cannot play without its answers.
 
 ## Rationale
 
@@ -22,11 +23,12 @@ Rustalgia must emulate the Nintendo 64, as one model, and play a game made for i
 - Some games need the console's memory add-on, the Expansion Pak ([`R1-16`][r116-apps]).
   A player should not have to know which, so the memory is there when a game looks for it.
 - Source: [`R1-16`][r116-rec]; [`R1-16`][r116-hard]; [`R1-16`][r116-apps]; [`R1-16`][r116-sum]; [`R1-16`][r116-reg];
-  [`R6-01`][r601-value]; the owner's decision of 2026-12-22.
+  [`R6-01`][r601-value]; the owner's decisions of 2026-12-22 and 2026-12-25.
 
 ## Acceptance criteria
 
-- Given a Nintendo 64 game file, when the player opens it, then it plays, as [`REQ-0001`][req1] defines.
+- Given a Nintendo 64 game file that the statement does not except, when the player opens it, then it plays,
+  as [`REQ-0001`][req1] defines.
 - Given a test program that reports which model it runs on, when it runs with any game's settings,
   then it reports the same one model of the Nintendo 64.
 - Given a test program that needs the larger memory of the Expansion Pak, and settings left at their defaults,
@@ -41,6 +43,7 @@ Rustalgia must emulate the Nintendo 64, as one model, and play a game made for i
 ## Dependencies
 
 - Needs [`REQ-0001`][req1]: what it means to play a game.
+- Needs [`REQ-0059`][req59]: a lock-out chip's values are a key, which Rustalgia never holds.
 
 ## Notes
 
@@ -51,7 +54,8 @@ Rustalgia must emulate the Nintendo 64, as one model, and play a game made for i
   Games with one kind of that chip, CIC-NUS-6105, expect answers that the note treats
   as a secret key ([`R1-16`][r116-reg]).
   It recommends leaving those games unsupported unless the owner rules otherwise ([`R1-16`][r116-rec]).
-  Whether they play is for RQ1-03 and RQ2-16; this requirement does not settle it.
+  The owner decided on 2026-12-25 that the answers are a key.
+  The note names the chip and not the games that use it; what the player is told is for RQ2-16.
 - A Game Boy game read through the Transfer Pak is covered by [`REQ-0002`][req2].
 - The 64DD disk drive is not part of this requirement (W-01).
 - The Expansion Pak as an accessory a player can remove is for RQ2-20.
@@ -59,6 +63,8 @@ Rustalgia must emulate the Nintendo 64, as one model, and play a game made for i
 
 ## Change log
 
+- 2026-12-25: games that need the answers of the chip CIC-NUS-6105 are excepted,
+  after the owner decided the answers are a key.
 - 2026-12-22: first version.
 
 [r116-apps]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#frontends-libretro-cores-and-apps
@@ -69,3 +75,4 @@ Rustalgia must emulate the Nintendo 64, as one model, and play a game made for i
 [r601-value]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#value-the-owners-tiers-and-what-users-run
 [req1]: REQ-0001-play-a-game-with-no-set-up.mdx
 [req2]: REQ-0002-join-a-console-to-another.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx

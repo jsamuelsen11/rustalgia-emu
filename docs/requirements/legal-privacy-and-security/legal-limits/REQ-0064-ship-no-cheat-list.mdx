@@ -1,0 +1,49 @@
+---
+id: REQ-0064
+title: Ship no cheat list
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-17]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Ship no cheat list
+
+## Statement
+
+Rustalgia must ship no list of cheat codes for games.
+
+## Rationale
+
+- A cheat list is a collection made by others (inference, in [`R2-14`][r214-legal]).
+  None of the lists the research studied states both where it came from
+  and a right to pass it on ([`R2-14`][r214-legal]).
+- A code that the player types in is not shipped by the project, so this does not touch it.
+- Source: [`R2-14`][r214-legal]; [`R1-92`][r192-imp].
+
+## Acceptance criteria
+
+- Given a build, when its files are listed, then none holds cheat codes for a game.
+- Given a new install and a game with no codes entered, when the player opens the list of cheats,
+  then the list is empty.
+- Given a build that holds one cheat code for a game that is sold, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0057`][req57]: no list with a clear right to ship was found.
+
+## Notes
+
+- Entering a cheat is for RQ2-05, and so is reading a list that the player supplies.
+- ADR 0014 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req57]: REQ-0057-ship-only-material-the-project-may-give-away.mdx

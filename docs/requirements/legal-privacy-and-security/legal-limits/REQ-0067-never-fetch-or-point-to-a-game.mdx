@@ -1,0 +1,57 @@
+---
+id: REQ-0067
+title: Never fetch or point to a game or firmware
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Never fetch or point to a game or firmware
+
+## Statement
+
+Rustalgia must never fetch a game or a firmware file, or point to a place that offers one.
+Opening a file from storage that the player chose is not fetching.
+
+## Rationale
+
+- A link to a source of games or firmware meets the examples Google's store gives of helping others to infringe
+  (inference, in [`R3-06`][r306-pol]).
+- Offering games inside an app brings a store's duties over that content
+  (inference, in [`R3-03`][r303-meet]), and led to one emulator's removal ([`R3-03`][r303-rev]).
+- A maker's published firmware is tied by its licence to the maker's console ([`R2-12`][r212-law]).
+- Source: [`R3-06`][r306-pol]; [`R3-03`][r303-meet]; [`R3-03`][r303-rev]; [`R2-12`][r212-law]; [`R2-12`][r212-rec].
+
+## Acceptance criteria
+
+- Given the list of addresses Rustalgia can contact, when it is read, then none offers games or firmware.
+- Given a game that needs a file the player lacks, when it is opened,
+  then the message names the file and gives no place to get it.
+- Given the app, the manual, the website, and the store pages, when their links are listed,
+  then none leads to a place that offers games or firmware.
+- Given two players who play together online, when one lacks the game, then Rustalgia does not send it.
+- Given a page with a link to a site that offers games, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0063`][req63]: a game that Rustalgia fetches for the player is as good as shipped.
+
+## Notes
+
+- This covers homebrew too, by the owner's decision behind REQ-0063.
+- ADRs 0015 and 0019 hold the part about firmware and about a maker's shop.
+  ADR 0015 also bars unpacking firmware; RQ2-16 writes that part.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r212-law]: ../../../research/topics/techniques/R2-12-firmware.mdx#law-and-policy-for-each-route
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[r303-meet]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
+[r303-rev]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#what-reviewed-emulator-apps-show
+[r306-pol]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[req63]: REQ-0063-ship-no-game.mdx

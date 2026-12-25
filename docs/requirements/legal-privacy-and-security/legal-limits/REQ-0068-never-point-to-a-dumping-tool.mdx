@@ -1,0 +1,58 @@
+---
+id: REQ-0068
+title: Never point to a dumping or decryption tool
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-08]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Never point to a dumping or decryption tool
+
+## Statement
+
+Rustalgia must never link to, name, or explain a tool that copies or decrypts a game or firmware in anything meant
+for players, and must never link to or explain one in any other document.
+Meant for players are the app, the manual, the store pages, release notes, support replies,
+and the website's pages for players.
+
+## Rationale
+
+- Links to such tools, and guides to them, were pleaded against the emulator yuzu,
+  and United Kingdom law names the publishing of such information ([`R0-02`][r002-o7]).
+- Naming a tool is enough for a player to find it, so for players a name is treated as a link.
+- A research note sometimes has to name a tool to report what a court paper says.
+  The owner decided on 2026-12-25 that a note may do so, with no link and no explanation.
+- Source: [`R0-02`][r002-o7]; [`R0-02`][r002-rec]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given every text in the app, when it is reviewed, then none links to, names, or explains such a tool.
+- Given an encrypted game, when the player opens it,
+  then the message says that the file is encrypted and does not name a tool or give a step to take.
+- Given the manual, the store pages, release notes, support replies, and the website's pages for players,
+  when they are reviewed, then none links to, names, or explains such a tool.
+- Given the project's other documents, when they are reviewed, then none links to such a tool or to a guide to one,
+  and none explains how to use one.
+- Given a change that adds a link to such a tool, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0058`][req58]: help with decrypting would put the project beside the tools it leaves out.
+
+## Notes
+
+- ADR 0014 holds the stricter reading, that naming a tool counts as linking to it, and does not except research notes.
+- Some research notes, R0-02 and R1-17 among them, still link to such guides.
+  A pull request that corrects the notes removes those links, and the fourth check fails until it does.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-o7]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#7-publish-or-decline-to-publish-dumping-guides-and-links
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[req58]: REQ-0058-contain-no-decryption-code.mdx

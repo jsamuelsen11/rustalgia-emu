@@ -1,0 +1,46 @@
+---
+id: REQ-0070
+title: Connect to no maker's online service
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-14]
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Connect to no maker's online service
+
+## Statement
+
+Rustalgia must never connect to an online service that a maker runs for its consoles or their games.
+
+## Rationale
+
+- Nintendo is reported to ban Switch consoles that behave oddly on its service,
+  and an emulator that connects would expose its players to that
+  (secondary, and an inference, in [`R1-04`][r104-online]).
+- A shop or an update server hands out the maker's games and firmware, which Rustalgia must not fetch.
+- Source: [`R1-04`][r104-online]; [`R1-04`][r104-opt]; [`R1-92`][r192-imp].
+
+## Acceptance criteria
+
+- Given the list of addresses Rustalgia can contact, when it is read, then none belongs to such a service.
+- Given a test program that asks its console to go online, when it runs, then no request goes to a maker's service.
+- Given a firmware file from the player that looks for updates, when it runs, then no request goes to a maker's service.
+- Given a build that can reach such a service, when it is checked, then the check fails.
+
+## Notes
+
+- A store that carries Rustalgia is not such a service, even when a console maker owns it.
+- Play between players of Rustalgia is for RQ2-05, and what it may send is for RQ1-04.
+- ADR 0014 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r104-online]: ../../../research/topics/systems/overview/R1-04-primer-modern.mdx#online-services
+[r104-opt]: ../../../research/topics/systems/overview/R1-04-primer-modern.mdx#online-services-1
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia

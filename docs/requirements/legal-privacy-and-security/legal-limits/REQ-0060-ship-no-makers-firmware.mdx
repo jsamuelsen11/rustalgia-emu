@@ -1,0 +1,63 @@
+---
+id: REQ-0060
+title: Ship no maker's firmware
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-09]
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Ship no maker's firmware
+
+## Statement
+
+Rustalgia must ship no maker's firmware or any part of it, no firmware of unstated origin,
+and no other project's replacement for a maker's firmware.
+
+## Rationale
+
+- Firmware is the maker's copyright, and the notices found
+  that concern it target copies of it, among other things ([`R2-12`][r212-law]).
+- A replacement written by another project may itself come from the maker's code
+  (the project's judgement), and the project may not read one to find out ([`R2-12`][r212-rec]).
+- Some makers of home computers let others share their firmware.
+  One such permission covers only part of the code ([`R1-09`][r109-fw]) and bars charging for it (secondary),
+  so it does not fit a program under the GPL (inference, in [`R1-27`][r127-legal]).
+  The owner decided on 2026-12-25 to make no exception.
+- Source: [`R2-12`][r212-law]; [`R2-12`][r212-rec]; [`R1-27`][r127-legal]; [`R1-09`][r109-fw];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a build, when its files and the data inside its programs are listed with their origins,
+  then none is a maker's firmware or a part of it, such as a font.
+- Given the list, when an entry is a replacement for a maker's firmware, then its origin is this project.
+- Given a feature that needs a font or other data of a console, and no file from the player, when it runs,
+  then what it uses was made by the project.
+- Given a web build and the project's website, when the files they serve are listed, then none is firmware.
+- Given a file of firmware with no stated origin, when a build is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0057`][req57]: the record of where each file comes from.
+
+## Notes
+
+- A player may supply a firmware file of their own; how is for RQ2-16.
+- **Legal risk:** a font drawn to look like a console's own may copy a protected design in some countries
+  ([`R0-04`][r004-const]).
+- ADR 0015 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r004-const]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#constants-single-values-and-short-sequences
+[r109-fw]: ../../../research/topics/systems/overview/R1-09-catalogue-home-computers.mdx#firmware-and-its-availability
+[r127-legal]: ../../../research/topics/systems/other/R1-27-home-computers-family.mdx#legal-exposure
+[r212-law]: ../../../research/topics/techniques/R2-12-firmware.mdx#law-and-policy-for-each-route
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[req57]: REQ-0057-ship-only-material-the-project-may-give-away.mdx
