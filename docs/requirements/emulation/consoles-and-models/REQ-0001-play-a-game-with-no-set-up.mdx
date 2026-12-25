@@ -6,7 +6,7 @@ subcategory: consoles-and-models
 level: high
 priority: must
 status: approved
-date: 2026-12-22
+date: 2026-12-25
 ---
 
 # Play a game of every emulated console with no set-up
@@ -28,9 +28,9 @@ To play a game is to start it, show its picture, play its sound, take its contro
 
 ## Acceptance criteria
 
-- Given a game file of an emulated console and settings left at their defaults, when the player opens the file,
-  then the game starts, and the player is not asked for a console, a model, or a region.
-- Given a game file of any emulated console, and no BIOS or firmware file from the player,
+- Given a game file that its console's own requirement does not except, and settings left at their defaults,
+  when the player opens the file, then the game starts, and the player is not asked for a console, a model, or a region.
+- Given such a file of any emulated console, and no BIOS or firmware file from the player,
   when the player opens the file, then the game starts.
 - Given a test program that draws a known picture and plays a known sound, when it runs,
   then Rustalgia produces that picture and that sound.
@@ -56,6 +56,8 @@ To play a game is to start it, show its picture, play its sound, take its contro
 
 ## Change log
 
+- 2026-12-25: games that a console's own requirement excepts are left out of the first two checks,
+  such as an encrypted copy, or a Nintendo 64 game that needs a lock-out chip's answers.
 - 2026-12-22: first version.
 
 [r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation

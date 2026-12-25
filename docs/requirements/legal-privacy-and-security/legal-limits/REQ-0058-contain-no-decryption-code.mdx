@@ -1,0 +1,67 @@
+---
+id: REQ-0058
+title: Contain no code that decrypts a game or firmware
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-05]
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Contain no code that decrypts a game or firmware
+
+## Statement
+
+Rustalgia must contain no code that turns a maker's encrypted game or firmware into its plain form.
+Encrypted means locked with a maker's key or cipher; a fixed shuffling of bytes that needs neither is not encryption.
+
+## Rationale
+
+- Every complaint, judgment, and notice the research found against a console emulator under the law on getting around
+  protections targets decryption ([`R0-02`][r002-which]; [`R0-02`][r002-rec]).
+  An emulator that decrypts nothing is furthest from them (inference, from [`R0-02`][r002-rec]).
+- The Dreamcast starts with no file from the player only if Rustalgia can undo the shuffling, called scrambling,
+  that some of its programs carry (inference, in [`R1-23`][r123-legal]).
+  The owner decided on 2026-12-25 that undoing it is allowed.
+- Source: [`R0-02`][r002-which]; [`R0-02`][r002-rec]; [`R6-03`][r603-c7]; [`R1-23`][r123-legal];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given the code of a build and of everything it depends on, when it is searched for ciphers,
+  then each one found is listed with its use, and none is used on a game or on firmware.
+- Given a cipher that protects Rustalgia's own network requests, when the list is read,
+  then it is listed with that use and the check passes.
+- Given a Dreamcast test program that is scrambled, and no BIOS file, when the player opens it, then it starts.
+- Given a change that adds code able to decrypt a maker's game, when the change is checked, then the check fails.
+
+## Notes
+
+- **Legal risk:** United States law counts descrambling, beside decrypting,
+  as a way around a protection ([`R0-02`][r002-statute]).
+  The research records no notice or ruling about the Dreamcast.
+- [`R1-23`][r123-legal] says that games on the Dreamcast's own discs are scrambled, from one tertiary source.
+  A homebrew developer's page, `mc.pp.se/dc/ip.bin.html`, says that only programs on ordinary CDs are
+  (a lead, read on 2026-12-25).
+  Nobody has tested it for the project, and this requirement holds either way.
+- Compression, and a hash that identifies a game, are not decryption.
+- Whether a GameCube disc counts as encrypted is disputed between the maker
+  and an emulator's authors ([`R1-17`][r117-legal]).
+  Rustalgia reads only an image that is already plain, and the maker's view stays a recorded risk.
+- A feature that needs decryption is left out, such as films on DVD on the PS2 ([`R1-19`][r119-keyed]).
+- What happens when a player opens an encrypted game is for RQ2-16.
+- ADRs 0014, 0015 and 0019 also hold this rule, and ADR 0016 checks it on every pull request.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r002-which]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#which-systems-the-claims-concern
+[r002-statute]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#the-statute
+[r117-legal]: ../../../research/topics/systems/nintendo/R1-17-gamecube-wii-wii-u-family.mdx#legal-exposure
+[r119-keyed]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#keyed-features-magicgate-dvd-video-kelf-and-arcade-security
+[r123-legal]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#legal-exposure
+[r603-c7]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-7-protected-content

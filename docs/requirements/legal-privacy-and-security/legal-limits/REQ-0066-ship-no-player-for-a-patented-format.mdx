@@ -1,0 +1,62 @@
+---
+id: REQ-0066
+title: Ship no player for a patented media format
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Ship no player for a patented media format
+
+## Statement
+
+Rustalgia must ship no code that plays a sound or video format known to be under patent.
+A format is known to be so while licences for patents on it are on offer,
+unless a public record shows that the patents on what Rustalgia plays have ended.
+
+## Rationale
+
+- Some consoles play compressed sound and video for their games,
+  so Rustalgia must play it in their place ([`R2-11`][r211-av]).
+- A patent covers the method, so code of the project's own does not avoid it.
+  In the United States direct infringement needs neither knowledge nor a sale;
+  whether publishing free source code infringes is not settled ([`R0-02`][r002-know]).
+- Licences are still sold for AAC sound and H.264 video.
+  The last United States patent on MPEG-2 ended in 2018 ([`R0-02`][r002-media]).
+- The owner decided on 2026-12-25 that Rustalgia uses the player a device already has for such a format.
+- Source: [`R0-02`][r002-media]; [`R0-02`][r002-know]; [`R0-02`][r002-rec]; [`R2-11`][r211-av];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a build, when the formats it can play with its own code are listed, then each is recorded as never patented,
+  as ended with the public record that shows it, or as having no known patent.
+- Given a format on that list whose patents have ended, when the public record is read, then it names the patents,
+  or their holder's statement that they have ended.
+- Given a build that depends on another project's player for a patented format, when it is checked,
+  then the check fails.
+- Given a build that holds its own player for a format on the list of patented ones, when it is checked,
+  then the check fails.
+
+## Notes
+
+- **Legal risk:** a format with no known patent, such
+  as ATRAC, may still have one; the research searched the web only ([`R0-02`][r002-media]).
+- An older kind of AAC may be free already: one emulator's authors take that view ([`R1-13`][r113-legal]).
+  The project has not checked it.
+- Which games need such a format is in no research note.
+  That most phones and computers can play AAC and H.264 is from memory.
+- A patent in force is read for its subject only, never its claims; ADR 0006 holds that rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-know]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#liability-and-knowledge
+[r002-media]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#games-hardware-and-media
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r113-legal]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#legal-exposure
+[r211-av]: ../../../research/topics/techniques/R2-11-media-formats.mdx#audio-video-and-executable-formats-in-the-software

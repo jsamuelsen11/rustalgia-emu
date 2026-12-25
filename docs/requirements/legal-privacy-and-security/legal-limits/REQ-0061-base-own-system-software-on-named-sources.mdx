@@ -1,0 +1,58 @@
+---
+id: REQ-0061
+title: Base Rustalgia's own system software on named sources
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-11]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Base Rustalgia's own system software on named sources
+
+## Statement
+
+Rustalgia must name, for each behaviour of its own system software,
+the permitted source or the hardware test it was written from, and a test that checks it.
+A hardware test is a program whose result was recorded on a real console.
+
+## Rationale
+
+- Rustalgia needs system software of its own, so that a player supplies no file.
+  If a maker or another project claims it was copied, the project must be able to show
+  where each part came from ([`R2-12`][r212-imp]).
+- Every replacement that exists belongs to another project, whose code the project may not read.
+  So hardware tests are the project's only clean record of what firmware does ([`R2-12`][r212-rec]);
+  makers' published documents and open references may be used beside them ([`R2-12`][r212-imp]).
+- Source: [`R2-12`][r212-imp]; [`R2-12`][r212-rec]; [`R6-03`][r603-c8].
+
+## Acceptance criteria
+
+- Given each behaviour of Rustalgia's own system software, when its record is read,
+  then the record names a permitted source or a hardware test.
+- Given a behaviour known only from a study of a maker's firmware, or from a source that states no origin,
+  when its record is read, then the record names a hardware test that confirms it.
+- Given each service, when the tests run with no firmware present, then at least one test checks that service.
+- Given a behaviour with no source and no test in its record, when the change that adds it is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0060`][req60]: it shows that what Rustalgia ships in place of firmware is its own.
+
+## Notes
+
+- The seed also said "before the replacement process is an ADR".
+  That is an order of work, and ADR 0015 now holds the process, so this file states the need behind it.
+- Which sources are permitted, and who may write such code, is for RQ2-18.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[r603-c8]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-8-firmware
+[req60]: REQ-0060-ship-no-makers-firmware.mdx

@@ -1,0 +1,50 @@
+---
+id: REQ-0072
+title: Play a patented media format through the device's own player
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Play a patented media format through the device's own player
+
+## Statement
+
+Rustalgia must play a patented sound or video format through the player that the device already has,
+and where the device has none, go on without that sound or video and tell the player what is missing.
+
+## Rationale
+
+- Rustalgia ships no player of its own for such a format, and some games of the 3DS and the PSP need one
+  (inference, from [`R1-13`][r113-legal] and [`R1-20`][r120-ppsspp]).
+- Without this, those games would lose sound or video on every device, or stop.
+- A player who hears nothing should know that the device is the reason, and not a fault in the game.
+- Source: [`R1-13`][r113-legal]; [`R1-20`][r120-ppsspp]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a device that can play a patented format, when a test program plays a file in it, then it is heard or seen.
+- Given a device that cannot, when the same program runs, then the program goes on to its end.
+- Given that device, when the program reaches the file, then Rustalgia says which format the device cannot play.
+- Given a damaged file in a patented format, when a test program plays it, then the program goes on.
+
+## Dependencies
+
+- Serves [`REQ-0066`][req66]: it keeps such games playable though Rustalgia ships no player of its own.
+
+## Notes
+
+- That most phones and computers can play AAC and H.264 is from memory.
+- Sound or video that comes from a device's own player may differ in small ways from one device to another.
+  RQ2-01, which holds that the same input gives the same result, has to allow for it.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r113-legal]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#legal-exposure
+[r120-ppsspp]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#ppsspp
+[req66]: REQ-0066-ship-no-player-for-a-patented-format.mdx

@@ -1,0 +1,56 @@
+---
+id: REQ-0062
+title: Hold and draw no maker's logo
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-10]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Hold and draw no maker's logo
+
+## Statement
+
+Rustalgia's own code must hold no copy of a maker's logo or licence message, and draw none,
+when it starts or runs a game.
+
+## Rationale
+
+- Many consoles show their maker's logo as they start (from memory).
+  Start-up code that holds the logo makes its project the one that copies it ([`R0-02`][r002-rec]).
+  No court was found to have decided the question for an emulator ([`R0-02`][r002-q]).
+- A start that compares no logo and draws none needs no copy (inference, in [`R2-12`][r212-law]).
+- A logo may still appear because the player's own game or firmware file draws it.
+  The owner decided on 2026-12-25 that this is allowed.
+- Source: [`R0-02`][r002-logos]; [`R0-02`][r002-rec]; [`R0-02`][r002-q]; [`R2-12`][r212-law];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given the code and data of a build, when they are reviewed, then they hold no maker's logo or licence message.
+- Given each console, a test program that carries no logo, and no firmware file from the player,
+  when the program starts, then no maker's logo or licence message is shown.
+- Given a test program that draws a picture of its own as it starts, when it runs, then the picture is shown unchanged.
+- Given a build that holds a maker's logo in any form, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0060`][req60]: a logo is a part of a maker's firmware on many consoles.
+
+## Notes
+
+- The seed asked for a check of all that is shown at a start, which a player's own firmware file would fail.
+- ADR 0015 also holds this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-logos]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#boot-logos
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r002-q]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#questions-no-court-was-found-to-have-decided
+[r212-law]: ../../../research/topics/techniques/R2-12-firmware.mdx#law-and-policy-for-each-route
+[req60]: REQ-0060-ship-no-makers-firmware.mdx

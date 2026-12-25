@@ -1,0 +1,48 @@
+---
+id: REQ-0057
+title: Ship only material the project may give away
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: high
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Ship only material the project may give away
+
+## Statement
+
+Rustalgia must ship only material that the project has the right to give away.
+Material is anything a player receives: code, pictures, sound, fonts, text, and data.
+
+## Rationale
+
+- One emulator, Mesen, holds what look by name to be start-up images, cheat lists, and a game list.
+  No text read says where the lists come from, and the research records them as legal risks ([`R1-61`][r161-legal]).
+- A store asks the same: Apple's agreement requires a right to all the content in an app ([`R3-03`][r303-pay]).
+- The limits on firmware, games, cheat lists, and artwork each name one kind of file.
+  This one covers what no list foresees.
+- Source: [`R1-61`][r161-legal]; [`R3-03`][r303-pay]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a build offered to the public, when its files are listed,
+  then each file has a recorded origin and the licence or right under which it is given away.
+- Given a file made by the project, when its record is read, then the record says so.
+- Given data taken from elsewhere, such as a list of games, when its record is read,
+  then the record names the licence and the build meets the terms of that licence.
+- Given a file with no recorded origin or no recorded right, when a build is checked, then the check fails.
+
+## Notes
+
+- How a release shows this is for RQ2-10, and the licences of dependencies are for RQ2-09.
+- Whether Rustalgia ships data about particular games is for RQ2-12.
+- What a build may never hold, whatever its licence, is in the other requirements of this folder.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r161-legal]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#legal-findings
+[r303-pay]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#payment-and-the-agreements-code-rules

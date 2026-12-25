@@ -1,0 +1,60 @@
+---
+id: REQ-0059
+title: Contain no key
+category: legal-privacy-and-security
+subcategory: legal-limits
+seeds: [P-06]
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Contain no key
+
+## Statement
+
+Rustalgia must contain no key, and must ask the player for none.
+A key is any value a maker uses to encrypt or to prove genuine a game, firmware, or a console, published or not,
+measured or not, and anything worked out from one.
+
+## Rationale
+
+- A key built into an emulator was cited in a maker's letter,
+  and key files have drawn notices of their own ([`R0-02`][r002-keys]).
+- The lock-out chip in a Nintendo 64 cartridge is there to prove it genuine ([`R1-16`][r116-legal]),
+  and the research treats the chip's values as keys ([`R1-16`][r116-reg]).
+  The owner decided on 2026-12-25 that they are, even when measured on a console.
+- Source: [`R0-02`][r002-keys]; [`R1-16`][r116-legal]; [`R1-16`][r116-reg]; [`R6-03`][r603-c7];
+  the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given the code, the tests, the documents, and a build, when they are scanned for keys, then none is found.
+- Given the list of constants each console's code holds, when it is reviewed, then none is a value that encrypts,
+  or that proves a game, a cartridge, or a console genuine.
+- Given the settings and the folders of Rustalgia, when they are read, then none asks the player for a key.
+- Given a change that adds a lock-out chip's values, when it is reviewed, then it is refused.
+
+## Dependencies
+
+- Serves [`REQ-0058`][req58]: with no key, Rustalgia can decrypt nothing.
+
+## Notes
+
+- A scan finds the form of a known key, and not every value that acts as one, so the review is needed too.
+- **Legal risk:** no court has decided whether a lock-out chip on a game
+  that is not encrypted is a protection the law covers ([`R0-02`][r002-open]).
+- A game that can be made to play without holding such a value is not barred.
+- ADRs 0014 and 0015 also hold this rule.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-keys]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#keys
+[r002-open]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#open-questions
+[r116-legal]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#legal-exposure
+[r116-reg]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#register-re-check-and-tier-calls
+[r603-c7]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-7-protected-content
+[req58]: REQ-0058-contain-no-decryption-code.mdx

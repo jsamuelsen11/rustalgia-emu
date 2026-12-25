@@ -1,0 +1,57 @@
+---
+id: REQ-0065
+title: Use no game artwork but the player's own
+category: legal-privacy-and-security
+subcategory: legal-limits
+level: low
+priority: must
+status: draft
+date: 2026-12-25
+---
+
+# Use no game artwork but the player's own
+
+## Statement
+
+Rustalgia must neither ship, download, nor point to artwork of a game.
+Artwork is a cover, a screenshot, a character, or a logo from a game that is sold.
+
+## Rationale
+
+- Box art, screenshots, and characters are questions of copyright ([`R0-02`][r002-img]).
+  Google's store gives cover art as an example of a copyright violation ([`R3-06`][r306-pol]),
+  and Apple's agreement requires a right to all the content in an app ([`R3-03`][r303-pay]).
+- The only ruling found that favours an emulator's use of screenshots is limited to advertising
+  that compares products ([`R0-02`][r002-img]).
+- The owner decided on 2026-12-25 that Rustalgia does not download covers, even when the player asks.
+- Source: [`R3-06`][r306-pol]; [`R3-03`][r303-pay]; [`R0-02`][r002-img]; the owner's decision of 2026-12-25.
+
+## Acceptance criteria
+
+- Given a build, when its files are listed, then none is artwork of a game.
+- Given a library of games and a network, when the player browses it, then Rustalgia requests no artwork.
+- Given the project's website and store pages, when they are reviewed, then every picture shows Rustalgia itself,
+  a test program, or homebrew whose licence allows it.
+- Given the links in the app, the website, and the store pages, when they are listed,
+  then none leads to a collection of artwork.
+- Given a picture that the player adds to a game, when the library is shown, then that picture is shown.
+- Given a store page that shows a game that is sold, when it is reviewed, then the review fails.
+
+## Dependencies
+
+- Serves [`REQ-0057`][req57]: the project has no right to give artwork away.
+
+## Notes
+
+- One emulator in Apple's store does offer an artwork database ([`R1-65`][r165-store]); the owner chose not to.
+- What the library shows in place of a cover is for RQ2-04.
+
+## Change log
+
+- 2026-12-25: first version.
+
+[r002-img]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#imagery-and-makers-guidelines
+[r165-store]: ../../../research/emulators/multi-system/R1-65-delta.mdx#store-rules-as-a-design-constraint
+[r303-pay]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#payment-and-the-agreements-code-rules
+[r306-pol]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[req57]: REQ-0057-ship-only-material-the-project-may-give-away.mdx
