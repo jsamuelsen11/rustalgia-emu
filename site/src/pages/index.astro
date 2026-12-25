@@ -123,7 +123,6 @@ checkConsoles(records);
 
   .landing .tile:hover {
     box-shadow: var(--frame-action-tall);
-    transform: translateY(-4px);
   }
 
   .landing .tile a {
@@ -140,6 +139,17 @@ checkConsoles(records);
     content: '';
     position: absolute;
     inset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landing .tile:hover {
+      transform: translateY(-4px);
+    }
+
+    /* The place it left still belongs to it, or it would fall from under a pointer at its bottom edge, and shake. */
+    .landing .tile:hover a::after {
+      bottom: -4px;
+    }
   }
 
   .landing .tile a:focus-visible {

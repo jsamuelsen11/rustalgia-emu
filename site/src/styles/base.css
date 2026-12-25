@@ -29,7 +29,10 @@ h3 {
   text-wrap: balance;
 }
 
-/* Its pixels fall on the screen's at multiples of 25: 50, 37.5, and 25 pixels. */
+/*
+ * Jersey 25 is sharpest at multiples of 25 pixels, so levels one and three have 50 and 25. Level two is half-way, at
+ * 37.5. A narrow screen has smaller sizes that fit its width, and gives up some of the sharpness.
+ */
 h1 {
   font-size: 3.125rem;
 }
@@ -119,6 +122,7 @@ time {
 
 .button-main,
 .button-large {
+  position: relative;
   padding: 0.55rem 1.4rem;
   font-size: 1.125rem;
 }
@@ -145,11 +149,25 @@ time {
   text-decoration-thickness: 2px;
 }
 
-/* A pressed button goes down onto its side. */
+/* A pressed button loses its side, and goes down onto it unless the reader asks for less motion. */
 .button-large:active,
 .button-main:active {
   box-shadow: var(--frame-action);
-  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button-large:active,
+  .button-main:active {
+    transform: translateY(4px);
+  }
+
+  /* The place it left still belongs to it, or a press near its top edge would end outside it and be lost. */
+  .button-large:active::before,
+  .button-main:active::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0 0;
+  }
 }
 
 /* A pixel picture in the colour of the text beside it; `--icon` is its shape. */
@@ -234,12 +252,15 @@ time {
   }
 }
 
-/* The page: sidebar, document, outline. The document is as wide as its text, or wider where there is room. */
+/*
+ * The page: sidebar, document, outline. The document is as wide as its text, or wider where there is room. In a window
+ * under 80rem the columns beside it narrow with the window, to leave it most of the width.
+ */
 .page {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 44rem) 14.5rem;
+  grid-template-columns: clamp(13rem, 21.25vw, 17rem) minmax(0, 44rem) clamp(11rem, 18.125vw, 14.5rem);
   justify-content: space-between;
-  gap: 2.75rem;
+  gap: clamp(1.75rem, 3.4375vw, 2.75rem);
   max-width: 88rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 4rem;
@@ -572,8 +593,17 @@ details:not([open]) > summary::before {
   .input,
   .tile,
   .fold > summary,
-  .prose :is(blockquote, pre, table, input[type='checkbox']) {
+  .prose :is(blockquote, pre, table) {
     border: 1px solid;
+  }
+
+  /* The tick is a background too, so the browser draws the box itself. */
+  .prose input[type='checkbox'] {
+    appearance: auto;
+  }
+
+  .prose input[type='checkbox']:checked::before {
+    content: none;
   }
 
   .icon,

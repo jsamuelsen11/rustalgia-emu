@@ -50,6 +50,13 @@ const { trail } = Astro.props;
     rotate: -90deg;
   }
 
+  @media (forced-colors: active) {
+    li + li::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
   [aria-current] {
     color: var(--color-muted);
   }
