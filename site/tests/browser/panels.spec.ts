@@ -33,6 +33,9 @@ const boxOf = async (page: Page, selector: string) => {
   return box;
 };
 
+/** The widest the column of text gets with a panel closed: 66rem, about 140 characters. */
+const TEXT = 1056;
+
 /** The most characters on one line of a paragraph or a list item of the document. */
 const longestLine = (page: Page) =>
   page.locator('.prose > p, .prose > :is(ul, ol) > li').evaluateAll((blocks) => {
@@ -167,7 +170,7 @@ test.describe('beside the document', () => {
     await expect(page.locator('html')).toHaveAttribute('data-outline', 'open');
   });
 
-  test('the document takes the freed room, and its lines of text do not grow', async ({ page }) => {
+  test('the document takes the freed room, and its text and title grow with it up to a limit', async ({ page }) => {
     for (const width of [961, 1280, 1600]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(ADR);
@@ -176,13 +179,19 @@ test.describe('beside the document', () => {
       });
       await page.reload();
       const widths = [(await boxOf(page, '.doc')).width];
+      expect(await longestLine(page)).toBeLessThan(80);
       for (const { name } of PANELS) {
         await button(page, name).click();
         await expect(list(page, name)).toBeHidden();
         const doc = await boxOf(page, '.doc');
         expect(doc.width, `at ${String(width)}`).toBeGreaterThan((widths.at(-1) ?? 0) + 50);
         widths.push(doc.width);
-        expect(await longestLine(page)).toBeLessThan(80);
+        // The first paragraph is as wide as the heading above it: as the document, or the limit.
+        const text = Math.min(doc.width, TEXT);
+        for (const selector of ['.prose > p', '.prose > h1', '.prose > h2']) {
+          expect(Math.abs((await boxOf(page, selector)).width - text), selector).toBeLessThanOrEqual(1);
+        }
+        expect(await longestLine(page)).toBeLessThan(150);
         const beyond = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(beyond).toBeLessThanOrEqual(0);
       }
@@ -192,11 +201,28 @@ test.describe('beside the document', () => {
         const box = await boxOf(page, selector);
         expect(Math.abs(box.x + box.width / 2 - middle), `${selector} at ${String(width)}`).toBeLessThanOrEqual(1);
       }
-      expect((await boxOf(page, '.prose > h2')).width).toBeLessThanOrEqual(704);
     }
   });
 
-  test('a wide table reaches out of the column of text to both sides, and a small one starts with it', async ({
+  test('a long title fills its line when a panel is closed', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const firstLine = () =>
+      page.locator('.prose > h1').evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        const boxes = [...range.getClientRects()];
+        const top = Math.min(...boxes.map((box) => box.top));
+        return Math.max(...boxes.filter((box) => box.top < top + 5).map((box) => box.right)) - (boxes[0]?.left ?? 0);
+      });
+    await page.goto(ADR);
+    expect(await firstLine()).toBeLessThan(704);
+    for (const { name } of PANELS) {
+      await button(page, name).click();
+    }
+    expect(await firstLine()).toBeGreaterThan(0.75 * TEXT);
+  });
+
+  test('a wide table takes the freed room and stays centred on the text, and a small one starts with it', async ({
     page,
   }) => {
     await stored(page, { sidebar: 'closed', outline: 'closed' });
@@ -218,8 +244,11 @@ test.describe('beside the document', () => {
           // Its frame is drawn 2 pixels outside it.
           expect(box.x).toBeGreaterThanOrEqual(doc.x + 1.9);
           expect(box.x + box.width).toBeLessThanOrEqual(doc.x + doc.width - 1.9);
-          if (box.width > text.width) {
+          // Wider than the 44rem a document has beside both panels.
+          if (box.width > 704) {
             wide[kind] += 1;
+          }
+          if (box.width > text.width) {
             expect(Math.abs(box.x + box.width / 2 - (text.x + text.width / 2))).toBeLessThanOrEqual(1);
           } else {
             expect(Math.abs(box.x - 2 - text.x)).toBeLessThanOrEqual(1);
