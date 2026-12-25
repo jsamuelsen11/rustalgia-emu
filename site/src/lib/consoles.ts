@@ -47,7 +47,7 @@ export interface OtherSystem {
 /**
  * Systems that wait for the owner to give them a place in the build order. They are those that R6-01 leaves for later
  * ("Tier 3") without calling them "not planned", and those that W-01 of the requirements roadmap names.
- * Left out are what R6-01 would leave out for good, the PSX video recorder and the arcade boards built on a PC, and the
+ * Left out are what R6-01 would leave out, the PSX video recorder and the arcade boards built on a PC, and the
  * boards it does not name.
  */
 export const POSSIBLE_LATER: OtherSystem[] = [
