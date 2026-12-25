@@ -46,7 +46,7 @@ window.addEventListener('pageshow', (event) => {
   }
   try {
     for (const { name } of panels) {
-      choices[name] = localStorage.getItem(name) ?? 'open';
+      choices[name] = localStorage.getItem(name) === 'closed' ? 'closed' : 'open';
     }
   } catch {
     // Storage can be blocked; the choices then stay as they are.

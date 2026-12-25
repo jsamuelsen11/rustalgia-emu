@@ -262,18 +262,22 @@ time {
   --document: 44rem;
   --outline: clamp(11rem, 18.125vw, 14.5rem);
 
+  /* The space below the top bar where a side panel sticks, and the space at the end of the page. */
+  --stick: 1rem;
+  --end: 4rem;
+
   display: grid;
   grid-template-columns: var(--sidebar) minmax(0, var(--document)) var(--outline);
   justify-content: space-between;
   gap: clamp(1.75rem, 3.4375vw, 2.75rem);
   max-width: 88rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem 4rem;
+  padding: 1.5rem 1rem var(--end);
 }
 
 /*
  * A closed panel leaves a column as wide as its button, and the document takes the room. 76rem is all there is with
- * both closed on the widest page, and only 16 of the site's 500 tables are wider.
+ * both closed on the widest page, and all but 16 of the site's 500 tables fit in it with no line wrapped.
  */
 [data-sidebar='closed'] .page {
   --sidebar: 2.25rem;
@@ -288,7 +292,7 @@ time {
 .side,
 .toc {
   position: sticky;
-  top: calc(var(--stuck) + 1rem);
+  top: calc(var(--stuck) + var(--stick));
   align-self: start;
 }
 
@@ -378,9 +382,14 @@ details:not([open]) > summary::before {
     white-space: nowrap;
   }
 
-  /* The list scrolls below its button, which stays in sight. */
+  /*
+   * The list scrolls below its button. With the button's row, which is its margin, its height, and the space below
+   * it, the panel is never higher than the room left at the end of the page, or it would slide under the top bar.
+   */
   .fold > nav {
-    max-height: calc(100vh - var(--stuck) - 5rem);
+    --button-row: calc(2px + 2rem + 0.75rem);
+
+    max-height: calc(100vh - var(--stuck) - var(--stick) - var(--button-row) - var(--end));
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -695,8 +704,9 @@ details:not([open]) > summary::before {
 
 /*
  * With a side panel closed the document can be wider than the 44rem it has beside both. The text then stays in a
- * column of 44rem in the middle of it, and only tables, diagrams, and code reach out to both sides, as far as they
- * need. A percentage here is of the document's width, so the gutter is 0 where there is no more than 44rem.
+ * column of 44rem in the middle of it. Tables and code reach out to both sides as far as they need, and diagrams and
+ * index tables take the whole width. A percentage here is of the document's width, so the gutter is 0 where there is
+ * no more than 44rem.
  */
 @media screen and (width > 60rem) {
   :is([data-sidebar='closed'], [data-outline='closed']) .page {
@@ -711,9 +721,12 @@ details:not([open]) > summary::before {
       margin-inline: calc(var(--gutter) + 2px);
     }
 
-    /* It starts where the text does, and moves out by half of what it has over 44rem. The percentage is of itself. */
+    /*
+     * It starts where the text does, and moves out by half of what it has over 44rem. The percentage is of itself.
+     * `fit-content` would keep it between its margins, the gutters, and so no wider than the text.
+     */
     .prose > :is(pre:not(.mermaid), table) {
-      width: fit-content;
+      width: max-content;
       max-width: calc(100% - 4px);
       translate: min(0px, (44rem - 4px - 100%) / 2);
     }

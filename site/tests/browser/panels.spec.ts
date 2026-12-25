@@ -158,6 +158,13 @@ test.describe('beside the document', () => {
     });
     await expect(list(page, 'outline')).toBeHidden();
     await expect(list(page, 'sidebar')).toBeVisible();
+    // A value the site never stores means open, as it does when the page loads.
+    await page.evaluate(() => {
+      localStorage.setItem('outline', 'no such choice');
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    });
+    await expect(list(page, 'outline')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-outline', 'open');
   });
 
   test('the document takes the freed room, and its lines of text do not grow', async ({ page }) => {
@@ -195,28 +202,33 @@ test.describe('beside the document', () => {
     await stored(page, { sidebar: 'closed', outline: 'closed' });
     for (const width of [961, 1280, 1600]) {
       await page.setViewportSize({ width, height: 900 });
-      let wide = 0;
+      const wide = { TABLE: 0, PRE: 0 };
       for (const route of ['research/emulators/sega/r1-52-flycast/', 'research/spikes/r5-02-binding-costs/']) {
         await page.goto(route);
         const doc = await boxOf(page, '.doc');
         const text = await boxOf(page, '.prose > h2');
         const blocks = page.locator('.prose > :is(table, pre:not(.mermaid))');
         expect(await blocks.count()).toBeGreaterThan(0);
-        for (const box of await blocks.evaluateAll((each) =>
-          each.map((block) => block.getBoundingClientRect().toJSON() as DOMRect),
+        for (const { kind, box } of await blocks.evaluateAll((each) =>
+          each.map((block) => ({
+            kind: block.tagName as 'TABLE' | 'PRE',
+            box: block.getBoundingClientRect().toJSON() as DOMRect,
+          })),
         )) {
           // Its frame is drawn 2 pixels outside it.
           expect(box.x).toBeGreaterThanOrEqual(doc.x + 1.9);
           expect(box.x + box.width).toBeLessThanOrEqual(doc.x + doc.width - 1.9);
           if (box.width > text.width) {
-            wide += 1;
+            wide[kind] += 1;
             expect(Math.abs(box.x + box.width / 2 - (text.x + text.width / 2))).toBeLessThanOrEqual(1);
           } else {
             expect(Math.abs(box.x - 2 - text.x)).toBeLessThanOrEqual(1);
           }
         }
       }
-      expect(wide).toBeGreaterThan(0);
+      // Counted apart: a table wraps its words, so it can stay narrow where code, which does not, grows.
+      expect(wide.TABLE, `tables at ${String(width)}`).toBeGreaterThan(0);
+      expect(wide.PRE, `code at ${String(width)}`).toBeGreaterThan(0);
     }
   });
 
@@ -273,6 +285,33 @@ test.describe('beside the document', () => {
     await button(page, 'outline').click();
     await expect(page.locator('.outline a').last()).toHaveAttribute('aria-current', 'true');
     await expect(page.locator('.outline a[aria-current]')).toHaveCount(1);
+  });
+
+  test('at the end of a page both buttons stay where they were, below the top bar', async ({ page }) => {
+    for (const route of [ADR, 'requirements/emulation/consoles-and-models/req-0005-emulate-the-game-boy/']) {
+      await page.goto(route);
+      await diagramsDrawn(page);
+      for (const height of [800, 600]) {
+        await page.setViewportSize({ width: 1280, height });
+        for (const state of ['open', 'closed']) {
+          await page.evaluate(() => {
+            window.scrollTo(0, document.documentElement.scrollHeight);
+          });
+          const bar = await boxOf(page, '.topbar');
+          for (const { name } of PANELS) {
+            const box = await boxOf(page, `details.${name} > summary`);
+            const where = `${name}, ${state}, ${String(height)} high, ${route}`;
+            // It sticks a rem below the bar, and has a margin of 2 pixels for its frame.
+            expect(Math.abs(box.y - (bar.y + bar.height + 18)), where).toBeLessThanOrEqual(1);
+          }
+          for (const { name } of PANELS) {
+            // A click at its centre reaches it, and opens or closes it for the next round.
+            await button(page, name).click({ timeout: 3000 });
+            await expect(list(page, name)).toBeVisible({ visible: state === 'closed' });
+          }
+        }
+      }
+    }
   });
 
   test('the button stays in sight while a long list scrolls', async ({ page }) => {
