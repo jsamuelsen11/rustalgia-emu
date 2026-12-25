@@ -39,8 +39,10 @@ for (const forcedColors of ['none', 'active'] as const) {
   test(`a card stays raised at its bottom edge, with forced colours ${forcedColors}`, async ({ page }) => {
     await page.emulateMedia({ forcedColors });
     await page.goto('');
-    for (const part of ['path', 'counts', 'consoles']) {
+    for (const part of ['path', 'counts', 'consoles', 'possible-later', 'not-planned']) {
       const card = page.locator(`[data-part="${part}"] .tile`).first();
+      // Off the card before, or the page may scroll this one under the pointer and it is measured raised.
+      await page.mouse.move(0, 0);
       await card.scrollIntoViewIfNeeded();
       const box = await settledBox(card);
       const edge = box.y + box.height - 1;
@@ -51,6 +53,24 @@ for (const forcedColors of ['none', 'active'] as const) {
     }
   });
 }
+
+test('every label stays inside its cartridge', async ({ page }) => {
+  await page.goto('');
+  const outside = await page.locator(':is(#consoles, #possible-later, #not-planned) .tile').evaluateAll((tiles) =>
+    tiles
+      .filter((tile) => {
+        const box = tile.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(tile);
+        return [...text.getClientRects()].some(
+          ({ left, right, top, bottom }) =>
+            left < box.left || right > box.right || top < box.top || bottom > box.bottom,
+        );
+      })
+      .map((tile) => tile.textContent.trim()),
+  );
+  expect(outside).toEqual([]);
+});
 
 test('nothing moves for a reader who asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

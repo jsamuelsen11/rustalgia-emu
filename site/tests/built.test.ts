@@ -8,7 +8,7 @@ import { globSync } from 'tinyglobby';
 import { describe, expect, it } from 'vitest';
 import { citedBy, linkedRoutes } from '../src/lib/backlinks';
 import { docIdOf } from '../src/lib/doc-ids';
-import { CONSOLES, NOT_CONSOLES } from '../src/lib/consoles';
+import { CONSOLES, NOT_CONSOLES, NOT_PLANNED, POSSIBLE_LATER } from '../src/lib/consoles';
 import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
@@ -360,6 +360,8 @@ describe('the landing page', async () => {
       'progress',
       'recent',
       'consoles',
+      'possible-later',
+      'not-planned',
       'footer',
     ]);
     expect(
@@ -367,7 +369,15 @@ describe('the landing page', async () => {
         .not('[data-part="path"] h2')
         .map((_, heading) => $(heading).text())
         .get(),
-    ).toEqual(['The documents', 'Progress', 'Recently changed', 'Consoles in scope', 'What the status words mean']);
+    ).toEqual([
+      'The documents',
+      'Progress',
+      'Recently changed',
+      'Consoles in scope',
+      'Possible later',
+      'Not planned for now',
+      'What the status words mean',
+    ]);
   });
 
   it('opens with the banner, named as in the README, in four widths, and two buttons', () => {
@@ -487,6 +497,28 @@ describe('the landing page', async () => {
       expect(names.find((candidate) => title.includes(candidate))).toBe(name);
       const maker = $(link).closest('ul').prev('h3').text();
       expect(maker).toBe(CONSOLES.find((console) => console.name === name)?.maker);
+    }
+  });
+
+  it.each([
+    ['possible-later', POSSIBLE_LATER],
+    ['not-planned', NOT_PLANNED],
+  ])('links each system of %s to the research note that names it', (group, systems) => {
+    const shown = $(`#${group} li a`)
+      .map((_, link) => ({
+        name: $(link).text().trim(),
+        maker: $(link).closest('ul').prev('h3').text(),
+        route: ($(link).attr('href') ?? '').replace(`${BASE}/`, ''),
+      }))
+      .get();
+    expect(shown.map(({ name, maker }) => ({ name, maker }))).toEqual(
+      systems.map(({ name, maker }) => ({ name, maker })),
+    );
+    for (const { name, route } of shown) {
+      const document = all.find((record) => record.route === route);
+      expect(document?.id, name).toBe(systems.find((system) => system.name === name)?.note);
+      // The note on home computers writes it short.
+      expect(document?.source, name).toContain(name === 'Commodore 64' ? 'C64' : name);
     }
   });
 

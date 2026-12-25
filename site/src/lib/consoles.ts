@@ -1,4 +1,4 @@
-/** The consoles in scope, kept by hand, and the check that keeps the list in step with the requirements. */
+/** The systems of the landing page, kept by hand, and the check that keeps them in step with the documents. */
 import type { DocRecord } from './doc-records';
 
 export interface Console {
@@ -32,6 +32,66 @@ export const CONSOLES: Console[] = [
   { id: 'REQ-0022', name: 'PSP', maker: 'Sony' },
 ];
 
+/** A system that has no requirement, and so links to the research note that studied it. */
+export interface OtherSystem {
+  /** The research note's identifier. */
+  note: string;
+  name: string;
+  /** Its maker, or the kind of system where there are many makers. */
+  maker: string;
+}
+
+/**
+ * Systems that wait for the owner to give them a place in the build order. They are those that R6-01 leaves for later
+ * ("Tier 3") without calling them "not planned", and those that W-01 of the requirements roadmap names.
+ */
+export const POSSIBLE_LATER: OtherSystem[] = [
+  { note: 'R1-26', name: 'Virtual Boy', maker: 'Nintendo' },
+  { note: 'R1-16', name: '64DD', maker: 'Nintendo' },
+  { note: 'R1-15', name: 'Satellaview', maker: 'Nintendo' },
+  { note: 'R1-17', name: 'Wii', maker: 'Nintendo' },
+  { note: 'R1-26', name: 'Atari 2600', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'ColecoVision', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'PC Engine', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'Neo Geo', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'Jaguar', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: '3DO', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'Pippin', maker: 'Other consoles and handhelds' },
+  { note: 'R1-15', name: 'SuFami Turbo', maker: 'Other consoles and handhelds' },
+  { note: 'R1-18', name: 'PocketStation', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'GP32', maker: 'Other consoles and handhelds' },
+  { note: 'R1-26', name: 'N-Gage', maker: 'Other consoles and handhelds' },
+  { note: 'R1-27', name: 'Commodore 64', maker: 'Home computers' },
+  { note: 'R1-27', name: 'ZX Spectrum', maker: 'Home computers' },
+  { note: 'R1-27', name: 'Amstrad CPC', maker: 'Home computers' },
+  { note: 'R1-27', name: 'BBC Micro', maker: 'Home computers' },
+  { note: 'R1-27', name: 'Atari 8-bit', maker: 'Home computers' },
+  { note: 'R1-22', name: 'SC-3000', maker: 'Home computers' },
+  { note: 'R1-27', name: 'Atari ST', maker: 'Home computers' },
+  { note: 'R1-27', name: 'Amiga', maker: 'Home computers' },
+  { note: 'R1-25', name: 'Neo Geo MVS', maker: 'Arcade' },
+  { note: 'R1-25', name: 'ST-V', maker: 'Arcade' },
+  { note: 'R1-25', name: 'NAOMI', maker: 'Arcade' },
+  { note: 'R1-25', name: 'Triforce', maker: 'Arcade' },
+  { note: 'R1-25', name: 'System 246', maker: 'Arcade' },
+];
+
+/** Systems that R6-01 calls "not planned", or advises not to take up now. The owner may still decide on each. */
+export const NOT_PLANNED: OtherSystem[] = [
+  { note: 'R1-12', name: 'DSi', maker: 'Nintendo' },
+  { note: 'R1-17', name: 'Wii U', maker: 'Nintendo' },
+  { note: 'R1-14', name: 'Switch', maker: 'Nintendo' },
+  { note: 'R1-14', name: 'Switch 2', maker: 'Nintendo' },
+  { note: 'R1-21', name: 'PS3', maker: 'Sony' },
+  { note: 'R1-21', name: 'PS4', maker: 'Sony' },
+  { note: 'R1-21', name: 'PS5', maker: 'Sony' },
+  { note: 'R1-20', name: 'Vita', maker: 'Sony' },
+  { note: 'R1-24', name: 'Xbox', maker: 'Microsoft' },
+  { note: 'R1-24', name: 'Xbox 360', maker: 'Microsoft' },
+  { note: 'R1-24', name: 'Xbox One', maker: 'Microsoft' },
+  { note: 'R1-24', name: 'Xbox Series', maker: 'Microsoft' },
+];
+
 /** The requirements of the consoles' folder that are about something else than one console. */
 export const NOT_CONSOLES: string[] = ['REQ-0001', 'REQ-0002', 'REQ-0003', 'REQ-0004'];
 
@@ -41,7 +101,7 @@ function isTurnedDown({ status }: DocRecord): boolean {
   return status === 'rejected' || status === 'retired';
 }
 
-/** Throws, naming the requirement and what to do, when the two lists above do not fit the requirements. */
+/** Throws, naming the requirement and what to do, when the lists above do not fit the documents. */
 export function checkConsoles(records: DocRecord[]): void {
   const requirements = new Map(
     records.filter(({ kind }) => kind === 'requirement').map((record) => [record.id ?? record.docPath, record]),
@@ -55,6 +115,17 @@ export function checkConsoles(records: DocRecord[]): void {
     if (consoles.has(id) && isTurnedDown(requirement)) {
       throw new Error(`${id} is ${requirement.status ?? ''}, so remove it from CONSOLES in consoles.ts`);
     }
+  }
+  const ids = new Set(records.map(({ id }) => id));
+  const names = new Set(CONSOLES.map(({ name }) => name));
+  for (const { name, note } of [...POSSIBLE_LATER, ...NOT_PLANNED]) {
+    if (!ids.has(note)) {
+      throw new Error(`consoles.ts links ${name} to ${note}, which has no document; correct the note there`);
+    }
+    if (names.has(name)) {
+      throw new Error(`consoles.ts lists ${name} twice; keep it only in the list where it belongs now`);
+    }
+    names.add(name);
   }
   const both = NOT_CONSOLES.find((id) => consoles.has(id));
   if (both !== undefined) {
