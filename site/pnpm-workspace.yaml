@@ -1,2 +1,4 @@
 # pnpm keeps its defaults for blocked install scripts and for the minimum release age.
 # A package whose install script must run is listed below by name, with the reason.
+# The list stays even when it is empty: Dependabot fails on a file that holds only comments.
+allowBuilds: {}
