@@ -127,35 +127,38 @@
   --measure: 35.25rem;
 }
 
-[data-theme='dark'] {
-  color-scheme: dark;
+/* Paper is light: a dark page is printed in the light colours, as its dark surfaces are left out in print. */
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;
 
-  --color-sunken: #150f2a;
-  --color-page: #1b1533;
-  --color-panel: #241c44;
-  --color-raised: #2e2457;
-  --color-text: #efe9dc;
-  --color-muted: #b9b0cc;
-  --color-action: #ff7a2f;
-  --color-accent: #ffc94a;
-  --color-on-action: #1b1533;
-  --color-action-side: #a8430f;
-  --color-edge: #8472c4;
-  --color-line: #40346e;
-  --color-shade: #0e0920;
-  --color-veil: rgb(8 5 20 / 75%);
-  --color-mark: #6b4a1a;
-  --color-plank: #7d4a30;
-  --color-plank-side: #4d2a1c;
-  --astro-code-token-comment: #a79dc2;
-  --astro-code-token-keyword: #e29bf0;
-  --astro-code-token-string: #a4d68a;
-  --astro-code-token-string-expression: #83d6c6;
-  --astro-code-token-constant: #ffab70;
-  --astro-code-token-function: #8cc0ff;
-  --astro-code-token-parameter: #f2cf86;
-  --astro-code-token-punctuation: #c4bbdc;
-  --astro-code-token-inserted: #a4d68a;
-  --astro-code-token-deleted: #ff9d92;
-  --astro-code-token-changed: #f2cf86;
+    --color-sunken: #150f2a;
+    --color-page: #1b1533;
+    --color-panel: #241c44;
+    --color-raised: #2e2457;
+    --color-text: #efe9dc;
+    --color-muted: #b9b0cc;
+    --color-action: #ff7a2f;
+    --color-accent: #ffc94a;
+    --color-on-action: #1b1533;
+    --color-action-side: #a8430f;
+    --color-edge: #8472c4;
+    --color-line: #40346e;
+    --color-shade: #0e0920;
+    --color-veil: rgb(8 5 20 / 75%);
+    --color-mark: #6b4a1a;
+    --color-plank: #7d4a30;
+    --color-plank-side: #4d2a1c;
+    --astro-code-token-comment: #a79dc2;
+    --astro-code-token-keyword: #e29bf0;
+    --astro-code-token-string: #a4d68a;
+    --astro-code-token-string-expression: #83d6c6;
+    --astro-code-token-constant: #ffab70;
+    --astro-code-token-function: #8cc0ff;
+    --astro-code-token-parameter: #f2cf86;
+    --astro-code-token-punctuation: #c4bbdc;
+    --astro-code-token-inserted: #a4d68a;
+    --astro-code-token-deleted: #ff9d92;
+    --astro-code-token-changed: #f2cf86;
+  }
 }

@@ -243,6 +243,19 @@ const entries = SECTIONS.map((section) => ({
     .menu {
       border: 1px solid;
     }
+
+    /* The mark of the current section is a shadow otherwise. The margin keeps its text in line with the others. */
+    .entry > a[aria-current] {
+      margin-bottom: -4px;
+      border-bottom: 4px solid;
+    }
+  }
+
+  /* There is nothing to press on paper. */
+  @media print {
+    .tools {
+      display: none;
+    }
   }
 
   /* With scripts, the button's aria-expanded is the only thing that opens a menu. */

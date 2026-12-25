@@ -29,6 +29,9 @@ const tone = ['superseded', 'retired', 'completed'].includes(status) ? 'inactive
     font-weight: 600;
     line-height: 1.35;
     white-space: nowrap;
+
+    /* Its text is white on a background that print leaves out otherwise. */
+    print-color-adjust: exact;
   }
 
   @media (forced-colors: active) {

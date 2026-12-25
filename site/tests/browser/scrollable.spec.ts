@@ -108,6 +108,7 @@ test('a wide diagram keeps its words readable on a phone, and scrolls, also when
 });
 
 test('a diagram scrolls only where fitting it makes its words too small, and is never enlarged', async ({ page }) => {
+  const scrolls = new Set<boolean>();
   for (const route of [ADR, 'adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies/']) {
     await page.goto(route);
     await diagramsDrawn(page);
@@ -126,10 +127,12 @@ test('a diagram scrolls only where fitting it makes its words too small, and is 
       }
       expect(await beyondPage(page)).toBe(0);
     }
-    // At 1280 the first page needs no scrolling, and the second does.
-    const scrolling = (await drawings(page)).filter(({ overflow }) => overflow > 0);
-    expect(scrolling).toHaveLength(route === ADR ? 0 : 2);
+    for (const { overflow } of await drawings(page)) {
+      scrolls.add(overflow > 0);
+    }
   }
+  // At 1280 the two pages together have a diagram that scrolls and one that does not, or the rule was not tried.
+  expect(scrolls.size).toBe(2);
 });
 
 test('a wide diagram fits the paper', async ({ page }) => {

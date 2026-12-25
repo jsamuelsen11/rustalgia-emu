@@ -137,6 +137,7 @@ time {
 
 .button-main,
 .button-main:hover {
+  print-color-adjust: exact;
   background: var(--color-action);
   box-shadow:
     var(--frame-action),
@@ -454,6 +455,9 @@ details:not([open]) > summary::before {
   background: var(--color-raised);
   box-shadow: var(--frame);
   vertical-align: -0.1em;
+
+  /* The tick and the fill are backgrounds, which a browser leaves out in print unless it is told not to. */
+  print-color-adjust: exact;
 }
 
 .prose input[type='checkbox']:checked {

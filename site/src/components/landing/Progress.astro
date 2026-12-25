@@ -78,6 +78,9 @@ const roadmaps = Astro.props.records
     appearance: none;
     background: var(--color-sunken);
     box-shadow: var(--frame);
+
+    /* The cells are a background, which print leaves out otherwise. */
+    print-color-adjust: exact;
   }
 
   progress::-webkit-progress-bar {

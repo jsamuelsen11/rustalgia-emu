@@ -84,6 +84,20 @@ test('in the colours of the reader a finished task still looks finished', async 
   }
 });
 
+test('in the colours of the reader the top bar marks the current section', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('research/');
+  const current = page.locator('.entry > a[aria-current]');
+  await expect(current).toHaveCSS('border-bottom-style', 'solid');
+  await expect(current).toHaveCSS('border-bottom-width', '4px');
+  const tops = await page
+    .locator('.entry > a')
+    .evaluateAll((links) => links.map((link) => [link.getBoundingClientRect().top, link.matches('[aria-current]')]));
+  const top = tops.find(([, isCurrent]) => isCurrent)?.[0];
+  // On a phone the sections take two rows, so only some of the others are beside it.
+  expect(tops.filter(([other]) => other === top).length).toBeGreaterThan(1);
+});
+
 test('in the colours of the reader the carets of the breadcrumbs show', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('research/emulators/sega/r1-52-flycast/');
@@ -103,4 +117,41 @@ test('the document keeps a readable width beside both side columns', async ({ pa
     const beyond = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(beyond).toBeLessThanOrEqual(0);
   }
+});
+
+/*
+ * A browser leaves backgrounds out in print unless an element asks for them. Emulating print does not leave them out,
+ * so the test asks for the property that keeps them.
+ */
+test('what is drawn with a background is kept on paper', async ({ page }) => {
+  for (const [route, selector] of [
+    ['roadmap/research/', '.prose input[type="checkbox"]:checked'],
+    ['roadmap/research/', '.badge'],
+    ['', 'progress'],
+    ['', '.button-main'],
+  ] as const) {
+    await page.goto(route);
+    await expect(page.locator(selector).first()).toHaveCSS('print-color-adjust', 'exact');
+  }
+});
+
+test('paper has the light colours, and no buttons in the top bar', async ({ page }) => {
+  await page.goto('');
+  const colours = () =>
+    page.evaluate(() => {
+      const { color, backgroundColor, colorScheme } = getComputedStyle(document.documentElement);
+      return { color, backgroundColor, colorScheme };
+    });
+  const theme = (name: string) =>
+    page.evaluate((value) => {
+      document.documentElement.dataset['theme'] = value;
+    }, name);
+  await theme('light');
+  const light = await colours();
+  await theme('dark');
+  expect(await colours()).not.toEqual(light);
+  await expect(page.locator('.tools')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  expect(await colours()).toEqual(light);
+  await expect(page.locator('.tools')).toBeHidden();
 });
