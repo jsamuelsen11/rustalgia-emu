@@ -1,7 +1,7 @@
 ---
 // The systems of the site in three groups: in scope, possible later, and not planned for now.
 // The page has run `checkConsoles`, so every system listed has the document it links to.
-import { CONSOLES, NOT_PLANNED, POSSIBLE_LATER } from '../../lib/consoles';
+import { CONSOLES, NOT_PLANNED, POSSIBLE_LATER, SCOPE_NOTE } from '../../lib/consoles';
 import type { DocRecord } from '../../lib/doc-records';
 import { pageUrl } from '../../lib/urls';
 
@@ -20,33 +20,39 @@ const groups = [
   {
     key: 'possible-later',
     title: 'Possible later',
-    text: 'These wait for a place in the build order, and none is promised. Each links to what the research found.',
-    more: true,
+    lead: {
+      before:
+        'These wait for a place in the build order, and none is promised. Each links to what the research found. The ',
+      link: 'research on systems',
+      href: 'research/topics/systems/',
+      after: ' covers many more.',
+    },
     makers: byMaker(POSSIBLE_LATER.map(({ note, ...system }) => ({ id: note, ...system }))),
   },
   {
     key: 'not-planned',
     title: 'Not planned for now',
-    text:
-      'The research does not propose these for now. For most, the games are encrypted, or there is no good way to ' +
-      'test an emulator. None is ruled out for good.',
+    lead: {
+      before: 'The ',
+      link: 'system scope',
+      href: routes.get(SCOPE_NOTE) ?? '',
+      after:
+        ' does not take these up for now. The main reasons are legal risk, games that need the keys or files of a ' +
+        'console, and no good way to test an emulator. None is ruled out for good.',
+    },
     makers: byMaker(NOT_PLANNED.map(({ note, ...system }) => ({ id: note, ...system }))),
   },
 ];
 ---
 
-{groups.map(({ key, title, text, more, makers }) => (
+{groups.map(({ key, title, lead, makers }) => (
   <section id={key} aria-labelledby={`${key}-heading`} data-part={key}>
     <h2 id={`${key}-heading`}>{title}</h2>
-    {text !== undefined && (
+    {lead && (
       <p>
-        {text}
-        {more && (
-          <>
-            {' '}
-            Many more are in the <a href={pageUrl('research/topics/systems/')}>research on systems</a>.
-          </>
-        )}
+        {lead.before}
+        <a href={pageUrl(lead.href)}>{lead.link}</a>
+        {lead.after}
       </p>
     )}
     {makers.map(([maker, systems]) => (

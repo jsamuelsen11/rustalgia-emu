@@ -32,6 +32,9 @@ export const CONSOLES: Console[] = [
   { id: 'REQ-0022', name: 'PSP', maker: 'Sony' },
 ];
 
+/** The research note that weighs every system, and says which to take up. */
+export const SCOPE_NOTE = 'R6-01';
+
 /** A system that has no requirement, and so links to the research note that studied it. */
 export interface OtherSystem {
   /** The research note's identifier. */
@@ -44,12 +47,15 @@ export interface OtherSystem {
 /**
  * Systems that wait for the owner to give them a place in the build order. They are those that R6-01 leaves for later
  * ("Tier 3") without calling them "not planned", and those that W-01 of the requirements roadmap names.
+ * Left out are what R6-01 would leave out for good, the PSX video recorder and the arcade boards built on a PC, and the
+ * boards it does not name.
  */
 export const POSSIBLE_LATER: OtherSystem[] = [
   { note: 'R1-26', name: 'Virtual Boy', maker: 'Nintendo' },
   { note: 'R1-16', name: '64DD', maker: 'Nintendo' },
   { note: 'R1-15', name: 'Satellaview', maker: 'Nintendo' },
   { note: 'R1-17', name: 'Wii', maker: 'Nintendo' },
+  { note: 'R1-18', name: 'PocketStation', maker: 'Sony' },
   { note: 'R1-26', name: 'Atari 2600', maker: 'Other consoles and handhelds' },
   { note: 'R1-26', name: 'ColecoVision', maker: 'Other consoles and handhelds' },
   { note: 'R1-26', name: 'PC Engine', maker: 'Other consoles and handhelds' },
@@ -58,7 +64,6 @@ export const POSSIBLE_LATER: OtherSystem[] = [
   { note: 'R1-26', name: '3DO', maker: 'Other consoles and handhelds' },
   { note: 'R1-26', name: 'Pippin', maker: 'Other consoles and handhelds' },
   { note: 'R1-15', name: 'SuFami Turbo', maker: 'Other consoles and handhelds' },
-  { note: 'R1-18', name: 'PocketStation', maker: 'Other consoles and handhelds' },
   { note: 'R1-26', name: 'GP32', maker: 'Other consoles and handhelds' },
   { note: 'R1-26', name: 'N-Gage', maker: 'Other consoles and handhelds' },
   { note: 'R1-27', name: 'Commodore 64', maker: 'Home computers' },
@@ -101,7 +106,7 @@ function isTurnedDown({ status }: DocRecord): boolean {
   return status === 'rejected' || status === 'retired';
 }
 
-/** Throws, naming the requirement and what to do, when the lists above do not fit the documents. */
+/** Throws, naming the document or system and what to do, when the lists above do not fit the documents. */
 export function checkConsoles(records: DocRecord[]): void {
   const requirements = new Map(
     records.filter(({ kind }) => kind === 'requirement').map((record) => [record.id ?? record.docPath, record]),
@@ -116,11 +121,14 @@ export function checkConsoles(records: DocRecord[]): void {
       throw new Error(`${id} is ${requirement.status ?? ''}, so remove it from CONSOLES in consoles.ts`);
     }
   }
-  const ids = new Set(records.map(({ id }) => id));
+  const notes = new Set(records.filter(({ kind }) => kind === 'research').map(({ id }) => id));
+  if (!notes.has(SCOPE_NOTE)) {
+    throw new Error(`consoles.ts names ${SCOPE_NOTE}, which is no research note; correct SCOPE_NOTE there`);
+  }
   const names = new Set(CONSOLES.map(({ name }) => name));
   for (const { name, note } of [...POSSIBLE_LATER, ...NOT_PLANNED]) {
-    if (!ids.has(note)) {
-      throw new Error(`consoles.ts links ${name} to ${note}, which has no document; correct the note there`);
+    if (!notes.has(note)) {
+      throw new Error(`consoles.ts links ${name} to ${note}, which is no research note; correct the note there`);
     }
     if (names.has(name)) {
       throw new Error(`consoles.ts lists ${name} twice; keep it only in the list where it belongs now`);

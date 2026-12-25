@@ -54,20 +54,20 @@ for (const forcedColors of ['none', 'active'] as const) {
   });
 }
 
-test('every label stays inside its cartridge', async ({ page }) => {
+test('every name stays on the label of its cartridge', async ({ page }) => {
   await page.goto('');
-  const outside = await page.locator(':is(#consoles, #possible-later, #not-planned) .tile').evaluateAll((tiles) =>
-    tiles
-      .filter((tile) => {
-        const box = tile.getBoundingClientRect();
+  const outside = await page.locator(':is(#consoles, #possible-later, #not-planned) .tile a').evaluateAll((labels) =>
+    labels
+      .filter((label) => {
+        const box = label.getBoundingClientRect();
         const text = document.createRange();
-        text.selectNodeContents(tile);
+        text.selectNodeContents(label);
         return [...text.getClientRects()].some(
           ({ left, right, top, bottom }) =>
             left < box.left || right > box.right || top < box.top || bottom > box.bottom,
         );
       })
-      .map((tile) => tile.textContent.trim()),
+      .map((label) => label.textContent.trim()),
   );
   expect(outside).toEqual([]);
 });

@@ -8,7 +8,7 @@ import { globSync } from 'tinyglobby';
 import { describe, expect, it } from 'vitest';
 import { citedBy, linkedRoutes } from '../src/lib/backlinks';
 import { docIdOf } from '../src/lib/doc-ids';
-import { CONSOLES, NOT_CONSOLES, NOT_PLANNED, POSSIBLE_LATER } from '../src/lib/consoles';
+import { CONSOLES, NOT_CONSOLES, NOT_PLANNED, POSSIBLE_LATER, SCOPE_NOTE } from '../src/lib/consoles';
 import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
@@ -520,6 +520,14 @@ describe('the landing page', async () => {
       // The note on home computers writes it short.
       expect(document?.source, name).toContain(name === 'Commodore 64' ? 'C64' : name);
     }
+  });
+
+  it('says why a system is not in scope, and links to the note that weighs it', () => {
+    const scope = all.find(({ id }) => id === SCOPE_NOTE)?.route ?? 'missing';
+    expect(hrefs('#possible-later > p a')).toEqual([`${BASE}/research/topics/systems/`]);
+    expect(hrefs('#not-planned > p a')).toEqual([`${BASE}/${scope}`]);
+    expect(text('#possible-later > p')).toContain('none is promised');
+    expect(text('#not-planned > p')).toContain('None is ruled out for good.');
   });
 
   it('ends with the meaning of each status, the licences, and the repository', () => {
