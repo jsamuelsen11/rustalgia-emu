@@ -703,14 +703,20 @@ details:not([open]) > summary::before {
 }
 
 /*
- * With a side panel closed the document can be wider than the 44rem it has beside both. The text then stays in a
- * column of 44rem in the middle of it. Tables and code reach out to both sides as far as they need, and diagrams and
- * index tables take the whole width. A percentage here is of the document's width, so the gutter is 0 where there is
- * no more than 44rem.
+ * With a side panel closed the text grows with the document, up to 66rem, which is about 140 characters on a line.
+ * Where the document is wider still, the text stays in a column in the middle of it: tables and code reach out to both
+ * sides as far as they need, and diagrams and index tables take the whole width. A percentage here is of the
+ * document's width, so the gutter is 0 where there is no more than the text takes.
  */
 @media screen and (width > 60rem) {
   :is([data-sidebar='closed'], [data-outline='closed']) .page {
-    --gutter: max(0px, (100% - 44rem) / 2);
+    --measure: 66rem;
+    --gutter: max(0px, (100% - var(--measure)) / 2);
+
+    /* A long title fills its line, where it is broken into even lines beside the panels. */
+    .prose > h1 {
+      text-wrap: wrap;
+    }
 
     .doc > :not(.prose, [popover]),
     .prose > :not(pre, table, blockquote, [data-index]) {
@@ -722,17 +728,17 @@ details:not([open]) > summary::before {
     }
 
     /*
-     * It starts where the text does, and moves out by half of what it has over 44rem. The percentage is of itself.
+     * It starts where the text does, and moves out by half of what it has over the text. The percentage is of itself.
      * `fit-content` would keep it between its margins, the gutters, and so no wider than the text.
      */
     .prose > :is(pre:not(.mermaid), table) {
       width: max-content;
       max-width: calc(100% - 4px);
-      translate: min(0px, (44rem - 4px - 100%) / 2);
+      translate: min(0px, (var(--measure) - 4px - 100%) / 2);
     }
 
     .prose > pre:not(.mermaid) {
-      min-width: min(100% - 4px, 44rem - 4px);
+      min-width: calc(min(100%, var(--measure)) - 4px);
     }
   }
 }
