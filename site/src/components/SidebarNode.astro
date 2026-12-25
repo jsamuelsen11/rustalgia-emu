@@ -22,7 +22,7 @@ const current = node.route === route;
         {node.title}
       </a>
       <details open={holds(node)}>
-        <summary>
+        <summary class="caret">
           <span class="visually-hidden">{node.title}, pages below</span>
         </summary>
         <ul>
@@ -47,18 +47,21 @@ const current = node.route === route;
 
   /* The link is never inside the summary; the summary is a caret, set to the left of the link's line. */
   a {
-    display: inline-block;
-    padding: 0.15rem 0 0.15rem 1.5rem;
+    display: block;
+    padding: 0.3rem 0.5rem 0.3rem 1.75rem;
     color: inherit;
     text-decoration: none;
   }
 
   a:hover {
-    text-decoration: underline;
+    background: var(--color-panel);
+    color: var(--color-action-text);
   }
 
   a[aria-current] {
-    color: var(--color-action);
+    background: var(--color-panel);
+    box-shadow: inset 4px 0 var(--color-action);
+    color: var(--color-action-text);
     font-weight: 600;
   }
 
@@ -68,25 +71,29 @@ const current = node.route === route;
   }
 
   summary {
+    display: grid;
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 0.2rem;
+    left: 0.15rem;
+    place-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    cursor: pointer;
+    color: var(--color-muted);
     list-style: none;
-    text-align: center;
+    cursor: pointer;
+  }
+
+  summary:hover {
+    color: var(--color-action);
+  }
+
+  /* The outline stays inside, because the sidebar cuts off what is outside it. */
+  a:focus-visible,
+  summary:focus-visible {
+    outline-offset: -3px;
   }
 
   summary::-webkit-details-marker {
     display: none;
-  }
-
-  summary::before {
-    content: '\25B8';
-  }
-
-  details[open] > summary::before {
-    content: '\25BE';
   }
 </style>

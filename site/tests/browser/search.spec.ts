@@ -85,3 +85,24 @@ test('has no accessibility fault with its results open', async ({ page }) => {
   await expect(results.locator('mark').first()).toBeVisible();
   await expectAccessible(page);
 });
+
+test('returns the focus to the button that was clicked, also where a click does not focus one', async ({ page }) => {
+  await page.goto('404.html');
+  // Safari does not focus a button that is clicked. Here a cancelled press has the same effect.
+  await page.evaluate(() => {
+    document.addEventListener('mousedown', (event) => {
+      event.preventDefault();
+    });
+  });
+  const dialog = page.getByRole('dialog');
+  for (const button of [
+    page.getByRole('main').getByRole('button'),
+    page.getByRole('button', { name: 'Search', exact: true }),
+  ]) {
+    await button.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+  }
+});

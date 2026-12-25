@@ -5,16 +5,12 @@
 export default {
   extends: ['html-validate:recommended'],
   rules: {
-    // Astro's code highlighter (Shiki) writes each token's colours as a style attribute on <pre> and on every <span>,
-    // for example style="color:#79B8FF;font-weight:bold" and style="background-color:#24292e;overflow-x: auto;".
+    // Astro's code highlighter (Shiki) writes each token's colour as a style attribute on <pre> and on every <span>,
+    // for example style="color:var(--astro-code-token-string)" and, on <pre>, `background-color` and `overflow-x`.
     // Only the properties found in the built site are allowed (checked 2026-12-24 over every page); any other inline
-    // style still fails. The list could shrink if Shiki's CSS-variable output (its `css-variables` theme) is used.
-    // Custom properties stay allowed (the rule's default), which our StatusBadge uses.
+    // style still fails. Custom properties stay allowed (the rule's default), which our StatusBadge uses.
     // astro-mermaid draws diagrams in the browser, so its styles are not in the built pages.
-    'no-inline-style': [
-      'error',
-      { allowedProperties: ['color', 'background-color', 'overflow-x', 'font-weight', 'text-decoration'] },
-    ],
+    'no-inline-style': ['error', { allowedProperties: ['color', 'background-color', 'overflow-x'] }],
 
     // Astro's heading slugger turns "1. App Store build" into the id "1-app-store-build...", which starts with a
     // digit. HTML 5 allows it; the strict HTML 4 rule does not. Relaxed mode checks only that every id is

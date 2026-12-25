@@ -15,13 +15,28 @@ const tone = ['superseded', 'retired', 'completed'].includes(status) ? 'inactive
 </span>
 
 <style>
+  /* A pill in steps of a pixel: the two shadows are its narrower ends. */
   .badge {
     display: inline-block;
-    padding: 0.1rem 0.6rem;
-    border-radius: 999px;
+    margin-inline: 2px;
+    padding: 0.1rem 0.5rem 0.15rem;
     background: var(--tone);
+    box-shadow:
+      -4px 0 0 -2px var(--tone),
+      4px 0 0 -2px var(--tone);
     color: var(--tone-text);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+
+    /* Its text is white on a background that print leaves out otherwise. */
+    print-color-adjust: exact;
+  }
+
+  @media (forced-colors: active) {
+    .badge {
+      border: 1px solid;
+    }
   }
 </style>

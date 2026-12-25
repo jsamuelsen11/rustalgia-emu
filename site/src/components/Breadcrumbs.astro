@@ -27,16 +27,37 @@ const { trail } = Astro.props;
   ol {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.25rem 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9rem;
   }
 
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* A caret that points along the trail. */
   li + li::before {
-    content: '/';
-    margin-right: 0.25rem;
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 6px;
+    background: var(--color-edge);
+    clip-path: var(--pixel-caret);
+    rotate: -90deg;
+  }
+
+  @media (forced-colors: active) {
+    li + li::before {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  [aria-current] {
     color: var(--color-muted);
   }
 </style>

@@ -376,3 +376,14 @@ test('leaves the terms plain links without scripts', async ({ browser, baseURL }
   await expect(page).toHaveURL(new RegExp(`/glossary/terms/#${slugs[0]}$`));
   await context.close();
 });
+
+test('in the colours of the reader the card has a frame on every side', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await open(page);
+  await first(page).focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(card(page)).toBeVisible();
+  await expect(card(page)).toHaveCSS('border-style', 'solid');
+  await expect(card(page)).toHaveCSS('border-width', '4px 1px 1px');
+});

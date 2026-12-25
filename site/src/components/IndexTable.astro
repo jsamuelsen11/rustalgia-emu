@@ -16,11 +16,11 @@ const { name, columns, rows, statuses } = Astro.props.index;
   <div class="filter" data-index-filter hidden>
     <label>
       Filter by text
-      <input type="search" name="index-text" spellcheck="false" data-index-text />
+      <input class="input" type="search" name="index-text" spellcheck="false" data-index-text />
     </label>
     <label>
       Status
-      <select name="index-status" data-index-status>
+      <select class="input" name="index-status" data-index-status>
         <option value="">any ({rows.length})</option>
         {statuses.map(({ status, count }) => (
           <option value={status}>{`${status} (${String(count)})`}</option>
@@ -49,6 +49,13 @@ const { name, columns, rows, statuses } = Astro.props.index;
                   <a href={pageUrl(row.route)}>{row.title}</a>
                 ) : key === 'status' ? (
                   row.status && <StatusBadge status={row.status} />
+                ) : key === 'progress' ? (
+                  row.progress && (
+                    <>
+                      {row.progress}
+                      <span class="unit">{' items done'}</span>
+                    </>
+                  )
                 ) : (
                   row[key]
                 )}
@@ -102,7 +109,8 @@ const { name, columns, rows, statuses } = Astro.props.index;
   .index {
     /* The table adapts to its own width: beside the sidebar and the outline it can be narrow on a wide screen. */
     container-type: inline-size;
-    margin-block: 1rem 2rem;
+    margin-block: 1rem 3rem;
+    font-size: 1rem;
   }
 
   .filter:not([hidden]) {
@@ -110,46 +118,54 @@ const { name, columns, rows, statuses } = Astro.props.index;
     flex-wrap: wrap;
     align-items: end;
     gap: 0.5rem 1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
   }
 
   .filter label {
     display: grid;
-    font-size: 0.9rem;
+    gap: 0.1rem;
+    font-weight: 600;
   }
 
-  .filter :is(input, select) {
-    min-width: 0;
-    height: 2.25rem;
-    padding: 0.25rem 0.5rem;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
-    background: var(--color-panel);
-    color: inherit;
-    font: inherit;
+  /* The text field takes the room there is; on a phone that is the first row. */
+  .filter label:first-child {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+
+  .filter .input {
+    font-weight: 400;
   }
 
   .count {
     margin: 0;
-    line-height: 2.25rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 2.5rem;
   }
 
   .scroller {
     /* The links inside the box are where it scrolls to, below the header row that stays in view. */
-    --header-height: 2.5rem;
+    --header-height: 2.75rem;
 
     max-height: 70vh;
+    margin: 2px;
     overflow-y: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 0.4rem;
+    background: var(--color-raised);
+    box-shadow: var(--frame);
     scroll-padding-top: var(--header-height);
+    scrollbar-width: thin;
   }
 
   /* A table of a document scrolls sideways in its own box, which would keep the header from staying in view here. */
   .scroller table {
     display: table;
     width: 100%;
+    max-width: none;
+    margin: 0;
     overflow: visible;
+    background: none;
+    box-shadow: none;
     border-spacing: 0;
     border-collapse: separate;
 
@@ -157,16 +173,31 @@ const { name, columns, rows, statuses } = Astro.props.index;
     overflow-wrap: break-word;
   }
 
+  .scroller tbody tr:hover {
+    background: var(--color-panel);
+  }
+
   /* Only a title may give way: a long word in one is cut before the table grows wider than its box. */
   .scroller .title a {
+    font-weight: 600;
+    text-decoration: none;
     overflow-wrap: anywhere;
   }
 
   .scroller :is(th, td) {
+    min-width: 0;
     border: 0;
     border-bottom: 1px solid var(--color-line);
     text-align: start;
     vertical-align: top;
+  }
+
+  .scroller .title a:hover {
+    text-decoration: underline;
+  }
+
+  .scroller td:is(.id, .date, .progress) {
+    color: var(--color-muted);
   }
 
   .scroller tbody tr:last-child td {
@@ -176,11 +207,13 @@ const { name, columns, rows, statuses } = Astro.props.index;
   .scroller thead {
     position: sticky;
     top: 0;
+    z-index: 1;
     background: var(--color-panel);
   }
 
   .scroller th {
     height: var(--header-height);
+    border-bottom: 2px solid var(--color-edge);
     vertical-align: middle;
   }
 
@@ -191,7 +224,15 @@ const { name, columns, rows, statuses } = Astro.props.index;
     white-space: nowrap;
   }
 
-  /* Two lines to a row: the identifier and the status, then the title. */
+  /* The filter finds these words in a wide table too. */
+  .unit {
+    display: none;
+  }
+
+  /*
+   * Two lines to a row: the identifier and the status, then the title. A roadmap has no identifier, and its progress
+   * takes that place.
+   */
   @container (width < 40rem) {
     .scroller {
       --header-height: 4rem;
@@ -201,13 +242,17 @@ const { name, columns, rows, statuses } = Astro.props.index;
       display: block;
     }
 
+    .scroller thead {
+      border-bottom: 2px solid var(--color-edge);
+    }
+
     .scroller tr:not([hidden]) {
       display: grid;
       grid-template:
         'id status' auto
         'title title' auto / 1fr auto;
       gap: 0 1rem;
-      padding: 0.35rem 0.75rem;
+      padding: 0.6rem 0.9rem;
       border-bottom: 1px solid var(--color-line);
     }
 
@@ -217,12 +262,18 @@ const { name, columns, rows, statuses } = Astro.props.index;
       border: 0;
     }
 
-    .scroller :is(.category, .priority, .folder, .progress, .date) {
+    .scroller :is(.category, .priority, .folder, .date) {
       display: none;
     }
 
-    .id {
+    .id,
+    .progress {
       grid-area: id;
+    }
+
+    /* Away from its heading a bare "5 of 32" does not say what it counts. */
+    .unit {
+      display: inline;
     }
 
     .title {
@@ -243,6 +294,12 @@ const { name, columns, rows, statuses } = Astro.props.index;
 
     .filter:not([hidden]) {
       display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .scroller {
+      border: 1px solid;
     }
   }
 </style>

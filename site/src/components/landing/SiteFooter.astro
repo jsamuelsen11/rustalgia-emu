@@ -1,7 +1,7 @@
 ---
 import type { DocRecord } from '../../lib/doc-records';
 import { statusMeanings } from '../../lib/landing';
-import { REPOSITORY, sourceUrl } from '../../lib/urls';
+import { REPOSITORY, pageUrl, sourceUrl } from '../../lib/urls';
 import StatusBadge from '../StatusBadge.astro';
 
 interface Props {
@@ -33,34 +33,44 @@ const meanings = statusMeanings(guide?.source ?? '');
     <p>
       <a href={REPOSITORY}>The repository on GitHub</a>
     </p>
+    <p>
+      <a href={pageUrl('font-licences.txt')}>Fonts</a>
+    </p>
   </div>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--color-line);
-    background: var(--color-panel);
+    margin-top: 2rem;
+    background: var(--stripes) top / 100% 6px no-repeat var(--color-panel);
   }
 
   .inner {
     max-width: 74rem;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 2.5rem 1rem 3rem;
+  }
+
+  p {
+    max-width: 32rem;
+    margin: 0.5rem 0;
   }
 
   h2 {
-    font-size: 1.1rem;
+    margin: 1.75rem 0 1rem;
+    font-size: 1.5625rem;
   }
 
   dl {
     display: grid;
-    gap: 0.5rem;
-    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+    gap: 0.75rem 2.5rem;
+    margin: 0 0 2rem;
   }
 
   dl > div {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     align-items: baseline;
   }
 

@@ -1,0 +1,23 @@
+---
+// The crab and the name. The crab only decorates, so a screen reader hears the name alone.
+import crab from '../assets/crab.svg';
+---
+
+<img src={crab.src} alt="" width="32" height="32" />
+<span>Rustalgia</span>
+
+<style>
+  /* Two or more pixels of the screen to each pixel of the crab, so that it stays sharp. */
+  img {
+    flex: none;
+    image-rendering: pixelated;
+  }
+
+  span {
+    font-family: var(--font-display);
+    font-synthesis: none;
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+</style>

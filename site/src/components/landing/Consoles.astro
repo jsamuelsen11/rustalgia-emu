@@ -29,7 +29,53 @@ const makers = [...Map.groupBy(CONSOLES, ({ maker }) => maker)];
 </section>
 
 <style>
+  h3 {
+    margin: 1.5rem 0 0;
+  }
+
+  /* A shelf to a row. Each row has one height, so that the planks, which are painted, fall below its cartridges. */
   .tiles {
-    --tile-width: 9rem;
+    --tile-width: 8.5rem;
+    --tile-gap: 0 1.25rem;
+    --row: 7rem;
+    --plank: 0.75rem;
+
+    grid-auto-rows: var(--row);
+    background: repeating-linear-gradient(
+      transparent 0 calc(var(--row) - var(--plank)),
+      var(--color-plank) calc(var(--row) - var(--plank)) calc(var(--row) - 0.25rem),
+      var(--color-plank-side) calc(var(--row) - 0.25rem) var(--row)
+    );
+  }
+
+  /* A cartridge: a grip of three ridges, and a label with the name. */
+  .tiles .tile {
+    display: flex;
+    margin: 1rem 2px calc(var(--plank) + 2px);
+    padding: 1.1rem 0.5rem 0;
+    background:
+      repeating-linear-gradient(var(--color-edge) 0 2px, transparent 2px 4px) center 0.3rem / 2.5rem 10px no-repeat,
+      var(--color-raised);
+    box-shadow: var(--frame);
+  }
+
+  .tiles .tile:hover {
+    box-shadow: var(--frame-action);
+  }
+
+  .tile a {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    padding: 0.2rem 0.4rem;
+    border-top: 4px solid var(--tone);
+    background: var(--color-panel);
+    font-family: var(--font-display);
+    font-synthesis: none;
+    font-size: 1.5625rem;
+    font-weight: 400;
+    line-height: 0.95;
+    text-align: center;
+    text-decoration: none;
   }
 </style>
