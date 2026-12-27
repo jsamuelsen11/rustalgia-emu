@@ -7,7 +7,7 @@ seeds: [P-05]
 level: high
 priority: must
 status: approved
-date: 2026-12-25
+date: 2026-12-27
 ---
 
 # Contain no code that decrypts a game or firmware
@@ -42,9 +42,8 @@ Encrypted means locked with a maker's key or cipher; a fixed shuffling of bytes 
 - **Legal risk:** United States law counts descrambling, beside decrypting,
   as a way around a protection ([`R0-02`][r002-statute]).
   The research records no notice or ruling about the Dreamcast.
-- [`R1-23`][r123-legal] says that games on the Dreamcast's own discs are scrambled, from one tertiary source.
-  A homebrew developer's page, `mc.pp.se/dc/ip.bin.html`, says that only programs on ordinary CDs are
-  (a lead, read on 2026-12-25).
+- Sources disagree on whether games on the Dreamcast's own discs are scrambled,
+  or only programs on ordinary CDs ([`R1-23`][r123-legal]).
   Nobody has tested it for the project, and this requirement holds either way.
 - Compression, and a hash that identifies a game, are not decryption.
 - Whether a GameCube disc counts as encrypted is disputed between the maker
@@ -56,6 +55,7 @@ Encrypted means locked with a maker's key or cipher; a fixed shuffling of bytes 
 
 ## Change log
 
+- 2026-12-27: the note on which discs are scrambled now rests on R1-23, which was corrected.
 - 2026-12-25: first version.
 
 [r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation

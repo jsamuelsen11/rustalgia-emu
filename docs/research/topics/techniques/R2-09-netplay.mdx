@@ -347,7 +347,7 @@ The host drops a reply stamped more than 32 timestamp units before its command
 (the unit is not given in the files read),
 so a slow peer becomes lost packets for the game's own retries
 ([`LAN.cpp`][m-lan] L837-L870, L1040-L1090; [`MPInterface.h`][m-mpi] L43; consequence inferred).
-Its FAQ says more than two instances "will likely not function correctly" ([melonDS FAQ][m-faq]).
+Its FAQ says more than two instances "will likely not function correctly" (melonDS FAQ).
 Its unfinished [netplay][m-np] runs mirror instances of every player's console on every machine,
 fed with inputs tagged by frame; a mirror client is built to load a cartridge, save, and initial state from the host,
 but the host's sending of them is disabled in this file (L69-L71, L473-L496, L524-L550, L606, L815; observed).
@@ -571,8 +571,8 @@ because the guard blocked their listings.
   [`GameConnection.cpp`][mc-gc], [`GameConnection.h`][mc-gch], [`HandShakeMessage.h`][mc-hs], [`Socket.cpp`][mc-sock].
 - mGBA: [`src/gba/sio/lockstep.c`][mg-ls], [`src/gba/sio.c`][mg-sio], [`src/gb/sio/lockstep.c`][mg-gbls],
   [CHANGES][mg-changes].
-- melonDS: [`MPInterface.h`][m-mpi], [`LocalMP.cpp`][m-local], [`LAN.cpp`][m-lan], [`Netplay.cpp`][m-np]; [FAQ][m-faq],
-  undated.
+- melonDS: [`MPInterface.h`][m-mpi], [`LocalMP.cpp`][m-local], [`LAN.cpp`][m-lan], [`Netplay.cpp`][m-np]; FAQ
+  (`melonds.kuribo64.net/faq.php`, not linked), undated.
 - Azahar: [`room.cpp`][az-room].
 - GGPO: [Developer Guide][ggpo-guide], [`ggponet.h`][ggpo-h], [`sync.cpp`][ggpo-sync], [`sync.h`][ggpo-synch],
   [`input_queue.cpp`][ggpo-iq], [`timesync.cpp`][ggpo-ts], [`udp_proto.cpp`][ggpo-udp], [`p2p.cpp`][ggpo-p2p].
@@ -656,7 +656,6 @@ because the guard blocked their listings.
 [m-local]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/net/LocalMP.cpp
 [m-lan]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/net/LAN.cpp
 [m-np]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/net/Netplay.cpp
-[m-faq]: https://melonds.kuribo64.net/faq.php
 [az-room]: https://github.com/azahar-emu/azahar/blob/c5177f309d4f4efac669623dddeb08e2e5262da1/src/network/room.cpp
 [ggpo-guide]: https://github.com/pond3r/ggpo/blob/7ddadef8546a7d99ff0b3530c6056bc8ee4b9c0a/doc/DeveloperGuide.md
 [ggpo-h]: https://github.com/pond3r/ggpo/blob/7ddadef8546a7d99ff0b3530c6056bc8ee4b9c0a/src/include/ggponet.h

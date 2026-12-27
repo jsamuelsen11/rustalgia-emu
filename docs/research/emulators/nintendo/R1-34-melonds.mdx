@@ -357,7 +357,7 @@ it computes the spans of each polygon on each line with the same slope arithmeti
 rasterises tile by tile, and composes the final image.
 It needs OpenGL 4.3 ([`src/GPU3D_Compute.cpp`][m-gpu3d-comp]), so it is unavailable on macOS
 ([melonDS DS README][mds-readme], "Platforms").
-Only the OpenGL renderer has an internal resolution setting ([FAQ][m-faq]),
+Only the OpenGL renderer has an internal resolution setting (FAQ),
 and the software rasteriser's two files never use the scale factor (observed).
 
 **Threads and hand-off.**
@@ -414,7 +414,7 @@ A comment in the wifi routine doubts that enough is saved ([`src/Wifi.cpp`][m-wi
 The cartridge's whole save memory is inside the state,
 so a load replaces the live battery save and pushes it to the frontend ([`CartRetail.cpp`][m-cartretail]).
 The frontend has a setting that redirects regular saves to a separate file once states are loaded or saved
-([FAQ][m-faq], the settings heading for save states),
+(FAQ, the settings heading for save states),
 and it keeps one backup taken before each load, which an undo key restores
 ([`EmuInstance.cpp`][m-emuinstance]; FAQ, "Savestates").
 For battery saves the core passes the whole buffer with the offset and length
@@ -435,7 +435,7 @@ delays each received frame until its own clock reaches the frame's time,
 and computes how far it may run before it must wait for the host ([`src/Wifi.cpp`][m-wifi]).
 The transport is a small interface with three implementations: local, LAN,
 and netplay ([`src/net/MPInterface.h`][m-mpi]).
-The [FAQ][m-faq] says local multiplayer "is currently unstable due to the timing requirements",
+The FAQ says local multiplayer "is currently unstable due to the timing requirements",
 and that more than two instances "will likely not function correctly".
 The unfinished netplay runs mirror instances of every player's console on every machine, fed with frame-tagged inputs;
 the host's sending of the cartridge, save, and initial state is disabled,
@@ -646,7 +646,7 @@ and that melonDS and DeSmuME offer a GDB server instead of a built-in debugger.
   no game identity is checked, key input and SD images are left out, wifi state is doubtful,
   and a load replaces the battery save unless the separate-file setting is on
   (read in [`src/Savestate.cpp`][m-savestate], [`src/Savestate.h`][m-savestate-h], [`src/NDS.cpp`][m-nds-cpp],
-  [`src/Wifi.cpp`][m-wifi], [`CartRetail.cpp`][m-cartretail], and the [FAQ][m-faq]).
+  [`src/Wifi.cpp`][m-wifi], [`CartRetail.cpp`][m-cartretail], and the FAQ).
   The [melonDS DS README][mds-readme] lists DSi mode as having no save states, and so no rewind or run-ahead.
 - **The project depends on one maintainer.**
   The lead developer holds 1,585 commits against 352 for the next contributor,
@@ -738,7 +738,7 @@ Repository notes and files:
 melonDS, project documents:
 
 - [README][m-readme]; [`CMakeLists.txt`][m-cmake]; [`src/CMakeLists.txt`][m-src-cmake]; [CI workflows][m-workflows].
-- [Release notes][m-rel], releases 0.8.3 to 1.1; [FAQ][m-faq] (no version shown).
+- [Release notes][m-rel], releases 0.8.3 to 1.1; FAQ (`melonds.kuribo64.net/faq.php`, not linked) (no version shown).
 - Pull requests, descriptions only: [1826][pr-1826]; [1955][pr-1955]; [2235][pr-2235] (last updated 2025-01-18).
 - Issue [1091][i-1091].
 - Repository metadata: [contributors][m-contrib]; [tracker][m-issues].
@@ -804,7 +804,6 @@ no$gba, prose only (version 3.06, dated 14 Apr 2025 on its [home page][nocash-ho
 [m-src-cmake]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/CMakeLists.txt
 [m-workflows]: https://github.com/melonDS-emu/melonDS/tree/ff972523f8a70e877dd054439876c3c8c6b79197/.github/workflows
 [m-rel]: https://github.com/melonDS-emu/melonDS/releases
-[m-faq]: https://melonds.kuribo64.net/faq.php
 [m-nds-h]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/NDS.h
 [m-nds-cpp]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/NDS.cpp
 [m-args]: https://github.com/melonDS-emu/melonDS/blob/ff972523f8a70e877dd054439876c3c8c6b79197/src/Args.h

@@ -753,8 +753,7 @@ This note is not legal advice.
   ([XboxDevWiki, "APU"](https://xboxdevwiki.net/index.php?oldid=7415)).
   The library loads the encoder's program: "The EP code is loaded by DirectSound.
   The EP is not programmable using DirectSound APIs." (same page).
-  The walled-tier emulator says "Surround Sound isn't implemented in xemu yet."
-  ([xemu, FAQ](https://xemu.app/docs/faq/)).
+  The walled-tier emulator says "Surround Sound isn't implemented in xemu yet." (xemu, FAQ).
 - Microsoft's block diagram places an XMA decoder in the Xbox 360's I/O chip
   ([Hot Chips 17 slides](https://old.hotchips.org/wp-content/uploads/hc_archives/hc17/3_Tue/HC17.S8/HC17.S8T4.pdf)),
   and Wikipedia says "Sound files for games are encoded using Microsoft's XMA audio format."
@@ -909,8 +908,7 @@ records no key, key layout, or secret value.
   ([Cemu, `src/Cafe/Filesystem/FST/FST.cpp`](https://github.com/cemu-project/Cemu/blob/2f49c079da1d50b85cea0ed99aedda58846b3523/src/Cafe/Filesystem/FST/FST.cpp),
   commit `2f49c079`, observed; an implementation's account).
   The file holds no key value; it was screened for 32-character hexadecimal strings before it was read.
-- Citra's FAQ also says it runs encrypted 3DS games only with keys the user dumps
-  ([Citra site archive, FAQ](https://citra.azahar-emu.org/wiki/faq/)).
+- Citra's FAQ also says it runs encrypted 3DS games only with keys the user dumps (Citra site archive, FAQ).
   This sorts the systems by [R0-02](../../policy/R0-02-legal-baseline.mdx)'s options 1 to 3 (inference);
   [option 11](#11-plain-images-only-or-content-that-the-user-decrypts) recommends one, and the choice is the owner's.
 
@@ -938,7 +936,7 @@ records no key, key layout, or secret value.
   as it cannot boot games with an unmodified retail one,
   plus a disk image it also offers pre-built without copyrighted content
   ([xemu, "Required Files"](https://xemu.app/docs/required-files/)).
-  Citra recommends maker system files for accuracy ([Citra site archive, FAQ](https://citra.azahar-emu.org/wiki/faq/)).
+  Citra recommends maker system files for accuracy (Citra site archive, FAQ).
 
 #### System software that games call
 
@@ -1010,8 +1008,7 @@ Costs and gains are the note's reasoning from the findings (inference) unless a 
 - **What:** implement the services games call (kernel functions, libraries, modules, IOS requests) as host code.
 - **Costs:** each interface must be reimplemented and kept compatible with what games expect;
   libraries linked into games (GameCube, Wii, Xbox) offer no clean boundary.
-- **Gains:** no boot firmware, though some features need the user's system files
-  ([Citra site archive, FAQ](https://citra.azahar-emu.org/wiki/faq/)); fast.
+- **Gains:** no boot firmware, though some features need the user's system files (Citra site archive, FAQ); fast.
 - **Used by:** PPSSPP, Play!, Xenia, and Azahar, by their READMEs
   ([PPSSPP](https://github.com/hrydgard/ppsspp/blob/77106069bf68fd80d4a7a5a519ae9d06b5677c4b/README.md),
   [Play!](https://github.com/jpd002/Play-/blob/1f27232772e484bfb79364b751b84f41f4c87481/README.md),
@@ -1116,8 +1113,7 @@ Costs and gains are the note's reasoning from the findings (inference) unless a 
 - **Costs:** threads need the guest's memory ordering and atomic operations and careful synchronisation;
   interleaving is slower for symmetric multi-core guests.
 - **Gains:** threads use host cores; interleaving is deterministic.
-- **Used by:** Dolphin names CPU, GPU, and DSP as tasks that run well on separate threads
-  ([Dolphin, FAQ](https://dolphin-emu.org/docs/faq/)).
+- **Used by:** Dolphin names CPU, GPU, and DSP as tasks that run well on separate threads (Dolphin, FAQ).
 
 ### 11. Plain images only, or content that the user decrypts
 
@@ -1204,8 +1200,7 @@ These are recommendations for the owner, who decides; the pull request lists the
   (PS2, Wii, PSP),
   and host threads for the cores of symmetric multi-core guests
   (Xbox 360, Wii U, 3DS, Vita)
-  with the guest's memory ordering, plus the GPU and DSP on their own threads
-  where [Dolphin's FAQ](https://dolphin-emu.org/docs/faq/) shows that works.
+  with the guest's memory ordering, plus the GPU and DSP on their own threads where Dolphin's FAQ shows that works.
   Interleaving is deterministic, which testing needs, but it is slower for symmetric guests.
 - **Content (option 11):** accept content the user has decrypted with their own tools, never embed or derive keys,
   and leave decryption out of the emulator: the first variant of
@@ -1520,7 +1515,7 @@ Emulator projects' documentation, data, and code (implementations' accounts):
   [pull request #12259](https://github.com/dolphin-emu/dolphin/pull/12259), and
   [commit `59e7c193`](https://github.com/dolphin-emu/dolphin/commit/59e7c1938079503724b68d78e1e5eb552cf056b7), read
   through GitHub's interface for programs.
-- Dolphin, [FAQ](https://dolphin-emu.org/docs/faq/); wiki, "Audio Emulation",
+- Dolphin, FAQ (`dolphin-emu.org/docs/faq/`, not linked); wiki, "Audio Emulation",
   `wiki.dolphin-emu.org/index.php?title=Audio_Emulation`, not linked:
   [R1-17](../nintendo/R1-17-gamecube-wii-wii-u-family.mdx) closed the page in the register,
   because it gives DSP ROM dumping steps
@@ -1570,9 +1565,9 @@ Emulator projects' documentation, data, and code (implementations' accounts):
   ["HLE Audio Comes to Citra"](https://citra.azahar-emu.org/entry/hle-audio-comes-to-citra/) (2016-05-20),
   ["Accurate Audio Emulation Has Arrived"](https://citra.azahar-emu.org/entry/accurate-audio-emulation/) (2018-12-07),
   ["Hardware Renderer Updates"](https://citra.azahar-emu.org/entry/improvements-to-hardware-renderer/) (2018-03-10),
-  and the [FAQ](https://citra.azahar-emu.org/wiki/faq/).
-- xemu, prose of a walled emulator: [home page](https://xemu.app/), [FAQ](https://xemu.app/docs/faq/),
-  and ["Required Files"](https://xemu.app/docs/required-files/).
+  and the FAQ (`citra.azahar-emu.org/wiki/faq/`, not linked).
+- xemu, prose of a walled emulator: [home page](https://xemu.app/), FAQ
+  (`xemu.app/docs/faq/`, not linked), and ["Required Files"](https://xemu.app/docs/required-files/).
 
 Wikipedia, raw wikitext (tertiary):
 

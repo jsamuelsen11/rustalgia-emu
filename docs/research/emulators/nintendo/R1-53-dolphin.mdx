@@ -174,7 +174,7 @@ and a full replacement ends the block ([`Jit.cpp`][d-jit], L434-L441 and L1411-L
 
 **Per-game settings.**
 `Data/Sys/GameSettings` holds 1,887 files, 28 % of all listed paths (counted; none opened).
-The [FAQ][d-faq] gives the reason: Dolphin's defaults favour speed,
+The FAQ gives the reason: Dolphin's defaults favour speed,
 and some games need more accurate and more demanding settings to run properly.
 
 ### Threads and determinism
@@ -476,7 +476,7 @@ No third-party results that include Dolphin were found (searched the sources abo
 ### Project history and practice
 
 - **History.**
-  The [FAQ][d-faq] says Dolphin "was first developed as closed source in 2003, and as open source since 2008".
+  The FAQ says Dolphin "was first developed as closed source in 2003, and as open source since 2008".
   The pinned commit has 46,448 commits behind it, and the contributor list has 803 entries, anonymous ones included
   (GitHub API, page counts).
   After 2008 known developers committed without review;
@@ -628,7 +628,7 @@ Dolphin's licence allows use under GPL-3.0, if the ROM is under the project lice
 - **A fast default is paid for with per-game exceptions.**
   1,887 settings files ship with the emulator, and bounding box is off unless one of them enables it.
   Nor is the default output hardware-exact: scaled copies and 24-bit colour are on ([R2-05][r205-acc]).
-  That the default causes the files is an inference from the [FAQ][d-faq] and from the [wiki's][w-config] remark
+  That the default causes the files is an inference from the FAQ and from the [wiki's][w-config] remark
   that Dolphin "will usually disable Dual Core in games that are especially sensitive".
 - **Two recompilers and an interpreter, up to three implementations of an instruction.**
   The cached interpreter calls the interpreter's routines ([`CachedInterpreter.cpp`][d-cached], L395-L410).
@@ -755,7 +755,8 @@ Dolphin repository, [dolphin-emu/dolphin][d-repo]:
 
 Dolphin's site, as captures, and its wiki:
 
-- [FAQ][d-faq] and [compatibility list][d-compat], captures of 2026-11-12, read 2026-11-28.
+- FAQ (`web.archive.org/web/20261112214321/https://dolphin-emu.org/docs/faq/`, not linked)
+  and [compatibility list][d-compat], captures of 2026-11-12, read 2026-11-28.
 - ["Making developers more productive"][b-infra], 2015-01-25, capture of 2026-03-12;
   ["Relicensing Dolphin: The long road to GPLv2+"][b-relicense], 2015-05-25, capture of 2026-04-29;
   ["Ubershaders: A Ridiculous Solution to an Impossible Problem"][b-uber], 2017-07-30, capture of 2026-11-03;
@@ -797,7 +798,6 @@ Other projects, read 2026-11-28:
 [d-dsp]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/Core/HW/DSP.cpp
 [d-dspcore]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/Core/DSP/DSPCore.cpp
 [d-dsplle]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/Core/HW/DSPLLE/DSPLLE.cpp
-[d-faq]: https://web.archive.org/web/20261112214321/https://dolphin-emu.org/docs/faq/
 [d-fifo]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/VideoCommon/Fifo.cpp
 [d-fifofile]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/Core/FifoPlayer/FifoDataFile.cpp
 [d-fifoplayer]: https://github.com/dolphin-emu/dolphin/blob/44a1e006d172b426c489581ee1c362b82438438d/Source/Core/Core/FifoPlayer/FifoPlayer.cpp

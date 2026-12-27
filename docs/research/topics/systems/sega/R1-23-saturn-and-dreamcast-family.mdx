@@ -21,8 +21,9 @@ is the only open-tier Dreamcast emulator found.
 
 The legal picture is mild for the Saturn and sharper for the Dreamcast.
 Saturn game data is not encrypted (inference), and the respected Saturn emulators need the user's BIOS dump.
-Dreamcast executables are scrambled, and Flycast and Redream can boot games through their own high-level BIOS,
-which then descrambles them itself (inference); Redream and erings patch the region check.
+Some Dreamcast executables are scrambled, and sources disagree on whether those of games on GD-ROM are.
+Flycast and Redream can boot games through their own high-level BIOS,
+which then descrambles what is scrambled itself (inference); Redream and erings patch the region check.
 No Sega notice, suit, or statement against an emulator of either console was found.
 
 For Rustalgia, the Saturn's two SH-2s need full cache emulation and tight bus timing,
@@ -454,13 +455,18 @@ It is not legal advice.
   ([R1-02, media][r102-media]; [R1-06][r106-patterns]).
   So [R0-02 option 1][r002-o1] fits, subject to R0-02's undecided question whether such a check is an access control
   ([R0-02, open questions][r002-open]).
-  Dreamcast executables are scrambled on the GD-ROM and unscrambled in memory,
-  and the scheme fell through MIL-CD loading in 2000
+  Sources disagree on which Dreamcast executables are scrambled (correction of 2026-12-27).
+  Wikipedia says that those on a GD-ROM are, that the console unscrambles them in memory,
+  and that the scheme fell through MIL-CD loading in 2000
   ([Wikipedia, "GD-ROM"][w-gdrom], "Dreamcast console"; tertiary, citing a fan site).
+  Comstedt says the reverse: the console loads the file of an ordinary CD in a shuffled order,
+  so it has to be scrambled first, and does not do so for a GD-ROM
+  ([Comstedt, "IP.BIN and 1ST_READ.BIN"][mc-ipbin]; a lead, read again on 2026-12-27).
+  Neither was tested.
   The statute counts descrambling a scrambled work as circumvention
   ([R0-02, "The statute"][r002-statute]);
-  with the user's BIOS the console's code descrambles, but a high-level BIOS
-  that boots a GD-ROM image does it itself (inference).
+  with the user's BIOS the console's code descrambles,
+  but a high-level BIOS that boots an image with a scrambled executable does it itself (inference).
 - Firmware.
   [Mednafen][mdf-ss], Beetle Saturn, Kronos, [Ymir][ymir], Demul, lxdream for games, and Deecy need the user's dump
   ([R0-02 option 4][r002-o4]); Ymir's low-level CD block needs a second, the drive's ROM.
@@ -619,7 +625,7 @@ The options answer four questions, and the recommendation takes one answer to ea
   or both.
 - **Costs:** a dump is a barrier for users;
   a Saturn high-level BIOS lags in compatibility (libretro) and no open source read lists the services it must provide;
-  a Dreamcast high-level BIOS must descramble GD-ROM executables itself, the statute's wording.
+  a Dreamcast high-level BIOS must descramble scrambled executables itself, the statute's wording.
 - **Gains:** a dump reproduces the console exactly and keeps descrambling in Sega's code;
   a high-level BIOS needs nothing from Sega
   ([R0-02 option 5][r002-o5]) and, by [Redream][rd-2020]'s claim, can match the retail BIOS.
@@ -651,7 +657,7 @@ The owner decides each of these; the pull request lists them.
 
 ## Implications for Rustalgia
 
-- [R2-12][phase2] must decide whether a Dreamcast high-level BIOS descrambles GD-ROM executables itself,
+- [R2-12][phase2] must decide whether a Dreamcast high-level BIOS descrambles scrambled executables itself,
   since that is the statute's wording, and whether Rustalgia follows the console's region check.
 - [R2-01][phase2] and the scheduler work must budget for two SH-2s with full caches on one bus,
   which [Mednafen][mdf-ss] and [Ymir][ymir-032] show to be the Saturn's main cost (How hard).
@@ -669,6 +675,9 @@ The owner decides each of these; the pull request lists them.
   No open source read lists them: the [Yabause wiki][yabause-wiki] has no BIOS page,
   [Mednafen's prose][mdf-ss] has none, and the high-level BIOSes are closed;
   a [phase 5][phase5] test on a Saturn that observes calls from a homebrew program would answer it.
+- Are the executables of Dreamcast games on GD-ROM scrambled, or only those on ordinary CDs?
+  A [phase 5][phase5] test would answer it: on a Dreamcast, a homebrew program on an ordinary CD,
+  once scrambled and once not, and the main program of a game disc that the tester owns.
 - Do Dreamcast games depend on the SH-4's approximate FIPR and FTRV results ([R1-03][r103-open])?
   Comparing an exact model with a Dreamcast in [phase 5][phase5] would answer it.
 

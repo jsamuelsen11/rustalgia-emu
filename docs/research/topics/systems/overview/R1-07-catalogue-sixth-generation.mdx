@@ -184,6 +184,8 @@ Protection and firmware (sources in the bullets below):
   The console unscrambles a GD-ROM's executable in memory,
   and its disc security was undone through its support for the MIL-CD format, by an exploit released in June 2000
   (same article, "Dreamcast console").
+  Another source says that only programs on ordinary CDs are scrambled, so which are is not settled
+  ([R1-23](../sega/R1-23-saturn-and-dreamcast-family.mdx#legal-exposure); correction of 2026-12-27).
   The console also has regional lock-out (Wikipedia, "Dreamcast", "Game library").
 - Sega Retro's technical page gives a 2 MiB system ROM and 128 KiB of flash, citing Sega documents hosted on Sega Retro,
   which the register closes, so those figures are not relied on (Sega Retro, technical specifications, citations).
@@ -669,8 +671,8 @@ and the surveys [R1-11, R1-13, R1-17, R1-20, R1-21, and R1-24][surveys].
   - optional for the Dreamcast ([Flycast][lr-flycast]) and for most GameCube games ([Dolphin][lr-dolphin])
     (libretro documentation);
   - needed by some Wii games: Dolphin says "Some games may require files only found in a full NAND dump to work
-    correctly." ([Dolphin, "NAND Usage Guide"][dolphin-nand], capture of 2026-10-23 00:17:25; the live page answers
-    scripts with a bot challenge, research log);
+    correctly." (Dolphin, "NAND Usage Guide", capture of 2026-10-23 00:17:25; the live page answers scripts with a bot
+    challenge, research log);
   - optional for the Wii U's system libraries: Cemu "emulates parts of these system RPL files",
     and supplying them "can improve compatibility with some OS functions and features that Cemu doesn't emulate fully
     or correctly" ([Cemu Wiki, "System RPL Files"][cemu-rpl], "Description", revision of 2026-06-23);
@@ -789,7 +791,7 @@ and the surveys [R1-11, R1-13, R1-17, R1-20, R1-21, and R1-24][surveys].
   the survey column shows which have an emulator survey behind them.
 - Every major system here encrypts, signs, authenticates, or scrambles its software.
   [R0-02][r002-us] records that the statute's definition of circumventing includes descrambling a scrambled work,
-  so the Dreamcast's scrambled executables fall within its wording (inference).
+  so whichever Dreamcast executables are scrambled fall within its wording (inference).
 - Among its [questions no court was found to have decided][r002-open],
   R0-02 lists whether a cartridge-era lock-out on an unencrypted game, such as a logo comparison, a lock-out chip,
   or a region check, is an access control,
@@ -927,8 +929,9 @@ Emulator documentation, prose only:
 - [PPSSPP README][ppsspp]; the quoted line confirmed at commit `77106069`.
 - [Azahar README][azahar]; the cited sentence confirmed at commit `cf42aef2`.
 - [Teakra README][teakra]; commit `3d697a18`.
-- [Dolphin, "NAND Usage Guide"][dolphin-nand], Wayback Machine capture of 2026-10-23 00:17:25;
-  the live page refuses scripts.
+- Dolphin, "NAND Usage Guide"
+  (`web.archive.org/web/20261023001725/https://dolphin-emu.org/docs/guides/nand-usage-guide/`, not linked), Wayback
+  Machine capture of 2026-10-23 00:17:25; the live page refuses scripts.
 - [Cemu Wiki, "System RPL Files"][cemu-rpl], read as raw wikitext; revision 19854 of 2026-06-23.
 
 Project documents:
@@ -1066,7 +1069,6 @@ Project documents:
 [w-game-gadget]: https://en.wikipedia.org/w/index.php?oldid=1353062161
 [w-jxd]: https://en.wikipedia.org/w/index.php?oldid=1359557491
 [xdw-main]: https://xboxdevwiki.net/index.php?title=Main_Page&oldid=7423
-[dolphin-nand]: http://web.archive.org/web/20261023001725/https://dolphin-emu.org/docs/guides/nand-usage-guide/
 [cemu-rpl]: https://wiki.cemu.info/index.php?title=System_RPL_Files&oldid=19854
 [xenia-kernel]: https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/docs/kernel.md
 [mc-dc]: http://mc.pp.se/dc/

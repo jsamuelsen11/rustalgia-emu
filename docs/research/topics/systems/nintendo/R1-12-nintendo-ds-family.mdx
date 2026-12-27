@@ -132,7 +132,7 @@ that "uses compute shaders to closely reproduce the DS GPU's rasterization algor
 The same post rates the software renderer highly for accuracy but notes it cannot be upscaled,
 and calls the OpenGL one "prone to all sorts of problems and glitches".
 Local wireless play runs between instances on one machine or over a LAN,
-which the post says needs a good wired network (lead); the [FAQ][melonds-faq] warns that LAN play rarely holds,
+which the post says needs a good wired network (lead); the FAQ warns that LAN play rarely holds,
 and says online play goes through an emulated access point.
 The FAQ also says more than two instances "will likely not function correctly"
 ([R2-09, "Links between instances in one process"](../../techniques/R2-09-netplay.mdx#links-between-instances-in-one-process));
@@ -149,12 +149,12 @@ That the low-level path uses [Teakra][teakra] is (from memory); no melonDS page 
 Firmware handling changed in 0.9.4, which uses DraStic's open-source BIOS replacement
 and generates a non-bootable firmware
 ([release notes][melonds-rel]);
-the FAQ's statement that dumps are needed is older than that ([FAQ][melonds-faq]; inference from the dates).
+the FAQ's statement that dumps are needed is older than that (FAQ; inference from the dates).
 DSi mode needs the user's DSi BIOS, firmware, and a NAND image of about 240 MB.
 The FAQ and the downloads page link dumping tools; they were not followed (research log).
 Other features are a GDB stub, no$gba's debug registers, DLDI, flash-cart emulation, Slot-2 add-ons, and cheats.
-Release 1.1 ships for Windows, macOS, Linux, FreeBSD, NetBSD, and OpenBSD on x64 and ARM64
-where built ([downloads][melonds-dl]); the FAQ says unofficial ports are not supported.
+Release 1.1 ships for Windows, macOS, Linux, FreeBSD, NetBSD, and OpenBSD on x64 and ARM64 where built (downloads);
+the FAQ says unofficial ports are not supported.
 
 In 2026 the lead developer wrote that "the melonDS codebase isn't in a good state"
 ([New horizons][mb-263]; lead),
@@ -442,7 +442,7 @@ these are the points of difficulty that the emulators' own prose confirms.
 - **3D is exact-pixel and line-limited.**
   Only one emulator passes most of polyrastertest (table above).
 - **Wireless needs tight timing.**
-  The melonDS FAQ says Nintendo's local protocol "requires tight timing for a good connection" ([FAQ][melonds-faq]).
+  The melonDS FAQ says Nintendo's local protocol "requires tight timing for a good connection" (FAQ).
 - **The DSi adds a new machine.**
   [DSiBrew][dsibrew-hw] gives an ARM9 at 133 MHz in DSi mode, a Teak DSP at 133 MHz, 16 MiB of RAM, two cameras,
   and 240 MB of NAND, as DSiBrew gives the unit.
@@ -697,8 +697,8 @@ Repository notes and files:
 
 Emulators and frontends:
 
-- [melonDS README][melonds]; [melonDS site][melonds-site]; [FAQ][melonds-faq]; [downloads][melonds-dl];
-  [release notes][melonds-rel] (releases 0.9 to 1.1).
+- [melonDS README][melonds]; [melonDS site][melonds-site]; FAQ (`melonds.kuribo64.net/faq.php`, not linked); downloads
+  (`melonds.kuribo64.net/downloads.php`, not linked); [release notes][melonds-rel] (releases 0.9 to 1.1).
 - melonDS blog, lead: [1.0 RC][mb-216] (2024-11-21); [Having fun with DSP HLE][mb-231] (2025-07-31); [1.1][mb-240]
   (2025-11-18); [The DS cartridge interface][mb-251] (2026-02-28); [Bit of plans][mb-260] (2026-06-21); [blarg][mb-262]
   (2026-09-27); [New horizons][mb-263] (2026-10-07); [Restricting pull requests][mb-267] (2026-11-24).
@@ -783,8 +783,6 @@ Law, policy, and press:
 [melonds]: https://github.com/melonDS-emu/melonDS
 [melonds-rel]: https://github.com/melonDS-emu/melonDS/releases
 [melonds-site]: https://melonds.kuribo64.net/
-[melonds-faq]: https://melonds.kuribo64.net/faq.php
-[melonds-dl]: https://melonds.kuribo64.net/downloads.php
 [mb-216]: https://melonds.kuribo64.net/comments.php?id=216
 [mb-231]: https://melonds.kuribo64.net/comments.php?id=231
 [mb-240]: https://melonds.kuribo64.net/comments.php?id=240

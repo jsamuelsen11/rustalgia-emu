@@ -235,8 +235,8 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
 ### Multi-system emulators
 
 - mGBA supports "Game Boy and Game Boy Color games", the camera and printer, a local link cable, and a long mapper list,
-  with partial Super Game Boy support ([mGBA README][mgba]; [mGBA FAQ][mgba-faq]).
-  Its FAQ says "Most games work but there are still plenty of bugs" ([mGBA FAQ][mgba-faq]).
+  with partial Super Game Boy support ([mGBA README][mgba]; mGBA FAQ).
+  Its FAQ says "Most games work but there are still plenty of bugs" (mGBA FAQ).
   It runs on Windows, macOS, Linux, FreeBSD, the 3DS, Switch, Wii, and Vita, with no official Android or iOS build,
   and as libretro and OpenEmu cores (same page).
   The libretro core offers Game Boy, Super Game Boy, Color, and Advance models and optional boot ROM files
@@ -513,7 +513,7 @@ the tier is this note's, by [ADR 0006][adr6]'s closed test
   "The cartridge ROM has no chance of executing any instructions before the boot ROM is unmapped"
   ([GB: Complete Technical Reference][gbctr], chapter 8).
   The known dumps took die inspection or clock glitching
-  (same chapter, section 8.2; also [Gekkio, "Dumping the Super Game Boy 2 boot ROM"][gekkio-sgb2], lead),
+  (same chapter, section 8.2; also Gekkio, "Dumping the Super Game Boy 2 boot ROM", lead),
   so [R0-02's option 4][r0-02-o4] asks more of a user here than on consoles whose BIOS a program can read (inference).
 - The Super Game Boy has two firmware parts: the 256-byte boot ROM in its Game Boy chip,
   and the SNES program on the cartridge, which itself verifies the logo and checksum
@@ -685,7 +685,7 @@ Emulators, open tier:
   [automation results][sb-auto] (version 1.0.5); release v1.0.5.
 - [docboy README][docboy]; [GameRoy README][gameroy]; [rboy README][rboy]; [PyBoy README][pyboy];
   [binjgb README][binjgb]; [Gearboy README][gearboy] (release 3.8.22); [Mooneye GB README][mooneye-gb].
-- [mGBA README][mgba] and [FAQ][mgba-faq]
+- [mGBA README][mgba] and FAQ (`mgba.io/faq.html`, not linked)
   (release 0.10.5);
   [higan README][higan]; [ares README][ares] and [site][ares-site] (v148); [bsnes README][bsnes];
   [MesenCE README][mesence] (2.2.1); [RetroArch platforms page][retroarch] (1.22.2); [Lemuroid README][lemuroid];
@@ -734,8 +734,8 @@ References:
   ["CGB Registers"][pd-cgb], ["SGB Functions"][pd-sgb]; and "The Cartridge Header",
   `src/The_Cartridge_Header.md` at the same commit, not linked because it holds the boot logo's bytes,
   as in [R1-01][r1-01].
-- Gekkio, [GB: Complete Technical Reference][gbctr], revision 199 (2026-11-06);
-  ["Dumping the Super Game Boy 2 boot ROM"][gekkio-sgb2]
+- Gekkio, [GB: Complete Technical Reference][gbctr], revision 199 (2026-11-06); "Dumping the Super Game Boy 2 boot ROM"
+  (`gekkio.fi/blog/2015/dumping-the-super-game-boy-2-boot-rom/`, not linked)
   (2015, a personal blog, so a lead), read with code blocks set aside.
 - [awesome-gbdev][awesome]; [libretro core pages][lr-index]: [Gambatte][lr-gambatte], [SameBoy][lr-sb],
   [Gearboy][lr-gearboy] (2026-11-03), [mGBA][lr-mgba], [VBA-M][lr-vbam], [TGB Dual][lr-tgbdual], [bsnes][lr-bsnes]
@@ -799,7 +799,6 @@ Project documents:
 [gearboy]: https://github.com/drhelius/Gearboy
 [mooneye-gb]: https://github.com/Gekkio/mooneye-gb
 [mgba]: https://github.com/mgba-emu/mgba
-[mgba-faq]: https://mgba.io/faq.html
 [higan]: https://github.com/higan-emu/higan
 [ares]: https://github.com/ares-emulator/ares
 [ares-site]: https://ares-emu.net/
@@ -870,7 +869,6 @@ Project documents:
 [pd-cgb]: https://github.com/gbdev/pandocs/blob/f7f7b064f4de36cf9cb1372d1937e8e662a065cb/src/CGB_Registers.md
 [pd-sgb]: https://github.com/gbdev/pandocs/blob/f7f7b064f4de36cf9cb1372d1937e8e662a065cb/src/SGB_Functions.md
 [gbctr]: https://gekkio.fi/files/gb-docs/gbctr.pdf
-[gekkio-sgb2]: https://gekkio.fi/blog/2015/dumping-the-super-game-boy-2-boot-rom/
 [awesome]: https://github.com/gbdev/awesome-gbdev
 [lr-index]: https://docs.libretro.com/
 [lr-gambatte]: https://docs.libretro.com/library/gambatte/

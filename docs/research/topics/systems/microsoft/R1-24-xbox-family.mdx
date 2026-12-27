@@ -54,8 +54,8 @@ those two suites as oracles, the Xbox 360 second, and the Xbox One and Series no
   then one verification pass, by three fresh verifiers each on one slice, checked each claim against its source,
   and a fix pass fetched every disputed source again before applying or declining a finding (research log).
 - Every emulator was read from prose and repository metadata only, whatever its tier.
-  No emulator source file, issue, pull request, or emulator wiki page was opened beyond the [Xenia FAQ][xenia-faq],
-  the [Canary FAQ][canary-faq], and the [roadmap][xenia-roadmap].
+  No emulator source file, issue, pull request, or emulator wiki page was opened beyond the Xenia FAQ, the Canary FAQ,
+  and the [roadmap][xenia-roadmap].
   No key, fuse, CPU-key, bootloader, MCPX ROM, BIOS, HDD-image, or dumping page was opened, and no firmware, disk image,
   game, or key was downloaded.
 - Markers follow the [research guide][guide].
@@ -157,31 +157,30 @@ not linked.
   that TCG is a dynamic binary translator is from memory.
   Its libretro port offers a host-FPU option for x87 code that is "Faster but may have minor inaccuracies"
   ([libretro, "xemu"][lr-xemu]).
-  Unimplemented paths stop the emulator: "xemu will assert, which forces execution to stop" ([xemu FAQ][xemu-faq]).
+  Unimplemented paths stop the emulator: "xemu will assert, which forces execution to stop" (xemu FAQ).
 - Graphics run on OpenGL or Vulkan; an OpenGL 4.0 GPU is the minimum
   ([xemu, "About"][xemu-about]),
   and macOS uses OpenGL because MoltenVK lacks the geometry shaders its Vulkan renderer needs
   ([libretro, "xemu"][lr-xemu]).
   It scales rendering, takes snapshots, supports four controllers, System Link,
-  and the Insignia replacement for Xbox Live, and has no surround sound yet
-  ([xemu home page][xemu-home]; [FAQ][xemu-faq]).
+  and the Insignia replacement for Xbox Live, and has no surround sound yet ([xemu home page][xemu-home]; FAQ).
 - Its developer pages cover host, guest, and graphics debugging, the last with tools such as nv2a-trace, RenderDoc,
   and Nsight ([xemu, "Graphics Debugging"][xemu-gfx]),
   and ask for test cases "as hardware tests in the PGRAPH test suite" ([xemu developer guide][xemu-dev]).
 - Firmware: it needs "MCPX Boot ROM Image", "Flash ROM Image (BIOS)", and "Hard Disk Image",
   and says "The only legal way to acquire these files is to dump them from your real, physical Xbox"
   ([xemu, "Required Files"][xemu-req]).
-  The FAQ asks for dumps from a version 1.0 console ([xemu FAQ][xemu-faq]).
+  The FAQ asks for dumps from a version 1.0 console (xemu FAQ).
   The next section's legal findings cover why it needs a debug or modified flash image.
 - The hard-disk image is offered pre-built, "free of any copyrighted content", holding xemu-dashboard, an open dashboard
   ([xemu, "Required Files"][xemu-req]; [xemu, "Dashboard"][xemu-dash]),
-  because "we can't legally ship the original Xbox dashboard" ([xemu FAQ][xemu-faq]).
+  because "we can't legally ship the original Xbox dashboard" (xemu FAQ).
   The dashboard's repository, `xemu-project/xemu-dashboard`, and the image's, `xemu-project/xemu-hdd-image`,
   are closed as system software and not linked.
-- Discs must be "xiso" images ([xemu, "Disc Images"][xemu-disc]); that page links a disc-dumping guide,
+- Discs must be "xiso" images (xemu, "Disc Images"); that page links a disc-dumping guide,
   and a developer page describes disassembling the boot ROM and kernel; neither was followed (observed).
 - Hosts: Windows on x86-64 and Arm64, macOS, and Linux as AppImage, Flatpak, and a PPA
-  ([xemu download page][xemu-dl]); "There are currently no plans for a mobile port" ([xemu FAQ][xemu-faq]).
+  ([xemu download page][xemu-dl]); "There are currently no plans for a mobile port" (xemu FAQ).
 - [XQEMU][xqemu-site], 671 stars and still pushed (metadata),
   was the "low-level system emulator for the original Xbox and Sega Chihiro" from which xemu forked,
   and now sends users to xemu, "which makes different accuracy tradeoffs but has much better performance as-is" (site).
@@ -311,7 +310,7 @@ not linked.
 - Its roadmap says that output matching a console's exactly is not possible with its approach
   ([Xenia roadmap][xenia-roadmap]).
   Its FAQ says it runs on Windows, on Linux only under Wine, not on macOS, needs AVX, has weak audio,
-  "will never connect to official Xbox Live servers", and "cannot run original Xbox games" ([Xenia FAQ][xenia-faq]).
+  "will never connect to official Xbox Live servers", and "cannot run original Xbox games" (Xenia FAQ).
   The FAQ points to a game-dumping guide in its Quickstart pages and to a container-dumping tool; neither was followed,
   and the Quickstart pages are closed here.
 - [Xenia Canary][canary], "an experimental fork", is pushed and released several times a day,
@@ -321,7 +320,7 @@ not linked.
   "The official Microsoft Xbox Development Kits (XDKs) are not to be used for any information added to the project",
   comments say how each fact was found, and game-specific conditionals are banned
   ([Canary contributing guide][canary-contrib]).
-  Its FAQ adds that a stock console can dump games ([Canary FAQ][canary-faq]).
+  Its FAQ adds that a stock console can dump games (Canary FAQ).
 - [Xenia Edge][edge] is "yet another experimental fork", based on Canary,
   that claims "all known games at least get to gameplay" on "RTX 2xxx class and above" hardware, builds for Windows,
   Linux, and macOS, and refuses donations (README; a project claim with no tracker).
@@ -472,7 +471,7 @@ It is not legal advice.
   No page read asks a Xenia user for a key, and libretro's Xenia Edge core "does not need any BIOS or firmware"
   ([libretro, "Xenia Edge"][lr-edge]).
 - Xenia's FAQ answers "Why is my game in trial/demo mode?" with a link to an option for running games as fully activated
-  ([Xenia FAQ][xenia-faq]; observed from the link's anchor), a licence-check bypass for trial titles.
+  (Xenia FAQ; observed from the link's anchor), a licence-check bypass for trial titles.
 - The Xbox One translation layers need the console's system image and decrypted games
   ([R0-02 option 4][r002-o4] and option 3), and the dump starts with a circumvention by the user (inference).
 - Microsoft's terms: the Xbox Software License Terms bar copying or reverse engineering the console software
@@ -710,9 +709,12 @@ Repository documents:
 
 Original Xbox emulators, prose only:
 
-- xemu: [README][xemu]; [home page][xemu-home], version 0.8.139; [About][xemu-about]; [Required Files][xemu-req];
-  [FAQ][xemu-faq]; [Dashboard][xemu-dash]; [Disc Images][xemu-disc]; [download page][xemu-dl]; [Testing][xemu-test];
-  [compatibility data][xemu-compat]; [developer guide][xemu-dev]; ["Graphics Debugging"][xemu-gfx].
+- xemu: [README][xemu]; [home page][xemu-home], version 0.8.139; [About][xemu-about]; [Required Files][xemu-req]; FAQ
+  (`xemu.app/docs/faq/`, not linked);
+  [Dashboard][xemu-dash]; Disc Images
+  (`xemu.app/docs/disc-images/`, not linked);
+  [download page][xemu-dl]; [Testing][xemu-test]; [compatibility data][xemu-compat]; [developer guide][xemu-dev];
+  ["Graphics Debugging"][xemu-gfx].
   Its guest-debugging page, `xemu.app/docs/dev/debug/guest/`, not opened: it describes disassembling firmware.
 - `github.com/xemu-project/xemu-dashboard` and `github.com/xemu-project/xemu-hdd-image`, not opened: closed,
   replacement system software.
@@ -730,17 +732,17 @@ Original Xbox emulators, prose only:
 
 Xbox 360, One, and Series projects, prose only:
 
-- Xenia: [README][xenia]; [`docs/cpu.md`][xenia-cpu] and [`docs/kernel.md`][xenia-kernel], commit `95a5c3ee`;
-  [FAQ][xenia-faq], last edited 2021-08-20; [roadmap][xenia-roadmap], Canary wiki copy, last edited 2021-11-30;
-  [download page][xenia-dl]; ["Leaving No Pixel Behind"][xenia-2021], 2021-04-27;
-  ["Presenting the Presentation Update"][xenia-2022], 2022-01-29.
+- Xenia: [README][xenia]; [`docs/cpu.md`][xenia-cpu] and [`docs/kernel.md`][xenia-kernel], commit `95a5c3ee`; FAQ
+  (`github.com/xenia-project/xenia/wiki/FAQ`, not linked),
+  last edited 2021-08-20; [roadmap][xenia-roadmap], Canary wiki copy, last edited 2021-11-30; [download page][xenia-dl];
+  ["Leaving No Pixel Behind"][xenia-2021], 2021-04-27; ["Presenting the Presentation Update"][xenia-2022], 2022-01-29.
   Its Quickstart and "How to rip games" pages, `github.com/xenia-project/xenia/wiki/Quickstart`,
   `github.com/xenia-project/xenia/wiki/How-to-rip-games`, and `xenia.jp/development/quickstart/`, not opened:
   game-dumping guides.
   `github.com/xenia-project/release-builds-windows`, metadata and releases, not linked: no licence.
-- Canary: [README][canary]; [contributing guide][canary-contrib], branch `canary_experimental` on 2026-11-25;
-  [FAQ][canary-faq], last edited 2024-09-29; [compatibility tracker][compat]; [Netplay fork][netplay];
-  [Canary UWP][uwp].
+- Canary: [README][canary]; [contributing guide][canary-contrib], branch `canary_experimental` on 2026-11-25; FAQ
+  (`github.com/xenia-canary/xenia-canary/wiki/FAQ`, not linked),
+  last edited 2024-09-29; [compatibility tracker][compat]; [Netplay fork][netplay]; [Canary UWP][uwp].
 - [Xenia Edge README][edge]; [libretro, "Xenia Edge"][lr-edge]; [XeniOS README][xenios]; [XeniOS site][xenios-site],
   release 2.3.5-12324; [XeniOS, iOS guide][xenios-ios]; [XeniOS, Mac guide][xenios-mac];
   [XeniOS compatibility][xenios-compat]; `xenios.jp/faq`, not linked: game-dumping how-to.
@@ -840,9 +842,7 @@ References, press, and wikis (secondary, or leads):
 [xemu-home]: https://xemu.app/
 [xemu-about]: https://xemu.app/docs/about/
 [xemu-req]: https://xemu.app/docs/required-files/
-[xemu-faq]: https://xemu.app/docs/faq/
 [xemu-dash]: https://xemu.app/docs/dashboard/
-[xemu-disc]: https://xemu.app/docs/disc-images/
 [xemu-dl]: https://xemu.app/docs/download/
 [xemu-test]: https://xemu.app/docs/testing/
 [xemu-dev]: https://xemu.app/docs/dev/
@@ -872,14 +872,12 @@ References, press, and wikis (secondary, or leads):
 [xenia]: https://github.com/xenia-project/xenia
 [xenia-cpu]: https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/docs/cpu.md
 [xenia-kernel]: https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/docs/kernel.md
-[xenia-faq]: https://github.com/xenia-project/xenia/wiki/FAQ
 [xenia-roadmap]: https://github.com/xenia-canary/xenia-canary/wiki/Roadmap
 [xenia-dl]: https://xenia.jp/download/
 [xenia-2021]: https://xenia.jp/updates/2021/04/27/leaving-no-pixel-behind-new-render-target-cache-3x3-resolution-scaling.html
 [xenia-2022]: https://xenia.jp/updates/2022/01/29/presenting-the-presentation-update-amd-fidelityfx-fsr-fxaa-cas-vrr.html
 [canary]: https://github.com/xenia-canary/xenia-canary
 [canary-contrib]: https://github.com/xenia-canary/xenia-canary/blob/canary_experimental/.github/CONTRIBUTING.md
-[canary-faq]: https://github.com/xenia-canary/xenia-canary/wiki/FAQ
 [compat]: https://github.com/xenia-canary/game-compatibility
 [netplay]: https://github.com/AdrianCassar/xenia-canary
 [uwp]: https://github.com/SirMangler/xenia

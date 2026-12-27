@@ -399,7 +399,7 @@ and as standard runners are free in public repositories ([Actions billing][gh-bi
 ([`create-test-plan.py`][sdl-ci], L148; observed).
 
 PPSSPP has shipped its ARM64 build as a ZIP only since 1.12.3
-([PPSSPP downloads][pp-dl]; observed), and says x86 builds pay a translation penalty there ([PPSSPP FAQ][pp-faq]).
+([PPSSPP downloads][pp-dl]; observed), and says x86 builds pay a translation penalty there (PPSSPP FAQ).
 MAME 0.289 counted 22,062 Arm64 and 269,734 x64 Windows downloads on 2026-12-04
 ([MAME release][mame-rel]; observed),
 about 7.6 % Arm64 (calculated); this is one release of one emulator, counting downloads, not users.
@@ -670,7 +670,8 @@ The approved notes were read at commit `2925a48`.
   [gilrs][gilrs] 0.11.2; winit [`FEATURES.md`][winit-feat] at 0.30.13; [windows crate][win-crate] 0.101.0;
   Wasmtime [`stability-tiers.md`][wt-tiers] at `26f6ca5`.
 - Emulator sites: [RetroArch platforms][ra-plat], [DuckStation downloads][ds-dl], [PPSSPP downloads][pp-dl] (1.20.4),
-  [PPSSPP FAQ][pp-faq], [MAME release][mame-rel] (0.289), and [PCSX2 requirements][p2-req].
+  PPSSPP FAQ (`www.ppsspp.org/docs/faq/`, not linked), [MAME release][mame-rel] (0.289),
+  and [PCSX2 requirements][p2-req].
 
 [adr6]: ../../../adr/0006-read-sources-by-tier-under-a-compatibility-test.mdx
 [reg]: ../../../../.claude/hooks/source-register.txt
@@ -826,7 +827,6 @@ The approved notes were read at commit `2925a48`.
 [winit-feat]: https://github.com/rust-windowing/winit/blob/e9809ef54b18499bb4f2cac945719ecc2a61061b/FEATURES.md
 [wt-tiers]: https://github.com/bytecodealliance/wasmtime/blob/26f6ca575e955db17e8fe574fad5ac5be5fcb326/docs/stability-tiers.md
 [pp-dl]: https://www.ppsspp.org/download/
-[pp-faq]: https://www.ppsspp.org/docs/faq/
 [mame-rel]: https://www.mamedev.org/release.html
 [r411-hosted]: ../rust-stack/R4-11-devices-and-ci.mdx#hosted-runners-what-exists-and-what-it-costs
 [n405]: ../rust-stack/R4-05-graphics-libraries.mdx

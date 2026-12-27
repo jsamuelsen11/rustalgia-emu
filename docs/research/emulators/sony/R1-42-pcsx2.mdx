@@ -89,7 +89,7 @@ and LRPS2 with a recompiler that falls back to the interpreter block by block an
     `pcsx2/DEV9/DEV9.cpp`, lines 60 to 72 (a byte table for the network adapter's EEPROM).
   - [`vtlb.cpp`][p-vtlb], lines 445 to 515 (one game's addresses); [`MemoryCardFolder.h`][p-mcfolder], lines 15 to 37
     (the card's file-system layout, not reproduced);
-    and the [FAQ][p-faq], lines 183 to 199 (links to BIOS dumping guides, not followed).
+    and the FAQ, lines 183 to 199 (links to BIOS dumping guides, not followed).
   - LRPS2: the bodies of its [EE][l-rec-ee] and [IOP][l-rec-iop] recompilers, from lines 71 and 46 on,
     which a keyword scan shows to hold system-call and import-stub handling; the README's mentions of such hooks,
     at lines 97 to 101, were not used, though line 97 is cited for another point.
@@ -111,7 +111,7 @@ The top-level build makes a shared utility library, the core, an optional Qt fro
 and a headless program that replays GS dumps ([`CMakeLists.txt`][p-cmake], lines 43 to 70).
 The core is one library that holds every emulated device.
 Video, sound, pads, the disc drive, the expansion bay, and USB were separate plug-ins in older versions,
-and are now folders of the core ([core build file][p-core-cmake]; [FAQ][p-faq], lines 161 to 170).
+and are now folders of the core ([core build file][p-core-cmake]; FAQ, lines 161 to 170).
 
 ```mermaid
 flowchart TD
@@ -421,7 +421,7 @@ Game fixes come in 18 kinds: the general EE timing fix leads with 289 entries,
 and software rendering of video has 195 and an instant DMA 137.
 
 Of the graded entries, 2,847 are "playable" and 2 are "perfect".
-The [FAQ][p-faq] says fixes are applied automatically by default
+The FAQ says fixes are applied automatically by default
 (lines 149 to 154), so "playable" describes play with the fixes on, not conformance to hardware (inference).
 
 ### Tests and published results
@@ -626,7 +626,7 @@ it is a release checklist for an x86 build that carries the GS code at three ins
 - **Fixes are data, and every merge is a build.**
   One documented, schema-checked, linted database holds the per-game settings and fixes,
   and game fixes are applied automatically by default, so the project's inaccuracy can be counted
-  (read in the [database guide][p-gamedb-doc], the [FAQ][p-faq], and the [workflows][p-workflows]).
+  (read in the [database guide][p-gamedb-doc], the FAQ, and the [workflows][p-workflows]).
   Every merge is a numbered build that users can bisect ([reporting guide][d-identify]).
 
 ## What works poorly
@@ -744,8 +744,9 @@ Repository notes and files:
 PCSX2, project documents, build, and tests:
 
 - [README][p-readme]; [`AGENTS.md`][p-agents]; [`CMakeLists.txt`][p-cmake]; [`pcsx2/CMakeLists.txt`][p-core-cmake];
-  [CI workflows][p-workflows]; [`pcsx2/Docs/PCSX2_FAQ.md`][p-faq]; [`pcsx2/Docs/GameIndex.md`][p-gamedb-doc];
-  [`bin/resources/GameIndex.yaml`][p-gamedb] (counted only).
+  [CI workflows][p-workflows]; `pcsx2/Docs/PCSX2_FAQ.md`
+  (`github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/pcsx2/Docs/PCSX2_FAQ.md`, not linked);
+  [`pcsx2/Docs/GameIndex.md`][p-gamedb-doc]; [`bin/resources/GameIndex.yaml`][p-gamedb] (counted only).
 - [`tests/ctest`][p-tests]; [`tests/run_test.pl`][p-perl]; [`pcsx2-gsrunner/test_run_dumps.py`][p-run-py];
   [`pcsx2-gsrunner/test_check_dumps.py`][p-check-py].
 
@@ -805,7 +806,6 @@ Tests and forks:
 [p-agents]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/AGENTS.md
 [p-cmake]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/CMakeLists.txt
 [p-core-cmake]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/pcsx2/CMakeLists.txt
-[p-faq]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/pcsx2/Docs/PCSX2_FAQ.md
 [p-gamedb-doc]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/pcsx2/Docs/GameIndex.md
 [p-gamedb]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/bin/resources/GameIndex.yaml
 [p-perl]: https://github.com/PCSX2/pcsx2/blob/c8e5f56927539da604448e300e6f8ccba30c7514/tests/run_test.pl

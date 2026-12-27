@@ -142,7 +142,7 @@ against 326,107 of [Cemu][flathub-cemu] (Flathub counts updates, so both are rou
 ### Dolphin
 
 **History and licence.**
-The [FAQ][dolphin-faq] says Dolphin "was first developed as closed source in 2003, and as open source since 2008",
+The FAQ says Dolphin "was first developed as closed source in 2003, and as open source since 2008",
 released under GPLv2 and since "relicensed to GPLv2+".
 Wikipedia dates the first release to 22 September 2003 by F|RES and ector, the source release to 13 July 2008,
 and the relicensing to 4.0-6349 in 2015, and calls Dolphin the first GameCube emulator to run commercial games
@@ -289,8 +289,7 @@ The [README][cemu] says it is under MPL-2.0, except the dependencies and "some i
 as specified in those file headers"; the licence file is MPL-2.0 (observed).
 It was last pushed on 2026-11-20, but its last release, v2.6, is of 2025-02-06, with Windows, Ubuntu, macOS,
 and AppImage assets (observed); the README says it runs on "64-bit Windows, Linux & macOS",
-with macOS "purely experimental" through MoltenVK and Rosetta,
-and its [FAQ][cemu-faq] has "no plans to support Metal API directly".
+with macOS "purely experimental" through MoltenVK and Rosetta, and its FAQ has "no plans to support Metal API directly".
 On Android the FAQ says "Android is not on the roadmap", and that sites advertising Cemu APKs are a scam.
 
 Techniques, from the changelog: a GPU7 shader decompiler to GLSL
@@ -487,7 +486,7 @@ The emulator authors and wikis add these points:
   WiiUBrew says the GamePad pairs over 5 GHz Wi-Fi and uses H.264 video and 16-bit PCM audio in both directions
   ([WiiUBrew, "GamePad"][wub-gamepad]);
   Cemu maps GamePad touch to the left mouse button and shows the GamePad screen on the Tab key or in a second window
-  ([cemu.info][cemu-site]; [FAQ][cemu-faq]).
+  ([cemu.info][cemu-site]; FAQ).
 - **Threads.**
   Dolphin spreads the CPU, GPU, and DSP over three cores (above); Cemu added multi-core PowerPC emulation for Espresso,
   and its `--force-interpreter` option "now always uses single-threaded CPU emulation" ([v2.6 notes][cemu-releases]).
@@ -627,7 +626,7 @@ This section builds on [R0-02](../../policy/R0-02-legal-baseline.mdx) and is not
 ### How to handle encrypted content
 
 - **What:** GameCube plain images only; decrypted input for the Wii and Wii U, made by the user's own tools;
-  an embedded key, as [Dolphin][dolphin]; or user keys at run time, as [Cemu][cemu-faq] for `.wud`.
+  an embedded key, as [Dolphin][dolphin]; or user keys at run time, as Cemu for `.wud`.
 - **Costs:** decrypted input depends on outside tools and leaves shop and update content out;
   the embedded key drew a maker's letter and a store refusal; run-time keys are what the Switch filings plead
   ([R0-02, recommendation](../../policy/R0-02-legal-baseline.mdx#recommendation)).
@@ -720,7 +719,9 @@ Dolphin and its forks:
 
 - Dolphin: [repository and README][dolphin]
   (blob `4180d136`),
-  [tags][dolphin-tags] (2609b), [COPYING][dolphin-copying], [FAQ][dolphin-faq], [compatibility list][dolphin-compat];
+  [tags][dolphin-tags] (2609b), [COPYING][dolphin-copying], FAQ
+  (`dolphin-emu.org/docs/faq/`, not linked),
+  [compatibility list][dolphin-compat];
   captures of the [download page][dolphin-download] (2026-11-25)
   and of the blog posts ["Booting the Final GameCube Game"][dolphin-final-gc] (2016-09-06),
   [progress reports for March 2017][dolphin-pr-2017-03], [May 2017][dolphin-pr-2017-05],
@@ -743,9 +744,11 @@ Dolphin and its forks:
 
 Cemu and other emulators:
 
-- Cemu: [README][cemu] (commit `2f49c079`), [site][cemu-site], [FAQ][cemu-faq], [changelog][cemu-changelog],
-  [release notes][cemu-releases] (v2.4 of 2024-11-13, v2.6 of 2025-02-06), [compatibility list][cemu-compat],
-  [Flathub][flathub-cemu]; [Android port][ssimco] (release 0.5).
+- Cemu: [README][cemu] (commit `2f49c079`), [site][cemu-site], FAQ
+  (`cemu.info/faq.html`, not linked),
+  [changelog][cemu-changelog], [release notes][cemu-releases]
+  (v2.4 of 2024-11-13, v2.6 of 2025-02-06),
+  [compatibility list][cemu-compat], [Flathub][flathub-cemu]; [Android port][ssimco] (release 0.5).
 - [decaf-emu README][decaf] (commit `e6c528a2`); [Wii U Firmware Emulator README][kinnay-fw].
 - [Gecko README][gecko]; [Lazuli README][lazuli]; [pureikyubu README][pureikyubu]
   (release 20);
@@ -799,7 +802,6 @@ Project documents:
 [cemu]: https://github.com/cemu-project/Cemu
 [cemu-changelog]: https://cemu.info/changelog.html
 [cemu-compat]: https://compat.cemu.info/
-[cemu-faq]: https://cemu.info/faq.html
 [cemu-releases]: https://github.com/cemu-project/Cemu/releases
 [cemu-site]: https://cemu.info/
 [decaf]: https://github.com/decaf-emu/decaf-emu
@@ -807,7 +809,6 @@ Project documents:
 [dolphin-compat]: https://dolphin-emu.org/compat/
 [dolphin-copying]: https://github.com/dolphin-emu/dolphin/blob/master/COPYING
 [dolphin-download]: https://web.archive.org/web/20261125232408/https://dolphin-emu.org/download/
-[dolphin-faq]: https://dolphin-emu.org/docs/faq/
 [dolphin-fdroid]: https://f-droid.org/en/packages/org.dolphinemu.dolphinemu/
 [dolphin-final-gc]: https://web.archive.org/web/20261116022404/https://dolphin-emu.org/blog/2016/09/06/booting-the-final-gc-game/
 [dolphin-infra]: https://web.archive.org/web/20260312065804/https://dolphin-emu.org/blog/2015/01/25/making-developers-more-productive-dolphin-development-infrastructure/
