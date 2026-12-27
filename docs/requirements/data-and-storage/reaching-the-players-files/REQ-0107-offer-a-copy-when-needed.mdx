@@ -1,0 +1,65 @@
+---
+id: REQ-0107
+title: Offer to copy a game in when it cannot be played in place
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Offer to copy a game in when it cannot be played in place
+
+## Statement
+
+Rustalgia must offer to copy a game into its own storage when it cannot be played from where it is,
+even by reading it whole into memory, and must say how much space the copy takes before making it.
+
+## Rationale
+
+- Some places on Android hand a program a stream that can only be read from start to end,
+  or a document with no plain form ([`R3-04`][r304-trees]).
+  A game has to be read in any order.
+- The research keeps copying as the way out for such files on Android ([`R3-04`][r304-rec]),
+  and on an iPhone for a single file the player hands over ([`R3-02`][r302-rec]).
+- A copy of a large game takes its whole size again ([`R3-04`][r304-b]),
+  and Apple asks programs to check for room first ([`R3-02`][r302-files]).
+- Source: [`R3-04`][r304-trees]; [`R3-04`][r304-rec]; [`R3-04`][r304-b]; [`R3-02`][r302-rec]; [`R3-02`][r302-files].
+
+## Acceptance criteria
+
+- Given a large game in a place that cannot be read in any order, when it is opened,
+  then Rustalgia says why it cannot be played there, names the space a copy takes where the system tells, and asks.
+- Given a small game in the same place, one that fits in memory, when it is opened, then it plays with no copy.
+- Given the player agrees, when the copy ends, then the game plays, and the first file is unchanged.
+- Given too little room for the copy, when it is offered, then Rustalgia says so and starts no copy.
+- Given a copy that the player stops or that fails, when it ends, then no part of it is left behind.
+- Given a game that was copied in, when the player removes it from Rustalgia,
+  then Rustalgia says whether the copy is deleted and keeps the saves.
+
+## Dependencies
+
+- Serves [`REQ-0103`][req103]: a game that is in a place that cannot be played from.
+- Needs [`REQ-0100`][req100]: a copy lies where the system does not delete it.
+
+## Notes
+
+- Proposed as `provisional`: the checks need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- A copy made this way stays on the device; [`REQ-0071`][req71] bars Rustalgia from taking it to another.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-b]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-b-importing-into-app-storage
+[r304-rec]: ../../../research/topics/hosts/R3-04-android-platform.mdx#recommendation
+[r304-trees]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-by-android-version-and-the-document-trees
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req103]: REQ-0103-play-a-game-where-it-is.mdx
+[req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx

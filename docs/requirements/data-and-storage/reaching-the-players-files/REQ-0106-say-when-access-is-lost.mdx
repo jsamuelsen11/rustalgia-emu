@@ -1,0 +1,55 @@
+---
+id: REQ-0106
+title: Say when access to a folder is lost, and offer to restore it
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Say when access to a folder is lost, and offer to restore it
+
+## Statement
+
+Rustalgia must tell the player when it can no longer reach a folder they had picked, whatever the cause,
+offer to restore the access, and lose nothing in the meantime.
+
+## Rationale
+
+- A player can withdraw access in an iPhone's settings, so reading can fail at any time ([`R3-02`][r302-files]).
+- On Android the permission is lost when the folder moves ([`R2-11`][r211-hosts]).
+- A list of games that empties itself with no word looks like a fault in Rustalgia, and like lost progress.
+- Source: [`R3-02`][r302-files]; [`R2-11`][r211-hosts].
+  No research note says what to do then; that is the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a picked folder whose access has been withdrawn, when Rustalgia is opened, then it names the folder,
+  says that it can no longer reach it, and offers to pick it again.
+- Given the same folder, when the list of games is shown, then its games are still listed, and marked as out of reach.
+- Given the same folder, when it is picked again, then its games open with the saves, states, and settings they had.
+- Given a whole folder of games that was moved, when the player shows its new place once,
+  then every game in it opens with the saves, states, and settings it had.
+- Given a folder on a drive that is not connected, when Rustalgia is opened,
+  then it says that the drive is not connected, where the system tells, and the games return with the drive.
+- Given one folder out of reach and another in reach, when a game in the second is opened, then it plays.
+
+## Notes
+
+- Proposed as `provisional`: the checks need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- A file that is gone while its folder can be reached is for [`REQ-0109`][req109].
+- Access that ends during play is for [`REQ-0113`][req113], whether a drive is taken out or a permission withdrawn.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req109]: ../missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req113]: ../missing-and-damaged-files/REQ-0113-go-on-when-storage-returns.mdx

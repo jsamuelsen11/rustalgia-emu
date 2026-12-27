@@ -1,0 +1,75 @@
+---
+id: REQ-0101
+title: Show the player where their files are, and let them reach them
+category: data-and-storage
+subcategory: where-things-live
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Show the player where their files are, and let them reach them
+
+## Statement
+
+Rustalgia must show the player where it keeps their [save data][g-save], [save states][g-state], settings,
+and added [firmware][g-fw], and must let them reach those files from outside Rustalgia.
+
+## Rationale
+
+- A player who can find a save can copy it, keep it, and take it to another program.
+- On a phone a program's files are hidden unless the program shares them.
+  An iPhone program can show a folder in the system's own file browser ([`R3-02`][r302-files]).
+  On Android other programs cannot see such a folder ([`R3-04`][r304-trees]),
+  and two studied emulators offer it to the system's file browser themselves ([`R3-04`][r304-ports]).
+- One studied emulator tells players not to edit its cloud copies ([`R1-65`][r165-sync]),
+  which appear to be in a form of its own (inference, in [`R1-65`][r165-sync]).
+- The research recommends the shared folder on an iPhone ([`R3-02`][r302-rec])
+  and the same on Android ([`R3-04`][r304-imp]).
+- Source: [`R3-02`][r302-files]; [`R3-02`][r302-rec]; [`R3-04`][r304-trees]; [`R3-04`][r304-ports]; [`R3-04`][r304-imp];
+  [`R1-65`][r165-sync].
+
+## Acceptance criteria
+
+- Given each host, when the player asks where their files are, then Rustalgia names the place of each of the four kinds.
+- Given a computer, when the player asks to open that place, then the computer's own file browser opens there.
+- Given an iPhone and an Android phone, when the player opens the phone's own file browser, then the saves, states,
+  settings, and firmware are there, and each can be copied out.
+- Given a save for a game, when a player looks at the files,
+  then the name of the game can be read from the file's name or its folder's.
+- Given a save that was changed or replaced from outside while Rustalgia was closed, when the game is next opened,
+  then the game uses the file that is there now.
+
+## Notes
+
+- Proposed as `provisional`: one check needs an iPhone and an Android phone,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of it confirms it.
+- In a web browser the files cannot be reached from outside; [`REQ-0054`][req54] has them copied out instead.
+  Whether a television shows a program's files is not in the research; the first television build shows it.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- A file changed from outside is a file from a stranger, as [`REQ-0088`][req88] and [`REQ-0089`][req89] say.
+- A file changed from outside while its game is running is for RQ2-03.
+- That a sign-in is not among the settings anyone can read is [`REQ-0092`][req92]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-imp]: ../../../research/topics/hosts/R3-04-android-platform.mdx#implications-for-rustalgia
+[r304-ports]: ../../../research/topics/hosts/R3-04-android-platform.mdx#how-the-studied-android-ports-reach-files
+[r304-trees]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-by-android-version-and-the-document-trees
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req54]: ../../platforms/optional-hosts/REQ-0054-let-a-player-copy-saves-out-of-a-web-build.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req92]: ../../legal-privacy-and-security/security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx

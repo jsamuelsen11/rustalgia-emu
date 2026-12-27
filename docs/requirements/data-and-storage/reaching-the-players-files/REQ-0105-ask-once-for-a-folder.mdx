@@ -1,0 +1,66 @@
+---
+id: REQ-0105
+title: Ask once for a folder of games
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Ask once for a folder of games
+
+## Statement
+
+Rustalgia must need the player's permission only once for a folder,
+which then covers every file in it and the folders inside it,
+and still holds after a restart wherever the device lets a permission last.
+
+## Rationale
+
+- Some games are several files, such as a disc described by one file and held in others.
+  Where a system hands over one picked file, the others do not come with it (inference, in [`R3-07`][r307-flat]).
+- Both phones, and Linux for programs that run shut off from the rest, let a player pick a whole folder
+  ([`R3-02`][r302-files]; [`R3-04`][r304-trees]; [`R3-07`][r307-flat]).
+- On Android the permission ends at a restart unless the program asks for it to last ([`R2-11`][r211-hosts]).
+- Source: [`R3-02`][r302-files]; [`R3-04`][r304-trees]; [`R3-07`][r307-flat]; [`R2-11`][r211-hosts].
+
+## Acceptance criteria
+
+- Given a folder picked once, when a game in a folder inside it is opened, then it plays with no further question.
+- Given the same folder on a computer or a phone, when the device is restarted and a game is opened,
+  then it plays with no further question.
+- Given a game added to the folder later, when it is opened, then it plays with no further question.
+- Given a game of several files, when only one of them is picked,
+  then Rustalgia names what is missing and offers to pick the folder.
+- Given an Android folder that its system does not let a player pick, such as the top of a memory card,
+  when the player is about to pick one, then Rustalgia has said that a folder inside it is needed.
+
+## Dependencies
+
+- Serves [`REQ-0103`][req103]: a game that is played from where it is.
+- Needs [`REQ-0104`][req104]: only a folder the player picked is covered.
+
+## Notes
+
+- Proposed as `provisional`: the checks on phones need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- In a web browser a folder may have to be picked again; only one family of browsers keeps access
+  (observed, in [`R3-12`][r312-gfx]).
+- A permission that is later withdrawn is for [`REQ-0106`][req106].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r304-trees]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-by-android-version-and-the-document-trees
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[r312-gfx]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#the-web-graphics-audio-files-and-generated-code
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req103]: REQ-0103-play-a-game-where-it-is.mdx
+[req104]: REQ-0104-reach-only-what-was-picked.mdx
+[req106]: REQ-0106-say-when-access-is-lost.mdx

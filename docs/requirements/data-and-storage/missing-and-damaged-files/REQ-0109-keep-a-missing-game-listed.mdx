@@ -1,0 +1,49 @@
+---
+id: REQ-0109
+title: Keep a missing game listed, and let the player find it again
+category: data-and-storage
+subcategory: missing-and-damaged-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep a missing game listed, and let the player find it again
+
+## Statement
+
+Rustalgia must keep a game listed when its file is missing from a folder that can be reached, say that it is missing,
+and let the player show where it is now, with its saves, [states][g-state], and settings kept.
+
+## Rationale
+
+- Players move, rename, and tidy their files.
+- A game that vanishes from the list seems to have taken its progress with it.
+- [`REQ-0056`][req56] already asks this of a television that deletes files.
+- Source: no research note; the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a listed game whose file was moved, when the list is shown, then the game is still there and marked as missing.
+- Given the same game, when it is opened, then Rustalgia names the file and where it was, and offers to look elsewhere.
+- Given the same game, when the player shows its new place, then it opens with the saves, states, and settings it had.
+- Given several games moved together to one folder, when the player shows the new place of one,
+  then Rustalgia offers to look there for the others.
+- Given a game of several files with one of them missing, when it is opened, then Rustalgia names that file.
+- Given a missing game, when the player removes it from the list,
+  then its saves are kept unless the player says otherwise.
+
+## Notes
+
+- Telling that a file with another name is the same game is for RQ2-12.
+- A folder that cannot be reached at all, a moved one included, is for [`REQ-0106`][req106].
+- What a television's own deletions add is [`REQ-0056`][req56]'s, and what a missing firmware file does is for RQ2-16.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req106]: ../reaching-the-players-files/REQ-0106-say-when-access-is-lost.mdx
+[req56]: ../../platforms/optional-hosts/REQ-0056-say-when-a-television-has-deleted-a-file.mdx

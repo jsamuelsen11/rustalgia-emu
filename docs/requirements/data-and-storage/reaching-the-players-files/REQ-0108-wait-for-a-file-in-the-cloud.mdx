@@ -1,0 +1,55 @@
+---
+id: REQ-0108
+title: Say when a file is still in the player's cloud storage
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Say when a file is still in the player's cloud storage
+
+## Statement
+
+Rustalgia must tell the player when a file they open is not yet on the device, and let them wait for it or stop.
+
+## Rationale
+
+- A folder the player picked may belong to a cloud service that fetches a file only when it is opened.
+  Apple warns programs not to assume that a file is on the device ([`R3-02`][r302-files]),
+  so a disc may have to be fetched first (inference, in [`R3-02`][r302-files]).
+- A large game can take minutes to arrive, and a program that says nothing seems to have stopped.
+- Source: [`R3-02`][r302-files].
+  No research note says what to do then; that is the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a game that is in the player's cloud storage and not on the device, when it is opened,
+  then Rustalgia says that the device is fetching it, and shows how far it is where the system tells.
+- Given the same game, when the player stops the wait, then they are back where they were.
+- Given the same game and no connection, when it is opened, then Rustalgia says that the file is not on the device,
+  and does not say that it is damaged.
+- Given a list of games with files that are not on the device, when it is shown, then no file is fetched for the list.
+
+## Dependencies
+
+- Serves [`REQ-0103`][req103]: a game that the player keeps in cloud storage.
+
+## Notes
+
+- Proposed as `provisional`: the checks need an iPhone and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- The device's system fetches the file, at the player's wish; Rustalgia sends nothing itself,
+  so [`REQ-0080`][req80] is kept.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req103]: REQ-0103-play-a-game-where-it-is.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
