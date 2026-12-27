@@ -1,0 +1,88 @@
+---
+id: REQ-0156
+title: Read no code that is not open source or that comes from a maker's binary
+category: project-and-engineering
+subcategory: what-may-be-read
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Read no code that is not open source or that comes from a maker's binary
+
+## Statement
+
+The project must ensure that nobody who works on Rustalgia reads, as [`REQ-0154`][req154] defines reading,
+the code of a work that is not open source, of a decompilation or disassembly of a game or of firmware,
+or of another project's replacement for a console's firmware.
+
+## Rationale
+
+- A licence that is not free gives no fallback if expression carries over from what was read ([`R0-01`][r001-o3]).
+- A court has called disassembly "wholesale copying" ([`R0-01`][r001-notes]),
+  and the legal status of decompilations and of reimplementations of firmware is untested ([`R0-01`][r001-kinds]).
+- Source: [`R0-01`][r001-o3]; [`R0-01`][r001-notes]; [`R0-01`][r001-kinds].
+
+## Acceptance criteria
+
+- Given a work with no licence, or with a licence that forbids changed copies or commercial use, when it is judged,
+  then its code is recorded as code that nobody reads.
+- Given a replacement for a console's firmware that sits inside a work whose other code may be read,
+  when the work is judged, then that part is recorded apart, as code that nobody reads.
+- Given any change, when its statement of the sources opened is read, then it names no such code.
+- Given the jobs and tools of the repository, when they are listed, then none takes such code as its input.
+- Given a change whose statement names such code as read, when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0154`][req154]: it defines what reading a work's code includes.
+- Needs [`REQ-0157`][req157]: the judgement says which code is of this kind.
+- Needs [`REQ-0162`][req162]: the statement of each change is what the third and last criteria read.
+
+## Notes
+
+- A permitted source is one that the judgement of [`REQ-0157`][req157] lets the person
+  or tool writing the code in question read, and that [`REQ-0153`][req153], this file, [`REQ-0158`][req158],
+  and [`REQ-0159`][req159] do not bar.
+  This is the one definition; [`REQ-0061`][req61] uses the words in this sense.
+- A description that meets [`REQ-0155`][req155] is a permitted source
+  for code other than Rustalgia's own system software;
+  the record names the description and the work it was written from.
+- For Rustalgia's own system software the sources are narrower, as [`REQ-0061`][req61] and R2-12 have them:
+  makers' published documents, open references whose facts do not come from the analysis of firmware,
+  and hardware tests ([`R2-12`][r212-imp]).
+  A description written from code under [`REQ-0155`][req155] is not one of them.
+- Who may write such code is in [`REQ-0154`][req154],
+  and in the requirement on people who have seen a maker's confidential material.
+  With the definition above, that answers what REQ-0061 left to RQ2-18.
+- The judgement of [`REQ-0157`][req157] can close a source that its licence alone would open,
+  such as a library whose origin is disputed.
+- The issue threads and pull requests of a work whose code nobody may read count as its code here,
+  because they carry code.
+- Firmware here means a console's BIOS, boot ROM, or system software, as the [glossary][g-fw] defines them.
+- A work's prose may be read by anyone, and so may what a program does when it runs.
+- Whether a person read such code rests on that person's word.
+- **Legal risk:** the one lawsuit the research found against a decompilation project ended by agreement,
+  with no ruling on the merits ([`R0-01`][r001-emu]).
+- Such code is in the [closed tier][g-closed] of ADR 0006, which also holds this rule.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-closed]: ../../../glossary/terms.mdx#closed-tier
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r001-emu]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#policies-of-emulator-and-decompilation-projects
+[r001-kinds]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#source-categories-and-their-provenance
+[r001-notes]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#note-taking-and-record-keeping
+[r001-o3]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#3-read-anything-published-write-independently
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req61]: ../../legal-privacy-and-security/legal-limits/REQ-0061-base-own-system-software-on-named-sources.mdx
+[req153]: REQ-0153-read-no-leaked-or-confidential-maker-material.mdx
+[req154]: REQ-0154-keep-incompatible-code-from-a-systems-writer.mdx
+[req155]: REQ-0155-hold-no-code-in-a-description-of-walled-code.mdx
+[req157]: REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req158]: REQ-0158-open-no-page-that-offers-games-firmware-or-keys.mdx
+[req159]: REQ-0159-read-no-claim-of-a-patent-in-force.mdx
+[req162]: ../who-wrote-what/REQ-0162-state-the-sources-opened-for-each-change.mdx

@@ -1,0 +1,72 @@
+---
+id: REQ-0164
+title: Keep an exposed person from writing that system's code
+category: project-and-engineering
+subcategory: who-wrote-what
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep an exposed person from writing that system's code
+
+## Statement
+
+The project must ensure that nobody who has seen a maker's leaked or confidential material for a system,
+who is or was bound by a maker's developer agreement for it, or who has read, for that system,
+code that [`REQ-0156`][req156] keeps from everyone, writes Rustalgia's code for that system.
+
+## Rationale
+
+- The law on trade secrets, and a developer's agreement, bind the person who saw the material,
+  and in the one agreement read the duty of confidence outlives the agreement ([`R0-01`][r001-secrets]).
+  Keeping readers apart from writers does not answer that risk ([`R0-01`][r001-o10]).
+- The research recommends that every human contributor declares such exposure, and past developer agreements,
+  before outside contributions arrive, and that an exposed person is kept out of the area ([`R0-01`][r001-rec]).
+- For firmware, the research extends the declaration to a system's firmware and its replacements
+  (inference, in [`R2-12`][r212-imp]).
+- Source: [`R0-01`][r001-secrets]; [`R0-01`][r001-o10]; [`R0-01`][r001-rec]; [`R2-12`][r212-imp];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each person who contributes, when the record is read, then their declaration of exposure is there,
+  made before their first change was merged.
+  The record can be read only by whoever holds it, the owner.
+- Given a person who declared exposure for a system, when they propose a change to that system's code,
+  then the check fails.
+- Given a person who declared exposure for one system, when they propose a change to another system's code,
+  then the declaration does not stop it.
+- Given a change from a person with no declaration on record, when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0156`][req156]: it says which code nobody reads.
+
+## Notes
+
+- The owner decided on 2026-12-27 that this is a `must`.
+  No ADR decides it; ADR 0015 mentions a declaration of exposure for firmware, and nothing sets one up.
+- **Limit:** a declaration rests on the person's own word.
+- **Limit:** this requirement covers people only.
+  No source defines exposure for an AI author ([`R0-01`][r001-o10]),
+  and no way was found to show that a closed commercial model is unexposed to a given work ([`R0-06`][r006-memory]).
+  Agents write most of Rustalgia, so this stays a recorded legal risk; two emulator projects limit the use of models,
+  on the ground that models may hold leaked material, and one of them cites no evidence ([`R0-01`][r001-emu]).
+- The record of declarations is itself sensitive, and it is not published.
+- What an exposed person may still write, such as descriptions of tests, is a matter for the design;
+  ADR 0015 gives one answer for firmware.
+- The terms a contributor accepts are for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r001-emu]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#policies-of-emulator-and-decompilation-projects
+[r001-o10]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#10-ask-contributors-what-they-have-seen
+[r001-rec]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#recommendation
+[r001-secrets]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#trade-secrets-contracts-and-leaked-material
+[r006-memory]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#the-memory-problem
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req156]: ../what-may-be-read/REQ-0156-read-no-closed-code.mdx

@@ -1,0 +1,78 @@
+---
+id: REQ-0153
+title: Read no leaked or confidential maker material
+category: project-and-engineering
+subcategory: what-may-be-read
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Read no leaked or confidential maker material
+
+## Statement
+
+The project must ensure that nobody who works on Rustalgia, person or tool,
+reads a console maker's leaked or confidential code or documents,
+a reference whose own maintainers say that it copies or restates them, or the document such a statement is about.
+
+## Rationale
+
+- The law on trade secrets reaches a person who receives a secret second-hand: in the United States,
+  acquiring one while having reason to know that it was improperly acquired is enough,
+  and use is not required ([`R0-01`][r001-secrets]).
+- In the one developer agreement read, the duty to keep a maker's material confidential outlives the licence
+  ([`R0-01`][r001-secrets]).
+- The maintainers of one widely used PlayStation reference say
+  that "any work derived from it shouldn't be considered clean" ([`R0-01`][r001-kinds]).
+- Leaked and confidential material is left out under every option the research weighed ([`R0-01`][r001-imp]).
+  A maker's manual handed out only under a confidentiality agreement belongs with it,
+  and so do the pages of a source whose author names leaked material as their origin ([`R0-05`][r005-o9]).
+- Source: [`R0-01`][r001-secrets]; [`R0-01`][r001-kinds]; [`R0-01`][r001-imp]; [`R0-05`][r005-o9].
+
+## Acceptance criteria
+
+- Given every source named in a document or in a record of the code, when it is looked up among the judged sources,
+  then none is recorded as leaked, as confidential, or as said by its maintainers to copy or restate such material.
+- Given a manual that a maker gave out only under a confidentiality agreement, when it is judged,
+  then it is recorded as one that nobody reads.
+- Given a reference whose maintainers say that it copies or restates a maker's confidential material,
+  or the document that statement is about, when it is judged, then it is recorded as one that nobody opens,
+  its prose included.
+- Given pages whose author names leaked material as their origin, when their source is judged,
+  then those pages are recorded apart, as pages that nobody reads.
+- Given a fact whose only named source is such material, when the document or code that states it is reviewed,
+  then the review fails.
+- Given a change that names such material as something that was read, when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: a source is known to be of this kind from its recorded judgement.
+
+## Notes
+
+- **Legal risk:** the research found no reported suit against an emulator project for reading leaked source code,
+  and says that this is no evidence of safety ([`R0-01`][r001-secrets]).
+- **Legal risk:** no source read gives a way to tell
+  whether a document descends from confidential material without comparing the two,
+  which the project never does ([`R0-01`][r001-kinds]).
+  So a judgement records what a source says of itself, and what others have said of it in public.
+- Whether a person read such material rests on that person's word.
+- What a model holds from its training cannot be checked ([`R0-06`][r006-memory]);
+  this requirement covers what is opened.
+- A reference of the second and third kinds is in the [tainted tier][g-tainted] of ADR 0006, which also holds this rule.
+- An attempt by an agent to fetch such material is refused under [`REQ-0165`][req165].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-tainted]: ../../../glossary/terms.mdx#tainted-tier
+[r001-imp]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#implications-for-rustalgia
+[r001-kinds]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#source-categories-and-their-provenance
+[r001-secrets]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#trade-secrets-contracts-and-leaked-material
+[r005-o9]: ../../../research/topics/policy/R0-05-source-map.mdx#9-rules-adr-0001-does-not-yet-state
+[r006-memory]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#the-memory-problem
+[req157]: REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req165]: ../guarding-checks/REQ-0165-refuse-what-an-agent-may-not-read.mdx

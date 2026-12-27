@@ -1,0 +1,73 @@
+---
+id: REQ-0162
+title: State the sources opened in making each change
+category: project-and-engineering
+subcategory: who-wrote-what
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# State the sources opened in making each change
+
+## Statement
+
+Every change to Rustalgia must state which outside sources were opened in making it,
+and that each was one that its author may read.
+
+## Rationale
+
+- A record made at the time is what later shows that work was independent ([`R0-01`][r001-notes]).
+- The statement is its author's own: the pull request asks whether every source opened was a judged one,
+  the author fills it in, and nothing checks the answer against a record of the session ([`R0-06`][r006-controls]).
+- An instruction alone has not kept agents from a source they were told to leave ([`R0-01`][r001-agents]),
+  so the statement is backed by controls that refuse, not by the author's care.
+- Source: [`R0-01`][r001-notes]; [`R0-06`][r006-controls]; [`R0-01`][r001-agents]; the owner's decisions of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a change proposed for the main branch, when its pull request is read,
+  then it lists the outside sources opened in making it, or says that none was.
+- Given each source the statement lists, when it is looked up,
+  then it has a judgement that lets the author of the change read what was opened.
+- Given a source that was judged for the first time in the change, when the statement is read, then it names it.
+- Given a change with no such statement, when the change is checked, then the check fails.
+- Given a statement that lists a source its author may not read, when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: a source may be read only as its judgement says.
+- Needs [`REQ-0165`][req165]: the controls that refuse are what stand behind the statement.
+
+## Notes
+
+- This is the author's statement.
+  It is backed by the controls of [`REQ-0165`][req165], and by no kept record of a working session.
+- The owner decided on 2026-12-27 that the statement stays, as a line of each pull request.
+- R0-01 and R0-06 recommend that the full record of each session is also kept, in private and for a long time
+  ([`R0-01`][r001-rec]; [`R0-06`][r006-rec]).
+  The owner decided against that on 2026-12-27: the project keeps no record of what an agent read,
+  and relies on the configuration and the controls that were in force.
+- The decision also departs from step 4 of ADR 0015's process for Rustalgia's own services,
+  which has private transcripts kept, and from step 4 of the steps in R2-12 that the ADR took up ([`R2-12`][r212-imp]).
+  The owner decided on 2026-12-27 that it covers that code too.
+- **Recorded risk:** if a gap is later found in a control,
+  what passed through it cannot be traced to particular changes beyond what each change stated.
+- The statement lives with the change on the repository's host, in its pull request,
+  unlike the record of [`REQ-0160`][req160], which is in the history itself.
+  Where the project is hosted is for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r001-agents]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#when-ai-agents-read-and-write
+[r001-notes]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#note-taking-and-record-keeping
+[r001-rec]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#recommendation
+[r006-controls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#what-this-repositorys-controls-cover
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req157]: ../what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req160]: REQ-0160-record-when-a-tool-wrote-a-change.mdx
+[req165]: ../guarding-checks/REQ-0165-refuse-what-an-agent-may-not-read.mdx
