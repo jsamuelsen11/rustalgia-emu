@@ -1,0 +1,79 @@
+---
+id: REQ-0128
+title: Carry in a recording everything its result depends on
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-05]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Carry in a recording everything its result depends on
+
+## Statement
+
+Every recording of play must carry or name everything its result depends on: the game, the console model,
+the firmware that ran, the version of Rustalgia, the starting contents, and the settings that change emulation,
+with every change made to them during play.
+A recording of play is a [save state][g-state], a replay, or an online session.
+
+## Rationale
+
+- A recording is only of use if it gives the same result when it is opened later, or on another device.
+- One studied emulator writes its version, the game's hash, and its whole settings into each replay,
+  and another carries only the settings declared to matter ([`R2-08`][r208-det]).
+- A start that moved broke one emulator's replays, so the research has replays, states,
+  and results carry the firmware that ran ([`R2-12`][r212-imp]).
+- The research asks that a replay record the starting contents, the settings, the version,
+  and the game's hash ([`R2-15`][r215-imp]), and that the settings
+  which change emulation travel with every recording ([`R2-08`][r208-rec]).
+- Source: [`R2-08`][r208-rec]; [`R2-08`][r208-det]; [`R2-12`][r212-imp]; [`R2-15`][r215-imp].
+
+## Acceptance criteria
+
+- Given a replay made with a setting that changes emulation at a choice other than its default,
+  when it is played where the player's own choice differs, then the result is the same at every frame as when made.
+- Given a replay during which such a setting was changed, when it is played,
+  then the result is the same at every frame as when made.
+- Given a recording of play of each kind, when it is read, then it names the game, the console model, the firmware,
+  and the version of Rustalgia it was made with.
+- Given a recording of play that lacks one of the things the statement lists, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: a recording holds what that requirement says must be the same.
+- Needs [`REQ-0127`][req127]: which settings can change a result.
+
+## Notes
+
+- This is the second of two needs in seed A-05; [`REQ-0127`][req127] holds the first.
+  The seed named settings only.
+  This file names the rest of what [`REQ-0124`][req124] lists,
+  since a recording that lacks any of it cannot be repeated; the pull request lists that choice.
+- What a state records in detail, what it refuses, and what it converts from an older version is for RQ2-03,
+  from seed A-15.
+  What a replay and an online session hold beyond this, and what opening one that cannot be repeated does,
+  is for RQ2-05.
+- The input of a replay or an online session takes in every change made to the machine from outside it,
+  as [`REQ-0124`][req124] reads "recorded input", so such a recording carries a feature's changes too.
+  One studied emulator stores the active cheats in its replays ([`R2-14`][r214-cheat]).
+- [`REQ-0095`][req95] lists what an online session may send.
+  The console model and the starting contents were added to its list with this file
+  (the owner's decision of 2026-12-27), so an online session that carries them keeps to it.
+- ADRs 0011 and 0012 also hold the rule, and ADR 0012 has a replay carry each change of a setting.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r214-cheat]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheats-states-determinism-and-recompilers
+[r215-imp]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#implications-for-rustalgia
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req127]: REQ-0127-say-which-settings-can-change-a-result.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx

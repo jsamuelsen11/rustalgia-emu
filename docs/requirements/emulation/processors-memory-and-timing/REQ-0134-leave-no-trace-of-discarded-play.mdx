@@ -1,0 +1,74 @@
+---
+id: REQ-0134
+title: Leave no trace of play that is thrown away or run again
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-19]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Leave no trace of play that is thrown away or run again
+
+## Statement
+
+Rustalgia must be able to run an emulated machine forward with no picture and no sound,
+and play that is run ahead and thrown away, or run a second time, must leave no trace:
+nothing from it reaches the player, the storage, or an accessory more than once or from play that was thrown away,
+and the play that is kept is the same as if the rest had not happened.
+
+## Rationale
+
+- Running ahead of the shown frame plays frames that are thrown away.
+  One interface tells a console whether a frame is kept, run again with corrected input,
+  or run ahead ([`R2-07`][r207-core]).
+  The research finds that frames run ahead must leak into no kept state, sound,
+  or history of a tool ([`R2-08`][r208-ra]).
+- A frame that runs with no output lets running ahead skip the drawing and the sound ([`R1-92`][r192-core]).
+- One interface states the rule for a frame run again:
+  "Effects already emitted for this frame should not be emitted again." ([`R2-10`][r210-state]).
+- The same interface asks that after a frame with output off,
+  the next frame's output and states are as if output had been on ([`R2-07`][r207-core]).
+- Source: [`R2-08`][r208-ra]; [`R2-08`][r208-rec]; [`R1-92`][r192-core]; [`R2-10`][r210-state]; [`R2-07`][r207-core].
+
+## Acceptance criteria
+
+- Given a machine at a frame, when the next frame is run with no output and the machine is then put back,
+  then the result of the next kept frame is the same as in a run where that did not happen.
+- Given a test program that draws, plays a sound, starts a rumble, writes a save,
+  and sends data over a link in one frame, when that frame is run ahead and thrown away, then no picture, no sound,
+  no rumble, no write, and no data from it reach the player or the [host][g-host].
+- Given the same program, when that frame is run, put back, and run again as kept, then the picture, the sound,
+  the rumble, the write, and the data each reach the player or the host once.
+- Given a run with output off for 100 frames and then on, when it is compared with a run with output always on,
+  then the picture and the sound of every later frame are the same.
+- Given a build in which a frame that was thrown away adds to the sound the player hears, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves seed F-16: running ahead of the shown frame to cut input latency.
+  This file also serves seed F-13.
+
+## Notes
+
+- Seed A-19 said "A core must run a frame marked kept, speculative, or replayed, and must run a frame with no output".
+  Marking frames is a way of building it, which ADR 0009 holds; this file states the need behind it.
+- F-16 is a `could` seed.
+  This file is `must` because the determinism checks of seed A-06, for RQ2-08,
+  and putting a machine back for rewind or for a loaded state, need the same ability.
+  That is the project's reasoning, and no research note says it.
+- Putting a machine back to an earlier moment is for RQ2-03, from seed A-17.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r207-core]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#what-pacing-asks-of-the-core
+[r208-ra]: ../../../research/topics/techniques/R2-08-save-states.mdx#run-ahead
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes

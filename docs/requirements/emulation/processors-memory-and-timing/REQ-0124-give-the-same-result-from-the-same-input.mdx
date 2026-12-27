@@ -1,0 +1,125 @@
+---
+id: REQ-0124
+title: Give the same result from the same input
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-01]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give the same result from the same input
+
+## Statement
+
+Rustalgia must give the same result at every frame, on every run and on every [host][g-host], whenever the game,
+the console model, the firmware, the settings that change emulation, the starting contents,
+the recorded input with its clock time, and the version of Rustalgia are the same,
+except that what a game takes from the device's own player of a patented format need be the same only between devices of
+the same kind.
+The result is the emulated machine's state and its sound, and its picture wherever Rustalgia itself computes it,
+each before the host scales, filters, or resamples it.
+
+## Rationale
+
+- Save states, rewind, replays, and online play all need a run that can be repeated exactly,
+  and the research finds this has to hold from the first console, not be switched on later ([`R2-08`][r208-sum]).
+- Projects that added it later carry the cost:
+  a member of one wrote that the faults of its free-running mode cannot be fixed,
+  and another turns features off during online play ([`R2-08`][r208-det]).
+- Online play asks that the same state and the same input give identical states for every player,
+  and counts as input anything that changes state, such as the time of day ([`R2-08`][r208-det]).
+- Another firmware rightly gives another result,
+  so the research has every recording and every published result carry the firmware that ran ([`R2-12`][r212-imp]).
+- Whether two hosts with different kinds of processor give the same bits is not yet known.
+  The research leaves open whether one maths library gives the same bits on four hosts,
+  and whether frames that Rustalgia computes match across hosts ([`R6-05`][r605-block]).
+- Source: [`R2-08`][r208-sum]; [`R2-08`][r208-det]; [`R2-08`][r208-rec]; [`R1-92`][r192-core]; [`R2-12`][r212-imp];
+  [`R6-05`][r605-block]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a replay of a test program, when it is played in two separate runs on one host, then the state, the sound,
+  and the computed picture are the same at every frame.
+- Given the same replay, when it is played on a host with an Arm processor and on a host with an x86 processor,
+  then the state and the sound are the same at every frame, and so is the picture where Rustalgia computes it.
+- Given a test program that leans on floating-point arithmetic, when it runs on those two hosts,
+  then the state is the same at every frame.
+- Given a console whose picture the device's graphics chip draws,
+  when one replay of a test program is played on two hosts, then the state and the sound are the same at every frame.
+- Given a test program that takes sound from the device's own player,
+  when one replay of it is played on two devices of the same kind,
+  then the state and the sound are the same at every frame.
+- Given the same program, when a replay or an online session of it joins two devices of different kinds,
+  then Rustalgia says that the result may differ between them.
+- Given a build in which two runs of one replay on one host differ at any frame, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0072`][req72]: the device's own player, whose output this requirement excepts.
+
+## Notes
+
+- Proposed as `provisional`: the checks on one host, and across computers, can run with the first console.
+  The check across phones and computers waits for the replay of recorded input on four hosts,
+  which the research deferred to "the first phone build, with a Mac and test phones",
+  with "no hardware" bought for the research ([`R6-05`][r605-rec]).
+  The first replay across an iPhone, an Android phone, and computers confirms it.
+  If that run shows a console's floating-point results differ between hosts, this file is changed for that console.
+  It is also changed if the fifth criterion fails on two devices of one kind.
+- The owner decided three points on 2026-12-27.
+  - What "result" means.
+    The seed said "the same frames, sound, and state".
+    Where the device's graphics chip draws the picture, only the state and the sound must match.
+    Whether the choices of such a picture count as settings that change emulation is for RQ2-02.
+  - The exception.
+    [`REQ-0072`][req72] plays a patented format through the device's own player, and stands unchanged.
+    For a game that takes that player's output into its own memory,
+    the same result is promised only between devices of the same kind.
+    That PSP games receive decoded sound in their own memory is not from a research note (from memory).
+  - The list.
+    The seed named "the same game, settings, power-on seed, and input".
+    The console model, the firmware, and the version of Rustalgia are added,
+    since a change to any of them rightly changes the result.
+    ADRs 0011, 0012, and 0015 also hold the wider list.
+- Two devices are of the same kind when they run the same operating system at the same version.
+  This file assumes that their own players then give the same output; no research note says so.
+  Risk: two devices on one version of a system may decode with different hardware
+  (from memory), and their output may then differ.
+  A device that has no player for the format goes on without that sound, as [`REQ-0072`][req72] says,
+  so it and a device that has one are of different kinds.
+- "Recorded input" takes in every change made to the machine from outside it during play: the controls, the clock time,
+  and any change a feature makes, such as a cheat or a tool's write.
+  The pull request lists that reading.
+- Two runs that differ in one of the listed things, such as the firmware, are not required to match.
+- Risk: a game that reads its picture back from the device's graphics chip takes that chip's output into its state,
+  as a game takes a player's output.
+  One studied emulator's compatible way of handling such a copy does redundant work,
+  and its faster way is wrong when the game reads the copy ([`R2-05`][r205-read]);
+  the same emulator sends 27 graphics settings to every player of an online game ([`R2-08`][r208-det]).
+  Whether such a game gives the same state on two hosts is not measured, and the picture is for RQ2-02.
+- The way a processor's code is run is not in the list; [`REQ-0131`][req131] holds that it changes nothing.
+- "The same firmware" means the same file or the same replacement, not only the same kind of start.
+- ADR 0011's rule that no maths function of the host reaches a result is design.
+  The need behind it is the third criterion.
+- How the checks are run, and when, is for RQ2-08.
+  What a state records and refuses is for RQ2-03.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r205-read]: ../../../research/topics/techniques/R2-05-video-3d.mdx#read-back-and-copies
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r208-sum]: ../../../research/topics/techniques/R2-08-save-states.mdx#summary
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r605-block]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#the-entries-that-block
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req131]: REQ-0131-give-the-same-result-however-a-processor-is-run.mdx
+[req72]: ../../legal-privacy-and-security/legal-limits/REQ-0072-play-a-patented-format-through-the-device.mdx

@@ -1,0 +1,68 @@
+---
+id: REQ-0133
+title: Read an emulated machine's memory without disturbing it
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-18]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Read an emulated machine's memory without disturbing it
+
+## Statement
+
+Rustalgia must let a feature read any part of an emulated machine's memory, by area, whenever the machine is stopped,
+without changing the machine or any later result.
+
+## Rationale
+
+- Cheats, achievements, a debugger, and scripts all look into a game's memory,
+  and the studied emulators serve them through named areas of memory ([`R1-92`][r192-core]).
+- On real hardware some reads change the machine.
+  One interface that hands memory out as plain blocks cannot show such a register at all
+  (inference, in [`R2-10`][r210-state]).
+- A tool's look must not count as the game's own.
+  In one studied emulator, looking at one console's memory while paused can change it,
+  and may put a replay out of step ([`R2-02`][r202-tools]).
+- The research asks for a read with no side effect for every area and device ([`R2-14`][r214-imp]).
+- Source: [`R1-92`][r192-core]; [`R2-10`][r210-state]; [`R2-10`][r210-imp]; [`R2-02`][r202-tools]; [`R2-14`][r214-imp].
+
+## Acceptance criteria
+
+- Given a machine stopped between two frames, when every area of its memory is read twice,
+  then the result of every later frame is the same as in a run where nothing was read.
+- Given a register whose read by the game changes the machine, when a feature reads it,
+  then the feature gets its value and the machine does not change.
+- Given a console, when its areas of memory are listed,
+  then every part of memory that a program of that console can reach is in a named area.
+- Given a read of an address that no area holds, when it is made, then it reports that nothing is there,
+  and the machine goes on unchanged.
+
+## Dependencies
+
+- Serves seed F-05: cheats that the player enters, which change a running game's memory.
+  This file also serves seeds F-15, F-18, and F-19.
+- Needs [`REQ-0130`][req130]: a machine that can be stopped at a stated moment.
+
+## Notes
+
+- Seed A-18 said "A core must expose its memory by region, with reads that have no side effect".
+  This file keeps the need and drops the words that name a part of the design.
+- ADR 0009 also holds the rule.
+- A change that a feature makes to memory is an input; [`REQ-0124`][req124] reads "recorded input" to take it in.
+- The layout of memory that achievements expect of each console is for RQ2-21.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r202-tools]: ../../../research/topics/techniques/R2-02-memory.mdx#timing-open-bus-and-tool-views
+[r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req130]: REQ-0130-stop-a-machine-at-any-stated-moment.mdx

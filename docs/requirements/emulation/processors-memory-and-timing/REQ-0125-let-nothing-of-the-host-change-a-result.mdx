@@ -1,0 +1,92 @@
+---
+id: REQ-0125
+title: Let nothing of the host change a result
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-02, A-04]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let nothing of the host change a result
+
+## Statement
+
+Rustalgia must let nothing of the [host][g-host] or of the moment change an emulated result,
+except as an input recorded with the run: not the host's clock, its random numbers, its speed,
+the number of its processors, the order in which its work is done, or the speed at which the game is played.
+
+## Rationale
+
+- A replay made today must give the same result tomorrow, and on a faster or slower device.
+- The research lists what leaks in: the host's time, its random numbers, the timing of its threads,
+  and tables whose order differs from run to run ([`R2-08`][r208-det]).
+  It recommends that each of the first three enters only as recorded input ([`R2-08`][r208-rec]).
+- A game may still read the time of day, such as one with a clock in its cartridge.
+  One studied emulator takes the clock's start from the host's time or from a clock the player sets,
+  writes it into the replay, and restores it on playback, so the time enters once and becomes an input
+  (inference, in [`R2-08`][r208-det]).
+- Work that the emulated machine cannot observe may be done beside it without harm,
+  and a member of one studied project says the faults of its freely running second thread cannot be fixed
+  ([`R2-03`][r203-det]).
+- Pacing decides only when the host sleeps, so no choice of pacing changes a result
+  ([`R2-03`][r203-imp]; [`R2-07`][r207-imp]).
+- Source: [`R2-08`][r208-det]; [`R2-08`][r208-rec]; [`R2-03`][r203-det]; [`R2-03`][r203-imp]; [`R2-07`][r207-imp];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a replay of a test program that reads the console's clock,
+  when it is replayed on another day and in another time zone, then the result is the same at every frame.
+- Given two runs of that program that are handed the same recorded start time, when they are compared,
+  then the results are the same at every frame.
+- Given one replay, when it is played on a host limited to one processor and on a host with eight,
+  then the results are the same at every frame.
+- Given one replay, when it is played at normal speed, with no pacing, fast-forwarded, and with pauses,
+  then the results are the same at every frame.
+- Given one replay, when it is played with the work Rustalgia does beside the machine turned on and turned off,
+  then the results are the same at every frame.
+- Given a build in which a game reads the host's clock without a record of the value, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: it names what must not count as input.
+
+## Notes
+
+- This file merges seeds A-02 and A-04, which share one need.
+- Seed A-02's check was "two runs with host clocks a day apart give the same checksums".
+  Two new runs a day apart each rightly begin with a different time, so a game with a clock would differ.
+  The owner chose the first two criteria in its place on 2026-12-27.
+  ADRs 0009 and 0010 also hold the rule that the host's time enters only as recorded input.
+- Seed A-04 said "One thread must write a machine's emulated state".
+  That is a way of building it, which ADR 0010 holds; the owner chose on 2026-12-27 to write the need.
+  An earlier note recommended one host thread for each processor of the 3DS ([`R1-03`][r103-rec]);
+  later notes chose one thread ([`R1-13`][r113-rec]; [`R2-03`][r203-imp]).
+- Risk: whether a console with several like processors reaches full speed on one host thread on a phone is not measured
+  ([`R2-03`][r203-open]), and [`REQ-0044`][req44] asks full speed of the 3DS there.
+- ADR 0010's rule that time, seeds, and input enter only at load, at reset, or at a frame boundary is design,
+  and so is ADR 0011's rule on tables of random order.
+  The need behind the first is the criteria above,
+  and the need behind the second is the first criterion of [`REQ-0124`][req124].
+- What time a game's clock shows when it starts, and whether it runs on while the game is closed,
+  is for RQ2-02 and RQ2-12.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r103-rec]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#recommendation
+[r113-rec]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#recommendation
+[r203-det]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#determinism-threads-and-host-time
+[r203-imp]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#implications-for-rustalgia
+[r203-open]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#open-questions
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx

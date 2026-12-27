@@ -1,0 +1,72 @@
+---
+id: REQ-0126
+title: Give one stated behaviour where the hardware varies
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-03]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give one stated behaviour where the hardware varies
+
+## Statement
+
+Where a real console behaves differently from one power-on to the next,
+Rustalgia must by default give one stated behaviour every time,
+and must give any other only from a value recorded with the run.
+
+## Rationale
+
+- Real consoles differ between power-ons.
+  Some registers of the NES hold noise at power-on, the alignment of its clocks is random,
+  and one disc drive's answer took from 24,024 to 137,104 processor cycles over 100 runs
+  ([`R2-03`][r203-sys]; [`R2-12`][r212-boot]).
+- A run that starts from unrecorded random contents cannot be replayed:
+  one studied emulator fills memory at random by default, and so cannot replay from power-on
+  (inference, in [`R2-08`][r208-det]).
+- The research recommends that power-on contents come from a value stored with the run ([`R2-08`][r208-rec]),
+  and that where timing varies an emulator picks one value and says which (inference, in [`R2-03`][r203-sys]).
+- Source: [`R2-08`][r208-rec]; [`R2-08`][r208-det]; [`R2-03`][r203-sys]; [`R2-12`][r212-boot]; [`R2-12`][r212-rec].
+
+## Acceptance criteria
+
+- Given a test program that shows the contents of memory it never wrote, when it is started twice with no option set,
+  then both runs show the same contents.
+- Given each console, when the published description of what Rustalgia emulates is read,
+  then it names the behaviour given for memory at power-on, for the alignment of the clocks,
+  and for the timing of a drive, wherever the console has them.
+- Given a run started with contents other than the default, when its replay is played,
+  then the result is the same at every frame.
+- Given a request for random starting contents, when the run starts,
+  then the value that made them is recorded with the run.
+- Given a build in which a run starts from random contents with no value recorded, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: it fixes the starting contents that requirement lists.
+
+## Notes
+
+- Seed A-03 said "from a seed stored with the run, zero by default".
+  A seed is one way to record the contents, and zero is one choice of default.
+  This file asks for one stated behaviour and leaves the value to each console; the pull request lists that choice.
+- The research does not agree that zero is right everywhere.
+  One wiki recommends that emulators offer a random state at power-up,
+  a second records emulators that fill memory with patterns like the hardware's ([`R2-12`][r212-boot]),
+  and the research asks each console to declare its own policy ([`R2-12`][r212-rec]).
+- The file is wider than the seed: it also covers timing that varies, which ADR 0010 holds and no seed states.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r203-sys]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#what-the-systems-ask-of-the-time-base
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r212-boot]: ../../../research/topics/techniques/R2-12-firmware.mdx#direct-boot-where-the-post-boot-state-is-documented
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx

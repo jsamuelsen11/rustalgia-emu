@@ -1,0 +1,59 @@
+---
+id: REQ-0135
+title: Run several emulated machines at once
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-09]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Run several emulated machines at once
+
+## Statement
+
+Rustalgia must be able to run several emulated machines at the same time in one running copy of itself,
+each giving the results it gives alone.
+
+## Rationale
+
+- Linked play, online play, running ahead of the shown frame,
+  and tests all use more than one machine at a time ([`R1-92`][r192-core]).
+- Two studied emulators do it: one runs up to 16 machines and another four in step ([`R1-92`][r192-core]).
+- State shared by the whole program blocks it in three others,
+  and taking that state out cost one project a major overhaul (a lead, in [`R2-03`][r203-det]).
+  One interface has no way to tell two machines apart,
+  so a second machine needs a second copy of the library ([`R2-10`][r210-inst]).
+- Source: [`R1-92`][r192-core]; [`R2-03`][r203-det]; [`R2-10`][r210-inst]; [`R2-10`][r210-imp]; [`R6-03`][r603-c2].
+
+## Acceptance criteria
+
+- Given two or more machines that run different test programs at the same time, when a replay is played on each,
+  then each gives at every frame the result it gives alone.
+- Given two machines of the same console that run the same test program, when different input is given to each,
+  then each gives the result it gives alone with that input.
+- Given two running machines, when one is reset or closed, then the other's results do not change.
+- Given two running machines, when a setting of one is changed, then the other's results do not change.
+- Given a build in which one machine's play changes a value that another machine reads, when the first check runs,
+  then the check fails.
+
+## Notes
+
+- Seed A-09 said "in one process"; this file says "one running copy" and means the same.
+- This binds Rustalgia's own programs.
+  A libretro frontend loads Rustalgia by that frontend's rules, and its limits are that host's;
+  ADR 0009 lets the part that fits Rustalgia to such a host hold what the host forces on it.
+- ADR 0009 also holds the rule, as no state shared by the whole program.
+- Joining two machines with a link cable is a feature, for RQ2-05.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r203-det]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#determinism-threads-and-host-time
+[r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia
+[r210-inst]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#instances-and-process-wide-state
+[r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
