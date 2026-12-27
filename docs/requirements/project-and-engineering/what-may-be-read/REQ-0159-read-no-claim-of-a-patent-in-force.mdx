@@ -1,0 +1,60 @@
+---
+id: REQ-0159
+title: Read only the subject and term of a patent in force
+category: project-and-engineering
+subcategory: what-may-be-read
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Read only the subject and term of a patent in force
+
+## Statement
+
+The project must ensure that nobody who works on Rustalgia reads more of a patent that is in force than its subject
+and its term.
+
+## Rationale
+
+- Reading a patent, and writing about it, makes a record of knowledge.
+  Debian's guidance says "reading patents increases the probability
+  that subsequent infringement will be found to be willful" ([`R0-02`][r002-know]).
+- The research recommends that an expired patent is read as a maker's published material,
+  and that a patent shown in force is read for its subject only, never for its claims ([`R0-02`][r002-rec]).
+- Source: [`R0-02`][r002-know]; [`R0-02`][r002-rec].
+
+## Acceptance criteria
+
+- Given a patent in force that a document or a record of the code cites, when the citation is read,
+  then it gives the patent's number, subject, and term only, with no text of a claim.
+- Given a patent shown to have expired, when it is cited as a maker's published material,
+  then its judgement gives the evidence that it has expired, and the check passes.
+- Given a patent whose term cannot be shown to have ended, when it is judged, then it is treated as in force.
+- Given a document that quotes or restates a claim of a patent in force, when the change that adds it is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0157`][req157]: this is the judgement that a patent receives.
+
+## Notes
+
+- **Legal risk:** knowledge of a patent bears on whether an infringement is found wilful, and
+  so on the damages ([`R0-02`][r002-know]).
+  A clean room does not answer a patent claim ([`R0-02`][r002-patents]).
+- R0-02 itself read one front page, without its claims, for the term of one family of patents ([`R0-02`][r002-rec]);
+  that is the kind of reading the first criterion allows.
+- Whether a person read more rests on that person's word; the first and last criteria do not.
+- What a build does about a patented media format is in the requirements for legal limits.
+- ADR 0006 also holds this rule.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r002-know]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#liability-and-knowledge
+[r002-patents]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#patents-recorded-as-risks
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[req157]: REQ-0157-judge-every-source-before-it-is-opened.mdx

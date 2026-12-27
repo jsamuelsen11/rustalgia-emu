@@ -1,0 +1,89 @@
+---
+id: REQ-0157
+title: Judge every source before it is opened or cited
+category: project-and-engineering
+subcategory: what-may-be-read
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Judge every source before it is opened or cited
+
+## Statement
+
+The project must hold a recorded judgement of every source before anyone opens it beyond its prose or cites it
+for the first time.
+Prose is a source's licence, its README, its pages on policy, and its documentation; it stops where code begins.
+
+## Rationale
+
+- A community reference needs a class of provenance before anything is relied on from it ([`R0-01`][r001-imp]).
+- References that may be read sit beside material that may not: wikis link makers' manuals and development kits,
+  index pages of keys, or host firmware two folders away ([`R0-05`][r005-patterns]).
+- Licences change, and what a project declares can be wrong:
+  one library declares a permissive licence and may be a port of a copyleft one
+  ([`R0-01`][r001-o2]; [`R4-13`][r413-prov]).
+- A licence does not settle an origin.
+  One homebrew library is accused by others of copying a maker's development kit ([`R0-01`][r001-kinds]),
+  and the research recommends that a fork inherits such a dispute,
+  that a library which admits copied maker code is closed,
+  and that a maker's document found only on others' hosts is closed
+  until the maker's release is shown ([`R0-05`][r005-o9]).
+- Some makers' manuals limit what a reader may do with them, so each notice's limits are recorded ([`R0-05`][r005-rec]).
+- Source: [`R0-01`][r001-imp]; [`R0-05`][r005-patterns]; [`R0-01`][r001-o2]; [`R4-13`][r413-prov];
+  [`R0-01`][r001-kinds]; [`R0-05`][r005-o9]; [`R0-05`][r005-rec].
+
+## Acceptance criteria
+
+- Given every source cited in a document or in a record of the code, when it is looked up,
+  then a judgement gives its licence, its stated origin, any public dispute about its origin,
+  any limit its publisher puts on reuse, the day, and the evidence,
+  which is the source's own published prose and what others have said of it in public.
+- Given a source with no judgement, when its code is asked for, then it is treated as code that may not be read.
+- Given a source of which one part has another licence or another origin, when it is judged,
+  then that part has a judgement of its own.
+- Given a work whose origin a named project or rights holder disputes in public,
+  a library that admits copied maker code or a fork of one,
+  or maker material that only others host with no sign that the maker released it, when it is judged,
+  then its code or content is recorded as something that nobody reads, whatever its licence.
+- Given a new judgement, or a change that reports a source's new licence or a new dispute about its origin,
+  when it reaches the main branch, then the judgement carries the day of the change and the owner has accepted it.
+- Given the record of judgements, when it is read, then each source is given by its address in plain text,
+  with no link to it and no account of how to use it.
+- Given a change that cites a source with no judgement, when the change is checked, then the check fails.
+
+## Notes
+
+- **Legal risk:** a judgement records what a source says of itself and what others have said of it in public.
+  It does not show where any one fact came from ([`R0-05`][r005-limits]).
+- **Legal risk:** Arm's older manuals forbid adapting or reproducing, without written permission,
+  the product they describe, and one licence excludes building models ([`R0-05`][r005-rec]).
+- **Risk:** the author of a change proposes a judgement, and the owner sees it at the merge,
+  after the source may have been read.
+- A judgement rests on what is published.
+  Nobody puts a question to the source's project to settle one;
+  a source that cannot be settled so is treated as in the second criterion.
+- An address in plain text, with no link and no account of use, keeps the record within [`REQ-0068`][req68].
+  It is also not pointing a player to a game or to firmware, which [`REQ-0067`][req67] forbids;
+  that is this file's reading of REQ-0067.
+- ADR 0006 holds the procedure and the tests a judgement applies,
+  and the [source register][g-register] is the record today.
+- How a document cites a source is for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-register]: ../../../glossary/terms.mdx#source-register
+[r001-imp]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#implications-for-rustalgia
+[r001-kinds]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#source-categories-and-their-provenance
+[r001-o2]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#2-read-source-code-only-where-the-licence-would-allow-reuse
+[r005-limits]: ../../../research/topics/policy/R0-05-source-map.mdx#what-the-evaluation-cannot-show
+[r005-o9]: ../../../research/topics/policy/R0-05-source-map.mdx#9-rules-adr-0001-does-not-yet-state
+[r005-patterns]: ../../../research/topics/policy/R0-05-source-map.mdx#patterns-across-the-hubs
+[r005-rec]: ../../../research/topics/policy/R0-05-source-map.mdx#recommendation
+[r413-prov]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#provenance-crates-the-register-and-the-guard
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
+[req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx

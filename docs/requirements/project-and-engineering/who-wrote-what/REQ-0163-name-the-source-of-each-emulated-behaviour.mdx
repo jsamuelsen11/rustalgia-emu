@@ -1,0 +1,90 @@
+---
+id: REQ-0163
+title: Name the source of each emulated behaviour
+category: project-and-engineering
+subcategory: who-wrote-what
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Name the source of each emulated behaviour
+
+## Statement
+
+Rustalgia must name, for each behaviour of an emulated machine that it implements,
+the permitted source it was written from, or a test whose record says what its expected result came from.
+
+## Rationale
+
+- If anyone claims that Rustalgia was copied, the project must be able to show where each part came from.
+  Rustalgia may not compare its firmware replacement against another project's,
+  so independence is shown by sources and tests, not by an absence of matches ([`R2-12`][r212-from]).
+  For code that nobody may read, or that its writer may not read, the same holds (inference, from [`R2-12`][r212-from]).
+- The research recommends an audit of Rustalgia's own code that flags a constant, an argument,
+  or a behaviour that cites no permitted source; it needs no other project's code
+  ([`R0-06`][r006-o17]; [`R0-06`][r006-rec]).
+- One emulator asks its contributors to say how each piece of information was obtained,
+  the nearest practice the research found ([`R0-01`][r001-notes]).
+- A value whose only source says that it came from the study of firmware needs a test on hardware ([`R0-04`][r004-rec]).
+- Some published test results come from an emulator and not from a console ([`R0-01`][r001-kinds]),
+  so a test counts here only when its record says where its expected result came from.
+- Source: [`R2-12`][r212-from]; [`R0-06`][r006-o17]; [`R0-06`][r006-rec]; [`R0-01`][r001-notes]; [`R0-04`][r004-rec];
+  [`R0-01`][r001-kinds]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each behaviour of an emulated machine in the code, such as a register, a constant, or a timing,
+  when its record is read, then the record names a permitted source or such a test.
+- Given a behaviour taken from a source that does not say where its facts came from, when its record is read,
+  then the record names the source and notes that gap, and the check passes.
+- Given a fact that its source says it took from the study of a maker's firmware, when the code is checked,
+  then the fact is used only where its record names a test on a real console that confirms it.
+- Given a behaviour of Rustalgia's own system software, when its record is read, then it also meets [`REQ-0061`][req61].
+- Given a change that adds a behaviour with no source and no test in its record, when the change is checked,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0156`][req156]: its Notes define a permitted source.
+- Needs [`REQ-0157`][req157]: a source may be read only as its judgement says.
+
+## Notes
+
+- Proposed as `provisional`: the design of the first console's code confirms it, by fixing how finely a source is named:
+  for a register, a function, or a file.
+- The owner decided on 2026-12-27 that a source of unstated origin is accepted with the gap noted.
+  ADR 0006 also holds that.
+  It departs from recommendation 1 of R0-05, which asks that a fact from such a source, where a design depends on it,
+  is confirmed by a test or a second source ([`R0-05`][r005-rec]).
+- [`REQ-0061`][req61] stays stricter for Rustalgia's own system software, and this file does not change it.
+- A test on a real console may need hardware that the project does not own.
+  Until such a test exists the fact is not used; this file asks for no purchase.
+- Where another source that states an origin other than firmware gives the same fact,
+  that source is the one the behaviour names, and no test is needed.
+- A value on which two sources disagree is left to RQ2-19.
+- The research also recommends comparing Rustalgia's code with open code
+  that the project may hold ([`R0-06`][r006-rec]).
+  That is not taken up here, because nothing can be checked against it yet:
+  the rate at which independent code matches by chance has not been measured ([`R0-06`][r006-open]),
+  so there is no threshold.
+  It was turned down in the list the owner agreed to on 2026-12-27.
+- **Legal risk:** an audit of this kind misses a copy that happens to carry a citation ([`R0-06`][r006-o17]).
+- Code copied into the tree is for RQ2-09, and how a document cites is for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r001-kinds]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#source-categories-and-their-provenance
+[r001-notes]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#note-taking-and-record-keeping
+[r004-rec]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#recommendation
+[r005-rec]: ../../../research/topics/policy/R0-05-source-map.mdx#recommendation
+[r006-o17]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#17-indicator-audit-of-the-projects-own-code
+[r006-open]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#open-questions
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation
+[r212-from]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-a-replacement-may-be-written-from
+[req61]: ../../legal-privacy-and-security/legal-limits/REQ-0061-base-own-system-software-on-named-sources.mdx
+[req156]: ../what-may-be-read/REQ-0156-read-no-closed-code.mdx
+[req157]: ../what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx

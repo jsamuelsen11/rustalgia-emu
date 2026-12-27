@@ -1,0 +1,62 @@
+---
+id: REQ-0161
+title: Keep the human's part of each change with the change
+category: project-and-engineering
+subcategory: who-wrote-what
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Keep the human's part of each change with the change
+
+## Statement
+
+Every change to Rustalgia should keep with it the record of what a person contributed to it: the request, the decisions,
+and the review.
+
+## Rationale
+
+- The guidance and rulings found look to what a person contributed.
+  United States registration asks which parts a person wrote, Japan's guidance weighs the instructions, the corrections,
+  and the selection, and one Chinese ruling is reported to have asked for evidence of the process.
+  United Kingdom law takes as the author of a computer-generated work the person who made the arrangements
+  for it ([`R0-06`][r006-author]).
+- So the research recommends a record of the human contribution to each change: the owner's specifications, decisions,
+  and reviews ([`R0-06`][r006-o19]; [`R0-06`][r006-rec]).
+- A holder who enforces a licence needs a record of who wrote what (inference, in [`R0-03`][r003-terms]).
+- Source: [`R0-06`][r006-author]; [`R0-06`][r006-o19]; [`R0-06`][r006-rec]; [`R0-03`][r003-terms];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a change on the main branch, when its record is read,
+  then it names or links the person's request that the change answers.
+- Given a change in which a person made a choice, when its record is read, then the record lists that choice.
+- Given a change on the main branch, when its record is read,
+  then it shows that a person reviewed it before it was merged.
+- Given a change with no request, no decision, and no review on record, when the change is reviewed,
+  then the review reports the gap.
+
+## Notes
+
+- The owner decided on 2026-12-27 that this is a `should`: a release can ship without it, and what is lost is evidence.
+- No ADR decides this for the whole project.
+  Step 4 of ADR 0015's process for Rustalgia's own services has the human contribution recorded
+  for each change to those services, which is stricter than this `should`.
+- **Recorded drawback:** the same record also shows where the person added little ([`R0-06`][r006-o19]).
+- **Legal risk:** no source read applies selection, arrangement,
+  or modification to a code base put together from changes an agent wrote ([`R0-06`][r006-open]).
+- The pull requests already partly hold this record ([`R0-06`][r006-rec]), on the repository's host.
+  Where the project is hosted is for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r003-terms]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#contributor-terms
+[r006-author]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#authorship-and-ownership-of-agent-written-code-and-text
+[r006-o19]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#19-record-the-human-contribution-for-each-change
+[r006-open]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#open-questions
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation

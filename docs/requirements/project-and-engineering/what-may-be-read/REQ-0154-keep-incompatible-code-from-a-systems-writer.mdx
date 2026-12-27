@@ -1,0 +1,87 @@
+---
+id: REQ-0154
+title: Keep code under an incompatible licence from whoever writes that system
+category: project-and-engineering
+subcategory: what-may-be-read
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep code under an incompatible licence from whoever writes that system
+
+## Statement
+
+Whoever writes Rustalgia's code for a system must not have read the code of another work for that system,
+unless that work's licence lets its code be combined with Rustalgia's.
+To read a work's code includes to run a comparison against it by a machine alone, and to hold a copy of it.
+
+## Rationale
+
+- Copying is most often inferred from access to a work together with similarity to it.
+  Copying infringes even when its author is not aware of it, in cases on music and film;
+  none found applies that to software ([`R0-01`][r001-copy]).
+- A licence that allows combination gives a fallback if expression carries over,
+  and a separation of readers from writers counts as evidence only where it is kept ([`R0-01`][r001-rec]).
+- A comparison by a machine alone counts as reading: the job holds a full copy,
+  and its report reproduces what matched ([`R0-06`][r006-rec]).
+- A session that may not read a source must not build a tree that contains it ([`R4-04`][r404-rec]),
+  because the copy is then on its machine (inference, in [`R4-13`][r413-prov]).
+- Source: [`R0-01`][r001-copy]; [`R0-01`][r001-rec]; [`R0-06`][r006-rec]; [`R4-04`][r404-rec]; [`R4-13`][r413-prov].
+
+## Acceptance criteria
+
+- Given a change to the code of a system, when its statement of the sources opened is read,
+  then it names the code of no work for that system whose licence does not allow that combination.
+- Given a work whose licence is unclear, or that has not been judged,
+  when its code is asked for by whoever writes that system,
+  then it is treated as code that does not allow the combination.
+- Given the jobs and tools of the repository, when they are listed, then none takes such code as its input.
+- Given the machine of a session that writes a system's code, when its files are listed,
+  then it can reach no copy of such code.
+  This one can be checked only on the machine where the session ran.
+- Given a change to a system's code whose statement names such code as read, when the change is checked,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: the judgement says whether a work's licence allows the combination.
+- Needs [`REQ-0162`][req162]: the statement of each change is what the first and last criteria read.
+
+## Notes
+
+- **Legal risk:** reading a work concedes access to it in any later dispute about copying ([`R0-01`][r001-opts]).
+- **Legal risk:** whoever briefs both sides sees both; the owner does, and so does any session that starts both
+  (inference, in [`R0-06`][r006-walls]).
+- **Legal risk:** a separation that wears away counts against its owner ([`R0-01`][r001-o4]).
+- The limit is for each system: whoever writes one system may have read such code for another.
+  That follows the line of ADR 0006 on what is not allowed, and not its table, which reads more widely.
+- Having read is judged for each system, while reading such code at all always needs the owner's leave,
+  under the requirement on who may lift the separation.
+- A copy that an allowed session held is removed before a session that writes that system starts.
+- The code of a library or of a test program counts as a work for a system
+  when it does what the code being written does.
+- Reading no such code at all meets this requirement.
+  So does a [reader][g-reader] who is kept apart from the [writer][g-writer], which is the design of ADR 0006;
+  such code is in its [walled tier][g-walled].
+- A work's prose may be read by anyone; this requirement is about its code.
+- Copying code into the tree, and the licences of dependencies, are for RQ2-09.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-reader]: ../../../glossary/terms.mdx#reader
+[g-walled]: ../../../glossary/terms.mdx#walled-tier
+[g-writer]: ../../../glossary/terms.mdx#writer
+[r001-copy]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#copyright-what-is-protected-and-how-copying-is-proved
+[r001-o4]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#4-separate-readers-from-writers
+[r001-opts]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#options-and-trade-offs
+[r001-rec]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#recommendation
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation
+[r006-walls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#walls-for-agents-in-practice-and-their-failures
+[r404-rec]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#recommendation
+[r413-prov]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#provenance-crates-the-register-and-the-guard
+[req157]: REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req162]: ../who-wrote-what/REQ-0162-state-the-sources-opened-for-each-change.mdx

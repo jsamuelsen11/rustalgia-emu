@@ -1,0 +1,79 @@
+---
+id: REQ-0158
+title: Open no page that offers games, firmware, or keys, and hold none
+category: project-and-engineering
+subcategory: what-may-be-read
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Open no page that offers games, firmware, or keys, and hold none
+
+## Statement
+
+The project must ensure that nobody who works on Rustalgia opens a page that offers
+or lists games the project has no right to hold, makers' firmware, or keys, and that the project obtains, uses,
+and stores none of them.
+A key is what [`REQ-0059`][req59] defines.
+
+## Rationale
+
+- References that may be read put such material one link away: wikis index pages of keys,
+  or host firmware two folders from their own pages ([`R0-05`][r005-patterns]).
+  The research asks for a requirement that a link from such a reference to a file host, a page of keys,
+  or a development kit is checked before it is followed ([`R0-05`][r005-imp]).
+- The research records that the project never obtains or uses firmware or games at all ([`R0-01`][r001-abroad]),
+  and that firmware is never obtained
+  (inference from the project's rules, in [`R2-12`][r212-from]; [`R2-12`][r212-rec]).
+- Source: [`R0-05`][r005-patterns]; [`R0-05`][r005-imp]; no research note for the half on obtaining, using,
+  and storing beyond [`R0-01`][r001-abroad] and [`R2-12`][r212-from], [`R2-12`][r212-rec]; the project's judgement;
+  the owner agreed to this file by name in the list of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the repository and its whole history, when they are scanned,
+  then they hold no game the project has no right to hold, no maker's firmware, and no key.
+- Given a site that offers games, firmware, or keys, when it is judged, then it is recorded as one that nobody opens.
+- Given a reference that may be read but holds pages that list keys or offer firmware, when it is judged,
+  then those pages are recorded apart, as pages that nobody opens.
+- Given such a page, when an agent tries to fetch it, then the attempt is refused.
+- Given a change that adds such a file to the repository, when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: the judgement records which pages are of this kind.
+- Needs [`REQ-0165`][req165]: it refuses an agent's attempt to fetch one.
+- Needs [`REQ-0059`][req59]: it defines a key, and its scan is the one that finds a key in the repository.
+
+## Notes
+
+- This is one file because it is one limit seen from two sides: opening such material, and holding it.
+- **Legal risk:** disputes about keys have run on the law against getting around protections ([`R0-01`][r001-secrets]).
+- Whether a person opened such a page rests on that person's word; the first, fourth, and last criteria do not.
+- What a build may hold is in [`REQ-0059`][req59], [`REQ-0060`][req60], and [`REQ-0063`][req63].
+- This file does not rule on test programs: where they come from, and under which licences, is for RQ2-15.
+  A file that a player supplies is for RQ2-16.
+- A record of such a site gives its address in plain text, as [`REQ-0157`][req157] asks.
+  That is within [`REQ-0068`][req68], and it is not pointing a player to a game or to firmware,
+  which [`REQ-0067`][req67] forbids; that is this file's reading of REQ-0067.
+- ADR 0006 also holds this rule.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r001-abroad]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#outside-the-united-states
+[r001-secrets]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#trade-secrets-contracts-and-leaked-material
+[r005-imp]: ../../../research/topics/policy/R0-05-source-map.mdx#implications-for-rustalgia
+[r005-patterns]: ../../../research/topics/policy/R0-05-source-map.mdx#patterns-across-the-hubs
+[r212-from]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-a-replacement-may-be-written-from
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req63]: ../../legal-privacy-and-security/legal-limits/REQ-0063-ship-no-game.mdx
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
+[req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx
+[req157]: REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req165]: ../guarding-checks/REQ-0165-refuse-what-an-agent-may-not-read.mdx
