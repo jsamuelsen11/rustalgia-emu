@@ -8,6 +8,9 @@
 Built with a focus on accuracy, performance, modular architecture, and cross-platform support.
 Relive the classics, rewritten in Rust. 🎮
 
+Rustalgia is not affiliated with or endorsed by any console maker.
+The names of the consoles belong to their owners.
+
 Read the documents on the site, at <https://jsamuelsen11.github.io/rustalgia-emu/>.
 They are MDX files, and GitHub shows those as source text.
 
