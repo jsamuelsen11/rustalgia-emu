@@ -1,0 +1,66 @@
+---
+id: REQ-0132
+title: Run a console held inside another as it runs alone
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-13]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Run a console held inside another as it runs alone
+
+## Statement
+
+A console that Rustalgia runs inside another must give the results that the same model of that console gives alone.
+
+## Rationale
+
+- The Super Game Boy puts a Game Boy inside a SNES, and the Transfer Pak lets a Nintendo 64 read a Game Boy cartridge;
+  the Sega CD and the 32X attach to a Genesis ([`R6-01`][r601-nest]).
+- A second, lesser copy of a console for use inside another would drift from the first,
+  and a fault fixed in one would stay in the other.
+- The research finds that what every console shares must let one hold another, even if those consoles come late
+  ([`R6-01`][r601-nest]; [`R1-90`][r190-imp]).
+- One studied emulator that could run only whole frames added a separate entrance
+  for the Super Game Boy later ([`R2-10`][r210-call]).
+- Source: [`R6-01`][r601-nest]; [`R1-90`][r190-imp]; [`R2-10`][r210-call]; [`R6-03`][r603-c2].
+
+## Acceptance criteria
+
+- Given the Game Boy test suites that apply to the Super Game Boy's model,
+  when they run on the SNES with a Super Game Boy, then each gives the result the suite records for that model.
+- Given a homebrew Game Boy game and its save, when a Nintendo 64 test program reads them through the Transfer Pak,
+  then it reads the data that the game's file and the save hold.
+- Given a replay of a test program on a console that holds another, when it is played twice,
+  then the results are the same at every frame.
+- Given a held console that fails a test the suite records as passing for its model, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0002`][req2]: a console joined to another keeps the accuracy it has alone.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer.
+  The research expects the SNES to be the first console to test this ([`R6-03`][r603-c2]).
+- Seed A-13 said "A core that contains another system must run it as a value it owns, through the same contract".
+  That is a way of building it, which ADR 0009 holds; this file states the need behind it.
+- The seed's check named "the Game Boy core's own counts".
+  The Super Game Boy is a model of its own, so the check here is by model; the pull request lists that choice.
+  Its clock differs a little from a handheld's (from memory).
+- A later console's own mode for older games is not a console held inside another; [`REQ-0002`][req2] says so.
+- How the sound of a held console reaches the player beside its holder's is for RQ2-02.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r190-imp]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#implications-for-rustalgia
+[r210-call]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#the-call-unit
+[r601-nest]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#systems-inside-systems
+[r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx

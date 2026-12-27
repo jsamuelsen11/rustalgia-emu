@@ -1,0 +1,62 @@
+---
+id: REQ-0127
+title: Say which settings can change a result
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-05]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Say which settings can change a result
+
+## Statement
+
+Rustalgia must state, for every setting, whether it can change an emulated result,
+and a setting stated not to must never change one.
+
+## Rationale
+
+- A recording has to carry the settings its result depends on, and no others, so Rustalgia has to know which those are.
+- One studied emulator splits each console's settings into those a replay stores and those it does not,
+  and a setting put in the wrong group is a named cause of replays that fall out of step ([`R2-10`][r210-set]).
+- Another sends about seventy settings to every player of an online game to keep them in step ([`R2-08`][r208-det]).
+- The research recommends the split, with the first kind travelling with every recording ([`R2-08`][r208-rec]).
+- Source: [`R2-08`][r208-rec]; [`R2-08`][r208-det]; [`R2-10`][r210-set]; [`R2-10`][r210-imp].
+
+## Acceptance criteria
+
+- Given the list of every setting, when it is read, then each setting is stated to be of one kind or the other.
+- Given each setting stated not to change a result, when it is changed during a recorded run of a test program,
+  then the result is the same at every frame as in a run where it was left alone.
+- Given a setting stated not to change a result that does change one, when the second check runs,
+  then the check fails and names the setting.
+- Given a new setting with no kind stated, when the change that adds it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: it draws the line around "the settings that change emulation".
+
+## Notes
+
+- This is the first of two needs in seed A-05,
+  which said that settings "must be split" and that the first kind "must travel with every state, replay,
+  and netplay session".
+  How settings are split is design; [`REQ-0128`][req128] holds the second need.
+- [`REQ-0037`][req37] rests on this file for which settings must mean the same on every host.
+- ADR 0012 also holds the rule, and has each setting declare its kind.
+- Whether the choices of a picture drawn by the device's graphics chip are of the first kind is for RQ2-02.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia
+[r210-set]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#files-firmware-and-settings
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx

@@ -1,0 +1,72 @@
+---
+id: REQ-0136
+title: Offer every feature with every console
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-22]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Offer every feature with every console
+
+## Statement
+
+Rustalgia must offer every feature it has with every console it emulates, except where a named property of the console,
+or a named limit of an outside service the feature relies on, prevents it, must publish each exception,
+and must make everything a console is said to support work.
+
+## Rationale
+
+- A player who rewinds one console's game expects to rewind another's, and a gap nobody lists looks like a fault.
+- In the studied emulators, features differ between consoles with no list of the gaps:
+  one project's tools vary by console "with no list of exceptions",
+  and one listing claims save states that the code lacks ([`R1-92`][r192-core]).
+- The research asks that what each console can do is declared and tested ([`R1-92`][r192-core]).
+- One such declaration is whether a console needs code made at run time ([`R6-03`][r603-c5]).
+- Source: [`R1-92`][r192-core]; [`R6-03`][r603-c5]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the published list of features, when each console is checked against it,
+  then every feature works with that console or is among the console's published exceptions.
+- Given an exception, when its reason is read, then it names the property of the console,
+  or the limit of the outside service, that prevents the feature.
+- Given each feature a console is said to support, when the tests run,
+  then at least one test uses that feature with that console and passes.
+- Given a feature that a console lacks, when the player looks for it while a homebrew game of that console runs,
+  then it is absent or marked as not available, and choosing it never fails without a message.
+- Given a console said to support a feature that does nothing, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0041`][req41]: the published list of what each host supports.
+- Needs [`REQ-0040`][req40]: the same rule between hosts, and what counts as a feature.
+
+## Notes
+
+- No seed states the general need; the owner chose on 2026-12-27 to write it as `must`.
+  [`REQ-0040`][req40] and [`REQ-0041`][req41] hold the rule between hosts, and stand unchanged.
+- Seed A-22 said "Each core must declare whether it needs, can use, or does not need a recompiler".
+  That is one case of this need, and [`REQ-0039`][req39] already holds what follows from it:
+  a console that needs code made at run time is not offered where the host forbids it.
+  So A-22 is merged here, and ADR 0013 holds the declaration.
+- An exception is a named property of the console's hardware,
+  or a named limit of an outside service that the feature depends on, and never that the work is unfinished;
+  the pull request lists that ruling.
+  The library of one achievements service, for example, says some consoles are not yet fully supported,
+  because they "may require a memory map or some way to uniquely identify games" ([`R2-10`][r210-state]).
+- Where the exceptions are published, and in what form, is design.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r603-c5]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-5-the-execution-engines-seam
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req40]: ../../platforms/same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx

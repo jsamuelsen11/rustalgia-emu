@@ -1,0 +1,67 @@
+---
+id: REQ-0129
+title: Keep the clocks of an emulated machine in exact ratio
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-07]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep the clocks of an emulated machine in exact ratio
+
+## Statement
+
+Rustalgia must keep every clock of an emulated machine in its exact ratio to the others over any length of play,
+and lose no time to rounding.
+
+## Rationale
+
+- A console's chips take their rates from one crystal by whole-number dividers:
+  on an NTSC console the NES's processor runs at a twelfth of its master clock,
+  and a dot of its picture takes four master clocks, so three dots pass in each processor cycle ([`R2-03`][r203-sys]).
+- Some parts have a crystal of their own, such as the sound unit of the SNES ([`R2-03`][r203-sys]),
+  and their time is converted with the remainder carried ([`R2-03`][r203-imp]).
+- A count in the machine's own master clock needs no fractions (inference, in [`R2-03`][r203-sys]).
+  One unit shared by every console does: one studied project's rounds, by less than one part in 4 x 10^11
+  for one chip ([`R2-03`][r203-shapes]).
+- Time held as a fractional number puts replays at risk (inference, in [`R2-03`][r203-rec]).
+- Source: [`R2-03`][r203-sys]; [`R2-03`][r203-shapes]; [`R2-03`][r203-rec]; [`R2-03`][r203-imp]; [`R6-03`][r603-c3].
+
+## Acceptance criteria
+
+- Given a machine run for 24 emulated hours, when each of its clocks is read,
+  then each has advanced by exactly the amount its rate gives, with no part of a period lost.
+- Given a machine with a part on a crystal of its own, when it has run for 24 emulated hours,
+  then that part's clock has advanced by exactly the amount its stated rate gives.
+- Given the same run on a host with an Arm processor and on a host with an x86 processor, when the clocks are read,
+  then every count is the same on both.
+- Given a build in which a clock loses a fraction of a period at each conversion, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: clocks that drift by host or by length of run would change the result.
+
+## Notes
+
+- Seed A-07 said that time "must be counted in whole ticks, at exact integer ratios to the master clock".
+  How time is counted is design, which ADR 0010 holds; this file states the need behind it.
+- ADR 0010's rule that no floating-point number carries time is design too.
+  The need behind it is the first and third criteria.
+- The rate a part on its own crystal is taken to have is chosen with its console;
+  on hardware the SNES's sound unit varies from console to console ([`R2-03`][r203-sys]).
+- How fine the steps of each console's timing are is for RQ2-20 and the accuracy that RQ2-08 asks.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r203-imp]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#implications-for-rustalgia
+[r203-rec]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#recommendation
+[r203-shapes]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#the-seven-shapes-and-the-unit-each-counts
+[r203-sys]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#what-the-systems-ask-of-the-time-base
+[r603-c3]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-3-the-time-base
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
