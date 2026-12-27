@@ -1,0 +1,58 @@
+---
+id: REQ-0115
+title: Let the player clear the caches
+category: data-and-storage
+subcategory: lasting-data-and-caches
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let the player clear the caches
+
+## Statement
+
+Rustalgia must let the player clear its caches at any time, without touching anything that cannot be made again.
+
+## Rationale
+
+- When something looks wrong, clearing the caches is a safe first thing to try.
+  Without it, a player may delete Rustalgia itself, and their saves with it.
+- Caches grow, and a player short of room should be able to see how much they take.
+- Source: no research note; the owner asked for it on 2026-12-27.
+
+## Acceptance criteria
+
+- Given each [host][g-host] on which Rustalgia keeps caches, when the player looks in the settings,
+  then they find how much room the caches take, and one action that clears them.
+- Given saves, [states][g-state], settings, added [firmware][g-fw], and a game copied in, when the caches are cleared,
+  then all five are unchanged, to the byte.
+- Given a cache damaged in a way that Rustalgia does not notice, when the caches are cleared,
+  then the next game that is opened makes them again and shows the right picture.
+- Given a game that is running, when the player clears the caches,
+  then they are cleared at once or when the game is closed, and Rustalgia says which.
+- Given the action, when the player is about to use it, then Rustalgia says that saves, states, and settings are kept,
+  and that games may start more slowly the next time.
+- Given a cache that stops games from opening, when Rustalgia is started, then the action can still be reached.
+
+## Dependencies
+
+- Needs [`REQ-0114`][req114]: caches lie apart, so that clearing them touches nothing else.
+
+## Notes
+
+- Returning settings to their defaults is a different action, for RQ2-11.
+- Android has such an action of its own (from memory); this one is inside Rustalgia on every host that keeps caches.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req114]: REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx

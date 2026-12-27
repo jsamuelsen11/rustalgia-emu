@@ -1,0 +1,79 @@
+---
+id: REQ-0120
+title: Sync saves, states, and settings
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Sync saves, states, and settings
+
+## Statement
+
+Rustalgia's sync must carry the player's [save data][g-save], [save states][g-state],
+and settings between their devices, and must let the player leave states out.
+
+## Rationale
+
+- A save lets a game go on from its last save point.
+  Only a state lets a player stop on one device and go on from the same moment on another.
+- [`REQ-0055`][req55] has a television that may delete files offer a way to keep saves and states elsewhere.
+- States can be large, about 38 MB for one of a PSP game ([`R3-04`][r304-back]), so a player may not want to send them.
+- Four studied emulators sync ([`R1-92`][r192-sync]).
+  One of them carries states only ([`R1-33`][r133-state]), and two carry both saves and states
+  ([`R1-65`][r165-sync]; [`R1-66`][r166-sync]).
+- Source: [`R3-04`][r304-back]; [`R1-92`][r192-sync]; [`R1-33`][r133-state]; [`R1-65`][r165-sync]; [`R1-66`][r166-sync];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given two devices with sync turned on and the same game,
+  when the player saves on one and opens the game on the other after the sync, then the game goes on from that save.
+- Given the same devices, with the same version of Rustalgia and the same firmware,
+  when the player makes a state on one, then it can be loaded on the other after the sync.
+- Given a state that the other device cannot load, when the player opens it there, then Rustalgia says why.
+- Given a setting that changes emulation, when it is changed on one device,
+  then it is the same on the other after the sync.
+- Given a player who leaves states out, when a state is made, then it is not sent, and saves and settings still are.
+- Given a setting that belongs to one device, such as a touch layout or the folder of games, when it is changed,
+  then the other device keeps its own.
+
+## Dependencies
+
+- Needs [`REQ-0099`][req99]: sync goes only to storage or devices the player chose.
+- Needs [`REQ-0036`][req36]: a state opens on another host.
+
+## Notes
+
+- Proposed as `provisional`: the design of sync confirms it.
+- The statement binds sync if it is made; whether it is, is for RQ2-05.
+- Seed F-22 of RQ2-05 speaks of battery saves only.
+  The owner decided on 2026-12-27 that settings and states are carried too.
+- **Legal risk:** a state can hold parts of a game
+  (inference, in [`R2-09`][r209-peer]), so keeping one in a cloud service copies a part of the game there.
+- Games and firmware are never carried, as [`REQ-0071`][req71] says, and what else may be sent is [`REQ-0095`][req95]'s.
+- A setting that turns on a network feature, control by other programs, or what a script is allowed is not carried,
+  since what arrives counts as a stranger's, as [`REQ-0096`][req96] says.
+- Pictures the player added, and the list of games, need not be carried.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-state]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#state-rewind-and-saves
+[r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[r166-sync]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#saves-states-and-sync
+[r192-sync]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
+[req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx
+[req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
+[req99]: ../../legal-privacy-and-security/network-features/REQ-0099-sync-only-to-the-players-own-storage.mdx

@@ -1,0 +1,57 @@
+---
+id: REQ-0118
+title: Ask before a backup replaces anything
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Ask before a backup replaces anything
+
+## Statement
+
+Rustalgia must show what bringing back a backup would replace, replace nothing without the player's agreement,
+and keep what was replaced at least until the next backup is brought back.
+
+## Rationale
+
+- A backup is older than what has been played since.
+  Bringing it back without a word can undo weeks of play.
+- Someone who wants one lost save back does not want every other one to go back too.
+- Source: no research note; the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a backup and a device with newer saves of the same games, when the backup is opened,
+  then Rustalgia lists each save, state, and group of settings that would be replaced, and which one is newer.
+- Given that list, when the player picks some and not others, then only those are brought back.
+- Given a save that is replaced, when the player regrets it, then the replaced one can be put back.
+- Given a backup that is cut short or damaged, when it is opened, then nothing on the device is changed,
+  and Rustalgia says what it can still bring back.
+- Given a bringing back that stops part of the way, when Rustalgia is next opened,
+  then each file is the old one or the new one, whole, and Rustalgia says that it did not finish.
+
+## Dependencies
+
+- Serves [`REQ-0117`][req117]: a backup that is safe to bring back.
+- Needs [`REQ-0111`][req111]: no file is left half written.
+
+## Notes
+
+- A backup may come from a stranger, so [`REQ-0088`][req88], [`REQ-0089`][req89], and [`REQ-0090`][req90] hold for it,
+  and settings in it turn on no network feature, as [`REQ-0080`][req80] says.
+- Whether a replaced save is kept for longer is design.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[req111]: ../missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req117]: REQ-0117-make-one-backup-of-everything.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

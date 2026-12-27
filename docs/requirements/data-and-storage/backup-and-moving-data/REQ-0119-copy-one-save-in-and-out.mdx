@@ -1,0 +1,79 @@
+---
+id: REQ-0119
+title: Copy one save or state out and in as a file
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Copy one save or state out and in as a file
+
+## Statement
+
+Rustalgia must let the player copy one [save][g-save] or [save state][g-state] out as a file and bring one in,
+with saves in the form that other emulators read, where there is one.
+
+## Rationale
+
+- A player who comes from another emulator should not have to start again, nor be held here by their saves.
+- For many cartridge games the saves of different emulators have the same form, the bare contents of the chip
+  (from memory, in [`R2-11`][r211-save]), and the research recommends that form ([`R2-11`][r211-rec]).
+- One studied emulator has a form of its own, and had to add ways to bring in three others ([`R1-35`][r135-state]).
+- The research asks for a way to take saves and states out on Android ([`R3-04`][r304-imp]).
+- Source: [`R2-11`][r211-save]; [`R2-11`][r211-rec]; [`R1-35`][r135-state]; [`R3-04`][r304-imp].
+
+## Acceptance criteria
+
+- Given a game with a save and a state, on each [host][g-host], when the player copies each out,
+  then a file that holds it arrives where the player chose.
+- Given those files, when they are brought in on another device that has the game, then the game goes on from the save,
+  and the state loads, where both have the same version of Rustalgia and the same firmware.
+- Given a cartridge game's save made by another emulator in the common form, when it is brought in,
+  then the game goes on from it, and a save copied out opens in that emulator.
+- Given a save that is already there, when another is brought in for the same game,
+  then Rustalgia asks before it replaces it.
+- Given a save that does not fit the game, such as one of a wrong length, when it is brought in,
+  then Rustalgia refuses it with a message and changes nothing.
+
+## Dependencies
+
+- Needs [`REQ-0036`][req36]: a state opens on another host.
+
+## Notes
+
+- Proposed as `provisional`: the checks on phones need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- A state is Rustalgia's own form, and no other emulator is expected to read it.
+- **Legal risk:** a state can hold parts of a game
+  (inference, in [`R2-09`][r209-peer]), so a player who passes one on may hand over a part of it.
+- A file brought in may come from a stranger, so [`REQ-0088`][req88], [`REQ-0089`][req89],
+  and [`REQ-0090`][req90] hold for it.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- [`REQ-0054`][req54] asks the same of a web build, where the browser may delete the files.
+- What is on a memory card, and how one save is taken from it, is for RQ2-12.
+- Telling which game a save belongs to is for RQ2-12.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r135-state]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-state-is-saved
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[r304-imp]: ../../../research/topics/hosts/R3-04-android-platform.mdx#implications-for-rustalgia
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
+[req54]: ../../platforms/optional-hosts/REQ-0054-let-a-player-copy-saves-out-of-a-web-build.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

@@ -1,0 +1,83 @@
+---
+id: REQ-0116
+title: Put saves and settings in the phone's own backup
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Put saves and settings in the phone's own backup
+
+## Statement
+
+Rustalgia must have a phone's or a tablet's own backup include the player's [save data][g-save], settings,
+and list of games, and leave out [firmware][g-fw] and games, and must tell the player what is left out.
+The same holds when one phone hands its programs straight to the next.
+
+## Rationale
+
+- Many players never make a backup themselves, and learn that a save is gone when the phone is.
+- Google's backup stops when a program's files pass 25 MB ([`R3-04`][r304-back]).
+  One state of a PSP game takes about 38 MB ([`R3-04`][r304-back]), so a few states could end the backup of every save
+  (inference, from [`R3-04`][r304-back]).
+- The research recommends sending saves and settings to Google's backup,
+  states only from one phone straight to the next, and firmware to neither ([`R3-04`][r304-imp]).
+- Firmware or a game in such a backup is a copy sent to a third party, which the research records as a legal risk
+  ([`R3-04`][r304-back]; [`R2-11`][r211-stream]).
+- Source: [`R3-04`][r304-back]; [`R3-04`][r304-imp]; [`R2-11`][r211-stream]; [`R3-02`][r302-files];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a phone with saves and changed settings,
+  when its own backup is made and restored to an emptied phone or another one, then the games, once added again,
+  go on from those saves with those settings.
+- Given a phone with added firmware and a game copied in, when the same is done,
+  or the phone is handed over straight to a new one, then neither is on the second phone.
+- Given a phone with more than 25 MB of states, when its own backup is made, then the saves and settings are in it.
+- Given a player who adds firmware or copies a game in, when it is done,
+  then Rustalgia has said that the phone's backup does not hold it.
+- Given saves that together no longer fit in the phone's own backup, when that is so, then Rustalgia tells the player,
+  and offers [`REQ-0117`][req117]'s backup.
+- Given a restored phone, when Rustalgia is first opened, then each game it had is still listed,
+  as [`REQ-0106`][req106] says of a folder out of reach and [`REQ-0109`][req109] of a missing file,
+  and none has lost its save.
+
+## Dependencies
+
+- Needs [`REQ-0071`][req71]: Rustalgia takes no game or firmware from one device to another.
+
+## Notes
+
+- Proposed as `provisional`: the checks need two Android phones or one that is emptied, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- **Store risk:** Apple asks programs not to leave out files that the player brought in,
+  since they may be impossible to get again ([`R3-02`][r302-files]).
+  The owner decided on 2026-12-27 to leave them out all the same, so that [`REQ-0071`][req71] stands.
+- Whether states are in the backup is left open, as long as they never keep a save out of it.
+- The phone's system makes this backup, at the player's wish; Rustalgia sends nothing itself.
+- Settings are meant as [`REQ-0100`][req100] means them.
+  Pictures the player added may be left out, as they can be large; the player is then told.
+- A computer's own backup, if there is one, copies files and asks no program
+  (from memory); there [`REQ-0117`][req117] is the way.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r211-stream]: ../../../research/topics/techniques/R2-11-media-formats.mdx#streaming-mapping-and-file-contracts
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[r304-imp]: ../../../research/topics/hosts/R3-04-android-platform.mdx#implications-for-rustalgia
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req106]: ../reaching-the-players-files/REQ-0106-say-when-access-is-lost.mdx
+[req109]: ../missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req117]: REQ-0117-make-one-backup-of-everything.mdx
+[req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx

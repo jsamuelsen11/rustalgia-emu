@@ -1,0 +1,74 @@
+---
+id: REQ-0117
+title: Let the player keep everything in one backup
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let the player keep everything in one backup
+
+## Statement
+
+Rustalgia must let the player put all their [save data][g-save], [save states][g-state],
+and settings into one backup file, and bring it back on any [host][g-host], and must say what the file does not hold.
+
+## Rationale
+
+- A player who changes devices, or moves from one store's version to another, needs to take their progress along.
+  The research asks for a way to take saves and settings out for that ([`R3-06`][r306-imp]).
+- One file is easier to keep, and to find again, than a folder of many.
+- Source: [`R3-06`][r306-imp] for taking them out.
+  No research note covers bringing them back; that is the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a device with saves, states, and changed settings for games of several consoles,
+  when a backup is made and brought back on an emptied device, then every save, state, and setting is the same,
+  but network features, control by other programs, and what a script was allowed are off until the player turns them on.
+- Given a backup made on a phone, when it is brought back on a computer, and the other way round, then the saves,
+  the states of consoles that both offer, and the settings that apply there are the same,
+  and Rustalgia names any that do not apply.
+- Given a player about to make a backup, when Rustalgia asks where to put it,
+  then it has shown how large the file will be, has offered to leave states out,
+  and has said that games and firmware are not in it, and that the file is for the player and not for sharing.
+- Given a backup, when what it holds is listed, then there is no game, no firmware, no folder's path,
+  and nothing that signs the player in.
+- Given a backup that is stopped or for which there is too little room, when it ends,
+  then no unfinished file is left that looks like a good one.
+
+## Dependencies
+
+- Needs [`REQ-0036`][req36]: a state opens on another host.
+
+## Notes
+
+- Proposed as `provisional`: one check needs a phone, which comes with the first phone build ([`R6-05`][r605-rec]).
+  The first run of it confirms it.
+- The owner decided on 2026-12-27 that states are in the backup unless the player leaves them out.
+- **Legal risk:** a state can hold parts of a game
+  (inference, in [`R2-09`][r209-peer]), so passing a backup to someone else may hand over a part of it.
+- Settings are meant as [`REQ-0100`][req100] means them.
+  One that belongs to a single device, such as the folder of games, is left out,
+  as [`REQ-0086`][req86] bars a folder's path.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- A backup made by an older version of Rustalgia is for RQ2-03.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx

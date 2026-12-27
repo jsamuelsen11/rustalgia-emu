@@ -16,6 +16,7 @@ date: 2026-12-27
 Rustalgia must pause the game and tell the player when [save data][g-save], or a [save state][g-state] they asked for,
 cannot be written, and must keep the unwritten progress until it is written, the player gives it up,
 or Rustalgia itself is ended.
+For a setting, or a state that Rustalgia keeps by itself, it must tell the player and not pause.
 
 ## Rationale
 
@@ -37,7 +38,7 @@ or Rustalgia itself is ended.
 - Given progress that is not written, when the player closes the game, then Rustalgia says what will be lost and asks.
 - Given storage with no room left, when the player makes a state, then the same holds for the state.
 - Given storage with no room left, when Rustalgia keeps a state by itself or the player changes a setting,
-  then the player is told that it is not stored, and the game does not pause.
+  then the player is told once that it is not stored, a sign stays on the screen, and the game does not pause.
 
 ## Dependencies
 
@@ -53,6 +54,7 @@ or Rustalgia itself is ended.
 
 ## Change log
 
+- 2026-12-27: the statement covers settings and automatic states, and a message about them is not repeated.
 - 2026-12-27: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
