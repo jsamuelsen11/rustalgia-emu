@@ -1,0 +1,74 @@
+---
+id: REQ-0145
+title: Say why a recognised file is not played
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Say why a recognised file is not played
+
+## Statement
+
+Rustalgia should say which reason applies when it recognises a file and does not play it: a form it does not read,
+a console it does not emulate, or a game it may not play.
+
+## Rationale
+
+- The research records how unclear handling of firmware files confuses players ([`R1-92`][r192-fw]).
+  That a game file refused without its reason confuses them as much is this file's inference.
+- One emulator identifies four other kinds of image, presumably to tell the player where they belong
+  (inference, in [`R2-11`][r211-read]).
+- Nintendo 64 games with one kind of lock-out chip expect its answers ([`R1-16`][r116-tech]),
+  which Rustalgia may not hold; [`REQ-0015`][req15] excepts them and leaves what the player is told to this file.
+- Source: [`R2-11`][r211-read]; [`R1-92`][r192-fw]; [`R1-16`][r116-tech]; [`REQ-0015`][req15];
+  no research note on what the player is told; the project's judgement.
+
+## Acceptance criteria
+
+- Given a 7z archive, while Rustalgia does not read that form, when the player opens it,
+  then the message says that Rustalgia does not read that form.
+- Given a file that the project made with the mark of a console Rustalgia does not emulate, when it is opened,
+  then the message names that console and says that Rustalgia does not emulate it.
+- Given a Nintendo 64 test program that Rustalgia takes to need the lock-out chip's answers, when it is opened,
+  then the message says that Rustalgia may not play this game, and says nothing of how the answers could be had.
+  This check is run only once the console's design finds a way to recognise such a game
+  that uses neither the maker's code nor a value that [`REQ-0059`][req59] bars.
+- Given a file of random bytes, when it is opened, then the message is the one [`REQ-0001`][req1] asks for,
+  and it gives none of the three reasons.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: what a player is told of a file that Rustalgia opens and does not play.
+- Needs [`REQ-0089`][req89]: a file that cannot be used is refused with a message.
+- Needs [`REQ-0068`][req68]: what no message may say.
+
+## Notes
+
+- Proposed as `provisional`: no research note says how a game that needs the lock-out chip's answers is told from one
+  that does not.
+  The design of the Nintendo 64 confirms it; if no such way exists, that check is never run.
+- An encrypted file is [`REQ-0144`][req144]'s, a file cut short is [`REQ-0003`][req3]'s,
+  and a RAR archive is [`REQ-0141`][req141]'s.
+- The general rule on errors and how they are worded is for RQ2-07; this file holds the reasons that files bring.
+- The checks use files the project makes.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r116-tech]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#techniques-across-the-family
+[r192-fw]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#firmware-as-the-user-meets-it
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req141]: REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req144]: REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req15]: ../consoles-and-models/REQ-0015-emulate-the-nintendo-64.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx

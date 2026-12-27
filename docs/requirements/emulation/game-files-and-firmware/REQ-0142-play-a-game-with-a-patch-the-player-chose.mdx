@@ -1,0 +1,85 @@
+---
+id: REQ-0142
+title: Play a game with a patch the player chose
+category: emulation
+subcategory: game-files-and-firmware
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Play a game with a patch the player chose
+
+## Statement
+
+Rustalgia should play a game with a patch
+(IPS, BPS, or UPS)
+applied only when the player chose that patch for it, show that the patch is in use, leave the game's file unchanged,
+and refuse a patch made for another file.
+A patch is a file that says how a game's contents are changed when the game loads.
+
+## Rationale
+
+- Players use patches for translations and fixes (from memory).
+  The research recommends applying one in memory, in these three forms ([`R2-11`][r211-rec]).
+- One emulator applies a patch that lies beside a game whenever the game loads (inference, in [`R2-11`][r211-patch]).
+  A player may not know the patch is there, and may then take a fault of the patch for a fault of Rustalgia.
+  The owner decided on 2026-12-27 that a patch is applied only when the player chose it, and is always shown.
+- One emulator can apply a patch to the wrong game because it skips the patch's own check,
+  and another refuses a patch whose own checksum fails ([`R2-11`][r211-patch]).
+- Source: [`R2-11`][r211-rec]; [`R2-11`][r211-patch]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program and a patch the project made for it that changes a text it shows, in each of the three forms,
+  when the player picks the patch and plays, then the changed text shows,
+  and the program's file is unchanged to the byte.
+- Given a patch that lies beside a game, which the player has not picked or confirmed, when the game is opened,
+  then Rustalgia asks once whether to use it, and the game does not start patched before the player agrees.
+- Given a game played with a patch, when it runs, then Rustalgia shows that a patch is in use and names it,
+  and the player can start the same game without the patch from there.
+- Given a patch that says which file it was made for, and a game that is not that file, when the player picks it,
+  then the patch is refused with a message and the game does not start patched.
+- Given a patch in a form that cannot say which file it was made for, when the player picks it, then Rustalgia says,
+  before the game starts, that it cannot check the patch against the game.
+- Given a patch that would make a game larger than the largest its console can use, or one of random bytes,
+  when it is picked, then it is refused with a message, and Rustalgia goes on running.
+- Given a release, when its files and texts are reviewed, then it holds no patch and points to no place that offers one.
+
+## Dependencies
+
+- Needs [`REQ-0143`][req143]: the game's file is never changed.
+- Needs [`REQ-0090`][req90]: the limit on what a file may ask for.
+
+## Notes
+
+- **Legal risk:** no decision was found on whether a translation patch infringes ([`R0-02`][r002-deriv]).
+  The patch is the player's, and Rustalgia ships and points to none.
+- The limit holds in every release, whether or not this file's feature is in it: no release holds or points to a patch.
+- This departs from the emulators that apply a patch they find beside a game without asking.
+- A patch the player adds and confirms is one they chose.
+  [`REQ-0069`][req69]'s criterion, that a patch the player adds is applied, is met through this file,
+  and its bar on altering a game on Rustalgia's own initiative does not reach such a patch.
+- BPS carries checksums of the file it was made for, of the result, and of itself
+  (observed, in [`R2-11`][r211-patch]); that UPS does the same is from memory.
+  IPS checks nothing, and reaches only the first 16 MiB of a file (observed and calculated, in [`R2-11`][r211-patch]).
+- A patch may make a game larger, up to the largest its console can use.
+  [`REQ-0088`][req88]'s words "past the end of what they change" are read here as past that limit.
+- The research names two more forms, xdelta and PPF ([`R2-11`][r211-rec]); this file does not ask for them.
+- Keeping the saves and [states][g-state] of a patched game apart from those of the game as it was is for RQ2-12,
+  and cheats are for RQ2-05.
+- The patches in the checks are made by the project for its own test programs.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r002-deriv]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#derivative-works-loading-and-ownership
+[r211-patch]: ../../../research/topics/techniques/R2-11-media-formats.mdx#patches
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req143]: REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
