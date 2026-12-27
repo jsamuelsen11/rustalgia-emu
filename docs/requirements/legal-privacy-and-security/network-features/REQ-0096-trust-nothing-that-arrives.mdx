@@ -1,0 +1,67 @@
+---
+id: REQ-0096
+title: Treat everything that arrives over a network as a stranger's file
+category: legal-privacy-and-security
+subcategory: network-features
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Treat everything that arrives over a network as a stranger's file
+
+## Statement
+
+Rustalgia must treat everything that arrives over a network, from a player, a server, or the player's own storage,
+as it treats a file from a stranger, and must refuse what the sender has no right to send.
+A new version of Rustalgia that is proved to come from the project is not covered.
+
+## Rationale
+
+- Another player's device may be faulty, or changed to do harm.
+  One studied emulator took online messages unchecked until 2026
+  (inference, in [`R1-51`][r151-state]),
+  and its study asks that they count as untrusted from the first version ([`R1-51`][r151-imp]).
+- The research asks for lengths that are limited before memory is set aside, a check on who may send what,
+  and a received state examined as fully as a state file ([`R2-09`][r209-imp]).
+- In one studied emulator a member of a room could pose as another (inference, in [`R2-09`][r209-peer]).
+- Source: [`R1-51`][r151-state]; [`R1-51`][r151-imp]; [`R2-09`][r209-peer]; [`R2-09`][r209-imp].
+
+## Acceptance criteria
+
+- Given a message that claims a length greater than its kind allows, when it arrives, then it is refused,
+  and no memory of that size is set aside.
+- Given the malformed files of [`REQ-0089`][req89]'s collection,
+  when each arrives from another player or from synced storage,
+  then the outcome is the same as when the player opens it.
+- Given a player who sends input for a controller that is not theirs, or poses as another player, when it arrives,
+  then it is refused, and the other controllers are not affected.
+- Given a player who only watches, when their device sends an input or a state, then it is refused.
+- Given an answer from a server that is not in the form expected, when it arrives, then the game goes on,
+  and the player is told that the feature is not working.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: what arrives over a network must not harm the device either.
+- Needs [`REQ-0089`][req89] and [`REQ-0090`][req90]: how a stranger's file is treated.
+
+## Notes
+
+- Proposed as `provisional`: the design of each network feature confirms it.
+- Encryption keeps others out of a connection ([`REQ-0091`][req91]); it says nothing of whether the sender means well.
+- Whether a session goes on after a refused message is for RQ2-21.
+- How a new version is proved to come from the project is for RQ2-10 and RQ2-14.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r151-imp]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#implications-for-rustalgia
+[r151-state]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#how-state-is-saved
+[r209-imp]: ../../../research/topics/techniques/R2-09-netplay.mdx#implications-for-rustalgia
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[req88]: ../security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../security/REQ-0090-limit-what-a-file-can-take.mdx
+[req91]: ../security/REQ-0091-encrypt-everything-sent.mdx

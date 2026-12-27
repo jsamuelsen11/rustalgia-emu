@@ -40,7 +40,7 @@ or than the device can give, and must let the player stop the opening of any fil
 - Given a [save state][g-state] that claims a part longer than the file, when it is loaded, then it is refused.
 - Given a file that takes more than a second to open, when it is opening, then Rustalgia still answers the player,
   who can stop it and is back where they were.
-- Given the largest real disc of each console, when it is opened, then it is not refused.
+- Given the largest real disc of each console, on a device with room for it, when it is opened, then it is not refused.
 
 ## Dependencies
 
@@ -56,6 +56,7 @@ or than the device can give, and must let the player stop the opening of any fil
 
 ## Change log
 
+- 2026-12-27: the check on the largest disc asks for a device with room for it, to agree with the statement.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state

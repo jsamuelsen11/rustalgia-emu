@@ -1,0 +1,55 @@
+---
+id: REQ-0098
+title: Send a state only to a player who has the same game
+category: legal-privacy-and-security
+subcategory: network-features
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Send a state only to a player who has the same game
+
+## Statement
+
+Rustalgia must send a [save state][g-state] in an online session only to a player who has every game
+that the state holds.
+
+## Rationale
+
+- A state holds the console's memory, which may hold parts of the game,
+  so sending one to a player without the game may hand over a part of it.
+  The research records this as a legal risk, and recommends this limit, spectators included
+  (inference, in [`R2-09`][r209-peer]).
+- A state has to be sent at times: it is how a session that has drifted apart is put right ([`R2-09`][r209-rec]).
+- Source: [`R2-09`][r209-peer]; [`R2-09`][r209-rec].
+
+## Acceptance criteria
+
+- Given a player who joins with every game of the session, when a state is needed,
+  then it is sent and the session goes on.
+- Given a player who lacks a game that the session's states hold, when they join, then they are refused with a message,
+  and no state is sent.
+- Given a person who only watches and lacks the game, when they join, then the same holds.
+- Given a device that names the right game but does not have it, when it cannot show that it has, then no state is sent.
+
+## Dependencies
+
+- Serves [`REQ-0063`][req63]: Rustalgia hands no game to anyone.
+
+## Notes
+
+- Proposed as `provisional`: the design of online play confirms it, and says how a device shows that it has a game.
+  A device that has been changed to lie may still find a way to; the limit keeps an honest one from sharing by accident.
+- Two consoles joined by a link cable may run different games (from memory), and then a state of the session holds both.
+- A state that a player gives to someone by other means is the player's own act.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r209-rec]: ../../../research/topics/techniques/R2-09-netplay.mdx#recommendation
+[req63]: ../legal-limits/REQ-0063-ship-no-game.mdx
