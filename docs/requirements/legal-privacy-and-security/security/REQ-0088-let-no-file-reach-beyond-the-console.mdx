@@ -1,0 +1,73 @@
+---
+id: REQ-0088
+title: Let no file reach beyond the emulated console
+category: legal-privacy-and-security
+subcategory: security
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let no file reach beyond the emulated console
+
+## Statement
+
+Rustalgia must never let a file it opens run code outside the emulated console, reach a file the player has not chosen,
+or use the network without a feature the player has turned on.
+The parts of a game that its own files name, beside them in the same folder, count as chosen;
+a script is held by [`REQ-0094`][req94] instead.
+
+## Rationale
+
+- Players get games, [save states][g-state], patches, and cheats from people they do not know,
+  and a file can be made to misuse the program that opens it.
+- The widely used libraries that unpack files and pictures have had such flaws, one of which let a file run code
+  (records not rechecked, in [`R4-04`][r404-c]).
+  A reader of the track lists that come with disc images had one in 2023 (secondary, in [`R2-11`][r211-cue]).
+- A state is no safer than a game.
+  Within a day of testing with broken files,
+  one studied emulator was found to write outside its own memory because of a value in a state ([`R4-10`][r410-fuzz]).
+- The research lists untrusted input, such as states and patches, among the areas
+  that recur in several studies ([`R1-90`][r190-areas]).
+- Source: [`R4-04`][r404-c]; [`R2-11`][r211-cue]; [`R4-10`][r410-fuzz]; [`R1-90`][r190-areas].
+
+## Acceptance criteria
+
+- Given a track list that names a file in another folder, when the game is opened, then that file is not read,
+  and the player is told.
+- Given an archive with an entry whose name leads to another folder, when it is opened,
+  then nothing is written outside the place Rustalgia unpacks to.
+- Given a save state with each of its values in turn set out of range,
+  when it is loaded under a tool that watches memory,
+  then the tool reports no read or write outside the memory set aside for it.
+- Given a patch, and a cheat, that write past the end of what they change, when each is used, then the write is refused.
+- Given a test program that writes instructions of its own and jumps to them, on each console,
+  then they act on the emulated console alone.
+- Given a file of any kind that holds an internet address, when it is opened, then no request is made.
+
+## Notes
+
+- A file is any that Rustalgia opens: a game, a disc image and its track list, an archive, a patch, a cheat list,
+  save data, a save state, firmware, a recording of play, settings, a picture, a texture, or a touch layout.
+- A script is a file whose purpose is to run, so [`REQ-0094`][req94] lets a player allow it more.
+- A filter for the picture is code too, and runs on the graphics processor.
+  Whether a player may add one, and what it may do, is for RQ2-05.
+- What arrives over a network is for the requirements on network features.
+- ADR 0011 holds that a state is untrusted input.
+  The owner decided on 2026-12-27 that this file, [`REQ-0089`][req89], and [`REQ-0090`][req90] cover it,
+  and that states need no file of their own.
+- Testing with malformed files is for RQ2-15.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r190-areas]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#the-functional-areas
+[r211-cue]: ../../../research/topics/techniques/R2-11-media-formats.mdx#disc-images-bincue-and-chd
+[r404-c]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#parsing-untrusted-files-in-c
+[r410-fuzz]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-emulators-fuzz-and-with-what-oracle
+[req89]: REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: REQ-0090-limit-what-a-file-can-take.mdx
+[req94]: REQ-0094-keep-a-script-inside-the-game.mdx

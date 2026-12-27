@@ -1,0 +1,72 @@
+---
+id: REQ-0080
+title: Make no network request until the player turns on a feature that needs one
+category: legal-privacy-and-security
+subcategory: privacy
+seeds: [P-01]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Make no network request until the player turns on a feature that needs one
+
+## Statement
+
+Rustalgia must make no network request until the player has turned on a feature that needs one.
+A request is anything sent to a server or to another device; looking for a newer version of Rustalgia is one.
+
+## Rationale
+
+- A player who opens a game from their own files has asked for nothing to be sent.
+- Every request shows the player's internet address to whoever receives it,
+  and the research counts that address as personal data (inference, in [`R3-11`][r311-law]).
+- The research recommends network features that are off until asked for ([`R3-11`][r311-rec]),
+  and no request at all in a default session ([`R3-11`][r311-imp]).
+- One studied emulator looks for updates by default in some of its builds ([`R3-11`][r311-send]).
+  The research recommends checks that are off until the player turns them on ([`R4-12`][r412-rec]).
+- The owner decided on 2026-12-27 that a copy no store updates offers the check once, and sends nothing without a yes.
+- Source: [`R3-11`][r311-rec]; [`R3-11`][r311-imp]; [`R3-11`][r311-law]; [`R4-12`][r412-rec];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a new copy on each [host][g-host], when the player starts it, plays, saves, loads, and closes it,
+  then a capture of the network shows no request by Rustalgia.
+- Given a web build whose page has loaded, when the player does the same,
+  then the capture shows no request but for parts of Rustalgia itself, from the place the page came from.
+- Given a copy that no store updates, when Rustalgia offers to look for newer versions and the player says no,
+  then no request is made, and the offer is not made again.
+- Given a feature that was turned on and is turned off again, when the player goes on,
+  then that feature makes no further request.
+- Given settings that came from someone else, when they are brought in, then no network feature is turned on by them.
+- Given a build in which any part, a library included, makes a request in the session of the first check,
+  when the build is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the captures on phones need the test phones and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first capture on an iPhone and an Android phone confirms it.
+- A link the player follows opens in the device's browser, and what the browser sends is not Rustalgia's.
+  Nor are the requests of a libretro frontend that loads Rustalgia's core.
+- [`REQ-0050`][req50] holds the same for a program idle in the background,
+  and [`REQ-0055`][req55] for a television that may delete saves.
+- What the player is told before a feature is turned on is [`REQ-0082`][req82]'s.
+  How an update is offered and installed is for RQ2-14.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r311-imp]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#implications-for-rustalgia
+[r311-law]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#privacy-law-recorded-as-risks
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
+[r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req50]: ../../platforms/memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx
+[req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx
+[req82]: REQ-0082-say-what-a-network-feature-sends.mdx

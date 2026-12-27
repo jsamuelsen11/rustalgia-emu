@@ -1,0 +1,56 @@
+---
+id: REQ-0092
+title: Keep a player's sign-in out of readable files
+category: legal-privacy-and-security
+subcategory: security
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep a player's sign-in out of readable files
+
+## Statement
+
+Rustalgia must never keep what signs a player in to a service in a form that can be read from Rustalgia's files.
+This is a password, or a token or key that a service accepts in its place.
+
+## Rationale
+
+- Whoever holds a sign-in can act as the player: read and delete their stored saves, or use their account.
+- One studied emulator keeps the sign-in of its cloud storage in a plain text file ([`R1-33`][r133-state]),
+  which the study lists among what works poorly ([`R1-33`][r133-poor]), and that of an achievements service
+  as well ([`R2-14`][r214-legal]).
+- Players copy and share their emulator's folder when they ask for help or change devices (from memory).
+- Source: [`R1-33`][r133-state]; [`R1-33`][r133-poor]; [`R2-14`][r214-legal].
+
+## Acceptance criteria
+
+- Given a player signed in with a known token, when every file Rustalgia keeps is searched,
+  then the token is in none of them, in plain or in a form that a copy of Rustalgia elsewhere can undo.
+- Given all of Rustalgia's files copied to another device, when Rustalgia is started there,
+  then the player is not signed in.
+- Given a player who signs out, when the device is searched, then the sign-in is no longer on it.
+- Given a [host][g-host] with no protected place to keep a sign-in, when the player signs in,
+  then Rustalgia says that it will ask again next time, and keeps nothing.
+
+## Notes
+
+- Proposed as `provisional`: the check on phones needs the test phones and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first sign-in on an iPhone and an Android phone confirms it.
+- The statement binds a feature that signs a player in; whether one is made is for RQ2-05.
+- On a computer, another program the same person runs may still be able to ask the system for a stored sign-in
+  (from memory).
+  Rustalgia cannot prevent that.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r133-poor]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#what-works-poorly
+[r133-state]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#state-rewind-and-saves
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation

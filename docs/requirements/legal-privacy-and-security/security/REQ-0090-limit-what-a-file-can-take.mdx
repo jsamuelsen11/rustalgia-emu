@@ -1,0 +1,67 @@
+---
+id: REQ-0090
+title: Limit the memory and time a file can take
+category: legal-privacy-and-security
+subcategory: security
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Limit the memory and time a file can take
+
+## Statement
+
+Rustalgia must refuse a file that asks for more memory or storage than the largest valid file of its kind needs,
+or than the device can give, and must let the player stop the opening of any file.
+
+## Rationale
+
+- A small file can claim to be huge.
+  A file of 124 bytes made one reader ask for 64 GiB, which ended the program
+  (tested locally, in [`R5-11`][s511-fol]),
+  and one of 15,920 bytes kept it busy for over a minute (tested locally, in [`R5-11`][s511-res]).
+  A packed file of under 128 KB made another ask for several gigabytes ([`R2-11`][r211-libs]).
+- A failed request for memory ends the program, and nothing can catch it
+  (tested locally, in [`R5-11`][s511-imp]), so the limit has to come first.
+- The research recommends that a disc image claim no more than the largest real disc of its console
+  (inference, in [`R5-11`][s511-imp]).
+- Source: [`R5-11`][s511-res]; [`R5-11`][s511-fol]; [`R5-11`][s511-imp]; [`R2-11`][r211-libs]; [`R2-11`][r211-imp].
+
+## Acceptance criteria
+
+- Given a small disc image that claims to be larger than any real disc of its console, when it is opened,
+  then it is refused with a message, and the memory in use does not rise by the size it claims.
+- Given a file that claims the largest size its kind allows, on a device with too little memory free, when it is opened,
+  then it is refused with a message, and Rustalgia goes on running.
+- Given a small archive that unpacks to more than the largest game of any console, when it is opened,
+  then the unpacking stops at the limit, and what was unpacked is removed.
+- Given a [save state][g-state] that claims a part longer than the file, when it is loaded, then it is refused.
+- Given a file that takes more than a second to open, when it is opening, then Rustalgia still answers the player,
+  who can stop it and is back where they were.
+- Given the largest real disc of each console, when it is opened, then it is not refused.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: a file that takes all of a device's memory harms more than the game.
+
+## Notes
+
+- The second at which a player can stop an opening is a first figure; no research note gives one.
+- Which figure is the largest for each kind of file follows the formats, which are for RQ2-16.
+- For a cartridge, the largest valid file is the largest the console can use, and not the largest that was sold,
+  so homebrew and patched games that are larger than any sold still open.
+- A disk that is full for other reasons is for RQ1-05.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r211-imp]: ../../../research/topics/techniques/R2-11-media-formats.mdx#implications-for-rustalgia
+[r211-libs]: ../../../research/topics/techniques/R2-11-media-formats.mdx#rust-and-c-libraries-and-their-licences
+[req88]: REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[s511-fol]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#follow-up-results
+[s511-imp]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#implications-for-rustalgia
+[s511-res]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#results

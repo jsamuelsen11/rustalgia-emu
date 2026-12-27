@@ -1,0 +1,57 @@
+---
+id: REQ-0093
+title: Take commands only from a program the player let in
+category: legal-privacy-and-security
+subcategory: security
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Take commands only from a program the player let in
+
+## Statement
+
+Rustalgia must take no command from another program unless the player has turned that on,
+and then only from a program on the same device that the player has let in.
+A command is one that arrives over a connection while Rustalgia runs; opening a file with Rustalgia is not one.
+
+## Rationale
+
+- A program that can steer an emulator can read and write its memory, and more.
+  One studied emulator's control server can load a game from any path and write a [state][g-state] to any path,
+  and listens to the whole network with no check of who asks ([`R1-33`][r133-auto]).
+  Another's listens on every network too, and its documents describe no check ([`R1-41`][r141-dbg]).
+- Both studies recommend keeping such a server to the same device, and asking for a token
+  ([`R1-33`][r133-imp]; [`R1-41`][r141-imp]).
+  A third emulator does so in one of its two, and has both off by default ([`R1-63`][r163-sec]).
+- Source: [`R1-33`][r133-auto]; [`R1-33`][r133-imp]; [`R1-41`][r141-dbg]; [`R1-41`][r141-imp]; [`R1-63`][r163-sec].
+
+## Acceptance criteria
+
+- Given a new copy, when the device's open connections are listed, then Rustalgia waits for none.
+- Given control turned on, when another device on the same network tries to connect, then it cannot.
+- Given control turned on, when a program the player has not let in sends a command, then it is refused,
+  and nothing in the game changes.
+- Given control turned on, when a page in the device's browser sends a command, then it is refused.
+- Given control turned off again, when the program that was let in sends a command, then it is refused.
+
+## Notes
+
+- The commands may come from a debugger, a test tool, or an assistant.
+  Whether Rustalgia takes any is for RQ2-05; the statement binds it if it does.
+- A libretro frontend that loads Rustalgia's core is its [host][g-host], not another program.
+- Online play sends inputs and not commands; it is for the requirements on network features.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-auto]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#automation
+[r133-imp]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#implications-for-rustalgia
+[r141-dbg]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#debugger-scripting-and-remote-control
+[r141-imp]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#implications-for-rustalgia
+[r163-sec]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-content-achievements-and-security

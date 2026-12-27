@@ -1,0 +1,68 @@
+---
+id: REQ-0089
+title: Keep running whatever a file contains
+category: legal-privacy-and-security
+subcategory: security
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep running whatever a file contains
+
+## Statement
+
+Rustalgia must never stop or hang because of what a file contains, and must refuse a file it cannot use with a message.
+
+## Rationale
+
+- A fault ends the program, so a file that causes one costs the player the game they were playing.
+- Readers that are thought safe fail at this.
+  An hour of testing found six faults in the disc image reader the research chose, the first in three seconds
+  (tested locally, in [`R5-11`][s511-res]).
+- A file does not have to be hostile: a copy that was cut short is enough.
+- The research asks that every reader of a game file be tested to end with no fault and no hang,
+  and that a damaged state be refused cleanly (inference, in [`R4-10`][r410-fuzz]).
+- Source: [`R5-11`][s511-res]; [`R5-11`][s511-imp]; [`R4-10`][r410-fuzz]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a kept collection with malformed files of every kind Rustalgia opens, [save states][g-state] among them,
+  when each is opened, then Rustalgia goes on running, and either uses the file or refuses it with a message.
+- Given a valid file of each kind, when copies cut short at many points are opened, then the same holds.
+- Given a game in play, when a damaged state is loaded, then the state is refused,
+  and the game goes on from where it was.
+- Given a disc image with a damaged part that a game reads later, when the game reads it,
+  then Rustalgia goes on running, and the player is told which file is damaged.
+- Given any file that is refused, when the player looks at what was stored before, then the file, the saves, the states,
+  and the settings are unchanged.
+- Given a file that is found later to stop Rustalgia, when it is reported, then it counts as a defect,
+  the file or one like it joins the collection, and no release ships while it fails.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: a file must not harm the program that opens it.
+
+## Notes
+
+- No finite check proves the statement.
+  The owner decided on 2026-12-27 to keep the rule absolute and to check it by the collection.
+- ADR 0017 also holds the rule, for every reader of untrusted files.
+- An emulated game may itself stop, as it would on the console; Rustalgia goes on running.
+- A file that hits a limit on memory is [`REQ-0090`][req90]'s.
+  What else a damaged state does is for RQ2-03, damaged files in the player's storage for RQ1-05,
+  and how the tests are made and run for RQ2-15.
+- The collection holds only files the project may keep, as [`REQ-0057`][req57] asks.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r410-fuzz]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-emulators-fuzz-and-with-what-oracle
+[req57]: ../legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req88]: REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req90]: REQ-0090-limit-what-a-file-can-take.mdx
+[s511-imp]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#implications-for-rustalgia
+[s511-res]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#results

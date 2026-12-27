@@ -1,0 +1,54 @@
+---
+id: REQ-0087
+title: Use the microphone and camera only while a game reads them
+category: legal-privacy-and-security
+subcategory: privacy
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Use the microphone and camera only while a game reads them
+
+## Statement
+
+Rustalgia must use the device's microphone or camera only while a running game reads it,
+and only after the player has allowed it.
+
+## Rationale
+
+- Some consoles have a microphone or a camera, and an emulator can feed it from the device's own;
+  the DS reads its microphone through a converter, and one studied emulator starts to listen only when a game does
+  ([`R2-13`][r213-mic]; [`R2-13`][r213-when]).
+- A microphone that is open for longer than a game needs hears the player's room for no reason.
+- One studied emulator stores the sound it heard in its recordings of play ([`R2-13`][r213-mic]),
+  so a recording that is shared shares the player's voice.
+- Source: [`R2-13`][r213-mic] and [`R2-13`][r213-when], for how games use them; for the rule, no research note;
+  the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a game that never reads a microphone or camera, when it is played on a device that shows when either is in use,
+  then the device never shows it.
+- Given a game that reads the microphone, when it does so for the first time, then the player is asked,
+  and nothing is heard before they agree.
+- Given a player who says no, when the game reads the microphone, then it receives silence and goes on playing.
+- Given a game that is using either, when it is paused, closed, or leaves the screen, then the use ends.
+- Given a recording of play or an online session that would carry the sound or the picture, when it starts,
+  then the player has been told so.
+
+## Notes
+
+- Proposed as `provisional`: the devices that show when a microphone is in use are phones and a Mac
+  (from memory), which come with the first phone build ([`R6-05`][r605-rec]).
+  The first game that reads a microphone on an iPhone and an Android phone confirms it.
+- Which consoles' microphones and cameras are emulated is for RQ2-02 and RQ2-20.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r213-mic]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-when]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
