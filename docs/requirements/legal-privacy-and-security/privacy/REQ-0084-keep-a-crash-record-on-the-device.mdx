@@ -1,0 +1,74 @@
+---
+id: REQ-0084
+title: Keep a crash record on the device and never send it
+category: legal-privacy-and-security
+subcategory: privacy
+seeds: [P-04]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep a crash record on the device and never send it
+
+## Statement
+
+Rustalgia must leave a record of what went wrong on the device when it ends because of a fault of its own,
+and must never send that record by itself.
+An end forced by memory running out, or by the device's system, is not a fault of this kind.
+
+## Rationale
+
+- The project collects nothing, so it learns of a crash outside a store only when a player sends what happened
+  (inference, in [`R3-11`][r311-none]).
+  Without a record the player has nothing to send.
+- The research recommends a local file that the player may choose to send ([`R3-11`][r311-rec]).
+- A failed request for memory ends the program at once, whatever the build
+  (tested locally, in [`R5-11`][s511-imp]), so no record can be promised there.
+- Source: [`R3-11`][r311-rec]; [`R3-11`][r311-none]; [`R5-11`][s511-imp]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a game running on each [host][g-host], when a fault is forced and Rustalgia is started again,
+  then a record on the device names the version, the host, the console, and what went wrong.
+- Given the same fault with a network feature turned on, when the network is captured until the next start is over,
+  then the record has not been sent.
+- Given a record, when the player looks for it in Rustalgia, then they can read it, copy it out, and delete it.
+- Given a device on which nothing can be written, when a fault is forced, then Rustalgia still ends,
+  and it starts again.
+- Given an end forced by memory running out, when Rustalgia is started again, then it starts, with or without a record.
+
+## Dependencies
+
+- Serves [`REQ-0081`][req81]: a player can report a crash though nothing is collected.
+
+## Notes
+
+- Proposed as `provisional`: the check on phones needs the test phones and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first forced fault on an iPhone, on an Android phone, and in the first web build confirms it.
+- This is half of seed P-04, raised from `should` to `must` by the owner's decision of 2026-12-27;
+  [`REQ-0085`][req85] is the other half.
+  ADR 0017 also holds the rule, and doubts that a web build can write at such a moment.
+  If it cannot, the web becomes an exception here, and that is put to the owner.
+- A fault in Rustalgia's core inside a libretro frontend does not end the program, so this file does not cover it.
+- A device's own system may report a crash to its maker, by the player's choice in the system's settings.
+  Rustalgia does not send that report, and [`REQ-0081`][req81] says what the project does with it.
+  On Android it carries the message of the fault
+  (tested locally, in [`R5-01`][s501-res]); [`REQ-0085`][req85] and [`REQ-0086`][req86] bind that message.
+- What the player is shown after a crash, and what they can hand over with a report of a fault, is for RQ2-07.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r311-none]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#5-no-data-collection-at-all
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req81]: REQ-0081-collect-no-data-about-players.mdx
+[req85]: REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req86]: REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results
+[s511-imp]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#implications-for-rustalgia

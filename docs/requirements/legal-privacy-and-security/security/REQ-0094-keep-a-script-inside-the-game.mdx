@@ -1,0 +1,54 @@
+---
+id: REQ-0094
+title: Keep a script away from files and the network unless allowed
+category: legal-privacy-and-security
+subcategory: security
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep a script away from files and the network unless allowed
+
+## Statement
+
+Rustalgia must keep a script that a player runs from the device's files, the network, and other programs,
+unless the player has allowed that script each of them.
+
+## Rationale
+
+- Players share scripts, and few read one before they run it (from memory).
+- A script needs the game's memory, its buttons, and a place to draw.
+  One studied emulator opens files and the system to scripts only by a setting ([`R1-61`][r161-dbg]).
+- Another gives scripts direct pointers into the emulated machine, and a library for the network ([`R1-41`][r141-dbg]);
+  its study recommends a bounded interface instead ([`R1-41`][r141-imp]).
+- Source: [`R1-61`][r161-dbg]; [`R1-41`][r141-dbg]; [`R1-41`][r141-imp].
+
+## Acceptance criteria
+
+- Given a script that opens a file, one that uses the network, and one that starts a program,
+  when each runs with nothing allowed, then each is refused, and the player is told what it tried.
+- Given a script that was allowed to open files, when another script tries the same, then that one is refused.
+- Given a script that was allowed something and has changed since, when it runs, then the player is asked again.
+- Given a script that never ends, when it runs, then the player can stop it and go on playing.
+- Given a script that reads past the end of the emulated memory, when it runs, then it gets an error,
+  and no other memory is read.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: a script is a file from someone else, and one that is meant to run.
+
+## Notes
+
+- Proposed as `provisional`: the design of scripts confirms it, and RQ2-21 writes their detail.
+- The statement binds scripts if Rustalgia has them; whether it does is for RQ2-05.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r141-dbg]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#debugger-scripting-and-remote-control
+[r141-imp]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#implications-for-rustalgia
+[r161-dbg]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#the-debugger
+[req88]: REQ-0088-let-no-file-reach-beyond-the-console.mdx

@@ -1,0 +1,58 @@
+---
+id: REQ-0082
+title: Say what a network feature sends before it is turned on
+category: legal-privacy-and-security
+subcategory: privacy
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Say what a network feature sends before it is turned on
+
+## Statement
+
+Rustalgia must tell the player, before a network feature is first turned on, what the feature sends, to whom,
+and what other people will be able to see.
+
+## Rationale
+
+- A player cannot agree to what they have not been told.
+- Some of it is not obvious.
+  One studied emulator asks a server for a picture of each game, so the server learns which games a player lists
+  (inference, in [`R3-11`][r311-send]).
+  Two devices that connect directly learn each other's internet address (from memory).
+- One studied emulator's question names what it sends, and says that consent can be withdrawn ([`R3-11`][r311-send]).
+- Apple's guidelines ask for consent even where data is considered anonymous ([`R3-11`][r311-store]).
+- Source: [`R3-11`][r311-send]; [`R3-11`][r311-store]; [`R3-11`][r311-opt].
+
+## Acceptance criteria
+
+- Given each network feature, when the player turns it on for the first time, then Rustalgia names what is sent,
+  who receives it, and what others can see, before the first request.
+- Given online play that connects two devices directly, when it is turned on,
+  then Rustalgia says that the other player can see this device's internet address.
+- Given a player who then says no, when they go on, then the feature stays off and nothing has been sent.
+- Given a new version in which a feature sends something more, or to someone else, when the feature is next used,
+  then Rustalgia says what changed and asks again before it is sent.
+- Given a test build that records what each feature sends, when the record is compared with what the player was told,
+  then nothing in the record is missing from it.
+
+## Dependencies
+
+- Needs [`REQ-0083`][req83]: the list that these words are taken from.
+
+## Notes
+
+- What each feature may send is for the requirements on network features.
+- The words themselves, and the languages they come in, are for RQ2-06 and design.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r311-opt]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#6-opt-in-crash-reports-and-services
+[r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
+[r311-store]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#store-rules-on-data-beyond-r3-03
+[req83]: REQ-0083-publish-every-address-and-what-is-sent.mdx

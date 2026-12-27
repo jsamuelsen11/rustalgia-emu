@@ -1,0 +1,74 @@
+---
+id: REQ-0081
+title: Collect no data about players
+category: legal-privacy-and-security
+subcategory: privacy
+seeds: [P-03]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Collect no data about players
+
+## Statement
+
+Rustalgia must collect no data about its players: the project must keep nothing that a player's device sends,
+except what the player hands over on purpose, and the crash reports that a store collects and passes on.
+
+## Rationale
+
+- Collecting nothing costs least and keeps every store label true (inference, in [`R3-11`][r311-rec]).
+- Data that is kept brings a privacy policy with retention and deletion,
+  and perhaps a representative in Europe ([`R3-11`][r311-opt]).
+- Some pairs of devices cannot reach each other, above all on mobile networks,
+  so online play may need a server that passes data between them
+  (partly inference, in [`R2-09`][r209-nat]; [`R2-09`][r209-imp]).
+  The owner decided on 2026-12-27 that the project may run one only if it cannot read what it passes
+  and keeps no record of who used it.
+- A store shows the project crash reports from people who share them through the device's own settings
+  ([`R3-11`][r311-store]).
+  The owner decided on 2026-12-27 that the project may read these, and says so in its privacy policy.
+- Source: [`R3-11`][r311-rec]; [`R3-11`][r311-opt]; [`R3-11`][r311-store]; [`R2-09`][r209-nat]; [`R2-09`][r209-imp];
+  the owner's decisions of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the list that [`REQ-0083`][req83] publishes, when each server the project runs is examined after a day of use,
+  then it holds no record of a player: no internet address, no name,
+  and nothing that was sent but what a player handed over on purpose.
+- Given a server of the project's that passes data between players, when the project tries to read what passes,
+  then it cannot.
+- Given Rustalgia's page in Apple's store, when its label is read, then it says "Data Not Collected";
+  and given its page in Google's store, then it declares that no data is collected.
+- Given the privacy policy, when it is read, then it says that the project reads the crash reports stores pass on,
+  and how a player turns those off.
+- Given a server set to write internet addresses to a log, when the set-up is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the store pages come with the first phone build, and the first of them confirms it.
+- This rewrites seed P-03, and raises it from `low` to `high`, since it binds with network features turned on too.
+  The seed's check, "the endpoint inventory lists no project server", is wider than its need.
+- This file does not decide that the project runs a server.
+  Who pays for one, and who runs it, is for RQ2-19.
+- A company that hosts a file for the project, such as a new version, may keep records of its own.
+  The project does not ask for them or read them, and [`REQ-0083`][req83]'s list names the company.
+- Testers on Apple's TestFlight send crash reports whatever their settings are ([`R3-11`][r311-store]);
+  the policy tells them so.
+- Legal risk: a server sees the internet address of everyone it serves, even one that keeps nothing,
+  and the research counts any server the project runs as bringing duties under European law
+  (inference, in [`R3-11`][r311-law]).
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r209-imp]: ../../../research/topics/techniques/R2-09-netplay.mdx#implications-for-rustalgia
+[r209-nat]: ../../../research/topics/techniques/R2-09-netplay.mdx#transport-discovery-and-nat
+[r311-law]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#privacy-law-recorded-as-risks
+[r311-opt]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#6-opt-in-crash-reports-and-services
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r311-store]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#store-rules-on-data-beyond-r3-03
+[req83]: REQ-0083-publish-every-address-and-what-is-sent.mdx

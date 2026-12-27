@@ -1,0 +1,58 @@
+---
+id: REQ-0083
+title: Publish every address Rustalgia can contact and what it sends there
+category: legal-privacy-and-security
+subcategory: privacy
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Publish every address Rustalgia can contact and what it sends there
+
+## Statement
+
+Rustalgia must publish with every release a list of the addresses it can contact, the feature that contacts each,
+and what it sends there.
+
+## Rationale
+
+- A promise to send nothing in secret is worth something only if anyone can check it.
+- The research recommends one such list, checked on every change,
+  as the source of the store labels and the privacy policy (inference, in [`R3-11`][r311-imp]).
+  One studied emulator's store entry appears to disagree with its own code (inference, in [`R3-11`][r311-send]).
+- Google's store asks every app for a public privacy policy, linked in the app, even one
+  that uses no personal data ([`R3-11`][r311-store]).
+- [`REQ-0067`][req67] and [`REQ-0070`][req70] are checked against such a list.
+- Source: [`R3-11`][r311-imp]; [`R3-11`][r311-send]; [`R3-11`][r311-store]; [`REQ-0067`][req67]; [`REQ-0070`][req70].
+
+## Acceptance criteria
+
+- Given a release, when every network feature is used in turn under a capture of the network,
+  then every address contacted is on the list, under the feature that contacted it.
+- Given an address that a player supplies, such as another player's or that of their own storage, when the list is read,
+  then it names that kind of address and what is sent there.
+- Given the list, the privacy policy, and the store labels of one release, when they are compared, then they agree.
+- Given the app, when the player looks for the privacy policy, then a link leads to it on a public page.
+- Given a change that adds an address and leaves the list as it was, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0081`][req81]: anyone can check that nothing goes to a place that keeps it.
+
+## Notes
+
+- Proposed as `provisional`: the store labels it is compared with come with the first phone build,
+  and the first store page confirms it.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r311-imp]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#implications-for-rustalgia
+[r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
+[r311-store]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#store-rules-on-data-beyond-r3-03
+[req67]: ../legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
+[req70]: ../legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
+[req81]: REQ-0081-collect-no-data-about-players.mdx

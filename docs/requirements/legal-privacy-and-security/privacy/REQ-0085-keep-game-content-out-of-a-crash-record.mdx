@@ -1,0 +1,67 @@
+---
+id: REQ-0085
+title: Keep the contents of games, saves, and firmware out of a crash record
+category: legal-privacy-and-security
+subcategory: privacy
+seeds: [P-04]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep the contents of games, saves, and firmware out of a crash record
+
+## Statement
+
+Rustalgia must put nothing into a crash record that is copied from a game, [save data][g-save], a [save state][g-state],
+or [firmware][g-fw].
+The game's title, and a number computed from the game to identify it, are allowed.
+
+## Rationale
+
+- A player may post a crash record in public.
+  Whatever it copies from a game is then given away, which is a legal risk.
+- A console's memory may hold the game's own code
+  (inference, in [`R2-09`][r209-peer]),
+  and a record of the instructions that ran copies part of the game (inference, in [`R2-14`][r214-legal]).
+- One studied emulator's reports put a game's icon and screens on a public server,
+  which the research records as a legal risk (inference, in [`R3-11`][r311-send]).
+- Source: [`R2-09`][r209-peer]; [`R2-14`][r214-legal]; [`R3-11`][r311-send].
+
+## Acceptance criteria
+
+- Given a test game that fills the console's memory with a known pattern, when a fault is forced,
+  then the pattern is nowhere in the record.
+- Given a malformed file that holds a known text, when the reading of it is made to fail,
+  then the text is nowhere in the record.
+- Given the same malformed file on an Android phone, when the system's own report of the crash is read,
+  then the text is nowhere in it.
+- Given save data and firmware that hold known patterns, when a fault is forced, then neither is in the record.
+- Given a fault with a game's picture on the screen, when the record is read, then it holds no picture.
+- Given a build whose crash record holds a copy of the console's memory, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0086`][req86]: a file that a player can share without giving away more than they know.
+- Needs [`REQ-0084`][req84]: the record this binds.
+
+## Notes
+
+- The system's own report on Android carries the message of the fault, so the same limits bind that message.
+- This is the other half of seed P-04, which did not say what the file holds.
+- The recovery state that ADR 0017 describes is a save state and not part of the record.
+  It stays on the device, and RQ2-07 holds it.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
+[req84]: REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req86]: REQ-0086-keep-personal-details-out-of-shared-files.mdx

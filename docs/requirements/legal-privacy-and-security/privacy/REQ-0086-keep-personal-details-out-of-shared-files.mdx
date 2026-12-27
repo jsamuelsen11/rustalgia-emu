@@ -1,0 +1,55 @@
+---
+id: REQ-0086
+title: Keep the player's details out of files made to be shared
+category: legal-privacy-and-security
+subcategory: privacy
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep the player's details out of files made to be shared
+
+## Statement
+
+Rustalgia must put nothing that identifies the player or their device into a file that players share: a crash record,
+a [save state][g-state], a recording of play, a screenshot, or a copy of the settings.
+What a game itself took from the player, such as a name typed into it or sound from the microphone, is not covered.
+
+## Rationale
+
+- Players post these files in public, or send them to people they do not know.
+- A folder's path often holds the name of the person whose computer it is
+  (from memory), and a player cannot see that it is inside the file.
+- Source: no research note; the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a device whose user name, device name, and game folder each hold a known text,
+  when one file of each kind is made and searched, then none of the three texts is in any of them.
+- Given a player signed in to a service, when one file of each kind is made,
+  then none holds the account's name or anything that signs the player in.
+- Given an Android phone and a forced fault, when the system's own report is read,
+  then the message of the fault holds none of the three texts.
+- Given two devices that play the same game with the same input, when each makes a save state,
+  then nothing in either state tells which device made it.
+- Given a build that writes a folder's path into one of these files, when it is checked, then the check fails.
+
+## Notes
+
+- What a player gives a game, or an emulated console's own settings, is part of the game's data.
+  A state or a recording holds it, and Rustalgia cannot tell it apart.
+  [`REQ-0087`][req87] has the player told before a recording takes in sound or a picture.
+- The kind of host, and the version of Rustalgia, may be in a crash record; they do not identify a player.
+- What a crash record may copy from a game is [`REQ-0085`][req85]'s,
+  and how a sign-in is stored is [`REQ-0092`][req92]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req85]: REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req87]: REQ-0087-use-the-microphone-only-while-a-game-does.mdx
+[req92]: ../security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx

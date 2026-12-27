@@ -1,0 +1,78 @@
+---
+id: REQ-0091
+title: Encrypt everything sent, and know who receives it
+category: legal-privacy-and-security
+subcategory: security
+seeds: [P-02]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Encrypt everything sent, and know who receives it
+
+## Statement
+
+Rustalgia must encrypt everything it sends to a server or another device,
+and must confirm who is at the other end before it sends anything of the player's.
+A message that only helps two devices find each other, and holds nothing but what they need to connect, is not covered.
+
+## Rationale
+
+- Without encryption, anyone on the way can read or change what passes.
+  One studied emulator's online play sends inputs and [states][g-state] with no encryption
+  (inference, in [`R2-09`][r209-peer]), and another looks for new versions the same way ([`R4-12`][r412-upd]).
+- The research asks for HTTPS, the encryption of the web, for every request ([`R3-11`][r311-rec]).
+  Online play needs another way: on one ordered connection a single lost message holds up all that follow,
+  and the research names others, one of them with encryption built in ([`R2-09`][r209-nat]).
+- The owner decided on 2026-12-27 to ask for encryption by any sound method, and for HTTPS where a server is reached.
+- Source: [`R3-11`][r311-rec]; [`R2-09`][r209-peer]; [`R2-09`][r209-nat]; [`R2-09`][r209-imp]; [`R4-12`][r412-upd];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the list that [`REQ-0083`][req83] publishes, when it is read, then every server on it is reached over HTTPS,
+  except one that connects players or passes their play.
+- Given an online session, over the internet or a local network, when it is captured, then no input, state,
+  or name can be read from the capture.
+- Given a session in which one message is changed on the way, when it arrives, then it is refused.
+- Given a server that cannot prove its name, or that answers without encryption, when Rustalgia reaches it,
+  then nothing of the player's is sent, the player is told, and there is no way to go on regardless.
+- Given the method each connection uses, when it is named,
+  then it is a published standard and not one of the project's own.
+- Given a message that helps two devices find each other, when it is captured,
+  then it holds no more than that Rustalgia is there and how to connect to it.
+
+## Dependencies
+
+- Serves [`REQ-0082`][req82]: only those the player was told about can read what is sent.
+
+## Notes
+
+- This rewrites seed P-02, "Every network request Rustalgia makes must use HTTPS", as the need behind it.
+- What stays inside one device, such as a debugger on the same computer, is not covered; [`REQ-0093`][req93] holds that.
+- Encrypting for the wrong receiver protects nothing, so the two halves of the statement are one need.
+- A service that tells a device its own outside address, so that two players can connect directly,
+  is a usual part of online play ([`R2-09`][r209-nat]), and is not reached over HTTPS (from memory).
+- [`REQ-0058`][req58] allows encryption that protects Rustalgia's own requests.
+  ADR 0014 also allows it, and names only HTTPS as its example.
+- Legal risk: encrypted online play puts encryption into the app itself,
+  which changes the answer Apple asks for on export (inference, in [`R3-03`][r303-imp]).
+- How one player's device knows the other is for the requirements on network features.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-imp]: ../../../research/topics/techniques/R2-09-netplay.mdx#implications-for-rustalgia
+[r209-nat]: ../../../research/topics/techniques/R2-09-netplay.mdx#transport-discovery-and-nat
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r303-imp]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#implications-for-rustalgia
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[req58]: ../legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req82]: ../privacy/REQ-0082-say-what-a-network-feature-sends.mdx
+[req83]: ../privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
+[req93]: REQ-0093-take-no-command-unless-let-in.mdx
