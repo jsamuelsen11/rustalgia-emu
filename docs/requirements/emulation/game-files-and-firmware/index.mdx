@@ -1,0 +1,35 @@
+# Game files and firmware requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: game-files-and-firmware`: which files Rustalgia reads,
+and how a game starts with or without a firmware file from the player.
+A plain copy of a cartridge is the game file that REQ-0001 already plays, so no file here asks for it;
+the headers and byte orders of one console's files are for RQ2-20, and telling a cartridge's chips and save for RQ2-12.
+[RQ2-16](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0137](REQ-0137-play-a-disc-game-from-a-plain-image.mdx) | Play a disc game from a plain image of its disc |
+| [REQ-0138](REQ-0138-play-a-disc-game-from-a-compressed-image.mdx) | Play a disc game from a compressed image without unpacking it |
+| [REQ-0139](REQ-0139-give-a-game-its-discs-subchannel-data.mdx) | Give a game the subchannel data that its disc image holds |
+| [REQ-0140](REQ-0140-keep-the-discs-of-one-game-together.mdx) | Keep the discs of one game together |
+| [REQ-0141](REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx) | Play a cartridge game from inside a zip archive |
+| [REQ-0142](REQ-0142-play-a-game-with-a-patch-the-player-chose.mdx) | Play a game with a patch the player chose |
+| [REQ-0143](REQ-0143-never-change-a-file-the-player-supplied.mdx) | Never change a file the player supplied |
+| [REQ-0144](REQ-0144-refuse-an-encrypted-file-whole.mdx) | Refuse an encrypted file whole |
+| [REQ-0145](REQ-0145-say-why-a-recognised-file-is-not-played.mdx) | Say why a recognised file is not played |
+| [REQ-0146](REQ-0146-start-a-program-not-made-by-the-maker.mdx) | Start a program that was not made by the console's maker |
+| [REQ-0147](REQ-0147-start-a-console-from-the-players-firmware.mdx) | Start a console from the player's own firmware file |
+| [REQ-0148](REQ-0148-say-what-a-firmware-file-is.mdx) | Say what a firmware file is, and warn when it is the wrong one |
+| [REQ-0149](REQ-0149-never-start-on-other-start-up-software.mdx) | Never start a game on other start-up software than the player chose |
+| [REQ-0150](REQ-0150-never-take-firmware-out-of-another-file.mdx) | Never take firmware out of another file |
+| [REQ-0151](REQ-0151-never-copy-firmware-into-a-state.mdx) | Never copy a firmware file into a state or a recording |
+| [REQ-0152](REQ-0152-say-when-a-built-in-service-is-not-provided.mdx) | Say when a game calls a built-in service that is not provided |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

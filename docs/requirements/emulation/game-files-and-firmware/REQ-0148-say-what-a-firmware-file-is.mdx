@@ -1,0 +1,86 @@
+---
+id: REQ-0148
+title: Say what a firmware file is, and warn when it is the wrong one
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Say what a firmware file is, and warn when it is the wrong one
+
+## Statement
+
+Rustalgia should tell the player, when they add a [firmware][g-fw] file,
+which console and region it takes the file to be for, from the file's size and its own contents alone,
+carrying no list of known firmware, and warn before a game starts when the file is for another, or when it cannot tell.
+
+## Rationale
+
+- A wrong file is easy to supply: one emulator asks for a separate image for each region
+  and warns against renaming others to fit, and offers a check for bad copies and
+  for versions of the wrong region ([`R1-18`][r118-acc]).
+  The same emulator's Saturn part runs its check of the player's images by default ([`R1-23`][r123-med]).
+- The research records that players are confused about which files a game needs ([`R1-92`][r192-fw]).
+- The owner decided on 2026-12-27 that Rustalgia tells a file by its size and by what its own contents say,
+  and carries no list of the fingerprints of firmware.
+- Source: [`R1-18`][r118-acc]; [`R1-23`][r123-med]; [`R1-92`][r192-fw];
+  the owner's decision of 2026-12-27. [`R2-12`][r212-imp], the note on firmware, is silent on recognising a file.
+
+## Acceptance criteria
+
+- Given an empty file, when the player adds it as firmware,
+  then Rustalgia says that it is not firmware of any console it emulates.
+- Given a file of the right size for a console and random bytes, when the player adds it,
+  then Rustalgia says that it cannot tell what the file is, warns before a game starts on it,
+  and the player may still choose it.
+- Given a game file, when the player adds it as firmware, then Rustalgia says that it is a game and not firmware.
+- Given a stand-in image that the project wrote, which carries the marks of one console and region,
+  when the player adds it, then Rustalgia names that console and region.
+- Given that image, when the player adds it as firmware of another console,
+  then Rustalgia says which console it takes the file to be for, and warns before a game starts on it for the other;
+  the player decides.
+- Given that image chosen for a game of another region, when the game is opened,
+  then Rustalgia warns before the game starts, and the game starts only when the player says so.
+- Given a release, when its files are reviewed, then it holds no list of the fingerprints of firmware.
+
+## Dependencies
+
+- Serves [`REQ-0147`][req147]: the file a player chooses is the one the game needs.
+
+## Notes
+
+- Proposed as `provisional`: the design of each console shows what can be told from a file's size and contents.
+  That a true copy of a console's firmware is recognised can never be checked inside the project, which may hold none;
+  the checks cover only what is refused and what a stand-in image says of itself.
+- The limit holds in every release, whether or not this file's feature is in it:
+  no release carries a list of known firmware.
+- This departs from one emulator whose documentation prints the fingerprints of the images it expects
+  ([`R1-23`][r123-med]).
+  The project cannot work such fingerprints out, since it may hold no firmware,
+  and the research rule is that lists of them are not copied ([research guide][conv]).
+- **Legal risk:** a collected list of fingerprints may be protected as a database in the European Union
+  ([`R2-11`][r211-keys]; inference, the note says it of lists of game checksums).
+- A fingerprint is a short number worked out from a file's bytes, often called a hash.
+  Working one out from the player's own file is not barred, for example to record which firmware a state was made on;
+  what is barred is a list that Rustalgia carries.
+- A file that this check cannot recognise may still be chosen.
+  A file that is absent, unreadable, or of a length no firmware of its console has starts nothing,
+  under [`REQ-0149`][req149], and an encrypted one is refused under [`REQ-0144`][req144].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[conv]: ../../../research/index.mdx#constants-and-tables
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r118-acc]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#emulators-that-put-accuracy-first
+[r123-med]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#saturn-mednafen-and-its-descendants
+[r192-fw]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#firmware-as-the-user-meets-it
+[r211-keys]: ../../../research/topics/techniques/R2-11-media-formats.mdx#keys-checks-and-provenance-by-format
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req144]: REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req147]: REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req149]: REQ-0149-never-start-on-other-start-up-software.mdx

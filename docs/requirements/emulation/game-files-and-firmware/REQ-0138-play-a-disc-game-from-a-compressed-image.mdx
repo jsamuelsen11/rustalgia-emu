@@ -1,0 +1,80 @@
+---
+id: REQ-0138
+title: Play a disc game from a compressed image without unpacking it
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Play a disc game from a compressed image without unpacking it
+
+## Statement
+
+Rustalgia must play a disc game from a compressed image of its disc in one file (CHD),
+without needing to unpack it to storage or to hold all of it in memory.
+
+## Rationale
+
+- CHD is the form most of the compared emulators share: five of the eight read it (counted, in [`R2-11`][r211-read]).
+- A disc can be far larger than a phone can hold in memory, such as a GameCube disc of 1.5 GB
+  (inference, in [`R2-11`][r211-stream]).
+  One emulator holds a whole disc in memory, about 800 MB for a full CD ([`R2-11`][r211-disc]).
+- A web browser's picker hands over one file, so a track list with its files does not fit there, and one file does
+  (inference, in [`R2-11`][r211-hosts]).
+- An hour of testing one reader of this form with malformed files found faults in opening a file,
+  two of them requests for memory sized from the file's own header (tested, in [`R5-11`][r511-sum]).
+- Source: [`R2-11`][r211-read]; [`R2-11`][r211-stream]; [`R2-11`][r211-disc]; [`R2-11`][r211-hosts];
+  [`R5-11`][r511-sum].
+
+## Acceptance criteria
+
+- Given a compressed image that the project made from a test program, when the player opens it, then the program starts.
+- Given a compressed image of a disc of more than a gigabyte, when it is opened and played,
+  then the storage Rustalgia uses does not rise by the size of the disc,
+  and the memory it uses stays below the size of the disc.
+- Given a compressed image whose header claims more than the largest disc of its console holds, when it is opened,
+  then it is refused with a message, as [`REQ-0090`][req90] asks.
+- Given a compressed image with one damaged block, when a test program reads that block,
+  then Rustalgia goes on running and tells the player that the image is damaged.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: a disc game is played from a compressed image too.
+- Needs [`REQ-0103`][req103]: a game is played where it is, with no copy kept.
+- Needs [`REQ-0090`][req90]: the limit on what a file may ask for.
+
+## Notes
+
+- Proposed as `provisional`: whether such an image is read fast enough on a phone is an open question of the research
+  ([`R2-11`][r211-oq]).
+  Playing a compressed image at full speed on the test phones ([`R6-05`][r605-rec]) confirms it.
+- A game small enough to be read whole into memory may be, as [`REQ-0107`][req107] allows;
+  the statement bars only needing to.
+- The images in the checks are made by the project from generated data or a test program,
+  as the research made its own ([`R5-11`][r511-sum]).
+- What a disc's sound tracks and a cut-short image do is [`REQ-0003`][req3]'s, for every form of image.
+- CSO is not asked for here; it is a compressed form that two of the compared emulators read,
+  one of the PSP and one of the PS2 ([`R2-11`][r211-read]), and a file's header in
+  that form can claim any size ([`R2-11`][r211-cont]).
+- A compressed form that only one console uses is for RQ2-20.
+- Which code reads the form, and under which licence, is for RQ2-09.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r211-cont]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
+[r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#disc-images-bincue-and-chd
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r211-oq]: ../../../research/topics/techniques/R2-11-media-formats.mdx#open-questions
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[r211-stream]: ../../../research/topics/techniques/R2-11-media-formats.mdx#streaming-mapping-and-file-contracts
+[r511-sum]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#summary
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
+[req107]: ../../data-and-storage/reaching-the-players-files/REQ-0107-offer-a-copy-when-needed.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
