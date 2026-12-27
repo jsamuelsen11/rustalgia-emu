@@ -203,9 +203,9 @@ The estimates of RQ4-01 and RQ4-02 are guesses: no check of the research stands 
 | RQ2-04 | Features | Playing a game | 7 | 23 |
 | RQ2-05 | Features | Rewind, cheats, online play and picture | 13 | 17 |
 | RQ2-06 | Player experience | Accessibility and language | 10 | 13 |
-| RQ2-07 | Player experience | Responsiveness, reliability and support | 10 | 21 |
+| RQ2-07 | Player experience | Responsiveness, reliability and support | 10 | 24 |
 | RQ2-08 | Testing | Accuracy, determinism and speed | 5 | 21 |
-| RQ2-09 | Project and engineering | Code and dependencies | 8 | 20 |
+| RQ2-09 | Project and engineering | Code and dependencies | 8 | 22 |
 | RQ2-10 | Release and distribution | Verifying and making a release | 0 | 25 |
 | RQ2-11 | Data and storage | Settings | 1 | 15 |
 | RQ2-12 | Data and storage | Game identity and console storage | 0 | 16 |
@@ -220,7 +220,7 @@ The estimates of RQ4-01 and RQ4-02 are guesses: no check of the research stands 
 | RQ2-21 | Features | The later features in detail | 0 | 30 |
 | RQ4-01 | Testing | Kinds of test | 0 | 10 |
 | RQ4-02 | Testing | Tests for every console, and for some | 0 | 12 |
-| All | | | 106 | 617 |
+| All | | | 106 | 622 |
 
 The sub-categories of each item, the seeds in each, and what the seeds leave out:
 
@@ -313,8 +313,11 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Errors and recovery: A-31.
     The seeds give a failure message only for missing firmware, an encrypted image, and a mismatched state;
     none sets a general rule.
-  - Diagnostics and support: what a player can hand over with a bug report, and a list of how well each game runs.
-    No seed.
+  - Diagnostics and support: what a player can hand over with a bug report, and a list of how well each game runs;
+    a log kept on the device, with its detail, its size, and what it must leave out;
+    and showing the player how well a game is running, such as frame time, dropped frames, and gaps in the sound.
+    No seed; Q-11, under responsiveness, has those figures reported, but not shown or kept.
+    The owner added the log and the live figures on 2026-12-27.
 - **RQ2-08, accuracy, determinism and speed.**
   - The accuracy gate: Q-01, Q-02, and A-30.
     Q-01 pins consoles graded Weak, and the PS2's graphics chip, against regressions with no pass aim,
@@ -331,6 +334,10 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Dependencies and the toolchain: A-27 to A-29.
   - Licences and copied code: the licences of dependencies, and code taken from elsewhere.
     No seed; A-27 covers only where a dependency is fetched from.
+  - Tracing and profiling: what a developer must be able to see of Rustalgia's own code as it runs,
+    and what a shipped build must leave out of that.
+    No seed; [R2-14][r214] and [R4-09][r409] cover the subject.
+    The owner added this on 2026-12-27.
 - **RQ2-10, verifying and making a release.** No seed.
   - Verifying a release: what must be shown before any release ships.
   - The release process: versions, signing and the custody of keys, the source offered beside every build,
@@ -417,6 +424,9 @@ Where two items touch the same subject, this is which holds what:
   and RQ2-20 one console's own layouts.
 - **File formats:** RQ2-16 holds the formats several consoles share, and RQ2-20 a format only one console uses.
 - **Crashes:** RQ1-04 holds what crash data may contain and where it goes; RQ2-07 what a player can hand over.
+- **Seeing how Rustalgia runs:** RQ2-07 holds the log and the figures a player sees,
+  RQ2-08 what a performance measurement must do, and RQ2-09 what a developer can trace and profile.
+  The debugger, in RQ2-05 and RQ2-21, looks into the emulated machine, not into Rustalgia.
 - **Losing progress:** RQ2-07 holds the promise; RQ1-05, RQ2-03, and RQ2-13 each hold the cases in their own area.
 - **Checks on hardware:** RQ2-08 holds the hardware a speed measurement runs on, and RQ2-15 which devices are covered.
 - **Tests:** RQ2-08 holds the accuracy gate, the determinism checks, and the performance measurement;
@@ -493,7 +503,7 @@ Done when every item that has not been dropped is done.
       Depends on RQ1-01, RQ1-02, RQ1-03, RQ2-01, and RQ2-03.
       Settles [issue 261][i261].
 - [ ] **RQ2-09** Project and engineering: requirements for code rules, dependencies and the toolchain,
-      and licences and copied code.
+      licences and copied code, and tracing and profiling.
       Depends on RQ1-03 and RQ2-01.
       Settles [issue 262][i262].
 - [ ] **RQ2-10** Release and distribution: requirements for verifying a release and for the release process.
@@ -598,8 +608,8 @@ The pull request that writes the requirement marks the entry.
 ## Risks and open questions
 
 - **About five files in six have no seed behind them.**
-  By estimate, about 489 of 617 come from the check of the research notes, and 22 from the owner's addition of phase 4,
-  not from R6-04.
+  By estimate, about 489 of 622 come from the check of the research notes, 22 from the owner's addition of phase 4,
+  and 5 from the owner's addition of logs, live figures, and tracing, not from R6-04.
   Each such file names the research note it rests on, or says that none does and puts the need to the owner.
   The check of the research was coarse.
   Its readers skimmed some notes, their lists were not compared with the notes line by line,
@@ -651,6 +661,8 @@ The pull request that writes the requirement marks the entry.
 [i266]: https://github.com/jsamuelsen11/rustalgia-emu/issues/266
 [i267]: https://github.com/jsamuelsen11/rustalgia-emu/issues/267
 [project]: project.mdx
+[r214]: ../research/topics/techniques/R2-14-debugging-and-tools.mdx
+[r409]: ../research/topics/rust-stack/R4-09-performance.mdx
 [r601]: ../research/topics/synthesis/R6-01-system-scope.mdx
 [r602]: ../research/topics/synthesis/R6-02-quality-targets.mdx
 [r604]: ../research/topics/synthesis/R6-04-seed-requirements.mdx
