@@ -1,0 +1,63 @@
+---
+id: REQ-0123
+title: Never lose a save through sync
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never lose a save through sync
+
+## Statement
+
+Rustalgia's sync must never remove the last good copy of a [save][g-save] or a [save state][g-state],
+and must keep the version it replaces, so that the player can go back to it.
+Only the player can have a save removed from every device, by asking for exactly that.
+
+## Rationale
+
+- One studied emulator's notes record sync faults that could overwrite new data with old,
+  and that deleted a folder of games in rare cases ([`R1-65`][r165-sync]).
+  The same emulator lets players look at earlier versions and bring one back ([`R1-65`][r165-sync]).
+- A sync that copies everything also copies a mistake: a save deleted or damaged on one device goes on every other.
+- Source: [`R1-65`][r165-sync].
+
+## Acceptance criteria
+
+- Given a save that sync has replaced on a device, when the player asks for the earlier one,
+  then it can be brought back.
+- Given a device whose saves were all deleted from outside Rustalgia, when it syncs,
+  then the saves in the player's storage and on other devices are still there.
+- Given a save that the player deletes on one device, when the other devices sync, then each can still bring it back.
+- Given a player who asks to delete a save everywhere, and confirms it, when each device next syncs,
+  then the save is on none of them, nor in the player's storage.
+- Given storage that has been emptied, or an account that was changed, when a device syncs,
+  then the saves on the device are kept.
+- Given a save that arrives cut short or damaged, when it is read, then it is refused and the device keeps its own.
+- Given a new device with sync turned on for the first time, when it syncs, then its empty start replaces nothing.
+
+## Dependencies
+
+- Serves [`REQ-0120`][req120]: sync that makes saves safer and not less so.
+- Needs [`REQ-0111`][req111]: no file is left half written.
+
+## Notes
+
+- Proposed as `provisional`: the design of sync confirms it.
+- The statement binds sync if it is made; whether it is, is for RQ2-05.
+- How many earlier versions are kept, and for how long, is design; the last one replaced is the least.
+- Everything that arrives is read as a stranger's file, as [`REQ-0096`][req96] says.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[req111]: ../missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req120]: REQ-0120-carry-saves-states-and-settings.mdx
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx

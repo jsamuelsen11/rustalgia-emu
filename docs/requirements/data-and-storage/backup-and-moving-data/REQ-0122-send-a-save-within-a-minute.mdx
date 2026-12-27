@@ -1,0 +1,67 @@
+---
+id: REQ-0122
+title: Send a save within a minute, and show what has been sent
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Send a save within a minute, and show what has been sent
+
+## Statement
+
+Rustalgia's sync must hand over a new [save][g-save] to be sent within one minute of its being written
+while Rustalgia is open and connected, and otherwise as soon as it is both,
+and must show which saves have not yet left the device.
+
+## Rationale
+
+- Only what has left a device survives when the device is lost, or when a television deletes its files.
+- A phone's system may end Rustalgia once it is off the screen ([`R3-02`][r302-life]),
+  so a save that waits for the end of play may never be sent.
+- Apple's own sync service sends at times it does not promise ([`R3-02`][r302-files]).
+  Rustalgia can therefore promise when it hands a save over, and not when it arrives.
+- Source: [`R3-02`][r302-files]; [`R3-02`][r302-life].
+  No research note gives a figure; the owner chose one minute on 2026-12-27.
+
+## Acceptance criteria
+
+- Given sync turned on, a connection, and a game that saves, when a minute has passed with the game still running,
+  then the save has been handed over.
+- Given a save made less than a minute before the player leaves Rustalgia, when they leave, then it is handed over then,
+  or as soon as Rustalgia is next open.
+- Given no connection, when a game saves, then Rustalgia shows that the save has not been sent,
+  and hands it over within a minute of a connection returning while it is open.
+- Given a save that has not left the device, when the player looks at the game, then they can see that it has not.
+- Given a phone with Rustalgia idle in the background, when an hour passes, then no request is made,
+  as [`REQ-0050`][req50] says.
+- Given sync in use during play, when the game's speed is measured,
+  then it differs from play without sync by no more than two runs without sync differ.
+
+## Dependencies
+
+- Serves [`REQ-0120`][req120]: a save that is there when the other device is picked up.
+
+## Notes
+
+- Proposed as `provisional`: the design of sync confirms it.
+- The statement binds sync if it is made; whether it is, is for RQ2-05.
+- The minute is a first figure.
+  The first measurement of sync during play, on a phone, confirms it.
+- A [save state][g-state] may take longer, since it can be large; it is shown as not yet sent in the same way.
+- [`REQ-0055`][req55] left to this file how soon a save leaves a television.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r302-life]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-app-lifecycle
+[req120]: REQ-0120-carry-saves-states-and-settings.mdx
+[req50]: ../../platforms/memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx
+[req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx

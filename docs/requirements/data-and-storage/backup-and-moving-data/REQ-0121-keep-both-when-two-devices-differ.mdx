@@ -1,0 +1,62 @@
+---
+id: REQ-0121
+title: Keep both saves when two devices changed the same one
+category: data-and-storage
+subcategory: backup-and-moving-data
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep both saves when two devices changed the same one
+
+## Statement
+
+When two devices have changed the same [save][g-save] or [save state][g-state] since they last met,
+Rustalgia must keep both and let the player choose.
+
+## Rationale
+
+- One studied emulator lets the later time win without asking ([`R3-04`][r304-back]).
+  A device whose clock is behind can then lose the newer save (inference, in [`R3-04`][r304-back]).
+- Another appears to leave the choice to the player (inference, in [`R1-65`][r165-sync]).
+  It once reported many conflicts that were none ([`R1-65`][r165-sync]),
+  and a question asked too often is no longer read.
+- Source: [`R3-04`][r304-back]; [`R1-65`][r165-sync].
+
+## Acceptance criteria
+
+- Given two devices without a connection, when the same game is saved on each and both connect again,
+  then both saves are kept, and the player is asked which one to go on from.
+- Given that question, when it is shown, then it says which device each save came from, and when it was made.
+- Given a state in one slot that was changed on both devices, when both connect, then both states are kept.
+- Given one device whose clock is a day behind, when the same is done, then no save is replaced without a question.
+- Given a save changed on one device only, when both connect, then the other takes it and nobody is asked.
+- Given two devices with the same save, to the byte, when both connect, then nobody is asked.
+- Given the player has chosen, when they change their mind, then the other save is still there.
+
+## Dependencies
+
+- Serves [`REQ-0120`][req120]: sync that never picks the wrong save.
+
+## Notes
+
+- Proposed as `provisional`: the design of sync confirms it.
+- The statement binds sync if it is made; whether it is, is for RQ2-05.
+- How two different changes of one setting are settled is design.
+- A device is told apart by a name the player gives it, or by its kind, and not by the name its system holds,
+  which [`REQ-0095`][req95] bars.
+  That name is not part of the save or the state, as [`REQ-0086`][req86] asks.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[req120]: REQ-0120-carry-saves-states-and-settings.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx

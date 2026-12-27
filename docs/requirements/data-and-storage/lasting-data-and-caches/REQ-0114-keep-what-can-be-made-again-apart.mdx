@@ -1,0 +1,60 @@
+---
+id: REQ-0114
+title: Keep what can be made again apart from the player's files
+category: data-and-storage
+subcategory: lasting-data-and-caches
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep what can be made again apart from the player's files
+
+## Statement
+
+Rustalgia must keep everything it can make again, its caches, apart from the player's files,
+and must make a cache again whenever it is missing, or Rustalgia finds it damaged.
+
+## Rationale
+
+- Phones empty the folders meant for such files
+  ([`R2-11`][r211-hosts]; [`R3-04`][r304-back]), and an iPhone leaves them out of its backup ([`R2-11`][r211-hosts]).
+  A cache kept there costs the player nothing that lasts.
+- Drawing a game's picture needs small programs prepared for each graphics chip.
+  A cache of them is worth keeping on some devices, and has to be made afresh after an update ([`R4-05`][r405-cache]).
+- A damaged cache can spoil the picture or stop a game, though nothing of the player's is wrong.
+- Source: [`R2-11`][r211-hosts]; [`R3-04`][r304-back]; [`R4-05`][r405-cache].
+  No research note covers a damaged cache; that is the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a device with saves, [states][g-state], and settings, when every cache is deleted while Rustalgia is closed,
+  then the next start works, and nothing of the player's has changed.
+- Given the same device, when a game is opened after that, then it plays, and at most starts more slowly.
+- Given each kind of cache filled with random bytes in turn, when a game that uses it is opened,
+  then Rustalgia throws the cache away, makes it again, and the game plays.
+- Given a cache made by another version of Rustalgia, or for another graphics chip, when a game is opened,
+  then the cache is not used.
+- Given a cache that is emptied while a game runs, when play goes on, then the game does not stop.
+
+## Dependencies
+
+- Serves [`REQ-0100`][req100]: the player's files lie where nothing deletes them, and caches where the system may.
+
+## Notes
+
+- A game copied in is not a cache, as the player may have no other copy.
+- Damage that Rustalgia cannot see is what [`REQ-0115`][req115] is for.
+- How long a game may take to start is for RQ2-07.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[r405-cache]: ../../../research/topics/rust-stack/R4-05-graphics-libraries.mdx#presentation-pacing-and-pipeline-caches
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req115]: REQ-0115-let-the-player-clear-the-caches.mdx

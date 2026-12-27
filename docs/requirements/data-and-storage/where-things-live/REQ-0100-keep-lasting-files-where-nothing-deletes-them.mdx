@@ -38,7 +38,8 @@ in a place that the device's own system does not empty by itself, wherever the d
   when the system's own control clears Rustalgia's cache, then all five are still there.
 - Given an iPhone with the same five, when the folders that its system may purge are emptied,
   then all five are still there.
-- Given a build that writes a save to a place the system may empty, when it is checked, then the check fails.
+- Given a build that writes a save to a place the system may empty, on a host that has another, when it is checked,
+  then the check fails.
 
 ## Notes
 
@@ -52,11 +53,15 @@ in a place that the device's own system does not empty by itself, wherever the d
   The first check has the place named for each.
 - A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
   and this does not bind it.
+- Settings are everything the player made or chose in Rustalgia: control layouts, cheat lists, scripts,
+  pictures they added, and the list of games among them.
 - What can be made again, such as a picture prepared for the list of games, is not covered.
 - What an uninstall leaves behind is for RQ2-14.
 
 ## Change log
 
+- 2026-12-27: what counts as a setting is said, and the last check excepts a host with no lasting place,
+  as the statement does.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware
