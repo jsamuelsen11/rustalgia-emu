@@ -1,0 +1,62 @@
+---
+id: REQ-0112
+title: Pause and ask when progress cannot be written
+category: data-and-storage
+subcategory: missing-and-damaged-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Pause and ask when progress cannot be written
+
+## Statement
+
+Rustalgia must pause the game and tell the player when [save data][g-save], or a [save state][g-state] they asked for,
+cannot be written, and must keep the unwritten progress until it is written, the player gives it up,
+or Rustalgia itself is ended.
+
+## Rationale
+
+- A full device refuses the write, and the game itself does not know.
+  A player who is not told may play for hours and lose all of it.
+- The progress is still in memory, so it can be written once there is room.
+- Source: no research note for what to do; the project's judgement, agreed by the owner on 2026-12-27.
+  Apple asks programs to check for room before a large write ([`R3-02`][r302-files]).
+
+## Acceptance criteria
+
+- Given storage with no room left, when a game saves, then the game pauses,
+  and Rustalgia says that the save is not stored, and why.
+- Given that pause, when the player makes room and tries again, then the save is written and the game goes on.
+- Given that pause, when the player picks another place, then the save is written there,
+  and Rustalgia says which copy the game will use next time.
+- Given that pause, when the player chooses to play on, then a sign stays on the screen, Rustalgia goes on trying,
+  and the sign goes when the save is written.
+- Given progress that is not written, when the player closes the game, then Rustalgia says what will be lost and asks.
+- Given storage with no room left, when the player makes a state, then the same holds for the state.
+- Given storage with no room left, when Rustalgia keeps a state by itself or the player changes a setting,
+  then the player is told that it is not stored, and the game does not pause.
+
+## Dependencies
+
+- Needs [`REQ-0111`][req111]: the earlier save stays whole when the new one fails.
+
+## Notes
+
+- The owner decided on 2026-12-27 to pause and ask, over a warning during play and over a pause that cannot be passed.
+- If the system or a crash ends Rustalgia while progress is not written, that progress may be lost;
+  the pause makes it rare.
+- An online session cannot pause for one player alone; what happens there is for RQ2-21.
+- A file that asks for more room than its kind needs is [`REQ-0090`][req90]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[req111]: REQ-0111-never-leave-a-half-written-file.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

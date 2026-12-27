@@ -1,0 +1,68 @@
+---
+id: REQ-0103
+title: Play a game from where the player keeps it
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Play a game from where the player keeps it
+
+## Statement
+
+Rustalgia must play a game from the place where the player keeps it, without keeping a copy of it,
+wherever it can be read there.
+
+## Rationale
+
+- A game on disc can take several gigabytes, and a copy takes as much again ([`R3-02`][r302-pick]; [`R3-04`][r304-b]).
+- Apple's own page says "Don't copy the document if you can avoid it." ([`R3-02`][r302-files]).
+- Both phones let a program read a folder the player picks, in place
+  ([`R3-02`][r302-files]; [`R3-04`][r304-trees]),
+  and the research recommends it on both ([`R3-02`][r302-rec]; [`R3-04`][r304-rec]).
+- Source: [`R3-02`][r302-files]; [`R3-02`][r302-pick]; [`R3-02`][r302-rec]; [`R3-04`][r304-trees]; [`R3-04`][r304-b];
+  [`R3-04`][r304-rec].
+
+## Acceptance criteria
+
+- Given a game on disc of more than a gigabyte in a folder the player picked, on each [host][g-host],
+  when it is opened and played, then the space Rustalgia uses does not rise by the size of the game.
+- Given the same game, when it has been played and closed, then its files are unchanged, to the byte.
+- Given a game whose disc is described by one file and held in others beside it, when it is opened from a picked folder,
+  then it plays.
+- Given a game in a folder that Rustalgia may read and not write to, when it is opened, then it plays,
+  and its save is kept.
+
+## Notes
+
+- Proposed as `provisional`: the checks on phones need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- When a game cannot be read where it is, [`REQ-0107`][req107] offers a copy.
+- What is unpacked from an archive while a game is played is for RQ2-16, within the limits of [`REQ-0090`][req90].
+- Whether a television lets a player pick a folder is not in the research; the first television build shows it.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- Which files Rustalgia reads is for RQ2-16, and how the list of games is made is for RQ2-04.
+- A web browser may give Rustalgia the file anew each time; only one family of browsers keeps access to a file
+  (observed, in [`R3-12`][r312-gfx]).
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
+[r302-pick]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#document-picker-with-bookmarks-opened-in-place
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-b]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-b-importing-into-app-storage
+[r304-rec]: ../../../research/topics/hosts/R3-04-android-platform.mdx#recommendation
+[r304-trees]: ../../../research/topics/hosts/R3-04-android-platform.mdx#storage-by-android-version-and-the-document-trees
+[r312-gfx]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#the-web-graphics-audio-files-and-generated-code
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req107]: REQ-0107-offer-a-copy-when-needed.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

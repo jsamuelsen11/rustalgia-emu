@@ -1,0 +1,56 @@
+---
+id: REQ-0111
+title: Never replace a good file with a half-written one
+category: data-and-storage
+subcategory: missing-and-damaged-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never replace a good file with a half-written one
+
+## Statement
+
+Rustalgia must keep the earlier version of a [save][g-save], a [save state][g-state],
+or a settings file whole until the new version is completely written.
+
+## Rationale
+
+- A write can stop part of the way, because the storage is full or gone, or because Rustalgia is ended.
+- One studied emulator writes a new file and then puts it in the place of the old one ([`R1-63`][r163-state]).
+  Another writes over the save in place about every ten frames, with no second file ([`R1-33`][r133-state]).
+- Putting one file in the place of another is not always a single step.
+  A third emulator's comments admit that theirs is not ([`R1-53`][r153-state]),
+  and on Android some ways of reaching a file do not offer it ([`R2-11`][r211-hosts]).
+- Source: [`R1-63`][r163-state]; [`R1-33`][r133-state]; [`R1-53`][r153-state]; [`R1-53`][r153-imp];
+  [`R2-11`][r211-hosts].
+
+## Acceptance criteria
+
+- Given a save that is being replaced, when Rustalgia is ended at each step of the writing in turn,
+  then the next start finds the old version or the new one, whole.
+- Given a write that the system refuses part of the way, when the game is next opened, then the old version is there.
+- Given the same two checks with a state and with the settings, when they are run, then the same holds.
+- Given a folder where the system offers no single step to replace a file, when the first check is run there,
+  then the same holds.
+- Given a build whose writing can leave neither version whole, when it is checked, then the check fails.
+
+## Notes
+
+- What holds when the power fails is for RQ2-03, since a device may lose what it said was written (from memory).
+  A drive pulled out during a write is the same case.
+- ADR 0017 has the save that is written at a crash keep the copy it replaces.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-state]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#state-rewind-and-saves
+[r153-imp]: ../../../research/emulators/nintendo/R1-53-dolphin.mdx#implications-for-rustalgia
+[r153-state]: ../../../research/emulators/nintendo/R1-53-dolphin.mdx#save-states-movies-netplay-and-storage
+[r163-state]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-save-states-rewind-run-ahead-and-replay
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host

@@ -1,0 +1,66 @@
+---
+id: REQ-0102
+title: Let the player choose where their files are kept on a computer
+category: data-and-storage
+subcategory: where-things-live
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Let the player choose where their files are kept on a computer
+
+## Statement
+
+Rustalgia should let the player choose, on a computer, the folder that holds their [save data][g-save],
+[save states][g-state], settings, and added [firmware][g-fw], one beside the program included.
+
+## Rationale
+
+- Some players keep such files on a larger drive, or in a folder they already back up.
+- With the folder beside the program, both can move between computers on one drive.
+  One studied emulator offers a form of its program that needs no installing ([`R3-08`][r308-ship]),
+  though the research does not say where its saves go.
+- Source: no research note for the need; the project's judgement,
+  agreed by the owner on 2026-12-27. [`R3-08`][r308-ship] for the one example.
+
+## Acceptance criteria
+
+- Given a computer with saves, states, settings, and added firmware, when the player chooses another folder,
+  then Rustalgia offers to move them there, to use what is already there, or to leave everything as it was.
+- Given a move that fails part of the way, when Rustalgia is next opened,
+  then every file is whole in the old folder or in the new one, and Rustalgia says which it uses.
+- Given a folder beside the program on a removable drive,
+  when the drive is put in another computer of the same kind and the program is opened there, then the saves, states,
+  and settings are the same.
+- Given a chosen folder that is not there when Rustalgia opens, when it looks for it,
+  then it names the folder and asks what to do, and it does not start with an empty one without saying.
+- Given a chosen folder that another copy of Rustalgia on the same computer is using, when a game is opened,
+  then the player is told before anything is written.
+
+## Dependencies
+
+- Needs [`REQ-0101`][req101]: the player can see which folder is in use.
+
+## Notes
+
+- The owner decided on 2026-12-27 that this is a `should`, and that any folder may be chosen.
+- On a phone, a television, and the web the system decides the place (from memory).
+- The player's choice may be a folder that a cloud service copies elsewhere; that is the player's own act.
+  Two computers may then use it at once, and Rustalgia cannot always tell.
+- A Linux form that runs shut off from the rest of the computer reaches no other folder by default,
+  so it may be unable to use one beside the program (inference, from [`R3-07`][r307-flat]).
+  It then asks for a folder as [`REQ-0105`][req105] says.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[r308-ship]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#store-package-managers-and-what-the-emulators-ship
+[req101]: REQ-0101-show-where-the-files-are.mdx
+[req105]: ../reaching-the-players-files/REQ-0105-ask-once-for-a-folder.mdx

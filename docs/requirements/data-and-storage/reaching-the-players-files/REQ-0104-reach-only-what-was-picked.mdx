@@ -1,0 +1,62 @@
+---
+id: REQ-0104
+title: Reach only the files the player picked
+category: data-and-storage
+subcategory: reaching-the-players-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Reach only the files the player picked
+
+## Statement
+
+Rustalgia must read and write only its own files and the files and folders the player picked,
+and must never ask for access to all of a device's files.
+
+## Rationale
+
+- A player should not have to trust a program with every file they own to play one game.
+- Google's store allows such access only for certain kinds of program ([`R3-04`][r304-back]).
+  An emulator is not among them (inference, in [`R2-11`][r211-hosts]),
+  and the store refused it to one studied emulator ([`R2-11`][r211-hosts]).
+- The main Linux store asks that such permissions be "kept to an absolute minimum" ([`R3-07`][r307-flat]).
+  Five of the emulators studied there ask for the player's home folder or more ([`R3-07`][r307-use]).
+- Source: [`R3-04`][r304-back]; [`R2-11`][r211-hosts]; [`R3-07`][r307-flat]; [`R3-07`][r307-use].
+
+## Acceptance criteria
+
+- Given the list of permissions each build asks for, when it is read, then none gives access to all files,
+  or to the player's whole home folder.
+- Given a first start on each [host][g-host], when no file has been picked, then Rustalgia asks for no access to files.
+- Given a picked folder, when the files that Rustalgia opens are recorded over a session, then each is in that folder,
+  is Rustalgia's own, or came with the system.
+- Given a build that asks for access to all files, when it is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the checks on phones need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- **Store risk:** Google's policy says that undeclared
+  or deceptive use of this access may end in the suspension of a program
+  or the loss of the developer's account ([`R3-04`][r304-back]).
+- A player may pick their whole home folder; Rustalgia does not ask them to.
+- What a file may name beyond itself is [`REQ-0088`][req88]'s.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[r307-use]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathub-as-the-studied-emulators-use-it
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx

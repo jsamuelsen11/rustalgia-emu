@@ -1,0 +1,76 @@
+---
+id: REQ-0100
+title: Keep the player's files where the system does not delete them
+category: data-and-storage
+subcategory: where-things-live
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep the player's files where the system does not delete them
+
+## Statement
+
+Rustalgia must keep [save data][g-save], [save states][g-state], settings,
+and any [firmware][g-fw] or game the player had it copy in,
+in a place that the device's own system does not empty by itself, wherever the device has one.
+
+## Rationale
+
+- A phone's system clears some of a program's folders to make room.
+  Apple's page names two that it purges periodically ([`R2-11`][r211-hosts]),
+  and Android may delete the files in a program's cache when storage is low ([`R3-04`][r304-back]).
+- One studied emulator copies some games into that cache on Android ([`R3-04`][r304-ports]).
+- The research asks that saves be kept out of the folders an iPhone purges
+  ([`R2-11`][r211-imp]; [`R3-02`][r302-rec]),
+  and that saves, states, and settings stay in the program's own storage on Android ([`R3-04`][r304-imp]).
+- Source: [`R2-11`][r211-hosts]; [`R2-11`][r211-imp]; [`R3-02`][r302-rec]; [`R3-04`][r304-back]; [`R3-04`][r304-ports];
+  [`R3-04`][r304-imp].
+
+## Acceptance criteria
+
+- Given the list of every place Rustalgia writes to on each [host][g-host], when it is compared with that host's rules,
+  then no save, state, setting, firmware, or game copied in lies in a place the system may empty,
+  unless the host has no other.
+- Given an Android phone with a save, a state, a changed setting, added firmware, and a game copied in,
+  when the system's own control clears Rustalgia's cache, then all five are still there.
+- Given an iPhone with the same five, when the folders that its system may purge are emptied,
+  then all five are still there.
+- Given a build that writes a save to a place the system may empty, when it is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: two checks need an Android phone, an iPhone, and a Mac,
+  which come with the first phone build ([`R6-05`][r605-rec]).
+  The first run of them confirms it.
+- A web browser and some televisions leave no such place.
+  [`REQ-0054`][req54] and [`REQ-0055`][req55] say what Rustalgia does there.
+- For Windows, macOS, and Linux the research names a library that gives such places,
+  and not the places themselves ([`R2-11`][r211-stream]).
+  The first check has the place named for each.
+- A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- What can be made again, such as a picture prepared for the list of games, is not covered.
+- What an uninstall leaves behind is for RQ2-14.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-host]: ../../../glossary/terms.mdx#host
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r211-hosts]: ../../../research/topics/techniques/R2-11-media-formats.mdx#how-files-reach-the-core-on-each-host
+[r211-imp]: ../../../research/topics/techniques/R2-11-media-formats.mdx#implications-for-rustalgia
+[r211-stream]: ../../../research/topics/techniques/R2-11-media-formats.mdx#streaming-mapping-and-file-contracts
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-back]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[r304-imp]: ../../../research/topics/hosts/R3-04-android-platform.mdx#implications-for-rustalgia
+[r304-ports]: ../../../research/topics/hosts/R3-04-android-platform.mdx#how-the-studied-android-ports-reach-files
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req54]: ../../platforms/optional-hosts/REQ-0054-let-a-player-copy-saves-out-of-a-web-build.mdx
+[req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx

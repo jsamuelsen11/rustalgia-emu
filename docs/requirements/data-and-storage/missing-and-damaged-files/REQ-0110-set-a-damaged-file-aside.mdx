@@ -1,0 +1,57 @@
+---
+id: REQ-0110
+title: Set a damaged save or settings file aside, and never overwrite it
+category: data-and-storage
+subcategory: missing-and-damaged-files
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Set a damaged save or settings file aside, and never overwrite it
+
+## Statement
+
+Rustalgia must never overwrite or delete a [save][g-save] or settings file that it finds damaged:
+it must set the file aside, tell the player, and go on without it.
+
+## Rationale
+
+- A damaged save may still be repaired, or be the only copy.
+  Starting the game afresh and saving over it takes that chance away.
+- A settings file that cannot be read must not keep a player out of Rustalgia.
+- Source: no research note; the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a save cut to half its length, when its game is opened, then Rustalgia says that the save is damaged,
+  before the game can write a new one.
+- Given the same save, when the player starts the game without it and saves,
+  then the damaged file is still on the device, unchanged, under a name that says what it is.
+- Given a settings file filled with random bytes, when Rustalgia is opened, then it starts with the default settings,
+  says so, and keeps the damaged file.
+- Given a file that was set aside, when the player asks where it is, then Rustalgia shows it.
+
+## Dependencies
+
+- Needs [`REQ-0089`][req89]: Rustalgia goes on running whatever the file holds.
+
+## Notes
+
+- Many saves are the bare contents of a chip, with nothing that shows damage (from memory, in [`R2-11`][r211-save]).
+  Only what can be seen is covered, such as a wrong length or a mark that does not fit.
+- What a damaged [save state][g-state] does is for RQ2-03, and resetting settings for RQ2-11.
+- A settings file that can be read, with one value that is not allowed, is not damaged;
+  ADR 0012 resets that value alone.
+- Going back to an earlier copy of a save is for the requirements on backup.
+- What can be made again is not covered: a damaged one is thrown away.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
