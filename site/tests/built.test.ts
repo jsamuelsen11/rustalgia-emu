@@ -543,6 +543,14 @@ describe('the landing page', async () => {
     expect(hrefs('footer a')).toContain('https://github.com/jsamuelsen11/rustalgia-emu');
   });
 
+  it('says, in the words of the README, that no console maker is affiliated with Rustalgia', () => {
+    const statement = text('footer [data-part="no-affiliation"]');
+    expect(statement).toMatch(/not affiliated with or endorsed by any console maker/);
+    expect(statement).toMatch(/names of the consoles belong to their owners/);
+    const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+    expect(readme).toContain(statement);
+  });
+
   it('is complete without scripts: nothing in it is hidden, and it has no control that needs one', () => {
     expect($('main, footer').find('[hidden], button, input, select, dialog, template')).toHaveLength(0);
   });
