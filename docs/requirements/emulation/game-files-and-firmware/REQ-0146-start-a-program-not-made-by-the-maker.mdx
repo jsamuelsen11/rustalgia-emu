@@ -1,0 +1,65 @@
+---
+id: REQ-0146
+title: Start a program that was not made by the console's maker
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Start a program that was not made by the console's maker
+
+## Statement
+
+Rustalgia must start a program made for a console by someone other than its maker, even where it lacks the mark, logo,
+or checksum that the console checks for.
+
+## Rationale
+
+- Every check in these requirements runs on test programs and free [homebrew][g-homebrew],
+  because the project holds no game ([`REQ-0001`][req1]).
+  Many such programs carry no maker's logo (from memory).
+- One emulator starts a program whose logo is not valid, so
+  that homebrew without the maker's logo runs ([`R2-12`][r212-direct]).
+- A direct boot makes no check of a logo
+  (inference, in [`R2-12`][r212-direct]);
+  that Rustalgia's own start-up software makes none either is this file's reading.
+- Source: [`R2-12`][r212-direct]; [`REQ-0001`][req1].
+
+## Acceptance criteria
+
+- Given a test program without the mark or logo its console checks for, for each console that checks one,
+  and no firmware file, when the player opens it, then it starts.
+- Given a test program whose header holds a wrong checksum, and no firmware file, when the player opens it,
+  then it starts.
+- Given a file that holds the mark its console checks for and no program, when the player opens it,
+  then no game starts and the message says the file is not a usable game.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a program that is no sold game plays from its file alone too.
+- Needs [`REQ-0062`][req62]: Rustalgia's own code holds and draws no maker's logo.
+
+## Notes
+
+- **Legal risk:** no court was found to have decided whether software
+  that never runs such a check gets around a protection ([`R0-02`][r002-q]).
+- With the player's own firmware file chosen, a program that this firmware refuses stays refused;
+  [`REQ-0069`][req69] checks that.
+- The forms in which such programs are kept are each one console's, and are for RQ2-20.
+  The research found no description it may read of the PS1's own program form ([`R2-11`][r211-exe]).
+- ADR 0015 also holds that Rustalgia's own start-up performs no logo check.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-homebrew]: ../../../glossary/terms.mdx#homebrew
+[r002-q]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#questions-no-court-was-found-to-have-decided
+[r211-exe]: ../../../research/topics/techniques/R2-11-media-formats.mdx#audio-video-and-executable-formats-in-the-software
+[r212-direct]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-direct-boot-does-not-remove
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req62]: ../../legal-privacy-and-security/legal-limits/REQ-0062-hold-and-draw-no-makers-logo.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx

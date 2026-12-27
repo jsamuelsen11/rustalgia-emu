@@ -1,0 +1,69 @@
+---
+id: REQ-0130
+title: Stop an emulated machine at any stated moment
+category: emulation
+subcategory: processors-memory-and-timing
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Stop an emulated machine at any stated moment
+
+## Statement
+
+Rustalgia must be able to stop an emulated machine at any stated moment of its own time,
+no later than a bound that is stated for its console and is shorter than one frame,
+and a run cut into any stops must give the result of the same run uncut.
+
+## Rationale
+
+- Stopping only at the end of a frame is not enough.
+  Two linked Game Boys cannot take turns by whole frames, because the link moves about 17 bytes in a frame,
+  and a debugger stops between instructions ([`R2-03`][r203-det]; [`R2-10`][r210-call]).
+- One studied emulator that could stop only at a frame added side entrances later, for a debugger,
+  for the second console of a linked pair, and for a console held inside another ([`R2-10`][r210-call]).
+- Running ahead of the shown frame assumes an exact step:
+  its author expects trouble if a frame's run ends further on than one frame ([`R2-03`][r203-det]).
+- The research asks that a run to a stated time reports the time reached, with any overshoot bounded,
+  and leaves nothing half done at the stop ([`R2-03`][r203-imp]).
+- Source: [`R2-03`][r203-sum]; [`R2-03`][r203-det]; [`R2-03`][r203-imp]; [`R2-10`][r210-call].
+
+## Acceptance criteria
+
+- Given a replay of a test program, when it is played once frame by frame and once in pieces of arbitrary length,
+  then the results are the same at every frame.
+- Given a stop asked for at a stated moment, when the machine stops, then it reports the moment it reached,
+  which is no later than the stated moment plus the console's stated bound.
+- Given each console, when its stated bound is read, then it is shorter than one frame of that console.
+- Given a machine stopped part way through a frame, when it goes on,
+  then the picture and the sound of that frame are the same as in a run that did not stop.
+- Given a build in which a stop part way through a frame changes a later frame, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the same input gives the same result however the run is cut.
+
+## Notes
+
+- No seed holds this.
+  ADRs 0009 and 0010 hold the design: a run to a stated time, and every stop a point where a state can be taken.
+- ADR 0011's rule that progress inside an instruction is kept in named fields is design.
+  The need behind it is the first criterion.
+- That a state can be taken at a stop is for RQ2-03, from seed A-17.
+- The bound may differ by console, and each console states its own.
+  That it is shorter than one frame is the project's judgement, from the link's 17 bytes a frame in the Rationale;
+  no research note gives a ceiling.
+- Running one instruction and stopping is a debugger's need, for RQ2-05.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r203-det]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#determinism-threads-and-host-time
+[r203-imp]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#implications-for-rustalgia
+[r203-sum]: ../../../research/topics/techniques/R2-03-timing-and-scheduling.mdx#summary
+[r210-call]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#the-call-unit
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx

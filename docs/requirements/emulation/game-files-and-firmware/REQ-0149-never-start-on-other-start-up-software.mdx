@@ -1,0 +1,85 @@
+---
+id: REQ-0149
+title: Never start a game on other start-up software than the player chose
+category: emulation
+subcategory: game-files-and-firmware
+seeds: [P-12]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never start a game on other start-up software than the player chose
+
+## Statement
+
+Rustalgia must start nothing when the [firmware][g-fw] file that the player chose for a console cannot be used,
+must name the file, and must go on with its own start-up software only when the player says so.
+A file cannot be used when it is absent, cannot be read, has a length that no firmware of that console has,
+or is marked as encrypted.
+
+## Rationale
+
+- The research asks for a refusal with a clear message where a needed file is missing,
+  unlike one emulator that shows an error and then starts with zeros in place of the file
+  ([`R2-12`][r212-imp]; [`R1-61`][r161-imp]).
+- A game that starts on other start-up software than the player chose may behave differently:
+  a start that moved broke one emulator's older recordings ([`R2-12`][r212-imp]).
+- The research has the start state and the firmware's identity go into every [save state][g-state]
+  ([`R2-12`][r212-imp]), so a state made on one start-up software may not load on the other (inference).
+  The player decides, knowing what it means.
+- Source: [`R2-12`][r212-imp]; [`R1-61`][r161-imp]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a stand-in firmware file that the player chose for a console, and then deleted, when a game is opened,
+  then nothing starts, and Rustalgia names the file and where it was.
+- Given the same case, when Rustalgia asks, then it offers to go on with its own start-up software,
+  and says that states made with the file may not load.
+- Given the player agrees, when the game starts, then it runs on Rustalgia's own start-up software,
+  and Rustalgia shows that.
+- Given the player declines, when the question closes, then nothing starts and the choice of the file is kept.
+- Given the chosen file cut to half its length, when a game is opened, then nothing starts,
+  the message says the file is damaged, and the same offer is made.
+- Given the file put back, when a game is opened, then it starts on the file with no question.
+
+## Dependencies
+
+- Serves [`REQ-0147`][req147]: what happens when the file a player chose is gone.
+
+## Notes
+
+- This rewrites seed P-12, "Rustalgia must refuse to start a system whose required firmware is missing,
+  with a message naming the file".
+  No console requires firmware ([`REQ-0001`][req1]), so the one case left is a file the player chose.
+- The seed's own case, the Master System sold outside Japan, was decided the other way on 2026-12-22:
+  [`REQ-0010`][req10] has such a game start with no file.
+  ADR 0015 holds the earlier rule.
+- The owner decided on 2026-12-27 that nothing starts, and that the player is offered Rustalgia's own start-up.
+- The chosen file may lie where the player keeps it, or be one the player had Rustalgia copy in ([`REQ-0100`][req100]);
+  the statement holds for both.
+- A file of a fitting length whose contents Rustalgia cannot recognise can be used: [`REQ-0148`][req148] warns of it,
+  and the player may still choose it.
+  An encrypted file is refused when it is added, under [`REQ-0144`][req144];
+  it is named here for a file that was swapped after it was chosen.
+- What a state does across start-up software is for RQ2-03, from seed A-15; ADR 0011 refuses a state from another.
+- A television that deleted the file is [`REQ-0056`][req56]'s, and a missing game is [`REQ-0109`][req109]'s.
+- The checks use a stand-in file that the project writes; it holds no maker's firmware.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r161-imp]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#implications-for-rustalgia
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req10]: ../consoles-and-models/REQ-0010-emulate-the-master-system.mdx
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req109]: ../../data-and-storage/missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req144]: REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req147]: REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req148]: REQ-0148-say-what-a-firmware-file-is.mdx
+[req56]: ../../platforms/optional-hosts/REQ-0056-say-when-a-television-has-deleted-a-file.mdx

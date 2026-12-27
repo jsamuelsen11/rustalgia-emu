@@ -1,0 +1,77 @@
+---
+id: REQ-0144
+title: Refuse an encrypted file whole
+category: emulation
+subcategory: game-files-and-firmware
+seeds: [P-07]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Refuse an encrypted file whole
+
+## Statement
+
+Rustalgia must refuse a game or [firmware][g-fw] file of which any part it would run is still encrypted,
+run nothing of it, and say that the file is encrypted.
+
+## Rationale
+
+- Rustalgia holds no decryption code and no key ([`REQ-0058`][req58]), so it cannot play such a file.
+  A player who is told nothing takes the refusal for a fault (the project's judgement).
+- The research recommends that only decrypted input is accepted for a console whose games are sold encrypted
+  ([`R0-02`][r002-rec]; [`R6-03`][r603-c7]).
+- One emulator of the DS refuses a game whose protected area is still encrypted ([`R2-12`][r212-direct]).
+- Source: [`R0-02`][r002-rec]; [`R6-03`][r603-c7]; [`R2-12`][r212-direct]; [`REQ-0058`][req58].
+
+## Acceptance criteria
+
+- Given a file that the project made with one plain part and one part marked as encrypted,
+  for each console for which a way is known to tell an encrypted file from a plain one, when the player opens it,
+  then it is refused whole, and the plain part does not run.
+- Given a firmware file that the project made and marked as encrypted, when the player adds it, then it is refused,
+  and the message says the file is encrypted.
+- Given a plain test program for the same console, when the player opens it, then it starts.
+- Given every message that refuses an encrypted file, when it is reviewed,
+  then it says only that the file is encrypted and that Rustalgia plays plain copies, and gives no steps to make one.
+
+## Dependencies
+
+- Serves [`REQ-0058`][req58]: what a player meets because Rustalgia decrypts nothing.
+- Needs [`REQ-0068`][req68]: no message names or explains a tool.
+
+## Notes
+
+- The seed spoke of images for a console whose games are encrypted.
+  The console files already check that such a game is refused: [`REQ-0012`][req12], [`REQ-0016`][req16],
+  and [`REQ-0022`][req22].
+  This file adds what they leave: firmware files, a file that is encrypted only in part, and what the message says.
+- Proposed as `provisional` for the consoles for
+  which the research gives no way to tell an encrypted file from a plain one without a key.
+  Each such console's design must give the way, and confirms this file for that console.
+- An encrypted file is refused here.
+  A firmware file whose contents Rustalgia cannot recognise is not refused: [`REQ-0148`][req148] warns of it.
+  One that cannot be used at all starts nothing, under [`REQ-0149`][req149].
+- **Legal risk:** playing only decrypted copies has not been tested in a court ([`R0-02`][r002-opt]).
+- A Dreamcast program that is scrambled is not encrypted, as [`REQ-0058`][req58] defines the word.
+- The checks use files the project makes; it holds no encrypted game.
+- ADRs 0014 and 0019 also hold this rule, and that the message names no tool and gives no steps.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r002-opt]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#options-and-trade-offs
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r212-direct]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-direct-boot-does-not-remove
+[r603-c7]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-7-protected-content
+[req12]: ../consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req148]: REQ-0148-say-what-a-firmware-file-is.mdx
+[req149]: REQ-0149-never-start-on-other-start-up-software.mdx
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx

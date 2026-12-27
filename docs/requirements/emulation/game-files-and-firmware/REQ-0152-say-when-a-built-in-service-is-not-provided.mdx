@@ -1,0 +1,75 @@
+---
+id: REQ-0152
+title: Say when a game calls a built-in service that is not provided
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Say when a game calls a built-in service that is not provided
+
+## Statement
+
+Rustalgia must publish, for each console, the services of its built-in software that it answers,
+must tell the player and record when a game calls one that it does not provide,
+and must never go on as if the call had been answered.
+
+## Rationale
+
+- Games of several consoles call the console's built-in software while they run,
+  so an emulator that starts them with no file has to answer those calls itself ([`R2-12`][r212-direct]).
+- One emulator says of its own built-in services that they lack features of the console ([`R2-12`][r212-small]).
+- Rustalgia writes a service only from a permitted source or a hardware test ([`REQ-0061`][req61]),
+  so some will be missing.
+  A call that is answered with nothing leaves a game broken in a way nobody can trace (the project's judgement).
+- Source: [`R2-12`][r212-direct]; [`R2-12`][r212-small]; [`REQ-0001`][req1]; [`REQ-0061`][req61];
+  no research note on reporting a missing service; the project's judgement; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program that calls a service Rustalgia does not provide, and no firmware file, when the call is made,
+  then Rustalgia tells the player which service was called, and its record names that service.
+- Given the same program, which reports the value that the call returns, when it runs,
+  then it does not report the value that an answered call returns.
+- Given the published list of the services Rustalgia answers for each console, when a release is checked,
+  then a test program for each listed service calls it and gets the answer that the service's named source gives.
+- Given a service that the list does not hold, when a test program calls it, then the call is reported as above.
+- Given a stand-in firmware file that the player chose, which answers a call Rustalgia does not,
+  when the program makes that call, then it reports the file's answer and nothing is reported to the player.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game plays with no file only as far as its calls are answered.
+- Needs [`REQ-0061`][req61]: what a service may be written from, and the test each has.
+
+## Notes
+
+- Proposed as `provisional`: which services each console answers is that console's design.
+  The design of each console's services confirms it.
+- Which services are answered is not fixed by any requirement.
+  The published list says it, release by release.
+- Risk: [`REQ-0001`][req1] has every console play with no file,
+  and [`REQ-0061`][req61] lets a service be written only from a permitted source or a hardware test.
+  No hardware is bought for the research ([`R6-05`][r605-rec]), and no console is owned today
+  (the project's position, not a note),
+  so both may be hard to meet for some consoles;
+  for the Saturn no open source the research read lists the services ([`R2-12`][r212-boot]).
+- Whether the game is stopped or paused when the call is made is design.
+  Where the record is kept is for RQ2-07.
+- This file takes "which of the BIOS's services are answered" from five console files, [`REQ-0007`][req7] among them.
+- ADR 0020 also has an unwritten call reported.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r212-boot]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-each-system-boots-with
+[r212-direct]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-direct-boot-does-not-remove
+[r212-small]: ../../../research/topics/techniques/R2-12-firmware.mdx#small-bioses-and-whole-operating-systems
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req61]: ../../legal-privacy-and-security/legal-limits/REQ-0061-base-own-system-software-on-named-sources.mdx
+[req7]: ../consoles-and-models/REQ-0007-emulate-the-game-boy-advance.mdx
