@@ -1,0 +1,84 @@
+---
+id: REQ-0131
+title: Give the same result however a processor's code is run
+category: emulation
+subcategory: processors-memory-and-timing
+seeds: [A-21]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give the same result however a processor's code is run
+
+## Statement
+
+Rustalgia must give the same emulated result
+and the same emulated time whichever of its ways of running an emulated processor's code is in use,
+including a faster path chosen for the processor of the [host][g-host].
+
+## Rationale
+
+- Rustalgia may run a console's program one instruction at a time, or translate it first to run faster,
+  and may pick a faster path where the host's processor allows.
+  A player must not get a different game for it, and a state or a replay made one way must go on the other way.
+- Ways of running a processor that share nothing drift apart.
+  One studied emulator keeps up to three versions of an instruction
+  and expects online play between its two hosts to fall out of step in some games,
+  and in two others a feature works one way only ([`R2-01`][r201-diff]).
+- One studied emulator made its slowest way stop
+  where the faster ones do, "so events happen at the same instruction" ([`R2-01`][r201-diff]).
+- The research makes the slowest way the reference every other is checked against, in state and in time used,
+  with the check strict from its first day ([`R2-01`][r201-rec]; [`R2-01`][r201-imp]; [`R6-03`][r603-c5]).
+- Source: [`R2-01`][r201-diff]; [`R2-01`][r201-rec]; [`R2-01`][r201-imp]; [`R2-15`][r215-eng]; [`R6-03`][r603-c5];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program and its input, when it is run in each way Rustalgia has for that console's processor,
+  then the state and the emulated time are the same at every frame, and at every stop both runs make.
+- Given a [save state][g-state] or a replay made in one way, when it is continued in another on the same host,
+  then the result is the same at every frame as in a run that never changed.
+- Given a host whose processor has newer instructions, when a test program runs with them in use and with them off,
+  then the results are the same at every frame.
+- Given a cheat that changes a test program's code while it runs, when it is applied in each way,
+  then it takes effect at the same moment in each.
+- Given a way of running a processor that differs from another in one instruction's result,
+  and a test program that uses that instruction, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the way a processor is run is not among the things that may change a result.
+
+## Notes
+
+- Seed A-21 said "Every emulated processor must have an interpreter, which is the reference for any other engine".
+  To have an interpreter is a way of building it, which ADR 0013 holds; the owner chose on 2026-12-27 to write the need:
+  every way gives the same result.
+- The owner also chose that no difference is allowed.
+  One note would keep "a written list of allowed divergences" ([`R4-08`][r408-imp]); this file does not take it up.
+  ADR 0013 would treat a way that differed as a setting that changes emulation; this file allows no difference.
+- This file names no method of testing; that is for RQ2-08.
+  ADR 0013 asks for more than the seed's check, a comparison at every step of a running program.
+- For a processor with one way of running it, the first two checks have nothing to compare until a second exists.
+- [`REQ-0034`][req34] leaves to this file that a faster path gives the same result as a slower one.
+- That a console can run where code cannot be made at run time is [`REQ-0039`][req39]'s.
+- That a cheat's change must reach translated code is from [`R2-14`][r214-cheat].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r201-diff]: ../../../research/topics/techniques/R2-01-cpu-execution.mdx#cycle-charges-fallback-and-checking-engines-against-each-other
+[r201-imp]: ../../../research/topics/techniques/R2-01-cpu-execution.mdx#implications-for-rustalgia
+[r201-rec]: ../../../research/topics/techniques/R2-01-cpu-execution.mdx#recommendation
+[r214-cheat]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheats-states-determinism-and-recompilers
+[r215-eng]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#engines-checked-against-each-other-and-fuzzing
+[r408-imp]: ../../../research/topics/rust-stack/R4-08-recompilation-in-rust.mdx#implications-for-rustalgia
+[r603-c5]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-5-the-execution-engines-seam
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req34]: ../../platforms/supported-devices/REQ-0034-run-on-every-processor-of-a-supported-device.mdx
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
