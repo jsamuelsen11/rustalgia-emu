@@ -1,0 +1,67 @@
+---
+id: REQ-0150
+title: Never take firmware out of another file
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never take firmware out of another file
+
+## Statement
+
+Rustalgia must never take [firmware][g-fw] out of another file, such as an update on a game's disc,
+a maker's update package, an installer, or an archive.
+
+## Rationale
+
+- One emulator installs the update that a game's disc carries.
+  The research calls that unpacking the maker's firmware on the emulator's own initiative,
+  and records a legal risk for any emulator that acquires firmware itself (inference, in [`R2-12`][r212-hyb]).
+- The research recommends that Rustalgia never fetches, unpacks, or decrypts firmware ([`R2-12`][r212-rec]).
+  [`REQ-0067`][req67] holds the fetching and [`REQ-0058`][req58] the decrypting; this file holds the rest.
+- Source: [`R2-12`][r212-hyb]; [`R2-12`][r212-rec]; [`REQ-0067`][req67]; [`REQ-0058`][req58];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a disc image that the project made, with a folder named as a console's update folder,
+  when it is opened and played, then Rustalgia's storage holds no new file from that folder, and no install is offered.
+- Given a zip archive that holds a stand-in firmware file, when the player adds the archive as firmware,
+  then it is not opened, and the message says to supply the plain file.
+- Given a file that the project made in the shape of an update package, when the player adds it as firmware,
+  then it is refused with a message.
+- Given the stand-in firmware file as a plain file, when the player adds it, then it is accepted.
+- Given a search of Rustalgia's code for every place that reads firmware, when it is reviewed,
+  then each reads a plain file that the player supplied, and none reads a game, a package, an installer, or an archive.
+
+## Dependencies
+
+- Serves [`REQ-0060`][req60]: Rustalgia supplies no firmware, by any route.
+- Needs [`REQ-0067`][req67]: no firmware is fetched.
+
+## Notes
+
+- **Legal risk:** taking a maker's firmware out of a disc or a package is the emulator's own act,
+  where a plain file is the player's (inference, in [`R2-12`][r212-hyb]).
+- The owner decided on 2026-12-27 that an archive the player made is not opened for firmware either,
+  so that the rule has no exception.
+  A game in a zip archive is still played; [`REQ-0141`][req141] holds that.
+- An update that a game itself runs inside the emulated console is the game's act; nothing of it is kept as firmware.
+- The checks use files the project makes; it holds no maker's firmware or update.
+- ADR 0015 also holds this rule, and ADR 0019 bars installing an update from a game's disc.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r212-hyb]: ../../../research/topics/techniques/R2-12-firmware.mdx#hybrids-and-firmware-the-emulator-fetches
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[req141]: REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx

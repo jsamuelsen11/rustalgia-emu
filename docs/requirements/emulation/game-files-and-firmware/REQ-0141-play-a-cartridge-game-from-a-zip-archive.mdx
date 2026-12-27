@@ -1,0 +1,75 @@
+---
+id: REQ-0141
+title: Play a cartridge game from inside a zip archive
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Play a cartridge game from inside a zip archive
+
+## Statement
+
+Rustalgia must play a cartridge game from inside a zip archive without the player unpacking it,
+and must leave no unpacked copy among the player's files.
+
+## Rationale
+
+- Three of the eight compared emulators read from a zip archive, two of them cartridge games and one discs
+  (counted, from [`R2-11`][r211-read] and [`R2-11`][r211-arch]).
+- The research recommends reading cartridge games from zip archives ([`R2-11`][r211-rec]).
+- A copy unpacked beside the archive would put files in the player's folder that they did not put there
+  (the project's judgement).
+- Source: [`R2-11`][r211-rec]; [`R2-11`][r211-read]; [`R2-11`][r211-arch]; [`REQ-0001`][req1].
+
+## Acceptance criteria
+
+- Given a zip archive that holds one test program for a cartridge console, when the player opens it,
+  then the program plays, as [`REQ-0001`][req1] defines.
+- Given the same archive, when the program has been played, saved, and closed,
+  then the archive is unchanged to the byte, its folder holds no new file of the game, and the save is found again.
+- Given a zip archive that holds two games, when the player opens it,
+  then no game starts before the player has been asked which to play or told which one starts.
+- Given a zip archive whose member claims a size beyond the largest cartridge its console can use, when it is opened,
+  then it is refused with a message, as [`REQ-0090`][req90] asks.
+- Given a zip archive that holds a disc image of any form, when it is opened,
+  then no game starts and the message says that a disc image must be taken out of the archive first.
+- Given a RAR archive, when it is opened,
+  then no game starts and the message says that Rustalgia does not read that form.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game plays from the file the player has, as it is.
+- Needs [`REQ-0090`][req90]: the limit on what a file may ask for.
+- Needs [`REQ-0114`][req114]: anything unpacked and kept is kept apart from the player's files.
+
+## Notes
+
+- A plain copy of a cartridge is the game file that [`REQ-0001`][req1] already plays, so no file here asks for it.
+  The headers and byte orders that one console's files use are for RQ2-20,
+  and telling a cartridge's chips and its kind of save is for RQ2-12.
+- The research recommends that a disc is never read from an archive; a compressed image already saves the space
+  ([`R2-11`][r211-rec]), and [`REQ-0138`][req138] holds it.
+- 7z is not asked for here; two of the compared emulators read it ([`R2-11`][r211-read]).
+- RAR is never read: the licence of the code that unpacks it adds a limit that Rustalgia's licence does not allow
+  (inference, in [`R2-11`][r211-arch]).
+- Which game of several in one archive starts when the player is not asked is design.
+- The archives in the checks are made by the project from test programs.
+- [Firmware][g-fw] is not read from an archive; [`REQ-0150`][req150] holds that.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r211-arch]: ../../../research/topics/techniques/R2-11-media-formats.mdx#archives-compression-and-their-terms
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req138]: REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
+[req150]: REQ-0150-never-take-firmware-out-of-another-file.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

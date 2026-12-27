@@ -1,0 +1,63 @@
+---
+id: REQ-0151
+title: Never copy a firmware file into a state or a recording
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never copy a firmware file into a state or a recording
+
+## Statement
+
+Rustalgia must never copy a [firmware][g-fw] file into a [save state][g-state] or a recording of play.
+
+## Rationale
+
+- States and recordings are made to be kept, and some are shared (from memory).
+  One that held the firmware would hand the maker's firmware to whoever received it.
+- The research asks that firmware is kept out of save states, as one emulator does ([`R2-12`][r212-imp]).
+- Crash records, backups, and sync already leave firmware out
+  ([`REQ-0085`][req85]; [`REQ-0117`][req117]; [`REQ-0071`][req71]).
+- Source: [`R2-12`][r212-imp]; [`REQ-0060`][req60].
+
+## Acceptance criteria
+
+- Given a stand-in firmware file that the project wrote,
+  with a known pattern in a part that the console never copies into its memory,
+  when a state is made while a test program runs on it, then the state does not hold the pattern.
+- Given the same run, when a recording of play is made, then the recording does not hold the pattern.
+- Given that state and the file still in place, when the state is loaded,
+  then the program goes on and reports the same values as before the state was made.
+- Given that state and the file removed, when the state is loaded, then the state is not loaded,
+  and the player is told that the file is missing.
+
+## Dependencies
+
+- Serves [`REQ-0060`][req60]: nothing Rustalgia makes carries a maker's firmware onward.
+
+## Notes
+
+- **Legal risk:** what the firmware wrote into the console's memory is part of the console's state like any other,
+  so a state may still hold parts of a firmware that copies itself into memory.
+  That some do is from memory.
+  [`REQ-0098`][req98] records the same risk for games.
+- What a state records about the start-up software it was made on is for RQ2-03.
+- The check uses a stand-in file that the project writes; it holds no maker's firmware.
+- ADR 0015 also holds this rule.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx
+[req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx

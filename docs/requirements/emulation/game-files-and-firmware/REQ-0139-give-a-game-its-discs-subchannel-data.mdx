@@ -1,0 +1,77 @@
+---
+id: REQ-0139
+title: Give a game the subchannel data that its disc image holds
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Give a game the subchannel data that its disc image holds
+
+## Statement
+
+Rustalgia should give a game the subchannel data that the player's image of its disc holds.
+Subchannel data is the control data that a CD carries beside each sector of a game's data.
+
+## Rationale
+
+- Some PS1 discs sold in Europe keep a copy check in this data ([`R1-18`][r118-legal]).
+  Without it those games hang or crash, by one emulator's own account, and more than a hundred games are affected
+  (secondary, in [`R1-18`][r118-sub]).
+- An image can carry the data, in a plain form ([`R1-18`][r118-legal]) or a compressed one
+  (inference, in [`R2-11`][r211-disc]).
+- Reading it from the player's own image returns what the console's drive would (inference, in [`R2-11`][r211-keys]).
+- The research recommends reading the data when the player's image carries it
+  ([`R1-18`][r118-rec]; [`R2-11`][r211-rec]).
+- Source: [`R1-18`][r118-legal]; [`R1-18`][r118-sub]; [`R1-18`][r118-rec]; [`R2-11`][r211-disc]; [`R2-11`][r211-keys];
+  [`R2-11`][r211-rec].
+
+## Acceptance criteria
+
+- Given an image that the project made with subchannel data of its own, and a test program that reads that data,
+  when the program runs, then it reports the bytes the image holds.
+- Given the same disc as a compressed image that keeps the data, when the program runs, then it reports the same bytes.
+- Given an image with no subchannel data, when the program runs, then it starts.
+- Given an image whose subchannel data stops before its sectors do, when the player opens it,
+  then no game starts and the message says the file is incomplete.
+- Given a release, when its files and texts are reviewed, then it holds no file of subchannel data,
+  points to no place that offers one, and explains no way to make one.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: what a disc image holds beside the game's data.
+
+## Notes
+
+- Proposed as `provisional`: the research did not check
+  whether making a compressed image keeps this data ([`R2-11`][r211-disc]).
+  The test it proposes, on an image the project makes with data of its own and no game ([`R2-11`][r211-oq]),
+  confirms it.
+- **Legal risk:** no decision was found on whether this copy check is a protection the law covers.
+  A project that ships or links files of such data could face a claim if it is (inference, in [`R1-18`][r118-legal]).
+  Rustalgia reads only what the player's own files hold; it ships none, points to none, and explains no way to make one,
+  as the research recommends ([`R2-11`][r211-rec]).
+- The limit holds in every release, whether or not this file's feature is in it:
+  no release holds a file of subchannel data, points to one, or explains a way to make one.
+- [`REQ-0069`][req69] already says that reading what a disc holds alters nothing.
+- What a program reads where an image holds no such data is design.
+- A separate file of this data beside an image is a form of the PS1 alone, and is for RQ2-20.
+- What the data is, in the statement's second sentence, is from memory; the research gives its size for each sector,
+  also from memory ([`R2-11`][r211-disc]).
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r118-legal]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#legal-exposure
+[r118-rec]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#recommendation
+[r118-sub]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#subchannel-data-on-protected-pal-discs
+[r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#disc-images-bincue-and-chd
+[r211-keys]: ../../../research/topics/techniques/R2-11-media-formats.mdx#keys-checks-and-provenance-by-format
+[r211-oq]: ../../../research/topics/techniques/R2-11-media-formats.mdx#open-questions
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx

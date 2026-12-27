@@ -1,0 +1,72 @@
+---
+id: REQ-0137
+title: Play a disc game from a plain image of its disc
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Play a disc game from a plain image of its disc
+
+## Statement
+
+Rustalgia must play a disc game from a plain image of its disc,
+held as one file (ISO) or as a track list with the files it names (BIN/CUE).
+
+## Rationale
+
+- Four of the eight compared emulators read a one-file image and five a track list
+  (counted, from the table in [`R2-11`][r211-read]).
+- A track list with files of raw sectors is one of the few forms that hold a disc with both data and sound tracks
+  (secondary, in [`R2-11`][r211-disc]).
+- The research recommends both forms ([`R2-11`][r211-rec]).
+- Source: [`R2-11`][r211-read]; [`R2-11`][r211-disc]; [`R2-11`][r211-rec].
+
+## Acceptance criteria
+
+- Given a one-file image that the project made from a test program, when the player opens it, then the program starts.
+- Given a track list with a data file and sound files, made by the project, when the player opens it,
+  then the program starts and plays a sound track, as [`REQ-0003`][req3] checks.
+- Given a track list that states a gap of two seconds before its second track, which no file holds,
+  when a test program reads where that track begins, then it reports the position the list gives.
+- Given a track list that names a file which is absent, when the player opens it,
+  then no game starts and the message names the absent file.
+- Given a track list whose tracks add up to more than the largest disc of its console holds, when it is opened,
+  then it is refused with a message, as [`REQ-0090`][req90] asks.
+- Given a track list filled with random text, when it is opened, then it is refused with a message,
+  and Rustalgia goes on running.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: the forms of image a disc game is played from.
+- Needs [`REQ-0089`][req89]: a file that cannot be used is refused with a message.
+- Needs [`REQ-0090`][req90]: the limit on what a file may ask for.
+
+## Notes
+
+- Every image in the checks is made by the project from a test program; the project holds no game.
+- The largest size of each kind of file follows each console's media.
+  It is set with that console's design, within [`REQ-0090`][req90]; no requirement holds the figures.
+- A track list is untrusted input (inference, in [`R2-11`][r211-disc]); [`REQ-0088`][req88] holds that.
+- On some hosts a file the player picks arrives without the files beside it, which breaks a track list
+  (inference, in [`R3-07`][r307-flat]); [`REQ-0103`][req103] holds how a game of several files is reached.
+- A form of image that only one console uses, such as the Dreamcast's own track lists, is for RQ2-20.
+- A compressed image is [`REQ-0138`][req138]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#disc-images-bincue-and-chd
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
+[req138]: REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

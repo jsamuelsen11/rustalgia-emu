@@ -1,0 +1,64 @@
+---
+id: REQ-0143
+title: Never change a file the player supplied
+category: emulation
+subcategory: game-files-and-firmware
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Never change a file the player supplied
+
+## Statement
+
+Rustalgia must never change, convert, rename, or delete a game or [firmware][g-fw] file that the player supplied.
+
+## Rationale
+
+- The file may be the player's only copy, and a changed copy may no longer play elsewhere (the project's judgement).
+- The research recommends that Rustalgia writes only saves and its own states, and converts no image
+  (inference, in [`R2-11`][r211-rec]).
+- A console may write to its firmware: the DS keeps the player's settings there ([`R2-12`][r212-state]).
+  One emulator's core reports such writes to its frontend and does not write the file ([`R2-10`][r210-files]),
+  and the research asks the same of Rustalgia ([`R2-12`][r212-imp]).
+- Source: [`R2-11`][r211-rec]; [`R2-10`][r210-files]; [`R2-12`][r212-state]; [`R2-12`][r212-imp].
+
+## Acceptance criteria
+
+- Given a game that the player supplied, when it has been played, saved, played with a patch, and closed,
+  then its file has the same bytes, the same name, and the same place.
+- Given a stand-in firmware file that the project wrote,
+  and a test program that makes the console write to its firmware,
+  when the program has run and Rustalgia is opened again, then the file has the same bytes,
+  and the program reads back what it wrote.
+- Given a game the player removes from Rustalgia's list, when it is removed, then the player's file is still there.
+- Given a game that is being played, when Rustalgia is ended by force, then the game's file has the same bytes.
+- Given a search of Rustalgia's code for every place that opens a game or firmware file, when it is reviewed,
+  then none opens one for writing, renames one, or deletes one.
+
+## Notes
+
+- A copy that Rustalgia made at the player's request, of a game ([`REQ-0107`][req107])
+  or of firmware ([`REQ-0100`][req100]), is Rustalgia's copy, and may be removed when the player asks.
+  The file the player supplied is never touched.
+- [`REQ-0069`][req69] bars one kind of change, to pass a console's check; this file bars every kind.
+- [`REQ-0103`][req103] checks the same for a large game played in place.
+- Where a console's writes to its firmware are kept is for [`REQ-0100`][req100].
+- The project may hold no maker's firmware, so the check uses a stand-in file of its own.
+- ADR 0015 also holds that the player's firmware is run as supplied and never altered.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r210-files]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#files-firmware-and-settings
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r212-state]: ../../../research/topics/techniques/R2-12-firmware.mdx#direct-boot-where-the-post-boot-state-is-documented
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
+[req107]: ../../data-and-storage/reaching-the-players-files/REQ-0107-offer-a-copy-when-needed.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx

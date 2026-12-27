@@ -1,0 +1,58 @@
+---
+id: REQ-0140
+title: Keep the discs of one game together
+category: emulation
+subcategory: game-files-and-firmware
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep the discs of one game together
+
+## Statement
+
+Rustalgia must treat the discs of one game as one game, in their order,
+so that the player changes disc by choosing among them.
+
+## Rationale
+
+- [`REQ-0003`][req3] has a game go on when its second disc is chosen.
+  A player in the middle of a game should not have to find the right file among all their games.
+- One interface between an emulator and its frontend lets the frontend open the tray, choose an image by its number,
+  and add images; no other interface the research compared can change a disc (observed, in [`R2-10`][r210-media]).
+- The research does not say how an emulator knows which images are the discs of one game.
+- Source: [`R2-10`][r210-media]; [`REQ-0003`][req3]; no research note on how discs are grouped; the project's judgement;
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given two images that the project made as the discs of one test program, when the program asks for its second disc,
+  then Rustalgia offers that game's discs in their order,
+  and the player chooses the second without a file picker opening.
+- Given an image that is the only disc of its game, when it is played, then no choice of discs is offered.
+- Given a game of three discs whose second image is missing, when the player changes disc,
+  then Rustalgia names the missing disc, and the first and third can still be chosen and played.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: a game on several discs is changed from one to the next.
+
+## Notes
+
+- How Rustalgia learns which images belong together is design.
+  A list that the player writes is one way (from memory); the research names none.
+- How the game is shown in the list of games is for RQ2-04, and a memory card that its discs share is for RQ2-12.
+- What a [save state][g-state] holds after a change of disc is [`REQ-0003`][req3]'s,
+  and a missing file of any game is [`REQ-0109`][req109]'s.
+- The checks use images the project makes from a test program.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r210-media]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#devices-media-links-and-debuggers
+[req109]: ../../data-and-storage/missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx

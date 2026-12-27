@@ -1,0 +1,86 @@
+---
+id: REQ-0147
+title: Start a console from the player's own firmware file
+category: emulation
+subcategory: game-files-and-firmware
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Start a console from the player's own firmware file
+
+## Statement
+
+Rustalgia should start a console from a [firmware][g-fw] file that the player supplies,
+in place of its own start-up software, when the player chooses that, and show which of the two a game is running on.
+A firmware file is a whole image of a console's built-in software, or one module or font of its system software.
+
+## Rationale
+
+- No console needs such a file ([`REQ-0001`][req1]).
+  Where an emulator has start-up software of its own, projects still say the player's copy is more accurate
+  ([`R1-92`][r192-fw]).
+- The research recommends that the player's copy is optional and used when supplied
+  (inference, in [`R2-12`][r212-rec]), and always named and recorded ([`R2-12`][r212-imp]).
+- A player who does not know which of the two is running cannot tell a fault of one from a fault of the other
+  (the project's judgement).
+- Source: [`R2-12`][r212-rec]; [`R2-12`][r212-imp]; [`R1-92`][r192-fw]; [`REQ-0001`][req1];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a stand-in start-up image that the project wrote, which leaves a value Rustalgia's own start-up does not,
+  and a test program that reports that value, when the player chooses the image and opens the program,
+  then the program reports the image's value.
+- Given the same image added and not chosen, when the program is opened,
+  then it reports the value of Rustalgia's own start-up software.
+- Given either case, when the program runs, then Rustalgia shows which start-up software is in use,
+  and names the file when it is the player's.
+- Given a console whose system software is made of modules, and a stand-in module that the project wrote,
+  when the player chooses it, then a test program reports that module's answer and not Rustalgia's own,
+  and Rustalgia shows that.
+- Given a stand-in image whose contents say it is for one console, when the player chooses it for another console,
+  then Rustalgia gives the warning of [`REQ-0148`][req148], and the image is not used unless the player goes on.
+
+## Dependencies
+
+- Needs [`REQ-0001`][req1]: a firmware file is a choice and never a need.
+- Needs [`REQ-0143`][req143]: the player's file is run as supplied and never changed.
+
+## Notes
+
+- Proposed as `provisional`: the stand-in checks passing on each console that offers the choice confirm it.
+  The project may hold no maker's firmware, so it cannot confirm that a console's real firmware works;
+  reports from players are the only evidence of that.
+- This departs from [`R2-12`][r212-rec] and ADR 0015, which have a supplied copy "used when supplied".
+  The owner decided on 2026-12-27 that it is used when the player chooses it,
+  so adding a file does not by itself change what a game starts on.
+  The owner also decided that this file is a `should`.
+- **Legal risk:** no decision says that a player's copy of a console's firmware is lawful,
+  and the licences read tie system software to the console ([`R2-12`][r212-law]).
+  Rustalgia supplies, fetches, and points to no firmware ([`REQ-0060`][req60]; [`REQ-0067`][req67]).
+- Which consoles offer the choice is each console's design.
+- Where an added file is kept is for [`REQ-0100`][req100], a wrong file for [`REQ-0148`][req148],
+  and a missing one for [`REQ-0149`][req149].
+- Which start-up software a [save state][g-state] or a recording was made on is for RQ2-03.
+- ADR 0015 also holds the player's copy as an option, and ADR 0019 single modules and fonts for two consoles.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-fw]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#firmware-as-the-user-meets-it
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r212-law]: ../../../research/topics/techniques/R2-12-firmware.mdx#law-and-policy-for-each-route
+[r212-rec]: ../../../research/topics/techniques/R2-12-firmware.mdx#recommendation
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req143]: REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req148]: REQ-0148-say-what-a-firmware-file-is.mdx
+[req149]: REQ-0149-never-start-on-other-start-up-software.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
