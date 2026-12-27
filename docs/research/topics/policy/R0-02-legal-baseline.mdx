@@ -854,7 +854,7 @@ No firmware, key, or game was obtained for this section, and no replacement BIOS
   "publish, copy, modify, reverse engineer" any portion of the Software, and to "obtain or install any version of the
   Software other than through distribution methods provided by Nintendo".
 - PPSSPP can optionally use real firmware: it installs the update that "almost every game disc carries",
-  or one "from an official PSP update file" ([PPSSPP FAQ](https://www.ppsspp.org/docs/faq/)).
+  or one "from an official PSP update file" (PPSSPP FAQ).
 - Sony's game licence forbids emulation in terms,
   and Microsoft's services agreement does so for software it provides as part of its services.
   PlayStation's [Software Usage Terms](https://www.playstation.com/en-us/legal/software-eula/) say the software "is
@@ -956,24 +956,25 @@ No firmware, key, or game was obtained for this section, and no replacement BIOS
 
 | Approach | Project's words | Project |
 |---|---|---|
-| User dumps firmware | "must therefore be dumped from your own console" | [PCSX2](https://pcsx2.net/docs/setup/bios/) |
+| User dumps firmware | "must therefore be dumped from your own console" | PCSX2 |
 | User dumps firmware | "not provided with the emulator for legal reasons" | DuckStation |
 | Replacement built in | "A built-in BIOS implementation, and ability to load external BIOS files" | [mGBA](https://github.com/mgba-emu/mgba) |
 | Replacement built in | "bundles open source replacement BIOS/stubs" | [SkyEmu](https://github.com/skylersaleh/SkyEmu) |
 | Replacement built in | "Includes open source DMG and CGB boot ROMs" | [SameBoy](https://github.com/LIJI32/SameBoy) |
-| High-level emulation | "simulates the BIOS and the entire internal operating system" | [PPSSPP](https://www.ppsspp.org/docs/faq/) |
+| High-level emulation | "simulates the BIOS and the entire internal operating system" | PPSSPP |
 | Maker's download | "can be downloaded from the official PlayStation website" | Vita3K, quickstart (see Sources) |
 
 - Vita3K's page adds that a second package, of system fonts, must be found by the user: "we couldn't get the URL for it,
   so you will have to find it yourself".
 - The projects that speak about games tell users to dump their own.
-  [Dolphin's FAQ](https://dolphin-emu.org/docs/faq/) says "Downloading commercial games is illegal
-  and thus strongly frowned upon by the Dolphin developers", and "To prevent legal issues,
-  this includes gray areas like downloading games which you purchased earlier".
+  Dolphin's FAQ says "Downloading commercial games is illegal and thus strongly frowned upon by the Dolphin developers",
+  and "To prevent legal issues, this includes gray areas like downloading games which you purchased earlier".
 - Some projects publish dumping guides that name or link tools.
-  [PCSX2's BIOS guide](https://pcsx2.net/docs/setup/bios/) recommends softmods such as "FreeMcBoot or FreeDVDBoot"
-  and links a dumping program, and Dolphin's FAQ says to "install the homebrew channel
-  and run an application like CleanRip".
+  PCSX2's BIOS guide names two modifications of the console and links a dumping program,
+  and Dolphin's FAQ names an application.
+  The tools and steps are left out here
+  ([REQ-0068](../../../requirements/legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx);
+  correction of 2026-12-27).
 - Replacements cost accuracy, by one project's account.
   [SkyEmu](https://github.com/skylersaleh/SkyEmu) says its replacements "lack many of the features of the native
   firmware/BIOS (such as colorizing GB games and the startup splashes) and are not as accurate".
@@ -1669,8 +1670,8 @@ Options 11 to 13 concern patents, and options 14 to 16 concern names and imagery
 - **Costs:** no decision says the user's copy is lawful; maker licences forbid copying and use off the console;
   dumping can need a modified console.
 - **Gains:** the project distributes no maker code.
-- **Used by:** [PCSX2](https://pcsx2.net/docs/setup/bios/), DuckStation
-  (closed tier, so not linked), and [melonDS](https://github.com/melonDS-emu/melonDS) for firmware boot.
+- **Used by:** PCSX2, DuckStation (closed tier, so not linked),
+  and [melonDS](https://github.com/melonDS-emu/melonDS) for firmware boot.
 
 ### 5. Replace the firmware
 
@@ -1686,7 +1687,7 @@ Options 11 to 13 concern patents, and options 14 to 16 concern names and imagery
 - **Gains:** nothing of the maker's is needed to run; the facts of Connectix;
   a Game Boy replacement needs no copy of the logo, because the cartridge supplies it.
 - **Used by:** [mGBA](https://github.com/mgba-emu/mgba), SkyEmu, [SameBoy](https://github.com/LIJI32/SameBoy),
-  and [PPSSPP](https://www.ppsspp.org/docs/faq/).
+  and PPSSPP.
 
 ### 6. Point users to firmware the maker publishes
 
@@ -1706,8 +1707,7 @@ Options 11 to 13 concern patents, and options 14 to 16 concern names and imagery
 - **Gains:** of publishing: usability; of declining: removes conduct that the filings rely on.
 - **Used by:** yuzu published a guide and links to key-dumping tools,
   by the [complaint's](https://storage.courtlistener.com/recap/gov.uscourts.rid.56980/gov.uscourts.rid.56980.1.0.pdf)
-  account; [PCSX2](https://pcsx2.net/docs/setup/bios/) and [Dolphin](https://dolphin-emu.org/docs/faq/) publish guides
-  that name or link dumping tools for one's own console.
+  account; PCSX2 and Dolphin publish guides that name or link dumping tools for one's own console.
 
 ### 8. Take money, or not
 
@@ -1779,9 +1779,8 @@ Options 11 to 13 concern patents, and options 14 to 16 concern names and imagery
 - **What:** a coined name; statements such as "emulates X" in text; a statement of non-affiliation.
 - **Costs:** the name does not say what is emulated; a disclaimer is relevant but not decisive.
 - **Gains:** the name is not a use of a maker's mark as a mark; plain reference is what the nominative tests address.
-- **Used by:** [Dolphin](https://dolphin-emu.org/docs/faq/), [Azahar](https://azahar-emu.org/),
-  [Delta](https://faq.deltaemulator.com/release-notes), and [RetroArch](https://www.retroarch.com/) for names;
-  six of ten projects for disclaimers.
+- **Used by:** Dolphin, [Azahar](https://azahar-emu.org/), [Delta](https://faq.deltaemulator.com/release-notes),
+  and [RetroArch](https://www.retroarch.com/) for names; six of ten projects for disclaimers.
 
 ### 15. Use no maker logos or game imagery, or use them under a stated position
 
@@ -2204,12 +2203,12 @@ Makers' terms, statements, and guidelines:
 
 Emulator projects, prose only:
 
-- [Dolphin, FAQ](https://dolphin-emu.org/docs/faq/), and
+- Dolphin, FAQ (`dolphin-emu.org/docs/faq/`, not linked), and
   [blog post of 20 July 2023](https://web.archive.org/web/20241221001744/https://dolphin-emu.org/blog/2023/07/20/what-happened-to-dolphin-on-steam/)
   in an archived copy captured 21 December 2024 at 00:17:44, because the live blog refuses automated requests.
-- PCSX2, [BIOS documentation](https://pcsx2.net/docs/setup/bios/)
+- PCSX2, BIOS documentation (`pcsx2.net/docs/setup/bios/`, not linked)
   and ["Trademark and Copyright"](https://pcsx2.net/intellectualproperty).
-- [PPSSPP, FAQ](https://www.ppsspp.org/docs/faq/).
+- PPSSPP, FAQ (`www.ppsspp.org/docs/faq/`, not linked).
 - Vita3K, quickstart, `vita3k.org/quickstart.html`, not linked:
   [R1-20](../systems/sony/R1-20-psp-and-vita-family.mdx) closed the page in the register on 2026-11-25,
   because it holds a game-dumping guide and a guide to making licence files.

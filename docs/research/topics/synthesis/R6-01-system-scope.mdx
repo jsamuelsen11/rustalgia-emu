@@ -307,7 +307,9 @@ The grades are the note's own, from the findings below (inference).
 - **Sega CD and Saturn:** the main Sega CD emulators require the user's BIOS ([`R1-22`][sg-legal]);
   the respected Saturn emulators need it too, though the Yabause line and erings carry high-level BIOSes,
   which are closed ([`R1-23`][sd-legal]).
-- **Dreamcast:** executables are scrambled, a high-level BIOS that boots a disc image descrambles it itself
+- **Dreamcast:** some executables are scrambled, though sources disagree on which
+  (correction of 2026-12-27);
+  a high-level BIOS that boots a scrambled one descrambles it itself
   (inference, in R1-23),
   and Redream patches the region check at run time, which [`R1-23`][sd-rec] recommends against;
   [`R1-23`][sd-rec] makes the user's BIOS the default until the descrambling question is weighed,

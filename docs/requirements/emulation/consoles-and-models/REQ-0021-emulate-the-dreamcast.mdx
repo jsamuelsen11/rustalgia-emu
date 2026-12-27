@@ -6,7 +6,7 @@ subcategory: consoles-and-models
 level: high
 priority: must
 status: approved
-date: 2026-12-22
+date: 2026-12-27
 ---
 
 # Emulate the Dreamcast
@@ -41,9 +41,9 @@ Rustalgia must emulate the Dreamcast, as one model, and play a game made for it 
 
 ## Notes
 
-- The main program on a Dreamcast disc is scrambled, and software that starts a disc must undo
-  that ([`R1-23`][r123-legal]).
-  Whether undoing it is lawful is a recorded risk; it is a legal limit, for RQ1-03, which ADR 0015 also holds.
+- The main program on some Dreamcast discs is scrambled, and software that starts such a disc must undo that.
+  Sources disagree on which discs ([`R1-23`][r123-legal]).
+  The owner decided on 2026-12-25 that undoing it is allowed; [`REQ-0058`][req58] holds that and the legal risk.
 - [`R1-23`][r123-rec] recommends the player's BIOS by default; the owner chose otherwise.
   Which of the BIOS's services are answered is for RQ2-16.
 - [`R1-23`][r123-rec] also recommends no automatic patch of a region check;
@@ -58,6 +58,8 @@ Rustalgia must emulate the Dreamcast, as one model, and play a game made for it 
 
 ## Change log
 
+- 2026-12-27: the note on scrambling no longer says that every disc is scrambled, as sources disagree,
+  and it links to REQ-0058.
 - 2026-12-22: first version.
 
 [r123-legal]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#legal-exposure
@@ -68,3 +70,4 @@ Rustalgia must emulate the Dreamcast, as one model, and play a game made for it 
 [r601-value]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#value-the-owners-tiers-and-what-users-run
 [req1]: REQ-0001-play-a-game-with-no-set-up.mdx
 [req3]: REQ-0003-play-a-game-from-a-disc.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx

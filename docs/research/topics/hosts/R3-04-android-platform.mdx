@@ -290,7 +290,7 @@ which doubles space for a large disc in a folder the system may purge (inference
 PPSSPP's issue on scoped storage states the stake: its developers count the file system as part of the experience,
 matching a real PSP reached over USB ([issue 11997][pp-issue]; paraphrased).
 AetherSX2's FAQ says saves sit in its app-data folder "Due to scoped storage on Android 11+"
-([AetherSX2 FAQ capture][aether-faq]),
+(AetherSX2 FAQ capture),
 where uninstall deletes them (inference from [app-specific files][app-specific]);
 the FAQ says only a file manager given extra permissions reaches them on Android 11 and later,
 and a tree grant cannot cover `Android/data` there ([access documents][saf]).
@@ -665,7 +665,8 @@ The approved notes were read on the branch of this change.
   melonDS Android [UriFileHandler.cpp][mds-cpp], [UriFileHandler.kt][mds-kt], and [manifest][mds-man];
   Lemuroid [provider][lem-saf] and [sync manager][lem-sync].
 - Press, secondary: [Android Authority, 2018][aa-2018], [2025][aa-2025], and [distribution][aa-dist].
-  Open prose: [AetherSX2 FAQ capture][aether-faq] of 2023-01-04 19:14:10.
+  Open prose: AetherSX2 FAQ capture (`web.archive.org/web/20230104191410/https://www.aethersx2.com/faq.html`,
+  not linked) of 2023-01-04 19:14:10.
 
 [adr6]: ../../../adr/0006-read-sources-by-tier-under-a-compatibility-test.mdx
 [reg]: ../../../../.claude/hooks/source-register.txt
@@ -797,7 +798,6 @@ The approved notes were read on the branch of this change.
 [aa-2018]: https://www.androidauthority.com/dolphin-emulator-android-challenges-895206/
 [aa-2025]: https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/
 [aa-dist]: https://www.androidauthority.com/android-distribution-numbers-october-2026-3729798/
-[aether-faq]: https://web.archive.org/web/20230104191410/https://www.aethersx2.com/faq.html
 [r408-cl]: ../rust-stack/R4-08-recompilation-in-rust.mdx#cranelift-what-it-gives-an-emulator
 [r412-android]: ../rust-stack/R4-12-workspace-and-releases.mdx#android-builds-gradle-the-ndk-and-symbols
 [n403]: ../rust-stack/R4-03-rust-with-kotlin.mdx

@@ -215,10 +215,10 @@ the firmware path of one system, and per-game data ([`R1-90`][r190-imp]).
 - [ADR 0006][adr6] puts every replacement BIOS and boot ROM in the closed tier.
 - The owner chose on 2026-12-13 that the Dreamcast's target is Rustalgia's own replacement BIOS,
   so that users need no file, and that the descrambling question is a recorded risk ([`R6-01`][r601-rec]).
-- Dreamcast executables are scrambled on the disc
-  (tertiary, in [`R1-23`][r123-legal]);
+- Some Dreamcast executables are scrambled on the disc, and sources disagree on whether those of games on GD-ROM are
+  ([`R1-23`][r123-legal]; correction of 2026-12-27);
   the statute counts descrambling a scrambled work as circumvention,
-  and a high-level BIOS that boots a disc image descrambles it itself (inference, in R1-23).
+  and a high-level BIOS that boots a scrambled one descrambles it itself (inference, in R1-23).
   [`R1-23`][r123-rec] also recommends no automatic region patch; [`R2-12`][r212-rec] weighs neither question (observed).
 - [`R2-12`][r212-rec]'s Dreamcast class is its own high-level emulation, its option 4; its option 3,
   a replacement image that runs on the guest processor, is a different route.
@@ -450,9 +450,9 @@ flowchart BT
   not a replacement image run on the guest processor; following R1-23, Rustalgia applies no automatic region patch.
 - **Consequences:** users of the first three classes supply nothing; systems with no clean description,
   such as the Sega CD and Saturn, need the user's dump.
-- **Risks, recorded as findings:** a high-level Dreamcast BIOS that boots a disc image descrambles its executables,
-  which the statute counts as circumvention
-  (inference, in [`R1-23`][r123-legal]); and the fact of scrambling rests on a tertiary source.
+- **Risks, recorded as findings:** a high-level Dreamcast BIOS
+  that boots a disc image with a scrambled executable descrambles it, which the statute counts as circumvention
+  (inference, in [`R1-23`][r123-legal]); and sources disagree on which executables are scrambled.
 - **Readiness:** ready.
 
 ### Candidate 9: engineering rules

@@ -940,7 +940,7 @@ this section records what the hardware does.
   or the subchannel protection that some PAL discs use (from memory)
   (searches of Walker, Doomed, [AmiDog's PSX wiki](https://psx.amidog.se/doku.php?id=psx:cpu:division) index,
   [Mednafen's prose](https://mednafen.github.io/documentation/psx.html), and Wikipedia;
-  the [Redump](http://redump.org/) wiki returned HTTP 404 to every request on 2026-11-20, research log).
+  the Redump wiki returned HTTP 404 to every request on 2026-11-20, research log).
   Wikipedia's
   ["List of CD and DVD copy protection schemes"](https://en.wikipedia.org/wiki/List_of_CD_and_DVD_copy_protection_schemes)
   says only that "Some titles also use the Libcrypt mechanism to validate the disc", without describing it (tertiary).
@@ -999,7 +999,7 @@ this section records what the hardware does.
 - The DS has a 4 KiB BIOS for the ARM9, a 16 KiB BIOS for the ARM7,
   and firmware in a serial flash of 256 KiB on the Nintendo DS that holds settings, Wi-Fi calibration,
   and boot code and data ([GBATEK](https://github.com/mgba-emu/gbatek/tree/64b5087aa45cd0187b8b239d77e54ee5eb2917d1),
-  "DS Firmware Serial Flash Memory" and "DS Firmware Header"; [melonDS FAQ](https://melonds.kuribo64.net/faq.php)).
+  "DS Firmware Serial Flash Memory" and "DS Firmware Header"; melonDS FAQ).
   Only the ARM7 BIOS can read its own protected region (GBATEK, "DS Memory Control - BIOS").
 - DS cartridges are read with 8-byte commands in three phases, the second and third encrypted,
   and an 8-byte identifier at the start of the secure area is checked after decryption
@@ -1358,7 +1358,7 @@ References and research:
 - R. Copetti, Saturn article, lead,
   [commit `55b15767`](https://raw.githubusercontent.com/flipacholas/Architecture-of-consoles/55b15767fe439663dff04eceb4a3fbdc68abdd8f/articles/sega-saturn.Rmd.md),
   and [its live page](https://www.copetti.org/writings/consoles/sega-saturn/) for the source list.
-- [Redump](http://redump.org/), whose wiki returned HTTP 404 to every request (research log).
+- Redump (`redump.org/`, not linked), whose wiki returned HTTP 404 to every request (research log).
 
 Emulator and tool documentation, prose only:
 
@@ -1372,7 +1372,7 @@ Emulator and tool documentation, prose only:
 - [N64Recomp README](https://github.com/N64Recomp/N64Recomp), commit `598ce208`.
 - [Ymir README and `docs/dev-notes`](https://github.com/ymir-emu/ymir/tree/0fdabbdd41f17fd7fda58195130c3b43f7fd00e5),
   including `system-info`, commit `0fdabbdd`.
-- [melonDS FAQ](https://melonds.kuribo64.net/faq.php).
+- melonDS FAQ (`melonds.kuribo64.net/faq.php`, not linked).
 
 Tests:
 

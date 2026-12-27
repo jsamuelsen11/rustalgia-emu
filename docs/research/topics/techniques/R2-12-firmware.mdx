@@ -281,7 +281,7 @@ The table applies these classes to each system; it is built for this note from t
   mGBA's README lists "A built-in BIOS implementation, and ability to load external BIOS files"
   ([mGBA README][mgba-readme], line 24),
   and its FAQ says there are no GBA games that fail to boot, without saying which BIOS that assumes
-  ([mGBA FAQ][mgba-faq]; observed).
+  (mGBA FAQ; observed).
   Redream uses its own BIOS by default, without the boot animation and the audio CD player,
   and its list counts 921 games, 96.14 %, playable to the end, without stating which BIOS the list used;
   Redream claims its replacement runs whatever runs with the retail BIOS ([`R1-23`][f23-rd]).
@@ -293,7 +293,7 @@ The table applies these classes to each system; it is built for this note from t
   DeSmuME says its built-ins serve only to load and run games and lack features of the console ([`R1-35`][s35]).
 - **Whole operating system.**
   PPSSPP "simulates the BIOS and the entire internal operating system, so PSP games run without any firmware files"
-  ([PPSSPP FAQ][pp-faq]),
+  (PPSSPP FAQ),
   and its known-differences page says "We don't run the actual OS code."
   ([PPSSPP, "Known differences"][pp-kd], "The OS is simulated, not emulated").
   Its project calls full compatibility "difficult bordering on the impossible", lists 107 failing tests,
@@ -334,8 +334,7 @@ The table applies these classes to each system; it is built for this note from t
 ### Hybrids, and firmware the emulator fetches
 
 - PPSSPP from 1.21 makes real firmware optional: "It's not needed for PSP games,
-  but it gets you the original system fonts, and it's needed to run the XMB ... and to run PS1 games."
-  ([PPSSPP FAQ][pp-faq]).
+  but it gets you the original system fonts, and it's needed to run the XMB ... and to run PS1 games." (PPSSPP FAQ).
   With firmware installed, some font and video libraries, the PS1 emulator, and the system menu run as real code,
   and "The kernel underneath is still simulated." ([PPSSPP, "Known differences"][pp-kd]).
 - Vita3K's high-level libc failed, by its 2021 report, so libc and other modules run from firmware code:
@@ -346,7 +345,7 @@ The table applies these classes to each system; it is built for this note from t
   and says system files now need "a real 3DS and the new Artic Setup Tool"
   ([Azahar 2120][az-2120]); the tool is closed in the register.
 - Emulators that acquire firmware for the user: PPSSPP installs the update carried on a game disc
-  ([PPSSPP FAQ][pp-faq]),
+  (PPSSPP FAQ),
   which [`R1-44`][s44] calls unpacking the maker's firmware on the emulator's own initiative
   (inference in R1-44); ReVita, a Vita3K port, downloads firmware from Sony's update server ([`R1-20`][f20-vita]).
   Azahar's own post, as [`R1-36`][s36-keys] records,
@@ -567,8 +566,7 @@ The options combine: a system can direct-boot into Rustalgia's own HLE services 
   from the maker's published update or from the user's own console.
 - **Costs:** licences tie the files to the console; encrypted files reintroduce keys;
   acquiring or decrypting them is the emulator's own act ([`R0-02`][r02-o6]; [`R1-21`][f21]).
-- **Gains:** fonts, system menus, and libraries the high-level layer cannot match
-  ([PPSSPP FAQ][pp-faq]; [`R1-20`][f20-vita]).
+- **Gains:** fonts, system menus, and libraries the high-level layer cannot match (PPSSPP FAQ; [`R1-20`][f20-vita]).
 - **Used by:** PPSSPP from 1.21, Vita3K, RPCS3, Azahar for online modules, and Dolphin's optional IPL
   ([Azahar 2120][az-2120]; [`R1-17`][f17]).
 
@@ -687,9 +685,9 @@ The approved notes were read at commit `77258ce` of `main`.
   (revision 22091, 2024-09-30)
   and [PPU power up state][nes-ppu] (revision 20192, 2023-01-07); WSdev [Boot ROM][wsdev]
   (revision 721, 2026-03-29);
-  [mGBA FAQ][mgba-faq]; [PPSSPP FAQ][pp-faq] and [Known differences][pp-kd]
-  (undated live pages);
-  [Mednafen GBA documentation][mdf-gba]
+  mGBA FAQ (`mgba.io/faq.html`, not linked); PPSSPP FAQ
+  (`www.ppsspp.org/docs/faq/`, not linked)
+  and [Known differences][pp-kd] (undated live pages); [Mednafen GBA documentation][mdf-gba]
   (last updated 2024-03-19, valid as of 1.32.1); [Azahar release 2120][az-2120] (2025-03-21).
 - Court opinions: [Sony v Connectix][connectix], 203 F.3d 596
   (9th Cir. 2000);
@@ -808,10 +806,8 @@ The approved notes were read at commit `77258ce` of `main`.
 [ps1t]: https://github.com/JaCzekanski/ps1-tests/blob/f727802fead11f1daa7549285548392ef87749cb/README.md
 [mgba-changes]: https://github.com/mgba-emu/mgba/blob/134f58970928c8459f628e931f8ce00e70c4912f/CHANGES
 [mgba-readme]: https://github.com/mgba-emu/mgba/blob/134f58970928c8459f628e931f8ce00e70c4912f/README.md
-[mgba-faq]: https://mgba.io/faq.html
 [mdf-gba]: https://mednafen.github.io/documentation/gba.html
 [noods]: https://github.com/hydr8gon/NooDS/blob/4cb1439c330248b26cdf5f8dbcfa4e5ac53dcda0/README.md
-[pp-faq]: https://www.ppsspp.org/docs/faq/
 [pp-kd]: https://www.ppsspp.org/docs/development/known-differences/
 [az-2120]: https://github.com/azahar-emu/azahar/releases/tag/2120
 [connectix]: https://law.resource.org/pub/us/case/reporter/F3/203/203.F3d.596.99-15852.html

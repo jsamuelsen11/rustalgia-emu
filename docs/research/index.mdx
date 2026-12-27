@@ -105,6 +105,12 @@ These rules settle the cases that the two steps leave open:
 - An address that a reader must not open stays in a code span and is never a link: a closed or tainted source,
   a page that holds keys or firmware, and a download of a game or a kit.
   Where the text must name one, it says why there is no link.
+- A page that gives steps for copying or decrypting a game or firmware, or links a tool or a guide for it,
+  is never linked either
+  ([REQ-0068](../requirements/legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx)).
+  It may be read as prose and cited: the text names it plainly, and Sources gives its address in a code span,
+  marked "not linked".
+  A project's repository or home page may be linked, whatever its README names.
 - A host that refuses automated requests is listed, with the reason, in the link checker's configuration,
   so that its links are kept but not fetched by CI.
 
