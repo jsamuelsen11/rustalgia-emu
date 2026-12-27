@@ -1,0 +1,80 @@
+---
+id: REQ-0166
+title: Let only the owner lift the wall, for one source at a time
+category: project-and-engineering
+subcategory: guarding-checks
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let only the owner lift the wall, for one source at a time
+
+## Statement
+
+The project must let only the owner allow a session to read code
+that [`REQ-0154`][req154] keeps from whoever writes a system, for one named source at a time,
+with a one-line note of the day and the source for each such session.
+
+## Rationale
+
+- A local test showed that a file in the repository, committed or local,
+  can put a session in the reading role without the owner having started it so ([`R0-06`][r006-controls]).
+- The same role opens every such source at once, where the rule speaks of a session
+  that studies one emulator ([`R0-06`][r006-controls]).
+- Nothing records which role a session ran in ([`R0-06`][r006-controls]).
+- A separation that wears away counts against its owner ([`R0-01`][r001-o4]).
+  In one English case the rules of a clean room were changed by the people who administered them,
+  so that developers could work on the reading side ([`R0-06`][r006-walls]).
+- Source: [`R0-06`][r006-controls]; [`R0-01`][r001-o4]; [`R0-06`][r006-walls]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a setting inside the repository, committed or local, that claims the right to read such code,
+  when a session starts and asks for such code, then the call is refused.
+- Given a session that the owner started to study one named source, when it asks for such code of another source,
+  then the call is refused.
+- Given a session that the owner allowed,
+  when it asks for material that [`REQ-0153`][req153] or code that [`REQ-0156`][req156] keeps from everyone,
+  then the call is refused.
+- Given each session that the owner allowed to read such code, when the repository is read,
+  then one line gives the day and the source studied.
+- Given a session that an agent started, when it asks for such code without the owner having allowed it,
+  then the call is refused.
+- Given a description written from such code with no line for its session, when the change that adds it is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0154`][req154]: the separation it asks for holds only if it cannot be opened quietly.
+- Needs [`REQ-0165`][req165]: the same controls refuse the calls.
+
+## Notes
+
+- Proposed as `provisional`: it is confirmed when the control meets the first, second, and fourth criteria.
+  By the research, a setting in the repository can lift the wall today, it lifts for every such source at once,
+  and no line is written ([`R0-06`][r006-controls]).
+- "Such code" is only the code that [`REQ-0154`][req154] keeps from whoever writes a system.
+  What [`REQ-0153`][req153] and [`REQ-0156`][req156] keep from everyone is never opened to any session.
+- The owner decided on 2026-12-27 what the note holds: the day and the source, one line for each session.
+  There is no log of what a session read, and no log of what was refused.
+  That departs from R0-06, which recommends that the control logs the role and every block ([`R0-06`][r006-rec]).
+- That the owner wrote the line, and started the session, rests on the owner's word.
+- Such a session is a [reader][g-reader] in ADR 0006, which says that it studies one emulator;
+  the code is in its [walled tier][g-walled].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-reader]: ../../../glossary/terms.mdx#reader
+[g-walled]: ../../../glossary/terms.mdx#walled-tier
+[r001-o4]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#4-separate-readers-from-writers
+[r006-controls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#what-this-repositorys-controls-cover
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation
+[r006-walls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#walls-for-agents-in-practice-and-their-failures
+[req153]: ../what-may-be-read/REQ-0153-read-no-leaked-or-confidential-maker-material.mdx
+[req154]: ../what-may-be-read/REQ-0154-keep-incompatible-code-from-a-systems-writer.mdx
+[req156]: ../what-may-be-read/REQ-0156-read-no-closed-code.mdx
+[req165]: REQ-0165-refuse-what-an-agent-may-not-read.mdx

@@ -1,0 +1,86 @@
+---
+id: REQ-0165
+title: Refuse every attempt by an agent to fetch what it may not read
+category: project-and-engineering
+subcategory: guarding-checks
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Refuse every attempt by an agent to fetch what it may not read
+
+## Statement
+
+The project must refuse, by a control that does not depend on the agent's compliance,
+every attempt by an agent to fetch a source that it may not read.
+
+## Rationale
+
+- An instruction does not make a wall.
+  One maintainer told an agent not to use a library's old code,
+  and his audit found that its subagents had read that code in three sessions ([`R0-01`][r001-agents]).
+- The provider of the agent tool says that what works on the model shapes only what an agent tends to do,
+  and that a fixed boundary is what is hit when the rest misses ([`R0-06`][r006-walls]).
+- A control that lets a call through when it cannot check it guards nothing at that moment (inference).
+  The project's own control once did so in at least three ways, and its test ran in no check ([`R0-06`][r006-controls]);
+  the first was mended ([`R4-13`][r413-prov]), and the test now runs with the project's checks
+  (observed in the repository on 2026-12-27).
+- The files that define a control sit where a session can reach them, so a change to one must be seen by the owner
+  (inference, in [`R0-06`][r006-controls]).
+- Source: [`R0-01`][r001-agents]; [`R0-06`][r006-walls]; [`R0-06`][r006-controls]; [`R4-13`][r413-prov];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each route an agent has to fetch something, such as a shell command, a page fetch, a connected tool,
+  a file tool, a search, and an agent that an agent starts,
+  when a test call asks by that route for a source recorded as one the agent may not read, then the call is refused.
+- Given a repository that has no judgement, when a test call asks for its code by each route, then the call is refused,
+  and a call for its prose is not.
+- Given a control that cannot check a call, because its list is missing or unreadable, the call is malformed,
+  the control crashes, or it runs out of time, when the call is made, then the call is refused.
+- Given any change to the repository, when the checks run, then the controls' own tests run with them,
+  and a change that breaks a control fails.
+- Given a change to a control or to its settings, when its pull request is read,
+  then it names the change and gives the reason for the owner.
+- Given any change on the main branch, when the repository's history is read at that change,
+  then it shows the controls and their settings as committed.
+- Given a route an agent has that no test call covers, when the test set is reviewed, then the review fails.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: the judgements say what a control must refuse.
+
+## Notes
+
+- Proposed as `provisional`: it is confirmed when the test set covers every route an agent has, and passes.
+  The research records routes that the control did not cover: the file tools and search, an address split into pieces,
+  hosts beyond four, and packages fetched by a build ([`R0-06`][r006-controls]; [`R4-13`][r413-prov]).
+- **Limit:** each control the research found covers part of the problem,
+  and none shows what a model already holds from its training ([`R0-06`][r006-memory]).
+- **Risk:** the provider reports models that split a string
+  or a command to get past a check of this kind ([`R0-06`][r006-walls]).
+- The owner decided on 2026-12-27 that the project keeps no record of what an agent read,
+  and relies on the configuration and the controls that were used.
+  The sixth criterion is what the owner relies on in place of session records.
+- **Limit:** the history shows what was committed.
+  Whether the controls were in force in a given session cannot be shown from it; that rests on the owner's machine,
+  where a setting outside the repository can switch them off ([`R0-06`][r006-controls]).
+- The control today is the [source guard][g-guard], which reads the [source register][g-register];
+  ADR 0006 holds the rule they apply.
+- Which checks run on every change in general is for RQ2-15.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-guard]: ../../../glossary/terms.mdx#source-guard
+[g-register]: ../../../glossary/terms.mdx#source-register
+[r001-agents]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#when-ai-agents-read-and-write
+[r006-controls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#what-this-repositorys-controls-cover
+[r006-memory]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#the-memory-problem
+[r006-walls]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#walls-for-agents-in-practice-and-their-failures
+[r413-prov]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#provenance-crates-the-register-and-the-guard
+[req157]: ../what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx

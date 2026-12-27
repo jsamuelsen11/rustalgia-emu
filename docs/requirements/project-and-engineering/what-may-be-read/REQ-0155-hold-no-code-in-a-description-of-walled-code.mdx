@@ -1,0 +1,75 @@
+---
+id: REQ-0155
+title: Hold no code in a description of code kept from a system's writer
+category: project-and-engineering
+subcategory: what-may-be-read
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Hold no code in a description of code kept from a system's writer
+
+## Statement
+
+A description written from code that [`REQ-0154`][req154] keeps from whoever writes a system must hold behaviour,
+formats, and values in its author's own words, with no code, no listing, and no [pseudo-code][g-pseudo].
+
+## Rationale
+
+- A description is the one thing that passes from whoever read such code to whoever writes Rustalgia's,
+  and it can carry the code's expression across ([`R0-01`][r001-o4]).
+- Notes that hold behaviour, formats, and values in the note-taker's own words, with no code and no listings,
+  are the form the research recommends ([`R0-01`][r001-o5]; [`R0-01`][r001-rec]).
+- European Union law counts preparatory design material as the program,
+  so the research recommends that pseudo-code counts as code ([`R0-04`][r004-rec]).
+- Source: [`R0-01`][r001-o4]; [`R0-01`][r001-o5]; [`R0-01`][r001-rec]; [`R0-04`][r004-rec].
+
+## Acceptance criteria
+
+- Given such a description, when it is scanned, then it holds no block of code other than a command and its output,
+  a path, or configuration.
+- Given such a description, when it is reviewed, then behaviour is given in sentences, tables, formulas, and diagrams,
+  and no passage sets out steps with assignments or loops.
+- Given such a description, when it is read, then it says which work it was written from.
+- Given a description that holds a listing taken or adapted from the code, when the change that adds it is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0154`][req154]: the description is what crosses from a reader to whoever writes the system.
+
+## Notes
+
+- Proposed as `provisional`: the comparison of a reader's description with its source,
+  which R0-06 names as the work that would show
+  whether such a description carries expression, confirms it ([`R0-06`][r006-open]).
+  That work follows the first study that uses a [reader][g-reader].
+- That comparison is made only inside a session that the owner allowed under [`REQ-0166`][req166],
+  by no job of the repository, and only if the owner asks for it.
+  It compares a description with its source, never Rustalgia's code.
+- What the first criterion lets a block of code hold, a command and its output, a path, or configuration,
+  is the project's judgement; no research note draws that line.
+- **Legal risk:** no source read gives a line for what a specification may hold ([`R0-01`][r001-notes]),
+  and a description of an artistic work that is detailed enough can itself carry the work across ([`R0-04`][r004-rec]);
+  that the same holds for code is inference.
+  So whether a passage of prose is too detailed stays a reviewer's judgement, and only the first, third,
+  and fourth criteria are pass or fail without one.
+- ADR 0006 also holds this rule.
+- How any document cites and quotes is for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-pseudo]: ../../../glossary/terms.mdx#pseudo-code
+[g-reader]: ../../../glossary/terms.mdx#reader
+[r001-notes]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#note-taking-and-record-keeping
+[r001-o4]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#4-separate-readers-from-writers
+[r001-o5]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#5-functional-notes-with-a-source-for-every-claim
+[r001-rec]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#recommendation
+[r004-rec]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#recommendation
+[r006-open]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#open-questions
+[req154]: REQ-0154-keep-incompatible-code-from-a-systems-writer.mdx
+[req166]: ../guarding-checks/REQ-0166-let-only-the-owner-lift-the-wall.mdx

@@ -1,0 +1,67 @@
+---
+id: REQ-0160
+title: Record when a tool wrote a change, and which
+category: project-and-engineering
+subcategory: who-wrote-what
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Record when a tool wrote a change, and which
+
+## Statement
+
+Every change to Rustalgia must record whether a tool wrote any part of it, and name the tool and its model.
+A tool here is a program that writes code or text by a language model.
+
+## Rationale
+
+- Agents write most of Rustalgia, and the research recommends disclosure, with a person who answers for the change,
+  as the way to accept their work ([`R0-01`][r001-rec]; [`R0-06`][r006-rec]).
+- Whether a file is protected by copyright can turn on who wrote it,
+  and the same file may be protected in one country and not in another (inference, in [`R0-06`][r006-author]).
+  So the record of a tool's part is a fact that a later question will need.
+- Other projects ask for the same: several ask for or require the tool to be named,
+  and several refuse such code altogether ([`R0-06`][r006-others]; [`R0-01`][r001-emu]).
+  A reader of Rustalgia's code can apply their own rule only if the record exists.
+- Source: [`R0-01`][r001-rec]; [`R0-06`][r006-rec]; [`R0-06`][r006-author]; [`R0-06`][r006-others]; [`R0-01`][r001-emu].
+
+## Acceptance criteria
+
+- Given every change on the main branch, when its record is read,
+  then it names the tool and the model that wrote any part of it, or says that no tool did.
+- Given a change that more than one tool wrote, when its record is read, then it names each.
+- Given the main branch after a change is merged, when its history is read with no other service at hand,
+  then the record is there.
+- Given a change with no such record, when the change is checked, then the check fails.
+
+## Notes
+
+- **Legal risk:** the research found no court decision on copyright in source code that an AI wrote
+  or helped to write ([`R0-06`][r006-author]).
+  Copyleft may not reach a part that no copyright protects (inference, in [`R0-03`][r003-agents]).
+- **Limit:** the record is applied by instruction, and nothing in the tool forces it
+  (inference, in [`R0-06`][r006-tool]).
+  It says what wrote a change, and nothing about what was read; [`REQ-0162`][req162] holds that.
+- **Limit:** the Linux kernel dropped its tag for such tools.
+  The reason its patch author gave is that the tag's absence said nothing and its presence little;
+  the kernel still asks, in prose, for the origin of content to be disclosed ([`R0-06`][r006-beyond]).
+  Here nearly every change carries the record, so the same holds; the record is kept for the questions above.
+- The record today is a line at the end of each commit message, which ADR 0004 notes.
+- Who may certify a contribution, and the sign-off, are for RQ2-19.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r001-emu]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#policies-of-emulator-and-decompilation-projects
+[r001-rec]: ../../../research/topics/policy/R0-01-clean-room-policy.mdx#recommendation
+[r003-agents]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#contributions-written-by-agents
+[r006-author]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#authorship-and-ownership-of-agent-written-code-and-text
+[r006-beyond]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#provenance-records-beyond-the-tool
+[r006-others]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#how-other-projects-treat-and-record-ai-involvement
+[r006-rec]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#recommendation
+[r006-tool]: ../../../research/topics/policy/R0-06-provenance-controls.mdx#what-the-agent-tool-records-and-for-how-long
+[req162]: REQ-0162-state-the-sources-opened-for-each-change.mdx
