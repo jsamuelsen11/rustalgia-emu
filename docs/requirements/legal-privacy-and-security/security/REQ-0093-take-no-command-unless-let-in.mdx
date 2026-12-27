@@ -35,6 +35,8 @@ A command is one that arrives over a connection while Rustalgia runs; opening a 
 - Given control turned on, when a program the player has not let in sends a command, then it is refused,
   and nothing in the game changes.
 - Given control turned on, when a page in the device's browser sends a command, then it is refused.
+- Given settings that came from someone else, when they are brought in, then control stays off,
+  and no program is let in.
 - Given control turned off again, when the program that was let in sends a command, then it is refused.
 
 ## Notes
@@ -46,6 +48,7 @@ A command is one that arrives over a connection while Rustalgia runs; opening a 
 
 ## Change log
 
+- 2026-12-27: settings from someone else cannot turn control on.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host

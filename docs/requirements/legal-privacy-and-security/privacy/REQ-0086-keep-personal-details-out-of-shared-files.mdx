@@ -38,6 +38,9 @@ What a game itself took from the player, such as a name typed into it or sound f
 
 ## Notes
 
+- Proposed as `provisional`: the check on Android needs a test phone,
+  which comes with the first phone build ([`R6-05`][r605-rec]).
+  The first forced fault on an Android phone confirms it.
 - What a player gives a game, or an emulated console's own settings, is part of the game's data.
   A state or a recording holds it, and Rustalgia cannot tell it apart.
   [`REQ-0087`][req87] has the player told before a recording takes in sound or a picture.
@@ -47,9 +50,11 @@ What a game itself took from the player, such as a name typed into it or sound f
 
 ## Change log
 
+- 2026-12-27: proposed as `provisional`, since one check needs an Android phone.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
 [req85]: REQ-0085-keep-game-content-out-of-a-crash-record.mdx
 [req87]: REQ-0087-use-the-microphone-only-while-a-game-does.mdx
 [req92]: ../security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation

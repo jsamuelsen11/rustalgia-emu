@@ -17,6 +17,7 @@ date: 2026-12-27
 Rustalgia must put nothing into a crash record that is copied from a game, [save data][g-save], a [save state][g-state],
 or [firmware][g-fw].
 The game's title, and a number computed from the game to identify it, are allowed.
+The message of a fault that the device's own system records counts as part of the crash record.
 
 ## Rationale
 
@@ -36,7 +37,7 @@ The game's title, and a number computed from the game to identify it, are allowe
 - Given a malformed file that holds a known text, when the reading of it is made to fail,
   then the text is nowhere in the record.
 - Given the same malformed file on an Android phone, when the system's own report of the crash is read,
-  then the text is nowhere in it.
+  then the text is nowhere in the message of the fault.
 - Given save data and firmware that hold known patterns, when a fault is forced, then neither is in the record.
 - Given a fault with a game's picture on the screen, when the record is read, then it holds no picture.
 - Given a build whose crash record holds a copy of the console's memory, when it is checked, then the check fails.
@@ -48,13 +49,18 @@ The game's title, and a number computed from the game to identify it, are allowe
 
 ## Notes
 
-- The system's own report on Android carries the message of the fault, so the same limits bind that message.
+- Proposed as `provisional`: the check on Android needs a test phone,
+  which comes with the first phone build ([`R6-05`][r605-rec]).
+  The first forced fault on an Android phone confirms it.
+- What else the system's own report holds is the system's choice, and Rustalgia cannot limit it.
 - This is the other half of seed P-04, which did not say what the file holds.
 - The recovery state that ADR 0017 describes is a save state and not part of the record.
   It stays on the device, and RQ2-07 holds it.
 
 ## Change log
 
+- 2026-12-27: the limit on a system's own report covers the message of the fault, not the whole report,
+  which Rustalgia does not write.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware
@@ -65,3 +71,4 @@ The game's title, and a number computed from the game to identify it, are allowe
 [r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
 [req84]: REQ-0084-keep-a-crash-record-on-the-device.mdx
 [req86]: REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation

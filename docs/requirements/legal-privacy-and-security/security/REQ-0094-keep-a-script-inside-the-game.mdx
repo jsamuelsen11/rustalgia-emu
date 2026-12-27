@@ -31,6 +31,7 @@ unless the player has allowed that script each of them.
   when each runs with nothing allowed, then each is refused, and the player is told what it tried.
 - Given a script that was allowed to open files, when another script tries the same, then that one is refused.
 - Given a script that was allowed something and has changed since, when it runs, then the player is asked again.
+- Given settings that came from someone else, when they are brought in, then no script is allowed anything by them.
 - Given a script that never ends, when it runs, then the player can stop it and go on playing.
 - Given a script that reads past the end of the emulated memory, when it runs, then it gets an error,
   and no other memory is read.
@@ -46,6 +47,7 @@ unless the player has allowed that script each of them.
 
 ## Change log
 
+- 2026-12-27: settings from someone else cannot allow a script anything.
 - 2026-12-27: first version.
 
 [r141-dbg]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#debugger-scripting-and-remote-control

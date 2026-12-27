@@ -1,0 +1,85 @@
+---
+id: REQ-0095
+title: Send only what the feature needs
+category: legal-privacy-and-security
+subcategory: network-features
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Send only what the feature needs
+
+## Statement
+
+Rustalgia must send, for a network feature, only what that feature cannot work without,
+and nothing that lets the receiver recognise the player beyond the account the player signed in with
+and the name they chose to show.
+
+## Rationale
+
+- What is never sent cannot be kept, sold, or lost.
+- One studied emulator's opt-in reports carry the device's maker and model, 35 settings,
+  and a value made from a lasting number of the installation,
+  so that reports from one installation on one game can be joined
+  ([`R3-11`][r311-send]; the joining is an inference there).
+  The research recommends that any such service use no lasting number ([`R3-11`][r311-rec]).
+- The research records that European law asks
+  that only what each purpose needs be processed by default ([`R3-11`][r311-law]).
+- What each feature needs is short.
+  Online play needs the inputs, the settings that change emulation, what identifies the game, the firmware,
+  and the versions, what the two devices can do, and a state to put right a session
+  that has drifted apart ([`R2-09`][r209-imp]).
+- Source: [`R3-11`][r311-send]; [`R3-11`][r311-rec]; [`R3-11`][r311-law]; [`R2-09`][r209-imp].
+
+## Acceptance criteria
+
+- Given an online session, when what each device sends is recorded in a test build, then it is inputs,
+  settings that change emulation, what identifies the game, the firmware, and the versions, what the device can do,
+  checks of the state, a state where one is needed, the name the player chose to show,
+  the messages that let a player in and keep the session in time,
+  and sound or a picture only as [`REQ-0087`][req87] allows.
+- Given achievements turned on, when what is sent is recorded, then it is what the service's published rules ask for,
+  and it concerns the game being played and no other.
+- Given sync turned on, when what is sent is recorded, then it is no more than saves, [states][g-state], settings,
+  what tells which game each belongs to, and what tells which of the player's own devices changed one last.
+- Given a check for a new version of Rustalgia, when what is sent is recorded, then it names the version,
+  the kind of build, and the [host][g-host], and nothing else.
+- Given any of these, when the record is searched for the device's name, a folder's path,
+  a game the feature is not being used with,
+  or a number that stays the same between sessions and differs from one device to another,
+  then none is found but the account the player signed in with,
+  and the mark that sync leaves in the player's own storage.
+- Given a message that carries something not on [`REQ-0083`][req83]'s list, when it is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0083`][req83]: the list of what each feature sends.
+
+## Notes
+
+- Proposed as `provisional`: the design of each network feature confirms what that feature needs.
+- The statement binds a feature that is made; which are made is for RQ2-05.
+- Whoever receives a request sees the internet address it came from.
+  [`REQ-0082`][req82] has the player told so.
+- The name and version of Rustalgia may be sent, as an achievements service asks
+  (secondary, in [`R2-14`][r214-hc]); they are the same for every player.
+- Games and firmware are never sent, as [`REQ-0067`][req67] and [`REQ-0071`][req71] say.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-imp]: ../../../research/topics/techniques/R2-09-netplay.mdx#implications-for-rustalgia
+[r214-hc]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#hardcore-mode-and-its-enforcement
+[r311-law]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#privacy-law-recorded-as-risks
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r311-send]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-studied-emulators-send
+[req67]: ../legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
+[req71]: ../legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx
+[req82]: ../privacy/REQ-0082-say-what-a-network-feature-sends.mdx
+[req83]: ../privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
+[g-host]: ../../../glossary/terms.mdx#host
+[req87]: ../privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx

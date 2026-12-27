@@ -1,0 +1,60 @@
+---
+id: REQ-0097
+title: Let nobody join a session the host did not let in
+category: legal-privacy-and-security
+subcategory: network-features
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Let nobody join a session the host did not let in
+
+## Statement
+
+Rustalgia must let nobody join or watch an online session unless the player who started it has invited or accepted them,
+and must let each player know that they have reached the session they meant.
+
+## Rationale
+
+- Someone in a session can press buttons in another player's game and may receive a copy of its state,
+  so who is in it is for the player who started it to say.
+- Studied emulators check that a newcomer has the same version ([`R2-09`][r209-desync]),
+  which does not say who they are.
+  One protects a session with a password ([`R2-09`][r209-peer]).
+- Source: [`R2-09`][r209-desync] and [`R2-09`][r209-peer], for what others do; for the rule, no research note;
+  the project's judgement, agreed by the owner on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a session, when a device that was neither invited nor accepted tries to join, then it is refused,
+  and learns neither the game nor who is playing.
+- Given an invitation, when it is used after the session has ended, then it lets nobody in.
+- Given a device that poses as the player who sent an invitation, when the invited player joins,
+  then Rustalgia refuses the connection and says why.
+- Given a player whom the host removes, when they try to join again with the invitation they used,
+  then they are refused, and an invitation that several people shared lets nobody else in
+  until the host sends a new one.
+- Given a session, when any player looks, then everyone in it is shown, those who only watch included.
+
+## Dependencies
+
+- Needs [`REQ-0091`][req91]: what a device sends reaches only the one it is meant for.
+
+## Notes
+
+- Proposed as `provisional`: the design of online play confirms it.
+- A session may be open to anyone if the player who started it says so; that accepts them all,
+  and it is never the default.
+- Letting in only the right people protects nobody if a player can be led to the wrong session,
+  so the two halves of the statement are one need.
+- A name on the screen is what a player chose to show, and proves nothing.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[req91]: ../security/REQ-0091-encrypt-everything-sent.mdx

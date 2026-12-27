@@ -1,0 +1,22 @@
+# Network feature requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: network-features`: what online play, achievements,
+and sync may send, and how the other end is trusted.
+[RQ1-04](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0095](REQ-0095-send-only-what-the-feature-needs.mdx) | Send only what the feature needs |
+| [REQ-0096](REQ-0096-trust-nothing-that-arrives.mdx) | Treat everything that arrives over a network as a stranger's file |
+| [REQ-0097](REQ-0097-let-in-only-whom-the-host-accepted.mdx) | Let nobody join a session the host did not let in |
+| [REQ-0098](REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx) | Send a state only to a player who has the same game |
+| [REQ-0099](REQ-0099-sync-only-to-the-players-own-storage.mdx) | Sync only to storage the player chose |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

@@ -54,7 +54,7 @@ A message that only helps two devices find each other, and holds nothing but wha
 - What stays inside one device, such as a debugger on the same computer, is not covered; [`REQ-0093`][req93] holds that.
 - Encrypting for the wrong receiver protects nothing, so the two halves of the statement are one need.
 - A service that tells a device its own outside address, so that two players can connect directly,
-  is a usual part of online play ([`R2-09`][r209-nat]), and is not reached over HTTPS (from memory).
+  is one way the research names ([`R2-09`][r209-nat]), and is not reached over HTTPS (from memory).
 - [`REQ-0058`][req58] allows encryption that protects Rustalgia's own requests.
   ADR 0014 also allows it, and names only HTTPS as its example.
 - Legal risk: encrypted online play puts encryption into the app itself,
@@ -63,6 +63,7 @@ A message that only helps two devices find each other, and holds nothing but wha
 
 ## Change log
 
+- 2026-12-27: the note on finding another device says what the research says.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
