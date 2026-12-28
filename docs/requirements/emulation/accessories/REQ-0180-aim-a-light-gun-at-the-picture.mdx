@@ -1,0 +1,80 @@
+---
+id: REQ-0180
+title: Aim an emulated light gun at the picture
+category: emulation
+subcategory: accessories
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Aim an emulated light gun at the picture
+
+## Statement
+
+Rustalgia should let the player aim an emulated light gun by pointing at the shown picture,
+and give the game what the real gun would see at that spot,
+whatever the delay or the kind of the display of the [host][g-host].
+
+## Rationale
+
+- Several consoles had a light gun: the studied emulators model one for the NES and two
+  for the SNES ([`R2-13`][r213-range]), and the Master System's latches a counter of the picture ([`R1-01`][r101-time]).
+- A real gun senses the light of the television's beam, which a modern display does not have.
+  The NES gun reports light and a trigger;
+  test programs show it senses light for about 26 lines on white and 19 on dark grey ([`R2-13`][r213-point]).
+- Games blank the screen and draw each target for one frame, so the answer depends on where the beam is in emulated time
+  (inference, in [`R2-13`][r213-point]).
+- One studied emulator decides from the emulated picture near the aimed spot,
+  so the display's delay and kind do not matter (inference, in [`R2-13`][r213-point]).
+- Source: [`R2-13`][r213-point]; [`R2-13`][r213-range]; [`R1-01`][r101-time]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program that draws a white target and reports a hit, when the player points at the target and fires,
+  then the program reports a hit.
+- Given the same program, when the player points at a dark part of the picture and fires,
+  then the program reports a miss.
+- Given the same program, when the player points outside the picture and fires,
+  then the program sees a gun aimed away from the screen.
+- Given a replay of those shots, when it is played on a host whose display adds 100 ms of delay,
+  then the result is the same at every frame.
+- Given a public test program that measures for how many lines the gun senses light, when it runs,
+  then it reports the result it records for the real gun.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: a light gun is an accessory plugged into a port.
+- Needs [`REQ-0124`][req124]: where the gun points is recorded input.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer, a pointer, and test programs.
+- This file is a `should` under the owner's rule of 2026-12-27 that what games cannot run without is `must`:
+  a console's games other than its gun games run without the gun.
+- [`R1-01`][r101-time] infers the opposite of the statement's last clause: that a light gun needs a display without lag.
+  This file takes the reading of [`R2-13`][r213-point], because the emulated gun reads the emulated dots,
+  not the device's display.
+- The 100 ms of the fourth check is the project's own figure.
+- No seed holds this.
+  [`REQ-0008`][req8] and [`REQ-0010`][req10] left their consoles' accessories to this item.
+- How the gun's sensing of light is worked out is design.
+  The research leaves open whether a simple step matches the published measurements as well
+  as a slow fade ([`R2-13`][r213-open]); the last check decides it.
+- Which consoles' guns Rustalgia emulates is for RQ2-20.
+  Pointing with a finger, a mouse, or a controller is mapping, for RQ2-04.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
+[r213-open]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#open-questions
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req10]: ../consoles-and-models/REQ-0010-emulate-the-master-system.mdx
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req175]: REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

@@ -1,0 +1,100 @@
+---
+id: REQ-0172
+title: Play all of a machine's sound sources as one sound
+category: emulation
+subcategory: sound
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Play all of a machine's sound sources as one sound
+
+## Statement
+
+Rustalgia must play every sound source of an emulated machine together as one sound,
+each in step with emulated time and at the level stated for it: the console's own chips, a chip in a cartridge,
+a disc's music, an add-on, and a console held inside it.
+
+## Rationale
+
+- A machine often has several sources at different rates.
+  A Genesis with a Sega CD and a 32X has five: two sound chips, the CD unit's sample chip, the disc's music,
+  and a fifth whose rate the game sets ([`R2-06`][r206-mix]).
+- A source can live outside the console:
+  one studied emulator's model of one sound chip serves both the Master System's FM unit
+  and a related chip in NES cartridges ([`R2-06`][r206-chips]).
+- A console held inside another brings its own sound.
+  The Super Game Boy puts a Game Boy inside a SNES ([`R6-01`][r601-nest]).
+  [`R6-03`][r603-c2] has the holder take the held console's sound as its host;
+  no note says how it is then mixed with the holder's own, at what level, or how closely in step
+  (searched: every research note for "Super Game Boy" beside "sound" or "audio").
+- One studied emulator mixes whatever is ready from the sources that are present, each with a level of its own;
+  a source that is present but paused is not guarded against (inference, in [`R2-06`][r206-mix]).
+- Source: [`R2-06`][r206-mix]; [`R2-06`][r206-chips]; [`R6-01`][r601-nest]; [`R6-03`][r603-c2].
+  No research note gives the level of a source, or how closely two sources must keep step;
+  the one sample and the 1 dB of the checks are the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that starts a tone on each of two sources of its console at stated emulated moments,
+  when the sound is measured, then the two tones begin as far apart as those moments are,
+  to within one sample of the slower source.
+- Given a disc image with a music track that the project made,
+  and a test program that plays the track and a chip tone together, when it runs, then both are in the sound.
+- Given a Game Boy test program that plays a tone, when it runs as a Super Game Boy game, then the tone is in the sound.
+- Given each console, when the published description of what Rustalgia emulates is read,
+  then it states the level of each source against the others.
+- Given a test program that plays the same tone on two sources, when the sound is measured,
+  then their levels differ by the stated amount, to within 1 dB.
+- Given a build in which one source of a machine is silent while a test program plays it, when the checks run,
+  then the check for that source fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "play its sound" there means every source of the machine, heard together.
+- Needs [`REQ-0171`][req171]: each source produces exactly the sound its emulated time calls for.
+- Needs [`REQ-0132`][req132]: a held console gives the sound it gives alone.
+
+## Notes
+
+- Proposed as `provisional`: the design of the first console that holds another, the SNES with the Super Game Boy,
+  confirms it, since nothing has yet shown how a held console's sound is brought in.
+  The 1 dB and the one sample are first figures and the project's judgement; no research note gives either.
+  The checks need only a computer.
+- [`REQ-0132`][req132] left to this file how a held console's sound reaches the player.
+  [`REQ-0008`][req8] left the extra sound of NES cartridges, which is a source like any other here.
+  A console joined to another, or to an add-on, is [`REQ-0002`][req2]'s; this file holds that it is heard with it.
+- No seed holds this.
+  ADR 0009 names the held console's sound as a risk of its design.
+- **Legal risk:** some sound chips hold fixed tables in their own ROM,
+  such as the instruments of one sound chip and the table by which the SNES's sound unit smooths its voices,
+  which appears to come from chip ROM
+  (inference, in [`R1-01`][r101-audio]),
+  and a table copied from a chip "may carry the chip maker's copyright where one computed from a formula does not"
+  (inference, in [`R2-06`][r206-law]).
+  No formula is known for those two (from memory, in [`R2-06`][r206-law]), and every SNES game uses the second.
+  [`REQ-0057`][req57] binds what Rustalgia ships; a clean measurement is the open way ([`R2-06`][r206-open]).
+- **Legal risk:** another project's stand-in for a sound processor's program is closed to the project,
+  so Rustalgia's own is written from public behaviour (inference, in [`R2-06`][r206-law]).
+- Which sources each console has, and the model of each chip, are for RQ2-20.
+  How exact each chip's sound must be is for RQ2-08.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r206-chips]: ../../../research/topics/techniques/R2-06-audio.mdx#native-rate-chip-models-and-how-exact-they-are
+[r206-law]: ../../../research/topics/techniques/R2-06-audio.mdx#licences-and-provenance-of-sound-cores
+[r206-mix]: ../../../research/topics/techniques/R2-06-audio.mdx#mixing-sources-at-different-rates
+[r206-open]: ../../../research/topics/techniques/R2-06-audio.mdx#open-questions
+[r601-nest]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#systems-inside-systems
+[r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
+[req132]: ../processors-memory-and-timing/REQ-0132-run-a-held-console-as-it-runs-alone.mdx
+[req171]: REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[r101-audio]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#audio
