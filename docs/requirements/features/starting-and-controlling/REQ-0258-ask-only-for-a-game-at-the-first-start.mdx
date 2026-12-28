@@ -1,0 +1,73 @@
+---
+id: REQ-0258
+title: Ask only for a game at the first start
+category: features
+subcategory: starting-and-controlling
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Ask only for a game at the first start
+
+## Statement
+
+At its first start Rustalgia must ask the player for nothing but a game to play or a folder of games,
+must play the game they choose with every setting at its default, and must stay usable when they choose nothing.
+
+## Rationale
+
+- [`REQ-0001`][req1] has a game played with no set-up; a first start that asks for more would be set-up.
+- Of firmware the research says "Removing the need is a selling point" ([`R1-92`][r192-fw]);
+  that the same holds for any set-up is an inference.
+- One maker's rule for handheld devices reads "Default setup on a handheld device must enable full gameplay access
+  without requiring players to modify any in-game settings for display, performance, or input to run well on the
+  handheld using only the controller." ([`R3-12`][r312-hh]).
+- Source: no research note; the project's judgement,
+  and the owner's decision of 2026-12-28 to write this file as a `must`.
+  [`REQ-0001`][req1], [`R1-92`][r192-fw], and [`R3-12`][r312-hh] give the facts around it; none states the need.
+
+## Acceptance criteria
+
+- Given a new installation with no data of Rustalgia's on the device, when Rustalgia is started,
+  then the only thing it asks for is a game or a folder of games,
+  beside the system's own question about reaching that folder.
+- Given that start, when the player chooses a test program,
+  then it plays as the first check of [`REQ-0001`][req1] has it, with every setting at its default.
+- Given that start, when the player chooses nothing and dismisses the question, then Rustalgia stays open,
+  shows an empty list of games with a way to add some, and does not ask again unasked.
+- Given a new installation, when a script drives the first start to a playing test program,
+  then the number of questions Rustalgia itself put before play is one.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: no set-up stands between a new installation and a game.
+- Needs [`REQ-0257`][req257]: the game the player chooses starts with no further step.
+- Needs [`REQ-0266`][req266]: a folder the player picks becomes their list of games.
+
+## Notes
+
+- These checks need only a computer, an empty data folder, and test programs.
+- That no network request is made at this start is [`REQ-0080`][req80]'s,
+  and one permission for a folder is [`REQ-0105`][req105]'s.
+- An offer to look for newer versions, which [`REQ-0080`][req80] expects, is not put at the first start.
+  When it is put is for RQ2-14.
+- What Rustalgia asks at a later start, such as for a folder it can no longer reach, is not this file's.
+- A mapping of controls that works with no set-up is for RQ2-04, with the controls.
+- What the first screen looks like is design.
+- A frontend that runs Rustalgia as a core has its own first start; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-fw]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#firmware-as-the-user-meets-it
+[r312-hh]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#handheld-pcs-and-android-handhelds
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req105]: ../../data-and-storage/reaching-the-players-files/REQ-0105-ask-once-for-a-folder.mdx
+[req257]: REQ-0257-start-a-game-from-a-file-the-player-chooses.mdx
+[req266]: ../library/REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx

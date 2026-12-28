@@ -1,0 +1,71 @@
+---
+id: REQ-0259
+title: Pause and resume a game at any moment
+category: features
+subcategory: starting-and-controlling
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Pause and resume a game at any moment
+
+## Statement
+
+Rustalgia must let the player pause a game at any moment of play and resume it from exactly where it stopped,
+with the emulated machine standing still and no sound playing while it is paused.
+
+## Rationale
+
+- Accepted requirements already rely on a pause: a game pauses when a save cannot be written ([`REQ-0112`][req112]),
+  and the screen is no longer kept awake when "the game is paused or closed"
+  ([`REQ-0219`][req219], which is `provisional`).
+  No file yet gives the player one.
+- The studied emulators have it.
+  One frontend's loop "ends in one of six outcomes: quit, continue, sleep, pause, menu,
+  or run a core frame" ([`R1-63`][r163-loop]), its "Quick Menu is its pause menu",
+  and another "pauses from the controller's Menu button" ([`R3-10`][r310-menus]).
+- A pause is the player's own way to stop for a moment where a game offers none (inference).
+- Source: [`REQ-0112`][req112]; [`REQ-0219`][req219]; [`R1-63`][r163-loop]; [`R3-10`][r310-menus].
+  The notes show the practice; no research note states the need.
+  The owner agreed to the list of files, with this priority, on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program that counts frames and plays a steady tone, when the player pauses it for ten seconds,
+  then its count does not rise in that time, and the sound output carries no sound of the game.
+- Given that paused program, when the player resumes it,
+  then the next frame shown is the one after the last frame shown before the pause, and the tone is heard again.
+- Given that paused program, when a control of the game is pressed and let go before the player resumes,
+  then the program never sees the press.
+- Given a game that is already paused, when a pause is asked for again, then nothing changes and one resume starts it.
+- Given a build in which the emulated machine goes on during a pause, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0125`][req125]: a run with pauses gives the same result as a run without.
+
+## Notes
+
+- That pauses change no emulated result is checked by [`REQ-0125`][req125], and is not repeated here.
+- The ten seconds of the first check are the project's own figure.
+- Whether a game's clock runs on through a pause follows [`REQ-0183`][req183].
+- A pause when Rustalgia leaves the screen, or a call comes in, is for RQ2-13.
+- A pause during online play is for RQ2-21: one studied interface "disables pausing, slow motion, fast forward, rewind,
+  and state loading while two players are linked" ([`R2-10`][r210-state]).
+- A frontend that runs Rustalgia as a core pauses it its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r163-loop]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-parts-and-the-run-loop
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r310-menus]: ../../../research/topics/hosts/R3-10-user-interface.mdx#menus-and-notices-over-the-game
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req219]: ../../platforms/showing-the-picture/REQ-0219-keep-the-screen-awake-during-play.mdx
