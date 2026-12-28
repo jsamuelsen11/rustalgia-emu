@@ -13,7 +13,8 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia must let the player return settings to their defaults and undo that afterwards,
+Rustalgia must let the player return settings to their defaults, for everything,
+or for one console or one game where choices are kept for them, and undo that afterwards,
 saying first what will change and letting the player choose what is included:
 by default a reset must leave alone what the player made or added and every setting
 that could part a game from its [save][g-save], and no reset may delete a save, a [state][g-state], a game,
@@ -65,6 +66,8 @@ or [firmware][g-fw].
 - Needs [`REQ-0247`][req247]: what the defaults give.
 - Needs [`REQ-0203`][req203]: what taking a correction back does to a game's saves.
 - Needs [`REQ-0100`][req100]: what counts as settings, the things a player made among them.
+- Needs [`REQ-0244`][req244]: the choices kept for one console or one game;
+  the reset of everything does not depend on that file.
 
 ## Notes
 
@@ -80,10 +83,9 @@ or [firmware][g-fw].
   names each before it happens, and the undo brings them back.
   Emptying the list of games deletes no game.
 - A full clean deletes no save, state, game, or firmware.
-  Where it takes a correction, a card's size, or a shared card back, the saves made under it are kept apart,
-  as [`REQ-0203`][req203], [`REQ-0256`][req256], and [`REQ-0206`][req206] have it.
-- A reset can be made for one console or one game wherever choices are kept for them ([`REQ-0244`][req244]);
-  the reset of everything does not depend on that file.
+  Where it takes a correction or a card's size back, the saves made under it are kept apart,
+  as [`REQ-0203`][req203] and [`REQ-0256`][req256] have it.
+  A game taken off a shared card finds its own card as it was ([`REQ-0206`][req206]).
 - After a reset no network feature is on, since off is the default ([`REQ-0080`][req80]).
 - This answers what [`REQ-0110`][req110] and [`REQ-0115`][req115] left to RQ2-11.
   Clearing the caches is a different action, and a damaged settings file is [`REQ-0110`][req110]'s.
@@ -104,9 +106,9 @@ or [firmware][g-fw].
 [req110]: ../missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
 [req115]: ../lasting-data-and-caches/REQ-0115-let-the-player-clear-the-caches.mdx
 [req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req206]: ../memory-cards-and-console-storage/REQ-0206-let-chosen-games-share-a-card.mdx
 [req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req245]: ../settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
 [req247]: REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
-[req206]: ../memory-cards-and-console-storage/REQ-0206-let-chosen-games-share-a-card.mdx
 [req254]: ../console-settings/REQ-0254-let-the-player-change-a-consoles-own-settings.mdx
 [req256]: ../console-settings/REQ-0256-let-the-player-give-a-game-a-card-of-another-size.mdx

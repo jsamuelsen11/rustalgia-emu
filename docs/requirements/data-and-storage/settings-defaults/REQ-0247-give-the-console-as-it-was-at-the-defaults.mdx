@@ -16,7 +16,7 @@ date: 2026-12-28
 Rustalgia must state, for every setting that can change an emulated result,
 which of its choices depart from the real console's behaviour,
 and must have none of those in force when every setting is at its default.
-A choice departs when it gives a game something the real console never did: an enhancement, a speed-up,
+A choice departs when it gives a game something the real console could never do: an enhancement, a speed-up,
 or a limit that is lifted.
 
 ## Rationale
@@ -40,8 +40,9 @@ or a limit that is lifted.
 - Given the list of every setting that can change a result, when it is read,
   then each names those of its choices that depart from the real console's behaviour, or says that none does.
 - Given that list, when each setting's default is read, then it is not one of the choices named as departing.
-- Given a console with a limit that a setting can lift, and a test program that measures the limit,
-  when the program runs with settings at their defaults, then it measures the real console's limit.
+- Given a console with a limit whose lifting can change a result, and a setting that lifts it,
+  and a test program that measures the limit, when the program runs with settings at their defaults,
+  then it measures the real console's limit.
 - Given a new setting that can change a result and says nothing of which choices depart,
   when the change that adds it is checked, then the check fails.
 - Given a build in which a choice named as departing is the default, when the second check runs,
@@ -57,8 +58,8 @@ or a limit that is lifted.
 - Not proposed as `provisional`: the checks need only a computer and test programs.
 - The owner decided on 2026-12-28 that this file is written here, as a `must`.
   It touches two later items.
-  Running the accuracy tests at the defaults is for RQ2-08, and what a picture enhancement does is for RQ2-05;
-  this file says only what is in force by default.
+  Running the accuracy tests at the defaults is for RQ2-08, and what a picture enhancement does is for RQ2-05.
+  A picture enhancement changes no result ([`REQ-0167`][req167]), and is not bound here.
 - A setting whose every choice was a real console's is not narrowed by this file:
   the console's language and its other stored settings
   ([`REQ-0253`][req253]; [`REQ-0254`][req254]),
@@ -90,17 +91,17 @@ or a limit that is lifted.
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req126]: ../../emulation/processors-memory-and-timing/REQ-0126-give-one-stated-behaviour-where-hardware-varies.mdx
 [req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
-[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
-[req204]: ../game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
-[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
-[req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
-[req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
 [req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
 [req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
 [req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req204]: ../game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
 [req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
 [req252]: ../console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx
 [req253]: ../console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx
 [req254]: ../console-settings/REQ-0254-let-the-player-change-a-consoles-own-settings.mdx
