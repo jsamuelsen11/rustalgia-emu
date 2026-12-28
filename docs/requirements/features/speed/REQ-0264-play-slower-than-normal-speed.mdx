@@ -1,0 +1,71 @@
+---
+id: REQ-0264
+title: Play slower than normal speed
+category: features
+subcategory: speed
+seeds: [I-14]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Play slower than normal speed
+
+## Statement
+
+Rustalgia should let the player play a game slower than normal speed,
+at a rate they choose down to a quarter of normal speed or lower,
+either while they hold a control or switched on until they switch it off.
+
+## Rationale
+
+- Slow play helps a player who cannot press in time: in the guidelines studied,
+  "slowing the whole game eased precise-timing barriers" ([`R3-11`][r311-guide]).
+- The studied emulators offer it held and switched: in one, "slow motion and rewind have hold hotkeys,
+  slow motion a toggle too", and another has "Two alternative speeds in percent, an analog speed control,
+  rapid fire with an interval" ([`R3-11`][r311-add]).
+- The research recommends, for the game, "speed from slow motion up" ([`R3-11`][r311-rec]).
+- Source: seed I-14; [`R3-11`][r311-guide]; [`R3-11`][r311-add]; [`R3-11`][r311-rec].
+  The quarter is the project's own figure; no research note gives a lowest rate.
+
+## Acceptance criteria
+
+- Given a test program that counts frames, when the player chooses a quarter of normal speed for one minute,
+  then the count rises by a quarter of what it does at normal speed, within 1 percent.
+- Given that program at a quarter of normal speed, when its picture is recorded,
+  then every frame the program made is shown, in order.
+- Given a control the player has set to slow play while held, when it is held and then let go,
+  then the game is slow while it is held, and at normal speed within one second of its release.
+- Given slow play switched on, when the game is paused and resumed, then it is still slow,
+  and one switch returns it to normal speed.
+- Given a rate lower than the lowest Rustalgia offers, when a setting asks for it,
+  then the lowest rate is used and the game does not stop.
+
+## Dependencies
+
+- Needs [`REQ-0125`][req125]: the speed at which a game is played changes no result.
+
+## Notes
+
+- Seed I-14 reads "Rustalgia should run games below full speed".
+  Its check, that a slowed run gives the same result as a run at normal speed,
+  is already held by [`REQ-0125`][req125] and is not repeated here.
+- The one minute, the 1 percent, and the one second are the project's own figures.
+- What the sound does meanwhile is [`REQ-0265`][req265]'s.
+- The control that is held or switched is a shortcut, for RQ2-04, with the controls.
+- An achievements service's strict mode "blocks state loading, rewind, slow motion, frame advance,
+  and cheats" ([`R2-10`][r210-state]); what Rustalgia does under it is for RQ2-21.
+- Stepping a game one frame at a time is for RQ2-05.
+- These checks need only a computer and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req265]: REQ-0265-keep-sound-whole-away-from-normal-speed.mdx

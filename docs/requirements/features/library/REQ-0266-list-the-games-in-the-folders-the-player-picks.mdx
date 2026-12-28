@@ -1,0 +1,87 @@
+---
+id: REQ-0266
+title: List the games in the folders the player picks
+category: features
+subcategory: library
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# List the games in the folders the player picks
+
+## Statement
+
+Rustalgia must list every game it finds in the folders the player has picked and in the folders inside them,
+with the discs of one game as one entry,
+must bring the list up to date with what is there now without the player picking again,
+and must never make the player wait for the list before playing a game that is already on it.
+
+## Rationale
+
+- A player with more than a few games needs them in one list, and should not have to open each by hand (inference).
+- Approved requirements left the list here: "how the list of games is made is for RQ2-04" ([`REQ-0103`][req103]),
+  and how a game of several discs "is shown in the list of games is for RQ2-04" ([`REQ-0140`][req140]).
+- The research recommends the folder as the unit on a phone: "a picked folder with bookmarks for the game library,
+  opened in place" ([`R3-02`][r302-rec]).
+- The studied emulators make such lists.
+  One Android emulator's folder is a "tree scanned by child queries" ([`R3-04`][r304-ports]),
+  one frontend has a scanner that matches each file it finds ([`R1-63`][r163-content]),
+  and "a game library with artwork" is among what the two studied phone apps share ([`R1-92`][r192-class]).
+- The list must not stand in the way of play: in one emulator "game-list scanning has to be cancelled
+  before boot" ([`R1-42`][r142-parts]).
+- The roadmap records that the research is silent on "Scanning a library (RQ2-04)" ([roadmap][rq]).
+- Source: [`REQ-0103`][req103]; [`REQ-0140`][req140]; [`R3-02`][r302-rec]; [`R3-04`][r304-ports];
+  [`R1-63`][r163-content]; [`R1-92`][r192-class]; [`R1-42`][r142-parts].
+  The notes show the practice; no research note states the need.
+  The owner agreed to the list of files, with this priority, on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a picked folder that holds test programs for three consoles, one of them in a folder inside it, and a text file,
+  when the list is made, then it holds the three programs, each with its console, and not the text file.
+- Given that folder, when a fourth test program is put in it and Rustalgia is next started,
+  then the fourth is listed and the player was not asked to pick the folder again.
+- Given the project's two images of one test program on two discs, in a picked folder, when the list is made,
+  then it holds one entry for that program.
+- Given a picked folder of 10,000 small made-up files and one test program that is already listed,
+  when the player chooses that program while the list is being made,
+  then it is playing within the time it takes with an empty folder, plus one second.
+- Given a picked folder with one folder inside it that cannot be read, when the list is made,
+  then every game outside that folder is listed, and Rustalgia does not stop.
+
+## Dependencies
+
+- Needs [`REQ-0105`][req105]: one permission covers a folder and the folders inside it.
+- Needs [`REQ-0103`][req103]: a listed game is played where it is, and no copy is kept.
+- Needs [`REQ-0140`][req140]: which images are the discs of one game.
+- Needs [`REQ-0200`][req200]: a game is known by its contents, so a renamed file is the same entry.
+
+## Notes
+
+- Proposed as `provisional`: reading a picked folder on Android and on an iPhone is confirmed on the test phones,
+  which are already planned, as it is for [`REQ-0103`][req103].
+  The checks above need only a computer and files the project makes.
+- A game whose file has gone stays listed, as [`REQ-0109`][req109] has it, and is not repeated here.
+- A file that looks like a game and is damaged neither stops nor hangs Rustalgia ([`REQ-0089`][req89]).
+- Which kinds of file count as a game, archives among them, is for RQ2-16.
+- The 10,000 files and the one second are the project's own figures.
+- When the list is brought up to date, beyond at each start, is design.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r142-parts]: ../../../research/emulators/sony/R1-42-pcsx2.mdx#parts-and-the-boundary
+[r163-content]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-content-achievements-and-security
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-ports]: ../../../research/topics/hosts/R3-04-android-platform.mdx#how-the-studied-android-ports-reach-files
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
+[req105]: ../../data-and-storage/reaching-the-players-files/REQ-0105-ask-once-for-a-folder.mdx
+[req109]: ../../data-and-storage/missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[rq]: ../../../roadmap/requirements.mdx

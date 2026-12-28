@@ -1,0 +1,67 @@
+---
+id: REQ-0260
+title: Reset a game as its console did
+category: features
+subcategory: starting-and-controlling
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Reset a game as its console did
+
+## Statement
+
+Rustalgia must let the player reset a running game in each way its console had,
+by the console's reset button where it had one and by turning its power off and on,
+with the game's [save data][g-save] kept.
+
+## Rationale
+
+- A player of a real console could always start a game again without taking it out (from memory).
+  Some games expect it: a reset is part of how they are played or how a save is chosen (from memory).
+- The studied emulators have both kinds: in one, a core supplies "soft and hard reset" ([`R1-62`][r162-contract]).
+- Others depend on a reset being a known event.
+  One site that publishes recorded play "asks for peripherals, resets,
+  and power cycles recorded" ([`R2-13`][r213-poll]),
+  and one achievements service "requires a full reset to enter" its strict mode ([`R2-10`][r210-state]).
+- Source: [`R1-62`][r162-contract]; [`R2-13`][r213-poll]; [`R2-10`][r210-state].
+  The notes show the practice; no research note states the need.
+  The owner agreed to the list of files, with this priority, on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a console that had a reset button, and a test program that writes a mark to its memory,
+  when the player resets it by the button, then the program starts again from where that console's reset started it,
+  and finds in memory what that console's reset left there.
+- Given a test program that writes one mark to memory and another to its save memory,
+  when the player turns the emulated power off and on, then the program starts as at power-on,
+  finds memory as that console had it at power-on, and finds its saved mark.
+- Given a console that had no reset button, when the player looks for a reset,
+  then turning the power off and on is the only one offered.
+- Given a test program that has written to its save memory less than a second before,
+  when the player resets it in either way, then the save is found afterwards and its file is not damaged.
+- Given a running game, when it is reset in either way, then its [save states][g-state] are as they were.
+
+## Dependencies
+
+- Needs [`REQ-0261`][req261]: a reset is reached from a running game.
+
+## Notes
+
+- What each console's reset and power-on leave in memory is part of emulating that console, for RQ2-20.
+- These checks need only a computer and test programs.
+- A reset inside a recorded run is recorded with it, which is for RQ2-05.
+- A reset during online play or under an achievements service's strict mode is for RQ2-21.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r162-contract]: ../../../research/emulators/multi-system/R1-62-jgenesis.mdx#the-contract-between-a-core-and-a-frontend
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r213-poll]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recording-the-polling-point-and-lag
+[req261]: REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx

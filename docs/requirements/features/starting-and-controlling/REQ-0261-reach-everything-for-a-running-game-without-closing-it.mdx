@@ -1,0 +1,79 @@
+---
+id: REQ-0261
+title: Reach everything for a running game without closing it
+category: features
+subcategory: starting-and-controlling
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Reach everything for a running game without closing it
+
+## Statement
+
+Rustalgia must let the player reach, from a running game and without closing it,
+every action and setting it offers for that game, with nothing they press there reaching the game,
+and return to the game where it was.
+
+## Rationale
+
+- A player who must close a game to change something loses their place in it (inference).
+- The studied emulators gather these things in one place that is reached from play.
+  One's menu in play "holds core options, remapping, states, cheats, shaders, and disc control",
+  and another "pauses from the controller's Menu button into states, cheats, and fast forward" ([`R3-10`][r310-menus]).
+- One store's badge for a handheld requires
+  that "The default controller configuration must provide users with the ability to access all content."
+  ([`R3-10`][r310-makers]).
+- Approved requirements leave things here: a change of disc is made "by choosing among them" ([`REQ-0140`][req140]),
+  and the entry that switches between a window and the full screen was left to RQ2-04 ([`REQ-0212`][req212]).
+- Source: [`R3-10`][r310-menus]; [`R3-10`][r310-makers]; [`REQ-0140`][req140]; [`REQ-0212`][req212].
+  The notes show the practice; no research note states the need.
+  The owner agreed to the list of files, with this priority, on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a running test program, when the player leaves play for what Rustalgia offers there,
+  then each of these can be done without closing the game: pause and resume, both resets, closing the game,
+  and every other action and setting that Rustalgia offers for that game.
+- Given a running test program that counts presses, when the player presses controls to choose among those things,
+  then the program counts none of them.
+- Given a test program that counts frames, when the player returns to it having changed nothing,
+  then it goes on from the frame at which they left it.
+- Given the project's two images of one test program on two discs, when the player changes disc from play,
+  then the change [`REQ-0140`][req140] describes is made, and the game was never closed.
+- Given a device whose only control is one controller, when the player leaves play with it,
+  then every one of those things, and the way back to the game, is reached with that controller alone.
+
+## Dependencies
+
+- Needs [`REQ-0259`][req259]: the pause that is reached here.
+- Needs [`REQ-0260`][req260]: the resets that are reached here.
+- Needs [`REQ-0140`][req140]: the change of disc that is reached here.
+
+## Notes
+
+- Where these things are shown, and in what order, is design.
+- The list in the first check grows with Rustalgia: making and loading a state
+  (for RQ2-03),
+  speed ([`REQ-0263`][req263]), loudness ([`REQ-0262`][req262]), the window and the full screen ([`REQ-0212`][req212]),
+  the mapping of controls (for RQ2-04), and the settings of this game
+  (for RQ2-11) are each reached this way wherever Rustalgia offers them.
+- A shortcut for any of them is for RQ2-04, with the controls.
+- The same with a television's remote, or with a screen reader, is for RQ2-06 and [`REQ-0031`][req31].
+- These checks need only a computer, a virtual controller, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r310-menus]: ../../../research/topics/hosts/R3-10-user-interface.mdx#menus-and-notices-over-the-game
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req212]: ../../platforms/showing-the-picture/REQ-0212-switch-between-a-window-and-the-full-screen.mdx
+[req259]: REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req260]: REQ-0260-reset-a-game-as-its-console-did.mdx
+[req262]: REQ-0262-let-the-player-set-the-loudness-and-turn-sound-off.mdx
+[req263]: ../speed/REQ-0263-play-faster-than-normal-speed.mdx
