@@ -1,0 +1,105 @@
+---
+id: REQ-0269
+title: Map every control to any input the device reports
+category: features
+subcategory: controls
+seeds: [F-10]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Map every control to any input the device reports
+
+## Statement
+
+Rustalgia must let the player map every control of every accessory it emulates to any button, key, stick,
+or trigger that the device reports, from a controller or from a keyboard,
+must keep each mapping from one start to the next, and must let the player return to the default.
+
+## Rationale
+
+- Controllers differ, and so do hands: a player must be able to put each control where they can reach it (inference).
+  The research ranks "Controller mapping; touch on phones" among the first features ([`R1-92`][r192-imp]).
+- A mapping is the base that other aids build on: one guideline "says remapping alone does not remove input barriers"
+  ([`R3-11`][r311-guide]), which takes remapping as given (inference).
+- The studied emulators map more than buttons to buttons: one "binds up to three host inputs per control,
+  an axis as either half" ([`R2-13`][r213-map]).
+- Rustalgia can map only what reaches it.
+  A library can say "where a button or axis is on the device" once it knows the device,
+  on an iPhone "Users remap controls in Settings" before an app sees them,
+  and "a browser may trim buttons and axes against fingerprinting" ([`R2-13`][r213-apis]).
+- The research's own list for the layer that reads the device asks for "a raw path for pressure
+  and gyroscope" ([`R2-13`][r213-imp]); that it stands beside a mapped path for everything else is an inference.
+- Source: seed F-10; [`R1-92`][r192-imp]; [`R2-13`][r213-imp]; [`R2-13`][r213-map]; [`R2-13`][r213-apis];
+  [`R3-11`][r311-guide]; the owner's decision of 2026-12-28 on the seed's words.
+
+## Acceptance criteria
+
+- Given a virtual controller and a test program that reports its controls,
+  when each control of a console's standard controller is mapped in turn to a different button of the virtual one,
+  then each press registers in the program as the control it was mapped to.
+- Given made-up key events, when each control is mapped in turn to a different key,
+  then each key registers in the program as its control.
+- Given a direction of the console's controller mapped to half of a stick's travel, and a button mapped to a trigger,
+  when the stick is pushed that way and the trigger is pulled, then the program reads the direction and the button.
+- Given a console whose controller has a stick, mapped to a stick of the virtual controller,
+  when that stick is moved from one end to the other, then the program reads the emulated stick's whole range.
+- Given two accessories in two ports, when a button of each is mapped to a different device,
+  then each device works its own accessory and not the other.
+- Given mappings the player has made, when Rustalgia is closed and started again, then they are as the player left them;
+  and when the player returns to the default, then every control is mapped as in a new installation.
+- Given a control mapped to a controller that is not connected, when the game runs,
+  then the game reads that control at rest, and play goes on.
+
+## Dependencies
+
+- Needs [`REQ-0176`][req176]: the game receives what its accessory would answer for the input mapped to it.
+- Needs [`REQ-0175`][req175]: the accessories whose controls are mapped.
+- Needs [`REQ-0248`][req248]: returning to the default is a reset, with what that file asks of one.
+
+## Notes
+
+- Seed F-10 reads "Rustalgia must let the user map every emulated control to any button of a connected controller".
+  The owner agreed on 2026-12-28 to reword it: keyboards are added, since a computer's first control is its keyboard,
+  and "any button" becomes any input the device reports, since some hosts hide inputs from a program.
+  This file also adds two things the seed does not hold, as the project's judgement:
+  a mapping is kept from one start to the next, and the player can return to the default.
+- The hosts' limits, which [`REQ-0041`][req41] publishes as [`REQ-0040`][req40] asks:
+  on an iPhone the system's own remapping comes first ([`R2-13`][r213-apis]);
+  on Android "mapping is outside the app's control (inference)"
+  for the codes the system assigns ([`R3-04`][r304-input]); a browser may hide buttons ([`R2-13`][r213-apis]);
+  and under Steam a controller may arrive as "a virtual Xbox pad" without its extra inputs ([`R3-08`][r308-ctl]).
+- This answers what [`REQ-0175`][req175] and [`REQ-0176`][req176] left to RQ2-04: mapping a host's controls.
+- A mapping is a setting that applies to a game, so wherever Rustalgia offers what [`REQ-0244`][req244] asks,
+  it can differ for one console's games or for one game.
+- Returning a mapping to the default is a reset under [`REQ-0248`][req248], of this layout alone,
+  which the player chooses to include; that file holds saying first what will change, and the undo.
+- How the player is shown a control's name follows [`REQ-0074`][req74]; the screens are design.
+- ADR 0021 places mapping outside the emulated console; this file does not rest on it.
+- Pointing with a mouse or a finger is not a button, key, stick, or trigger;
+  [`REQ-0279`][req279] holds it for a light gun and for a touch screen.
+  A mouse of the device that moves an emulated mouse is held by no file.
+- These checks need only a computer, a virtual controller, made-up key events, and test programs.
+  That Linux lets a test make a virtual controller is from memory.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r213-apis]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#host-input-apis
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r304-input]: ../../../research/topics/hosts/R3-04-android-platform.mdx#input-and-controllers
+[r308-ctl]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#controller-libraries-and-steam
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[req40]: ../../platforms/same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx

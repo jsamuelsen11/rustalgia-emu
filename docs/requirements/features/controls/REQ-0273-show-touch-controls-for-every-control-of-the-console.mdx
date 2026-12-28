@@ -1,0 +1,109 @@
+---
+id: REQ-0273
+title: Show touch controls for every control of the console
+category: features
+subcategory: controls
+seeds: [F-11]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show touch controls for every control of the console
+
+## Statement
+
+On a device with a touch screen Rustalgia must show touch controls
+for every control of the running console's standard controller while no controller or keyboard is in use,
+or whenever the player has chosen to show them, must not draw them while one is in use unless the player has so chosen,
+and must register at least four of them pressed at the same moment and a finger that slides from one to the next.
+A controller or a keyboard is in use from its first input until it goes away, and a device's own built-in controls,
+which a keyboard is not, are in use from the start.
+
+## Rationale
+
+- A phone has no buttons to play with, so the screen must carry them.
+  The research ranks "Controller mapping; touch on phones" among the first features ([`R1-92`][r192-imp]),
+  and on an iPhone "a controller is optional and a touch fallback expected" ([`R3-02`][r302-touch]).
+- Games need several controls at once, and a toolkit may not give them:
+  one "folds touches into one pointer plus a gesture for two or more fingers",
+  "so simultaneous presses on a d-pad and a face button need Rustalgia's own hit testing from raw touches"
+  (an inference of [`R4-07`][r407-overlay]).
+  One frontend's touch controls take "up to 16 touches" ([`R2-13`][r213-touch]).
+- The research's own list for touch asks for "controls with screen-reader labels
+  and minimum target sizes" ([`R2-13`][r213-imp]).
+- Tablets, and computers with touch screens, have the same need when no controller is at hand (inference).
+- Source: seed F-11; [`R1-92`][r192-imp]; [`R2-13`][r213-imp]; [`R3-02`][r302-touch]; [`R4-07`][r407-overlay];
+  [`R2-13`][r213-touch]; the owner's decision of 2026-12-28 on the seed's words.
+
+## Acceptance criteria
+
+- Given a device with a touch screen, on which no controller or keyboard has given input,
+  and a test program for each console that reports its controls, when each touch control is pressed in turn,
+  then each control of that console's standard controller registers.
+- Given the same program, when a direction and a button are pressed together, then both register;
+  and when four controls are pressed together, then all four register.
+- Given the same program, when a finger slides from one direction to the next without lifting,
+  then the program reads the first direction released and the second pressed.
+- Given a game playing with touch controls shown, when a controller is connected and gives its first input,
+  or a key of a keyboard is pressed, then the touch controls are no longer drawn over the picture;
+  and when that controller or keyboard goes away, then they are drawn again.
+- Given a keyboard or a controller in use, when the player chooses to show the touch controls, then they are drawn,
+  and each registers when pressed.
+- Given a console with a touch screen of its own, when a finger presses the emulated screen beside the touch controls,
+  then the touch reaches the game as [`REQ-0179`][req179] has it, and no control is pressed.
+- Given a touch that begins outside every control, when it is made, then the game reads no control.
+
+## Dependencies
+
+- Needs [`REQ-0176`][req176]: the game receives what its accessory would answer for the controls pressed.
+- Needs [`REQ-0215`][req215]: the controls keep clear of cut-outs, corners, and bars.
+- Needs [`REQ-0179`][req179]: a touch on an emulated touch screen, which the controls must not take.
+
+## Notes
+
+- Proposed as `provisional`: the checks run now on Android's emulator with touches the test sends
+  (that it can send several at once is from memory).
+  The same checks on the test phones, which are already planned, confirm this file.
+- Seed F-11 reads "Rustalgia must show touch controls for every emulated button of the running system on phones".
+  The owner agreed on 2026-12-28 to reword it:
+  "on phones" becomes a device with a touch screen while no controller is in use, so that tablets are covered.
+  "Every emulated button of the running system" becomes every control of the console's standard controller,
+  as the project's judgement: touch controls for other accessories are not asked for here.
+  The slide of a finger is added, also as the project's judgement.
+- The statement's second sentence, and the player's choice to show the controls, are the project's reading of "in use",
+  and are listed for the owner.
+  With them a handheld with its own buttons is not drawn over when a game starts, which [`REQ-0030`][req30] checks.
+  A computer with a touch screen that is played from its keyboard is not drawn over either,
+  and its player can still bring the touch controls back, since its keyboard never goes away.
+  A keyboard is not built-in controls, so a computer folded flat shows them until a key is pressed.
+  The choice to show them is off until the player makes it, so the fifth check of [`REQ-0030`][req30] runs with it off.
+- The four presses at once are the project's own figure.
+- This departs from two ADRs, which place touch controls on phones only:
+  ADR 0021's table has "Touch controls on phones | Shells",
+  and ADR 0018's table of who owns what gives the desktop frontend "Pads and keys" as its input devices.
+  This file asks for touch controls on any device with a touch screen; it does not rest on either ADR.
+- This answers what [`REQ-0179`][req179] and [`REQ-0215`][req215] left to RQ2-04.
+- That the controls keep clear of cut-outs is checked by [`REQ-0215`][req215], and is not repeated here.
+- The size of a control, and its name for a screen reader, are for RQ2-06;
+  the research records the makers' smallest sizes ([`R2-13`][r213-hap]).
+- A control shows a console's button in plain words or shapes, under [`REQ-0074`][req74].
+  Reading another app's skins is not proposed.
+- What happens when the device is turned is for RQ2-13.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r213-hap]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#haptics-and-accessibility
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
+[r213-touch]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#touch-layouts-and-skins
+[r302-touch]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#controllers-touch-and-haptics
+[r407-overlay]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#the-overlay-and-fullscreen-mode
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req215]: ../../platforms/showing-the-picture/REQ-0215-keep-clear-of-cut-outs-corners-and-bars.mdx
