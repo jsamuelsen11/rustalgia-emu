@@ -1,0 +1,98 @@
+---
+id: REQ-0253
+title: Give a console's own settings ready values with no set-up
+category: data-and-storage
+subcategory: console-settings
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Give a console's own settings ready values with no set-up
+
+## Statement
+
+For every console that kept settings in its own memory,
+Rustalgia must by default give a game those settings already filled in, each with a stated value or by a stated rule,
+and must take none of them from anything that identifies the player or the device.
+
+## Rationale
+
+- Some consoles kept settings of their own that games read.
+  On the DS, "User settings live in RAM and in the firmware flash",
+  and a start that skips the firmware has to place them in memory itself (inference, in [`R2-12`][r212-direct]).
+  The Dreamcast starts from a "BIOS and flash" ([`R2-12`][r212-boots]);
+  that its flash holds the console's settings is from memory.
+- On the real console the player filled these in at the console's own menu (from memory).
+  A game of Rustalgia starts with nothing set up ([`REQ-0001`][req1]), so a game that finds them empty may stop and ask,
+  or misbehave (inference).
+- A game reads the console's language to choose its own (from memory).
+  A player expects the language they use Rustalgia in.
+- A console's own settings travel inside files that players share, and [`REQ-0086`][req86] does not cover them:
+  it counts them as the game's data.
+  A nickname taken from the device would put the player's name into every such file.
+- Source: [`R2-12`][r212-direct]; [`R2-12`][r212-boots]; [`REQ-0001`][req1]; [`REQ-0086`][req86].
+  The notes say where such settings are kept.
+  Which values are the defaults: no research note; the project's judgement, and the owner's decisions of 2026-12-28.
+
+## Acceptance criteria
+
+- Given each console that kept settings in its own memory,
+  when the published description of what Rustalgia emulates is read, then it lists those settings,
+  and for each the value it has by default or the rule that gives it.
+- Given a test program that reads each such setting, when it runs with settings at their defaults,
+  then it reads the value listed for each, or the value its listed rule gives, and none is empty or unset.
+- Given Rustalgia shown in a language that the console had, and a test program that reports the console's language,
+  when it runs, then it reports that language.
+- Given Rustalgia shown in a language that the console did not have, when the same program runs,
+  then it reports the one language the published description names for that case.
+- Given a replay made on a device in one language, when it is played on a device in another,
+  then the result is the same at every frame as when it was made.
+- Given a device whose user name and device name each hold a known text, when every such setting is read,
+  then none holds either text.
+- Given a build in which a test program finds a console's settings empty, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game starts with no set-up, the console's own settings included.
+- Needs [`REQ-0128`][req128]: the language used is recorded with each run.
+- Needs [`REQ-0086`][req86]: why a default must not come from the player's or the device's name.
+
+## Notes
+
+- Proposed as `provisional`: the design of each console that kept such settings confirms which they are,
+  by these checks, which need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note gives the defaults.
+- The owner decided on 2026-12-28 that an emulated console's language starts
+  as the language Rustalgia itself is shown in, where the console had that language,
+  and that the value used is recorded with each run.
+  The default is therefore one rule on every [host][g-host], not one value;
+  a note in [`REQ-0037`][req37] says that "the same default" there means the same rule.
+- This answers what [`REQ-0205`][req205] and [`REQ-0207`][req207] left to RQ2-11,
+  the settings a console keeps in its own memory.
+  They are settings: they are kept, backed up, and moved as [`REQ-0100`][req100] has settings.
+- A console's clock starts from the device's time ([`REQ-0183`][req183]), and is not one of these values.
+- Seeing and changing these settings is [`REQ-0254`][req254]'s.
+- The twins of this file are [`REQ-0178`][req178], for a memory card, and [`REQ-0207`][req207],
+  for a console's own storage.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r212-boots]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-each-system-boots-with
+[r212-direct]: ../../../research/topics/techniques/R2-12-firmware.mdx#direct-boot-where-the-post-boot-state-is-documented
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req254]: REQ-0254-let-the-player-change-a-consoles-own-settings.mdx

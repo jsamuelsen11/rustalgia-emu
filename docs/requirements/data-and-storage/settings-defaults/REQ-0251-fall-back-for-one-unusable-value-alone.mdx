@@ -1,0 +1,76 @@
+---
+id: REQ-0251
+title: Fall back for one unusable value alone, and say which
+category: data-and-storage
+subcategory: settings-defaults
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Fall back for one unusable value alone, and say which
+
+## Statement
+
+Where one stored value is not a choice its setting allows, Rustalgia must use the next wider choice that is allowed,
+or the default where there is none, tell the player which setting it was, keep every other stored setting,
+and leave the stored value as it was until the player chooses again.
+
+## Rationale
+
+- A settings file can be whole and still hold one value that cannot be used: the player edited it by hand,
+  or a later release wrote a choice that this one does not have (inference).
+- Treating the whole file as damaged would cost the player every other setting for one bad value (inference).
+- One studied emulator does it this way: "a macro makes one bad field fall back to its default alone"
+  ([`R1-62`][r162-state]).
+- A value replaced in silence leaves the player with a setting that is not what they chose.
+- A value overwritten because this build could not use it is lost to the build that could,
+  and sync would carry the loss to the player's other devices,
+  as [`REQ-0250`][req250] says of a setting a build does not know (inference).
+- Source: [`R1-62`][r162-state]; [`REQ-0110`][req110]; [`REQ-0250`][req250].
+  That the stored value is left as it was is the project's judgement; no research note states it.
+
+## Acceptance criteria
+
+- Given stored settings with one number outside the range its setting allows, when Rustalgia is started,
+  then that setting reports its default, and every other setting reports its stored value.
+- Given the same, when Rustalgia has started, then a message names the setting and says what is in force.
+- Given stored settings with a value of the wrong kind, such as a word where a number belongs,
+  when Rustalgia is started, then the same two results hold.
+- Given a choice made for one game that is not allowed, and a general choice of the same setting that is,
+  when that game is started, then the general choice is in force, and the message names the game.
+- Given the first case, when the player changes another setting and Rustalgia is closed,
+  then the value that could not be used is still stored, unchanged, and the settings file was not set aside as damaged.
+- Given the first case, when the player chooses a value for that setting, then the new value is stored in its place.
+- Given a build that starts with every setting at its default because one value is not allowed,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0110`][req110]: that file covers a settings file that cannot be read; this one a file that can,
+  with a value in it that cannot be used.
+- Needs [`REQ-0244`][req244]: the wider choice that takes the place of a narrower one.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer.
+- [`REQ-0110`][req110] notes that such a file "is not damaged", and names ADR 0012 for what happens;
+  this file now holds the need.
+- This is wider than ADR 0012's words, "a value that fails falls back to the default and is reported":
+  here a wider choice comes before the default, and the stored value is left in place.
+  No seed states either rule.
+- A setting or a choice that a release dropped on purpose is [`REQ-0249`][req249]'s,
+  and a setting the build does not know is [`REQ-0250`][req250]'s.
+- That Rustalgia keeps running whatever a file holds is [`REQ-0089`][req89]'s.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r162-state]: ../../../research/emulators/multi-system/R1-62-jgenesis.mdx#state-rewind-and-saves
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req110]: ../missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req249]: REQ-0249-keep-the-meaning-of-a-stored-setting.mdx
+[req250]: REQ-0250-keep-a-setting-this-build-cannot-use.mdx

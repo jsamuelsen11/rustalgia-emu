@@ -1,0 +1,75 @@
+---
+id: REQ-0245
+title: Show where each value in force comes from, and let the player take a choice back
+category: data-and-storage
+subcategory: settings-layers
+seeds: [F-06]
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show where each value in force comes from, and let the player take a choice back
+
+## Statement
+
+For each setting of a game Rustalgia should show the value in force and where it comes from,
+and should let the player remove a narrower choice so that the wider one is in force again.
+A value comes from the default, one of the player's choices, a [save state][g-state] or recording that was loaded,
+or what Rustalgia took from the game's file, from its own data, or by a guess.
+
+## Rationale
+
+- With choices at several scopes, a player who changes the general setting and sees nothing happen cannot tell why
+  unless Rustalgia says that the game has a choice of its own (inference).
+- A loaded state brings the settings it was made with ([`REQ-0246`][req246]),
+  so the value in force may be one the player never chose.
+- What Rustalgia took a game to be is shown with where that came from ([`REQ-0203`][req203]);
+  a player's own choices need the same.
+- Source: [`REQ-0244`][req244]; [`REQ-0246`][req246]; [`REQ-0203`][req203].
+  No research note; the project's judgement, and the owner's agreement to the list of files on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program with one setting chosen for the game, one for its console, one in general, and one never chosen,
+  when the player opens the game's settings, then each is shown with its value and with the scope it comes from,
+  the last as the default.
+- Given the setting chosen for the game, when the player removes that choice and starts the game,
+  then the program reports the console's choice, and the game's settings show it as the console's.
+- Given a state made with a setting at another choice than the player's, when it is loaded,
+  then the game's settings show the state's value as in force, name the state as where it comes from,
+  and show the player's own choice beside it.
+- Given a correction under [`REQ-0203`][req203], when the player opens the game's settings,
+  then the correction is listed among the choices made for that game.
+- Given a setting with no choice at any scope, when the player asks to remove a choice,
+  then nothing is removed and the default stays in force.
+
+## Dependencies
+
+- Serves [`REQ-0244`][req244]: a choice at a narrower scope can be seen and taken back.
+- Needs [`REQ-0246`][req246]: a state or a recording brings settings of its own.
+- Needs [`REQ-0203`][req203]: a correction of what a cartridge was taken to be, and how it is taken back.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- This is the second file from seed F-06.
+  The seed asked for the override; this file adds what it left out, seeing a choice and removing it.
+- When a change made during play takes effect, and what Rustalgia says of one that waits, is for RQ2-07.
+- This answers part of what [`REQ-0203`][req203] left to RQ2-11, how a correction is layered and reset:
+  it is shown with the game's other choices.
+  Taking a correction back keeps both saves, as that file's fifth check has it.
+- Returning many settings to their defaults at once is [`REQ-0248`][req248]'s.
+- How the origin is shown is design.
+  ADR 0012 records that a settings screen can show a value the player did not choose.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req244]: REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req246]: REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx
+[req248]: ../settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx

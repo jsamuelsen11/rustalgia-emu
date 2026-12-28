@@ -7,7 +7,7 @@ seeds: [A-23]
 level: high
 priority: must
 status: provisional
-date: 2026-12-23
+date: 2026-12-28
 ---
 
 # Give every emulation setting the same meaning on every host
@@ -52,9 +52,14 @@ that offers the console the setting belongs to, with the same choices, the same 
 - Which settings change emulation is drawn by the requirement RQ2-01 writes from seed A-05, which also gives the test:
   changing a setting of the other kind during a game leaves the game's result unchanged.
 - How a setting is stored, and how settings move between devices, is for RQ1-05.
+- "The same default" means the same rule on every host, which need not give the same value on every device.
+  An emulated console's language starts as the language Rustalgia itself is shown in, where the console had it,
+  and the value used is recorded with each run (the owner's decision of 2026-12-28).
 
 ## Change log
 
+- 2026-12-28: a note says that "the same default" means the same rule,
+  after the owner decided that an emulated console's language follows the language Rustalgia is shown in.
 - 2026-12-23: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host

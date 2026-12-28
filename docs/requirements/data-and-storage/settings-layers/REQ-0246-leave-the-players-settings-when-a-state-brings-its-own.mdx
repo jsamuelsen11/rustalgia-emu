@@ -1,0 +1,88 @@
+---
+id: REQ-0246
+title: Leave the player's settings as they were when a state or recording brings its own
+category: data-and-storage
+subcategory: settings-layers
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Leave the player's settings as they were when a state or recording brings its own
+
+## Statement
+
+Rustalgia must never change a setting the player has stored when a [save state][g-state] is loaded, a replay is played,
+or an online session is joined: the settings it brings are in force only for that play,
+Rustalgia must say that they are, and the player's own must be in force again when a game is next started from its file.
+
+## Rationale
+
+- A recording of play carries the settings its result depends on ([`REQ-0128`][req128]),
+  and the research has those settings "travel with every state, replay, and netplay session"
+  ([`R2-08`][r208-rec], rule 6).
+  One studied emulator writes "the whole settings object into each movie" ([`R2-08`][r208-det]).
+- So a state from last year, or a replay from another player, can put other settings in force than the player chose.
+  If loading it also rewrote the player's stored choices,
+  one load would quietly undo their set-up for every later game (inference).
+- A player who is not told sees a setting that does not match what the game does (inference).
+- Source: [`R2-08`][r208-rec]; [`R2-08`][r208-det]; [`REQ-0128`][req128]; [`REQ-0037`][req37].
+  The notes say only that a recording brings its settings.
+  That the player's own are left alone and come back: no research note; the project's judgement,
+  and the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program that reports a setting that changes emulation, a state made with it at one choice,
+  and the player's stored choice at another, when the state is loaded, then the program reports the state's choice,
+  and Rustalgia says that the state's settings are in force.
+- Given the same case, when the stored settings are read after the load, then every one is as it was before the load.
+- Given the same case, when the game is closed and started from its file,
+  then the program reports the player's stored choice.
+- Given a replay made with such a setting at a choice other than the player's, when it is played and then closed,
+  then the same three results hold.
+- Given two stand-in players in one test session whose stored choices differ, when the session ends,
+  then each player's stored settings are as they were before it.
+- Given a build that writes a loaded state's settings into the player's stored settings, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0128`][req128]: a recording carries the settings that change its result.
+- Needs [`REQ-0127`][req127]: which settings those are.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note states the need.
+- This settles a case that the [requirements roadmap][roadmap] lists for RQ2-11.
+  Seed F-06 has a game's own settings apply "when A loads".
+  ADR 0012 has a state, a replay, or an online session bring its settings as a whole set,
+  which replaces the player's for those settings "until the session ends".
+  The owner decided on 2026-12-28 that the ADR's rule stands; [`REQ-0244`][req244] words its check to fit,
+  and this file holds what the player keeps.
+- A loaded state runs as it was made, by the owner's decision of the same day:
+  the requirement on running a loaded state as it was made, written for RQ2-03 on that day, holds it.
+  What a state does with a setting it does not hold is for that item too.
+- "For that play" ends, at the latest, when a game is next started from its file.
+  Whether a reset of the console by the player ends it sooner is design; ADR 0012 does not say what ends a session.
+- A setting the player changes during such a play is a change like any other: it is recorded with the play
+  ([`REQ-0128`][req128]), and where it is stored is the player's choice of scope ([`REQ-0244`][req244]).
+- Settings that do not change emulation are not brought by a recording, and stay the player's throughout.
+- Showing which value is in force, and from where, is [`REQ-0245`][req245]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req244]: REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req245]: REQ-0245-show-where-a-value-in-force-comes-from.mdx
+[roadmap]: ../../../roadmap/requirements.mdx
