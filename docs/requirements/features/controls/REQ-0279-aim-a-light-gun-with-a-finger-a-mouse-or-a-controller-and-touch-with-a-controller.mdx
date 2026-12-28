@@ -1,6 +1,6 @@
 ---
 id: REQ-0279
-title: Point at an emulated screen with a finger, a mouse, or a controller
+title: Aim a light gun with a finger, a mouse, or a controller, and touch with a controller
 category: features
 subcategory: controls
 level: high
@@ -9,12 +9,14 @@ status: draft
 date: 2026-12-28
 ---
 
-# Point at an emulated screen with a finger, a mouse, or a controller
+# Aim a light gun with a finger, a mouse, or a controller, and touch with a controller
 
 ## Statement
 
-Rustalgia should let the player point at any spot of an emulated screen, and away from it, with a finger, with a mouse,
-or with a controller alone, for an emulated touch screen and for an emulated light gun.
+Rustalgia should let the player aim an emulated light gun at any spot of the picture with a finger, a mouse,
+or a controller alone, and away from the picture with a controller alone and wherever the picture leaves room
+for a finger or a mouse, should let them touch an emulated touch screen with a controller alone,
+and should show where a controller points.
 
 ## Rationale
 
@@ -30,6 +32,8 @@ or with a controller alone, for an emulated touch screen and for an emulated lig
 - A light gun must also be aimed away from the picture:
   [`REQ-0180`][req180] checks that the game then "sees a gun aimed away from the screen".
   Gun games use that to reload (from memory).
+- A pointer that a controller moves cannot be seen unless Rustalgia shows it, as a finger or a mouse's arrow can
+  (the project's judgement).
 - Source: [`REQ-0179`][req179]; [`REQ-0180`][req180]; [`REQ-0030`][req30]; [`REQ-0031`][req31]; [`R2-13`][r213-point].
   No research note states the need for a pointer worked by a controller; that part is the project's judgement.
 
@@ -50,6 +54,8 @@ or with a controller alone, for an emulated touch screen and for an emulated lig
   then it is drawn at the spot the game is given.
 - Given a replay of those touches and shots, when it is played with no finger, mouse, or controller,
   then the result is the same at every frame as when it was made.
+- Given a build in which a controller's pointer cannot leave the picture, when the fourth check runs,
+  then the check fails.
 
 ## Dependencies
 
@@ -60,10 +66,12 @@ or with a controller alone, for an emulated touch screen and for an emulated lig
 ## Notes
 
 - This takes the whole of what [`REQ-0180`][req180] and [`REQ-0179`][req179] left to RQ2-04.
-- A finger and a pointer on an emulated touch screen are already checked by [`REQ-0179`][req179], and the gun's hit,
-  miss, and aim away from the picture by [`REQ-0180`][req180], with no means named.
-  Those checks are not repeated here: the first check adds the means for the gun, and the others add the controller.
+- A finger and a pointer on an emulated touch screen are [`REQ-0179`][req179]'s, a `must`, and are not asked for here.
+  The gun's hit, miss, and aim away from the picture are checked by [`REQ-0180`][req180] with no means named;
+  the first check here adds the means, and the others add the controller.
 - How a controller moves the pointer, how fast, and how it aims away from the picture are design.
+  So is how a finger or a mouse aims away: where the picture fills the screen there is no room to point beside it,
+  and the statement asks for it only where there is room.
 - Proposed as `provisional`: the finger of the first check waits for the test phones, which are already planned,
   as the third check of [`REQ-0179`][req179] does.
   The other checks need only a computer, a virtual controller, made-up mouse events, and test programs.

@@ -13,9 +13,10 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia must go on without a restart when a controller is connected or goes away: a new one is usable at once,
-one that returns takes back its mapping and its port, the emulated accessory it worked stays plugged in meanwhile,
-and outside online play a game pauses, and says why, when the controller a player was playing it with goes away.
+Rustalgia must go on without a restart when a controller is connected or goes away:
+a new one is usable within one second, one that returns takes back its mapping and its port,
+the emulated accessory it worked stays plugged in meanwhile, and outside online play a game pauses, and says why,
+when the controller a player was playing it with goes away.
 
 ## Rationale
 
@@ -44,8 +45,9 @@ and outside online play a game pauses, and says why, when the controller a playe
   then it works the second port with that mapping.
 - Given two virtual controllers that report the same name and the same maker's numbers, working two ports,
   when one goes away and returns, then each works the port it had.
-- Given a test program that reports what is in its ports, when the controller working a port goes away,
-  then the program still reports the accessory in that port, with every control at rest.
+- Given a test program that reports what is in its ports, when the controller working a port goes away, then,
+  after the player resumes with another control, the program still reports the accessory in that port,
+  with every control at rest.
 - Given a test program that counts frames, when the controller a player was playing it with goes away,
   then the count stops, and Rustalgia says that the controller has gone.
 - Given that paused game, when the controller returns or the player takes up another control,

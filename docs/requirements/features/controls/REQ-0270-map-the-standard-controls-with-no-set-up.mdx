@@ -15,8 +15,7 @@ date: 2026-12-28
 
 Rustalgia must map every control of each console's standard controller with no set-up by the player,
 to a keyboard and to each controller that the device reports in a standard layout,
-with each controller on a port of its own and no button used that the system keeps for itself,
-and must say which controls a controller lacks.
+with each controller on a port of its own and no button used that the system keeps for itself.
 
 ## Rationale
 
@@ -41,24 +40,23 @@ and must say which controls a controller lacks.
 - Given a new installation and made-up key events, when the same programs run,
   then every control of each console's standard controller registers from a key.
 - Given a new installation and two virtual controllers, when a test program for two players runs,
-  then the first controller works the first port and the second the second.
-- Given a virtual controller with fewer controls than a console's standard controller, when a game of it is opened,
-  then Rustalgia says which controls have no mapping, and the game still starts.
-- Given the default mappings of every console,
-  and the buttons that the published description of each host lists as the system's own, when the two are compared,
-  then no default uses one of those buttons.
+  then each controller works a port of its own, and neither works the other's.
+- Given the default mappings of every console, and the buttons that each system's maker documents as the system's own,
+  listed by the test, when the two are compared, then no default uses one of those buttons.
+- Given a build whose defaults leave one control of a console's standard controller with no mapping,
+  when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Serves [`REQ-0001`][req1]: a game takes its controls with no set-up.
 - Needs [`REQ-0269`][req269]: the mapping that these defaults fill in, and that the player can change.
-- Needs [`REQ-0041`][req41]: the published description that lists each system's own buttons.
 
 ## Notes
 
 - A button that the system keeps for itself is one that the system's maker documents as its own,
   such as the button that opens the system's menu.
-  The description of each host that [`REQ-0041`][req41] publishes lists them, and the last check reads that list.
+  The test holds the list of them for each system, and the fourth check reads it.
+- Which port each controller takes, and telling the player which controls a controller lacks, are left to design.
 - Touch controls with no set-up are [`REQ-0273`][req273]'s.
 - A controller that the device does not report in a standard layout is mapped by the player under [`REQ-0269`][req269].
   How many controllers Rustalgia knows without that is design.
@@ -87,7 +85,6 @@ and must say which controls a controller lacks.
 [r406-input]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#input-gilrs-sdl-3-and-the-mapping-file
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
-[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
 [req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx

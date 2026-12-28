@@ -14,11 +14,13 @@ date: 2026-12-28
 
 ## Statement
 
-On a device with a touch screen, while no controller is in use,
-Rustalgia must show touch controls for every control of the running console's standard controller,
+On a device with a touch screen Rustalgia must show touch controls
+for every control of the running console's standard controller while no controller is in use,
+or whenever the player has chosen to show them,
+must not draw them while a controller is in use unless the player has so chosen,
 and must register at least four of them pressed at the same moment and a finger that slides from one to the next.
-A controller or a keyboard is in use from its first input until it goes away,
-and a device's own built-in controls are in use from the start.
+A controller or a keyboard is in use from its first input until it goes away, and a device's own built-in controls,
+which a keyboard is not, are in use from the start.
 
 ## Rationale
 
@@ -48,6 +50,8 @@ and a device's own built-in controls are in use from the start.
 - Given a game playing with touch controls shown, when a controller is connected and gives its first input,
   or a key of a keyboard is pressed, then the touch controls are no longer drawn over the picture;
   and when that controller or keyboard goes away, then they are drawn again.
+- Given a keyboard or a controller in use, when the player chooses to show the touch controls, then they are drawn,
+  and each registers when pressed.
 - Given a console with a touch screen of its own, when a finger presses the emulated screen beside the touch controls,
   then the touch reaches the game as [`REQ-0179`][req179] has it, and no control is pressed.
 - Given a touch that begins outside every control, when it is made, then the game reads no control.
@@ -69,9 +73,12 @@ and a device's own built-in controls are in use from the start.
   "Every emulated button of the running system" becomes every control of the console's standard controller,
   as the project's judgement: touch controls for other accessories are not asked for here.
   The slide of a finger is added, also as the project's judgement.
-- The statement's second sentence is the project's reading of "in use", and is listed for the owner.
-  With it a handheld with its own buttons is never drawn over, which [`REQ-0030`][req30] checks,
-  and a computer with a touch screen that is played from its keyboard is not drawn over either.
+- The statement's second sentence, and the player's choice to show the controls, are the project's reading of "in use",
+  and are listed for the owner.
+  With them a handheld with its own buttons is not drawn over when a game starts, which [`REQ-0030`][req30] checks.
+  A computer with a touch screen that is played from its keyboard is not drawn over either,
+  and its player can still bring the touch controls back, since its keyboard never goes away.
+  A keyboard is not built-in controls, so a computer folded flat shows them until a key is pressed.
 - The four presses at once are the project's own figure.
 - This departs from two ADRs, which place touch controls on phones only:
   ADR 0021's table has "Touch controls on phones | Shells",

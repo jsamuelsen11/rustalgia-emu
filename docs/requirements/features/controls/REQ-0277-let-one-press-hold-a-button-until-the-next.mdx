@@ -49,10 +49,12 @@ that control is pressed again or the game is reset or closed, and should show wh
 - Seed I-13 reads "Rustalgia should let a press toggle a hold of an emulated button"; its check is the first criterion.
   This file adds to the seed, as the project's judgement: held buttons are shown,
   and a reset or a closed game ends a hold.
-- A hold is the player's, not the game's: it stays through a restored save state,
-  as a button held by hand does under [`REQ-0176`][req176].
-  That is the project's judgement, and is listed for the owner.
-- The second check reads the interface as a screen reader does, not the picture.
+- A hold stays through a restored save state, as a button held by hand does under [`REQ-0176`][req176].
+  It ends at a reset because a reset starts the console afresh, and the statement says so;
+  a button held by hand would stay down there.
+  Both are the project's judgement, and are listed for the owner.
+- The second check reads the interface as a screen reader does, not the picture
+  (that a test can read it so is from memory).
   How a held button is shown is design; what a screen reader says of it is for RQ2-06.
 - Pausing and resetting are requirements of starting and controlling a game, for RQ2-04.
 - These checks need only a computer, a virtual controller, and test programs.

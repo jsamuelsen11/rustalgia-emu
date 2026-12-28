@@ -30,8 +30,8 @@ must keep each mapping from one start to the next, and must let the player retur
   A library can say "where a button or axis is on the device" once it knows the device,
   on an iPhone "Users remap controls in Settings" before an app sees them,
   and "a browser may trim buttons and axes against fingerprinting" ([`R2-13`][r213-apis]).
-- The research's own list for the layer that reads the device asks for a mapped path and "a raw path for pressure
-  and gyroscope" beside it ([`R2-13`][r213-imp]).
+- The research's own list for the layer that reads the device asks for "a raw path for pressure
+  and gyroscope" ([`R2-13`][r213-imp]); that it stands beside a mapped path for everything else is an inference.
 - Source: seed F-10; [`R1-92`][r192-imp]; [`R2-13`][r213-imp]; [`R2-13`][r213-map]; [`R2-13`][r213-apis];
   [`R3-11`][r311-guide]; the owner's decision of 2026-12-28 on the seed's words.
 
@@ -74,7 +74,10 @@ must keep each mapping from one start to the next, and must let the player retur
 - Whether a mapping can differ from game to game is a question of settings, for RQ2-11.
 - How the player is shown a control's name follows [`REQ-0074`][req74]; the screens are design.
 - ADR 0021 places mapping outside the emulated console; this file does not rest on it.
-- Pointing with a mouse or a finger is not a button, key, stick, or trigger; [`REQ-0279`][req279] holds it.
+- Pointing with a mouse or a finger is not a button, key, stick, or trigger;
+  [`REQ-0279`][req279] holds it for a light gun and for a touch screen.
+  A mouse of the device that moves an emulated mouse is held by no file.
+  It is left to the console that has such an accessory, among those [`REQ-0175`][req175] plugs in, for RQ2-20.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
   That Linux lets a test make a virtual controller is from memory.
 
@@ -94,4 +97,4 @@ must keep each mapping from one start to the next, and must let the player retur
 [req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
-[req279]: REQ-0279-point-at-an-emulated-screen-with-a-finger-a-mouse-or-a-controller.mdx
+[req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx

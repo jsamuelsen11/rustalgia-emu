@@ -15,7 +15,7 @@ date: 2026-12-28
 
 Rustalgia must give a game no input from a stick or a trigger that is at rest,
 and must let the player set how far a stick moves before it counts.
-A stick is at rest within 5 percent of its travel from its centre, or within the distance the player has set,
+A stick is at rest within the distance set, which is at least 5 percent of its travel until the player changes it,
 and a trigger is at rest at the value it reports untouched, wherever in its range that is.
 
 ## Rationale
@@ -52,8 +52,8 @@ and a trigger is at rest at the value it reports untouched, wherever in its rang
 ## Notes
 
 - The 5, 15, and 20 percent are the project's own figures.
-  The 5 percent is the least a default may ignore; a default that ignores more meets this file,
-  and the notes record one of about 24 percent.
+  The 5 percent is the least a default may ignore, and the player may set less;
+  a default that ignores more meets this file, and the notes record one of about 24 percent.
 - The shape of the ignored area, and whether a rest value is measured or assumed, are design.
 - These checks need only a computer, virtual controllers, and test programs.
   That a test can make a virtual controller with chosen rest values is from memory.
