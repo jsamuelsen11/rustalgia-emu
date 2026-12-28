@@ -1,0 +1,77 @@
+---
+id: REQ-0201
+title: Keep a patched game's saves and states apart
+category: data-and-storage
+subcategory: game-identity
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Keep a patched game's saves and states apart
+
+## Statement
+
+Rustalgia should keep the [saves][g-save]
+and the [states][g-state] of a game played with a patch apart from those of the same game played without it,
+and from those of the game played with another patch.
+
+## Rationale
+
+- A patch changes a game's contents when the game loads ([`REQ-0142`][req142]).
+  A state holds the machine as the unpatched game left it,
+  so loading it into the patched game runs changed code on memory it did not make (inference).
+- A save often still works across a translation, but a larger change can misread it,
+  or write one that the game as it was cannot read.
+  No research note says so; it is the project's judgement.
+- The studied emulators count the patch into what a game is.
+  One works out a game's fingerprint after a patch is applied ([`R1-50`][r150-games]),
+  so a patched game is another game to it (inference),
+  and another's recordings of play hold the fingerprints of the game and of any patch ([`R2-11`][r211-patch]).
+- Source: [`R1-50`][r150-games]; [`R2-11`][r211-patch]; [`REQ-0142`][req142]; the owner's decision of 2026-12-28.
+  The notes show the practice; no research note states the need, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program with a save and a state, and a patch the project made for it,
+  when the program is played with the patch for the first time, then it starts with no save,
+  and none of the states made without the patch is offered.
+- Given that the patched program then saves and a state is made, when the program is played without the patch,
+  then its own save and states are as they were, to the byte.
+- Given two patches for one test program, when the program is played with each in turn and saves,
+  then each keeps a save of its own.
+- Given a patch already used, whose file has since been renamed, when the player picks it again for the same program,
+  then the save and the states made with that patch are there.
+- Given the save of the unpatched program copied out, when the player brings it in for the patched program,
+  then the patched program goes on from it, and the unpatched program's save is unchanged.
+- Given a state made without the patch, when the player brings it in for the program played with the patch,
+  then Rustalgia refuses it with a message, and the game keeps running.
+
+## Dependencies
+
+- Serves [`REQ-0200`][req200]: a game is known by its contents, and a patch changes them.
+- Needs [`REQ-0142`][req142]: a game is played with a patch the player chose.
+- Needs [`REQ-0119`][req119]: its copy is how the player carries a save across.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-28 that both the saves and the states are kept apart,
+  and that the player carries a save across with the copy of [`REQ-0119`][req119].
+- This answers what [`REQ-0142`][req142] left to RQ2-12.
+- What else a state refuses is for RQ2-03.
+- The patches in the checks are made by the project for its own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r150-games]: ../../../research/emulators/nintendo/R1-50-bsnes.mdx#games-options-and-per-game-rules
+[r211-patch]: ../../../research/topics/techniques/R2-11-media-formats.mdx#patches
+[req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req142]: ../../emulation/game-files-and-firmware/REQ-0142-play-a-game-with-a-patch-the-player-chose.mdx
+[req200]: REQ-0200-know-a-game-by-its-contents.mdx

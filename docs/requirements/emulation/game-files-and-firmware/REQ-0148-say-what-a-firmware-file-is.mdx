@@ -6,7 +6,7 @@ subcategory: game-files-and-firmware
 level: low
 priority: should
 status: provisional
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Say what a firmware file is, and warn when it is the wrong one
@@ -60,7 +60,7 @@ carrying no list of known firmware, and warn before a game starts when the file 
 - This departs from one emulator whose documentation prints the fingerprints of the images it expects
   ([`R1-23`][r123-med]).
   The project cannot work such fingerprints out, since it may hold no firmware,
-  and the research rule is that lists of them are not copied ([research guide][conv]).
+  and the owner decided on 2026-12-27 that Rustalgia carries no list of them.
 - **Legal risk:** a collected list of fingerprints may be protected as a database in the European Union
   ([`R2-11`][r211-keys]; inference, the note says it of lists of game checksums).
 - A fingerprint is a short number worked out from a file's bytes, often called a hash.
@@ -72,9 +72,10 @@ carrying no list of known firmware, and warn before a game starts when the file 
 
 ## Change log
 
+- 2026-12-28: a note no longer rests on the research guide's rule on lists,
+  which the owner's decision of 2026-12-28 changed for games.
 - 2026-12-27: first version.
 
-[conv]: ../../../research/index.mdx#constants-and-tables
 [g-fw]: ../../../glossary/terms.mdx#firmware
 [r118-acc]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#emulators-that-put-accuracy-first
 [r123-med]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#saturn-mednafen-and-its-descendants

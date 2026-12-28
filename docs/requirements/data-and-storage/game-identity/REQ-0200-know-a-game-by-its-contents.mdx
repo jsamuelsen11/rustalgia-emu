@@ -1,0 +1,96 @@
+---
+id: REQ-0200
+title: Know a game by its contents
+category: data-and-storage
+subcategory: game-identity
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Know a game by its contents
+
+## Statement
+
+Rustalgia must know a game by the contents of its file, and not by the file's name, its place, or its container,
+so that the game's [saves][g-save], [states][g-state], and settings follow a file that is renamed, moved,
+or packed again, and two different games whose files have one name never share them.
+
+## Rationale
+
+- Players move, rename, and tidy their files ([`REQ-0109`][req109]).
+  A save tied to a file's name is lost to the player when the name changes,
+  and is handed to another game when a second file takes that name (inference).
+- The studied emulators recognise a game by its contents.
+  One works a fingerprint out from the game's bytes after any copier header is removed ([`R1-50`][r150-games]),
+  another looks a game's description up by such a fingerprint ([`R1-60`][r160-parts]),
+  and one frontend's scanner matches a file by a checksum, a one-file archive by the checksum stored in it,
+  and a disc by a serial read from the image ([`R1-63`][r163-content]).
+- One file of a game comes in several forms: a SNES file may carry 512 bytes of copier data first,
+  and a Nintendo 64 file comes in more than one byte order ([`R2-11`][r211-cart]).
+  They are one game to the player (inference).
+- Source: [`R1-50`][r150-games]; [`R1-60`][r160-parts]; [`R1-63`][r163-content]; [`R2-11`][r211-cart];
+  [`REQ-0109`][req109]; the owner's agreement to this file by name on 2026-12-28.
+  The notes show the practice, and the emulators use it to find a game's description;
+  no research note states the need that saves follow a renamed file, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program with a save, a state, and a setting of its own, when its file is renamed,
+  moved to another folder that Rustalgia can reach, and opened, then it opens with all three.
+- Given the same program packed in a zip archive, when it is opened from the archive, then it opens with the same save,
+  state, and setting.
+- Given a console whose files come with a copier header or in more than one byte order,
+  and the same test program in each such form, when each is opened, then each opens with the same save and state.
+- Given two different test programs whose files have the same name, in two folders, when each is played and saves,
+  then each keeps a save of its own and neither finds the other's.
+- Given a second revision of a test program, different in its contents and put in place of the first under its name,
+  when it is opened, then Rustalgia offers none of the first's states,
+  and does not use the first's save unless the player says so.
+- Given a game listed as missing, when the player shows a file of other contents as its new place,
+  then Rustalgia says that the file is not the same game, asks before it carries the saves and settings across,
+  and carries no state across.
+
+## Dependencies
+
+- Needs [`REQ-0109`][req109]: a missing game is found again; its third check is the one the last check here extends.
+- Needs [`REQ-0141`][req141]: a cartridge game is played from a zip archive.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note states the need.
+- What counts as the same game is the project's reading, and is listed for the owner:
+  the same contents in another container, in another byte order, or behind a copier header are one game;
+  another revision or another region of a game is a different game; and a state is never carried from one to another,
+  since it holds the machine as that game left it.
+- How Rustalgia works out which game a file is, is design.
+- This answers what [`REQ-0109`][req109] left to RQ2-12, telling that a file with another name is the same game.
+- It answers part of what [`REQ-0119`][req119] left:
+  a save or state that Rustalgia keeps belongs to a game known by its contents.
+  A cartridge save in the common form is the bare contents of the chip, with no header
+  (from memory, in [`R2-11`][r211-save]),
+  so it cannot say which game it is of; the player brings it in for the game they choose,
+  and [`REQ-0119`][req119] refuses one that does not fit.
+- The discs of one game are one game, as [`REQ-0140`][req140] says,
+  and a game played with a patch is [`REQ-0201`][req201]'s.
+- How a game is named and shown in the library is for RQ2-04, and the layers of a game's settings are for RQ2-11.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r150-games]: ../../../research/emulators/nintendo/R1-50-bsnes.mdx#games-options-and-per-game-rules
+[r160-parts]: ../../../research/emulators/multi-system/R1-60-ares.mdx#parts-and-the-boundary
+[r163-content]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-content-achievements-and-security
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req109]: ../missing-and-damaged-files/REQ-0109-keep-a-missing-game-listed.mdx
+[req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req141]: ../../emulation/game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req201]: REQ-0201-keep-a-patched-games-saves-and-states-apart.mdx

@@ -1,0 +1,79 @@
+---
+id: REQ-0203
+title: Show what a cartridge was taken to be, and let the player correct it
+category: data-and-storage
+subcategory: game-identity
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show what a cartridge was taken to be, and let the player correct it
+
+## Statement
+
+Rustalgia must show the player what it took a game's cartridge hardware and save memory to be, and where that came from,
+must let the player correct it for that game, and must keep the [save][g-save] that was there when they do.
+
+## Rationale
+
+- Telling a cartridge from its file fails for some games.
+  One studied emulator detects the kind of save automatically by default,
+  which its manual calls "not fail-safe in all cases",
+  and two named games detect the wrong size ([`R1-35`][r135-state]).
+- Other emulators let the player say:
+  in one the save memory is either forced or detected on the first access that reveals it ([`R1-32`][r132-cart]),
+  and another takes a file for each game that names the kind of save ([`R1-11`][r111-multi]).
+- A game with the wrong save memory cannot save, or loses what it saved (inference).
+  A player who cannot see what was taken cannot tell this fault from a fault of the game.
+- One study finds that "a per-game override that is visible data is cheap and worth having" ([`R1-65`][r165-imp]).
+- Source: [`R1-35`][r135-state]; [`R1-32`][r132-cart]; [`R1-11`][r111-multi]; [`R1-65`][r165-imp].
+  That the save which was there is kept is the project's judgement; no research note states it.
+
+## Acceptance criteria
+
+- Given a test program whose file states its save memory, when the player opens what Rustalgia shows of the game,
+  then it names the kind and size taken, and says they came from the file.
+- Given a test program whose save memory came from an entry of the data in the form Rustalgia ships,
+  and one for which neither the file nor the data says, when the same is opened for each,
+  then the first is shown as from Rustalgia's data and the second as a guess.
+- Given a game whose save memory was guessed, when the player sets another kind or size and starts the game,
+  then the test program finds the kind and size the player set, and Rustalgia shows them as the player's choice.
+- Given a game with a save, when the player corrects its save memory, then the save that was there is still kept,
+  unchanged to the byte, and the player can copy it out.
+- Given a correction under which the game has since saved, when the player takes the correction back,
+  then Rustalgia shows what it took before, the game has the save it had before the correction,
+  and the save made under the correction is kept apart and not overwritten.
+- Given a correction made for one game, when another game of the same console is opened,
+  then what Rustalgia took for that game is unchanged.
+- Given a correction that names a size which the chosen kind of save memory cannot have, when the player sets it,
+  then Rustalgia refuses it with a message, and what it took for the game is unchanged.
+
+## Dependencies
+
+- Needs [`REQ-0202`][req202]: what Rustalgia takes a cartridge to be, and from where.
+- Needs [`REQ-0119`][req119]: the save that was there can be copied out.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- A correction can change an emulated result, so [`REQ-0127`][req127] and [`REQ-0128`][req128] hold for it.
+- How a correction is layered with a game's other settings, and how it is reset, are for RQ2-11.
+- A correction is the player's own, for their own game; Rustalgia ships none ([`REQ-0204`][req204]).
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r111-multi]: ../../../research/topics/systems/nintendo/R1-11-game-boy-advance-family.mdx#multi-system-emulators
+[r132-cart]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#memory-and-cartridge-hardware
+[r135-state]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-state-is-saved
+[r165-imp]: ../../../research/emulators/multi-system/R1-65-delta.mdx#implications-for-rustalgia
+[req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req202]: REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req204]: ../game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx

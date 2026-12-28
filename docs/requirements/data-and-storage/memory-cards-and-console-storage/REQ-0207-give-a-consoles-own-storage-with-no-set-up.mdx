@@ -1,0 +1,76 @@
+---
+id: REQ-0207
+title: Give a console's own storage ready with no set-up
+category: data-and-storage
+subcategory: memory-cards-and-console-storage
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Give a console's own storage ready with no set-up
+
+## Statement
+
+For every console that kept [saves][g-save] in storage of its own, Rustalgia must by default give a game that storage,
+of the console's standard size, ready to save to.
+
+## Rationale
+
+- Some consoles kept saves inside themselves.
+  The Saturn has 32 KiB of battery-backed memory ([`R1-02`][r102-save]); the Wii has flash with a file system,
+  the Xbox a hard disk with a file system of its own, and the 3DS flash and a card ([`R1-03`][r103-mem]).
+- A player of Rustalgia expects to save with nothing to set up ([`REQ-0001`][req1]).
+  A game that finds no storage, or storage that was never made ready, cannot save (inference).
+- Emulators present such storage in a form of their own: saves as folders for the Wii and the 3DS
+  (inferences, in [`R1-03`][r103-mem]).
+- Source: [`R1-02`][r102-save]; [`R1-03`][r103-mem]; [`REQ-0001`][req1];
+  the owner's agreement to this file by name on 2026-12-28.
+  The notes give the facts of such storage; no research note says that it is ready by default,
+  which is the project's judgement.
+
+## Acceptance criteria
+
+- Given each console that kept saves in storage of its own,
+  when the published description of what Rustalgia emulates is read, then it names that storage and its standard size.
+- Given a test program that reports the storage it finds, when it runs with settings at their defaults,
+  then it reports the size that the published description names for its console.
+- Given new storage, when a test program lists what is in it and then saves,
+  then it finds storage that is empty of saves and accepted by the test program, and the save succeeds.
+- Given a test program that writes saves until the storage is full, when it writes one more,
+  then it gets the answer the real console gives when full, and the saves already there are kept.
+- Given a build in which such a console starts with its storage absent or not made ready, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "keep its saves" there needs the storage to be present with no set-up.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note gives the default.
+  It is the twin of [`REQ-0178`][req178], which asks the same of a memory card.
+- **Legal risk:** the Wii's flash is encrypted with a key of each console,
+  and the 3DS's storage is encrypted ([`R1-03`][r103-mem]).
+  [`REQ-0058`][req58] and [`REQ-0059`][req59] bind this file: the emulated storage holds no key and decrypts nothing.
+- Whether games share the storage is [`REQ-0205`][req205]'s.
+- The settings a console keeps in its own memory are for RQ2-11, and what one console's storage holds beyond saves,
+  such as updates and add-on content that a player supplies, is for RQ2-20 (the owner's decision of 2026-12-28).
+- Where the storage's files live is [`REQ-0100`][req100]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r103-mem]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#memory-buses-and-storage
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req205]: REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx

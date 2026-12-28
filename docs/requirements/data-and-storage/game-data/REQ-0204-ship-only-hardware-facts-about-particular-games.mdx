@@ -1,0 +1,160 @@
+---
+id: REQ-0204
+title: Ship only hardware facts about particular games
+category: data-and-storage
+subcategory: game-data
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Ship only hardware facts about particular games
+
+## Statement
+
+Rustalgia must ship, about particular games,
+only what recognises a game and the facts of its hardware that its file cannot state
+(the kind and size of its save memory, the hardware in its cartridge, and an add-on the game needs),
+with no name of a game and no entry that changes a game's contents or how accurately it is emulated,
+and may take such a list from a collection made by others only under a licence
+that lets the data be given away beside Rustalgia, in files of its own.
+Data about a particular game is anything Rustalgia ships that applies to one game and not to every game of its console.
+
+## Rationale
+
+- Some games cannot be played without a fact their file does not hold.
+  The Nintendo 64's original header has no field for the kind of save,
+  and "emulators normally work using a game database which matches games using checksum";
+  one Saturn emulator chooses the cartridge for each game from a list,
+  because some games need one and some crash with one inserted ([`R1-02`][r102-save]).
+- Many emulators ship a second kind of data: fixes that hide a gap in the emulation for one game.
+  One PlayStation 2 emulator's list holds 12,916 entries, 4,849 of them with a fix ([`R1-42`][r142-db]),
+  and its grade of "playable" then describes play with the fixes on, not agreement with the hardware
+  (inference, in [`R1-42`][r142-db]).
+- Such data stays in projects that lead on speed and is refused by those that lead on accuracy
+  (inference, in [`R1-90`][r190-data]).
+  Per-game data is marked in six of the seven studies of disc-console emulators; the seventh is silent
+  ([`R1-92`][r192-class]).
+- The owner decided on 2026-12-27 that Rustalgia ships hardware facts only, and no fix for a particular game.
+- The project may hold no commercial game, so it cannot work out the fingerprints of sold games itself (inference);
+  a list of them can only come from a collection that others made.
+- Checksums and kinds of save are facts and not original works
+  (inference, in [`R0-03`][r003-data]),
+  but the three public catalogues differ in licence ([`R2-11`][r211-keys]; [`R0-05`][r005-multi]).
+  The owner decided on 2026-12-28 that a list may be taken from such a collection,
+  but only from one whose licence allows it, with its notices carried.
+- Source: [`R1-02`][r102-save]; [`R1-42`][r142-db]; [`R1-90`][r190-data]; [`R1-92`][r192-class]; [`R2-11`][r211-keys];
+  [`R0-03`][r003-data]; [`R0-05`][r005-multi]; the owner's decisions of 2026-12-27 and 2026-12-28.
+  No research note recommends taking a list from a catalogue, or leaving names out; those are the owner's decisions.
+
+## Acceptance criteria
+
+- Given a release, when a tool reads every entry of its data about particular games,
+  then each entry holds only what recognises a game, which is a fingerprint of its contents or a code its file carries,
+  and fields from the set that the data's description names; each field of that set is a kind or size of save memory,
+  a kind of cartridge hardware, or an add-on a game needs.
+- Given an entry that holds a change to a game's contents, a setting of the emulation, or a field outside that set,
+  when the data is checked, then the check fails.
+- Given the same data, when a tool reads it, then no entry holds a game's name or title.
+- Given a build from which the data about particular games is removed, when the tests of accuracy run,
+  then each gives the result it gave with the data,
+  apart from a test whose program is told by an entry what its cartridge carried.
+- Given data taken from a collection made by others, when a release is read,
+  then the data is in files of its own and not built into the program,
+  the record of its origin gives the day or version taken,
+  and the notice that the collection's licence asks for is among the notices the release carries.
+- Given data from a collection whose licence does not let it be given away beside Rustalgia in files of its own,
+  or from a source whose recorded judgement is that nobody reads its content, or that has no recorded judgement,
+  when a build is checked, then the check fails.
+- Given a recording of play of a game whose hardware was taken from an entry,
+  when it is opened on a build whose data says otherwise of that game, then it gives the result it gave when made.
+
+## Dependencies
+
+- Needs [`REQ-0057`][req57]: it has each shipped file's origin and licence recorded, and fails a build without them;
+  this file adds only what that one does not say.
+- Needs [`REQ-0157`][req157]: a collection is taken only if its recorded judgement lets its content be read.
+- Needs [`REQ-0194`][req194]: the place where a build shows the notices of others' code;
+  this file puts the collection's notice there too.
+- Needs [`REQ-0128`][req128]: a recording carries what its result depends on, the game's hardware included.
+- Needs [`REQ-0177`][req177]: the kinds of cartridge hardware an entry may name.
+
+## Notes
+
+- Not proposed as `provisional`: every check reads the shipped data, a build, or a test program's result.
+- The owner decided on 2026-12-27 that Rustalgia ships only hardware facts and no fix for a particular game,
+  and on 2026-12-28 that a list may be copied from a catalogue, only from one whose licence fits,
+  and that the data holds no names of games.
+  All three are listed for the owner in the pull request.
+- The reason for no names: compatibility lists appear in the filings against emulators ([`R0-02`][r002-imp]);
+  that a shipped list naming games is like one is an inference.
+  Whether and how the library shows a game's proper name is decided with RQ2-04.
+  A catalogue's entries name their games (from memory), so data taken from one has its names removed.
+- A fix is refused whatever it is called: an entry may say what the real cartridge was, never how to emulate it.
+- [`REQ-0059`][req59] binds the fields: an entry may name a kind of lock-out chip,
+  never a value that is a key or comes from one.
+- This departs from the research in three places.
+  [`R1-61`][r161-imp] recommends "Bundle no boot image, cheat table, or game database".
+  [`R2-11`][r211-keys] records the research rule of its day against copying lists of checksums.
+  [`R1-90`][r190-data] says five studies recommend that such a list "be counted debt with a reason for each entry";
+  this file refuses fixes outright.
+- [`REQ-0148`][req148] is unchanged in what it requires: Rustalgia carries no list of the fingerprints of firmware.
+- ADR 0002 and ADR 0006 also hold the rule on such material:
+  ADR 0002 says that material under CC BY-SA 4.0 "may be used",
+  kept in separate data files that ship beside the program, and ADR 0006 that it is "never merged into code".
+  This file reads the "copying" that ADR 0006 forbids in its open tier as the copying of code,
+  a reading listed for the owner; a list of data under a licence that allows it is what ADR 0002 says may be used,
+  in files of its own.
+- An ADR is to record the decisions: no per-game fixes, a list taken under a licence that allows it, and no names.
+  They answer ADR 0012's line "Not decided: whether Rustalgia ships corrections for particular games."
+  No ADR is written in this change; it is noted for the ADR work.
+- What the research found on the day it read them: one collection, libretro's, is published under CC BY-SA 4.0
+  ([`R0-03`][r003-data]); No-Intro's data has a licence of its own, under which the data "may be freely used" only so
+  far as the site's operator holds the rights; and Redump states no licence and carries a bare copyright notice
+  ([`R0-04`][r004-refs]; [`R0-05`][r005-multi]).
+  By this file only the first could be taken, and no list at all from the other two.
+- **Legal risk:** Rustalgia's licence is GPL-3.0 "or later",
+  and CC BY-SA 4.0 material "can enter a GPLv3 work but not one licensed" so ([`R0-03`][r003-ver]).
+  Such data may therefore never be built into the program.
+  It ships beside it in files of its own, which the same note reads as an aggregate that keeps its own licence
+  (inference there); the fifth criterion checks that.
+- **Legal risk:** a collected list may be protected in the European Union though single facts are not.
+  The maker of a database made with "substantial investment" may prevent the taking "of the whole
+  or of a substantial part" of it ([`R0-04`][r004-tables]), and a licence is the only answer this file gives to that.
+- **Legal risk:** no court decision was found on whether a hash of a copyrighted file is protected or infringes,
+  and no dispute over lists of hashes was found ([`R0-04`][r004-single]; [`R0-04`][r004-refs]).
+- **Legal risk:** the one collection whose licence allows it imports the other two catalogues,
+  and its README names no permission from them ([`R0-04`][r004-refs]).
+  So its right to license their data is unproven, and a licence that fits does not prove a right to give (inference).
+- How the fourth check is run, and which tests count as tests of accuracy, are for RQ2-08.
+- A cheat list is [`REQ-0064`][req64]'s, and stays barred.
+- This answers what [`REQ-0057`][req57] and [`REQ-0020`][req20] left to RQ2-12.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r002-imp]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#implications-for-rustalgia
+[r003-data]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#the-repositorys-documents-and-data
+[r003-ver]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#which-versions-only-or-later-or-a-proxy
+[r004-refs]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#constants-how-references-and-projects-treat-them
+[r004-single]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#constants-single-values-and-short-sequences
+[r004-tables]: ../../../research/topics/policy/R0-04-glossary-and-conventions.mdx#constants-tables-and-collections
+[r005-multi]: ../../../research/topics/policy/R0-05-source-map.mdx#multi-system-references-and-archives
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r142-db]: ../../../research/emulators/sony/R1-42-pcsx2.mdx#the-game-database
+[r161-imp]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#implications-for-rustalgia
+[r190-data]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#verification-firmware-per-game-data-and-tools
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r211-keys]: ../../../research/topics/techniques/R2-11-media-formats.mdx#keys-checks-and-provenance-by-format
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req148]: ../../emulation/game-files-and-firmware/REQ-0148-say-what-a-firmware-file-is.mdx
+[req157]: ../../project-and-engineering/what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req177]: ../../emulation/accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req20]: ../../emulation/consoles-and-models/REQ-0020-emulate-the-saturn.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req64]: ../../legal-privacy-and-security/legal-limits/REQ-0064-ship-no-cheat-list.mdx
