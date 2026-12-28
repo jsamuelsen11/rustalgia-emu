@@ -1,0 +1,100 @@
+---
+id: REQ-0183
+title: Start a game's clock from the device's time
+category: emulation
+subcategory: accessories
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Start a game's clock from the device's time
+
+## Statement
+
+By default a clock in an emulated console or cartridge must, when a game starts,
+show the device's local date and time or, for a clock that holds no date,
+have advanced by the device time passed since the clock's value was last stored,
+and must from then on advance only with emulated time.
+
+## Rationale
+
+- Some games keep a clock, in the cartridge or the console, so that days pass in the game as they do outside it.
+  A cartridge's clock "must keep time between sessions" (inference, in [`R1-01`][r101-mem]).
+  Not every such clock holds a date: a Game Boy cartridge's counts days, hours, minutes,
+  and seconds from a moment the game chooses (from memory), so the device's date cannot be written into it.
+- A clock that follows the device during play makes two runs of one recording differ.
+  One studied emulator sets its clock again from the host before every frame,
+  which makes runs differ unless it is turned off (inference, in [`R1-34`][r134-state]).
+- A clock on emulated time repeats exactly, and pause, speed, and states do not disturb it
+  ([`R1-30`][r130-state]; [`R1-31`][r131-time]).
+  Games also check it against the machine:
+  the author of one emulator explains that "several games check if the RTC
+  and the CPU/timer ticks are aligned" ([`R1-33`][r133-poor]).
+- Emulated time alone has a cost: fast-forward pushes the clock ahead of the real day,
+  and one emulator's user then had a game report tampering ([`R1-33`][r133-poor]).
+- Taking the device's time once, at the start, makes it an input that a recording can hold:
+  one studied emulator takes a replay's clock from the host's time or from one the player sets,
+  and writes it into the replay (inference, in [`R2-08`][r208-det]).
+- Source: [`R1-01`][r101-mem]; [`R1-30`][r130-state]; [`R1-31`][r131-time]; [`R1-33`][r133-poor]; [`R1-34`][r134-state];
+  [`R2-08`][r208-det]; the owner's decision of 2026-12-27.
+  The notes show the trade-off; no research note recommends a default.
+
+## Acceptance criteria
+
+- Given a device set to a known date, time, and time zone, and a test program that reads a clock that holds a date,
+  when the program starts with settings at their defaults, then it reads that local date and time.
+- Given the same program, when it is fast-forwarded through 60 emulated minutes,
+  then its clock has advanced by exactly 60 minutes.
+- Given the same program, when play is paused for 10 minutes and goes on, then its clock has not advanced.
+- Given the same program closed on one day, when it is started on the next,
+  then it reads the device's date and time of that next day.
+- Given a test program whose clock holds no date, closed after the clock's value was stored,
+  when it is started 24 hours of device time later, then its clock has advanced by 24 hours from the stored value.
+- Given a build in which the clock follows the device's clock during play, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0125`][req125]: the device's time enters only as an input recorded with the run.
+  Its first check replays a program that reads a clock on another day and in another time zone.
+
+## Notes
+
+- Proposed as `provisional`: the first console with a clock confirms it, by its design and by these checks,
+  which need only a computer.
+- The owner decided on 2026-12-27 that this is the default, and that this file is a `must`,
+  knowing that no note recommends a default.
+  [`REQ-0125`][req125] left the question to this item and to RQ2-12.
+- Risk: after a long fast-forward the clock is ahead of the device, and the next start sets it back.
+  A game that compares the two may then report tampering, as the research records
+  for one emulator ([`R1-33`][r133-poor]).
+  Nothing measured says how many games do.
+  A clock that holds no date is never set back, so after a fast-forward it stays ahead.
+- The branch for a clock that holds no date is the project's reading of the owner's decision,
+  and is listed for the owner.
+- "When a game starts" is a start from the game's file or a reset by the player.
+  A restored state brings the clock it was saved with, as part of the machine;
+  what a state does on a later day is for RQ2-03.
+- What is kept of a clock with a game's save, and what a save made by another emulator carries, are for RQ2-12.
+- A time that the player sets in place of the device's is a setting, for RQ2-11.
+- In an online session every player's machine takes the one recorded start time, as [`REQ-0125`][req125] asks;
+  the rest is for RQ2-05.
+- No seed holds this.
+  ADR 0009 also has the host's time enter only through a clock whose mode is saved.
+- ADR 0010 lets the host's time enter at a load, at a reset, or at a frame boundary.
+  This default is narrower, a start and a reset only, and is not in conflict with it.
+- The 60 minutes, the 10 minutes, and the 24 hours of the checks are the project's own figures.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#memory-buses-and-cartridges
+[r130-state]: ../../../research/emulators/nintendo/R1-30-sameboy.mdx#state-rewind-and-debugging
+[r131-time]: ../../../research/emulators/nintendo/R1-31-gambatte.mdx#time-the-processor-and-staying-in-step
+[r133-poor]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#what-works-poorly
+[r134-state]: ../../../research/emulators/nintendo/R1-34-melonds.mdx#save-states-and-saves
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[req125]: ../processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx

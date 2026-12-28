@@ -1,0 +1,74 @@
+---
+id: REQ-0169
+title: Follow a picture that changes shape during play
+category: emulation
+subcategory: picture
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Follow a picture that changes shape during play
+
+## Statement
+
+Rustalgia must reproduce a console's picture when a game changes its size, the width of its dots, or its interlacing,
+between frames or within one, and must carry with each frame the proportions that the console's own display gave it.
+
+## Rationale
+
+- A console's picture is not one fixed grid.
+  A SNES game can turn on a picture 512 dots wide, and interlacing offsets alternate fields by half a line;
+  one wiki lists 32 games that use one or the other ([`R2-04`][r204-hw]).
+- The dots are not square: the NES, the SNES, the Master System, and the Genesis in its 256-dot mode share one dot rate,
+  whose dots are 8 wide to 7 high ([`R2-04`][r204-screen]).
+  A picture shown with square dots is the wrong shape.
+- The research asks that each frame carries its dot shape, the width of each line, and
+  which field it is ([`R2-04`][r204-imp]).
+  One widely used interface has no place for a field or for a line's width ([`R2-10`][r210-io]),
+  and the shape it gives is one that a frontend "may ignore" ([`R2-04`][r204-screen]).
+- Source: [`R2-04`][r204-hw]; [`R2-04`][r204-screen]; [`R2-04`][r204-imp]; [`R2-10`][r210-io].
+
+## Acceptance criteria
+
+- Given a test program that changes the width of its picture between two frames, when it runs,
+  then each frame has the width the program set, and nothing of the earlier frame remains in the later one.
+- Given a test program that changes the width of its dots part way down a frame, when it runs,
+  then each line of that frame has the width set for it.
+- Given a test program that draws an interlaced picture, when it runs, then both fields are reproduced,
+  each in its turn and each marked as the field it is.
+- Given each frame of each of those programs, when its proportions are read,
+  then they are the ones the published description states for that size and dot width.
+- Given a test program that changes the size of its picture at every frame for 600 frames, when it runs,
+  then every frame is reproduced and no error is raised.
+- Given a build that gives every frame the proportions of the first,
+  when the fourth check runs on the first check's program, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "show its picture" there means the picture in every shape a game gives it.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- No seed holds this.
+  ADR 0009 has pictures cross "with their metadata", and does not list what that is.
+- The 600 frames of the fifth check are the project's own figure.
+- This file holds that each frame's shape is known and carried.
+  How a picture of that shape is fitted to a window or a screen, and what is cropped, is for RQ2-17.
+- How fine a console's picture timing has to be for a change within a line is for RQ2-20 and RQ2-08.
+- The 3DS's picture in depth, which [`REQ-0016`][req16] leaves open, is one console's own, and is for RQ2-20.
+- A console with more than one screen is [`REQ-0004`][req4]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r204-hw]: ../../../research/topics/techniques/R2-04-video-2d.mdx#what-the-hardware-asks-the-grain-of-a-write
+[r204-imp]: ../../../research/topics/techniques/R2-04-video-2d.mdx#implications-for-rustalgia
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[r210-io]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#frames-audio-and-input
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req4]: ../consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

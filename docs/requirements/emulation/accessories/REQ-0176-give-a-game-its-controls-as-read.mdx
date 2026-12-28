@@ -1,0 +1,84 @@
+---
+id: REQ-0176
+title: Give a game its controls as they stand when it reads them
+category: emulation
+subcategory: accessories
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give a game its controls as they stand when it reads them
+
+## Statement
+
+At each read of an accessory, a game must receive what the real accessory would answer at that emulated moment
+for the input recorded, including in the first frame after a start, a reset, or a restored state.
+
+## Rationale
+
+- The moment a game reads a controller is part of the machine: it decides which frames lag
+  ([`R2-13`][r213-sum]; [`R2-13`][r213-poll]),
+  and whether an old replay still plays back (the note's inference, in [`R2-13`][r213-poll]).
+  One studied emulator records two faults in the first frame from getting it wrong ([`R2-13`][r213-poll]),
+  and the research asks that the first frame after power-on and after a load is tested ([`R2-13`][r213-imp]).
+- A game decides when it reads, and may read more than once in a frame;
+  some NES games read again until two reads match ([`R2-13`][r213-poll]).
+- An accessory answers by its own timing, which games lean on.
+  One game needs a line of the Genesis controller high within about 70 processor cycles,
+  and another needs it low for about 15 ([`R2-13`][r213-present]).
+  The six-button controller of the Genesis steps through its reports and falls back after a set time,
+  a count that one emulator matched to a public-domain test program ([`R2-13`][r213-present]).
+- What an accessory answers when idle matters too: after eight reads the NES controller returns ones,
+  and bits that nothing drives keep the last value on the bus, which some games depend on ([`R2-13`][r213-present]).
+- A restored state must not lose what the player is holding.
+  One studied emulator takes the held buttons from the live controls after a load ([`R2-13`][r213-struct]).
+- Source: [`R2-13`][r213-sum]; [`R2-13`][r213-present]; [`R2-13`][r213-poll]; [`R2-13`][r213-struct];
+  [`R2-13`][r213-imp]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program that reads its controller in the first frame after a start,
+  and a button held from before the start, when it runs, then it reads the button as held; the same holds after a reset.
+- Given a button that the player holds while a [save state][g-state] is restored, when the game next reads,
+  then it reads the button as held.
+- Given a test program that reads its controller twice in one frame, when it runs with recorded input,
+  then both reads give what the accessory answers, at their moments, for the input recorded for that frame,
+  and a replay gives the same reads.
+- Given a public test program that measures an accessory's timing, such as the fall-back of a six-button controller,
+  when it runs, then it reports the result it records for the real accessory.
+- Given a test program that reads a controller more times than the controller has buttons, when it runs,
+  then the extra reads give the value the real controller gives.
+- Given a build in which an accessory answers by the host's time and not by emulated time,
+  when the fourth check runs on a slower host, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: what a game reads from an accessory is part of the result.
+- Needs [`REQ-0125`][req125]: nothing of the host decides what a read returns.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-27 that what games cannot run without is a `must`, and this file is one such.
+- No seed holds this.
+  ADR 0009 also holds the rule: input is recorded for each frame and read at the emulated moment the game reads it.
+  This file does not ask for input finer than a frame; whether a recording holds any is design.
+- Saying which frames a game read its controls in, which the makers of replays ask for ([`R2-13`][r213-poll]),
+  is for RQ2-05.
+- The delay between a press and the picture is for RQ2-07, and mapping a host's controls for RQ2-04.
+- How exact each console's accessories must be beyond this is for RQ2-08 and RQ2-20.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
+[r213-poll]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recording-the-polling-point-and-lag
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r213-sum]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#summary
+[r213-struct]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#how-emulators-structure-devices-and-where-state-restore-bites
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req125]: ../processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx

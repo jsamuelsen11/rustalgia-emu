@@ -1,0 +1,94 @@
+---
+id: REQ-0171
+title: Produce exactly the sound that emulated time calls for
+category: emulation
+subcategory: sound
+seeds: [A-08]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Produce exactly the sound that emulated time calls for
+
+## Statement
+
+Rustalgia must produce, for any length of emulated time,
+exactly the amount of sound that the stated rate of each sound source of the machine gives,
+and the same sound whatever the rate, the buffer, or the pace of the sound output of the [host][g-host].
+
+## Rationale
+
+- A console makes sound at a rate of its own, and a phone or a computer plays sound at another,
+  so the sound is converted somewhere.
+  If the emulated sound depended on the device's rate, two devices could not give the same result.
+- The research would have a console's sound rate stated as an exact ratio of its master clock,
+  and the sound handed over at that rate with its count ([`R2-07`][r207-imp]; [`R2-10`][r210-io]).
+- Keeping the device's pace out of the emulated sound keeps that sound the same on every run
+  (inference, in [`R6-03`][r603-c2]),
+  and a correction to the conversion then never changes a [save state][g-state] or a replay ([`R6-03`][r603-c2]).
+- The sound output's needs are the host's own:
+  the studied emulators steer the rate by up to 0.5 percent to keep a buffer filled,
+  and two switch that off while recording, because file formats expect a constant rate ([`R2-06`][r206-out]).
+- Source: [`R6-03`][r603-c2]; [`R2-07`][r207-imp]; [`R2-10`][r210-io]; [`R2-06`][r206-out];
+  the owner's decisions of 2026-12-14 and 2026-12-27.
+
+## Acceptance criteria
+
+- Given the run of the first check of [`REQ-0129`][req129], when the sound each source produced is counted,
+  then each count is exactly what the source's stated rate gives for that time, with no part of a sample lost.
+- Given a replay of a test program, when it is played with the host's sound output at 44,100 Hz and at 48,000 Hz,
+  then the emulated sound is the same at every frame.
+- Given the same replay, when it is played on a host with no sound device,
+  then the emulated sound is the same at every frame as on a host with one.
+- Given each console, when the published description of what Rustalgia emulates is read,
+  then it states the rate of each sound source, as an exact ratio of the clock it runs from;
+  a rate the game sets is stated as the rule that gives it.
+- Given a build in which the amount of emulated sound depends on the rate of the host's sound output,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the sound is part of the result, counted before the host converts it.
+- Needs [`REQ-0129`][req129]: a sound rate is one of a machine's clocks, kept in exact ratio.
+- Needs [`REQ-0125`][req125]: its fourth check holds the sound, as part of the result, the same at normal speed,
+  with no pacing, fast-forwarded, and with pauses.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and the first console.
+- Seed A-08 said "A core must emit sound at its native rate, stated as an exact ratio of its master clock,
+  with resampling outside the core".
+  Where the conversion sits is a way of building it, which ADR 0009 holds; this file states the need behind it.
+- This departs from [`R2-06`][r206-rec],
+  which would have the part that emulates the console give sound "at a rate the frontend sets"
+  and take a small correction to that rate at any time.
+  The owner chose the seed's side on 2026-12-14 ([`R6-03`][r603-rec]), and confirmed it on 2026-12-27.
+  ADR 0009 stands.
+- ADR 0009 words the rule as one rate for a console.
+  This file asks for the rate of each source, since a machine can have several and a game can set one;
+  the difference is recorded for the check of the ADRs against the requirements.
+- The 24 hours of the first check are the figure of [`REQ-0129`][req129].
+- "The emulated sound" is the sound before the host converts it to its own rate,
+  as [`REQ-0124`][req124] counts the result.
+- What the conversion must keep is for [`REQ-0173`][req173] and [`REQ-0174`][req174].
+  Gaps in the sound and the size of the sound buffer are for RQ2-07, and sound devices for RQ2-17.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r206-out]: ../../../research/topics/techniques/R2-06-audio.mdx#what-the-output-stage-asks-of-the-core
+[r206-rec]: ../../../research/topics/techniques/R2-06-audio.mdx#recommendation
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r210-io]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#frames-audio-and-input
+[r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
+[r603-rec]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#recommendation
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req129]: ../processors-memory-and-timing/REQ-0129-keep-emulated-clocks-in-exact-ratio.mdx
+[req173]: REQ-0173-bring-sound-to-the-devices-rate-without-folding.mdx
+[req174]: REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req125]: ../processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx

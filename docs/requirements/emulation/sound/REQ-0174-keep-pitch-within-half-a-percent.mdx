@@ -1,0 +1,78 @@
+---
+id: REQ-0174
+title: Keep a game's pitch within half a percent
+category: emulation
+subcategory: sound
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep a game's pitch within half a percent
+
+## Statement
+
+At normal speed Rustalgia must never play a game's sound more than 0.5 percent above or below its console's pitch.
+
+## Rationale
+
+- No console's frame rate equals a display's, and a device's sound clock drifts from both,
+  so an emulator that keeps the picture smooth has to play the sound a little fast or slow ([`R2-07`][r207-sum]).
+- Three of the four studied emulators whose limit the note tabulates hold that change to 0.5 percent,
+  and the fourth to 0.25 percent; 0.5 percent is a change in pitch of 8.6 cents (calculated, in [`R2-06`][r206-out]).
+- A console and a display that are further apart cannot be bridged this way:
+  a 50 Hz console on a 60 Hz display is 20 percent off, outside any of these limits
+  (calculated, in [`R2-06`][r206-out]),
+  and the research then takes the sound as the clock instead ([`R2-07`][r207-rec]).
+- Without a limit, a gap of that size could be closed by the sound, and the music would play about three semitones sharp
+  (calculated: 1200 times the base-2 logarithm of 1.2 is 316 cents).
+- Source: [`R2-06`][r206-out]; [`R2-07`][r207-sum]; [`R2-07`][r207-rec].
+  The 0.5 percent is the limit of three of the four whose limit the note tabulates;
+  no research note says it cannot be heard.
+
+## Acceptance criteria
+
+- Given a test program that plays a steady tone of a stated pitch near 1,000 Hz,
+  when it plays for 15 minutes at normal speed, then the tone the host plays stays within 0.5 percent of that pitch,
+  measured over every second.
+- Given the same program on a display whose rate is 0.5 percent from the console's, when it plays for 15 minutes,
+  then the same holds.
+- Given the same program for a 50 Hz console on a 60 Hz display, when it plays for 15 minutes, then the same holds.
+- Given a build that plays the sound 1 percent fast to follow the display, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "play its sound" there means at the console's pitch.
+- Needs [`REQ-0171`][req171]: the pace of the host's sound output changes no emulated sound.
+
+## Notes
+
+- Proposed as `provisional`: 0.5 percent is a first figure.
+  The research leaves open how far the sound
+  and display clocks of the target devices drift apart ([`R2-07`][r207-open]); that measurement,
+  on computers and on the test phones of the first phone build, confirms the figure or changes it.
+- No seed holds this.
+  The aim of seed Q-09, for RQ2-07, is play with no dropped frame on a display 0.5 percent off the console's rate;
+  this file is the limit on what the sound may give up for it.
+  With the display a full 0.5 percent off, that aim leaves the sound no room for drift in the device's sound clock;
+  how the two are met together is for RQ2-07.
+- The 15 minutes of the checks are seed Q-09's.
+  The tone near 1,000 Hz, the one second, and the 1 percent of the last check are the project's own figures.
+- "Normal speed" leaves out fast-forward and slow play, which are for RQ2-04.
+- How the picture and the sound are kept in step, and which clock leads, is design.
+  Dropped frames and gaps in the sound are for RQ2-07.
+- This limit is on what the player hears.
+  The emulated sound itself never changes ([`REQ-0171`][req171]).
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r206-out]: ../../../research/topics/techniques/R2-06-audio.mdx#what-the-output-stage-asks-of-the-core
+[r207-open]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#open-questions
+[r207-rec]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#recommendation
+[r207-sum]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#summary
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req171]: REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx

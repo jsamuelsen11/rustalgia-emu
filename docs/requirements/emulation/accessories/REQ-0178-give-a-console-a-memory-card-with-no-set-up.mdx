@@ -1,0 +1,84 @@
+---
+id: REQ-0178
+title: Give a console a memory card with no set-up
+category: emulation
+subcategory: accessories
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give a console a memory card with no set-up
+
+## Statement
+
+For every console that saved to a memory card,
+Rustalgia must by default give a game an emulated card of the console's standard size, ready to save to.
+
+## Rationale
+
+- A console that saved to a memory card had none inside it; the player bought one and plugged it in (from memory).
+  A player of Rustalgia expects to save with nothing to set up ([`REQ-0001`][req1]).
+- The size matters to games.
+  A PS1 card holds 128 KiB in sixteen blocks, and some PS2 games fail on cards above 8 MB ([`R2-11`][r211-save]);
+  one studied emulator's page agrees that "8MB is the most compatible option" ([`R1-19`][r119-hard]).
+- A card is an accessory that the game talks to, not a file it opens:
+  on the PS1 the card rides the controller's serial line ([`R2-13`][r213-out]),
+  and one studied emulator steps the card
+  and the controller on one interface, each with its own delay ([`R2-13`][r213-present]).
+- Source: [`R2-11`][r211-save]; [`R1-19`][r119-hard]; [`R2-13`][r213-out]; [`R2-13`][r213-present];
+  the owner's decision of 2026-12-27.
+  The notes give the sizes; no research note says that a card is present by default, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that reports the size of the card it finds, when it runs with settings at their defaults,
+  then it reports the standard size that the published description names for its console.
+- Given a new card, when a test program lists what is on it, then it finds a card that is empty and ready,
+  as a card made ready by the real console is.
+- Given each console that saved to a memory card, when the published description of what Rustalgia emulates is read,
+  then it names the card's standard size.
+- Given a build in which a console that saved to a card starts with no card, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "keep its saves" there needs a card to be present with no set-up.
+  Its fifth check is the one that shows a save to the card succeeds and is kept.
+- Needs [`REQ-0175`][req175]: a card is an accessory, taken out and put in like any other.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-27, as a `must`, knowing that no note gives the default.
+- No seed holds this.
+- This file holds the emulated card.
+  What is on a card as the player's data, whether games share one, and managing its contents are for RQ2-12.
+  Where a card's file lives is [`REQ-0100`][req100]'s.
+- An older [save state][g-state] loaded over a newer card can lose saves ([`R2-11`][r211-save]);
+  that is for RQ2-03 and RQ2-12.
+- A card of another size, where a player wants one, is a setting, for RQ2-11.
+- **Legal risk:** the PS2's cards use the maker's encryption.
+  One studied emulator's cards are plain files, "so a file-level card avoids keys" (inference, in [`R1-19`][r119-law]).
+  [`REQ-0058`][req58] and [`REQ-0059`][req59] bind this file: the emulated card holds no key and decrypts nothing.
+- A card that is a small computer with a screen of its own, as [`REQ-0021`][req21] records for the Dreamcast,
+  is one console's own, and is for RQ2-20; its screen is [`REQ-0182`][req182]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r119-hard]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#how-hard-the-family-is-to-emulate
+[r119-law]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#legal-exposure
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req175]: REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req182]: REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
