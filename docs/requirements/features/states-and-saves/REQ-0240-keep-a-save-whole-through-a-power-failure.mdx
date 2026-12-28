@@ -1,0 +1,73 @@
+---
+id: REQ-0240
+title: Keep a save whole through a power failure
+category: features
+subcategory: states-and-saves
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep a save whole through a power failure
+
+## Statement
+
+After power is lost, or a drive is pulled out, at any point of a write,
+Rustalgia must find at its next start the earlier or the new version of [save data][g-save], a [save state][g-state],
+or a settings file, whole.
+
+## Rationale
+
+- A handheld's battery runs out during play, and a memory card or an outside drive comes loose.
+  Either can happen while a save is being written.
+- Ending Rustalgia part of the way through a write is covered already ([`REQ-0111`][req111]).
+  A loss of power is harder: a device may lose what it said was written
+  (from memory), so a file that looked complete to Rustalgia may be cut short at the next start.
+- The studied emulators guard against a write that stops, not against power.
+  One writes to a temporary file and renames it, and counts a failed close as a failed save ([`R1-63`][r163-state]);
+  one study asks for "atomic save writes" ([`R1-33`][r133-imp]).
+- Source: [`REQ-0111`][req111]; the owner's decision of 2026-12-28.
+  No research note covers a loss of power; the need is the project's judgement.
+
+## Acceptance criteria
+
+- Given save data that is being replaced,
+  on a stand-in for storage that throws away everything not yet confirmed as stored,
+  when the stand-in cuts the power at each step of the writing in turn,
+  then the next start finds the earlier version or the new one, whole, every time.
+- Given the same check with a state and with the settings, when it is run, then the same holds.
+- Given a write that Rustalgia has reported to the player as stored, when the stand-in cuts the power afterwards,
+  then the next start finds the new version.
+- Given a stand-in that removes the drive in place of cutting the power, when the first check is run,
+  then the same holds, and [`REQ-0113`][req113] says what the player sees during play.
+- Given a build that counts a file as stored before the storage has confirmed it, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0111`][req111]: the earlier version stays whole until the new one is completely written.
+- Needs [`REQ-0113`][req113]: the game pauses when its storage goes away.
+
+## Notes
+
+- Not proposed as `provisional`: the checks run on a computer, against a stand-in for storage that the project writes.
+  No check cuts the power of a real device.
+- The owner agreed to this file by name on 2026-12-28, knowing that no note supports it.
+- Known limit: a device that reports data as stored when it is not cannot be guarded against (from memory).
+  The checks hold for storage that keeps what it has confirmed.
+- This answers what [`REQ-0111`][req111] and [`REQ-0113`][req113] left to RQ2-03.
+- How soon save data reaches storage is [`REQ-0239`][req239]'s.
+- No seed holds this; the roadmap names "a save's safety when power fails" as a need that no seed covers.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-imp]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#implications-for-rustalgia
+[r163-state]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-save-states-rewind-run-ahead-and-replay
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req113]: ../../data-and-storage/missing-and-damaged-files/REQ-0113-go-on-when-storage-returns.mdx
+[req239]: REQ-0239-store-a-save-within-five-seconds.mdx

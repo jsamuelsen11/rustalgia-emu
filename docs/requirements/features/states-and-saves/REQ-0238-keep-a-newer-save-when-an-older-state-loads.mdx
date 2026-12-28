@@ -1,0 +1,89 @@
+---
+id: REQ-0238
+title: Keep a newer save when an older state is loaded
+category: features
+subcategory: states-and-saves
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep a newer save when an older state is loaded
+
+## Statement
+
+Rustalgia must never lose [save data][g-save] that is newer than a [save state][g-state] being loaded:
+it must set that save data aside as it stood before the load, tell the player, and let them bring it back.
+
+## Rationale
+
+- A state holds the whole machine, and the machine holds the game's save memory or its memory card.
+  Loading an older state puts the older save data back, and the game then writes over what was saved since (inference).
+- The research records the loss, and asks for a guard.
+  "Saves need protection from states":
+  one release of a studied emulator "would erase games' SRAM if save states were loaded"
+  ([`R2-11`][r211-save]; [`R1-51`][r151-state]),
+  and the research asks that saves are "kept apart and guarded against an older state's load" ([`R2-11`][r211-imp]).
+- Another studied emulator appears to mark a memory card against an older state
+  (inference, in [`R1-40`][r140-state]), and its study finds such a guard "worth copying" ([`R1-40`][r140-imp]).
+- One study asks that "whether a state includes battery memory should be one rule
+  for every system" ([`R1-33`][r133-imp]).
+- Source: [`R2-11`][r211-save]; [`R2-11`][r211-imp]; [`R1-51`][r151-state]; [`R1-40`][r140-state]; [`R1-40`][r140-imp];
+  [`R1-33`][r133-imp]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program that saves A, a state made then, and the program saving B afterwards, when the state is loaded,
+  then the program finds A, as [`REQ-0228`][req228] asks, Rustalgia tells the player that newer save data was set aside,
+  and B is on the device, whole.
+- Given that load, when the player brings B back and the game is started from its file, then the program finds B.
+- Given the same case on a console that saved to a memory card, and on one that kept saves in storage of its own,
+  when the state is loaded, then the same holds for the card and for the storage.
+- Given a card that two test programs share, a state of the first, and a save that the second wrote afterwards,
+  when the state is loaded, then the second program's save is in what was set aside, and can be brought back.
+- Given a state and save data that has not changed since the state was made, when the state is loaded,
+  then nothing is set aside and no message is shown.
+- Given a load that set save data aside, when the load is undone, then the program finds B again.
+- Given a build in which B is on the device nowhere after the load, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0228`][req228]: a load restores the whole machine, its save memory included.
+- Needs [`REQ-0178`][req178] and [`REQ-0207`][req207]: the card and the console storage that hold saves.
+- Needs [`REQ-0111`][req111]: save data that is set aside is written whole.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-28 how the guard works: the load is exact, the newer save data is set aside,
+  and the player is told and can bring it back.
+  The other ways put to the owner were to ask before every such load, and to leave the save data untouched by a load,
+  which would break [`REQ-0228`][req228].
+- This is one rule for every console, whether the save data is in a cartridge, on a card, or in a console's storage.
+- This answers what [`REQ-0178`][req178], [`REQ-0205`][req205], and [`REQ-0208`][req208] left to RQ2-03.
+- Save data that is set aside is the player's file, kept where [`REQ-0100`][req100] says.
+  How long it is kept, and how many are kept, is design; none is removed unasked while it is the only copy.
+- The undo of the sixth check is [`REQ-0235`][req235]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-imp]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#implications-for-rustalgia
+[r140-imp]: ../../../research/emulators/sony/R1-40-duckstation.mdx#implications-for-rustalgia
+[r140-state]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-state-is-saved
+[r151-state]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#how-state-is-saved
+[r211-imp]: ../../../research/topics/techniques/R2-11-media-formats.mdx#implications-for-rustalgia
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req205]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req208]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req235]: REQ-0235-undo-the-last-load-of-a-state.mdx

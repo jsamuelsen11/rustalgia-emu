@@ -1,0 +1,79 @@
+---
+id: REQ-0239
+title: Store a game's save within five seconds of the game writing it
+category: features
+subcategory: states-and-saves
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Store a game's save within five seconds of the game writing it
+
+## Statement
+
+Rustalgia must have a game's [save data][g-save] in storage within five seconds of the game writing it,
+and must write nothing when the save data has not changed.
+
+## Rationale
+
+- A game that says "saved" has written to the emulated machine, not to the device.
+  Until Rustalgia stores it, a fault, a dead battery, or the system ending the program takes it away (inference).
+- The studied emulators wait for widely different times.
+  One writes the save file about every ten frames ([`R1-33`][r133-state]);
+  one writes it "some seconds after the game writes to its memory, 30 by default" ([`R1-51`][r151-state]);
+  one writes on unload and, as an option, every 30 seconds ([`R2-11`][r211-save]);
+  and one flushes "once writes have settled" ([`R1-32`][r132-state]).
+- Writing too often has a cost.
+  One store's rules bar "excessive write cycles to the solid state drive" ([`R3-02`][r302-law]).
+- Source: [`R1-33`][r133-state]; [`R1-51`][r151-state]; [`R2-11`][r211-save]; [`R1-32`][r132-state];
+  [`R3-02`][r302-law]; the owner's decision of 2026-12-28.
+  The notes show the range; no research note gives a figure, and five seconds is the project's first figure.
+
+## Acceptance criteria
+
+- Given a test program that writes its save data once, when Rustalgia is ended by the system six seconds later,
+  with no chance to close, then the next start of the program finds that save data.
+- Given a test program that writes its save data in every frame for a minute, when Rustalgia is ended in the same way,
+  then the save data found at the next start is whole, and is no more than five seconds older than the last write.
+- Given a test program that runs for ten minutes and never writes its save data, when the writes to storage are counted,
+  then no save data was written.
+- Given a console that saved to a memory card, and one that kept saves in storage of its own,
+  when the first check is run on each, then the same holds.
+- Given a build that stores save data only when a game is closed, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0111`][req111]: each write leaves the earlier version or the new one, whole.
+- Needs [`REQ-0112`][req112]: what happens when the save data cannot be written.
+
+## Notes
+
+- Proposed as `provisional`: five seconds is a first figure, which the owner accepted on 2026-12-28.
+  The first measurement of how long a save's write takes, and how often games write, on each [host][g-host],
+  with the first console that saves, confirms it or replaces it.
+  The checks need only a computer and test programs.
+- That some games write their save memory in every frame is from memory; the second check covers such a game.
+- That a save is there after the game is closed in the ordinary way is [`REQ-0001`][req1]'s.
+- Risk: the store rule on write cycles may weigh against a short time on a phone.
+  It is recorded as a risk, and the measurement above shows how many writes five seconds costs.
+- What is flushed when Rustalgia itself fails is for RQ2-07,
+  and sending a save to another device is [`REQ-0122`][req122]'s.
+- No seed holds this; the roadmap names a save's safety as a need that no seed covers.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r132-state]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#saved-state
+[r133-state]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#state-rewind-and-saves
+[r151-state]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#how-state-is-saved
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req122]: ../../data-and-storage/backup-and-moving-data/REQ-0122-send-a-save-within-a-minute.mdx

@@ -6,7 +6,7 @@ subcategory: accessories
 level: high
 priority: must
 status: provisional
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Start a game's clock from the device's time
@@ -75,8 +75,9 @@ and must from then on advance only with emulated time.
 - The branch for a clock that holds no date is the project's reading of the owner's decision,
   and is listed for the owner.
 - "When a game starts" is a start from the game's file or a reset by the player.
-  A restored state brings the clock it was saved with, as part of the machine;
-  what a state does on a later day is for RQ2-03.
+  A [save state][g-state] holds the clock as part of the machine.
+  When a stored state is loaded, the clock is set again as at a start, as [`REQ-0243`][req243] says;
+  the question was left to RQ2-03.
 - What is kept of a clock with a game's save, and what a save made by another emulator carries, are for RQ2-12.
 - A time that the player sets in place of the device's is a setting, for RQ2-11.
 - In an online session every player's machine takes the one recorded start time, as [`REQ-0125`][req125] asks;
@@ -89,8 +90,11 @@ and must from then on advance only with emulated time.
 
 ## Change log
 
+- 2026-12-28: a note that a restored state brings the clock it was saved with was reworded,
+  since a loaded state's clock is set again as at a start, after the owner's decision on RQ2-03.
 - 2026-12-27: first version.
 
+[g-state]: ../../../glossary/terms.mdx#save-state
 [r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#memory-buses-and-cartridges
 [r130-state]: ../../../research/emulators/nintendo/R1-30-sameboy.mdx#state-rewind-and-debugging
 [r131-time]: ../../../research/emulators/nintendo/R1-31-gambatte.mdx#time-the-processor-and-staying-in-step
@@ -98,3 +102,4 @@ and must from then on advance only with emulated time.
 [r134-state]: ../../../research/emulators/nintendo/R1-34-melonds.mdx#save-states-and-saves
 [r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
 [req125]: ../processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req243]: ../../features/states-and-saves/REQ-0243-bring-a-loaded-states-clock-forward.mdx

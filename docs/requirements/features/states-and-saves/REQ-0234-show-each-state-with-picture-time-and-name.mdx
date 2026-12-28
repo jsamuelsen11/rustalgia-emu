@@ -1,0 +1,75 @@
+---
+id: REQ-0234
+title: Show each state with its picture, its time, and a name
+category: features
+subcategory: states-and-saves
+seeds: [F-02]
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show each state with its picture, its time, and a name
+
+## Statement
+
+Rustalgia should show each [save state][g-state] with the picture the console gave when it was made
+and the time it was made, and should let the player name it.
+
+## Rationale
+
+- A player with many states has to find the right one, and a state's contents say nothing to a person.
+- A picture stored with the state recurs among the studied emulators,
+  for example in four of the popular ones ([`R1-92`][r192-base]).
+- In one studied frontend, states "carry a screenshot, a time, a core label,
+  and a sync status" ([`R1-66`][r166-states]), and another offers "infinite named savestates" ([`R1-64`][r164-states]).
+- Source: [`R1-92`][r192-base]; [`R1-66`][r166-states]; [`R1-64`][r164-states]; the owner's decision of 2026-12-28.
+  The notes show the practice; no research note states the need for a time or a name, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that draws a known picture in each frame, when a state is made at one frame,
+  then the picture shown with the state is the picture of that frame.
+- Given a console with two screens, when a state is made, then the picture shown with it holds both screens.
+- Given a device set to a known date and time, when a state is made, then that date and time are shown with it,
+  in the device's own time zone.
+- Given a state that the player has named, when Rustalgia is closed and opened, then the state is listed with that name,
+  and a state with no name is listed with its picture and its time.
+- Given two devices that make a state of the same game at the same frame, when the two states are compared,
+  then nothing in the picture, the time, or the name tells which device made which, as [`REQ-0086`][req86] asks.
+- Given a build in which the picture shown with a state is of another frame than the state's, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0233`][req233]: many states are of use only if the player can tell them apart.
+- Needs [`REQ-0086`][req86]: nothing in a state identifies the player or the device.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- Seed F-02 asked for a picture of the screen with each state.
+  This file adds the time and a name; the roadmap names "their names" as a need on which the research is silent.
+  The owner agreed to the list of files on 2026-12-28.
+- The picture is the console's own, before the [host][g-host] scales or filters it, as [`REQ-0124`][req124] has it.
+  The seed's check named "the frame shown"; the pull request lists that reading.
+- **Legal risk:** the picture is a frame of the game, so a player who passes a state on hands that frame over too.
+  [`REQ-0117`][req117] and [`REQ-0119`][req119] record the wider risk, that a state can hold parts of a game.
+- A name is something the player typed, which [`REQ-0086`][req86] does not cover.
+- ADR 0011 also has a state's file hold a picture of the screen.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r164-states]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#save-states
+[r166-states]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#saves-states-and-sync
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req119]: ../../data-and-storage/backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req233]: REQ-0233-keep-as-many-states-as-the-player-makes.mdx

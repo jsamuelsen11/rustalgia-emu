@@ -69,11 +69,15 @@ The setting of a clock is everything the clock holds, with the moment at which i
 - The line with RQ2-11: this file keeps what a game, or the software of a console, wrote into a clock.
   A console's own settings, such as a time that the player sets in place of the device's, are settings and are RQ2-11's,
   even where the real console kept them beside its clock.
-- A [state][g-state] brings the clock it was saved with; what it does on a later day is for RQ2-03.
+- A [state][g-state] holds the clock as part of the machine,
+  and a stored state that is loaded has its clock set again as at a start, as [`REQ-0243`][req243] says;
+  the question was left to RQ2-03.
 - No seed holds this.
 
 ## Change log
 
+- 2026-12-28: a note that a state brings the clock it was saved with was reworded,
+  since a loaded state's clock is set again as at a start, after the owner's decision on RQ2-03.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -84,3 +88,4 @@ The setting of a clock is everything the clock holds, with the moment at which i
 [req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
 [req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
 [req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req243]: ../../features/states-and-saves/REQ-0243-bring-a-loaded-states-clock-forward.mdx

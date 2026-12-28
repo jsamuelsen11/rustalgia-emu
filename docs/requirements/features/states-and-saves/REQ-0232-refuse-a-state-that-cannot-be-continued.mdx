@@ -1,0 +1,102 @@
+---
+id: REQ-0232
+title: Refuse a state that cannot be continued, say why, and keep it
+category: features
+subcategory: states-and-saves
+seeds: [A-15]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Refuse a state that cannot be continued, say why, and keep it
+
+## Statement
+
+Rustalgia must refuse whole a [save state][g-state] that it cannot continue, name the reason,
+and leave the state's file and the running game unchanged.
+A state cannot be continued when it is of another game, was made by a later release of Rustalgia,
+needs a [firmware][g-fw] file that is missing, or is damaged.
+
+## Rationale
+
+- A state that fails with no reason looks broken, and the player may delete a file that is good elsewhere.
+- What a state records about itself lets a refusal be exact: the game, the model,
+  and the version recorded with a state let the program that loads it "refuse or warn precisely" ([`R2-08`][r208-fmt]).
+- A reason can show the way back.
+  One studied emulator refuses a state of another version "with the name of the Dolphin version
+  that wrote it" ([`R1-53`][r153-state]), which "gives the user a way back" ([`R2-08`][r208-fmt]).
+- One project's update hid the states it could no longer load, and did not delete them
+  (inference, in [`R1-65`][r165-states]); they could still be carried to a program that loads them.
+- A state loaded in part leaves a machine that never existed, and a game that may then write a bad save (inference).
+- Source: [`R2-08`][r208-fmt]; [`R1-53`][r153-state]; [`R1-65`][r165-states].
+  No research note says that a damaged state is kept and still shown; that part is the project's judgement.
+
+## Acceptance criteria
+
+- Given a state of one test program, when the player brings it in and loads it for another,
+  then it is refused with a message that names the game the state is of.
+- Given a state that the project made with the mark of a later release, when it is loaded,
+  then it is refused with a message that names the release that made it.
+- Given a state made on a stand-in start-up image that has since been removed, when it is loaded,
+  then it is refused with a message that names the missing file.
+- Given a state cut to half its length, and a state in which one byte of the machine's contents is changed,
+  when each is loaded, then each is refused with a message that says it is damaged.
+- Given each of those four refusals during play, when the message has been shown,
+  then the game goes on with every later frame as in a run where no load was tried,
+  and the state's file is the same to the byte.
+- Given a state that was refused, when the player looks at the states of its game, then it is still listed,
+  with the reason beside it, and Rustalgia has not deleted or replaced it.
+- Given a build that restores a part of a damaged state before it refuses it, when the fifth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0228`][req228]: a state either continues exactly or is not loaded at all.
+- Needs [`REQ-0089`][req89]: Rustalgia goes on running whatever a state's file holds.
+- Needs [`REQ-0128`][req128]: a state names the game, the firmware, and the version it was made with.
+- Needs [`REQ-0230`][req230]: a state of an earlier release is loaded, not refused.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer, test programs, and a stand-in image.
+- This is the check of seed A-15: "loading a state under a different value of any field is refused with a message naming
+  the field".
+  The owner decided on 2026-12-28 that a state of another model, other start-up software,
+  or other settings loads ([`REQ-0231`][req231]), and a state of an earlier release loads ([`REQ-0230`][req230]),
+  so the four reasons here are what is left.
+  ADR 0011 also refuses a state of another game and one from a newer format.
+- Other files hold the refusals beside these.
+  A console that the [host][g-host] does not offer is [`REQ-0038`][req38]'s,
+  a state that asks for too much memory is [`REQ-0090`][req90]'s,
+  and a state made with or without a patch is [`REQ-0201`][req201]'s.
+- A damaged state is not set aside as [`REQ-0110`][req110] sets a damaged save aside:
+  nothing writes over a state unasked ([`REQ-0237`][req237]), so it stays where it is.
+- This answers what [`REQ-0036`][req36], [`REQ-0038`][req38], [`REQ-0089`][req89], [`REQ-0110`][req110],
+  [`REQ-0124`][req124], [`REQ-0128`][req128], [`REQ-0151`][req151], and [`REQ-0201`][req201] left to RQ2-03.
+- The states and the image in the checks are made by the project from its own test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r153-state]: ../../../research/emulators/nintendo/R1-53-dolphin.mdx#save-states-movies-netplay-and-storage
+[r165-states]: ../../../research/emulators/multi-system/R1-65-delta.mdx#save-states
+[r208-fmt]: ../../../research/topics/techniques/R2-08-save-states.mdx#formats-and-how-long-their-states-last
+[req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
+[req38]: ../../platforms/same-on-every-host/REQ-0038-say-why-a-state-cannot-be-opened.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
+[req110]: ../../data-and-storage/missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req151]: ../../emulation/game-files-and-firmware/REQ-0151-never-copy-firmware-into-a-state.mdx
+[req201]: ../../data-and-storage/game-identity/REQ-0201-keep-a-patched-games-saves-and-states-apart.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req230]: REQ-0230-load-every-state-of-an-earlier-release.mdx
+[req231]: REQ-0231-run-a-loaded-state-as-it-was-made.mdx
+[req237]: REQ-0237-never-replace-a-players-state-unasked.mdx
