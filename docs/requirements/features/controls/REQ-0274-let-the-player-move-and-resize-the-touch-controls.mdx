@@ -25,8 +25,11 @@ and return to the default arrangement when asked.
   for each orientation" ([`R2-13`][r213-touch]).
 - Those that store places in fixed units fail when the screen changes: two "store absolute pixels per control",
   "so a stored layout does not follow a screen-size change (inference)" ([`R2-13`][r213-touch]).
-  In a third, "Rotation faults recur in 1.4.1, 1.6.2, and 2.0.2" ([`R2-13`][r213-touch]).
+- Turning the device is a known source of faults.
+  In one emulator "Rotation faults recur in 1.4.1, 1.6.2, and 2.0.2;
+  that they come from image-per-orientation layouts is an inference" ([`R2-13`][r213-touch]).
 - Source: [`R2-13`][r213-touch].
+  The note shows the practice; no research note states the need.
 
 ## Acceptance criteria
 
@@ -35,7 +38,7 @@ and return to the default arrangement when asked.
 - Given that arrangement, when the device is turned on its side, then the arrangement for that side is shown,
   and turning back shows the upright one as the player left it.
 - Given an arrangement made on one screen size, when the same game is shown on a screen of another size,
-  then every control lies wholly on the screen, in the area that [`REQ-0215`][req215] keeps clear.
+  then every control is wholly on the screen, and no two controls that were apart overlap.
 - Given any arrangement, when the player returns to the default, then every control has its default place and size.
 - Given a control that the player drags off the screen, when they let go, then the control lies wholly on the screen.
 
@@ -46,8 +49,10 @@ and return to the default arrangement when asked.
 
 ## Notes
 
-- Proposed as `provisional`: the checks run now on Android's emulator at several screen sizes, and the test phones,
-  which are already planned, confirm them.
+- Proposed as `provisional`: the checks run now on Android's emulator at several screen sizes and turned each way
+  (that the emulator can be set to several sizes and turned by a test is from memory),
+  and the test phones, which are already planned, confirm them.
+- That a moved control keeps clear of cut-outs and bars is checked by [`REQ-0215`][req215], and is not repeated here.
 - How an arrangement is stored is design.
 - Whether an arrangement can differ from game to game is a question of settings, for RQ2-11.
 - The turn of a device during play is for RQ2-13; this file holds only that each way has its own arrangement.

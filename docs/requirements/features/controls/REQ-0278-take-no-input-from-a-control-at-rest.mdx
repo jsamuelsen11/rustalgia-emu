@@ -14,8 +14,9 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must give a game no input from a stick or a trigger that is at rest,
-a trigger that rests at one end of its range included,
 and must let the player set how far a stick moves before it counts.
+A stick is at rest within 5 percent of its travel from its centre, or within the distance the player has set,
+and a trigger is at rest at the value it reports untouched, wherever in its range that is.
 
 ## Rationale
 
@@ -24,10 +25,11 @@ and must let the player set how far a stick moves before it counts.
 - Some triggers rest at one end of their range, not in the middle.
   One emulator "records at connect which axes rest at an extreme, so triggers resting at -1 are not read as pressed",
   and another "captures each axis's rest value at open, and sets the dead zone from it" ([`R2-13`][r213-map]).
-- How much to ignore differs between emulators: one's "default dead zone is 8000 of 32767", "about 24 % (calculated)"
-  ([`R2-13`][r213-map]), and another "applies a circular stick dead zone" ([`R2-13`][r213-point]).
-  So the player must be able to set it.
+- How much to ignore differs between emulators, so the player must be able to set it:
+  one's "default dead zone is 8000 of 32767", "about 24 % (calculated)" ([`R2-13`][r213-map]).
+  The shape differs too: another "applies a circular stick dead zone" ([`R2-13`][r213-point]).
 - Source: [`R2-13`][r213-map]; [`R2-13`][r213-point].
+  The notes show the practice; no research note states the need.
 
 ## Acceptance criteria
 
@@ -50,9 +52,11 @@ and must let the player set how far a stick moves before it counts.
 ## Notes
 
 - The 5, 15, and 20 percent are the project's own figures.
-  The default distance is design; the notes record one default of about 24 percent.
+  The 5 percent is the least a default may ignore; a default that ignores more meets this file,
+  and the notes record one of about 24 percent.
 - The shape of the ignored area, and whether a rest value is measured or assumed, are design.
 - These checks need only a computer, virtual controllers, and test programs.
+  That a test can make a virtual controller with chosen rest values is from memory.
 
 ## Change log
 

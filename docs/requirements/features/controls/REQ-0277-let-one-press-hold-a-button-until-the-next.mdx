@@ -15,24 +15,25 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia should let the player make one press of a control hold an emulated button down until
-that control is pressed again, and should show which buttons are held this way.
+that control is pressed again or the game is reset or closed, and should show which buttons are held this way.
 
 ## Rationale
 
 - Some games ask for a button held for minutes, which some players cannot do.
   One guideline "asks for toggles and automatic holds for long-held controls" ([`R3-11`][r311-guide]).
-- The studied emulators have it: one frontend's turbo has "a toggle that starts and stops a press sequence
-  and a hold mode" ([`R3-11`][r311-add]),
+- The studied emulators have it: one frontend "applies remaps, turbo, and hold at the poll" ([`R2-13`][r213-map]),
   and in a phone emulator "Hold Buttons keeps chosen buttons pressed" ([`R1-65`][r165-skins]).
 - The research recommends, for the game, "remapping, turbo and hold toggles" ([`R3-11`][r311-rec]).
 - A button held with no finger on it is easy to forget, so the player must be able to see it (the project's judgement).
-- Source: seed I-13; [`R3-11`][r311-guide]; [`R3-11`][r311-add]; [`R3-11`][r311-rec]; [`R1-65`][r165-skins].
+- Source: seed I-13; [`R3-11`][r311-guide]; [`R3-11`][r311-rec]; [`R2-13`][r213-map]; [`R1-65`][r165-skins].
+  That held buttons are shown, and that a reset or a closed game ends a hold, are the project's judgement.
 
 ## Acceptance criteria
 
 - Given a test program that reports its controls, and a button set to hold, when its control is pressed and let go once,
   then the program reads the button as held in every frame until the control is pressed again, and then as let go.
-- Given that button held, when Rustalgia's picture is read by the test, then it shows that the button is held.
+- Given that button held, when the test asks Rustalgia's interface which buttons are held,
+  then the answer names that button; and when the hold has ended, then it names none.
 - Given that button held, when the game is paused and resumed, then the button is still held.
 - Given that button held, when the game is reset or closed, then the hold is ended.
 - Given a replay recorded while the button was held, when it is played with no control touched,
@@ -46,18 +47,25 @@ that control is pressed again, and should show which buttons are held this way.
 ## Notes
 
 - Seed I-13 reads "Rustalgia should let a press toggle a hold of an emulated button"; its check is the first criterion.
-- That a reset or a closed game ends a hold is the project's judgement.
+  This file adds to the seed, as the project's judgement: held buttons are shown,
+  and a reset or a closed game ends a hold.
+- A hold is the player's, not the game's: it stays through a restored save state,
+  as a button held by hand does under [`REQ-0176`][req176].
+  That is the project's judgement, and is listed for the owner.
+- The second check reads the interface as a screen reader does, not the picture.
+  How a held button is shown is design; what a screen reader says of it is for RQ2-06.
 - Pausing and resetting are requirements of starting and controlling a game, for RQ2-04.
-- How a held button is shown is design; what a screen reader says of it is for RQ2-06.
 - These checks need only a computer, a virtual controller, and test programs.
+  That a test can make a virtual controller is from memory.
 
 ## Change log
 
 - 2026-12-28: first version.
 
 [r165-skins]: ../../../research/emulators/multi-system/R1-65-delta.mdx#controller-skins-and-input
-[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
 [r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
 [r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

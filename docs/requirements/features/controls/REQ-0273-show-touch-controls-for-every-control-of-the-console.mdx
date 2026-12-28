@@ -16,7 +16,9 @@ date: 2026-12-28
 
 On a device with a touch screen, while no controller is in use,
 Rustalgia must show touch controls for every control of the running console's standard controller,
-and must register every one of them that is pressed at the same moment.
+and must register at least four of them pressed at the same moment and a finger that slides from one to the next.
+A controller or a keyboard is in use from its first input until it goes away,
+and a device's own built-in controls are in use from the start.
 
 ## Rationale
 
@@ -25,23 +27,27 @@ and must register every one of them that is pressed at the same moment.
   and on an iPhone "a controller is optional and a touch fallback expected" ([`R3-02`][r302-touch]).
 - Games need several controls at once, and a toolkit may not give them:
   one "folds touches into one pointer plus a gesture for two or more fingers",
-  "so simultaneous presses on a d-pad
-  and a face button need Rustalgia's own hit testing from raw touches" ([`R4-07`][r407-overlay]).
+  "so simultaneous presses on a d-pad and a face button need Rustalgia's own hit testing from raw touches"
+  (an inference of [`R4-07`][r407-overlay]).
   One frontend's touch controls take "up to 16 touches" ([`R2-13`][r213-touch]).
+- The research's own list for touch asks for "controls with screen-reader labels
+  and minimum target sizes" ([`R2-13`][r213-imp]).
 - Tablets, and computers with touch screens, have the same need when no controller is at hand (inference).
-- Source: seed F-11; [`R1-92`][r192-imp]; [`R3-02`][r302-touch]; [`R4-07`][r407-overlay]; [`R2-13`][r213-touch];
-  the owner's decision of 2026-12-28 on the seed's words.
+- Source: seed F-11; [`R1-92`][r192-imp]; [`R2-13`][r213-imp]; [`R3-02`][r302-touch]; [`R4-07`][r407-overlay];
+  [`R2-13`][r213-touch]; the owner's decision of 2026-12-28 on the seed's words.
 
 ## Acceptance criteria
 
-- Given a device with a touch screen and no controller, and a test program for each console that reports its controls,
-  when each touch control is pressed in turn, then each control of that console's standard controller registers.
+- Given a device with a touch screen, on which no controller or keyboard has given input,
+  and a test program for each console that reports its controls, when each touch control is pressed in turn,
+  then each control of that console's standard controller registers.
 - Given the same program, when a direction and a button are pressed together, then both register;
   and when four controls are pressed together, then all four register.
 - Given the same program, when a finger slides from one direction to the next without lifting,
   then the program reads the first direction released and the second pressed.
-- Given a game playing with touch controls shown, when a controller is connected and used,
-  then the touch controls are no longer drawn over the picture, and they return when it goes away.
+- Given a game playing with touch controls shown, when a controller is connected and gives its first input,
+  or a key of a keyboard is pressed, then the touch controls are no longer drawn over the picture;
+  and when that controller or keyboard goes away, then they are drawn again.
 - Given a console with a touch screen of its own, when a finger presses the emulated screen beside the touch controls,
   then the touch reaches the game as [`REQ-0179`][req179] has it, and no control is pressed.
 - Given a touch that begins outside every control, when it is made, then the game reads no control.
@@ -59,9 +65,18 @@ and must register every one of them that is pressed at the same moment.
   The same checks on the test phones, which are already planned, confirm this file.
 - Seed F-11 reads "Rustalgia must show touch controls for every emulated button of the running system on phones".
   The owner agreed on 2026-12-28 to reword it:
-  "on phones" becomes a device with a touch screen while no controller is in use,
-  so that tablets are covered and a handheld with its own buttons is not drawn over,
-  as [`REQ-0030`][req30] already asks.
+  "on phones" becomes a device with a touch screen while no controller is in use, so that tablets are covered.
+  "Every emulated button of the running system" becomes every control of the console's standard controller,
+  as the project's judgement: touch controls for other accessories are not asked for here.
+  The slide of a finger is added, also as the project's judgement.
+- The statement's second sentence is the project's reading of "in use", and is listed for the owner.
+  With it a handheld with its own buttons is never drawn over, which [`REQ-0030`][req30] checks,
+  and a computer with a touch screen that is played from its keyboard is not drawn over either.
+- The four presses at once are the project's own figure.
+- This departs from two ADRs, which place touch controls on phones only:
+  ADR 0021's table has "Touch controls on phones | Shells",
+  and ADR 0018's table of who owns what gives the desktop frontend "Pads and keys" as its input devices.
+  This file asks for touch controls on any device with a touch screen; it does not rest on either ADR.
 - This answers what [`REQ-0179`][req179] and [`REQ-0215`][req215] left to RQ2-04.
 - That the controls keep clear of cut-outs is checked by [`REQ-0215`][req215], and is not repeated here.
 - The size of a control, and its name for a screen reader, are for RQ2-06;
@@ -69,7 +84,6 @@ and must register every one of them that is pressed at the same moment.
 - A control shows a console's button in plain words or shapes, under [`REQ-0074`][req74].
   Reading another app's skins is not proposed.
 - What happens when the device is turned is for RQ2-13.
-- ADR 0018 has touch controls belong to each host's shell; this file does not rest on it.
 
 ## Change log
 
@@ -77,6 +91,7 @@ and must register every one of them that is pressed at the same moment.
 
 [r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
 [r213-hap]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#haptics-and-accessibility
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
 [r213-touch]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#touch-layouts-and-skins
 [r302-touch]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#controllers-touch-and-haptics
 [r407-overlay]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#the-overlay-and-fullscreen-mode

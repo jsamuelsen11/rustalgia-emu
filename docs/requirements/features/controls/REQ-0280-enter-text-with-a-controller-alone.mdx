@@ -35,21 +35,25 @@ it should let them enter it with a controller or a television's remote control a
   when the player enters a set line of letters, digits, and a space in each, then each holds exactly that line.
 - Given the same places, when the player removes the last character and leaves without accepting,
   then both can be done with the controller alone, and the text is as it was before.
-- Given a television build and made-up presses of a remote control's keys, when the first check is run with them,
-  then it passes.
+- Given made-up presses of a remote control's keys, where Rustalgia offers a television build,
+  when the first check is run with them in that build, then it passes.
 - Given a build in which one place takes text from a keyboard only, when the first check runs, then the check fails.
 
 ## Dependencies
 
-- Needs [`REQ-0030`][req30] and [`REQ-0031`][req31]: the hosts on which a controller or a remote is all there is.
+- Needs [`REQ-0030`][req30]: a host on which a controller is all there is.
+- Needs [`REQ-0031`][req31]: a host on which a remote control is all there is.
 
 ## Notes
 
+- Proposed as `provisional` for the remote control's half only: the first television build confirms it,
+  as it confirms [`REQ-0031`][req31], on Android's television emulator
+  (that the emulator takes made-up presses of a remote's keys is from memory).
+  The other checks need only a computer and a virtual controller (that a test can make one is from memory).
 - Whether the system's keyboard or one of Rustalgia's own is shown is design; either meets this.
 - Text that a game itself asks for is entered with the game's own controls, and is not this file's.
 - Moving between Rustalgia's controls with a controller is for RQ2-07.
 - Writing systems that need more than a set of keys, and a screen reader's part, are for RQ2-06.
-- The third check runs on Android's television emulator; the others need only a computer and a virtual controller.
 
 ## Change log
 

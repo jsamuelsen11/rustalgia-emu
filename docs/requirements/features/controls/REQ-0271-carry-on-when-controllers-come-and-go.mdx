@@ -14,8 +14,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must go on without a restart when a controller is connected or goes away: a new one is usable at once,
-one that returns takes back its mapping and its port, and a game pauses, and says why,
-when the controller a player was playing it with goes away.
+one that returns takes back its mapping and its port, the emulated accessory it worked stays plugged in meanwhile,
+and outside online play a game pauses, and says why, when the controller a player was playing it with goes away.
 
 ## Rationale
 
@@ -23,17 +23,16 @@ when the controller a player was playing it with goes away.
   One input library's own guide "asks every app to support hot-plugging" ([`R4-06`][r406-input]).
 - A controller that returns must be known again.
   One library offers "hot-plug that reuses an identity on reconnect" ([`R4-06`][r406-input]).
-  The studied emulators show what goes wrong without it: one "names pads by index, which can move after hotplug",
-  in another "two identical pads share an identity",
-  and one emulator's "users had to remake input profiles twice" ([`R2-13`][r213-map]).
+  The studied emulators show what goes wrong without it: one "names pads by index, which can move
+  after hotplug (inference)", and in another "two identical pads share an identity (inference)" ([`R2-13`][r213-map]).
 - One frontend "numbers each hotplug so a late scan cannot overwrite a newer one" ([`R2-13`][r213-map]).
-- A layer of the system can show one controller twice: a program
-  that ignores it "sees each pad twice (inference)" ([`R3-07`][r307-steam]).
+- A real console's game sees a controller unplugged when the player unplugs it ([`REQ-0175`][req175]);
+  a lost wireless link on the player's device is not that act (the project's judgement).
 - The pause rests on no research note.
   The owner decided on 2026-12-28 that a game pauses, and says why,
-  when the controller a player was playing it with goes away:
+  when the controller a player was playing it with goes away, and not during online play:
   a game that runs on with nobody at its controls loses the player's progress (the project's judgement).
-- Source: [`R4-06`][r406-input]; [`R2-13`][r213-map]; [`R3-07`][r307-steam]; the owner's decision of 2026-12-28.
+- Source: [`R4-06`][r406-input]; [`R2-13`][r213-map]; [`REQ-0175`][req175]; the owner's decision of 2026-12-28.
   The notes show the practice; no research note states the need.
   The owner agreed to the list of files, with this priority, on 2026-12-28.
 
@@ -51,23 +50,28 @@ when the controller a player was playing it with goes away.
   then the count stops, and Rustalgia says that the controller has gone.
 - Given that paused game, when the controller returns or the player takes up another control,
   then the player can resume, and the game goes on from where it stopped.
-- Given a system that presents one controller a second time as a virtual one, when a button is pressed once,
-  then Rustalgia registers it once.
 
 ## Dependencies
 
 - Needs [`REQ-0269`][req269]: the mapping a returning controller takes back.
-- Needs [`REQ-0175`][req175]: an emulated accessory is plugged in or out only by the player's own act.
+- Needs [`REQ-0175`][req175]: plugging an emulated accessory in or out is the player's act,
+  which a lost controller is not.
 
 ## Notes
 
 - The pause itself is a requirement of starting and controlling a game, for RQ2-04.
-- The pause does not hold during online play, which is for RQ2-21.
+- What a game does during online play when a controller goes away is for RQ2-21.
 - A controller of a second player that goes away pauses the game too, as it is a controller a player was playing with.
-- [`REQ-0030`][req30] checks the last criterion on a handheld; here it is checked with virtual devices.
+- One controller that a system presents a second time as a virtual one is registered once:
+  [`REQ-0030`][req30] checks that on a handheld, and it is not repeated here.
+  The system's own hint tells such a copy from a second controller of the same kind ([`R3-07`][r307-steam]).
+- The sixth check of [`REQ-0182`][req182] pulls a controller out while its motor runs and then starts a rumble.
+  With this file the game pauses first; that check resumes the game before the rumble,
+  or pulls out a controller that nobody is playing with.
 - The one second is the project's own figure.
 - How a controller is told from another of its kind is design.
 - These checks need only a computer, virtual controllers, and test programs.
+  That a test can make two virtual controllers with the same name and numbers is from memory.
 
 ## Change log
 
@@ -78,4 +82,5 @@ when the controller a player was playing it with goes away.
 [r406-input]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#input-gilrs-sdl-3-and-the-mapping-file
 [req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req182]: ../../emulation/accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
 [req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

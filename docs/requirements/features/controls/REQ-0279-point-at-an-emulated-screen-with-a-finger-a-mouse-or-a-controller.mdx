@@ -1,0 +1,81 @@
+---
+id: REQ-0279
+title: Point at an emulated screen with a finger, a mouse, or a controller
+category: features
+subcategory: controls
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Point at an emulated screen with a finger, a mouse, or a controller
+
+## Statement
+
+Rustalgia should let the player point at any spot of an emulated screen, and away from it, with a finger, with a mouse,
+or with a controller alone, for an emulated touch screen and for an emulated light gun.
+
+## Rationale
+
+- Two approved requirements left pointing here: "Pointing with a finger, a mouse, or a controller is mapping,
+  for RQ2-04" ([`REQ-0180`][req180]), and "A touch with a controller alone, for a host with neither touch nor pointer,
+  is for RQ2-04" ([`REQ-0179`][req179]).
+- Some hosts have neither a touch screen nor a mouse: a handheld worked by its own controls ([`REQ-0030`][req30]),
+  and a television worked by a controller ([`REQ-0031`][req31]).
+  A game that needs a touch or a gun cannot be played there without a pointer worked by the controller (inference).
+- One studied interface gives a core a pointer
+  that "reports absolute coordinates from `-0x7FFF` to `0x7FFF` across the game image" ([`R2-13`][r213-point]).
+  No research note shows a pointer worked by a controller.
+- A light gun must also be aimed away from the picture:
+  [`REQ-0180`][req180] checks that the game then "sees a gun aimed away from the screen".
+  Gun games use that to reload (from memory).
+- Source: [`REQ-0179`][req179]; [`REQ-0180`][req180]; [`REQ-0030`][req30]; [`REQ-0031`][req31]; [`R2-13`][r213-point].
+  No research note states the need for a pointer worked by a controller; that part is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that draws a white target and reports a hit, when the player aims with a mouse and fires,
+  and when the player presses a finger on the target on a device with a touch screen,
+  then the program reports a hit each time.
+- Given a test program that reports the point touched, and a virtual controller alone,
+  when the player moves the pointer to each corner and to the centre of the emulated touch screen and presses,
+  then the program reports each of those points.
+- Given the same program and controller, when the player holds the press and moves the pointer across the screen,
+  then the program reports the points in between, in order, and the release.
+- Given the target program and a virtual controller alone, when the player moves the pointer onto the target and fires,
+  then the program reports a hit; and when the player aims away from the picture and fires,
+  then the program sees a gun aimed away from the screen.
+- Given a pointer worked by a controller, when the test asks Rustalgia where the pointer is drawn,
+  then it is drawn at the spot the game is given.
+- Given a replay of those touches and shots, when it is played with no finger, mouse, or controller,
+  then the result is the same at every frame as when it was made.
+
+## Dependencies
+
+- Needs [`REQ-0179`][req179]: the touch that the pointer gives the game.
+- Needs [`REQ-0180`][req180]: the light gun that the pointer aims.
+- Needs [`REQ-0269`][req269]: what works the pointer on a controller is mapped like any other control.
+
+## Notes
+
+- This takes the whole of what [`REQ-0180`][req180] and [`REQ-0179`][req179] left to RQ2-04.
+- A finger and a pointer on an emulated touch screen are already checked by [`REQ-0179`][req179], and the gun's hit,
+  miss, and aim away from the picture by [`REQ-0180`][req180], with no means named.
+  Those checks are not repeated here: the first check adds the means for the gun, and the others add the controller.
+- How a controller moves the pointer, how fast, and how it aims away from the picture are design.
+- Proposed as `provisional`: the finger of the first check waits for the test phones, which are already planned,
+  as the third check of [`REQ-0179`][req179] does.
+  The other checks need only a computer, a virtual controller, made-up mouse events, and test programs.
+  That a test can make a virtual controller and mouse events is from memory.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req180]: ../../emulation/accessories/REQ-0180-aim-a-light-gun-at-the-picture.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

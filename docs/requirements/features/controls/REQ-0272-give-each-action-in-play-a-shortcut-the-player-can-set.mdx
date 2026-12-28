@@ -15,8 +15,9 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia should give each action it offers for a running game a shortcut that the player can set,
-on a keyboard and on a controller, where a controller's shortcut may be buttons held together that act once
-after a time the player sets, and should tell the player when a shortcut they set is already in use.
+on a keyboard and on a controller, with ready ones on a computer for pausing and for the switch between a window
+and the full screen, where a controller's shortcut may be buttons held together that act once
+after a time the player sets, and should tell the player when a single key or button they set is already in use.
 
 ## Rationale
 
@@ -45,10 +46,8 @@ after a time the player sets, and should tell the player when a shortcut they se
   then the action is done once, however long they stay held.
 - Given the same shortcut, when both buttons are let go before the time has passed, then the action is not done,
   and a test program has read both buttons as ordinary presses.
-- Given a key that is mapped to a control of the game, when the player sets it as a shortcut,
-  then Rustalgia says that it is already in use, and where.
-- Given the default shortcuts, when they are listed, then none uses a button that a system keeps for itself,
-  such as a controller's system button.
+- Given a single key or button that is mapped to a control of the game or set for another action,
+  when the player sets it alone as a shortcut, then Rustalgia says that it is already in use, and where.
 
 ## Dependencies
 
@@ -61,11 +60,16 @@ after a time the player sets, and should tell the player when a shortcut they se
   The owner agreed on 2026-12-28 to reword it and fold it into this file:
   the research describes the chord as a way to give a controller shortcuts, not as an input to the game,
   and a shortcut held for a time is its whole use.
+- Buttons held together may each be a control of the game, and that gives no warning:
+  the time they are held tells the shortcut from play, and until it has passed the game reads them as presses.
+  The warning is for one key or button set alone.
+- Which ready shortcuts a controller has, and that none sits on a button the system keeps for itself, is left to design.
 - The half a second is the project's own figure.
 - Which actions exist is for the files that hold them; reaching them without a shortcut, and pausing,
   are requirements of starting and controlling a game, for RQ2-04.
 - Moving through Rustalgia's own screens with a controller is for RQ2-07.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
+  That a test can make a virtual controller is from memory.
 
 ## Change log
 

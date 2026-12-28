@@ -23,15 +23,17 @@ must keep each mapping from one start to the next, and must let the player retur
 - Controllers differ, and so do hands: a player must be able to put each control where they can reach it (inference).
   The research ranks "Controller mapping; touch on phones" among the first features ([`R1-92`][r192-imp]).
 - A mapping is the base that other aids build on: one guideline "says remapping alone does not remove input barriers"
-  ([`R3-11`][r311-guide]), which takes remapping as given.
+  ([`R3-11`][r311-guide]), which takes remapping as given (inference).
 - The studied emulators map more than buttons to buttons: one "binds up to three host inputs per control,
   an axis as either half" ([`R2-13`][r213-map]).
 - Rustalgia can map only what reaches it.
   A library can say "where a button or axis is on the device" once it knows the device,
   on an iPhone "Users remap controls in Settings" before an app sees them,
   and "a browser may trim buttons and axes against fingerprinting" ([`R2-13`][r213-apis]).
-- Source: seed F-10; [`R1-92`][r192-imp]; [`R2-13`][r213-map]; [`R2-13`][r213-apis]; [`R3-11`][r311-guide];
-  the owner's decision of 2026-12-28 on the seed's words.
+- The research's own list for the layer that reads the device asks for a mapped path and "a raw path for pressure
+  and gyroscope" beside it ([`R2-13`][r213-imp]).
+- Source: seed F-10; [`R1-92`][r192-imp]; [`R2-13`][r213-imp]; [`R2-13`][r213-map]; [`R2-13`][r213-apis];
+  [`R3-11`][r311-guide]; the owner's decision of 2026-12-28 on the seed's words.
 
 ## Acceptance criteria
 
@@ -61,14 +63,18 @@ must keep each mapping from one start to the next, and must let the player retur
 - Seed F-10 reads "Rustalgia must let the user map every emulated control to any button of a connected controller".
   The owner agreed on 2026-12-28 to reword it: keyboards are added, since a computer's first control is its keyboard,
   and "any button" becomes any input the device reports, since some hosts hide inputs from a program.
-- The hosts' limits, which [`REQ-0040`][req40] has published: on an iPhone the system's own remapping comes first
-  ([`R2-13`][r213-apis]); on Android "mapping is outside the app's control (inference)" for the codes the system assigns
-  ([`R3-04`][r304-input]); a browser may hide buttons ([`R2-13`][r213-apis]); and under Steam a controller may arrive as
-  "a virtual Xbox pad" without its extra inputs ([`R3-08`][r308-ctl]).
+  This file also adds two things the seed does not hold, as the project's judgement:
+  a mapping is kept from one start to the next, and the player can return to the default.
+- The hosts' limits, which [`REQ-0041`][req41] publishes as [`REQ-0040`][req40] asks:
+  on an iPhone the system's own remapping comes first ([`R2-13`][r213-apis]);
+  on Android "mapping is outside the app's control (inference)"
+  for the codes the system assigns ([`R3-04`][r304-input]); a browser may hide buttons ([`R2-13`][r213-apis]);
+  and under Steam a controller may arrive as "a virtual Xbox pad" without its extra inputs ([`R3-08`][r308-ctl]).
 - This answers what [`REQ-0175`][req175] and [`REQ-0176`][req176] left to RQ2-04: mapping a host's controls.
 - Whether a mapping can differ from game to game is a question of settings, for RQ2-11.
 - How the player is shown a control's name follows [`REQ-0074`][req74]; the screens are design.
 - ADR 0021 places mapping outside the emulated console; this file does not rest on it.
+- Pointing with a mouse or a finger is not a button, key, stick, or trigger; [`REQ-0279`][req279] holds it.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
   That Linux lets a test make a virtual controller is from memory.
 
@@ -78,11 +84,14 @@ must keep each mapping from one start to the next, and must let the player retur
 
 [r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
 [r213-apis]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#host-input-apis
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
 [r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
 [r304-input]: ../../../research/topics/hosts/R3-04-android-platform.mdx#input-and-controllers
 [r308-ctl]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#controller-libraries-and-steam
 [r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
 [req40]: ../../platforms/same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
 [req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req279]: REQ-0279-point-at-an-emulated-screen-with-a-finger-a-mouse-or-a-controller.mdx
