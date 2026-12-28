@@ -57,6 +57,7 @@ must keep each mapping from one start to the next, and must let the player retur
 
 - Needs [`REQ-0176`][req176]: the game receives what its accessory would answer for the input mapped to it.
 - Needs [`REQ-0175`][req175]: the accessories whose controls are mapped.
+- Needs [`REQ-0248`][req248]: returning to the default is a reset, with what that file asks of one.
 
 ## Notes
 
@@ -71,13 +72,15 @@ must keep each mapping from one start to the next, and must let the player retur
   for the codes the system assigns ([`R3-04`][r304-input]); a browser may hide buttons ([`R2-13`][r213-apis]);
   and under Steam a controller may arrive as "a virtual Xbox pad" without its extra inputs ([`R3-08`][r308-ctl]).
 - This answers what [`REQ-0175`][req175] and [`REQ-0176`][req176] left to RQ2-04: mapping a host's controls.
-- Whether a mapping can differ from game to game is a question of settings, for RQ2-11.
+- A mapping is a setting that applies to a game, so wherever Rustalgia offers what [`REQ-0244`][req244] asks,
+  it can differ for one console's games or for one game.
+- Returning a mapping to the default is a reset under [`REQ-0248`][req248], of this layout alone,
+  which the player chooses to include; that file holds saying first what will change, and the undo.
 - How the player is shown a control's name follows [`REQ-0074`][req74]; the screens are design.
 - ADR 0021 places mapping outside the emulated console; this file does not rest on it.
 - Pointing with a mouse or a finger is not a button, key, stick, or trigger;
   [`REQ-0279`][req279] holds it for a light gun and for a touch screen.
   A mouse of the device that moves an emulated mouse is held by no file.
-  It is left to the console that has such an accessory, among those [`REQ-0175`][req175] plugs in, for RQ2-20.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
   That Linux lets a test make a virtual controller is from memory.
 
@@ -98,3 +101,5 @@ must keep each mapping from one start to the next, and must let the player retur
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx

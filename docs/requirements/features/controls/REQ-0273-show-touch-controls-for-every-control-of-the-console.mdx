@@ -15,9 +15,8 @@ date: 2026-12-28
 ## Statement
 
 On a device with a touch screen Rustalgia must show touch controls
-for every control of the running console's standard controller while no controller is in use,
-or whenever the player has chosen to show them,
-must not draw them while a controller is in use unless the player has so chosen,
+for every control of the running console's standard controller while no controller or keyboard is in use,
+or whenever the player has chosen to show them, must not draw them while one is in use unless the player has so chosen,
 and must register at least four of them pressed at the same moment and a finger that slides from one to the next.
 A controller or a keyboard is in use from its first input until it goes away, and a device's own built-in controls,
 which a keyboard is not, are in use from the start.
@@ -79,6 +78,7 @@ which a keyboard is not, are in use from the start.
   A computer with a touch screen that is played from its keyboard is not drawn over either,
   and its player can still bring the touch controls back, since its keyboard never goes away.
   A keyboard is not built-in controls, so a computer folded flat shows them until a key is pressed.
+  The choice to show them is off until the player makes it, so the fifth check of [`REQ-0030`][req30] runs with it off.
 - The four presses at once are the project's own figure.
 - This departs from two ADRs, which place touch controls on phones only:
   ADR 0021's table has "Touch controls on phones | Shells",
