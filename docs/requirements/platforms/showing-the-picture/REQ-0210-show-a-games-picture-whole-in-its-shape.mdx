@@ -1,0 +1,81 @@
+---
+id: REQ-0210
+title: Show a game's picture whole, in the shape its console gave it
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show a game's picture whole, in the shape its console gave it
+
+## Statement
+
+By default Rustalgia must show every screen of a game whole, in the proportions its console's display gave it,
+at the largest size that fits the window or screen it is shown in.
+
+## Rationale
+
+- A console's dots are not square: four consoles share one dot rate whose dots are 8 wide to 7 high
+  ([`R2-04`][r204-screen]).
+  A picture stretched to fill a window is the wrong shape, and one that overflows it loses its edges.
+- The part that emulates a console does not fit the picture to the screen.
+  In every frontend the research studied, shape, cropping, and scaling are the frontend's work
+  (inference, in [`R2-04`][r204-screen]),
+  and one studied emulator draws "in the largest area that keeps the given pixel aspect" ([`R2-04`][r204-screen]).
+  The research asks that each frame carries its dot shape and the layout of its screens ([`R2-04`][r204-imp]).
+- A system that enlarges its interface gives a window two sizes.
+  One window layer reports sizes in screen dots and says when a window moves to a monitor with another scale,
+  and its scale query on Android "always returns 1.0" ([`R4-06`][r406-scale]).
+  A picture sized from the wrong figure is too small or runs off the window (inference).
+- Source: [`R2-04`][r204-screen]; [`R2-04`][r204-imp]; [`R4-06`][r406-scale]; [`REQ-0169`][req169].
+  No research note gives the system scales of the checks; 100, 125, and 200 percent are the project's own figures.
+
+## Acceptance criteria
+
+- Given a test program that draws a line on the outermost dots of each of its screens, and no setting changed,
+  when the window is captured, then all four lines of each screen are in the capture.
+- Given the same capture, when the width and height of each screen's picture are measured in screen dots,
+  then they are in the proportions the frame carries, to within one screen dot.
+- Given the same capture, when the smallest rectangle
+  that holds every screen of the game is compared with the area Rustalgia gives to the picture,
+  which leaves out any touch control drawn beside it, then the rectangle is as wide or as high as that area,
+  to within one screen dot.
+- Given a system scale of 100, of 125, and of 200 percent, when the first three checks run, then they pass at each.
+- Given a window resized to be higher than it is wide, and one twice as wide as it is high,
+  when the first three checks run, then they pass in each.
+- Given a build that stretches the picture to fill the window, when the second check runs in the last check's windows,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0169`][req169]: the proportions each frame carries.
+- Needs [`REQ-0004`][req4]: every screen of a console is shown.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and a test program.
+- [`REQ-0167`][req167] and [`REQ-0169`][req169] left to this file how a picture is scaled and fitted,
+  and what is cropped: by default, nothing.
+- "By default" leaves room for what a player chooses: whole-number scaling and hidden edges in [`REQ-0211`][req211],
+  and filters and sharper pictures in RQ2-05.
+- The one screen dot of the checks is the project's own figure.
+- How the screens of a console with two are arranged is [`REQ-0213`][req213]'s,
+  and the parts of a screen that a cut-out or a bar covers are [`REQ-0215`][req215]'s.
+- What happens to the picture when a phone is turned or a window is resized during play is for RQ2-13.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r204-imp]: ../../../research/topics/techniques/R2-04-video-2d.mdx#implications-for-rustalgia
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[r406-scale]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#frame-timing-scaling-and-fullscreen
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req169]: ../../emulation/picture/REQ-0169-follow-a-picture-that-changes-shape.mdx
+[req211]: REQ-0211-scale-by-whole-numbers-and-hide-television-edges.mdx
+[req213]: REQ-0213-let-the-player-arrange-two-screens.mdx
+[req215]: REQ-0215-keep-clear-of-cut-outs-corners-and-bars.mdx
+[req4]: ../../emulation/consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

@@ -1,0 +1,75 @@
+---
+id: REQ-0217
+title: Show each frame for the console's frame time on a variable-refresh display
+category: platforms
+subcategory: showing-the-picture
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show each frame for the console's frame time on a variable-refresh display
+
+## Statement
+
+On a display that the system reports as variable-refresh, Rustalgia should show each frame of a game once,
+for the console's own frame time.
+A variable-refresh display is one that can change how often it redraws to match what it is sent.
+
+## Rationale
+
+- On a display with a fixed rate, a console whose rate differs has frames repeated or dropped,
+  or its sound bent to follow the display ([`R2-07`][r207-bridge]).
+  A variable-refresh display removes the choice: the research gives "exact speed, no dropped frames,
+  and pitch moves only by crystal drift" as what it gains ([`R2-07`][r207-vrr]).
+- Four studied emulators use such a display this way, one of them by inference,
+  and the research recommends the content's own rate "where the host reports variable refresh"
+  ([`R2-07`][r207-vrr]; [`R2-07`][r207-rec]).
+- The hosts offer it on terms.
+  Windows gives it only to a program that asks in a stated way ([`R3-08`][r308-pres]),
+  and one large Linux desktop turned it on by default in 2026 ([`R3-07`][r307-wayland]).
+- Source: [`R2-07`][r207-bridge]; [`R2-07`][r207-vrr]; [`R2-07`][r207-rec]; [`R3-08`][r308-pres];
+  [`R3-07`][r307-wayland]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a variable-refresh display and a test program for a console at 60.0988 Hz, when it plays for 15 minutes,
+  then the system's record of frames shown holds every emulated frame once, with none repeated and none left out.
+- Given the same record, when the time between one frame and the next is averaged over each second,
+  then it is within 0.5 percent of the console's frame time.
+- Given a test program for a 50 Hz console on the same display, when the first two checks run, then they pass.
+- Given a console whose rate is outside the range the display can follow, when a game plays,
+  then it plays as [`REQ-0216`][req216] asks, and no error is shown.
+- Given a build that shows frames at a fixed 60 Hz on the same display, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0216`][req216]: on such a display the console's speed is kept with no frame repeated or dropped.
+- Needs [`REQ-0174`][req174]: the pitch stays within its limit here too.
+
+## Notes
+
+- Proposed as `provisional`, and as a `should`, by the owner's decision of 2026-12-28.
+  The checks need a variable-refresh display.
+  It is not confirmed that the project has one: the owner was not sure on 2026-12-28.
+  No purchase is planned.
+  The file stays `provisional` until the checks run on such a display.
+- The 0.5 percent of the second check is the project's first figure, taken from [`REQ-0174`][req174].
+  With the 60.0988 Hz of the first check, a display held at 60 Hz would repeat or drop a frame every 10.1 seconds
+  (calculated, in [`R2-07`][r207-bridge]), so 15 minutes show the fault.
+- The 15 minutes of the first check are seed Q-09's, as in [`REQ-0174`][req174];
+  the 60.0988 Hz is the rate of the note's own example.
+- How a frame is handed to such a display differs by host and is design.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate
+[r207-rec]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#recommendation
+[r207-vrr]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#exact-rate-with-variable-refresh
+[r307-wayland]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#wayland-is-now-the-default-session
+[r308-pres]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#presentation-fullscreen-and-timers
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req216]: REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx

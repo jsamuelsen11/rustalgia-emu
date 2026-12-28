@@ -1,0 +1,72 @@
+---
+id: REQ-0219
+title: Keep the screen awake during play
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep the screen awake during play
+
+## Statement
+
+Where the system lets a program do so,
+Rustalgia must keep the device's screen from dimming or locking while a game is being played,
+and must stop keeping it awake when play stops.
+Play stops when the game is paused or closed, or when Rustalgia leaves the screen.
+
+## Rationale
+
+- A device dims or locks its screen when nobody seems to be there.
+  The research notes that "a game played by controller sends no keyboard or mouse input
+  and the screen would otherwise blank" (inference, in [`R3-07`][r307-proto]).
+- The research recommends that Rustalgia on Linux asks the system not to idle ([`R3-07`][r307-rec]).
+  One way to ask is missing from two of the nine window systems the note lists,
+  one of them the one that draws the game mode of a SteamOS-class system ([`R3-07`][r307-proto]);
+  the note names a second way, through the system's portal ([`R3-07`][r307-rec]).
+- A program that goes on holding the screen awake drains a battery the player expects it to leave alone,
+  which [`REQ-0050`][req50] forbids in the background.
+- Source: [`R3-07`][r307-proto]; [`R3-07`][r307-rec]; [`REQ-0050`][req50]; the owner's decision of 2026-12-28.
+  The note covers Linux only; that the same holds on every other host is the project's judgement.
+
+## Acceptance criteria
+
+- Given a computer set to blank its screen after 1 minute, and a game played with a controller alone,
+  when 3 minutes pass with no key pressed and the mouse still, then the screen has not dimmed, blanked, or locked.
+- Given the same computer with the game paused, when the system's list of what keeps the screen awake is read,
+  then Rustalgia is not in it, and after 1 minute the screen blanks.
+- Given the game closed and Rustalgia showing its list of games, when the same list is read,
+  then Rustalgia is not in it.
+- Given a phone set to lock after 1 minute, when the first three checks run on it, then they pass.
+- Given a system that offers no way to keep its screen awake, when a game is played,
+  then the game plays and no error is shown.
+- Given a build that goes on keeping the screen awake while a game is paused, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0050`][req50]: nothing is kept awake from the background.
+
+## Notes
+
+- Proposed as `provisional` for the phone half: the fourth check waits for the test phones of the first phone build.
+  The other checks run on a computer now.
+- The owner agreed to this file by name on 2026-12-28, as a `must`.
+- A paused game counts as stopped.
+  [`REQ-0050`][req50] decides it for the background, where a paused game keeps nothing awake,
+  and this file applies the same in front, so a game left paused does not hold a screen on until the battery is flat.
+  The owner has not ruled on this point; it is listed in the pull request.
+- A replay, fast-forward, and rewind count as play.
+- The 1 minute and the 3 minutes of the checks are the project's own figures.
+- What Rustalgia does when it leaves the screen is for RQ2-13.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r307-proto]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#wayland-protocols-and-which-compositors-carry-them
+[r307-rec]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#recommendation
+[req50]: ../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx

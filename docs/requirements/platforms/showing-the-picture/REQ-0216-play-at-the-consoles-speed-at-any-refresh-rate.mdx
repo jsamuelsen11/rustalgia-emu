@@ -1,0 +1,81 @@
+---
+id: REQ-0216
+title: Play at the console's speed on a display of any refresh rate
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Play at the console's speed on a display of any refresh rate
+
+## Statement
+
+Rustalgia must play a game within 0.5 percent of its console's speed, and show its frames in the order they were made,
+on a display of any refresh rate, whether that rate is fixed or changes during play.
+
+## Rationale
+
+- The research starts from the fact that "no console's frame rate equals any host's display rate",
+  and that phones "change their refresh rate at will" ([`R2-07`][r207-sum]).
+  A game that advances one frame for each refresh of the display runs at the display's speed, not the console's
+  (inference).
+- The gap can be small or large.
+  A console at 60.0988 Hz on a 60 Hz display gains a frame every 10.1 seconds,
+  and a 50 Hz console on a 60 Hz display is outside every limit the studied emulators put on following the display
+  (calculated, in [`R2-07`][r207-bridge]).
+- The rate also moves under the program.
+  An iPhone gives a program more than 60 Hz only when the program declares it,
+  and the system turns the faster rates off in low power mode or when the device is hot ([`R3-02`][r302-pres]).
+  So the research has the plan for pacing worked out again whenever the display's rate changes ([`R2-07`][r207-rec]),
+  and has no choice of pacing change an emulated result ([`R2-07`][r207-imp]).
+- Source: [`R2-07`][r207-sum]; [`R2-07`][r207-bridge]; [`R2-07`][r207-rec]; [`R2-07`][r207-imp]; [`R3-02`][r302-pres].
+  No research note gives the range of rates to check; 50 to 144 Hz is the project's first figure.
+
+## Acceptance criteria
+
+- Given a simulated display clock at each of 50, 60, 75, 120, and 144 Hz,
+  and a test program for a console near 60 Hz and one for a 50 Hz console, when each plays for 15 minutes,
+  then the number of frames emulated is within 0.5 percent of the console's rate times the time played.
+- Given the same runs and a test program that numbers its frames, when the frames shown are read,
+  then no frame is shown after one with a higher number.
+- Given a run in which the simulated clock changes from 120 Hz to 60 Hz and then to 90 Hz,
+  when the first two checks run, then they pass, and the game is not restarted.
+- Given a display whose rate the system does not report, when the first check runs, then it passes.
+- Given a replay, when it is played under each of the simulated clocks,
+  then the result is the same at every frame as when made.
+- Given a build that emulates one frame for each refresh of the display, when the first check runs at 120 Hz,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0124`][req124]: the result that the fifth check compares.
+- Needs [`REQ-0174`][req174]: the 0.5 percent of the first check is that file's limit on pitch,
+  so that the speed and the sound of a game stay together.
+
+## Notes
+
+- Not proposed as `provisional`: the checks run on a computer with a simulated display clock.
+- This file holds that the speed is right and the order kept.
+  It does not repeat the limit on pitch, which is [`REQ-0174`][req174]'s,
+  and gives no figure for frames dropped or repeated, which are for RQ2-07 with seed Q-09.
+- The 0.5 percent is [`REQ-0174`][req174]'s figure, and follows it if that file changes.
+- The 15 minutes are seed Q-09's, as in [`REQ-0174`][req174].
+- Which clock leads, and how frames are fitted to refreshes, is design.
+- A display that can change its rate to match the game is [`REQ-0217`][req217]'s,
+  and black frames between frames are for RQ2-05.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r207-rec]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#recommendation
+[r207-sum]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#summary
+[r302-pres]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req217]: REQ-0217-show-each-frame-for-the-consoles-frame-time.mdx

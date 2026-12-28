@@ -1,0 +1,33 @@
+# Showing the picture requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: showing-the-picture`: how a game's picture is fitted to a window,
+a screen, or a second display, at what pace it is shown, and what the device must not do to it.
+What the picture is belongs to the emulated console, under `emulation`; filters, sharper pictures,
+and black frames between frames are for RQ2-05, and a phone that is turned or a window that is resized for RQ2-13.
+Which devices the checks cover is for RQ2-15.
+These requirements bind Rustalgia's own program, not a libretro frontend that loads it as a core:
+what such a frontend shows and plays is that frontend's business,
+as [REQ-0033](../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx) says.
+[RQ2-17](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0210](REQ-0210-show-a-games-picture-whole-in-its-shape.mdx) | Show a game's picture whole, in the shape its console gave it |
+| [REQ-0211](REQ-0211-scale-by-whole-numbers-and-hide-television-edges.mdx) | Let the player scale by whole numbers and hide the edges a television hid |
+| [REQ-0212](REQ-0212-switch-between-a-window-and-the-full-screen.mdx) | Switch between a window and the full screen during play |
+| [REQ-0213](REQ-0213-let-the-player-arrange-two-screens.mdx) | Let the player arrange a console's two screens |
+| [REQ-0214](REQ-0214-use-a-second-display.mdx) | Use a second display where the device has one |
+| [REQ-0215](REQ-0215-keep-clear-of-cut-outs-corners-and-bars.mdx) | Keep the picture and controls clear of cut-outs, corners and bars |
+| [REQ-0216](REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx) | Play at the console's speed on a display of any refresh rate |
+| [REQ-0217](REQ-0217-show-each-frame-for-the-consoles-frame-time.mdx) | Show each frame for the console's frame time on a variable-refresh display |
+| [REQ-0218](REQ-0218-show-the-stated-colours-on-a-wide-colour-display.mdx) | Show the stated colours on a wide-colour or HDR display |
+| [REQ-0219](REQ-0219-keep-the-screen-awake-during-play.mdx) | Keep the screen awake during play |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

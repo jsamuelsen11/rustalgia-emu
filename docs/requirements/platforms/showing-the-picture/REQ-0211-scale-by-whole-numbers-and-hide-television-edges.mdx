@@ -1,0 +1,85 @@
+---
+id: REQ-0211
+title: Let the player scale by whole numbers and hide the edges a television hid
+category: platforms
+subcategory: showing-the-picture
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player scale by whole numbers and hide the edges a television hid
+
+## Statement
+
+Rustalgia should let the player choose a scale at which every dot of a console's picture is shown
+as the same whole number of screen dots across and the same whole number down,
+and choose to hide the edges of a picture that a television of the console's time hid.
+Where a console's dots are not square,
+the number across is the whole number nearest to the number down times the width of a dot.
+
+## Rationale
+
+- At a scale that is not a whole number, a console's dots come out in unequal sizes
+  or are blurred to hide it (inference).
+  A scale of whole numbers keeps every dot alike, at the cost of a smaller picture.
+- The notes meet whole-number scaling only in passing.
+  One DS screen fits a 1280 by 960 handheld screen at exactly five times its size
+  (calculated, in [`R3-12`][r312-dual]);
+  the program that draws the game mode of a SteamOS-class system offers "integer scaling" of its own
+  ([`R3-07`][r307-deck]); and the study of one phone emulator found nothing on it ([`R1-65`][r165-video]).
+- A television of the time did not show the outer part of the picture, and some games left unfinished dots there
+  (from memory).
+  One studied emulator handles that part, under the name overscan, in each console's own filter step
+  ([`R1-61`][r161-video]).
+- Source: [`R3-12`][r312-dual]; [`R3-07`][r307-deck]; [`R1-65`][r165-video]; [`R1-61`][r161-video];
+  the owner's decision of 2026-12-28.
+  No research note asks for either choice; both are the project's judgement,
+  and so is the rule for dots that are not square.
+
+## Acceptance criteria
+
+- Given a test program that draws alternate dots light and dark, and whole-number scaling chosen,
+  when the window is captured at a system scale of 100, of 125, and of 200 percent,
+  then every dot of the picture is a block of the same width and the same height in screen dots.
+- Given the same choice and a window that fits the picture at twice its size but not at three times,
+  when the window is captured, then every dot of the picture is two screen dots high.
+- Given the same choice and a window smaller than the picture at its own size, when the window is captured,
+  then the whole picture is still in the capture.
+- Given the choice to hide the edges, when the settings for a console's picture are read,
+  then they state how many dots are hidden on each side for that console.
+- Given the same choice and a test program that draws a line on the outermost dots of its picture,
+  when the window is captured, then the capture holds none of the dots stated as hidden and every other dot.
+- Given a replay, when either choice is changed during it, then the result is the same at every frame as when made.
+- Given a build that shows the picture at two and a half times its size under whole-number scaling,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0210`][req210]: the two choices a player has beside the default fit.
+- Needs [`REQ-0167`][req167]: neither choice changes a result.
+- Needs [`REQ-0169`][req169]: the width of a console's dots, which sets the whole numbers across and down.
+- Needs [`REQ-0124`][req124]: the result that the check with a replay compares.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and a test program.
+- The owner agreed to this file by name on 2026-12-28, as a `should`,
+  knowing that the notes mention both choices only in passing.
+- Which edges a television hid differs by console; the fourth check has Rustalgia state them with the choice.
+- The system scales of the first check, 100, 125, and 200 percent, are the project's own figures.
+- Filters, sharper pictures, and black frames between frames are for RQ2-05.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r161-video]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#video
+[r165-video]: ../../../research/emulators/multi-system/R1-65-delta.mdx#video
+[r307-deck]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#steam-deck-steamos-and-gamescope
+[r312-dual]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#dual-screens-and-layout
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req169]: ../../emulation/picture/REQ-0169-follow-a-picture-that-changes-shape.mdx
+[req210]: REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx

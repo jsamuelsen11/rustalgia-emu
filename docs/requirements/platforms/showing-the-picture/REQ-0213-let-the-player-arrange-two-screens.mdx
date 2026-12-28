@@ -1,0 +1,80 @@
+---
+id: REQ-0213
+title: Let the player arrange a console's two screens
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Let the player arrange a console's two screens
+
+## Statement
+
+For a console with two screens Rustalgia must let the player choose how the screens are arranged,
+among at least one above the other, side by side, and one enlarged beside the other,
+with each screen in its own proportions in every arrangement.
+
+## Rationale
+
+- No one arrangement suits every screen.
+  On one screen of 1920 by 1080 dots, the two DS screens one above the other fill 37.5 percent of it,
+  and side by side 67 percent (calculated, in [`R3-12`][r312-dual]).
+  The screens of handhelds run from 16:9 through 4:3 to about 1.15:1 ([`R3-12`][r312-opt4]).
+- One studied emulator gives the choice: it lets the DS's screens "sit side by side
+  or stacked" on a television ([`R1-65`][r165-video]).
+- In one studied 3DS emulator the layout of the two screens is worked out from the size of the window
+  ([`R1-36`][r136-video]); the note does not say what the player may choose there.
+- The research asks that each frame carries the layout of its screens ([`R2-04`][r204-imp]),
+  so an arrangement is a choice made when the picture is shown, and not part of the emulated result (inference).
+- Source: [`R3-12`][r312-dual]; [`R3-12`][r312-opt4]; [`R1-65`][r165-video]; [`R1-36`][r136-video]; [`R2-04`][r204-imp].
+  No research note names an arrangement with one screen enlarged; that one is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that draws a different picture on each screen, with a line on its outermost dots,
+  when each arrangement is chosen and the window is captured, then both pictures are whole in the capture,
+  neither covers the other, and each is in its own proportions.
+- Given the same program, when each arrangement is chosen,
+  then the first screen is above the second in the first arrangement and beside it in the second,
+  and in the third one screen covers at least twice the area of the other.
+- Given a replay, when the arrangement is changed during it, then the result is the same at every frame as when made.
+- Given a test program that reports the point touched, when it runs in each arrangement,
+  then a press on each corner of the emulated touch screen's picture gives that corner's report.
+- Given a console with one screen, when the settings for its picture are read, then no arrangement is offered.
+- Given a build in which one arrangement stretches a screen to fill its space, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0004`][req4]: both screens are shown at the same time.
+- Needs [`REQ-0210`][req210]: the proportions of each screen, and how they are measured.
+- Needs [`REQ-0179`][req179]: a touch lands on the emulated screen wherever its picture is.
+- Needs [`REQ-0167`][req167]: an arrangement changes no result.
+
+## Notes
+
+- Proposed as `provisional`: no console with two screens is designed yet.
+  The design of the first one confirms the set of arrangements or adds to it,
+  and that console passing these checks on a computer confirms this file.
+- [`REQ-0004`][req4] and [`REQ-0179`][req179] left to this file how two screens are laid out on a host.
+- Twice the area, in the second check, is the project's own figure.
+- Which arrangement a console starts with is chosen with that console, and one console's own layouts are for RQ2-20.
+- A screen shown on a second display is [`REQ-0214`][req214]'s.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r136-video]: ../../../research/emulators/nintendo/R1-36-azahar.mdx#video
+[r165-video]: ../../../research/emulators/multi-system/R1-65-delta.mdx#video
+[r204-imp]: ../../../research/topics/techniques/R2-04-video-2d.mdx#implications-for-rustalgia
+[r312-dual]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#dual-screens-and-layout
+[r312-opt4]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#4-handheld-specific-work-controller-first-mode-and-dual-screens
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req210]: REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req214]: REQ-0214-use-a-second-display.mdx
+[req4]: ../../emulation/consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

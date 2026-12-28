@@ -1,0 +1,78 @@
+---
+id: REQ-0215
+title: Keep the picture and controls clear of cut-outs, corners and bars
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep the picture and controls clear of cut-outs, corners and bars
+
+## Statement
+
+Rustalgia must put no part of a game's picture, and no control or message of its own,
+where the device reports a cut-out, a rounded corner, or a system bar,
+and on a television must keep its controls and messages out of the outer 5 percent of the screen.
+
+## Rationale
+
+- A part of the picture under a camera cut-out cannot be seen, and a touch control under a system bar cannot be pressed
+  (the project's judgement).
+- A program does not get this for nothing.
+  On Android's emulator, one of two tested toolkits drew its heading under the status bar,
+  because it reads the clear area only on an iPhone; the other moved its content down when a tall cut-out was turned on
+  (tested locally, in [`R5-09`][r509-results]).
+  The research lists the clear area among what has to be tested on real phones ([`R4-07`][r407-imp]).
+- A television can hide the edge of what it is sent (from memory).
+  Google's rules for television programs ask that nothing is cut off by the screen's edges,
+  in the tier that decides whether a program appears on televisions at all,
+  and Microsoft's guidance keeps all but "non-essential visuals" out of the outer 5 percent of the screen
+  ([`R3-10`][r310-makers]).
+- Source: [`R5-09`][r509-results]; [`R4-07`][r407-imp]; [`R3-10`][r310-makers]; the owner's decision of 2026-12-28.
+  The notes give these facts for an interface; that a game's picture also stays clear,
+  and that the television half is a `must`, are the project's judgement.
+
+## Acceptance criteria
+
+- Given a phone, or Android's emulator, with a tall cut-out simulated, held upright and on each side,
+  when a game plays with touch controls shown,
+  then the rectangle of each screen's picture and of each control lies inside the area the system reports as clear.
+- Given the same device with its system bars shown, when the first check runs, then it passes.
+- Given a game playing, when the simulated cut-out is turned on, then the picture and the controls move clear of it,
+  and the game goes on.
+- Given the same device, when each menu and message of Rustalgia's is opened,
+  then each control and each line of text lies inside the area the system reports as clear.
+- Given a television build, when each menu and message is opened and a game plays,
+  then each control and each line of text of Rustalgia's lies within the middle 90 percent of the screen's width
+  and of its height.
+- Given a build that draws a control in the corner of a display whose system reports a cut-out there,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0210`][req210]: the largest size that fits is the largest inside the clear area.
+
+## Notes
+
+- Proposed as `provisional`: the first four checks run now on Android's emulator with a simulated cut-out.
+  The same checks on the test phones of the first phone build, and the fifth on the first television build,
+  confirm this file.
+- The owner agreed to this file by name on 2026-12-28, as a `must`.
+- The 5 percent is Microsoft's figure for a television interface, as [`R3-10`][r310-makers] records it.
+  This file sets no margin for a game's picture on a television:
+  a margin would shrink the picture on every television to serve those that hide their edges (the project's judgement).
+  Hiding the edges of a console's own picture is [`REQ-0211`][req211]'s.
+- Touch controls themselves are seed F-11, for RQ2-04, and what happens when a phone is turned is for RQ2-13.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r407-imp]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#implications-for-rustalgia
+[r509-results]: ../../../research/spikes/R5-09-settings-screen-toolkits.mdx#results
+[req210]: REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req211]: REQ-0211-scale-by-whole-numbers-and-hide-television-edges.mdx
