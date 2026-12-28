@@ -1,0 +1,89 @@
+---
+id: REQ-0184
+title: Add a console without changing what serves every console
+category: project-and-engineering
+subcategory: code-rules
+seeds: [A-12]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Add a console without changing what serves every console
+
+## Statement
+
+Adding a console to Rustalgia must not require a change to what serves every console,
+beyond adding the console to a list of consoles and adding the data kept for each console.
+What serves every console is the code of every feature and of every service that consoles share.
+
+## Rationale
+
+- A feature written once then reaches a new console with no further work.
+  The research records that gain for cores behind one contract: "one feature written once reaches every core"
+  ([`R1-90`][r190-contract]; an inference in the study `R1-90` cites).
+- Where the shared code knows its consoles,
+  "the shared layer names every system or excludes the ones its model cannot carry",
+  and one studied emulator's new systems edit shared files ([`R1-90`][r190-frame]).
+- The research recommends that states, rewind, run-ahead, movies, and netplay are built once,
+  above a contract that every console's code meets ([`R1-90`][r190-rec]; [`R6-03`][r603-c1]).
+- A boundary between modules is the hardest thing to move (inference, in [`R6-03`][r603-c1]).
+- Source: [`R1-90`][r190-contract]; [`R1-90`][r190-frame]; [`R1-90`][r190-rec]; [`R6-03`][r603-c1];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a console added to Rustalgia, when the files that the addition changed are listed,
+  then none is part of what serves every console, save a list of consoles that gains the new one,
+  and data kept for each console, such as published exceptions, layouts, names, and lists of tests.
+- Given the added console, when each feature that Rustalgia has is tried with it,
+  then each works with no change to that feature's code, or is an exception published as [`REQ-0136`][req136] asks.
+- Given the code of what serves every console,
+  when it is searched for the name of a console and for a test of which console is running,
+  then none is found outside a list of consoles and the data kept for each console.
+- Given the code of [system software][g-sys] of Rustalgia's own that more than one console shares,
+  when the same search is made, then none is found.
+- Given a change that makes the code of what serves every console name a console outside such a list or such data,
+  when the change is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0136`][req136]: it says which features a console must offer, and how an exception is published.
+
+## Notes
+
+- Proposed as `provisional`: the first console added after the first confirms it, by the first two criteria.
+  The other criteria can be checked from the first console on.
+- Seed A-12 said "Crates must depend on one another only in the directions of the module map".
+  Crates and a module map are a way of building it, which ADR 0021 holds as a list of allowed dependencies.
+  The owner decided on 2026-12-27 to write the need, and to leave the list as design.
+- The seed was `low`.
+  This file is `high` because no `high` requirement exists for it to serve; that is the project's choice,
+  listed for the owner.
+- "What serves every console" is wider here than "each feature
+  that acts on the emulated machine" in [`REQ-0185`][req185], and the two differ on purpose:
+  this file covers every feature and every service that consoles share,
+  the game library and the showing of the picture included, and that one only the features that it names.
+- A change to the contract that every console's code meets, made for one console, is not barred here.
+  ADR 0021 treats it as a warning sign: "a change to the contract for the sake of one system".
+- ADR 0021 also holds the third criterion: "Above the contract, no module names a system".
+- ADR 0020 asked for a requirement for the need behind its shared system software.
+  The fourth criterion holds the part of that need that can be checked; that such software is written once cannot be.
+  The owner decided on 2026-12-27 that it gets no file of its own, and that it is a criterion of this file.
+- This file does not bar a change to a processor or a chip that several consoles share, which is code that emulates:
+  a new console may need a model of a chip that the shared code lacks, and ADR 0021 allows for that.
+- A list of consoles is one that says which consoles a build holds or offers, and adding a line to it is expected.
+  The same goes for data kept for each console: published exceptions, layouts, names, and lists of tests.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-sys]: ../../../glossary/terms.mdx#system-software
+[r190-contract]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#independent-cores-behind-one-frontend-contract
+[r190-frame]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#one-framework-with-shared-components-and-per-system-cores
+[r190-rec]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#recommendation
+[r603-c1]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-1-the-module-map
+[req136]: ../../emulation/processors-memory-and-timing/REQ-0136-offer-every-feature-with-every-console.mdx
+[req185]: REQ-0185-keep-emulation-code-away-from-the-device.mdx

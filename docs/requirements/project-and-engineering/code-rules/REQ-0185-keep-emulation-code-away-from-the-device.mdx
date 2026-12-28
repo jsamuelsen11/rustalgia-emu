@@ -1,0 +1,106 @@
+---
+id: REQ-0185
+title: Keep emulation, and the features that act on it, away from the device
+category: project-and-engineering
+subcategory: code-rules
+seeds: [A-10, A-11]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep emulation, and the features that act on it, away from the device
+
+## Statement
+
+The code that emulates a machine, and the code of each feature that acts on the emulated machine,
+must reach no service of the device's system, such as a file, a clock, a screen, a sound device, an input device,
+or the network, except through what the program that runs it hands it,
+save to ask the device to let code that Rustalgia made at run time be run.
+The features that act on the emulated machine are such as save states, rewind, run-ahead, replays, online play, cheats,
+achievements, the debugger, and tracing, and any later feature that acts on it;
+memory that the build's own allocator takes from the system is not such a service.
+
+## Rationale
+
+- Rustalgia runs on phones, computers, televisions, and in a browser.
+  Code that opens a file or reads a clock by itself works only where the device offers one:
+  in one browser target "file access fails, and spawning a thread panics" ([`R4-01`][r401-crates]).
+- Studied emulators hand files over as data.
+  One loads games, saves, and firmware "through virtual file objects, never a path",
+  and in another the core never sees a path (inference, in [`R2-10`][r210-files]).
+- No studied emulator enforces the limit, and one's core still pulls in a command-line parser
+  that no check catches ([`R2-10`][r210-host]).
+- The research's draft has media cross "as bytes or a virtual directory, never a path", firmware as bytes on request,
+  and the time of day only through a service ([`R2-10`][r210-imp]).
+  Anything that needs a file or a clock then has to come through the program that runs the code ([`R6-03`][r603-c2]).
+- For the features that act on the emulated machine, no research note states the limit.
+  The project's reasoning is that [`REQ-0040`][req40] asks for every feature on every host,
+  and a feature that reaches the device itself works only on the hosts it was written for.
+- Source: [`R4-01`][r401-crates]; [`R2-10`][r210-files]; [`R2-10`][r210-host]; [`R2-10`][r210-imp]; [`R6-03`][r603-c2];
+  the owner's decision of 2026-12-27.
+  For the features that act on the emulated machine: no research note; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the code that emulates each machine and the code of each feature that acts on the emulated machine,
+  when it is built for a target that offers no file, clock, screen, sound device, input device, or network at all,
+  so that code which asks for one does not build, then it builds.
+- Given a program that runs that code and hands over a game, its firmware, and its save data from memory,
+  on a device with no file system, when the player plays and saves, then the game plays,
+  and the save data comes back to that program as data.
+- Given a run under a tool that records every call to the device's system, when a test program is played,
+  a state is saved and loaded, and play is rewound,
+  then every recorded call comes from the code of the program that runs the emulation,
+  or is a request for memory by the build's allocator, or is a request to let code made at run time be run.
+- Given a change that makes such code open a file by its location, or read the device's clock,
+  when the change is checked, then the check fails.
+
+## Notes
+
+- This file merges seeds A-10 and A-11.
+  A-11 said "A core must reach files, clocks, picture, sound, and input only through the contract's host services".
+  A-10 said that four groups of crates "must build without the standard library".
+  That is one way to check A-11's need, which ADRs 0009 and 0021 hold; the first criterion names no such way.
+- The owner decided on 2026-12-27 that the limit also covers the features that every console shares;
+  the owner's question of 2026-12-27 named save states, rewind, cheats, and the debugger.
+  The others in the statement's list are the project's reading, listed for the owner.
+  ADR 0021 holds that wider rule and says itself that no note states it.
+- The second half is limited to the features that act on the emulated machine, of which the statement names some;
+  the list is open, so a later feature of that kind is bound too.
+  The game library, the mapping of controls, and the showing of the picture and the sound are outside it:
+  they are the work of the program that runs the emulation, and must reach the device.
+  [`REQ-0184`][req184] speaks of "what serves every console",
+  which is every feature and every service that consoles share; the two phrases differ on purpose.
+- Memory is an allowed case, and ADR 0016 stands: "The allocator is the build's; it is not a host service a core calls".
+  ADR 0016's list of work created asked for a requirement on allocation; none is written,
+  since allocation is an allowed case of this file.
+- Seeds A-10 and A-11 were `low`.
+  This file is `high` because no `high` requirement exists for it to serve; that is the project's choice,
+  listed for the owner.
+- The exception in the statement is ADR 0021's one exception, for the part that makes memory able to run code.
+  Where a device's system forbids that, [`REQ-0039`][req39] says what is offered.
+- The second criterion is the need behind ADR 0009's rule that media, firmware,
+  and save data cross "as bytes or as a virtual directory, never as a path".
+- The program that runs this code is one of Rustalgia's applications, one of its test tools,
+  or another project's [frontend][g-front] that loads Rustalgia as a core; each may reach the device.
+- A game that asks for the time gets what [`REQ-0125`][req125] allows; this file is about what the code reaches,
+  and that one about what may change a result.
+- ADR 0016 lets the owner allow a library in another language inside the code that emulates a machine.
+  Such a library is bound by this file too.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-front]: ../../../glossary/terms.mdx#frontend
+[r210-files]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#files-firmware-and-settings
+[r210-host]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#keeping-host-crates-out-of-the-core
+[r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia
+[r401-crates]: ../../../research/topics/rust-stack/R4-01-rust-core-architecture.mdx#crates-features-and-targets
+[r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req40]: ../../platforms/same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req184]: REQ-0184-add-a-console-without-changing-shared-features.mdx

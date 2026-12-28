@@ -1,0 +1,91 @@
+---
+id: REQ-0189
+title: Build each version from the inputs the repository records
+category: project-and-engineering
+subcategory: dependencies-and-toolchain
+seeds: [A-27, A-29]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Build each version from the inputs the repository records
+
+## Statement
+
+Every build of one version of Rustalgia that the project makes or releases must use exactly the outside code
+and the build tools that the repository records for that version and that kind of build,
+each by its exact version and the place it comes from.
+Outside code is any code of another project that is built into Rustalgia or run while it is built.
+
+## Rationale
+
+- A build whose inputs move breaks without a change of its own.
+  One studied emulator's last year was "mostly build repairs", after a compiler that was not pinned,
+  outside code that was not pinned, and updates taken during its checks ([`R1-67`][r167-poor]).
+- An attack can be over within hours.
+  In one of 2026 the hostile versions of three packages were public for 86, 90, and 107 minutes;
+  a recorded version kept builds on the good one (inference, in [`R4-13`][r413-adv]).
+  A wait of 7 days outlasts the longest of those about 94 times (calculated, in [`R4-13`][r413-adv]).
+- Tools that write code invent package names, at a measured rate of at least 5.2% in two other languages,
+  and attackers register names that look like real ones ([`R4-13`][r413-agent]).
+- One pinned compiler gives the same compiler on every machine, and one store that builds from source asks for it,
+  for builds that can be reproduced ([`R4-13`][r413-tc]; [`R4-11`][r411-keys]).
+- Source: [`R1-67`][r167-poor]; [`R4-13`][r413-adv]; [`R4-13`][r413-agent]; [`R4-13`][r413-tc]; [`R4-11`][r411-keys];
+  [`R4-13`][r413-rec]; [`R6-03`][r603-c9]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given one version of Rustalgia, when the project makes one kind of build of it from a clean copy on two machines,
+  then both builds use the same outside code and the same build tools, by version and by digest.
+- Given a build that would use a version of outside code other than the recorded one, when it is started,
+  then it stops and says which.
+- Given a machine whose compiler is not one that the repository records for the kind of build being made,
+  whether a release, the check at the oldest compiler, or a test tool, when the project starts that build,
+  then a recorded compiler is used, or the build stops.
+- Given a change that takes outside code from a place the repository does not allow, when the change is checked,
+  then the check fails.
+- Given a change that takes a version of outside code published less than 7 days before, when the change is checked,
+  then the check fails, unless that version fixes a published security advisory that affects Rustalgia.
+
+## Notes
+
+- This file merges seed A-27 with half of seed A-29.
+  A-27 named the places outside code may come from, and A-29 a pinned compiler; both are design, which ADR 0016 holds,
+  and the need behind both is that a build's inputs are fixed.
+  The other half of A-29 is the requirement of this folder on the compilers of Linux channels.
+- A channel that builds Rustalgia itself, with its own compiler and its own versions of packages, is outside this file,
+  and is that requirement's.
+- The first three criteria bind a build to what is recorded; the fourth and fifth bind what may be recorded.
+- The research recommends, and ADR 0016 decides, that every new piece of outside code has a named reader:
+  a person who examined it, or a published audit that covers it ([`R4-13`][r413-rec]).
+  The owner decided against that on 2026-12-27: nobody examines outside code by hand,
+  and the project relies on checks that a tool runs.
+  The last criterion was added in its place, with the research's figure of 7 days ([`R4-13`][r413-imp]).
+  This file differs from ADR 0016 there.
+  ADR 0016 also says "Each new crate name is confirmed by hand".
+  This file departs from that as well, by the same decision: the last criterion is a check that a tool runs.
+  ADR 0016's list of work created asked for a requirement for the named reader, and none is written.
+- **Recorded risk:** hostile code that runs
+  while Rustalgia is built is caught by no tool the research read ([`R4-13`][r413-rec]).
+  That the same holds for outside code that is already established is the project's reasoning.
+- **Recorded risk:** the last criterion does not catch an invented name
+  that an attacker registered more than 7 days before.
+- Whether a build can be made again bit for bit is for RQ2-10,
+  which also holds the list of what a build contains and gathers the checks a release must pass.
+- Which outside code may be built in at all is in [`REQ-0192`][req192].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r167-poor]: ../../../research/emulators/multi-system/R1-67-rust-emulators.mdx#what-works-poorly
+[r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
+[r413-adv]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#advisories-malware-and-how-fast-attacks-move
+[r413-agent]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#agent-written-code
+[r413-imp]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#implications-for-rustalgia
+[r413-rec]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#recommendation
+[r413-tc]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#toolchain-1-a-pinned-stable-and-a-minimum-of-stable-minus-n
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req192]: ../licences-and-copied-code/REQ-0192-build-in-only-code-whose-licence-allows-it.mdx
