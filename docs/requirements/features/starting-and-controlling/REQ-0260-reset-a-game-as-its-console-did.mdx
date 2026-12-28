@@ -52,6 +52,8 @@ with the game's [save data][g-save] and its [save states][g-state] kept.
 ## Notes
 
 - What each console's reset and power-on leave in memory is part of emulating that console, for RQ2-20.
+- How soon a game's save data is in storage after the game writes it is [`REQ-0239`][req239]'s;
+  the fourth check here asks only that a reset loses none of it.
 - These checks need only a computer and test programs.
 - A reset inside a recorded run is recorded with it, which is for RQ2-05.
 - A reset during online play or under an achievements service's strict mode is for RQ2-21.
@@ -69,3 +71,4 @@ with the game's [save data][g-save] and its [save states][g-state] kept.
 [r213-poll]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recording-the-polling-point-and-lag
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx

@@ -55,12 +55,12 @@ unless the player has turned that off, else a plain tile made only of the game's
   then the game is listed under its file's name, and no file was fetched for the list.
 - Given a game the player has named, when its file is renamed and moved to another picked folder,
   then it is still listed under the name the player gave.
-- Given a game with no picture from the player, and either no save state or the state's picture turned off,
+- Given a game with no picture from the player, and no save state that has a picture, or the state's picture turned off,
   when the list is shown, then its tile holds its name and its console in words, and no picture.
-- Given a game with two save states that Rustalgia made of the player's play, and no picture from the player,
-  when the list is shown, then the picture kept with the later state is shown.
-- Given the same game, when a state made elsewhere is brought in as a file and is the latest of the three,
-  then the list still shows the picture of the latest state of the player's own play.
+- Given a game with no picture from the player, two save states that Rustalgia made of the player's play,
+  and a later state that was made elsewhere and brought in as a file, where each state has a picture,
+  when the list is shown, then the picture of the later of the player's own two states is shown.
+- Given that game, when the player adds a picture to it, then the list shows the player's picture.
 
 ## Dependencies
 
@@ -70,6 +70,8 @@ unless the player has turned that off, else a plain tile made only of the game's
 - Needs [`REQ-0065`][req65]: no artwork of a game ships, is downloaded, or is pointed to.
 - Needs [`REQ-0074`][req74]: a console is named in plain words.
 - Needs [`REQ-0108`][req108]: no file is fetched for the list.
+- Needs [`REQ-0234`][req234]: the picture shown with a state.
+  That file is a `should`; where a state has no picture, this one shows the tile, and none of its checks fails.
 
 ## Notes
 
@@ -78,12 +80,13 @@ unless the player has turned that off, else a plain tile made only of the game's
   the second check holds the case that they are not.
 - A file that is not on the device is listed under its file's name until it has been read,
   and under its title from then on.
-- That a picture the player added is shown is the fifth check of [`REQ-0065`][req65], and is not repeated here.
-  So is that the list requests no artwork.
+- That a picture the player added is shown is the fifth check of [`REQ-0065`][req65],
+  and that the list requests no artwork is its second; neither is repeated here.
+  The last check here adds that the player's picture comes before a state's.
 - A state of the player's own play is one that Rustalgia made on this device,
   or on another of the player's devices and carried here by their own backup or sync.
   A state brought in as a file from elsewhere never gives the list its picture.
-  That is the project's reading of the owner's words of 2026-12-28,
+  That is the project's reading of the wording the owner agreed to on 2026-12-28,
   "a picture Rustalgia takes of the player's own play", and is listed for the owner.
 - **Legal risk:** one court found that "listing game titles
   and showing the marks infringed" a maker's trade marks ([`R1-14`][r114-legal]).
@@ -93,7 +96,7 @@ unless the player has turned that off, else a plain tile made only of the game's
 - **Legal risk:** the picture kept with a state is a frame of a game.
   It is made on the player's device from their own play, and [`REQ-0065`][req65] does not count it as artwork.
   It is copied wherever the player's states go: a backup, sync, or a state file sent to someone.
-- That a picture is kept with each state is a requirement of states and saves, for RQ2-03.
+- The picture is the one [`REQ-0234`][req234] shows with a state: the picture the console gave when the state was made.
 - How a player adds a picture, and the size and shape of a tile, are design.
 - These checks need only a computer and test programs.
 - A frontend that runs Rustalgia as a core shows games its own way; [`REQ-0033`][req33] holds that,
@@ -115,3 +118,4 @@ unless the player has turned that off, else a plain tile made only of the game's
 [req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req266]: REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx
+[req234]: ../states-and-saves/REQ-0234-show-each-state-with-picture-time-and-name.mdx

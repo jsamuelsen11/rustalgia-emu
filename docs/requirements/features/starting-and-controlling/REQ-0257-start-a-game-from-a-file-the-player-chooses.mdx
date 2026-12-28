@@ -49,6 +49,9 @@ refused.
 - Needs [`REQ-0103`][req103]: the file is played where the player keeps it.
 - Needs [`REQ-0089`][req89]: a file that cannot be used is refused with a message.
 - Needs [`REQ-0266`][req266]: the list of games in which a file is chosen.
+- Needs [`REQ-0105`][req105]: for a game of several files of which one was picked, it offers to pick the folder.
+- Needs [`REQ-0107`][req107]: for a game that cannot be played where it is, it offers a copy.
+- Needs [`REQ-0108`][req108]: for a file that is not yet on the device, it lets the player wait or stop.
 
 ## Notes
 
@@ -63,7 +66,8 @@ refused.
   or picks in it is the same choice (inference).
 - Which reason is given when a recognised file is not played is [`REQ-0145`][req145]'s.
 - What happens to a game that is running when another is started is not decided here:
-  closing a game and keeping its progress are with states and saves, for RQ2-03.
+  Where Rustalgia keeps the moment at which a game is left, [`REQ-0236`][req236] holds that,
+  and [`REQ-0239`][req239] has its save data in storage within five seconds of the game writing it.
 - How long the start may take is for RQ2-07.
 - A frontend that runs Rustalgia as a core starts games its own way; [`REQ-0033`][req33] holds that,
   and this does not bind it.
@@ -85,3 +89,5 @@ refused.
 [req145]: ../../emulation/game-files-and-firmware/REQ-0145-say-why-a-recognised-file-is-not-played.mdx
 [req266]: ../library/REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx
 [rq]: ../../../roadmap/requirements.mdx#the-items
+[req236]: ../states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx
+[req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx

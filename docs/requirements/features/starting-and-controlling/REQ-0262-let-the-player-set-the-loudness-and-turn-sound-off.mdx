@@ -55,7 +55,8 @@ changing the loudness of nothing else on the device, and should keep that choice
 - The loudness is applied to what the player hears; the emulated sound,
   which is part of a result under [`REQ-0124`][req124], does not change.
 - How loud the highest setting is, against the level the emulated console made, is left to design.
-- Whether the choice can differ from game to game is a question of settings, for RQ2-11.
+- The loudness is a setting that applies to a game, so wherever Rustalgia offers what [`REQ-0244`][req244] asks,
+  the player can set it for every game, for one console's games, or for one game.
 - Playing both channels as one is for RQ2-06.
 - These checks need only a computer and test programs, with the sound output read back by the test.
 - A frontend that runs Rustalgia as a core sets the loudness itself; [`REQ-0033`][req33] holds that,
@@ -71,3 +72,4 @@ changing the loudness of nothing else on the device, and should keep that choice
 [req223]: ../../platforms/sound-devices/REQ-0223-play-at-normal-speed-with-no-sound-output.mdx
 [req224]: ../../platforms/sound-devices/REQ-0224-let-the-player-choose-the-sound-output.mdx
 [req225]: ../../platforms/sound-devices/REQ-0225-leave-other-programs-sound-alone.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
