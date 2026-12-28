@@ -26,7 +26,7 @@ and return to the game where it was.
 - One store's badge for a handheld requires
   that "The default controller configuration must provide users with the ability to access all content."
   ([`R3-10`][r310-makers]).
-- Approved requirements leave things here: a change of disc is made "by choosing among them" ([`REQ-0140`][req140]),
+- Accepted requirements leave things here: a change of disc is made "by choosing among them" ([`REQ-0140`][req140]),
   and the entry that switches between a window and the full screen was left to RQ2-04 ([`REQ-0212`][req212]).
 - Source: [`R3-10`][r310-menus]; [`R3-10`][r310-makers]; [`REQ-0140`][req140]; [`REQ-0212`][req212].
   The notes show the practice; no research note states the need.
@@ -43,8 +43,8 @@ and return to the game where it was.
   then it goes on from the frame at which they left it.
 - Given the project's two images of one test program on two discs, when the player changes disc from play,
   then the change [`REQ-0140`][req140] describes is made, and the game was never closed.
-- Given a device whose only control is one controller, when the player leaves play with it,
-  then every one of those things, and the way back to the game, is reached with that controller alone.
+- Given a build in which a press made while the player is away from play reaches the game, when the second check runs,
+  then the check fails.
 
 ## Dependencies
 
@@ -61,8 +61,11 @@ and return to the game where it was.
   the mapping of controls (for RQ2-04), and the settings of this game
   (for RQ2-11) are each reached this way wherever Rustalgia offers them.
 - A shortcut for any of them is for RQ2-04, with the controls.
-- The same with a television's remote, or with a screen reader, is for RQ2-06 and [`REQ-0031`][req31].
+- That every one of them is reached with a controller alone is the general rule that RQ2-07 holds.
+  The same with a television's remote, or with a screen reader, is for RQ2-06 and [`REQ-0031`][req31].
 - These checks need only a computer, a virtual controller, and test programs.
+- A frontend that runs Rustalgia as a core has its own menu in play; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
@@ -71,6 +74,7 @@ and return to the game where it was.
 [r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
 [r310-menus]: ../../../research/topics/hosts/R3-10-user-interface.mdx#menus-and-notices-over-the-game
 [req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
 [req212]: ../../platforms/showing-the-picture/REQ-0212-switch-between-a-window-and-the-full-screen.mdx
 [req259]: REQ-0259-pause-and-resume-a-game-at-any-moment.mdx

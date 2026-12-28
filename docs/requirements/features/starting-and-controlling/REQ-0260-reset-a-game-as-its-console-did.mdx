@@ -15,7 +15,7 @@ date: 2026-12-28
 
 Rustalgia must let the player reset a running game in each way its console had,
 by the console's reset button where it had one and by turning its power off and on,
-with the game's [save data][g-save] kept.
+with the game's [save data][g-save] and its [save states][g-state] kept.
 
 ## Rationale
 
@@ -38,15 +38,16 @@ with the game's [save data][g-save] kept.
 - Given a test program that writes one mark to memory and another to its save memory,
   when the player turns the emulated power off and on, then the program starts as at power-on,
   finds memory as that console had it at power-on, and finds its saved mark.
-- Given a console that had no reset button, when the player looks for a reset,
-  then turning the power off and on is the only one offered.
+- Given a console that had no reset button, when the resets that Rustalgia offers for a game of it are listed,
+  then turning the power off and on is the only one.
 - Given a test program that has written to its save memory less than a second before,
   when the player resets it in either way, then the save is found afterwards and its file is not damaged.
-- Given a running game, when it is reset in either way, then its [save states][g-state] are as they were.
+- Given a running game with save states, when it is reset in either way, then each state is as it was.
+- Given a build in which a reset empties a game's save memory, when the second check runs, then the check fails.
 
 ## Dependencies
 
-- Needs [`REQ-0261`][req261]: a reset is reached from a running game.
+- Needs [`REQ-0001`][req1]: a game's saves are kept, which a reset must not undo.
 
 ## Notes
 
@@ -54,6 +55,8 @@ with the game's [save data][g-save] kept.
 - These checks need only a computer and test programs.
 - A reset inside a recorded run is recorded with it, which is for RQ2-05.
 - A reset during online play or under an achievements service's strict mode is for RQ2-21.
+- A frontend that runs Rustalgia as a core offers a reset its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
@@ -64,4 +67,5 @@ with the game's [save data][g-save] kept.
 [r162-contract]: ../../../research/emulators/multi-system/R1-62-jgenesis.mdx#the-contract-between-a-core-and-a-frontend
 [r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
 [r213-poll]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recording-the-polling-point-and-lag
-[req261]: REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx

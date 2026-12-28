@@ -20,7 +20,8 @@ and should say so when nothing matches.
 ## Rationale
 
 - A list of hundreds of games is slow to use by scrolling alone, most of all with a controller (inference).
-- The research records little here: of one phone emulator, "Release 2.0 adds favourites" ([`R1-65`][r165-sync]).
+- The research records little here: of what one phone emulator's sync covers it says "Release 2.0 adds favourites"
+  ([`R1-65`][r165-sync]), so that emulator has favourites.
 - Source: no research note; the project's judgement,
   and the owner's decision of 2026-12-28 to write this file as a `should`.
   [`R1-65`][r165-sync] gives one fact around it; no note states the need.
@@ -31,12 +32,13 @@ and should say so when nothing matches.
   then only that console's programs are shown.
 - Given that list, when the player enters part of a name, in capitals or not,
   then only the programs whose names hold that part are shown.
+- Given that list, when the player orders it by name, then the programs are shown in the order of their names,
+  capitals and small letters together.
 - Given that list, when the player plays one program and then orders the list by when each was last played,
   then that program is first.
 - Given a program the player has marked as a favourite, when its file is renamed and Rustalgia is started again,
   then it is still marked, and showing favourites alone shows it.
-- Given that list, when the player enters a name that no program has, then Rustalgia says that nothing matches,
-  and one step shows the whole list again.
+- Given that list, when the player enters a name that no program has, then Rustalgia says that nothing matches.
 
 ## Dependencies
 
@@ -48,14 +50,19 @@ and should say so when nothing matches.
 
 - Entering a name with a controller alone is for RQ2-04, with the controls.
 - Names of consoles are in plain words, as [`REQ-0074`][req74] has it.
+- The order of names in each language, beyond capitals and small letters, is for RQ2-06.
+- How the player returns to the whole list is left to design.
 - The 200 programs and the four consoles are the project's own figures.
 - These checks need only a computer and test programs.
+- A frontend that runs Rustalgia as a core keeps its own list of games; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
 - 2026-12-28: first version.
 
 [r165-sync]: ../../../research/emulators/multi-system/R1-65-delta.mdx#sync
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
 [req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
 [req266]: REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx

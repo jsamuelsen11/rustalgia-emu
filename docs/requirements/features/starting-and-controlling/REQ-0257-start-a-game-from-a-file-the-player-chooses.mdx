@@ -15,16 +15,17 @@ date: 2026-12-28
 
 Rustalgia must start a game when the player chooses its file,
 in Rustalgia's own list of games or by handing the file to Rustalgia from outside wherever the [host][g-host] lets a
-file be handed to a program, with no further step between the choice and play, and must leave a running game as it was
-when the file is refused.
+file be handed to a program, with no step between the choice and play beyond those that [`REQ-0105`][req105],
+[`REQ-0107`][req107], and [`REQ-0108`][req108] ask for, and must leave a running game as it was when the file is
+refused.
 
 ## Rationale
 
 - [`REQ-0001`][req1] has a game played "from the game's file alone, with no set-up by the player".
   Nothing yet says how the player gets a game started; this file does.
 - The roadmap gives this subject to RQ2-04 with the words "No seed; every other seed assumes these" ([roadmap][rq]).
-- A launcher on a handheld starts a program with the path of a game:
-  one option studied is a build "that starts full-screen into a game from a path" ([`R3-07`][r307-opt4]).
+- One build the research proposes for handhelds "starts full-screen into a game from a path" ([`R3-07`][r307-opt4]);
+  that a launcher on such a device starts a program with the path of a game is an inference.
 - On an iPhone a key in the app's description "lets it open a provider's original" ([`R3-02`][r302-files]),
   which is how a file chosen in the system's own file browser reaches an app (inference).
 - Source: [`REQ-0001`][req1]; [`R3-07`][r307-opt4]; [`R3-02`][r302-files]; the roadmap's entry for RQ2-04.
@@ -33,8 +34,8 @@ when the file is refused.
 
 ## Acceptance criteria
 
-- Given a test program for each console Rustalgia emulates, listed among the player's games, when the player chooses it,
-  then it is playing and takes its controls, and nothing was asked in between.
+- Given a test program listed among the player's games, when the player chooses it in the list, then it is playing,
+  and the choice was the player's only act.
 - Given Rustalgia not running on a computer, when it is started with the path of a test program,
   then that program is playing with no further step.
 - Given Rustalgia not running on a phone, when the system hands it a test program that the player chose in another app,
@@ -53,12 +54,19 @@ when the file is refused.
 
 - Proposed as `provisional`: the hand-over from another app is confirmed on the test phones, which are already planned.
   The other checks need only a computer and test programs.
+- That the player is asked for no console, model, or region is the first check of [`REQ-0001`][req1],
+  and is not repeated here.
+- Three files ask for a step in their own cases, and the statement excepts them:
+  a game of several files of which one was picked ([`REQ-0105`][req105]), a game that cannot be played
+  where it is ([`REQ-0107`][req107]), and a file that is not yet on the device ([`REQ-0108`][req108]).
 - A web build has no path to be started with; a file the player drops on the page
   or picks in it is the same choice (inference).
 - Which reason is given when a recognised file is not played is [`REQ-0145`][req145]'s.
 - What happens to a game that is running when another is started is not decided here:
   closing a game and keeping its progress are with states and saves, for RQ2-03.
 - How long the start may take is for RQ2-07.
+- A frontend that runs Rustalgia as a core starts games its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
@@ -68,8 +76,12 @@ when the file is refused.
 [r302-files]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#files-types-and-sync
 [r307-opt4]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#4-a-build-for-arm-handheld-distributions
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
 [req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
+[req105]: ../../data-and-storage/reaching-the-players-files/REQ-0105-ask-once-for-a-folder.mdx
+[req107]: ../../data-and-storage/reaching-the-players-files/REQ-0107-offer-a-copy-when-needed.mdx
+[req108]: ../../data-and-storage/reaching-the-players-files/REQ-0108-wait-for-a-file-in-the-cloud.mdx
 [req145]: ../../emulation/game-files-and-firmware/REQ-0145-say-why-a-recognised-file-is-not-played.mdx
 [req266]: ../library/REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx
-[rq]: ../../../roadmap/requirements.mdx
+[rq]: ../../../roadmap/requirements.mdx#the-items

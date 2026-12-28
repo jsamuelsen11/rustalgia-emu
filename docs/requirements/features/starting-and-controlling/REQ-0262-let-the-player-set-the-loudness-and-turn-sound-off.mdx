@@ -21,21 +21,23 @@ changing the loudness of nothing else on the device, and should keep that choice
 - A player may want a game quieter than their music, or silent, without touching the rest of the device (inference).
 - The research names loudness only in passing, among what an emulator can do for sound: "sound
   (mono, separate volumes) (inference)" ([`R3-11`][r311-two]).
-- Two approved requirements left it here:
+- Two accepted requirements left it here:
   "Volume and a way to turn the sound off belong with what the menu in a game offers,
-  for RQ2-04" ([`REQ-0224`][req224]), and "A player who turns the sound off is for RQ2-04" ([`REQ-0223`][req223]).
+  for RQ2-04" ([`REQ-0224`][req224]), and "A player who turns the sound off is for RQ2-04"
+  ([`REQ-0223`][req223], which is `provisional`).
 - Source: no research note; the project's judgement,
   and the owner's decision of 2026-12-28 to write this file as a `should`.
   [`R3-11`][r311-two], [`REQ-0223`][req223], and [`REQ-0224`][req224] give the facts around it; none states the need.
 
 ## Acceptance criteria
 
-- Given a test program that plays a steady tone, when the player sets the loudness to its highest,
-  then the tone leaves Rustalgia as loud as the emulated console made it.
-- Given that program, when the player lowers the loudness, then the tone leaves Rustalgia quieter,
-  with its pitch and its timing unchanged.
+- Given a test program that plays a steady tone, when the player lowers the loudness,
+  then the tone leaves Rustalgia quieter, with its pitch and its timing unchanged.
 - Given that program and a test program that counts frames, when the player turns sound off,
   then Rustalgia sends no sound of the game to the output, and the count rises at normal speed.
+- Given another program that plays a tone of its own beside the game,
+  when the player lowers the game's loudness and then turns its sound off,
+  then the other program's tone is recorded at the output at the level it had before.
 - Given a loudness the player has set, or sound they have turned off, when Rustalgia is closed and started again,
   then the choice is as they left it.
 - Given sound the player has turned off, when the sound output goes away and another appears,
@@ -43,23 +45,28 @@ changing the loudness of nothing else on the device, and should keep that choice
 
 ## Dependencies
 
-- Needs [`REQ-0225`][req225]: other programs' sound is left alone.
 - Needs [`REQ-0223`][req223]: a game plays at normal speed whether or not its sound reaches an output.
 
 ## Notes
 
-- That no other program's loudness changes is checked by [`REQ-0225`][req225], and is not repeated here.
+- [`REQ-0225`][req225] has Rustalgia change nothing about other programs' sound except while a game is open,
+  and checks during play only that both sounds are heard.
+  The third check here is new: the game's loudness never changes another program's.
 - The loudness is applied to what the player hears; the emulated sound,
   which is part of a result under [`REQ-0124`][req124], does not change.
+- How loud the highest setting is, against the level the emulated console made, is left to design.
 - Whether the choice can differ from game to game is a question of settings, for RQ2-11.
 - Playing both channels as one is for RQ2-06.
 - These checks need only a computer and test programs, with the sound output read back by the test.
+- A frontend that runs Rustalgia as a core sets the loudness itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
 - 2026-12-28: first version.
 
 [r311-two]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#two-surfaces-the-interface-and-the-game
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req223]: ../../platforms/sound-devices/REQ-0223-play-at-normal-speed-with-no-sound-output.mdx
 [req224]: ../../platforms/sound-devices/REQ-0224-let-the-player-choose-the-sound-output.mdx

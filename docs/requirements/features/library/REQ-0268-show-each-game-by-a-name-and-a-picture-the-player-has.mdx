@@ -13,12 +13,13 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia must list each game by default under the title its own file carries, where it carries a readable one,
+Rustalgia must list each game by default under the title its own file carries,
+once the file has been read and where it carries a readable one,
 and otherwise under its file's name without the extension,
 must let the player give it another name that follows the game when its file is renamed or moved,
 and must show for it a picture the player added,
-else the picture kept with the game's latest [save state][g-state] unless the player has turned that off,
-else a plain tile made only of the game's name and its console in words.
+else the picture of the latest [save state][g-state] that Rustalgia made of the player's own play
+unless the player has turned that off, else a plain tile made only of the game's name and its console in words.
 
 ## Rationale
 
@@ -29,34 +30,37 @@ else a plain tile made only of the game's name and its console in words.
   Both files left the question here: "Whether and how the library shows a game's proper name is decided with RQ2-04",
   and "What the library shows in place of a cover is for RQ2-04".
 - What is left is what the player already has: the file, its name, and their own play.
-  Files of some consoles carry a title: a cartridge image's internal header holds one,
-  which a loader uses among other fields to find the header ([`R2-11`][r211-cart]),
-  and one console's disc header lists "the game's name" ([`R1-17`][r117-legal]).
+  Files of some consoles carry a title.
+  A loader of one console's cartridge images scores a header by fields that include its "title" ([`R2-11`][r211-cart]);
+  that the header therefore holds a title fit to show is an inference.
+  One console's disc header lists "the game's name" ([`R1-17`][r117-legal]).
 - The owner decided on 2026-12-28 that a game is listed under the title inside the player's file,
   else under the file's name, and that the player can change it; and that the list shows the player's picture,
   else the latest state's picture, else a tile of words, with a way to turn the state's picture off.
 - A name the player gives must follow the game, as its saves do ([`REQ-0200`][req200]).
+- A file that is not yet on the device cannot be read for its title without fetching it,
+  and no file is fetched for the list ([`REQ-0108`][req108]).
 - Source: no research note states the need; the project's judgement, and the owner's decisions of 2026-12-28,
   which include writing this file as a `must`.
-  [`REQ-0204`][req204], [`REQ-0065`][req65], [`REQ-0080`][req80], [`REQ-0200`][req200], [`R2-11`][r211-cart],
-  and [`R1-17`][r117-legal] give the facts around it.
+  [`REQ-0204`][req204], [`REQ-0065`][req65], [`REQ-0080`][req80], [`REQ-0200`][req200], [`REQ-0108`][req108],
+  [`R2-11`][r211-cart], and [`R1-17`][r117-legal] give the facts around it.
 
 ## Acceptance criteria
 
 - Given a test program whose file carries a title, in a file with another name, when the list is shown,
   then the program is listed under the title its file carries.
-- Given a test program for a console whose files carry no title, when the list is shown,
-  then it is listed under its file's name without the extension.
-- Given a test program whose title field holds bytes that are not text, when the list is shown,
-  then it is listed under its file's name, and Rustalgia does not stop.
+- Given a test program whose file carries no title, and another whose title field holds bytes that are not text,
+  when the list is shown, then each is listed under its file's name without the extension, and Rustalgia does not stop.
+- Given a game whose file is not yet on the device, when the list is shown,
+  then the game is listed under its file's name, and no file was fetched for the list.
 - Given a game the player has named, when its file is renamed and moved to another picked folder,
   then it is still listed under the name the player gave.
-- Given a game with no picture from the player and no save state, when the list is shown,
-  then its tile holds its name and its console in words, and no picture.
-- Given a game with two save states and no picture from the player, when the list is shown,
-  then the picture kept with the later state is shown; and when the player turns that off, the tile of words is.
-- Given a game with a save state and a picture the player added, when the list is shown,
-  then the player's picture is shown.
+- Given a game with no picture from the player, and either no save state or the state's picture turned off,
+  when the list is shown, then its tile holds its name and its console in words, and no picture.
+- Given a game with two save states that Rustalgia made of the player's play, and no picture from the player,
+  when the list is shown, then the picture kept with the later state is shown.
+- Given the same game, when a state made elsewhere is brought in as a file and is the latest of the three,
+  then the list still shows the picture of the latest state of the player's own play.
 
 ## Dependencies
 
@@ -65,23 +69,35 @@ else a plain tile made only of the game's name and its console in words.
 - Needs [`REQ-0204`][req204]: no name of a game ships.
 - Needs [`REQ-0065`][req65]: no artwork of a game ships, is downloaded, or is pointed to.
 - Needs [`REQ-0074`][req74]: a console is named in plain words.
+- Needs [`REQ-0108`][req108]: no file is fetched for the list.
 
 ## Notes
 
-- Proposed as `provisional`: each console's design shows what title its files carry, in what form,
-  and whether it is fit to show; until then the first three checks stand for the consoles whose design is done.
-- Legal risk: one court found that "listing game titles
+- Proposed as `provisional`: confirmed by the design of each console, which shows what title its files carry.
+- A readable title is one whose bytes are text in the form that console's files use;
+  the second check holds the case that they are not.
+- A file that is not on the device is listed under its file's name until it has been read,
+  and under its title from then on.
+- That a picture the player added is shown is the fifth check of [`REQ-0065`][req65], and is not repeated here.
+  So is that the list requests no artwork.
+- A state of the player's own play is one that Rustalgia made on this device,
+  or on another of the player's devices and carried here by their own backup or sync.
+  A state brought in as a file from elsewhere never gives the list its picture.
+  That is the project's reading of the owner's words of 2026-12-28,
+  "a picture Rustalgia takes of the player's own play", and is listed for the owner.
+- **Legal risk:** one court found that "listing game titles
   and showing the marks infringed" a maker's trade marks ([`R1-14`][r114-legal]).
   That was said of sellers' websites.
   Here a title comes from the player's own file, is shown only to that player, and is never shipped or fetched,
   but it may be a maker's mark, and the risk is recorded.
-- Legal risk: the picture kept with a state is a frame of a game.
-  It is made on the player's device from their own play, and [`REQ-0065`][req65] counts it as the player's own.
+- **Legal risk:** the picture kept with a state is a frame of a game.
+  It is made on the player's device from their own play, and [`REQ-0065`][req65] does not count it as artwork.
   It is copied wherever the player's states go: a backup, sync, or a state file sent to someone.
 - That a picture is kept with each state is a requirement of states and saves, for RQ2-03.
-- That the list requests no artwork is checked by [`REQ-0065`][req65], and is not repeated here.
 - How a player adds a picture, and the size and shape of a tile, are design.
 - These checks need only a computer and test programs.
+- A frontend that runs Rustalgia as a core shows games its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
@@ -91,9 +107,11 @@ else a plain tile made only of the game's name and its console in words.
 [r114-legal]: ../../../research/topics/systems/nintendo/R1-14-nintendo-switch-family.mdx#legal-exposure
 [r117-legal]: ../../../research/topics/systems/nintendo/R1-17-gamecube-wii-wii-u-family.mdx#legal-exposure
 [r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req65]: ../../legal-privacy-and-security/legal-limits/REQ-0065-use-no-game-artwork.mdx
 [req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req108]: ../../data-and-storage/reaching-the-players-files/REQ-0108-wait-for-a-file-in-the-cloud.mdx
 [req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req266]: REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx

@@ -30,28 +30,33 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
   held one console to 1.5 times where it ran without a recompiler, and later raised it to "3x
   (A15 processor or later)" ([`R1-65`][r165-cpu]).
   In another, "Fast forward has no configurable speed cap, each core has its own maximum" ([`R1-66`][r166-pace]).
+- Speed must change no result: the research asks for "no sleep, host clock, or pacing inside the core,
+  so that no pacing choice changes emulated results" ([`R2-07`][r207-imp]).
 - The figures are first figures, by the owner's decision of 2026-12-28.
   The speed floors bound them: 4.2 ms of [core time][g-core] in a frame of about 16.7 ms leaves room
   for about 4 times normal speed, and 8.3 ms for about 2 times (calculated);
   the picture and the sound take part of that room (inference).
 - An achievements service allows it where it bars other aids:
   its rules call fast-forward "the only accepted exception" ([`R2-14`][r214-hc]).
-- Source: seed F-08; [`R1-92`][r192-base]; [`R1-65`][r165-cpu]; [`R1-65`][r165-skins]; [`R1-66`][r166-pace];
-  [`REQ-0042`][req42]; [`REQ-0043`][req43]; the owner's decision of 2026-12-28.
+- Source: seed F-08; [`R1-92`][r192-base]; [`R2-07`][r207-imp]; [`R1-65`][r165-cpu]; [`R1-65`][r165-skins];
+  [`R1-66`][r166-pace]; [`R2-14`][r214-hc]; [`REQ-0042`][req42]; [`REQ-0043`][req43];
+  the owner's decision of 2026-12-28.
 
 ## Acceptance criteria
 
 - Given the slowest program of the [benchmark set][g-bench] of each console of [`REQ-0042`][req42],
   when it is played for five minutes on the reference board as fast as the device can,
   then at least 3 times as many frames are emulated as at normal speed in that time.
-- Given the same for each console of [`REQ-0043`][req43], then at least 1.5 times as many are.
+- Given the slowest program of the benchmark set of each console of [`REQ-0043`][req43],
+  when it is played for five minutes on the reference board as fast as the device can,
+  then at least 1.5 times as many frames are emulated as at normal speed in that time.
 - Given a test program that counts frames, on a device that can reach twice normal speed,
   when the player chooses twice normal speed for one minute, then the count rises by twice what it does at normal speed,
   within 1 percent.
 - Given a rate the device cannot reach, when the player chooses it, then the game is played as fast as the device can,
   and Rustalgia shows the rate it reaches.
 - Given a console outside those two requirements, when a test program is played as fast as the device can,
-  then it is played at normal speed or faster, and Rustalgia shows the rate it reaches.
+  then Rustalgia shows the rate it reaches.
 
 ## Dependencies
 
@@ -71,6 +76,8 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
 - Whether every frame is shown while playing faster is design; every frame is still emulated.
 - Limits under online play and an achievements service are for RQ2-21.
 - ADR 0010 holds the design rule behind the seed: pacing changes when the host sleeps, never emulated time.
+- A frontend that runs Rustalgia as a core sets the speed itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
 
 ## Change log
 
@@ -83,7 +90,9 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
 [r165-skins]: ../../../research/emulators/multi-system/R1-65-delta.mdx#controller-skins-and-input
 [r166-pace]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#video-audio-and-pacing
 [r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
 [r214-hc]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#hardcore-mode-and-its-enforcement
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
 [req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
 [req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx

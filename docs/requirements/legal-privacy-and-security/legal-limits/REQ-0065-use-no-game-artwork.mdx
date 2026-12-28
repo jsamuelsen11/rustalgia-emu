@@ -16,8 +16,8 @@ date: 2026-12-28
 Rustalgia must neither ship, download, nor point to artwork of a game.
 Artwork is a cover, a screenshot, a character, or a logo from a game that is sold;
 the project's own banner does not count as artwork.
-A picture that Rustalgia takes of the player's own play, and keeps on their device with their [save states][g-state],
-is the player's own and may be shown for that game.
+A picture that Rustalgia takes of the player's own play and keeps with their [save states][g-state] does not count
+as artwork here, and may be shown for that game.
 
 ## Rationale
 
@@ -30,7 +30,6 @@ is the player's own and may be shown for that game.
   and that the banner of the website and the README stays as it is.
 - The owner decided on 2026-12-28 that a picture of the player's own play,
   taken by Rustalgia on their device and kept with their states, counts as the player's own.
-  It is still a frame of a game, and it is copied wherever the player's states go; that is recorded as a legal risk.
 - Source: [`R3-06`][r306-pol]; [`R3-03`][r303-pay]; [`R0-02`][r002-img];
   the owner's decisions of 2026-12-25 and 2026-12-28.
 
@@ -43,8 +42,9 @@ is the player's own and may be shown for that game.
 - Given the links in the app, the website, and the store pages, when they are listed,
   then none leads to a collection of artwork.
 - Given a picture that the player adds to a game, when the library is shown, then that picture is shown.
-- Given a game with a save state that the player made and no picture that they added, when the library is shown,
-  then any picture shown for it is one that Rustalgia kept with a state of that game on this device.
+- Given a game with no picture that the player added, when the library is shown,
+  then any picture shown for it is one that Rustalgia took of the player's own play of that game,
+  and never one from a state that was brought in as a file from elsewhere.
 - Given a store page that shows a game that is sold, when it is reviewed, then the review fails.
 
 ## Dependencies
@@ -55,6 +55,12 @@ is the player's own and may be shown for that game.
 
 - One emulator in Apple's store does offer an artwork database ([`R1-65`][r165-store]); the owner chose not to.
 - What the library shows in place of a cover is for RQ2-04.
+- A picture of the player's own play travels with its state: into a backup ([`REQ-0117`][req117]), out
+  as a file ([`REQ-0119`][req119]), and between the player's devices by sync ([`REQ-0120`][req120]).
+  Carrying it there is not downloading artwork, and on another of the player's devices it is still their own play.
+  A state that the player brings in as a file from elsewhere is not their own play,
+  and its picture is not shown for a game; that is the project's reading of the owner's words of 2026-12-28.
+- **Legal risk:** such a picture is a frame of a game, and it is copied wherever the player's states go.
 
 ## Change log
 
@@ -68,4 +74,7 @@ is the player's own and may be shown for that game.
 [r165-store]: ../../../research/emulators/multi-system/R1-65-delta.mdx#store-rules-as-a-design-constraint
 [r303-pay]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#payment-and-the-agreements-code-rules
 [r306-pol]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req119]: ../../data-and-storage/backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
 [req57]: REQ-0057-ship-only-material-the-project-may-give-away.mdx
