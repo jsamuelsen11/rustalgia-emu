@@ -1,0 +1,96 @@
+---
+id: REQ-0248
+title: Return settings to their defaults
+category: data-and-storage
+subcategory: settings-defaults
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Return settings to their defaults
+
+## Statement
+
+Rustalgia must let the player return their settings to the defaults, for one game, for one console, or for everything,
+after saying what will change, and without deleting a [save][g-save], a [state][g-state], a game, [firmware][g-fw],
+or anything the player made or added.
+
+## Rationale
+
+- A player who has changed many settings and now has a game that misbehaves needs a way back to a set-up
+  that is known to work ([`REQ-0247`][req247]).
+  Without one, the remedy left is to delete Rustalgia, and the saves with it (inference).
+- One studied emulator has a safe mode that "gives a known baseline for judging a fault"
+  (inference, in [`R1-40`][r140-time]).
+- Settings, as [`REQ-0100`][req100] means them, take in things the player made: control layouts, cheat lists, scripts,
+  pictures, and the list of games.
+  A reset that removed those would cost work that no default can give back.
+- A few settings decide where a game finds its save: a correction of what a cartridge was taken to be
+  ([`REQ-0203`][req203]), the size of a memory card ([`REQ-0256`][req256]), and a console's own stored settings
+  ([`REQ-0253`][req253]).
+  Returning those with the rest could part a game from its save without the player meaning it.
+- Source: [`REQ-0247`][req247]; [`REQ-0100`][req100]; [`R1-40`][r140-time].
+  No research note covers resetting; the project's judgement, and the owner's decisions of 2026-12-28.
+
+## Acceptance criteria
+
+- Given changed settings in general, for one console, and for one game, when the player resets everything,
+  then every setting reports its default, except those the next check names.
+- Given a control layout, a cheat list, a script, and a picture that the player made or added, the list of games,
+  a correction under [`REQ-0203`][req203], a card of another size, and a console's own settings,
+  when the player resets everything without choosing more, then all of these are as they were.
+- Given the same, when the player chooses a full reset,
+  then Rustalgia first says which games' saves it concerns and what happens to them,
+  and after it every setting reports its default.
+- Given saves, states, added firmware, and a game copied in, when any reset is made, the full one included,
+  then all are still there, unchanged to the byte.
+- Given a reset for one game, when another game of the same console is started,
+  then its own choices and the general ones are as they were.
+- Given any reset, when the player asks to undo it, then every setting is as it stood before the reset.
+- Given a setting that stops every game from opening, when Rustalgia is started, then the reset can still be reached.
+- Given a reset that the player declines when asked, when the question closes, then no setting has changed.
+
+## Dependencies
+
+- Needs [`REQ-0244`][req244]: the scopes a reset can be made for.
+- Needs [`REQ-0247`][req247]: what the defaults give.
+- Needs [`REQ-0203`][req203]: what taking a correction back does to a game's saves.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note covers resetting.
+- The owner decided on 2026-12-28 how far a reset reaches.
+  By default it is careful: it leaves alone what the player made and every setting that could part a game from its save.
+  The player can choose to include more, up to a full reset that returns every setting to its default.
+  The settings as they stood before a reset are kept, so that it can be undone.
+- A full reset still deletes no save, state, game, or firmware.
+  Where it takes a correction or a card's size back, the saves made under it are kept apart,
+  as [`REQ-0203`][req203] and [`REQ-0256`][req256] have it.
+- After a reset no network feature is on, since off is the default ([`REQ-0080`][req80]).
+- This answers what [`REQ-0110`][req110] and [`REQ-0115`][req115] left to RQ2-11.
+  Clearing the caches is a different action, and a damaged settings file is [`REQ-0110`][req110]'s.
+- Taking back one choice is [`REQ-0245`][req245]'s.
+- How long the earlier settings are kept, and how many resets can be undone, is design; the last one is the least.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r140-time]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-time-advances
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req110]: ../missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req115]: ../lasting-data-and-caches/REQ-0115-let-the-player-clear-the-caches.mdx
+[req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req245]: ../settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
+[req247]: REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req253]: ../console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx
+[req256]: ../console-settings/REQ-0256-let-the-player-give-a-game-a-card-of-another-size.mdx

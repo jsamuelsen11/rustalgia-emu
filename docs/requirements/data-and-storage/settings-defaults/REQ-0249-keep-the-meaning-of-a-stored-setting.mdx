@@ -1,0 +1,87 @@
+---
+id: REQ-0249
+title: Keep the meaning of a stored setting across every update
+category: data-and-storage
+subcategory: settings-defaults
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep the meaning of a stored setting across every update
+
+## Statement
+
+Rustalgia must give every setting that the player stored with any earlier release the same effect after an update,
+and where a release drops a setting or one of its choices it must say so and never apply another choice without saying.
+An earlier release is any release published to players; a build made before the first of those is not one.
+
+## Rationale
+
+- A player sets Rustalgia up once and expects an update to leave that alone.
+  The users of one studied emulator "had to remake input profiles twice" ([`R2-13`][r213-map]).
+- It can be done: another emulator's "settings file, by contrast,
+  records its version and runs migration steps in order",
+  while its states break on many releases ([`R1-62`][r162-state]).
+- The research has the application's version promise nothing to players "until a written promise on states
+  and settings exists" ([`R4-12`][r412-rec]).
+  This file is that promise for settings.
+- An update may change a default.
+  In one frontend "Defaults are compiled in and the configuration file holds deviations" ([`R1-63`][r163-loop]),
+  so a new default reaches only a player who never chose (inference).
+- Source: [`R1-62`][r162-state]; [`R2-13`][r213-map]; [`R4-12`][r412-rec]; [`R1-63`][r163-loop].
+  The notes show the practice; no research note states the promise,
+  which is the project's judgement and the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a settings file written by each earlier release, kept with the effect each of its values had,
+  when the build under test loads it, then every setting has that effect.
+- Given such a file in which a setting was left at its default, and a release that changed that default,
+  when the build loads it, then the setting has the new default.
+- Given such a file in which the player chose the value that was then the default, when the build loads it,
+  then the setting keeps the chosen value.
+- Given a setting, or a choice, that the build no longer has, and a kept file that holds it, when the build loads it,
+  then Rustalgia names the setting, says what is in force in its place, and changes no other setting.
+- Given a backup made by an earlier release, when it is brought back, then its settings pass the same checks.
+- Given a release that has no kept settings file of the release before it, when the release is checked,
+  then the check fails.
+- Given a build that reads an earlier release's value with another effect, when the first check runs,
+  then the check fails and names the setting.
+
+## Dependencies
+
+- Needs [`REQ-0127`][req127]: the list of every setting, which each kept file is compared against.
+- Needs [`REQ-0117`][req117]: a backup carries settings from one release to a later one.
+
+## Notes
+
+- Proposed as `provisional`: the first release that loads a settings file kept from the release before it confirms it.
+  The checks need only a computer.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, and decided what an earlier release is:
+  every release published to players, and no build made before the first.
+- This settles a case that the [requirements roadmap][roadmap] lists for RQ2-11.
+  ADR 0012 holds the promise, "a value saved by any earlier release keeps its meaning when loaded",
+  and no seed states it.
+  The ADR's stable keys, its version of the settings, and its conversion steps are design and stay there.
+- A [state][g-state] made by an earlier release brings its own settings;
+  that it still loads is for RQ2-03. [`REQ-0117`][req117] left a backup made by an older version to that item;
+  the settings in such a backup are held here.
+- An update that comes through a store, and what it keeps on the device, is for RQ2-14.
+- A setting written by a later release than the one running is [`REQ-0250`][req250]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r162-state]: ../../../research/emulators/multi-system/R1-62-jgenesis.mdx#state-rewind-and-saves
+[r163-loop]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-parts-and-the-run-loop
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
+[req117]: ../backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req250]: REQ-0250-keep-a-setting-this-build-cannot-use.mdx
+[roadmap]: ../../../roadmap/requirements.mdx

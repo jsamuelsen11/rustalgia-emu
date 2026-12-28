@@ -1,0 +1,85 @@
+---
+id: REQ-0254
+title: Let the player see and change a console's own settings in Rustalgia
+category: data-and-storage
+subcategory: console-settings
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player see and change a console's own settings in Rustalgia
+
+## Statement
+
+Rustalgia should let the player see and change every setting that a console kept in its own memory and
+that a game can read, without the console's own menu.
+
+## Rationale
+
+- On the real console these settings were changed in a menu that is part of its [firmware][g-fw] (from memory).
+  Rustalgia needs no firmware ([`REQ-0001`][req1]), so it has no such menu.
+  One studied emulator runs "most things without any setup",
+  and needs the player's BIOS and firmware only "to boot the system menu" ([`R2-12`][r212-ship]).
+- The defaults ([`REQ-0253`][req253]) do not suit every player: one wants a game in another language than Rustalgia's,
+  another a nickname of their own (inference).
+- Where a player has supplied firmware ([`REQ-0147`][req147]) and its menu changes a setting,
+  what Rustalgia shows has to agree with it, or the player sees two answers (inference).
+- Source: [`R2-12`][r212-ship]; [`REQ-0001`][req1]; [`REQ-0253`][req253]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a console that kept settings in its own memory, when the player opens that console's settings in Rustalgia,
+  then each setting the published description lists is shown with its value.
+- Given a test program that reports the console's language, when the player changes the language and starts it,
+  then the program reports the new language.
+- Given a changed setting, when Rustalgia is closed and opened again, then the setting is as the player left it.
+- Given a test program that writes one of these settings itself, when the player then opens the console's settings,
+  then Rustalgia shows the value the program wrote.
+- Given a value that the console could not hold, such as a nickname longer than its memory allows,
+  when the player enters it, then Rustalgia refuses it with a message, and the setting is unchanged.
+- Given a setting changed for one game alone, when another game of the console is started,
+  then it reads the console's general value.
+
+## Dependencies
+
+- Needs [`REQ-0253`][req253]: the settings exist, with values, before the player changes any.
+- Needs [`REQ-0244`][req244]: a choice for one console, or for one game.
+
+## Notes
+
+- Proposed as `provisional`: the design of each console that kept such settings confirms which they are,
+  by these checks, which need only a computer and test programs.
+- The owner decided on 2026-12-28 that this file is a `should`.
+- **Legal risk:** the research finds that "An interface that copies a system menu carries patent and design exposure;
+  one designed independently does not borrow it" (inference, in [`R3-10`][r310-legal]).
+  Rustalgia's screen for these settings is its own and imitates no console's menu.
+- A setting of this kind can change a result, so [`REQ-0127`][req127] holds for it,
+  and a change during play is recorded with the play.
+  Whether a change takes effect during play or at the next start is each console's design;
+  [`REQ-0245`][req245] has Rustalgia say which.
+- This answers what [`REQ-0205`][req205], [`REQ-0207`][req207], and [`REQ-0209`][req209] left to RQ2-11.
+  What a game wrote into a clock is [`REQ-0209`][req209]'s, and a time the player sets is [`REQ-0255`][req255]'s.
+- What a nickname the player types may hold is theirs to choose;
+  [`REQ-0086`][req86] counts a console's own settings as the game's data.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[r212-ship]: ../../../research/topics/techniques/R2-12-firmware.mdx#shipped-images-and-other-projects-replacements
+[r310-legal]: ../../../research/topics/hosts/R3-10-user-interface.mdx#legal-risks
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req209]: ../memory-cards-and-console-storage/REQ-0209-keep-a-clocks-setting-with-the-players-data.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req245]: ../settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
+[req253]: REQ-0253-give-a-consoles-own-settings-ready-values.mdx
+[req255]: REQ-0255-let-the-player-shift-a-games-clock.mdx

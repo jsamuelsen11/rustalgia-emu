@@ -1,0 +1,23 @@
+# Settings layers requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: settings-layers`: how a setting is chosen for every game,
+for one console, and for one game, which choice is in force, and what a loaded state does to the player's own.
+Which settings can change a result is `REQ-0127`'s,
+defaults and resetting are in [`settings-defaults`](../settings-defaults/index.mdx),
+and moving settings to another device is in [`backup-and-moving-data`](../backup-and-moving-data/index.mdx).
+[RQ2-11](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0244](REQ-0244-let-a-choice-for-one-game-or-console-override.mdx) | Let a choice for one game or one console override the general one |
+| [REQ-0245](REQ-0245-show-where-a-value-in-force-comes-from.mdx) | Show where each value in force comes from, and let the player take a choice back |
+| [REQ-0246](REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx) | Leave the player's settings as they were when a state or recording brings its own |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

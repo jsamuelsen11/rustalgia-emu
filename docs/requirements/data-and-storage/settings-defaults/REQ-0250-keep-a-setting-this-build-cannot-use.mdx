@@ -1,0 +1,69 @@
+---
+id: REQ-0250
+title: Keep a stored setting that this build cannot use
+category: data-and-storage
+subcategory: settings-defaults
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep a stored setting that this build cannot use
+
+## Statement
+
+Rustalgia must keep, unchanged, any stored setting that the running build does not know,
+such as one of a console it does not offer or one written by a later release.
+
+## Rationale
+
+- A [host][g-host] may lack a console ([`REQ-0039`][req39]), and settings move between hosts by backup and by sync
+  ([`REQ-0117`][req117]; [`REQ-0120`][req120]).
+  So a build meets settings of consoles it does not have (inference).
+- A player may also go back to an earlier release, or sync with a device that has a later one (inference).
+- A build that dropped what it did not know would lose the player's set-up of that console,
+  and sync would then carry the loss to every other device (inference).
+- Source: [`REQ-0039`][req39]; [`REQ-0117`][req117]; [`REQ-0120`][req120].
+  No research note; the project's judgement, and the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given stored settings that hold a choice for a console the build does not offer, when Rustalgia is started,
+  the player changes another setting, and Rustalgia is closed, then that choice is still stored, unchanged.
+- Given stored settings that hold a setting no release up to the build's has, when the same is done,
+  then that setting is still stored, unchanged.
+- Given the first case, when the stored settings are moved to a build that offers the console,
+  then the choice is in force there.
+- Given the second case, when the player opens the settings, then Rustalgia shows no fault,
+  and the unknown setting is not offered.
+- Given a build that writes back only the settings it knows, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0249`][req249]: a stored setting keeps its meaning across releases, in both directions.
+- Needs [`REQ-0039`][req39]: why a build may lack a console.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer.
+- The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note states the need.
+- ADR 0012 also holds the rule: a stored value that nothing in the build declares is kept untouched.
+  No seed states it.
+- A value that the build knows and cannot accept is [`REQ-0251`][req251]'s,
+  and a settings file that cannot be read at all is [`REQ-0110`][req110]'s.
+- A reset ([`REQ-0248`][req248]) returns the settings the build knows; what it does with the rest is design,
+  as long as the undo brings them back.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req110]: ../missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req117]: ../backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req120]: ../backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
+[req248]: REQ-0248-return-settings-to-their-defaults.mdx
+[req249]: REQ-0249-keep-the-meaning-of-a-stored-setting.mdx
+[req251]: REQ-0251-fall-back-for-one-unusable-value-alone.mdx

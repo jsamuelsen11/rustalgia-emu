@@ -1,0 +1,24 @@
+# Settings defaults requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: settings-defaults`: what the defaults give,
+returning settings to them, and what an update or another build does with the settings a player stored.
+How choices are layered is in [`settings-layers`](../settings-layers/index.mdx),
+a settings file that cannot be read is `REQ-0110`'s, and a state made by an earlier release is for RQ2-03.
+[RQ2-11](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0247](REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx) | Give the console as it was when every setting is at its default |
+| [REQ-0248](REQ-0248-return-settings-to-their-defaults.mdx) | Return settings to their defaults |
+| [REQ-0249](REQ-0249-keep-the-meaning-of-a-stored-setting.mdx) | Keep the meaning of a stored setting across every update |
+| [REQ-0250](REQ-0250-keep-a-setting-this-build-cannot-use.mdx) | Keep a stored setting that this build cannot use |
+| [REQ-0251](REQ-0251-fall-back-for-one-unusable-value-alone.mdx) | Fall back for one unusable value alone, and say which |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

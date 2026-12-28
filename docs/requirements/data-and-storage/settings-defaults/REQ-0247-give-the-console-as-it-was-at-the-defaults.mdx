@@ -1,0 +1,84 @@
+---
+id: REQ-0247
+title: Give the console as it was when every setting is at its default
+category: data-and-storage
+subcategory: settings-defaults
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Give the console as it was when every setting is at its default
+
+## Statement
+
+With every setting at its default Rustalgia must emulate each console in the most faithful way it offers,
+with nothing turned on that changes an emulated result away from the real console's.
+
+## Rationale
+
+- A game must play with nothing changed ([`REQ-0001`][req1]), and Rustalgia ships no fix
+  for a particular game ([`REQ-0204`][req204]).
+  So the defaults have to suit every game, and only the faithful choice does (inference).
+- One studied emulator shows the cost of the other way.
+  Its "defaults favour speed, and some games need more accurate and more demanding settings to run properly",
+  and it ships 1,887 files of settings for single games ([`R1-53`][r153-parts]).
+- Another keeps its defaults on "the accurate path with enhancements off" ([`R1-61`][r161-tests]).
+- A third study recommends "one switch that turns every enhancement off",
+  and adds that "an override needed at default settings is an open accuracy bug" ([`R1-40`][r140-imp]).
+- A fault can only be judged against a known set-up:
+  one emulator's safe mode "gives a known baseline for judging a fault" (inference, in [`R1-40`][r140-time]).
+- Source: [`R1-53`][r153-parts]; [`R1-61`][r161-tests]; [`R1-40`][r140-imp]; [`R1-40`][r140-time]; [`REQ-0001`][req1];
+  [`REQ-0204`][req204]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given the list of every setting that can change a result, when it is read,
+  then each names the one of its choices that is the real console's behaviour.
+- Given that list, when each setting's default is compared with the choice it names, then the two are the same.
+- Given a setting that can change a result and offers a faster and a more faithful choice, when its default is read,
+  then it is the more faithful one.
+- Given the accuracy tests of a console, when a release is checked, then they are run with every setting at its default.
+- Given a new setting that can change a result and names no choice as the real console's,
+  when the change that adds it is checked, then the check fails.
+- Given a build in which an enhancement that changes a result is on by default, when the second check runs,
+  then the check fails and names the setting.
+
+## Dependencies
+
+- Needs [`REQ-0127`][req127]: the list of settings that can change a result.
+- Needs [`REQ-0001`][req1]: every game plays at the defaults.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer.
+- The owner decided on 2026-12-28 that this file is written here, as a `must`.
+  It touches the accuracy tests, for RQ2-08, and the picture enhancements, for RQ2-05;
+  those items say what is tested and what an enhancement does, and this file says what is on by default.
+- Where the real console itself varied from one power-on to the next,
+  the default is the one stated behaviour of [`REQ-0126`][req126].
+- A setting that cannot change a result is not bound by this file: how the picture is scaled or filtered, rewind,
+  and the like.
+  [`REQ-0210`][req210] holds the default shape of the picture.
+- Two approved defaults differ from the real console on purpose, and neither changes what a console does:
+  a memory card for each game ([`REQ-0205`][req205]), and a clock set from the device ([`REQ-0183`][req183]).
+- A console that a device cannot run at full speed in the faithful way is [`REQ-0220`][req220]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r140-imp]: ../../../research/emulators/sony/R1-40-duckstation.mdx#implications-for-rustalgia
+[r140-time]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-time-advances
+[r153-parts]: ../../../research/emulators/nintendo/R1-53-dolphin.mdx#parts-and-ownership
+[r161-tests]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#tests-and-published-results
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req126]: ../../emulation/processors-memory-and-timing/REQ-0126-give-one-stated-behaviour-where-hardware-varies.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req204]: ../game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx

@@ -1,0 +1,81 @@
+---
+id: REQ-0245
+title: Show where each value in force comes from, and let the player take a choice back
+category: data-and-storage
+subcategory: settings-layers
+seeds: [F-06]
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show where each value in force comes from, and let the player take a choice back
+
+## Statement
+
+For each setting of a game Rustalgia should show the value in force and where it comes from,
+and should let the player remove a narrower choice so that the wider one is in force again.
+A value comes from the default, the player's general choice, their choice for the console, their choice for the game,
+or a [save state][g-state] or recording that was loaded.
+
+## Rationale
+
+- With choices at several scopes, a player who changes the general setting and sees nothing happen cannot tell why
+  unless Rustalgia says that the game has a choice of its own (inference).
+- One study finds that "a per-game override that is visible data is cheap and worth having" ([`R1-65`][r165-imp]).
+- Not every change can take effect during play.
+  One studied emulator "keeps a separate list of settings not editable while running" ([`R4-07`][r407-phone]),
+  and in another "Changing core needs a restart of the emulator" ([`R1-41`][r141-cpu]).
+  A player who is not told believes a change was made that was not (inference).
+- A loaded state brings the settings it was made with ([`REQ-0246`][req246]),
+  so the value in force may be one the player never chose.
+- Source: [`R1-65`][r165-imp]; [`R4-07`][r407-phone]; [`R1-41`][r141-cpu]; [`REQ-0244`][req244]; [`REQ-0246`][req246].
+  That the origin of each value is shown is the project's judgement; no research note states it.
+
+## Acceptance criteria
+
+- Given a test program with one setting chosen for the game, one for its console, one in general, and one never chosen,
+  when the player opens the game's settings, then each is shown with its value and with the scope it comes from,
+  the last as the default.
+- Given the setting chosen for the game, when the player removes that choice and starts the game,
+  then the program reports the console's choice, and the game's settings show it as the console's.
+- Given a running game and a setting that cannot change during play, when the player changes it,
+  then Rustalgia says that the change waits and when it takes effect, and shows the value still in force.
+- Given a state made with a setting at another choice than the player's, when it is loaded,
+  then the game's settings show the state's value as in force, name the state as where it comes from,
+  and show the player's own choice beside it.
+- Given a correction under [`REQ-0203`][req203], when the player opens the game's settings,
+  then the correction is listed among the choices made for that game.
+- Given a setting with no choice at any scope, when the player asks to remove a choice,
+  then nothing is removed and the default stays in force.
+
+## Dependencies
+
+- Serves [`REQ-0244`][req244]: a choice at a narrower scope can be seen and taken back.
+- Needs [`REQ-0246`][req246]: a state or a recording brings settings of its own.
+- Needs [`REQ-0203`][req203]: a correction of what a cartridge was taken to be, and how it is taken back.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- This is the second file from seed F-06; the seed did not say that a choice can be seen or removed.
+- This answers part of what [`REQ-0203`][req203] left to RQ2-11, how a correction is layered and reset:
+  it is shown with the game's other choices.
+  Taking a correction back keeps both saves, as that file's fifth check has it.
+- Returning many settings to their defaults at once is [`REQ-0248`][req248]'s.
+- How the origin is shown is design.
+  ADR 0012 records that a settings screen can show a value the player did not choose.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r141-cpu]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#how-the-processor-is-executed
+[r165-imp]: ../../../research/emulators/multi-system/R1-65-delta.mdx#implications-for-rustalgia
+[r407-phone]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#native-phone-screens-over-a-rust-model
+[req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req244]: REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req246]: REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx
+[req248]: ../settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx

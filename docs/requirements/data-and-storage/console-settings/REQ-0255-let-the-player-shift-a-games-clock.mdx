@@ -1,0 +1,84 @@
+---
+id: REQ-0255
+title: Let the player shift a game's clock from the device's time
+category: data-and-storage
+subcategory: console-settings
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player shift a game's clock from the device's time
+
+## Statement
+
+Rustalgia should let the player set the date and time of a console's or a game's clock,
+which is then kept the same amount ahead of or behind the device's time at every later start.
+
+## Rationale
+
+- By default a clock starts from the device's time ([`REQ-0183`][req183]).
+  A player may want another: to see what a game does on another day,
+  or to keep a game's clock where it was on the device it came from (inference).
+- The real consoles let the player set their clocks, and the clock then ran on (from memory).
+- The default has a known cost.
+  After a long fast-forward a clock is ahead of the device, the next start sets it back,
+  and in one emulator "a user's game then reported clock tampering" ([`R1-33`][r133-poor]).
+  A player who can set the clock can put it right.
+- Other emulators let the time come from the player: one takes a recording's clock "from the netplay session,
+  a custom clock, or host time" ([`R2-08`][r208-det]),
+  and another keeps a "clock override" among the extras of a [state][g-state] ([`R1-32`][r132-state]).
+- Source: [`R1-33`][r133-poor]; [`R2-08`][r208-det]; [`R1-32`][r132-state]; [`REQ-0183`][req183];
+  the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program that reads a clock that holds a date, and a device at a known date and time,
+  when the player sets the clock to a moment 30 days later and starts the program, then it reads that moment.
+- Given the same, when the program is closed and started 24 hours of device time later,
+  then it reads a moment 30 days and 24 hours after the first device time.
+- Given the same program running, when it is fast-forwarded through 60 emulated minutes,
+  then its clock has advanced by exactly 60 minutes.
+- Given a replay made with a clock the player set, when it is played on another day,
+  then the result is the same at every frame as when it was made.
+- Given a clock set for one game, when another game of the console is started, then it reads the device's time,
+  or the time set for the console.
+- Given a set clock, when the player takes the setting back and starts the program,
+  then it reads the device's date and time.
+- Given a date that the console's clock cannot hold, when the player enters it,
+  then Rustalgia refuses it with a message, and the clock's setting is unchanged.
+
+## Dependencies
+
+- Serves [`REQ-0183`][req183]: it is the exception a player makes to that default.
+- Needs [`REQ-0125`][req125]: the time a clock starts from is an input recorded with the run.
+- Needs [`REQ-0244`][req244]: a choice for one console, or for one game.
+
+## Notes
+
+- Proposed as `provisional`: the first console with a clock confirms it, by its design and by these checks,
+  which need only a computer and test programs.
+- The owner decided on 2026-12-28 that a time the player sets is a shift from the device's time: once set,
+  the clock runs on from it, also while the game is closed.
+  The owner also decided that day that a loaded state's clock moves forward by the time passed; that is for RQ2-03.
+- During play the clock advances only with emulated time, as [`REQ-0183`][req183] has it.
+- This answers what [`REQ-0183`][req183] and [`REQ-0209`][req209] left to RQ2-11.
+- This file covers a clock that holds a date.
+  A clock that holds none counts from a moment its game chooses ([`REQ-0183`][req183]), so there is no date to set;
+  that reading is the project's, and is listed for the owner.
+- The 30 days, the 24 hours, and the 60 minutes of the checks are the project's own figures.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r132-state]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#saved-state
+[r133-poor]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#what-works-poorly
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req209]: ../memory-cards-and-console-storage/REQ-0209-keep-a-clocks-setting-with-the-players-data.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx

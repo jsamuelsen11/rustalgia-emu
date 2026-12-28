@@ -1,0 +1,93 @@
+---
+id: REQ-0252
+title: Show the console and region a game was taken to be for, and let the player choose another
+category: data-and-storage
+subcategory: console-settings
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show the console and region a game was taken to be for, and let the player choose another
+
+## Statement
+
+Rustalgia should show the player which console and which region it took a game to be for, and let them choose,
+for that game, another that can play it.
+
+## Rationale
+
+- Rustalgia picks both with no question to the player ([`REQ-0001`][req1]).
+  A game finds the console of the region it was made for ([`REQ-0008`][req8]),
+  and a program made for two consoles runs on the later one ([`REQ-0006`][req6]).
+- The region is read from the game's file: one studied emulator "detects region from the header among eight regions"
+  ([`R1-23`][r123-med]).
+  A file may carry no mark of its region, or a wrong one
+  (from memory), and the game then runs at the wrong speed on a console of another region (inference).
+- Some games do more on another console than the one chosen:
+  a Game Boy game gains borders and colours on the Super Game Boy ([`REQ-0002`][req2]).
+  A player who wants that has to be able to ask for it.
+- A player who cannot see what was taken cannot tell a wrong guess from a fault of the game
+  ([`REQ-0203`][req203] makes the same case for a cartridge).
+- Source: [`R1-23`][r123-med]; [`REQ-0001`][req1]; [`REQ-0002`][req2]; [`REQ-0006`][req6]; [`REQ-0008`][req8].
+  The notes show that a region is detected.
+  That the player may choose another: no research note; the project's judgement, and the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a test program whose file marks its region, when the player opens what Rustalgia shows of the game,
+  then it names the console and the region taken, and says that the region came from the file.
+- Given a test program whose file marks no region, when the same is opened,
+  then it names the region the published description gives for such a file, and shows it as a guess.
+- Given a test program that reports the region of the console it runs on,
+  when the player chooses another region for that game and starts it, then the program reports the chosen region,
+  and Rustalgia shows it as the player's choice.
+- Given a test program that runs on two consoles, when the player chooses the earlier one and starts it,
+  then the program reports that console.
+- Given a choice made for one game, when another game of the same console is opened,
+  then what Rustalgia took for that game is unchanged.
+- Given a game with a [save][g-save], when the player chooses another region or console for it and starts it,
+  then the game finds that save.
+- Given a console that cannot play the game, when the player chooses it,
+  then Rustalgia refuses with a message that says why, and what it took for the game is unchanged.
+
+## Dependencies
+
+- Needs [`REQ-0001`][req1]: a game starts with nothing chosen; this file is the exception a player makes.
+- Needs [`REQ-0002`][req2]: which consoles can play another console's game.
+- Needs [`REQ-0244`][req244]: a choice for one game.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that no note states the need.
+- There is no choice of model.
+  Every console is emulated as one model, by the owner's decision of 2026-12-22,
+  and the owner confirmed on 2026-12-28 that this item adds none.
+  A console's regional version is not a model, as the console files say.
+- This answers what [`REQ-0001`][req1] left to RQ2-11, how a player changes a region.
+- A choice of region or console can change a result, so [`REQ-0127`][req127] and [`REQ-0128`][req128] hold for it.
+  A [state][g-state] made under another choice is for RQ2-03.
+- **Legal risk:** some consoles refuse a game of another region.
+  Choosing a region alters no file, so [`REQ-0069`][req69] is kept, and that file records the risk that stays:
+  no court was found to have decided whether software that never runs such a check gets around a protection.
+- How a console keeps the timing of a game's region is for RQ2-20, as the console files say.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r123-med]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#saturn-mednafen-and-its-descendants
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req2]: ../../emulation/consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req6]: ../../emulation/consoles-and-models/REQ-0006-emulate-the-game-boy-color.mdx
+[req8]: ../../emulation/consoles-and-models/REQ-0008-emulate-the-nes.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx

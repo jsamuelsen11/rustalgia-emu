@@ -1,0 +1,78 @@
+---
+id: REQ-0256
+title: Let the player give a game a memory card of another size
+category: data-and-storage
+subcategory: console-settings
+level: low
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Let the player give a game a memory card of another size
+
+## Statement
+
+Rustalgia could let the player give a game a memory card of another size that its console's cards came in,
+keeping the card that was there.
+
+## Rationale
+
+- By default a game finds a card of the console's standard size ([`REQ-0178`][req178]), because the size matters:
+  "some PS2 games fail on cards above 8 MB" ([`R2-11`][r211-save]),
+  and one emulator's page agrees that "8MB is the most compatible option" ([`R1-19`][r119-hard]).
+- That page speaks of an option, so that emulator offers other sizes (inference).
+- A card that chosen games share ([`REQ-0206`][req206]) fills as a real one did,
+  and a larger one holds more (inference).
+- A game's [saves][g-save] are on the card it has.
+  A card of another size put in its place, with the first thrown away, would lose them.
+- Source: [`R2-11`][r211-save]; [`R1-19`][r119-hard]; [`REQ-0178`][req178]; [`REQ-0206`][req206].
+  The notes give the sizes and one risk.
+  That a player needs another size: no research note; the project's judgement, and the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a console whose cards came in more than one size, when the published description is read,
+  then it names each size the player can choose.
+- Given a test program that reports the size of the card it finds,
+  when the player chooses another listed size for that game and starts it, then the program reports that size,
+  and finds a card that is empty and ready.
+- Given a game with saves on its card, when the player chooses another size for it,
+  then the card that was there is still kept, unchanged to the byte, and the player can copy it out.
+- Given the same game, when the player takes the choice back, then the game finds the card it had before,
+  and the card of the other size is kept apart and not overwritten.
+- Given a size that the console's cards never came in, when the player asks for it,
+  then Rustalgia refuses it with a message, and the game's card is unchanged.
+- Given a choice of size made for one game, when another game of the console is started,
+  then it finds a card of the standard size.
+
+## Dependencies
+
+- Serves [`REQ-0178`][req178]: it is the exception a player makes to the standard size.
+- Needs [`REQ-0205`][req205]: each game has a card of its own, which this choice replaces for one game.
+- Needs [`REQ-0244`][req244]: a choice for one game.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `could`, knowing that no note states the need.
+- This answers what [`REQ-0178`][req178], [`REQ-0205`][req205], and [`REQ-0206`][req206] left to RQ2-11.
+  A shared card may be made in another listed size in the same way.
+- Rustalgia does not move saves from the one card to the other by itself;
+  the player moves a save with [`REQ-0208`][req208].
+- A reset leaves this choice alone unless the player includes it ([`REQ-0248`][req248]).
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r119-hard]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#how-hard-the-family-is-to-emulate
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req206]: ../memory-cards-and-console-storage/REQ-0206-let-chosen-games-share-a-card.mdx
+[req208]: ../memory-cards-and-console-storage/REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx
+[req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req248]: ../settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx
