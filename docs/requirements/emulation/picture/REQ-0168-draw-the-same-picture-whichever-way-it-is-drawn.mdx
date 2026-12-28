@@ -1,0 +1,88 @@
+---
+id: REQ-0168
+title: Draw the same picture whichever way it is drawn
+category: emulation
+subcategory: picture
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Draw the same picture whichever way it is drawn
+
+## Statement
+
+Every way Rustalgia has of drawing a console's picture at the console's own resolution must give the picture of its
+reference way: the same in every dot where Rustalgia computes the picture, and within a tolerance stated for the console
+where the graphics chip of the [host][g-host] draws it.
+The reference way is one that every console has and that uses no graphics chip.
+
+## Rationale
+
+- Rustalgia may draw a console's picture in more than one way: a faster path beside an exact one,
+  or the host's graphics chip beside plain calculation.
+  A player must not get a different picture for it.
+- Ways of drawing that are not compared drift apart:
+  the research finds that "paired renderers drift apart with no comparison",
+  and recommends that every fast path is checked against the exact one by a test ([`R2-04`][r204-rec]).
+- The same rule is asked of the consoles with 3D pictures: a way that uses no graphics chip,
+  kept as the reference the faster ways are checked against
+  ([`R2-04`][r204-imp]; [`R2-05`][r205-rec]; [`R2-05`][r205-imp]).
+- A picture that needs no graphics chip can be checked where there is none, and can be shown where a chip falls short;
+  a web build already has to show a picture in a browser that offers no WebGPU ([`REQ-0032`][req32]).
+- Source: [`R2-04`][r204-rec]; [`R2-04`][r204-imp]; [`R2-05`][r205-rec]; [`R2-05`][r205-imp];
+  the owner's decision of 2026-12-27.
+  No research note gives a tolerance for a picture that a graphics chip draws.
+
+## Acceptance criteria
+
+- Given each console, when a test program runs on a host with no graphics chip in use,
+  then its picture is produced at every frame.
+- Given a console with more than one way of computing its picture, and a replay of a test program,
+  when it is played in each way, then the pictures are the same in every dot at every frame.
+- Given a console whose picture the host's graphics chip can draw, and a replay of a test program,
+  when it is played that way at the console's own resolution,
+  then every frame is within the console's stated tolerance of the reference way's frame.
+- Given each such console, when the published description of what Rustalgia emulates is read,
+  then it states the tolerance and how it is measured.
+- Given a way of drawing that differs from the reference in one dot of a computed picture,
+  and a test program that draws that dot, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the picture Rustalgia computes is part of the result that must be the same.
+
+## Notes
+
+- Proposed as `provisional`: no tolerance exists yet.
+  The design of the first console whose picture the host's graphics chip draws states one,
+  and that console passing the third check on a computer confirms this file.
+- The owner decided on 2026-12-27 that every console's picture can be drawn with no graphics chip, as the reference,
+  and agreed to this file knowing that no note gives the tolerance.
+  [`R2-05`][r205-rec] had left the choice to the owner.
+- No speed is promised for the reference way.
+  The speed floors of RQ1-02 bind the way a player is given by default, not this one.
+- This is the picture's counterpart of [`REQ-0131`][req131], which asks the same of a processor.
+- A picture drawn at a higher resolution, or with a filter, is not compared here;
+  [`REQ-0167`][req167] holds that it changes no result, and RQ2-05 what it must do.
+- Which test compares the ways, and when it runs, is for RQ2-08.
+  What happens on a device whose graphics chip falls short is for RQ2-17.
+- **Legal risk:** one studied project that draws a console's picture on the graphics chip has a test suite
+  that compares its renderer against a project the source register closes ([`R2-05`][r205-legal]).
+  Rustalgia could use that project and could not run its comparison; Rustalgia's reference is its own.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r204-imp]: ../../../research/topics/techniques/R2-04-video-2d.mdx#implications-for-rustalgia
+[r204-rec]: ../../../research/topics/techniques/R2-04-video-2d.mdx#recommendation
+[r205-imp]: ../../../research/topics/techniques/R2-05-video-3d.mdx#implications-for-rustalgia
+[r205-legal]: ../../../research/topics/techniques/R2-05-video-3d.mdx#legal-and-provenance-findings
+[r205-rec]: ../../../research/topics/techniques/R2-05-video-3d.mdx#recommendation
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req131]: ../processors-memory-and-timing/REQ-0131-give-the-same-result-however-a-processor-is-run.mdx
+[req167]: REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req32]: ../../platforms/supported-devices/REQ-0032-run-in-a-web-browser.mdx

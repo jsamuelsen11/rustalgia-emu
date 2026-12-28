@@ -1,0 +1,91 @@
+---
+id: REQ-0175
+title: Plug an accessory in or take it out during play
+category: emulation
+subcategory: accessories
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Plug an accessory in or take it out during play
+
+## Statement
+
+Rustalgia must let the player put any accessory it emulates for a console into each port it fits, or leave a port empty,
+before and during play, and the game must then see what it would see on the real console.
+An accessory is anything a player could plug into a console or into a controller: a controller, a memory card,
+an adapter for more players, or a device for a controller's own slot.
+
+## Rationale
+
+- Consoles took far more than one controller.
+  One wiki lists 23 controllers for the NES and 16 other devices,
+  and another lists packs that plug into a Nintendo 64 controller; the studied emulators model, among others,
+  adapters for more players, a mouse, and memory cards ([`R2-13`][r213-range]).
+- Which accessory is plugged in changes what a game sees.
+  The two four-player adapters of the NES are wired differently, "so a game written for one does not see the other",
+  and one studied emulator has "not connected" as a choice of its own ([`R2-13`][r213-out]; [`R2-13`][r213-range]).
+- Players change accessories while a game runs: a second controller for a second player, or another memory card.
+- Choosing the accessory that is already there must change nothing.
+  One studied emulator learned this when each restored state, and so each step of rewind,
+  plugged the accessory in again and released the buttons the player held ([`R2-13`][r213-struct]).
+- The research recommends one accessory from a closed set for each port ([`R2-13`][r213-rec]).
+- Source: [`R2-13`][r213-range]; [`R2-13`][r213-out]; [`R2-13`][r213-struct]; [`R2-13`][r213-rec];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program that reads a console's ports, and settings left at their defaults, when it runs,
+  then it finds the console's standard controller in the first port.
+- Given a test program that reports what is in a port, when the player plugs an accessory in during play,
+  then the program reports that accessory, and when the player takes it out, then the program reports an empty port.
+- Given a test program for four players, and an adapter that Rustalgia emulates for its console,
+  when the player plugs the adapter in with four controllers, then the program registers a control of each.
+- Given a running test program with a button held, when the player chooses the accessory that is already plugged in,
+  then the program sees the button stay held and nothing else change.
+- Given a replay during which an accessory was plugged in and taken out, when it is played,
+  then the result is the same at every frame as when it was made.
+- Given an accessory that does not fit a port, when the player chooses it for that port,
+  then it is refused with a message that says why, and the game goes on.
+
+## Dependencies
+
+- Needs [`REQ-0001`][req1]: the standard controller is there with no set-up.
+- Needs [`REQ-0124`][req124]: a change of accessory is recorded input, so a replay repeats it.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-27 that what games cannot run without is a `must`, and this file is one such.
+- No seed holds this.
+  ADR 0008 and ADR 0021 place a console's ports and accessories with the console, as the game sees them.
+- Which accessories Rustalgia emulates for each console is that console's own list, for RQ2-20.
+  Five console files left "accessories" to this item by that word: [`REQ-0005`][req5], [`REQ-0008`][req8],
+  [`REQ-0010`][req10], [`REQ-0014`][req14], and [`REQ-0021`][req21],
+  the last naming a memory card with a screen of its own.
+- How the player chooses an accessory is for RQ2-11, and mapping a host's controls to one is for RQ2-04.
+  A link between two machines is a feature, for RQ2-05.
+- What a [save state][g-state] does with an accessory that has since been changed is for RQ2-03.
+- **Legal risk:** the community list that maps host controllers to a common layout has a licence that asks
+  for its notice to be kept ([`R2-13`][r213-law]).
+  Whether Rustalgia uses that list is for RQ2-04 and RQ2-09.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r213-law]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#legal-risks
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[r213-rec]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recommendation
+[r213-struct]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#how-emulators-structure-devices-and-where-state-restore-bites
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req10]: ../consoles-and-models/REQ-0010-emulate-the-master-system.mdx
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req14]: ../consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req5]: ../consoles-and-models/REQ-0005-emulate-the-game-boy.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

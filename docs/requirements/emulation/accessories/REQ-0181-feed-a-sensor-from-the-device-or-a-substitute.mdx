@@ -1,0 +1,99 @@
+---
+id: REQ-0181
+title: Feed an emulated sensor from the device or a stated substitute
+category: emulation
+subcategory: accessories
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Feed an emulated sensor from the device or a stated substitute
+
+## Statement
+
+Rustalgia should feed each emulated microphone, camera, motion sensor,
+and light sensor from the matching hardware of the device where it has one and the player allows it,
+and from a stated substitute where not.
+
+## Rationale
+
+- Consoles and cartridges read the world: a microphone on the DS and on the second controller of one NES model,
+  a voice unit on the Nintendo 64 ([`R2-13`][r213-out]), and in Game Boy Advance cartridges a light sensor, a gyro,
+  and a tilt sensor ([`R1-32`][r132-cart]).
+- A phone has most of these sensors, and a computer has few.
+  The studied emulators ask the host for camera pictures, microphone sound, rotation, and light ([`R2-10`][r210-dev]).
+- Where the device has no such sensor, the game still has to be playable.
+  One studied emulator makes motion from buttons and a pointer when there is no sensor
+  (inference, in [`R2-13`][r213-point]),
+  and another feeds its microphone from the host or from sound it makes itself ([`R1-35`][r135-audio]).
+- What a live sensor gave has to be recorded, or a replay cannot repeat it:
+  one emulator stores the microphone's sound in its replays, and labels made-up noise unsafe
+  for them ([`R2-13`][r213-out]).
+- Source: [`R2-13`][r213-out]; [`R2-13`][r213-point]; [`R2-10`][r210-dev]; [`R1-32`][r132-cart]; [`R1-35`][r135-audio];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a phone, the player's consent, and a tone played to it, when a test program reads the microphone,
+  then it reads a level above silence.
+- Given a phone, when the player tilts it left and then right while a test program reads a tilt sensor,
+  then the program reports left and then right.
+- Given a device with no sensor of a kind,
+  and a test program that reads that kind of sensor in its console or in an accessory plugged into it,
+  when the program runs, then the stated substitute feeds it,
+  and the player can make the program read both a resting and an active value.
+- Given each kind of sensor, when the published description of what Rustalgia emulates is read,
+  then it names the substitute for that kind.
+- Given a replay made while a sensor fed a test program, when it is played on a device with no such sensor,
+  then the result is the same at every frame as when made.
+- Given a sensor that stops answering during play, when the game next reads it,
+  then the game reads the substitute's resting value, play goes on, and the player is told.
+
+## Dependencies
+
+- Needs [`REQ-0087`][req87]: a microphone or a camera is used only while a game reads it, and only with consent.
+- Needs [`REQ-0124`][req124]: what a sensor gave is recorded input.
+
+## Notes
+
+- Proposed as `provisional`: the first two checks wait for the test phones of the first phone build,
+  and passing there confirms this file.
+  The others can run on a computer.
+  No check here uses a handheld gaming device:
+  the research records that the software of one such device turns its gyro off
+  unless it is mapped in the device's own input layer; one emulator turns it back on directly ([`R3-07`][r307-steam]).
+  The project has no such device, and none is to be bought for a check.
+- This file is a `should` under the owner's rule of 2026-12-27 that what games cannot run without is `must`.
+- No seed holds this.
+  [`REQ-0087`][req87] asked which consoles' microphones and cameras are emulated;
+  the list by console is for RQ2-20. [`REQ-0007`][req7], [`REQ-0012`][req12],
+  and [`REQ-0016`][req16] left a tilt sensor, the microphone, the cameras, and the motion sensors here.
+- Which sensors are emulated is each console's list, for RQ2-20; this file holds what feeds them.
+- The substitute for a cartridge's sensor that a game cannot be played without is [`REQ-0177`][req177]'s, a `must`.
+  A sensor of the console itself that a game cannot be played without stays under this `should`;
+  that gap is listed for the owner.
+- What each substitute is, such as a button for a blow into the microphone, is design.
+- **Legal risk:** a replay or an online session that carries what a microphone or a camera gave holds the player's voice
+  or picture.
+  [`REQ-0087`][req87] has the player told before one does, and [`REQ-0095`][req95] limits what is sent.
+- A sensor in a host's controller, and its mapping, are for RQ2-04.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r132-cart]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#memory-and-cartridge-hardware
+[r135-audio]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-audio-is-produced
+[r210-dev]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#devices-media-links-and-debuggers
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[r307-steam]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#steam-input-and-handheld-input-daemons
+[req12]: ../consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req177]: REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req7]: ../consoles-and-models/REQ-0007-emulate-the-game-boy-advance.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx

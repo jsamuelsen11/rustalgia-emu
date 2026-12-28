@@ -1,0 +1,109 @@
+---
+id: REQ-0177
+title: Emulate what a game's cartridge carries
+category: emulation
+subcategory: accessories
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Emulate what a game's cartridge carries
+
+## Statement
+
+Rustalgia must emulate every kind of hardware that the cartridges of a console it emulates carried beside the program
+(memory switching, save memory, an extra processor, extra sound, a clock, a sensor, or a motor),
+except a kind that the published description of what Rustalgia emulates names as not emulated
+because a legal limit forbids it or because a named part of how the hardware works is not publicly known,
+and must feed a sensor that a game cannot be played without at least from a stated substitute.
+
+## Rationale
+
+- A cartridge is often more than a program.
+  A Game Boy cartridge's controller can add a clock, rumble, two kinds of save memory,
+  or a sensor of movement ([`R1-01`][r101-mem]), and SNES cartridges carry extra processors,
+  some with crystals of their own ([`R1-01`][r101-time]).
+- A game written for such hardware does not run without it, so a console is not emulated until its cartridges are.
+- The studied handheld emulators treat cartridge sensors and accessories as part of the console: rotation, rumble,
+  light, a camera, a printer, and a microphone ([`R1-92`][r192-class]).
+  One models a Game Boy Advance cartridge's save memory, clock, rumble, light sensor, gyro,
+  and tilt sensor ([`R1-32`][r132-cart]).
+- The research counts accessories on cartridges within its area for input and peripherals ([`R1-90`][r190-areas]).
+- Source: [`R1-01`][r101-mem]; [`R1-01`][r101-time]; [`R1-92`][r192-class]; [`R1-32`][r132-cart]; [`R1-90`][r190-areas];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each console with cartridges, when the published description of what Rustalgia emulates is read,
+  then every kind of hardware its cartridges carried is named as emulated, or as not emulated with its reason.
+- Given a kind named as not emulated, when its reason is read, then it names the legal limit,
+  one of [`REQ-0058`][req58], [`REQ-0059`][req59], and [`REQ-0060`][req60],
+  or the part of how the hardware works that is not publicly known; any other reason fails the check.
+- Given each kind that the description names as emulated, and a test program for that kind, when the program runs,
+  then it reports the result it records for the real cartridge.
+- Given a test program for a cartridge with a sensor, on a [host][g-host] with no such sensor,
+  when the player uses the stated substitute, then the program reads both a resting and an active value.
+- Given a test program for a cartridge with a motor, on a host with no means of rumble, when it starts the motor,
+  then the program goes on as it does on the real cartridge.
+- Given a test program that uses two kinds of cartridge hardware at once, such as memory switching and a clock,
+  when it runs, then both work together.
+- Given a game file whose cartridge hardware the description names as not emulated, when the player opens it,
+  then no game starts, and the message names the cartridge hardware that is not emulated.
+
+## Dependencies
+
+- Needs [`REQ-0001`][req1]: the cartridge's hardware is found from the game's file, with no set-up.
+  Its fifth check shows that a cartridge's save memory is kept.
+- Needs [`REQ-0183`][req183]: what a cartridge's clock shows.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-27 that what games cannot run without is a `must`, and this file is one such.
+  So it leans on no `should`: a sensor a game needs is fed here at least from a substitute,
+  and a game runs here whether or not its motor is felt.
+  [`REQ-0181`][req181] holds how the device's own hardware feeds a sensor,
+  and the substitute for a sensor that no game needs;
+  [`REQ-0182`][req182] holds how a motor's rumble reaches the player.
+- The two reasons for an exception are the project's reading of the owner's rule, in the manner of [`REQ-0136`][req136],
+  and are listed for the owner.
+- No seed holds this.
+- Which kinds each console has is that console's own list, for RQ2-20; each such list is proposed there.
+  Five console files left cartridges to this item: [`REQ-0005`][req5] what the Game Boy's cartridges need,
+  [`REQ-0007`][req7] what its cartridges carry, such as a clock or a tilt sensor, and its e-Reader,
+  [`REQ-0008`][req8] the chips inside cartridges, [`REQ-0014`][req14] the chip inside one cartridge,
+  and [`REQ-0020`][req20] the cartridges for the Saturn's slot.
+  The e-Reader, the chip in one Genesis cartridge, and the helper chips of the SNES are one console's each,
+  and are for RQ2-20.
+- Telling from a file which hardware its cartridge had is for RQ2-12.
+- A cartridge's extra sound is heard as [`REQ-0172`][req172] says.
+- **Legal risk:** some cartridge chips hold a program of their own, which is a maker's code.
+  [`REQ-0013`][req13] records that for the SNES, and [`REQ-0060`][req60] binds what Rustalgia ships.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#memory-buses-and-cartridges
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
+[r132-cart]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#memory-and-cartridge-hardware
+[r190-areas]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#the-functional-areas
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req13]: ../consoles-and-models/REQ-0013-emulate-the-snes.mdx
+[req136]: ../processors-memory-and-timing/REQ-0136-offer-every-feature-with-every-console.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req14]: ../consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req172]: ../sound/REQ-0172-play-all-sound-sources-as-one-sound.mdx
+[req181]: REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req182]: REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req183]: REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req20]: ../consoles-and-models/REQ-0020-emulate-the-saturn.mdx
+[req5]: ../consoles-and-models/REQ-0005-emulate-the-game-boy.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req7]: ../consoles-and-models/REQ-0007-emulate-the-game-boy-advance.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

@@ -1,0 +1,86 @@
+---
+id: REQ-0173
+title: Bring sound to the device's rate without audible folding
+category: emulation
+subcategory: sound
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Bring sound to the device's rate without audible folding
+
+## Statement
+
+When Rustalgia brings a console's sound to the rate of the sound output of the [host][g-host],
+what folding adds must lie at least 60 dB below the sound.
+Folding adds a tone the console did not make, when a tone too high for the output's rate comes back as a lower one.
+
+## Rationale
+
+- A console's sound holds tones far above what a device's sound output can carry.
+  A square wave's harmonics run past half the output's rate,
+  and the cheapest way of converting folds them into the range a player hears,
+  "where no later filter can separate them from real content" ([`R2-06`][r206-point]).
+- One studied emulator reads its Game Boy channels that way
+  (inference in that emulator's note),
+  and another reads the DS's channels once for each output sample ([`R2-06`][r206-point]).
+- The better converters state how far down they hold what folds: 80 dB for one emulator's quality setting,
+  and 60 dB for its faster one.
+  Two designs that filter first and then fit a curve hold it only 6 to 25 dB down at the pitches
+  that fold onto the top of the hearing range (calculated, in [`R2-06`][r206-res]).
+- One studied emulator tests the property by measurement: a 5 kHz square tone, converted both ways,
+  must fold at least ten times less with the better way ([`R2-06`][r206-step]).
+  That emulator tests such properties by measurement.
+  For whole runs it compares a summary of the sound within a tolerance,
+  because comparing samples would make every change to a filter fail ([`R2-06`][r206-test]).
+- Source: [`R2-06`][r206-point]; [`R2-06`][r206-res]; [`R2-06`][r206-step]; [`R2-06`][r206-test].
+  The 60 dB is the lower of the two figures the note reads in one emulator;
+  no research note says that 60 dB cannot be heard.
+
+## Acceptance criteria
+
+- Given a test program that plays a square tone of 5 kHz,
+  when the sound the host plays is measured at 44,100 Hz and at 48,000 Hz,
+  then every part of it below half the output's rate that is not the tone
+  or one of its harmonics lies at least 60 dB below the level the tone has in the emulated sound.
+- Given the same program on each console that Rustalgia emulates, when the same is measured, then the same holds.
+- Given a test program that plays the highest tone its console's sound chip can make, when the same is measured,
+  then the same holds.
+- Given a build that converts by taking the nearest sample, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "play its sound" there means the console's sound, with nothing added that can be heard.
+- Needs [`REQ-0171`][req171]: the sound that is converted is the same on every host.
+
+## Notes
+
+- Proposed as `provisional`: 60 dB is a first figure.
+  The aim is 80 dB: the same checks pass or fail against it, and failing the aim does not fail this file.
+- 60 dB is not shown to be inaudible, so the title's "audible" rests on the figure and not on a listening test.
+- The 5 kHz tone is the one the studied emulator's test uses; 44,100 Hz and 48,000 Hz are the project's choice.
+  The research leaves open whether 60 dB and 80 dB can be told apart by ear,
+  and what each costs on a phone ([`R2-06`][r206-open]).
+  A listening test and a measurement on the test phones of the first phone build confirm the figure or change it.
+- No seed holds this.
+- The conversion is not part of the emulated result ([`REQ-0171`][req171]),
+  so a better one changes no [save state][g-state] and no replay.
+- A console's own filters, such as the ones its sound passes through before it leaves the console,
+  are part of how exact its sound is, for RQ2-08 and RQ2-20.
+- Sound played faster or slower than normal speed is for RQ2-04, and gaps in the sound for RQ2-07.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r206-open]: ../../../research/topics/techniques/R2-06-audio.mdx#open-questions
+[r206-point]: ../../../research/topics/techniques/R2-06-audio.mdx#point-sampling-and-filtering-every-native-cycle
+[r206-res]: ../../../research/topics/techniques/R2-06-audio.mdx#resamplers-windowed-sinc-polynomials-and-pre-filters
+[r206-step]: ../../../research/topics/techniques/R2-06-audio.mdx#band-limited-step-synthesis
+[r206-test]: ../../../research/topics/techniques/R2-06-audio.mdx#how-audio-is-tested
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req171]: REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx
