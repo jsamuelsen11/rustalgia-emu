@@ -13,14 +13,17 @@ date: 2026-12-28
 
 ## Statement
 
-With every setting at its default Rustalgia must emulate each console in the most faithful way it offers,
-with nothing turned on that changes an emulated result away from the real console's.
+Rustalgia must state, for every setting that can change an emulated result,
+which of its choices depart from the real console's behaviour,
+and must have none of those in force when every setting is at its default.
+A choice departs when it gives a game something the real console never did: an enhancement, a speed-up,
+or a limit that is lifted.
 
 ## Rationale
 
 - A game must play with nothing changed ([`REQ-0001`][req1]), and Rustalgia ships no fix
   for a particular game ([`REQ-0204`][req204]).
-  So the defaults have to suit every game, and only the faithful choice does (inference).
+  So the defaults have to suit every game, and only the console's own behaviour does (inference).
 - One studied emulator shows the cost of the other way.
   Its "defaults favour speed, and some games need more accurate and more demanding settings to run properly",
   and it ships 1,887 files of settings for single games ([`R1-53`][r153-parts]).
@@ -35,14 +38,13 @@ with nothing turned on that changes an emulated result away from the real consol
 ## Acceptance criteria
 
 - Given the list of every setting that can change a result, when it is read,
-  then each names the one of its choices that is the real console's behaviour.
-- Given that list, when each setting's default is compared with the choice it names, then the two are the same.
-- Given a setting that can change a result and offers a faster and a more faithful choice, when its default is read,
-  then it is the more faithful one.
-- Given the accuracy tests of a console, when a release is checked, then they are run with every setting at its default.
-- Given a new setting that can change a result and names no choice as the real console's,
+  then each names those of its choices that depart from the real console's behaviour, or says that none does.
+- Given that list, when each setting's default is read, then it is not one of the choices named as departing.
+- Given a console with a limit that a setting can lift, and a test program that measures the limit,
+  when the program runs with settings at their defaults, then it measures the real console's limit.
+- Given a new setting that can change a result and says nothing of which choices depart,
   when the change that adds it is checked, then the check fails.
-- Given a build in which an enhancement that changes a result is on by default, when the second check runs,
+- Given a build in which a choice named as departing is the default, when the second check runs,
   then the check fails and names the setting.
 
 ## Dependencies
@@ -52,18 +54,29 @@ with nothing turned on that changes an emulated result away from the real consol
 
 ## Notes
 
-- Not proposed as `provisional`: the checks need only a computer.
+- Not proposed as `provisional`: the checks need only a computer and test programs.
 - The owner decided on 2026-12-28 that this file is written here, as a `must`.
-  It touches the accuracy tests, for RQ2-08, and the picture enhancements, for RQ2-05;
-  those items say what is tested and what an enhancement does, and this file says what is on by default.
-- Where the real console itself varied from one power-on to the next,
-  the default is the one stated behaviour of [`REQ-0126`][req126].
+  It touches two later items.
+  Running the accuracy tests at the defaults is for RQ2-08, and what a picture enhancement does is for RQ2-05;
+  this file says only what is in force by default.
+- A setting whose every choice was a real console's is not narrowed by this file:
+  the console's language and its other stored settings
+  ([`REQ-0253`][req253]; [`REQ-0254`][req254]),
+  the region and the console a game runs on ([`REQ-0252`][req252]), the size of a card ([`REQ-0256`][req256]),
+  and what is plugged into a port ([`REQ-0175`][req175]).
+- These approved defaults are meant, and none is a departing choice:
+  Rustalgia's own start-up software in place of the maker's
+  ([`REQ-0001`][req1]; [`REQ-0147`][req147]),
+  a memory card and a console's storage that are there from the start
+  ([`REQ-0178`][req178]; [`REQ-0207`][req207]),
+  a card for each game ([`REQ-0205`][req205]), a console's settings already filled in ([`REQ-0253`][req253]),
+  a clock set from the device ([`REQ-0183`][req183]), and one stated behaviour
+  where the real console varied ([`REQ-0126`][req126]).
 - A setting that cannot change a result is not bound by this file: how the picture is scaled or filtered, rewind,
   and the like.
+  How the picture is drawn changes no result ([`REQ-0167`][req167]),
+  so the way of drawing a device gets by default is [`REQ-0168`][req168]'s and [`REQ-0220`][req220]'s, not this file's.
   [`REQ-0210`][req210] holds the default shape of the picture.
-- Two approved defaults differ from the real console on purpose, and neither changes what a console does:
-  a memory card for each game ([`REQ-0205`][req205]), and a clock set from the device ([`REQ-0183`][req183]).
-- A console that a device cannot run at full speed in the faithful way is [`REQ-0220`][req220]'s.
 - No seed holds this.
 
 ## Change log
@@ -82,3 +95,13 @@ with nothing turned on that changes an emulated result away from the real consol
 [req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
 [req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
 [req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
+[req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req252]: ../console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx
+[req253]: ../console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx
+[req254]: ../console-settings/REQ-0254-let-the-player-change-a-consoles-own-settings.mdx
+[req256]: ../console-settings/REQ-0256-let-the-player-give-a-game-a-card-of-another-size.mdx

@@ -25,11 +25,11 @@ or for one game, with the narrowest of these that holds a choice in force when t
 - Players' own settings for single games are common but not universal.
   Nine of twelve popular emulators keep settings or a database for each game,
   one of them in part ([`R1-92`][r192-base]).
-  That count is too high for this need: "Per-game data counts as PG even
-  when the project, not the user, sets it" ([`R1-92`][r192-matrix]),
-  and Rustalgia ships no such data ([`REQ-0204`][req204]).
+  That count is too high for this need (inference): "Per-game data counts as PG even when the project, not the user,
+  sets it" ([`R1-92`][r192-matrix]), and Rustalgia ships no such data ([`REQ-0204`][req204]).
 - The studied frontends layer by scope.
   In one, "three override files are stacked, for the core, the content directory, and the game" ([`R1-63`][r163-loop]).
+  A core there is the program that emulates a console, the nearest thing to the scope of one console (inference).
   A phone emulator moved the choice of a skin for each game into per-game settings ([`R1-65`][r165-skins]),
   and another picks a display filter from the console's kind of screen, "with an override
   for each game" ([`R1-66`][r166-well]).

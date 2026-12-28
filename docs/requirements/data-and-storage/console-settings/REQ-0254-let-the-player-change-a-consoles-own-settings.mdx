@@ -26,7 +26,10 @@ that a game can read, without the console's own menu.
   another a nickname of their own (inference).
 - Where a player has supplied firmware ([`REQ-0147`][req147]) and its menu changes a setting,
   what Rustalgia shows has to agree with it, or the player sees two answers (inference).
-- Source: [`R2-12`][r212-ship]; [`REQ-0001`][req1]; [`REQ-0253`][req253]; the owner's decision of 2026-12-28.
+- Source: [`R2-12`][r212-ship]; [`REQ-0001`][req1]; [`REQ-0253`][req253].
+  The note shows that a console's menu needs its firmware.
+  That the player needs to change these settings: no research note; the project's judgement,
+  and the owner's decision of 2026-12-28.
 
 ## Acceptance criteria
 
@@ -57,8 +60,8 @@ that a game can read, without the console's own menu.
   Rustalgia's screen for these settings is its own and imitates no console's menu.
 - A setting of this kind can change a result, so [`REQ-0127`][req127] holds for it,
   and a change during play is recorded with the play.
-  Whether a change takes effect during play or at the next start is each console's design;
-  [`REQ-0245`][req245] has Rustalgia say which.
+  Whether a change takes effect during play or at the next start is each console's design,
+  and what Rustalgia says of a change that waits is for RQ2-07.
 - This answers what [`REQ-0205`][req205], [`REQ-0207`][req207], and [`REQ-0209`][req209] left to RQ2-11.
   What a game wrote into a clock is [`REQ-0209`][req209]'s, and a time the player sets is [`REQ-0255`][req255]'s.
 - What a nickname the player types may hold is theirs to choose;
@@ -80,6 +83,5 @@ that a game can read, without the console's own menu.
 [req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
 [req209]: ../memory-cards-and-console-storage/REQ-0209-keep-a-clocks-setting-with-the-players-data.mdx
 [req244]: ../settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
-[req245]: ../settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
 [req253]: REQ-0253-give-a-consoles-own-settings-ready-values.mdx
 [req255]: REQ-0255-let-the-player-shift-a-games-clock.mdx

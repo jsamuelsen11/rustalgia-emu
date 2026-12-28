@@ -16,22 +16,19 @@ date: 2026-12-28
 
 For each setting of a game Rustalgia should show the value in force and where it comes from,
 and should let the player remove a narrower choice so that the wider one is in force again.
-A value comes from the default, the player's general choice, their choice for the console, their choice for the game,
-or a [save state][g-state] or recording that was loaded.
+A value comes from the default, one of the player's choices, a [save state][g-state] or recording that was loaded,
+or what Rustalgia took from the game's file, from its own data, or by a guess.
 
 ## Rationale
 
 - With choices at several scopes, a player who changes the general setting and sees nothing happen cannot tell why
   unless Rustalgia says that the game has a choice of its own (inference).
-- One study finds that "a per-game override that is visible data is cheap and worth having" ([`R1-65`][r165-imp]).
-- Not every change can take effect during play.
-  One studied emulator "keeps a separate list of settings not editable while running" ([`R4-07`][r407-phone]),
-  and in another "Changing core needs a restart of the emulator" ([`R1-41`][r141-cpu]).
-  A player who is not told believes a change was made that was not (inference).
 - A loaded state brings the settings it was made with ([`REQ-0246`][req246]),
   so the value in force may be one the player never chose.
-- Source: [`R1-65`][r165-imp]; [`R4-07`][r407-phone]; [`R1-41`][r141-cpu]; [`REQ-0244`][req244]; [`REQ-0246`][req246].
-  That the origin of each value is shown is the project's judgement; no research note states it.
+- What Rustalgia took a game to be is shown with where that came from ([`REQ-0203`][req203]);
+  a player's own choices need the same.
+- Source: [`REQ-0244`][req244]; [`REQ-0246`][req246]; [`REQ-0203`][req203].
+  No research note; the project's judgement, and the owner's agreement to the list of files on 2026-12-28.
 
 ## Acceptance criteria
 
@@ -40,8 +37,6 @@ or a [save state][g-state] or recording that was loaded.
   the last as the default.
 - Given the setting chosen for the game, when the player removes that choice and starts the game,
   then the program reports the console's choice, and the game's settings show it as the console's.
-- Given a running game and a setting that cannot change during play, when the player changes it,
-  then Rustalgia says that the change waits and when it takes effect, and shows the value still in force.
 - Given a state made with a setting at another choice than the player's, when it is loaded,
   then the game's settings show the state's value as in force, name the state as where it comes from,
   and show the player's own choice beside it.
@@ -59,7 +54,9 @@ or a [save state][g-state] or recording that was loaded.
 ## Notes
 
 - Not proposed as `provisional`: the checks need only a computer and test programs.
-- This is the second file from seed F-06; the seed did not say that a choice can be seen or removed.
+- This is the second file from seed F-06.
+  The seed asked for the override; this file adds what it left out, seeing a choice and removing it.
+- When a change made during play takes effect, and what Rustalgia says of one that waits, is for RQ2-07.
 - This answers part of what [`REQ-0203`][req203] left to RQ2-11, how a correction is layered and reset:
   it is shown with the game's other choices.
   Taking a correction back keeps both saves, as that file's fifth check has it.
@@ -72,9 +69,6 @@ or a [save state][g-state] or recording that was loaded.
 - 2026-12-28: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
-[r141-cpu]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#how-the-processor-is-executed
-[r165-imp]: ../../../research/emulators/multi-system/R1-65-delta.mdx#implications-for-rustalgia
-[r407-phone]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#native-phone-screens-over-a-rust-model
 [req203]: ../game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
 [req244]: REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req246]: REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx

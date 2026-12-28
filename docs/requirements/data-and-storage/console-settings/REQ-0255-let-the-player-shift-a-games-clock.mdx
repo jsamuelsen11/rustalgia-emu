@@ -22,10 +22,9 @@ which is then kept the same amount ahead of or behind the device's time at every
   A player may want another: to see what a game does on another day,
   or to keep a game's clock where it was on the device it came from (inference).
 - The real consoles let the player set their clocks, and the clock then ran on (from memory).
-- The default has a known cost.
-  After a long fast-forward a clock is ahead of the device, the next start sets it back,
-  and in one emulator "a user's game then reported clock tampering" ([`R1-33`][r133-poor]).
-  A player who can set the clock can put it right.
+- Games notice when their clock and the day part ways.
+  Where a clock runs on emulated time, "fast-forward pushes it ahead of the wall clock,
+  and a user's game then reported clock tampering" ([`R1-33`][r133-poor]).
 - Other emulators let the time come from the player: one takes a recording's clock "from the netplay session,
   a custom clock, or host time" ([`R2-08`][r208-det]),
   and another keeps a "clock override" among the extras of a [state][g-state] ([`R1-32`][r132-state]).
@@ -34,12 +33,10 @@ which is then kept the same amount ahead of or behind the device's time at every
 
 ## Acceptance criteria
 
-- Given a test program that reads a clock that holds a date, and a device at a known date and time,
+- Given a test program that reads a clock that holds a date, and a device whose clock is held at a known date and time,
   when the player sets the clock to a moment 30 days later and starts the program, then it reads that moment.
 - Given the same, when the program is closed and started 24 hours of device time later,
   then it reads a moment 30 days and 24 hours after the first device time.
-- Given the same program running, when it is fast-forwarded through 60 emulated minutes,
-  then its clock has advanced by exactly 60 minutes.
 - Given a replay made with a clock the player set, when it is played on another day,
   then the result is the same at every frame as when it was made.
 - Given a clock set for one game, when another game of the console is started, then it reads the device's time,
@@ -67,7 +64,7 @@ which is then kept the same amount ahead of or behind the device's time at every
 - This file covers a clock that holds a date.
   A clock that holds none counts from a moment its game chooses ([`REQ-0183`][req183]), so there is no date to set;
   that reading is the project's, and is listed for the owner.
-- The 30 days, the 24 hours, and the 60 minutes of the checks are the project's own figures.
+- The 30 days and the 24 hours of the checks are the project's own figures.
 - No seed holds this.
 
 ## Change log

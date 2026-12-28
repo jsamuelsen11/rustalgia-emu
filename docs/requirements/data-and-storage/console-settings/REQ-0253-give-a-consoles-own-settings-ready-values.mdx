@@ -14,7 +14,7 @@ date: 2026-12-28
 ## Statement
 
 For every console that kept settings in its own memory,
-Rustalgia must by default give a game those settings already filled in with stated values,
+Rustalgia must by default give a game those settings already filled in, each with a stated value or by a stated rule,
 and must take none of them from anything that identifies the player or the device.
 
 ## Rationale
@@ -22,7 +22,8 @@ and must take none of them from anything that identifies the player or the devic
 - Some consoles kept settings of their own that games read.
   On the DS, "User settings live in RAM and in the firmware flash",
   and a start that skips the firmware has to place them in memory itself (inference, in [`R2-12`][r212-direct]).
-  The Dreamcast starts from a "BIOS and flash" ([`R2-12`][r212-boots]).
+  The Dreamcast starts from a "BIOS and flash" ([`R2-12`][r212-boots]);
+  that its flash holds the console's settings is from memory.
 - On the real console the player filled these in at the console's own menu (from memory).
   A game of Rustalgia starts with nothing set up ([`REQ-0001`][req1]), so a game that finds them empty may stop and ask,
   or misbehave (inference).
@@ -38,10 +39,10 @@ and must take none of them from anything that identifies the player or the devic
 ## Acceptance criteria
 
 - Given each console that kept settings in its own memory,
-  when the published description of what Rustalgia emulates is read,
-  then it lists those settings and the value each has by default.
+  when the published description of what Rustalgia emulates is read, then it lists those settings,
+  and for each the value it has by default or the rule that gives it.
 - Given a test program that reads each such setting, when it runs with settings at their defaults,
-  then it reads the listed values, and none is empty or unset.
+  then it reads the value listed for each, or the value its listed rule gives, and none is empty or unset.
 - Given Rustalgia shown in a language that the console had, and a test program that reports the console's language,
   when it runs, then it reports that language.
 - Given Rustalgia shown in a language that the console did not have, when the same program runs,

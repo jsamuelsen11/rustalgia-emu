@@ -24,12 +24,12 @@ An earlier release is any release published to players; a build made before the 
 - It can be done: another emulator's "settings file, by contrast,
   records its version and runs migration steps in order",
   while its states break on many releases ([`R1-62`][r162-state]).
-- The research has the application's version promise nothing to players "until a written promise on states
-  and settings exists" ([`R4-12`][r412-rec]).
+- The research keeps one form of version for the application "until a written promise on states
+  and settings exists" ([`R4-12`][r412-rec]); that form is read here as one that promises nothing (inference).
   This file is that promise for settings.
 - An update may change a default.
-  In one frontend "Defaults are compiled in and the configuration file holds deviations" ([`R1-63`][r163-loop]),
-  so a new default reaches only a player who never chose (inference).
+  In one frontend "Defaults are compiled in and the configuration file holds deviations" ([`R1-63`][r163-loop]).
+  A value the player chose is theirs even where it was the default at the time (inference).
 - Source: [`R1-62`][r162-state]; [`R2-13`][r213-map]; [`R4-12`][r412-rec]; [`R1-63`][r163-loop].
   The notes show the practice; no research note states the promise,
   which is the project's judgement and the owner's decision of 2026-12-28.
@@ -38,10 +38,8 @@ An earlier release is any release published to players; a build made before the 
 
 - Given a settings file written by each earlier release, kept with the effect each of its values had,
   when the build under test loads it, then every setting has that effect.
-- Given such a file in which a setting was left at its default, and a release that changed that default,
-  when the build loads it, then the setting has the new default.
-- Given such a file in which the player chose the value that was then the default, when the build loads it,
-  then the setting keeps the chosen value.
+- Given such a file in which the player chose the value that was then the default, and a release that changed it,
+  when the build loads it, then the setting keeps the chosen value.
 - Given a setting, or a choice, that the build no longer has, and a kept file that holds it, when the build loads it,
   then Rustalgia names the setting, says what is in force in its place, and changes no other setting.
 - Given a backup made by an earlier release, when it is brought back, then its settings pass the same checks.
@@ -59,9 +57,11 @@ An earlier release is any release published to players; a build made before the 
 
 - Proposed as `provisional`: the first release that loads a settings file kept from the release before it confirms it.
   The checks need only a computer.
-- The owner agreed to this file by name on 2026-12-28, as a `must`, and decided what an earlier release is:
-  every release published to players, and no build made before the first.
-- This settles a case that the [requirements roadmap][roadmap] lists for RQ2-11.
+- The owner agreed to this file by name on 2026-12-28, and to the list of files, with this priority, on the same day.
+  The owner also decided what an earlier release is: every release published to players,
+  and no build made before the first.
+- The [requirements roadmap][roadmap] names this promise among the rules that the ADRs fix and no seed states;
+  RQ2-11 took it up.
   ADR 0012 holds the promise, "a value saved by any earlier release keeps its meaning when loaded",
   and no seed states it.
   The ADR's stable keys, its version of the settings, and its conversion steps are design and stay there.

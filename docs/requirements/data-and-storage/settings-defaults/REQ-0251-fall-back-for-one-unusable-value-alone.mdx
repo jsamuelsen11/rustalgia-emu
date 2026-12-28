@@ -13,29 +13,36 @@ date: 2026-12-28
 
 ## Statement
 
-Where one stored value is not a choice its setting allows, Rustalgia must use that setting's default,
-tell the player which setting it was, and keep every other stored setting.
+Where one stored value is not a choice its setting allows, Rustalgia must use the next wider choice that is allowed,
+or the default where there is none, tell the player which setting it was, keep every other stored setting,
+and leave the stored value as it was until the player chooses again.
 
 ## Rationale
 
-- A settings file can be whole and still hold one value that is out of range: the player edited it by hand,
-  or a release took a choice away (inference).
+- A settings file can be whole and still hold one value that cannot be used: the player edited it by hand,
+  or a later release wrote a choice that this one does not have (inference).
 - Treating the whole file as damaged would cost the player every other setting for one bad value (inference).
 - One studied emulator does it this way: "a macro makes one bad field fall back to its default alone"
   ([`R1-62`][r162-state]).
 - A value replaced in silence leaves the player with a setting that is not what they chose.
-- Source: [`R1-62`][r162-state]; [`REQ-0110`][req110].
+- A value overwritten because this build could not use it is lost to the build that could,
+  and sync would carry the loss to the player's other devices,
+  as [`REQ-0250`][req250] says of a setting a build does not know (inference).
+- Source: [`R1-62`][r162-state]; [`REQ-0110`][req110]; [`REQ-0250`][req250].
+  That the stored value is left as it was is the project's judgement; no research note states it.
 
 ## Acceptance criteria
 
 - Given stored settings with one number outside the range its setting allows, when Rustalgia is started,
   then that setting reports its default, and every other setting reports its stored value.
-- Given the same, when Rustalgia has started, then a message names the setting and says the default is in force.
+- Given the same, when Rustalgia has started, then a message names the setting and says what is in force.
 - Given stored settings with a value of the wrong kind, such as a word where a number belongs,
   when Rustalgia is started, then the same two results hold.
 - Given a choice made for one game that is not allowed, and a general choice of the same setting that is,
   when that game is started, then the general choice is in force, and the message names the game.
-- Given the first case, when the message has been shown, then the settings file is not set aside as damaged.
+- Given the first case, when the player changes another setting and Rustalgia is closed,
+  then the value that could not be used is still stored, unchanged, and the settings file was not set aside as damaged.
+- Given the first case, when the player chooses a value for that setting, then the new value is stored in its place.
 - Given a build that starts with every setting at its default because one value is not allowed,
   when the first check runs, then the check fails.
 
@@ -50,9 +57,9 @@ tell the player which setting it was, and keep every other stored setting.
 - Not proposed as `provisional`: the checks need only a computer.
 - [`REQ-0110`][req110] notes that such a file "is not damaged", and names ADR 0012 for what happens;
   this file now holds the need.
-  ADR 0012 also holds it: a value that fails its check "falls back to the default and is reported".
-  No seed states it.
-- "Its default" is the next wider choice that is allowed, and the default where there is none.
+- This is wider than ADR 0012's words, "a value that fails falls back to the default and is reported":
+  here a wider choice comes before the default, and the stored value is left in place.
+  No seed states either rule.
 - A setting or a choice that a release dropped on purpose is [`REQ-0249`][req249]'s,
   and a setting the build does not know is [`REQ-0250`][req250]'s.
 - That Rustalgia keeps running whatever a file holds is [`REQ-0089`][req89]'s.
