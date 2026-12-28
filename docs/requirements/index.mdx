@@ -25,7 +25,7 @@ which the file also carries in its frontmatter (the owner's decisions of 2026-12
 | [`platforms`](platforms/index.mdx) | Where Rustalgia runs, the floors it keeps, and how it behaves on each host |
 | [`release-and-distribution`](release-and-distribution/index.mdx) | How a release is verified, made, and brought to a user |
 | [`testing`](testing/index.mdx) | What the tests and measurements themselves must do |
-| [`project-and-engineering`](project-and-engineering/index.mdx) | How the code is written, where it comes from, and how the project is run |
+| [`project-and-engineering`](project-and-engineering/index.mdx) | How the code is written, where it comes from, and what the app costs and depends on |
 | [`legal-privacy-and-security`](legal-privacy-and-security/index.mdx) | Limits on the whole product |
 
 ### Guides
@@ -96,7 +96,9 @@ A requirement says what the system must do, or a limit that the system or the pr
 
 **The test:** if two different designs could both satisfy the statement, it is a requirement.
 If the statement picks the design, it is not; it is design, and belongs to stage 2.
-A rule that an ADR or a check already holds is still written here, if it passes the test.
+A rule that an ADR or a check already holds is still written here,
+if it passes the test and is not a development decision,
+as [Where a requirement belongs](#where-a-requirement-belongs) rules.
 
 Three seeds, as worked examples.
 They show the test; the item that owns each seed decides its file.
@@ -142,6 +144,13 @@ These rulings hold until a later one replaces them; the pull request that makes 
   [P1-03][project] decides it from these files.
 - **No requirement names a wave.**
   When a thing is built is a plan, and the development roadmap holds it.
+- **How the project performs its work is a development decision, and gets no requirement**
+  (the owner's decision of 2026-12-27).
+  That covers contribution terms, donations outside the app, hosting, takedown requests, how documents cite,
+  and sending work to other projects; an ADR, a guide,
+  or the project's instructions holds such a rule where one is written.
+  A quality of the app, of its code, or of its builds that can be checked against them is a requirement.
+  The requirements on sources and provenance, from RQ2-18, stay, by the owner's decision of the same day.
 
 The roadmap's [list of shared subjects][roadmap-shared] says which item holds what where two touch.
 

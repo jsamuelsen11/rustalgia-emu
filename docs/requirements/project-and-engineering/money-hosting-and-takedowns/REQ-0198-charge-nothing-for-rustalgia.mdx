@@ -1,0 +1,108 @@
+---
+id: REQ-0198
+title: Charge nothing for Rustalgia
+category: project-and-engineering
+subcategory: money-hosting-and-takedowns
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Charge nothing for Rustalgia
+
+## Statement
+
+Rustalgia must cost a player nothing in every store and channel the project offers it through: it sells no build,
+no feature, and no early access, asks for no payment or donation, and shows no advertising.
+Advertising is a message shown in return for payment or another benefit to the project,
+or one supplied by an advertising service.
+
+## Rationale
+
+- Money counts against an emulator in the record the research read.
+  Paid builds are pleaded against one emulator's company, as profit from circumvention,
+  and the criminal provisions read mostly require a commercial purpose or gain
+  ([`R0-02`][r002-o8]; [`R0-02`][r002-rec]).
+  Across the surveys, enforcement lands on encrypted families, and on money and hosting,
+  and not on the code of emulators of unencrypted systems (inference, in [`R1-91`][r191-money]).
+- A sale brings duties that a free app does not have.
+  Apple requires its own purchase system for anything that unlocks a feature ([`R3-03`][r303-pay]),
+  and Google requires its billing for paid downloads and unlocked features ([`R3-06`][r306-rules]).
+  A free app with no purchases is the case Apple describes as likely not a trader, and a trader's address, phone number,
+  and email are published (inference, in [`R3-03`][r303-trader]).
+- A request for a donation brings store duties too.
+  Apple allows tips through its own purchase system ([`R3-03`][r303-pay]),
+  and Google lets a tip skip its billing only where the whole sum reaches the creator and nothing is given
+  for it ([`R3-06`][r306-rules]).
+- The research recommends an app that is free, with no purchases or in-app payment
+  ([`R3-03`][r303-sum]; [`R3-06`][r306-rec]); R3-03 says "at first", which the Notes take up.
+  Under Google's agreement a product first offered free stays free of charge ([`R3-06`][r306-rules]).
+- An advertising component is others' code,
+  and Apple's privacy label covers what "third-party partners whose code you integrate" send;
+  one emulator's label shows third-party advertising ([`R3-03`][r303-priv]; [`R3-03`][r303-pay]).
+  So such a component would make the label that [`REQ-0081`][req81] asks for untrue (inference).
+  Of five emulators' pages in Google's store, none carries the label for advertising; four were verified,
+  and the fifth rests on one gatherer's read ([`R3-06`][r306-list]).
+- Source: [`R0-02`][r002-o8]; [`R0-02`][r002-rec]; [`R1-91`][r191-money]; [`R3-03`][r303-sum]; [`R3-03`][r303-pay];
+  [`R3-03`][r303-trader]; [`R3-03`][r303-priv]; [`R3-06`][r306-rules]; [`R3-06`][r306-list]; [`R3-06`][r306-rec];
+  [`REQ-0081`][req81]; no research note asks for no advertising, or for no request for a donation, in these words;
+  the owner's decisions of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each store page of Rustalgia, when it is read, then the price is nothing,
+  and the page carries no label for purchases or for advertising.
+- Given a new copy from each channel, with no account and no purchase, when every feature of that build is opened,
+  then none is locked, and no screen offers a purchase or asks for a payment or a donation.
+- Given each build that the project offers, one for a channel with no store included, when its contents are listed,
+  then it holds no component that takes payments and none that shows advertising.
+- Given every build that the project offers to the public, a test build included, when the place that offers it is read,
+  then anyone may get it at no charge, and none is offered only to people who paid.
+- Given a release build, when every screen is opened, then none shows advertising.
+- Given a build that holds a component for payments or for advertising, when the build is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the store pages come with the first phone build, and the first of them confirms it.
+  That needs only the store accounts the research already plans ([`R3-03`][r303-imp]), and no other purchase.
+- The owner decided on 2026-12-27 that this holds for every release.
+  It departs from the wording of R0-02 and R3-03, which recommend taking no money and making no sales "at first"
+  ([`R0-02`][r002-rec]; [`R3-03`][r303-sum]): a requirement describes the finished app, so it has no "at first".
+- The owner also decided on 2026-12-27 that nothing in the app asks for money: no purchase, no payment,
+  and no request for a donation.
+  It was a real choice, since both stores allow a tip under rules of their own
+  ([`R3-03`][r303-pay]; [`R3-06`][r306-rules]),
+  and the research would keep a donation link out of the Play build unless it meets that rule ([`R3-06`][r306-rec]).
+- A donation taken outside the app is not the app's behaviour, and no requirement holds it.
+- The licence lets anyone else sell a copy that comes with its source ([`R3-06`][r306-paid]; [`REQ-0077`][req77]).
+- A store's own charge to the project, such as a yearly membership, is not a cost to a player.
+- **Legal risk:** taking no money does not remove civil exposure.
+  A free server was held to be a trafficked tool in one case,
+  and a recommendation on an undefended default counted open-source status against emulators
+  ([`R0-02`][r002-o8]; [`R0-02`][r002-keighin]).
+- **Legal risk:** a paid build or a shop front would make the e-commerce limb of the European Accessibility Act
+  (Directive (EU) 2019/882)
+  arguable; that a free app is outside the Act is also inference, with no guidance
+  or national law read ([`R3-11`][r311-law]).
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r002-keighin]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#keighin-and-later-default-judgments
+[r002-o8]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#8-take-money-or-not
+[r002-rec]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#recommendation
+[r191-money]: ../../../research/topics/synthesis/R1-91-development-patterns.mdx#licences-harden-bundled-material-is-common-and-enforcement-follows-money-and-encryption
+[r303-imp]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#implications-for-rustalgia
+[r303-pay]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#payment-and-the-agreements-code-rules
+[r303-priv]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#privacy-export-and-age-ratings
+[r303-sum]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#summary
+[r303-trader]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-account-and-eu-trader-status
+[r306-list]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-listings-and-removals
+[r306-paid]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#paid-builds-and-copies
+[r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
+[r306-rules]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-platform-data-payment-and-account-rules
+[r311-law]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[req77]: ../../legal-privacy-and-security/legal-limits/REQ-0077-leave-everyone-free-to-change-and-share.mdx
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
