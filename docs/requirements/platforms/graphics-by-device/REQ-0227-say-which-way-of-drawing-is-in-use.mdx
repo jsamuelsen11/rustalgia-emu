@@ -1,0 +1,67 @@
+---
+id: REQ-0227
+title: Say which way of drawing is in use, and let the player choose another
+category: platforms
+subcategory: graphics-by-device
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Say which way of drawing is in use, and let the player choose another
+
+## Statement
+
+Rustalgia should say which way of drawing a game's picture is in use,
+and let the player choose another way the device supports.
+
+## Rationale
+
+- Rustalgia draws another way where a device's graphics chip falls short ([`REQ-0220`][req220]).
+  The research has the program record which interface and driver served each session,
+  "since silent fallback is common" ([`R3-05`][r305-rec]).
+  A player who is not told cannot tell a slow device from a fault (inference).
+- The choice Rustalgia makes for a driver can be wrong for one device:
+  every emulator the research read keeps its own list of driver faults, and the lists disagree ([`R3-05`][r305-bugs]).
+  So the research gives the player an override, one "that is reported" ([`R3-05`][r305-rec]).
+- A way of drawing changes no result ([`REQ-0167`][req167]), so the choice is safe to make during a game (inference).
+- Source: [`R3-05`][r305-rec]; [`R3-05`][r305-bugs]; [`REQ-0167`][req167]; [`REQ-0220`][req220].
+
+## Acceptance criteria
+
+- Given any device, when the player opens the settings for the picture during play,
+  then they name the way of drawing in use, and say whether the player or Rustalgia chose it.
+- Given a device that supports more than one way of drawing, when the player chooses another during a replay,
+  then the picture is drawn that way, and the result is the same at every frame as when made.
+- Given a device that supports one way of drawing only, when the same settings are read,
+  then they name that way and offer no choice.
+- Given a way the player chose that the device then refuses, when a game is opened, then the game plays,
+  drawn another way, and Rustalgia says which.
+- Given a build that falls back to another way of drawing and still names the first, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0220`][req220]: the player learns which way of drawing serves their device, and can change it.
+- Needs [`REQ-0167`][req167]: a way of drawing changes no result.
+- Needs [`REQ-0124`][req124]: the result that the second check compares.
+
+## Notes
+
+- Not proposed as `provisional`: the checks run on a computer that has a graphics chip and a graphics driver
+  that uses none.
+- This file was split from [`REQ-0220`][req220] in review, on 2026-12-28, as a `should`;
+  it is listed for the owner in the pull request.
+- Whether a way of drawing that does not reach full speed on the device is among those offered is design.
+- The record of which way of drawing served a session is for RQ2-07.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r305-bugs]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-bugs-emulators-work-around
+[r305-rec]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#recommendation
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req220]: REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx

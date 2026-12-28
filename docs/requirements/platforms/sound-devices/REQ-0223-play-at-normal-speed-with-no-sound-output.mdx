@@ -1,0 +1,77 @@
+---
+id: REQ-0223
+title: Play at normal speed with no sound output
+category: platforms
+subcategory: sound-devices
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Play at normal speed with no sound output
+
+## Statement
+
+Rustalgia must play a game at normal speed on a device that has no sound output,
+and must start the game's sound when an output appears, or in a web build at the player's first action on the page.
+
+## Rationale
+
+- A computer may have no sound output at all, and the only one may be unplugged during play (the project's judgement).
+- A game whose pace is held by the sound output has nothing to hold it then (inference).
+  The research records, of taking the sound as the clock,
+  that hosts "without a reliable audio clock" hold the loop badly (inference, in [`R2-07`][r207-audio]).
+- One sound library replaces a lost output with "a stand-in that keeps consuming data" ([`R4-06`][r406-sdl]);
+  one studied emulator on another library does not open an output again once it is lost ([`R4-06`][r406-cpal]).
+- A browser plays no sound until the player has acted on the page ([`R3-12`][r312-gfx]),
+  so a web build starts every game in this state.
+- Source: [`R2-07`][r207-audio]; [`R4-06`][r406-sdl]; [`R4-06`][r406-cpal]; [`R3-12`][r312-gfx].
+  No research note asks that a game plays with no output: as a `must`, this file rests on the project's judgement.
+
+## Acceptance criteria
+
+- Given a computer with no sound output and a replay, when it plays for 1 minute,
+  then the number of frames emulated is within 0.5 percent of the console's rate times the time played,
+  and the result is the same at every frame as when made.
+- Given that game playing a steady tone, when a sound output is connected,
+  then the tone is recorded from it within 1 second, and the game is not restarted.
+- Given a game playing with sound, when the only output is taken away, then the first check still passes.
+- Given a web build and a game that has started before the player has acted on the page, when it plays,
+  then the first check passes and no error is shown, and at the player's first action the tone is recorded.
+- Given an output that refuses to open, when a game is played, then the first check passes,
+  and Rustalgia says that no sound is playing.
+- Given a build that waits for the sound output before it emulates each frame, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0222`][req222]: the 1 second in which sound reaches a new output.
+- Needs [`REQ-0124`][req124]: the result that the first check compares.
+- Needs [`REQ-0171`][req171]: its third check already assumes "a host with no sound device",
+  on which the emulated sound is the same.
+
+## Notes
+
+- Proposed as `provisional` for the fourth check only: the first web build confirms it, as it does [`REQ-0054`][req54].
+  Whether a web build is made follows [`REQ-0032`][req32]; if none is made, the fourth check binds nothing.
+  The other checks run on a computer now.
+- [`REQ-0054`][req54] left to this file how sound starts in a web build.
+- The 1 minute and the 0.5 percent of the first check are the project's own figures.
+- "Normal speed" leaves out fast-forward and slow play, as in [`REQ-0174`][req174].
+- A player who turns the sound off is for RQ2-04.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r207-audio]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#audio-as-the-clock-frames-repeated-or-dropped
+[r312-gfx]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#the-web-graphics-audio-files-and-generated-code
+[r406-cpal]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-cpal-018
+[r406-sdl]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-sdl-3-and-the-native-paths
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req222]: REQ-0222-carry-on-through-a-change-of-sound-output.mdx
+[req32]: ../supported-devices/REQ-0032-run-in-a-web-browser.mdx
+[req54]: ../optional-hosts/REQ-0054-let-a-player-copy-saves-out-of-a-web-build.mdx
+[req171]: ../../emulation/sound/REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx

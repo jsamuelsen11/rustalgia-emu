@@ -1,0 +1,29 @@
+# Sound devices requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: sound-devices`: which sound output a game plays through,
+what happens when it changes or is missing, and how Rustalgia shares sound with other programs.
+Volume and turning the sound off are for RQ2-04, and playing both channels as one for RQ2-06;
+a call or another interruption is for RQ2-13, and how late the sound is for RQ2-07.
+Which sound library is used is design; no ADR decides it yet.
+Which devices the checks cover is for RQ2-15.
+These requirements bind Rustalgia's own program, not a libretro frontend that loads it as a core:
+what such a frontend shows and plays is that frontend's business,
+as [REQ-0033](../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx) says.
+[RQ2-17](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0222](REQ-0222-carry-on-through-a-change-of-sound-output.mdx) | Carry on through a change of sound output |
+| [REQ-0223](REQ-0223-play-at-normal-speed-with-no-sound-output.mdx) | Play at normal speed with no sound output |
+| [REQ-0224](REQ-0224-let-the-player-choose-the-sound-output.mdx) | Let the player choose the sound output on a computer |
+| [REQ-0225](REQ-0225-leave-other-programs-sound-alone.mdx) | Leave other programs' sound alone outside a game |
+| [REQ-0226](REQ-0226-let-the-player-choose-how-game-sound-shares-a-phone.mdx) | Let the player choose how game sound shares a phone |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

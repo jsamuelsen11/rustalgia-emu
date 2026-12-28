@@ -1,0 +1,25 @@
+# Graphics that differ by device requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: graphics-by-device`:
+what Rustalgia does on a device whose graphics chip or driver falls short or fails.
+Which chips are tested is for RQ2-15, and the record of which way of drawing was fallen back to for RQ2-07.
+Which graphics library is used is design; no ADR decides it yet.
+These requirements bind Rustalgia's own program, not a libretro frontend that loads it as a core:
+what such a frontend shows and plays is that frontend's business,
+as [REQ-0033](../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx) says.
+[RQ2-17](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0220](REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx) | Leave no device out for its graphics chip |
+| [REQ-0221](REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx) | Go on playing when the graphics chip or its driver fails |
+| [REQ-0227](REQ-0227-say-which-way-of-drawing-is-in-use.mdx) | Say which way of drawing is in use, and let the player choose another |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

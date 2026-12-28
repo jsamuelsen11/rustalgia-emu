@@ -1,0 +1,138 @@
+---
+id: REQ-0220
+title: Leave no device out for its graphics chip
+category: platforms
+subcategory: graphics-by-device
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Leave no device out for its graphics chip
+
+## Statement
+
+Rustalgia must leave no supported device out for its graphics chip or driver:
+on every such device it must show the picture of every console it offers there,
+and must show a console that no way of drawing brings to [full speed][g-full] there as not offered, with the reason.
+
+## Rationale
+
+- Devices differ in their graphics chips.
+  About 80 percent of active Android phones and tablets, the class the note calls handhelds,
+  meet the graphics level the research recommends as a floor,
+  and about 7 percent lack that graphics interface altogether
+  (estimated from Google's figures, in [`R3-05`][r305-sum]);
+  98.6 percent have the older interface at the level the fallback needs (calculated, in [`R3-05`][r305-rec]).
+  So "a fallback is needed and reaches nearly every device" ([`R3-05`][r305-sum]).
+- The research recommends an order to fall back in: the older interface where the floor is not met,
+  then a picture drawn with no graphics chip as "last resort", on every host ([`R3-05`][r305-rec]; [`R4-05`][r405-rec]).
+  Every console already has such a way of drawing, as the reference ([`REQ-0168`][req168]),
+  and one studied emulator falls back to it when a way that uses the chip fails ([`R1-40`][r140-video]).
+- No speed is promised for the way that uses no chip ([`REQ-0168`][req168]),
+  and how fast it draws the 3D consoles on a phone "is unmeasured" ([`R4-05`][r405-opt4]).
+  A console offered at less than full speed is offered broken,
+  so the owner decided on 2026-12-28 that it is not offered on that device, and that the device is still supported.
+- Source: [`R3-05`][r305-sum]; [`R3-05`][r305-rec]; [`R4-05`][r405-rec]; [`R4-05`][r405-opt4]; [`R1-40`][r140-video];
+  [`REQ-0168`][req168]; the owner's decision of 2026-12-28.
+  No research note says what to do with a console that a device cannot draw fast enough; that is the owner's decision.
+
+## Acceptance criteria
+
+- Given a computer whose only graphics driver is one that uses no graphics chip,
+  and a phone whose chip is below the level Rustalgia's default way of drawing needs,
+  when a test program of each console offered there runs, then its picture is shown.
+- Given any device, when Rustalgia's verdict for each console on that device is read,
+  then it says whether the console reaches full speed there, and names the measurement it rests on: the program played,
+  for how long, and each way of drawing tried.
+- Given a device and a console whose verdict says that no way of drawing reaches full speed,
+  when the list of consoles is shown and a game of that console is opened,
+  then Rustalgia says that this device does not offer the console, and why, and does not start the game;
+  a build that offers the console there fails this check.
+- Given a device and a console whose verdict says that at least one way of drawing reaches full speed,
+  when a game of that console is opened, then the game plays, drawn by default in a way the verdict names.
+- Given the reference board, the reference computer, and a flagship phone, when their verdicts are read,
+  then none leaves out a console that has a floor on that machine under [`REQ-0042`][req42] to [`REQ-0046`][req46];
+  a console that misses its floor there fails the release.
+- Given a release, when the list that [`REQ-0041`][req41] publishes is read,
+  then it says for each host which consoles a device's graphics chip can keep it from offering,
+  and how a player can tell.
+- Given a test device on which the 15-minute record of every way of drawing,
+  playing the slowest program of the console's benchmark set, shows more than 10 percent of a console's frames late,
+  when the verdict is read, then it says the console does not reach full speed;
+  given one on which the record of some way of drawing shows no frame late, then it says the console does.
+
+## Dependencies
+
+- Needs [`REQ-0168`][req168]: the way of drawing that every console has and that uses no graphics chip.
+- Needs [`REQ-0039`][req39]: where a console may be left out, and what the player is told when one is.
+- Needs [`REQ-0041`][req41]: the published list of what each host lacks.
+- Needs [`REQ-0044`][req44]: how full speed is measured, over 15 minutes, in a check.
+
+## Notes
+
+- Proposed as `provisional`: the first check runs now on a computer with a graphics driver that uses no chip.
+  Its other half implies a phone below the recommended graphics level;
+  whether Android's emulator can stand in for one was not established.
+  The test phones of the first phone build, one at the level and one below it, confirm this file;
+  no other purchase is planned.
+  Which chips the checks cover is for RQ2-15.
+- The owner decided on 2026-12-28 that no supported device is left out because of its graphics chip,
+  and that a console too slow on a device is not offered there, rather than offered slowly.
+  So this item sets no graphics floor, and the statements of the files on supported devices,
+  which left the floor to this item, stand as they are.
+  Their checks, in which the player "opens a game" and "the game plays", still bind:
+  at least one console is offered on every supported device.
+- The verdict is a measurement that Rustalgia makes of a console on the device, and states.
+  In a check, the measurement is the slowest program of the console's [benchmark set][g-bench],
+  at full speed for 15 minutes, as [`REQ-0044`][req44] measures it;
+  the checks compare what Rustalgia does with the verdict it states,
+  so that one late frame in a later run does not turn a pass into a fail.
+  The last check holds the verdict to the truth, with a margin:
+  the 10 percent of frames late is the project's first figure,
+  and a device between the two cases may get either verdict.
+  How and when Rustalgia measures on a player's device, and for how long, is design.
+- "Not offered" is never a way to meet a speed floor.
+  On the reference board, the reference computer, and a flagship phone,
+  a console that has a floor on that machine under [`REQ-0042`][req42] to [`REQ-0046`][req46]
+  and misses it fails the release; this file never leaves such a console out there.
+- The owner decided on 2026-12-28 to amend [`REQ-0039`][req39], which allowed exceptions by [host][g-host] only,
+  so that a console may be absent on one device whose graphics chip cannot run it at speed.
+  The same change amends it.
+  Four other approved files speak of a host: the files on loading a state on "every other host that offers its console",
+  on an emulation setting's meaning, and on saying why a state cannot be opened,
+  and [`REQ-0041`][req41]'s "each console and feature that host lacks".
+  They are read as a host or a device, and are not changed.
+- Saying which way of drawing is in use, and letting the player choose another, is [`REQ-0227`][req227]'s.
+- That the note's handhelds are Android's phones and tablets is from memory.
+- The record of which way of drawing was fallen back to is for RQ2-07.
+- **Legal risk:** several emulators load a graphics driver that the player supplies.
+  A widely used collection of such drivers gives out a chip maker's programs, taken from devices, with no licence file,
+  which carries "the risk of distribution without a licence" (inference, in [`R3-05`][r305-legal]).
+  Rustalgia bundles and downloads no driver, which [`REQ-0057`][req57] binds; this file does not ask it to load one.
+  No requirement asks for the loading of a driver the player supplies;
+  whether Rustalgia ever loads one is the owner's to decide, and would need a requirement of its own.
+- Which graphics library draws the picture is design; no ADR decides it yet.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[g-full]: ../../../glossary/terms.mdx#full-speed
+[g-host]: ../../../glossary/terms.mdx#host
+[r140-video]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-video-is-produced
+[r305-legal]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#legal-risks
+[r305-rec]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#recommendation
+[r305-sum]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#summary
+[r405-opt4]: ../../../research/topics/rust-stack/R4-05-graphics-libraries.mdx#4-wgpu-plus-a-software-renderer
+[r405-rec]: ../../../research/topics/rust-stack/R4-05-graphics-libraries.mdx#recommendation
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req227]: REQ-0227-say-which-way-of-drawing-is-in-use.mdx
+[req39]: ../same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req41]: ../supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req42]: ../speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req44]: ../speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req46]: ../speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx

@@ -1,0 +1,86 @@
+---
+id: REQ-0218
+title: Show the stated colours on a wide-colour or HDR display
+category: platforms
+subcategory: showing-the-picture
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show the stated colours on a wide-colour or HDR display
+
+## Statement
+
+Rustalgia should show a game in the colours of its console's stated rule on a wide-colour or HDR display,
+the same colours as on an ordinary display.
+
+## Rationale
+
+- Each console's picture is turned into colours by one stated rule ([`REQ-0170`][req170]).
+  A display that can show more colours, or more light,
+  shows those colours wrongly unless the program says what its values mean (inference).
+- The work falls to the program.
+  On Windows a program that draws ordinary content into an HDR surface of its own has to apply the player's white level
+  itself, and gets no event when the display changes ([`R3-08`][r308-hdr]); the research lists reading the display's
+  state, and applying that level to menus drawn into an HDR surface, as work left to Rustalgia ([`R3-08`][r308-imp]).
+  That the same holds for a game's picture drawn into that surface is an inference.
+- What a device offers differs.
+  Through the graphics library the research favours,
+  one of Android's two graphics interfaces offers the ordinary colour space only,
+  and the other offers wider ones "as the driver allows" ([`R3-05`][r305-surface]).
+  On Linux three of nine listed window systems carry the protocol for colour management ([`R3-07`][r307-proto]),
+  and one handheld's own screen is an HDR one ([`R3-07`][r307-deck]).
+- Source: [`REQ-0170`][req170]; [`R3-08`][r308-hdr]; [`R3-08`][r308-imp]; [`R3-05`][r305-surface];
+  [`R3-07`][r307-proto]; [`R3-07`][r307-deck].
+  No research note says how close the colours must be; one step in 255 is the project's first figure.
+
+## Acceptance criteria
+
+- Given a test program that shows every colour its console can make,
+  a stated rule that gives its colours in the ordinary colour space, and a surface that declares that space,
+  when the values written to the surface are read, then each is the colour the stated rule gives.
+- Given the same program and a surface that declares a wider colour space,
+  when the values written are converted from the declared space to the ordinary one,
+  then each is within one step in 255, in each of red, green, and blue, of the colour the stated rule gives.
+- Given the same program and a surface that declares an HDR colour space, when the values written are read,
+  then the console's white is written at the level the system gives for ordinary white, and not above it.
+- Given a game playing, when the display is switched between ordinary and HDR,
+  then the checks above pass after the switch, and the game goes on.
+- Given a build that writes the ordinary values unchanged into a surface that declares a wider colour space,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "show its picture" there means in the stated colours, whatever the display.
+- Needs [`REQ-0170`][req170]: the stated rule whose colours are shown.
+
+## Notes
+
+- Proposed as `provisional`: the checks run on a device whose system offers a wide-colour or an HDR surface.
+  Passing on a computer with such a display, and on a test phone of the first phone build, confirms this file.
+  Whether the project has such a display is not recorded, and this file asks for no purchase.
+- The owner agreed on 2026-12-28 to the list of files for this item,
+  which named this one as showing a console's colours correctly on a wide-colour or HDR display.
+- [`REQ-0170`][req170], itself a `low` file, has checks that read the values of the colours.
+  This file adds the colour space the surface declares, without which a value names no colour on a wide display.
+  The first check assumes the stated rule gives its colours in the ordinary colour space, sRGB;
+  the rule that [`REQ-0170`][req170] has stated for each console confirms that or changes the check.
+- The checks read the colour space the surface declares and the values written to it.
+  They do not measure the light a display gives; that would need an instrument, and none is asked for.
+- A picture made brighter or wider than the console's own on an HDR display is an enhancement, for RQ2-05.
+- What colour a console's value is belongs to [`REQ-0170`][req170];
+  this file holds only that a display does not change it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r305-surface]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-surface-rotation-colour-and-caches
+[r307-deck]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#steam-deck-steamos-and-gamescope
+[r307-proto]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#wayland-protocols-and-which-compositors-carry-them
+[r308-hdr]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#hdr
+[r308-imp]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#implications-for-rustalgia
+[req170]: ../../emulation/picture/REQ-0170-turn-a-picture-into-colour-by-one-stated-rule.mdx
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx

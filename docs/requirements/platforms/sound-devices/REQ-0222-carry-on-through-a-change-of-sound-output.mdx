@@ -1,0 +1,91 @@
+---
+id: REQ-0222
+title: Carry on through a change of sound output
+category: platforms
+subcategory: sound-devices
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Carry on through a change of sound output
+
+## Statement
+
+When the sound output a game is playing through changes during play,
+Rustalgia must play the game's sound through the new output within 1 second,
+with no restart and no change in the game's speed.
+A change is another output, such as headphones plugged in or a wireless speaker connected, a new choice by the system,
+or another sample rate or number of channels on the same output.
+
+## Rationale
+
+- Outputs change under a running game, and the systems do not carry a program across.
+  Before Android's API 37 any change of the output a stream is routed to disconnects the stream,
+  and the only action then is to close it and open another ([`R3-04`][r304-audio]).
+  On Windows a program recovers from an output that has gone by releasing what it held
+  and making it again ([`R4-06`][r406-sdl]).
+  On an iPhone a change of route can change the sample rate in the middle of a game
+  (inference, in [`R3-02`][r302-audio]).
+- The libraries and the emulators differ in what they do about it.
+  One sound library follows a lost default output on Windows, follows it or reports it gone on macOS,
+  reports the change on an iPhone, and has no way to hear of one on Android;
+  the one studied Rust emulator that uses it "only logs a stream error,
+  so a lost device is not reopened" ([`R4-06`][r406-cpal]).
+  Another library moves a default output across by itself ([`R4-06`][r406-sdl]),
+  and one studied phone emulator "reopens the stream on a route change" ([`R2-07`][r207-hosts]).
+- A game that falls silent until it is restarted, or that stalls while the output is replaced,
+  costs the player their place for pulling out a plug (the project's judgement).
+- Source: [`R4-06`][r406-cpal]; [`R4-06`][r406-sdl]; [`R3-04`][r304-audio]; [`R3-02`][r302-audio];
+  [`R2-07`][r207-hosts].
+  No research note gives a time to recover in; 1 second is the project's first figure.
+
+## Acceptance criteria
+
+- Given a computer with two sound outputs and a test program that plays a steady tone,
+  when the system's choice of output is moved to the other, then the tone is recorded from the other within 1 second.
+- Given an output at 48,000 Hz replaced by one at 44,100 Hz, and a stereo output replaced by one with one channel,
+  when the tone is recorded after each change, then it is at the pitch [`REQ-0174`][req174] allows.
+- Given a replay playing through each of those changes,
+  when the frames emulated in the 10 seconds around the change are counted,
+  then the count is within 0.5 percent of the console's rate times 10 seconds,
+  and the result is the same at every frame as when made.
+- Given a phone with a game playing, when headphones are plugged in, and when a wireless sound device is connected,
+  then the tone is recorded from the new output within 1 second.
+- Given the system's choice of output moved 10 times within 10 seconds, when the last move is made,
+  then the tone is recorded from the last output within 1 second, and no error is shown.
+- Given a build that stays silent after the system's choice of output moves, until the game is restarted,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0174`][req174]: the pitch of a game on whatever output plays it.
+- Needs [`REQ-0124`][req124]: the result that the third check compares.
+
+## Notes
+
+- Proposed as `provisional`: the 1 second is a first figure.
+  The first three checks and the fifth run on a computer now, with outputs the system simulates.
+  The fourth waits for the test phones of the first phone build, and passing there confirms the file and the figure.
+  It also needs any wireless sound device; this file asks for no purchase.
+- The 48,000 Hz and 44,100 Hz of the second check, the 10 seconds, the 10 moves, and the 0.5 percent,
+  which is [`REQ-0174`][req174]'s limit, are the project's own figures.
+- A call, an alarm, or another interruption of the sound is for RQ2-13,
+  and so is whether a game pauses when headphones are pulled out.
+- How late the sound is on a phone or on a wireless output is for RQ2-07.
+- An output that goes away with none to replace it is [`REQ-0223`][req223]'s.
+- Which sound library is used is design; no ADR decides it yet.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r207-hosts]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#what-the-hosts-offer
+[r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
+[r304-audio]: ../../../research/topics/hosts/R3-04-android-platform.mdx#the-audio-stack-its-paths-and-device-latency
+[r406-cpal]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-cpal-018
+[r406-sdl]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-sdl-3-and-the-native-paths
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req223]: REQ-0223-play-at-normal-speed-with-no-sound-output.mdx

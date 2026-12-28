@@ -1,0 +1,62 @@
+---
+id: REQ-0224
+title: Let the player choose the sound output on a computer
+category: platforms
+subcategory: sound-devices
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player choose the sound output on a computer
+
+## Statement
+
+On a computer Rustalgia should let the player choose which of the system's sound outputs it plays through,
+and should play through the system's own choice whenever the chosen output is absent.
+
+## Rationale
+
+- A computer often has several outputs,
+  and a player may want a game in headphones while the system's choice is the speakers (the project's judgement).
+- A chosen output can be unplugged.
+  A program that then stays silent looks broken, so the choice has to give way to the system's
+  (the project's judgement).
+- Source: no research note; the project's judgement; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a computer with two sound outputs, when the sound settings are opened,
+  then both are listed by the names the system gives them, beside the system's own choice.
+- Given a test program that plays a steady tone, when the player chooses the output that is not the system's choice,
+  then the tone is recorded from the chosen output and not from the other.
+- Given that game playing, when the chosen output is taken away,
+  then the tone is recorded from the system's choice within 1 second, and Rustalgia says which output is in use.
+- Given the chosen output connected again, when a game plays, then the tone is recorded from it again.
+- Given Rustalgia closed and started again, when a game plays, then the tone is recorded from the chosen output.
+- Given no setting changed, when the system's choice of output is moved during play, then the tone follows it,
+  as [`REQ-0222`][req222] asks.
+- Given a build that stays silent when the chosen output is taken away, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0222`][req222]: sound goes on through a change of output, within its 1 second.
+
+## Notes
+
+- Not proposed as `provisional`: the checks run on a computer, with outputs the system simulates.
+- The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that no research note asks for it.
+- A phone, a television, and a web browser choose the output themselves, and Rustalgia offers no choice there.
+  The list that [`REQ-0041`][req41] publishes carries the choice as lacking on those hosts, as [`REQ-0040`][req40] asks.
+- Volume and a way to turn the sound off belong with what the menu in a game offers, for RQ2-04,
+  and playing both channels as one, for a player who hears with one ear, with accessibility, for RQ2-06.
+  No file of this item holds them.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[req222]: REQ-0222-carry-on-through-a-change-of-sound-output.mdx
+[req40]: ../same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../supported-devices/REQ-0041-publish-what-each-host-supports.mdx

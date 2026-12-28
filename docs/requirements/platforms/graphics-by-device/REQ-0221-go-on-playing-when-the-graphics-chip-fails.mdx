@@ -1,0 +1,91 @@
+---
+id: REQ-0221
+title: Go on playing when the graphics chip or its driver fails
+category: platforms
+subcategory: graphics-by-device
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Go on playing when the graphics chip or its driver fails
+
+## Statement
+
+When the graphics chip of a device or its driver fails during play, Rustalgia must go on with the game,
+lose nothing of it, and show its picture again within 5 seconds.
+
+## Rationale
+
+- Graphics drivers fail in use.
+  Every emulator the research read keeps its own list of driver faults, the lists disagree,
+  and one emulator's history shows the workarounds "recur release after release" ([`R3-05`][r305-bugs]).
+  The project's own test met one: a program crashed inside the graphics driver of Android's emulator
+  after its first frame (tested locally, in [`R5-09`][r509-results]).
+- The picture's surface also comes and goes:
+  on Android it is made when the program returns to the screen and dropped when it leaves ([`R3-05`][r305-surface]),
+  and one studied phone emulator had to fix "a white screen after locking the device" ([`R1-65`][r165-video]);
+  that the white screen came from a lost surface is an inference.
+- The studied emulators carry on when a way of drawing fails.
+  One falls back to drawing with no graphics chip when a way that uses the chip fails ([`R1-40`][r140-video]);
+  two fall back to the system's driver, one of them keeping the failed driver's name to tell the player
+  ([`R3-05`][r305-custom]).
+- The game itself does not depend on the chip: nothing about how the picture is drawn changes a result
+  ([`REQ-0167`][req167]), so a fault in drawing need not cost the player their place (inference).
+- Source: [`R3-05`][r305-bugs]; [`R3-05`][r305-surface]; [`R3-05`][r305-custom]; [`R5-09`][r509-results];
+  [`R1-65`][r165-video]; [`R1-40`][r140-video]; [`REQ-0167`][req167].
+  No research note records recovery during play:
+  what [`R1-40`][r140-video] and [`R3-05`][r305-custom] record is told of a way of drawing or a driver that fails,
+  without saying when, and may be of failure at the start.
+  No note gives a time to recover in; 5 seconds is the project's first figure.
+
+## Acceptance criteria
+
+- Given a replay drawn by the graphics chip, when a test makes the graphics device fail,
+  then the picture is shown again within 5 seconds with nothing done by the player,
+  and the result is the same at every frame as in a run with no fault.
+- Given the same fault and a chip that cannot be used again, when the replay goes on,
+  then the picture is drawn another way, and Rustalgia says which.
+- Given the same fault, and a device on which the only way left does not reach full speed for the console,
+  when the replay goes on, then the game in progress is not closed, and Rustalgia says that it is running slowly.
+- Given a test that makes the driver refuse a drawing program when a game starts, when the game is opened,
+  then the game starts and its picture is shown.
+- Given the fault made 10 times within a minute,
+  when the game's save data and the [save states][g-state] made before the faults are read, then they are unchanged,
+  a state made after them loads, and the result is the same at every frame as in a run with no fault.
+- Given a build that ends when the graphics device fails, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0220`][req220]: the other ways of drawing a device has, and when a console is not offered on it.
+- Needs [`REQ-0167`][req167]: a way of drawing changes no result.
+- Needs [`REQ-0124`][req124]: the result that the checks compare.
+
+## Notes
+
+- Proposed as `provisional`: the checks run on a computer now, with a test that makes the fault.
+  Real drivers wait for the test phones of the first phone build, and passing there confirms this file.
+- A fault that ends the whole program from inside the driver cannot be survived by going on.
+  What the player keeps then is for RQ2-07, with seed A-32.
+- The 5 seconds and the 10 faults are the project's own figures.
+- A game in progress goes on even where the only way of drawing left is below full speed.
+  That console is then not offered on the device for the next game,
+  until a way of drawing reaches full speed there again, as [`REQ-0220`][req220] sets out.
+- A table of known driver faults and what to switch off for each is design.
+  Which chips are tested is for RQ2-15, and the record of a fault for RQ2-07.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r140-video]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-video-is-produced
+[r165-video]: ../../../research/emulators/multi-system/R1-65-delta.mdx#video
+[r305-bugs]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-bugs-emulators-work-around
+[r305-custom]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#custom-drivers-turnip-and-libadrenotools
+[r305-surface]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-surface-rotation-colour-and-caches
+[r509-results]: ../../../research/spikes/R5-09-settings-screen-toolkits.mdx#results
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req220]: REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx

@@ -307,6 +307,7 @@ describe('the "Cited by" section', async () => {
 
   it('lists on every page the documents whose sources link to it, and has no section where none do', () => {
     // Each source is parsed once, not once for each document it cites.
+    // Every built page is parsed too, so the time grows with the number of documents: 60 s leaves room for it.
     const links = new Map(all.map((record) => [record.route, linkedRoutes(record.source, record.docPath)]));
     for (const record of all) {
       const $page = page(record.route);
@@ -322,7 +323,7 @@ describe('the "Cited by" section', async () => {
         expect(links.get(citing.route), `${citing.docPath} to ${record.route}`).toContain(record.route);
       }
     }
-  }, 15_000);
+  }, 60_000);
 
   it('keeps the section out of the search index and out of the outline', () => {
     const $page = page(ADR_6);

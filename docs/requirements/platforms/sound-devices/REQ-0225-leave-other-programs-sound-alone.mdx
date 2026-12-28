@@ -1,0 +1,85 @@
+---
+id: REQ-0225
+title: Leave other programs' sound alone outside a game
+category: platforms
+subcategory: sound-devices
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Leave other programs' sound alone outside a game
+
+## Statement
+
+Rustalgia must change nothing about other programs' sound except while a game is open,
+and on a computer must never take a sound output for itself alone unless the player has asked for that.
+
+## Rationale
+
+- A program can silence the others.
+  On Windows a program that takes an output for itself alone silences other sound; the player can turn that ability off,
+  so the program needs a shared way to fall back on; Microsoft advises trying the shared way first
+  ([`R3-08`][r308-audio]).
+  The research recommends it "only as an option with a shared fallback" ([`R3-08`][r308-rec]).
+- A program can also change the others without silencing them.
+  On Windows a program that asks for a smaller sound buffer moves every program on
+  that output to it ([`R3-08`][r308-audio]),
+  and on Linux the smallest request in force sets the period for every program (inference, in [`R3-07`][r307-audio]).
+  So the research has a small one "asked for only while a game runs" ([`R3-07`][r307-rec]).
+- On an iPhone a program's sound session silences other apps' sound unless it is set otherwise,
+  and Apple advises making the session active only when playing starts ([`R3-02`][r302-audio]);
+  the research recommends doing so at the start of a game ([`R3-02`][r302-rec]).
+  A player who opens Rustalgia to look through their games should not lose their music for it (inference).
+- Source: [`R3-08`][r308-audio]; [`R3-08`][r308-rec]; [`R3-07`][r307-audio]; [`R3-07`][r307-rec]; [`R3-02`][r302-audio];
+  [`R3-02`][r302-rec].
+
+## Acceptance criteria
+
+- Given a computer on which another program plays a steady tone, and no setting changed, when a game plays in Rustalgia,
+  then both the game's sound and the other tone are recorded at the output.
+- Given the same computer, when Rustalgia is started and shows its list of games with no game open,
+  then the system's list of programs that hold a sound output does not name Rustalgia,
+  and the size of the output's sound buffer is what it was before.
+- Given a game closed, when 5 seconds have passed, then the second check passes again.
+- Given a phone on which another app plays music, when Rustalgia is opened and shows its list of games,
+  then the music goes on.
+- Given a player who has asked Rustalgia to take the output for itself alone, and an output that refuses,
+  when a game plays, then its sound is played the shared way, and Rustalgia says so.
+- Given a build that takes the output for itself alone with no setting changed, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0222`][req222]: the output a game plays through, and what happens when it changes.
+
+## Notes
+
+- Proposed as `provisional`: the fourth check needs a phone.
+  It passing on the test phones of the first phone build confirms this file; the other checks run on a computer now.
+- "While a game is open" runs from a game's start to its closing, paused or not,
+  so that pausing a game does not start and stop another program's music.
+  The owner has not ruled on this point; it is listed in the pull request.
+  The notes say "while a game runs"; extending it to a paused game is the project's judgement.
+- What holds when Rustalgia leaves the screen with a game paused is for RQ2-13;
+  the fourth check of [`REQ-0050`][req50] binds a phone there.
+- The second half of the statement binds a computer only.
+  On a phone, what a game does to other apps' sound is the player's choice,
+  which the file of this folder on how game sound shares a phone holds.
+- This file does not ask that a player can have the output taken for the game alone; it limits it if one can.
+- The 5 seconds of the third check are the project's own figure.
+- How large the sound buffer is, and the delay it causes, is for RQ2-07 with seed Q-10.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r307-audio]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#audio-pipewire-in-front-of-every-older-interface
+[r307-rec]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#recommendation
+[r308-audio]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#audio
+[r308-rec]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#recommendation
+[req222]: REQ-0222-carry-on-through-a-change-of-sound-output.mdx
+[req50]: ../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx

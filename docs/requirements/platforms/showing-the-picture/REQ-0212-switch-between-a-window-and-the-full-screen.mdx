@@ -1,0 +1,82 @@
+---
+id: REQ-0212
+title: Switch between a window and the full screen during play
+category: platforms
+subcategory: showing-the-picture
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Switch between a window and the full screen during play
+
+## Statement
+
+On a computer Rustalgia must let the player switch between a window and the full screen at any moment of play,
+with the game going on from where it was.
+
+## Rationale
+
+- A game fills the screen on the console it came from,
+  and a player at a computer also needs the window back to reach other programs (the project's judgement).
+  A switch that restarts the game, or that can be made only before it starts, costs the player their place.
+- The maker of Windows asks a game on a handheld computer to run full screen at a resolution the device supports
+  ([`R3-12`][r312-hh]).
+- The switch does not behave the same everywhere.
+  One window layer's request to take the display for itself is ignored on one Linux window system,
+  and with another layer the change "lands later" on some window systems unless the program waits
+  for it ([`R4-06`][r406-scale]).
+  The maker of Windows says a window that covers the screen, presented in the way it calls the flip model,
+  is as efficient as taking the display, once the system hands the display to it ([`R3-08`][r308-pres]).
+- Source: [`R4-06`][r406-scale]; [`R3-08`][r308-pres]; [`R3-12`][r312-hh].
+  No research note says a player must be able to switch during play: as a `must`,
+  this file rests on the project's judgement.
+
+## Acceptance criteria
+
+- Given a replay playing in a window, when the player asks for the full screen,
+  then a capture of the display shows the picture and no part of the desktop or of a window's frame.
+- Given a game on the full screen, when the player asks for a window, then the window is back at the size it had,
+  and at the place it had where the system lets a program place its window.
+- Given a replay, when the player switches 20 times within a minute,
+  then the result is the same at every frame as when made, and no error is shown.
+- Given a computer with two displays and a window on the second, when the player asks for the full screen,
+  then the picture fills the second display.
+- Given a session in which the system does not let a program change how it is shown,
+  when the player asks for the switch, then the game goes on and no error is shown.
+- Given a build that restarts the game when it switches, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0210`][req210]: how the picture is fitted to the window and to the full screen.
+- Needs [`REQ-0124`][req124]: the result that the third check compares.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer.
+- How the full screen is taken is design, and so is whether the display's size or rate is changed for it.
+- The 20 switches of the third check are the project's own figure.
+- That one Linux window system does not let a program place its own window is from memory;
+  the second check is worded to hold either way.
+- The fourth check needs two displays, which can be two ordinary monitors.
+  Whether the project has two is not recorded, and no purchase is planned.
+- This file binds a computer only.
+  The list that [`REQ-0041`][req41] publishes carries the switch as lacking on the other hosts,
+  as [`REQ-0040`][req40] asks.
+- A session of the fifth check's kind is the game mode of a SteamOS-class system, which [`REQ-0030`][req30] holds.
+- A phone and a television always fill the screen; what a phone does when it is turned is for RQ2-13.
+- The shortcut or menu entry that makes the switch is for RQ2-04.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r308-pres]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#presentation-fullscreen-and-timers
+[r312-hh]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#handheld-pcs-and-android-handhelds
+[r406-scale]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#frame-timing-scaling-and-fullscreen
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req210]: REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req30]: ../supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req40]: ../same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../supported-devices/REQ-0041-publish-what-each-host-supports.mdx

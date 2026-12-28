@@ -1,0 +1,95 @@
+---
+id: REQ-0226
+title: Let the player choose how game sound shares a phone
+category: platforms
+subcategory: sound-devices
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player choose how game sound shares a phone
+
+## Statement
+
+On a phone Rustalgia should let the player choose whether other apps' sound goes on while a game is open,
+and whether the phone's silent setting silences games; with nothing chosen,
+a game's sound plays whatever that setting says, and other apps' sound pauses.
+The silent setting is the switch or the mode by which a phone silences its ringing.
+
+## Rationale
+
+- On an iPhone every app starts with a default sound session.
+  Of the three kinds of sound session the research tabulates, the one an app starts with is silenced by the switch,
+  and the one for playing media is not, and does not mix with other apps' sound unless that is asked
+  for ([`R3-02`][r302-audio]).
+- The one studied iPhone emulator gives both choices.
+  Its "Respect Silent Mode" setting dates from version 1.4, and its default was "turned off in two steps",
+  in 2024 and 2025; since version 2.0 the player chooses between "Mix with Other Audio"
+  and "Pause Other Audio" ([`R1-65`][r165-audio]).
+- The research recommends the same: the media kind by default,
+  with that emulator's choices "on the switch and other audio" ([`R3-02`][r302-rec]).
+  That other apps' sound pauses by default is implied by that kind of session, which does not mix unless asked;
+  the recommendation does not state it.
+- Libraries do not agree on a default.
+  One sets no session at all, so a program that does nothing is silenced by the switch
+  (inference, in [`R3-02`][r302-audio]); another sets the media kind with mixing ([`R4-06`][r406-sdl]).
+  So the default has to be Rustalgia's own choice (inference).
+- On Android the system fades out a game's sound
+  when another app takes over the sound, from Android 12 ([`R3-04`][r304-audio]).
+- Source: [`R3-02`][r302-audio]; [`R3-02`][r302-rec]; [`R1-65`][r165-audio]; [`R4-06`][r406-sdl]; [`R3-04`][r304-audio];
+  the owner's decision of 2026-12-28 on the defaults.
+
+## Acceptance criteria
+
+- Given an iPhone with its silent setting on and no setting changed, when a game plays a steady tone,
+  then the tone is recorded at the phone's output.
+- Given a phone on which another app plays music, and no setting changed, when a game starts,
+  then the other app's music stops and the game's sound is recorded.
+- Given the same phone, and the player's choice that other apps' sound goes on, when a game starts,
+  then both the music and the game's sound are recorded.
+- Given an iPhone with its silent setting on, and the player's choice that it silences games, when a game plays,
+  then no sound is recorded, and the game plays at normal speed.
+- Given a phone with no silent setting that an app can obey, when the sound settings are read,
+  then the choice about it is not offered.
+- Given a build that leaves the phone's sound session as an app starts with it, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0225`][req225]: other apps' sound is left alone until a game is open, and what "open" means.
+- Needs [`REQ-0223`][req223]: a game plays at normal speed when its sound is not played.
+
+## Notes
+
+- Proposed as `provisional`: every check needs a phone.
+  The test phones of the first phone build confirm it.
+- The owner decided the defaults on 2026-12-28: a game's sound plays despite the silent switch,
+  and a game pauses other apps' sound.
+  This follows the recommendation of [`R3-02`][r302-rec].
+- A risk the owner accepted with that decision:
+  a game makes sound in a quiet place where the player trusted the silent setting to keep the phone silent.
+  The player can change the default, and can turn the phone's volume down.
+- That an Android phone has no silent setting an app can choose to obey for a game's sound is from memory;
+  the fifth check is written so that it holds either way.
+  That a newer iPhone has a silent mode with no switch is also from memory; "silent setting" covers both.
+- "A phone" here includes a tablet.
+  The list that [`REQ-0041`][req41] publishes carries these choices as lacking on the other hosts,
+  as [`REQ-0040`][req40] asks.
+- The defaults bind as a `should`, with the file; they are listed in the pull request.
+- A call, an alarm, or another interruption during a game is for RQ2-13.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r165-audio]: ../../../research/emulators/multi-system/R1-65-delta.mdx#audio
+[r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-audio]: ../../../research/topics/hosts/R3-04-android-platform.mdx#the-audio-stack-its-paths-and-device-latency
+[r406-sdl]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-sdl-3-and-the-native-paths
+[req223]: REQ-0223-play-at-normal-speed-with-no-sound-output.mdx
+[req225]: REQ-0225-leave-other-programs-sound-alone.mdx
+[req40]: ../same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req41]: ../supported-devices/REQ-0041-publish-what-each-host-supports.mdx
