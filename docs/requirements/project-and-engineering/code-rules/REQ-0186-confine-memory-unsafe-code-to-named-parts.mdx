@@ -1,0 +1,83 @@
+---
+id: REQ-0186
+title: Confine code that can break memory safety to named parts
+category: project-and-engineering
+subcategory: code-rules
+seeds: [A-25]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Confine code that can break memory safety to named parts
+
+## Statement
+
+Rustalgia's own code must be unable to break memory safety, except in parts named in a kept list,
+where each use that could break it states beside it what it relies on.
+To break memory safety is to read or write memory that the code does not own, or to use memory after giving it up.
+
+## Rationale
+
+- Agents write most of Rustalgia, and a rule kept by review depends on someone noticing.
+  Where such code is allowed wherever a reviewer accepts it, "the only gate is review",
+  and a build that refuses it is the one check that does not depend on a reviewer
+  ([`R4-13`][r413-opt]; [`R4-13`][r413-rec]).
+- One studied emulator builds its core on handles that are shared without a check.
+  Its author's comment, an open report from outside, and a repair pass
+  after each loaded state all follow from it ([`R1-67`][r167-poor]).
+- An emulator needs such code for calls to and from other languages, for memory that holds code made at run time,
+  and for some vector arithmetic (inference, in [`R4-13`][r413-where]).
+- Safe code in the same module can break it, so what a reviewer must read is the part that holds the promise,
+  not one block (inference, in [`R4-13`][r413-lints]).
+  The Linux kernel and the language's standard library both ask
+  for a written reason at every such use ([`R4-13`][r413-prec]).
+- A file that a player opens must not reach beyond the emulated console ([`REQ-0088`][req88]),
+  and such a fault is how it would.
+- Source: [`R4-13`][r413-opt]; [`R4-13`][r413-rec]; [`R1-67`][r167-poor]; [`R4-13`][r413-where]; [`R4-13`][r413-lints];
+  [`R4-13`][r413-prec]; [`R6-03`][r603-c9].
+
+## Acceptance criteria
+
+- Given Rustalgia's own code, when it is searched for code whose memory safety the compiler does not check,
+  then every such use is in a part that the list names.
+- Given each such use, when it is read, then a statement beside it says what it relies on.
+- Given a library built into Rustalgia that is written in a language whose compiler does not check memory safety,
+  when the list is read, then the part of Rustalgia's own code that calls such a library is a listed part,
+  and the list names the library.
+- Given a part that the list names, when the history of the repository is read,
+  then the change that added the part to the list names it.
+- Given a change that adds such code outside the listed parts, when the change is checked, then the check fails.
+
+## Notes
+
+- Seed A-25 said "no unsafe code outside named exception crates".
+  This file keeps the need and leaves out the words that name a part of the design.
+- ADR 0016 holds today's list and the way the build refuses such code elsewhere.
+- ADR 0016 records a risk that this file shares: a new use inside a listed part passes the check,
+  since the part is already listed.
+  The second criterion is what answers it.
+- This binds Rustalgia's own code.
+  A check of this kind says nothing about the code of other projects that Rustalgia is built with
+  (inference, in [`R4-13`][r413-lints]); [`REQ-0189`][req189] and [`REQ-0190`][req190] hold what is asked of that.
+- ADR 0016 also holds that "A C library is bound only where no Rust crate has the quality needed,
+  and is reached from a frontend, not a core".
+  Its list of work created asked for a requirement for that rule, and none is written:
+  the rule is a preference with nothing to check it against, and the third criterion holds what can be checked.
+- The next file of this folder asks that the listed parts are tested for memory faults.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r167-poor]: ../../../research/emulators/multi-system/R1-67-rust-emulators.mdx#what-works-poorly
+[r413-lints]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#rules-and-lints-that-make-unsafe-code-reviewable
+[r413-opt]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#unsafe-2-allowed-with-review
+[r413-prec]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#precedents-with-large-unsafe-surfaces
+[r413-rec]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#recommendation
+[r413-where]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#where-an-emulator-needs-unsafe-code
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req189]: ../dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req190]: ../dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx

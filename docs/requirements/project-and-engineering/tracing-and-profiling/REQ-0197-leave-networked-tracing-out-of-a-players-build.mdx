@@ -1,0 +1,71 @@
+---
+id: REQ-0197
+title: Leave tracing that can use the network out of a player's build
+category: project-and-engineering
+subcategory: tracing-and-profiling
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Leave tracing that can use the network out of a player's build
+
+## Statement
+
+A build of Rustalgia offered to players must contain no networked instrument.
+A networked instrument is code for tracing or profiling that can send over the network, broadcast,
+or accept a connection, whether or not it is switched on.
+
+## Rationale
+
+- The instruments a developer reaches for do use the network.
+  One profiler's client "may broadcast discovery packets to the local network and expose the data it collects",
+  and one graphics debugger opens network ports ([`R4-09`][r409-inst]).
+- In a build from a store that is a risk of exposing a player's data (inference, in [`R4-09`][r409-legal]).
+- An instrument that is present can be switched on by a fault or by a setting; one that is absent cannot
+  (the project's reasoning).
+- No studied emulator was found to ship such a profiler in a release, from a search of file names only, not contents
+  (inference, in [`R4-09`][r409-inst]).
+  The research's own choice puts no profiler code in a store build ([`R4-09`][r409-rec]).
+- Source: [`R4-09`][r409-inst]; [`R4-09`][r409-legal]; [`R4-09`][r409-rec]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a build offered to players, when the list of what it contains is read,
+  then the list names no networked instrument.
+- Given a build for developers that holds a networked instrument, when the list of what it contains is read,
+  then the list names the instrument.
+- Given a build made with a networked instrument in it, when it is checked as a build to be offered to players,
+  then the check fails.
+- Given a build in which a part, a library included, holds a networked instrument that is switched off,
+  when it is checked as a build to be offered to players, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0080`][req80]: a build that cannot send through such an instrument cannot break that promise through one.
+- Needs [`REQ-0093`][req93]: it holds what a build may accept from another program once the player allows it.
+
+## Notes
+
+- The owner added this sub-category on 2026-12-27, and decided on the same day that this file is a `must`.
+- [`REQ-0080`][req80] and [`REQ-0093`][req93] bind what a build does; this file binds what it contains,
+  which is the stronger limit.
+- A debugger or a remote control that the player turns on is a feature, held by [`REQ-0093`][req93],
+  and not an instrument here.
+- The criteria read a build's list of what it contains, and capture no network, so no phone is needed for them.
+  RQ2-10 holds that list and gathers the checks a release must pass.
+- A measurement made with the host's own tools, as [`REQ-0195`][req195] allows, puts nothing of this kind in the build.
+- The notice that such an instrument's licence asks for, in a build for developers, is [`REQ-0194`][req194]'s.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r409-inst]: ../../../research/topics/rust-stack/R4-09-performance.mdx#instrumented-profilers-gpu-timing-and-overlays
+[r409-legal]: ../../../research/topics/rust-stack/R4-09-performance.mdx#legal-and-provenance-findings
+[r409-rec]: ../../../research/topics/rust-stack/R4-09-performance.mdx#recommendation
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req93]: ../../legal-privacy-and-security/security/REQ-0093-take-no-command-unless-let-in.mdx
+[req194]: ../licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req195]: REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx

@@ -1,0 +1,71 @@
+---
+id: REQ-0194
+title: Carry the notices of everything built in
+category: project-and-engineering
+subcategory: licences-and-copied-code
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Carry the notices of everything built in
+
+## Statement
+
+Every build of Rustalgia must carry the copyright and licence notices
+that the licence of each piece of code of another project built into it asks for,
+and must show them where it shows its own.
+
+## Rationale
+
+- MIT and Apache-2.0 let code be used on the condition that its notice, or a copy of the licence, goes with every copy,
+  and the zlib licence asks that its notice stays (inference, in [`R0-03`][r003-deps]).
+- A tool that gathers notices reads the list of packages, so it misses what is not in that list:
+  the notice of the language's standard library is added by hand
+  (inference, in [`R4-04`][r404-prov]),
+  and a runtime library shipped inside an Android app brings its own (inference, in [`R4-04`][r404-lic]).
+- One studied emulator ships a library without its notices (inference, in [`R4-04`][r404-prov]).
+- A tool for developers can bring a notice too, as one profiler's client code does
+  (inference, in [`R4-09`][r409-legal]).
+- The research asks for a file of these notices on the screen about Rustalgia in store builds ([`R0-03`][r003-imp]).
+- Source: [`R0-03`][r003-deps]; [`R0-03`][r003-imp]; [`R4-04`][r404-lic]; [`R4-04`][r404-prov]; [`R4-09`][r409-legal].
+
+## Acceptance criteria
+
+- Given a build, when the list of everything built into it is set beside its notices,
+  then each notice that an item's licence asks for is there.
+- Given the language's standard library, and any runtime library shipped inside the build, when the notices are read,
+  then theirs are among them.
+- Given a build with a screen of its own and no network, when the player opens its page about Rustalgia,
+  then these notices can be read there, beside Rustalgia's own.
+- Given a build with no screen of its own, such as a core for a libretro frontend, when its package is opened,
+  then these notices are in it as text.
+- Given a build that lacks a notice that an item's licence asks for, when it is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0057`][req57]: the project may give code away only on the terms of its licence, and a notice is one.
+- Needs [`REQ-0079`][req79]: it says where a build shows Rustalgia's own notices.
+- Needs [`REQ-0192`][req192]: its list of what is built in, and the licence of each item,
+  are what the first criterion reads.
+
+## Notes
+
+- This answers what [`REQ-0079`][req79] left to RQ2-09.
+- The fourth criterion follows the second of [`REQ-0079`][req79].
+- How a release shows that it holds the notices is for RQ2-10,
+  which holds the list of what a build contains and gathers the checks a release must pass.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r003-deps]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#dependency-licences
+[r003-imp]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#implications-for-rustalgia
+[r404-lic]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#licences-of-linked-code-and-of-store-builds
+[r404-prov]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#provenance-and-what-the-tools-cannot-see
+[r409-legal]: ../../../research/topics/rust-stack/R4-09-performance.mdx#legal-and-provenance-findings
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req79]: ../../legal-privacy-and-security/legal-limits/REQ-0079-show-the-licence-in-every-build.mdx
+[req192]: REQ-0192-build-in-only-code-whose-licence-allows-it.mdx

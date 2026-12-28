@@ -332,7 +332,9 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
 - **RQ2-09, code and dependencies.**
   - Code rules: A-10 to A-12, A-25, and A-26.
   - Dependencies and the toolchain: A-27 to A-29.
-  - Licences and copied code: the licences of dependencies, and code taken from elsewhere.
+  - Licences and copied code: the licences of dependencies.
+    No requirement holds code taken from elsewhere, by the owner's decision of 2026-12-27;
+    ADR 0006 and the project's instructions do.
     No seed; A-27 covers only where a dependency is fetched from.
   - Tracing and profiling: what a developer must be able to see of Rustalgia's own code as it runs,
     and what a shipped build must leave out of that.
@@ -415,7 +417,9 @@ Where two items touch the same subject, this is which holds what:
 
 - **A build's licence duties:** RQ1-03 holds what the licence asks, RQ2-09 the licences of dependencies,
   and RQ2-10 how a release shows it has met them.
-- **Copied code:** RQ2-09 holds the rule on code in the tree; RQ2-18 holds what may be read and who wrote what.
+- **Copied code:** no requirement holds the rule on code in the tree, by the owner's decision of 2026-12-27;
+  ADR 0006 and the project's instructions do.
+  RQ2-18 holds what may be read and who wrote what.
 - **Money:** RQ2-19 holds it.
 - **Models and regions:** RQ1-01 says which exist, RQ2-11 how the player chooses one,
   and RQ2-20 what one console alone needs.

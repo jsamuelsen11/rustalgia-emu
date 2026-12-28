@@ -1,0 +1,100 @@
+---
+id: REQ-0192
+title: Build in only code whose licence allows it
+category: project-and-engineering
+subcategory: licences-and-copied-code
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Build in only code whose licence allows it
+
+## Statement
+
+Everything built into a build of Rustalgia must be under a licence that lets it be combined with Rustalgia
+and given away under Rustalgia's licence.
+The licence of an item is the one that its package declares.
+
+## Rationale
+
+- Every library linked into Rustalgia needs a licence that fits Rustalgia's own,
+  unless it is part of the device's system (inference, in [`R4-04`][r404-lic]).
+  A library with no licence cannot be given away at all,
+  and a term against commercial use is one that Rustalgia's licence forbids adding ([`R4-04`][r404-lic]).
+- What a package says of its licence is its author's word.
+  The tools that check licences read that word and stop at the edge of the package:
+  one names as a blind spot a package "not reflecting the license of code it is linked with" ([`R4-04`][r404-prov]).
+- The project's own record already holds one package that declares a permissive licence
+  and may be a port of a library under another; "a permissive declaration settles nothing" ([`R4-13`][r413-prov]).
+- One studied emulator carries packages with no licence ([`R4-04`][r404-prov]).
+  Another ships a library that its licence does not fit, without its notices
+  (an inference in the study that [`R4-04`][r404-prov] cites).
+- The packages Rustalgia is likely to use all declare licences
+  that fit; none was checked against its files ([`R0-03`][r003-deps]).
+- Source: [`R4-04`][r404-lic]; [`R4-04`][r404-prov]; [`R4-13`][r413-prov]; [`R0-03`][r003-deps].
+
+## Acceptance criteria
+
+- Given a build, when a tool lists everything built into it and reads the licence that each item's package declares,
+  then each licence is among the licences that the project allows.
+- Given the licences that the project allows, when the list of them is read,
+  then each lets code be combined with Rustalgia and given away under Rustalgia's licence,
+  and none forbids commercial use.
+- Given an item whose licence files the tool can read, and whose declared licence differs from them,
+  when a change adds it, then the check fails.
+- Given an item whose package declares no licence, or one that the project does not allow, when a change adds it,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0077`][req77]: it names Rustalgia's licence, which everything built in must fit.
+
+## Notes
+
+- This answers what [`REQ-0057`][req57], [`REQ-0154`][req154], and [`REQ-0138`][req138] left to RQ2-09.
+  Which code reads a compressed disc image is design; its licence is bound here.
+- The owner decided on 2026-12-27 that nobody examines outside code by hand, so every criterion is one a tool can run.
+  [`REQ-0157`][req157] is about sources that are read; this file asks for no such judgement of an item built in.
+- **Legal risk:** a declared licence is the package author's own statement.
+  The research found that the one tool it read does not compare a declared licence with the licence files at all
+  ([`R4-04`][r404-prov]), so the third criterion holds only where a tool can.
+  Listed for the owner.
+- **Legal risk:** a library in another language that a package holds is covered only by what that package declares;
+  the tool does not see it as an item of its own (inference, in [`R4-04`][r404-prov]).
+- The folder's name speaks of copied code.
+  The copying half has no requirement, by the owner's decision of 2026-12-27.
+- A patched copy of another project's code that is built in is judged like any other code built in:
+  it is an item of the list, with the licence of its original.
+- Code whose licence allows the combination may still be code that [`REQ-0154`][req154] keeps from a system's writer or
+  that a judgement under [`REQ-0157`][req157] closes; building it in puts a copy on the machine that builds.
+  This file does not loosen those requirements.
+- **Legal risk:** a library that a package links from the device's system is checked by no tool
+  (inference, in [`R0-03`][r003-deps]).
+- **Legal risk:** a file under MPL-2.0 can opt out of being combined with Rustalgia's licence
+  and must then stay a separate file,
+  and data under a share-alike licence that a package embeds while it is built is merged into code
+  (inference, in [`R4-13`][r413-lic]).
+- **Legal risk:** one reader of compressed disc images calls itself written from scratch,
+  while titles in its history speak of "porting" and name no source ([`R2-11`][r211-libs]).
+- What a store build may hold, and the notices a build carries, are in the two other files of this folder.
+- How a release shows that it has met this is for RQ2-10,
+  which holds the list of what a build contains and gathers the checks a release must pass.
+  The licences of test programs are for RQ2-15.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r003-deps]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#dependency-licences
+[r211-libs]: ../../../research/topics/techniques/R2-11-media-formats.mdx#rust-and-c-libraries-and-their-licences
+[r404-lic]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#licences-of-linked-code-and-of-store-builds
+[r404-prov]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#provenance-and-what-the-tools-cannot-see
+[r413-lic]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#licences-that-need-care
+[r413-prov]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#provenance-crates-the-register-and-the-guard
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req77]: ../../legal-privacy-and-security/legal-limits/REQ-0077-leave-everyone-free-to-change-and-share.mdx
+[req138]: ../../emulation/game-files-and-firmware/REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
+[req154]: ../what-may-be-read/REQ-0154-keep-incompatible-code-from-a-systems-writer.mdx
+[req157]: ../what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx

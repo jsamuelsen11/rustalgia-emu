@@ -1,0 +1,67 @@
+---
+id: REQ-0193
+title: Keep other projects' copyleft code out of a store build unless its holders permit
+category: project-and-engineering
+subcategory: licences-and-copied-code
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Keep other projects' copyleft code out of a store build unless its holders permit
+
+## Statement
+
+A build offered through a store whose terms limit what Rustalgia's licence allows must hold no code of another project
+under a licence that bars such limits, unless that code's copyright holders have granted the permission that the project
+gives for stores.
+
+## Rationale
+
+- The project's permission for stores "does not extend to code taken from other projects
+  unless their copyright holders grant the same permission" (quoted, in [`R4-13`][r413-lic]).
+- A permissive licence adds no bar to further limits, and MPL-2.0 lets a built program go out under other terms.
+  A library under the LGPL or the GPL in a build for a phone's store needs its holders' permission, or a replacement;
+  builds for computers do not raise the question (inference, in [`R4-04`][r404-lic]).
+- No licence identifier can carry the permission, so a licence report cannot show it, and the grants are tracked by hand
+  (inference, in [`R4-04`][r404-prov]).
+- The research recommends that store builds take no such code from other projects without the same permission
+  ([`R0-03`][r003-rec]).
+- Source: [`R4-04`][r404-lic]; [`R4-04`][r404-prov]; [`R4-13`][r413-lic]; [`R0-03`][r003-rec].
+
+## Acceptance criteria
+
+- Given a build for such a store, when the code of other projects built into it is listed,
+  then each item is under a licence that does not bar further limits, or has a recorded grant from its holders.
+- Given a recorded grant, when it is read, then it names the code, the holders, and where the grant can be read.
+- Given a change that adds code under such a licence to a build for such a store, with no recorded grant,
+  when the change is checked, then the check fails.
+- Given a build that is not offered through such a store and holds the same code, when it is checked,
+  then this check passes.
+
+## Dependencies
+
+- Serves [`REQ-0077`][req77]: the project's permission for stores covers only what its holders have granted.
+- Needs [`REQ-0192`][req192]: the licence that each item's package declares is what the first criterion reads.
+
+## Notes
+
+- This answers the legal risk that [`REQ-0077`][req77] left to RQ2-09.
+- **Legal risk:** the grants are kept by hand,
+  and nothing checks a grant against what its holders wrote but a person who reads both.
+- **Legal risk:** whether a store's terms limit what the licence allows is a reading of those terms,
+  and the research's reading for the two phone stores is an inference ([`R4-04`][r404-lic]).
+- ADR 0003 holds the permission, and names such code in a store build as its sign of risk.
+- Which stores Rustalgia is offered through is for RQ2-14.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r003-rec]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#recommendation
+[r404-lic]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#licences-of-linked-code-and-of-store-builds
+[r404-prov]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#provenance-and-what-the-tools-cannot-see
+[r413-lic]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#licences-that-need-care
+[req77]: ../../legal-privacy-and-security/legal-limits/REQ-0077-leave-everyone-free-to-change-and-share.mdx
+[req192]: REQ-0192-build-in-only-code-whose-licence-allows-it.mdx

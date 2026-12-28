@@ -1,0 +1,22 @@
+# Code rules requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: code-rules`: limits on how Rustalgia's own code is divided,
+what it may reach, and where it may be unsafe.
+[RQ2-09](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0184](REQ-0184-add-a-console-without-changing-shared-features.mdx) | Add a console without changing what serves every console |
+| [REQ-0185](REQ-0185-keep-emulation-code-away-from-the-device.mdx) | Keep emulation, and the features that act on it, away from the device |
+| [REQ-0186](REQ-0186-confine-memory-unsafe-code-to-named-parts.mdx) | Confine code that can break memory safety to named parts |
+| [REQ-0187](REQ-0187-test-every-named-part-for-memory-faults.mdx) | Test every named part under a tool that reports memory faults |
+| [REQ-0188](REQ-0188-give-the-same-result-whatever-a-build-contains.mdx) | Give the same result whatever a build contains |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
