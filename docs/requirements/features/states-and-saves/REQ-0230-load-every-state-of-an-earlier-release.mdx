@@ -70,6 +70,8 @@ before that one or after it, is not a release.
   So the check here is that the state loads and its test program reaches its result.
 - "As it was made" is [`REQ-0231`][req231]'s for the model, the start-up software, the settings, and the accessories.
   This file adds that a later release changes none of them.
+  The test program of each kept state reports the model it runs on among its results,
+  so a state loaded as another model than it was made as fails the first check.
 - A state that a later release made in a form this release does not know is refused, as [`REQ-0232`][req232] says.
 - This answers what [`REQ-0036`][req36] and [`REQ-0128`][req128] left to RQ2-03: a state made by an older version,
   and what a state converts.

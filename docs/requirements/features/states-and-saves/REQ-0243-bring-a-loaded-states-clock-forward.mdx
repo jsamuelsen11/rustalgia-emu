@@ -51,6 +51,8 @@ and must take that elapsed time as an input recorded with the run.
   then the clock has moved forward by 24 hours from its value in the state.
 - Given a state that is loaded while a replay is recorded, when the replay is played on another day,
   then the result is the same at every frame as when it was made.
+- Given a state, and a device whose clock has been set back a day since the state was made, when the state is loaded,
+  then the clock reads the value held in the state.
 - Given a load with an elapsed time of zero, when play goes on,
   then every frame is the same as in a run that was never interrupted.
 - Given a build in which a loaded state's clock is left as it was saved a day before, when the first check runs,
@@ -72,8 +74,9 @@ and must take that elapsed time as an input recorded with the run.
 - That the clock moves by the elapsed device time, and is not set to the device's time as at a start,
   is the project's reading of that decision, and is listed for the owner.
   So a clock that holds a date may differ from the device's after a load, where it differed when the state was made.
-- Where the device's time at a load is earlier than when the state was made, the elapsed time is taken as zero.
-  That is the project's judgement, and is listed for the owner.
+- The elapsed time is counted on a clock that a change of time zone or of summer time does not move.
+  Where the device's time at a load is earlier than when the state was made, the elapsed time is taken as zero.
+  Both are the project's judgement, and are listed for the owner.
 - This answers what [`REQ-0183`][req183] and [`REQ-0209`][req209] left to RQ2-03.
   A note in each said that a state brings the clock it was saved with; both were reworded with this file.
 - A stored state is one kept on the device, whether the player made it or Rustalgia kept it by itself.
@@ -82,9 +85,13 @@ and must take that elapsed time as an input recorded with the run.
 - Risk: the clock jumps while the machine's own timers do not, and a game that compares the two may report tampering,
   as the research records for one emulator after a fast-forward ([`R1-33`][r133-poor]).
   Nothing measured says how many games do.
+- Risk: a player who always goes on from a state keeps for good whatever a clock
+  that holds a date differs from the device by, and each pause adds to it,
+  since [`REQ-0183`][req183] stops the clock in a pause.
+  Only a start from the game's file sets such a clock to the device's time again.
 - A time that the player sets in place of the device's is a setting, for RQ2-11.
 - ADR 0010 also lets the host's time enter at a load.
-- The 24 hours and the 60 minutes of the checks are the project's own figures.
+- The 24 hours, the 60 minutes, and the day of the checks are the project's own figures.
 - No seed holds this.
 
 ## Change log

@@ -14,8 +14,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must never replace or delete a [save state][g-state] that the player made unless the player asks for that.
-A player who turned sync on, or who brings a backup back,
-has asked for what [`REQ-0121`][req121] and [`REQ-0118`][req118] then do.
+To ask is to choose that state to be replaced or deleted, or to have turned on sync or brought a backup back,
+which then replace a state only as [`REQ-0123`][req123], [`REQ-0121`][req121], and [`REQ-0118`][req118] allow.
 
 ## Rationale
 
@@ -53,9 +53,9 @@ has asked for what [`REQ-0121`][req121] and [`REQ-0118`][req118] then do.
   and any that the requirements on failures and on the system ending Rustalgia add, for RQ2-07 and RQ2-13.
   ADR 0017 also has its recovery state never replace a state the user made.
 - Asking before a state is saved over is the project's reading of "unless the player asks", and is listed for the owner.
-- Sync takes a state that was changed on one device only without a question ([`REQ-0121`][req121]),
-  and a backup asks before it replaces anything ([`REQ-0118`][req118]); the statement counts both as asked for.
-  That sync loses nothing is [`REQ-0123`][req123]'s.
+- Sync replaces a state and keeps the version it replaced ([`REQ-0123`][req123]),
+  takes a state that was changed on one device only without a question ([`REQ-0121`][req121]),
+  and a backup asks before it replaces anything ([`REQ-0118`][req118]); the statement counts these as asked for.
 - That a state which Rustalgia keeps by itself never takes the place of the player's follows from the statement;
   the first two checks show it where Rustalgia keeps such states ([`REQ-0236`][req236] is a `should`).
 - That a player may keep any number of states is [`REQ-0233`][req233]'s.
