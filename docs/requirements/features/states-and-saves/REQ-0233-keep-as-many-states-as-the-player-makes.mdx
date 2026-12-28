@@ -1,0 +1,74 @@
+---
+id: REQ-0233
+title: Keep as many states of a game as the player makes
+category: features
+subcategory: states-and-saves
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Keep as many states of a game as the player makes
+
+## Statement
+
+Rustalgia should let the player keep any number of [save states][g-state] of a game,
+limited only by the room on the device, and delete any of them.
+
+## Rationale
+
+- A player keeps states for different purposes: one before a hard part, one at the end of each sitting,
+  one to show a friend (the project's judgement).
+  A small fixed number makes the player choose which to lose.
+- The studied emulators differ in how many they allow.
+  One offers "10 save slots with hotkeys and infinite named savestates" ([`R1-64`][r164-states]),
+  one frontend of another has 100 slots ([`R1-31`][r131-host]),
+  and one emulator sells save slots in a paid tier ([`R1-92`][r192-rare]).
+- Source: [`R1-64`][r164-states]; [`R1-31`][r131-host]; [`R1-92`][r192-rare]; the owner's decision of 2026-12-28.
+  The notes show the practice; no research note states the need, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program, when the player makes fifty states of it at fifty different frames,
+  then all fifty are listed for that game, and each loads at its own frame.
+- Given those states, when the player deletes one,
+  then that state is gone and the other forty-nine are the same to the byte.
+- Given two test programs with states of their own, when the states of one are listed,
+  then none of the other's is among them.
+- Given a device with no room left, when the player makes a state, then no earlier state is removed to make room,
+  and [`REQ-0112`][req112] says what the player sees.
+- Given a build that refuses an eleventh state of a game while there is room on the device, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0228`][req228]: what a state is.
+- Needs [`REQ-0200`][req200]: which game a state belongs to.
+- Needs [`REQ-0112`][req112]: what happens when a state cannot be written.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, knowing that no note states the need.
+- The roadmap names "state slots" as a need on which the research is silent.
+  Numbered slots are one way to arrange states, and this file does not ask for them.
+  A control that makes or loads a state without a menu is for RQ2-04.
+- The fifty of the first check is the project's own figure.
+- What tells one state from another is [`REQ-0234`][req234]'s,
+  and that none is replaced unasked is [`REQ-0237`][req237]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r131-host]: ../../../research/emulators/nintendo/R1-31-gambatte.mdx#what-the-core-offers-a-host
+[r164-states]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#save-states
+[r192-rare]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req234]: REQ-0234-show-each-state-with-picture-time-and-name.mdx
+[req237]: REQ-0237-never-replace-a-players-state-unasked.mdx

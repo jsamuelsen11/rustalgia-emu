@@ -1,0 +1,75 @@
+---
+id: REQ-0237
+title: Never replace or delete a state the player made, unless they ask
+category: features
+subcategory: states-and-saves
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Never replace or delete a state the player made, unless they ask
+
+## Statement
+
+Rustalgia must never replace or delete a [save state][g-state] that the player made unless the player asks for that.
+To ask is to choose that state to be replaced or deleted, or to have turned on sync or brought a backup back,
+which then replace a state only as [`REQ-0123`][req123], [`REQ-0121`][req121], and [`REQ-0118`][req118] allow.
+
+## Rationale
+
+- A state the player made is a moment they chose to keep.
+  If Rustalgia's own states could push it out, the player could not trust either kind (the project's judgement).
+- One studied emulator keeps its automatic states as a class apart from the player's own,
+  and lets the player lock a state so that it cannot be overwritten;
+  that an automatic state never replaces a deliberate one is an inference there ([`R1-65`][r165-well]).
+- Source: [`R1-65`][r165-well]; the owner's decision of 2026-12-28.
+  The note shows the practice; no research note states the rule, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given a game with five states that the player made, where Rustalgia keeps a state by itself when a game is left,
+  when the game is left a hundred times, then the five states are the same to the byte.
+- Given the same game and a device with no room left, where Rustalgia keeps a state by itself, when it would keep one,
+  then no state the player made is removed to make room.
+- Given a state the player made, when the player chooses to save over it, then Rustalgia asks first,
+  and the state is replaced only if the player agrees.
+- Given a state the player made, when the player deletes it, then Rustalgia asks first, and no other state changes.
+- Given a game with five states that the player made, when the player makes a sixth,
+  then the five are the same to the byte.
+- Given a build in which making a new state writes over another state the player made, unasked,
+  when the fifth check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0228`][req228]: a state that the player saved is there to be restored until the player removes it.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, knowing that no note states the rule.
+- The states that Rustalgia keeps by itself are the one of [`REQ-0236`][req236],
+  and any that the requirements on failures and on the system ending Rustalgia add, for RQ2-07 and RQ2-13.
+  ADR 0017 also has its recovery state never replace a state the user made.
+- Asking before a state is saved over is the project's reading of "unless the player asks", and is listed for the owner.
+- Sync replaces a state and keeps the version it replaced ([`REQ-0123`][req123]),
+  takes a state that was changed on one device only without a question ([`REQ-0121`][req121]),
+  and a backup asks before it replaces anything ([`REQ-0118`][req118]); the statement counts these as asked for.
+- That a state which Rustalgia keeps by itself never takes the place of the player's follows from the statement;
+  the first two checks show it where Rustalgia keeps such states ([`REQ-0236`][req236] is a `should`).
+- That a player may keep any number of states is [`REQ-0233`][req233]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-well]: ../../../research/emulators/multi-system/R1-65-delta.mdx#what-works-well
+[req118]: ../../data-and-storage/backup-and-moving-data/REQ-0118-ask-before-a-backup-replaces-anything.mdx
+[req121]: ../../data-and-storage/backup-and-moving-data/REQ-0121-keep-both-when-two-devices-differ.mdx
+[req123]: ../../data-and-storage/backup-and-moving-data/REQ-0123-never-lose-a-save-through-sync.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req233]: REQ-0233-keep-as-many-states-as-the-player-makes.mdx
+[req236]: REQ-0236-continue-from-where-the-player-left.mdx

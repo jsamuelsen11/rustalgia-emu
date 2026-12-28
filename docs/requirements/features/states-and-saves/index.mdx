@@ -1,0 +1,38 @@
+# States and saves requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: states-and-saves`: save states, a game's own saves,
+and the promise that what an earlier release wrote still loads.
+A state on another host is `REQ-0036`'s, in `platforms`, and copying, backing up,
+and syncing states and saves are in [`backup-and-moving-data`](../../data-and-storage/backup-and-moving-data/index.mdx).
+Left to other items: a control that makes or loads a state without a menu is for RQ2-04; rewind, replays,
+and what cheats and achievements keep in a state are for RQ2-05; what is saved when Rustalgia fails is for RQ2-07;
+how long a state's settings stay in force is for RQ2-11; and a game that the system ends is for RQ2-13.
+[RQ2-03](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0228](REQ-0228-save-the-whole-state-at-any-moment.mdx) | Save a running game's whole state at any moment |
+| [REQ-0229](REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx) | Capture and restore a machine within a tenth of a frame |
+| [REQ-0230](REQ-0230-load-every-state-of-an-earlier-release.mdx) | Load every state made by an earlier release |
+| [REQ-0231](REQ-0231-run-a-loaded-state-as-it-was-made.mdx) | Run a loaded state as it was made |
+| [REQ-0232](REQ-0232-refuse-a-state-that-cannot-be-continued.mdx) | Refuse a state that cannot be continued, say why, and keep it |
+| [REQ-0233](REQ-0233-keep-as-many-states-as-the-player-makes.mdx) | Keep as many states of a game as the player makes |
+| [REQ-0234](REQ-0234-show-each-state-with-picture-time-and-name.mdx) | Show each state with its picture, its time, and a name |
+| [REQ-0235](REQ-0235-undo-the-last-load-of-a-state.mdx) | Undo the last load of a state |
+| [REQ-0236](REQ-0236-continue-from-where-the-player-left.mdx) | Continue a game from where the player left it |
+| [REQ-0237](REQ-0237-never-replace-a-players-state-unasked.mdx) | Never replace or delete a state the player made, unless they ask |
+| [REQ-0238](REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx) | Keep a newer save when an older state is loaded |
+| [REQ-0239](REQ-0239-store-a-save-within-five-seconds.mdx) | Store a game's save within five seconds of the game writing it |
+| [REQ-0240](REQ-0240-keep-a-save-whole-through-a-power-failure.mdx) | Keep a save whole through a power failure |
+| [REQ-0241](REQ-0241-keep-both-when-a-save-file-changes-outside.mdx) | Keep both versions when a save file is changed from outside during play |
+| [REQ-0242](REQ-0242-read-every-save-and-backup-of-an-earlier-release.mdx) | Read every save and backup written by an earlier release |
+| [REQ-0243](REQ-0243-bring-a-loaded-states-clock-forward.mdx) | Bring a loaded state's clock forward by the time that has passed |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

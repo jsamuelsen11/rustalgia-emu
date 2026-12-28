@@ -1,0 +1,110 @@
+---
+id: REQ-0243
+title: Bring a loaded state's clock forward by the time that has passed
+category: features
+subcategory: states-and-saves
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Bring a loaded state's clock forward by the time that has passed
+
+## Statement
+
+When the player loads a stored [save state][g-state], Rustalgia must move a clock of the emulated machine forward,
+from the value held in the state, by the device time that passed between the making of the state and the load,
+and must take that elapsed time as an input recorded with the run.
+
+## Rationale
+
+- Some games keep a clock so that days pass in the game as they do outside it ([`REQ-0183`][req183]).
+  A player who always goes on from a state, as [`REQ-0236`][req236] offers, never starts the game afresh.
+  If a state brought its old clock unchanged, the game's clock would fall behind by the time away, every time
+  (inference).
+- Time away with a state kept is, to the player, time with the game closed (the project's judgement).
+  A clock that holds no date already moves forward by the device time passed
+  while its game was closed ([`REQ-0183`][req183]); this file does the same for every clock when a state is loaded.
+- Moving the clock by the time passed, and not setting it to the device's time, keeps what the state held:
+  a clock that was ahead of the device or behind it stays so by the same amount,
+  and with no time passed the load is exact (the project's judgement).
+- The time must not leak in.
+  The device's time may reach a run only as an input recorded with it ([`REQ-0125`][req125]),
+  as one studied emulator writes a clock's start into its recordings (inference, in [`R2-08`][r208-det]).
+- One study holds that the clock's time base, "emulated
+  or wall, is better a setting stored with the save" ([`R1-33`][r133-imp]);
+  no note recommends what a loaded state should do.
+- Source: [`REQ-0183`][req183]; [`REQ-0125`][req125]; [`R2-08`][r208-det]; [`R1-33`][r133-imp];
+  the owner's decision of 2026-12-28.
+  No research note recommends either way; the need is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that reads a clock that holds a date, and a state of it in which the clock reads a known time,
+  when the state is loaded 24 hours of device time after it was made,
+  then the program reads that known time plus 24 hours.
+- Given a state made when that clock was 60 minutes ahead of the device, after a fast-forward,
+  when the state is loaded 24 hours of device time later, then the clock is still 60 minutes ahead of the device.
+- Given a test program whose clock holds no date, and a state of it,
+  when the state is loaded 24 hours of device time after it was made,
+  then the clock has moved forward by 24 hours from its value in the state.
+- Given a state that is loaded while a replay is recorded, when the replay is played on another day,
+  then the result is the same at every frame as when it was made.
+- Given a state, and a device whose clock has been set back a day since the state was made, when the state is loaded,
+  then the clock reads the value held in the state.
+- Given a load with an elapsed time of zero, when play goes on,
+  then every frame is the same as in a run that was never interrupted.
+- Given a build in which a loaded state's clock is left as it was saved a day before, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0183`][req183]: a game's clock follows the device's time from one sitting to the next.
+- Needs [`REQ-0125`][req125]: the device's time enters only as an input recorded with the run.
+- Needs [`REQ-0228`][req228]: everything else in a loaded state is exactly as it was saved.
+
+## Notes
+
+- Proposed as `provisional`: the first console with a clock confirms it, by its design and by these checks,
+  which need only a computer and test programs.
+- The owner decided on 2026-12-28 that a loaded state's clock moves forward by the time that has passed,
+  and agreed to this file by name, knowing that no note supports it.
+  The other way put to the owner was to leave the clock as it was saved.
+- That the clock moves by the elapsed device time, and is not set to the device's time as at a start,
+  is the project's reading of that decision, and is listed for the owner.
+  So a clock that holds a date may differ from the device's after a load, where it differed when the state was made.
+- The elapsed time is counted on a clock that a change of time zone or of summer time does not move.
+  Where the device's time at a load is earlier than when the state was made, the elapsed time is taken as zero.
+  Both are the project's judgement, and are listed for the owner.
+- This answers what [`REQ-0183`][req183] and [`REQ-0209`][req209] left to RQ2-03.
+  A note in each said that a state brings the clock it was saved with; both were reworded with this file.
+- A stored state is one kept on the device, whether the player made it or Rustalgia kept it by itself.
+  Putting a machine back during play, as an undo of a load and rewind do, moves no clock;
+  [`REQ-0235`][req235] checks the undo.
+- Risk: the clock jumps while the machine's own timers do not, and a game that compares the two may report tampering,
+  as the research records for one emulator after a fast-forward ([`R1-33`][r133-poor]).
+  Nothing measured says how many games do.
+- Risk: a player who always goes on from a state keeps for good whatever a clock
+  that holds a date differs from the device by, and each pause adds to it,
+  since [`REQ-0183`][req183] stops the clock in a pause.
+  Only a start from the game's file sets such a clock to the device's time again.
+- A time that the player sets in place of the device's is a setting, for RQ2-11.
+- ADR 0010 also lets the host's time enter at a load.
+- The 24 hours, the 60 minutes, and the day of the checks are the project's own figures.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r133-imp]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#implications-for-rustalgia
+[r133-poor]: ../../../research/emulators/nintendo/R1-33-skyemu.mdx#what-works-poorly
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req209]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0209-keep-a-clocks-setting-with-the-players-data.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req235]: REQ-0235-undo-the-last-load-of-a-state.mdx
+[req236]: REQ-0236-continue-from-where-the-player-left.mdx

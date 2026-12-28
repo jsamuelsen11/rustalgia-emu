@@ -1,0 +1,87 @@
+---
+id: REQ-0229
+title: Capture and restore a machine within a tenth of a frame
+category: features
+subcategory: states-and-saves
+seeds: [A-17]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Capture and restore a machine within a tenth of a frame
+
+## Statement
+
+Rustalgia must be able to capture an emulated machine and put it back, the two together,
+in at most one tenth of the console's frame time on average, on each machine that a speed floor names for the console.
+
+## Rationale
+
+- Rewind, running ahead of the shown frame, and online play with rollback capture a machine every frame or so.
+  Running N frames ahead "must fit N + 1 frames and one save and load into 16.67 ms"
+  (calculated, in [`R2-07`][r207-cut]).
+- The research asks that the capture is "exact for audio state and cheap enough
+  for several per frame" ([`R2-07`][r207-imp]),
+  and names "One exact, cheap snapshot" among what the features rest on ([`R1-92`][r192-core]).
+- No source gives a time for a capture in memory.
+  "No source read gives the time of a save or load per frame for any core, apart from PPSSPP's file-save stall,
+  which includes compression" ([`R2-08`][r208-ra]), and no note says how long a capture may take ([`R6-04`][r604-num]).
+- The nearest figure is a calculation: at an assumed copy rate of 10 GB/s, a 5 MB state takes about 0.5 ms to copy
+  (calculated, in [`R2-08`][r208-ra]; the rate is an assumption).
+  A capture and a restore are two copies, about 1 ms (inference); a tenth of a 60 Hz frame is 1.67 ms.
+- Source: [`R2-07`][r207-imp]; [`R2-07`][r207-cut]; [`R2-08`][r208-ra]; [`R1-92`][r192-core]; [`R6-04`][r604-num];
+  the owner's decision of 2026-12-28.
+  The notes give the need; no research note gives the figure, which is the project's first figure.
+
+## Acceptance criteria
+
+- Given a console and the slowest program of its [benchmark set][g-bench],
+  when its machine is captured and put back once in every frame for 15 minutes,
+  on each machine that a speed floor names for the console,
+  then a capture and a restore together take at most one tenth of the console's frame time on average.
+- Given each console, when the record of its measurements is read,
+  then it holds the time that a capture and a restore took.
+- Given a build in which a capture and a restore together take more than one tenth of a frame,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0228`][req228]: the features that put a machine back every frame need the state to be cheap.
+- Needs [`REQ-0042`][req42]: the first of the speed floors, which name the machines a console is measured on.
+
+## Notes
+
+- Proposed as `provisional`: one tenth of a frame is a first figure, which the owner accepted on 2026-12-28.
+  The first measurement of capture and restore for each console confirms it or replaces it,
+  which the research leaves as an open question ([`R2-08`][r208-open]).
+- The machines are those of the speed floors, from [`REQ-0042`][req42] on: the [reference board][g-board],
+  a flagship phone, and the reference computer, as each floor names them for a console.
+  The board and the phones are planned and not yet owned.
+  No check here needs a machine that the speed floors do not already name.
+- That a machine put back goes on exactly is [`REQ-0228`][req228]'s, and its first two checks show it.
+- Risk: a console with a large memory may not meet a tenth of a frame; nothing measures it.
+  Its measurement then changes this file for that console.
+- This rewrites seed A-17: "A core must capture and restore an exact snapshot in memory at any frame boundary,
+  apart from the durable format".
+  Keeping the capture in memory and apart from the stored form is a way of building it, which ADR 0011 holds.
+  [`REQ-0228`][req228] holds that the capture is exact, and at any stop.
+- No file asks that a state the player makes delays no frame.
+  A pause that the player can notice is for RQ2-07, with its floor on stalls.
+- How far rewind reaches, and how much memory its history takes, are for RQ2-05.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[g-board]: ../../../glossary/terms.mdx#reference-board
+[r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
+[r207-cut]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#what-cuts-latency-link-by-link
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r208-open]: ../../../research/topics/techniques/R2-08-save-states.mdx#open-questions
+[r208-ra]: ../../../research/topics/techniques/R2-08-save-states.mdx#run-ahead
+[r604-num]: ../../../research/topics/synthesis/R6-04-seed-requirements.mdx#what-the-sources-leave-without-a-number
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
