@@ -1,0 +1,84 @@
+---
+id: REQ-0265
+title: Keep sound whole away from normal speed
+category: features
+subcategory: speed
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Keep sound whole away from normal speed
+
+## Statement
+
+While a game is played faster or slower than normal speed, Rustalgia should play its sound without gaps or leave it out,
+as the player chooses, and should have sound
+and picture in step again within a quarter of a second of the return to normal speed.
+
+## Rationale
+
+- Sound is the hard part of a changed speed.
+  The correction that keeps sound steady at normal speed does not reach that far: "fast-forward is outside too:
+  Mesen switches rate control off away from 100 % speed, bsnes scales its output rate,
+  and DuckStation stretches time" ([`R2-06`][r206-out]).
+- The studied emulators differ in what the player hears.
+  One promises "Time stretched audio when running outside of 100% speed" ([`R1-40`][r140-audio]);
+  another's FAQ says that "most likely" video and audio frames will then be dropped ([`R1-35`][r135-time]).
+- One fault is recorded at the return: one emulator's fixed faults include "delayed audio
+  after fast forward (2016)" ([`R1-65`][r165-audio]).
+  That the return is where such faults gather is an inference from that one.
+- Two accepted requirements, both `provisional`, left this here: the limit on pitch holds "At normal speed" only
+  ([`REQ-0174`][req174]), and "Sound played faster or slower than normal speed is for RQ2-04" ([`REQ-0173`][req173]).
+- Source: [`R2-06`][r206-out]; [`R1-40`][r140-audio]; [`R1-35`][r135-time]; [`R1-65`][r165-audio]; [`REQ-0173`][req173];
+  [`REQ-0174`][req174].
+  The notes show practice and faults; no research note states the need.
+  The quarter of a second is the project's own figure.
+
+## Acceptance criteria
+
+- Given a test program that plays a steady tone, when it is played at twice and at half normal speed for a minute each,
+  with sound chosen, then the sound output holds no silence longer than 20 ms.
+- Given that program, when it is played at twice normal speed with sound left out, then the output is silent,
+  and the tone returns when normal speed does.
+- Given a test program that flashes the picture and clicks in the same frame,
+  when it is played at 3 times normal speed for a minute and then at normal speed,
+  then from a quarter of a second after the return each click is as far from its flash as before the change,
+  within 10 ms.
+- Given that tone program with sound chosen, when the speed is changed ten times in ten seconds,
+  then the sound output still holds no silence longer than 20 ms, and Rustalgia does not stop.
+
+## Dependencies
+
+- Serves [`REQ-0263`][req263]: a game played faster than normal speed stays pleasant to hear, or silent.
+- Needs [`REQ-0264`][req264]: slow play is the other case.
+- Needs [`REQ-0173`][req173]: sound is brought to the output's rate.
+
+## Notes
+
+- Whether the pitch rises with the speed or is kept is design: the studied emulators do both,
+  and [`REQ-0174`][req174] limits pitch at normal speed only.
+- [`REQ-0173`][req173] checks its limit on folded tones at normal speed; this file sets none away from it.
+- The 20 ms, the 10 ms, the minute, and the quarter of a second are the project's own figures.
+- The emulated sound is part of a result and does not change with the speed ([`REQ-0125`][req125]);
+  this file is about what the player hears.
+- Gaps in the sound at normal speed are for RQ2-07.
+- These checks need only a computer and test programs, with the sound output and the picture read back by the test.
+- A frontend that runs Rustalgia as a core plays the sound itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r135-time]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-time-advances
+[r140-audio]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-audio-is-produced
+[r165-audio]: ../../../research/emulators/multi-system/R1-65-delta.mdx#audio
+[r206-out]: ../../../research/topics/techniques/R2-06-audio.mdx#what-the-output-stage-asks-of-the-core
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req173]: ../../emulation/sound/REQ-0173-bring-sound-to-the-devices-rate-without-folding.mdx
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req263]: REQ-0263-play-faster-than-normal-speed.mdx
+[req264]: REQ-0264-play-slower-than-normal-speed.mdx
