@@ -1,0 +1,78 @@
+---
+id: REQ-0196
+title: Record what an emulated processor did, and find where a run first differs
+category: project-and-engineering
+subcategory: tracing-and-profiling
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Record what an emulated processor did, and find where a run first differs
+
+## Statement
+
+A developer should be able to record, for a chosen stretch of a run,
+each instruction that an emulated processor ran with its emulated time,
+and to find the first point at which that record differs from a reference record.
+
+## Rationale
+
+- A failed test says that something is wrong, and such a record says where.
+  One tool compares a record of each instruction with a trusted emulator's,
+  and finds "the exact tick where your emulator's state diverges" ([`R2-14`][r214-oracle]).
+  That tool supports only the tests of instructions,
+  and warns that small differences of timing can part two working emulators on other tests ([`R2-14`][r214-oracle]).
+  A record is the step after a test fails (inference, in [`R2-14`][r214-oracle]).
+- The record has to be of a chosen stretch.
+  A whole run as text comes to about 51 MB a second for an 8-bit console, and to over 9 GB a second for a faster one
+  (calculated there from assumed figures and from clock rates given from memory, [`R2-14`][r214-trace]).
+- Where the points to record at were added to each console after it was written, the tools came out uneven
+  (inference, in [`R2-14`][r214-reach]).
+- The research has one such service built for every console, and used by the checks of accuracy ([`R2-14`][r214-imp]).
+- Source: [`R2-14`][r214-oracle]; [`R2-14`][r214-trace]; [`R2-14`][r214-reach]; [`R2-14`][r214-imp];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program on each console, when a developer records a stretch of it, then the record holds,
+  for each instruction run, its address, the processor's registers, and the emulated time.
+- Given two records of one stretch that are the same up to one instruction and differ from it on,
+  when they are compared, then that instruction is reported as the first difference.
+- Given the same recording of play run twice, when the same stretch is recorded each time,
+  then the two records are the same.
+- Given a run with recording on and the same run with it off, when their results are compared,
+  then they are the same at every frame.
+- Given an emulated processor of which no such record can be made, when the consoles are checked, then the check fails.
+
+## Notes
+
+- The owner added this sub-category on 2026-12-27, and decided on the same day that this file is a `should`.
+- The statement joins recording and comparing because they are one need:
+  a record is of use only to find where a run first goes wrong.
+- It is `high` because the project needs it, and no `high` requirement on accuracy exists yet for it to serve;
+  RQ2-08 writes those.
+- This is a developer's tool for mending Rustalgia.
+  A trace that a player sees in a debugger looks into the emulated machine as a feature, and is for RQ2-21.
+- Where a reference record comes from, and how much its agreement proves, is for RQ2-08.
+  The research ranks such records: one trusted emulator's shows agreement, not correctness
+  (inference, in [`R2-14`][r214-oracle]).
+- **Legal risk:** a record that prints the bytes of each instruction copies part of the game
+  (inference, in [`R2-14`][r214-legal]).
+  [`REQ-0158`][req158] has the project store no game that it has no right to hold,
+  and a record that holds a game's bytes holds part of one.
+- The fourth criterion is one case of [`REQ-0124`][req124] and of [`REQ-0133`][req133].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[r214-oracle]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#traces-as-test-oracles
+[r214-reach]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#reaching-into-the-core-without-slowing-it
+[r214-trace]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#trace-logs-event-views-code-data-logs-and-profilers
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req158]: ../what-may-be-read/REQ-0158-open-no-page-that-offers-games-firmware-or-keys.mdx

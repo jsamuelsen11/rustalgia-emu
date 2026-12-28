@@ -1,0 +1,73 @@
+---
+id: REQ-0190
+title: Ship nothing that a security advisory affects without an answer
+category: project-and-engineering
+subcategory: dependencies-and-toolchain
+seeds: [A-28]
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Ship nothing that a security advisory affects without an answer
+
+## Statement
+
+Rustalgia must not be released while a published security advisory affects outside code that it is built with,
+unless the advisory is recorded with a reason and a day on which that reason lapses.
+Outside code is what [`REQ-0189`][req189] defines.
+
+## Rationale
+
+- Rustalgia opens files from strangers, and a fault in outside code that reads them is a fault in Rustalgia
+  (the project's reasoning).
+  One advisory of 2026 records a decompressor in which an input of under 128 KB took several gigabytes of memory,
+  and one studied emulator's recorded versions still hold the faulty one ([`R2-11`][r211-libs]).
+- The shared list of advisories for the language held 658 new entries in 2026, against 174 the year before
+  (counted, in [`R4-13`][r413-adv]).
+- A new advisory can arrive against code that has not changed, so a check made only on a change misses it;
+  the research has the check run on every change and every week ([`R4-13`][r413-imp]).
+- An exception with no end stays for good.
+  One studied emulator carries five, each with a reason and none with an end ([`R4-13`][r413-emus]).
+- Source: [`R2-11`][r211-libs]; [`R4-13`][r413-adv]; [`R4-13`][r413-emus]; [`R4-13`][r413-imp]; [`R6-03`][r603-c9];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a change, when it is checked, then the outside code is compared with the published advisories,
+  and an advisory that affects it and has no record fails the check.
+- Given code that has not changed for a week, when the week has passed, then the comparison has run again at least once.
+- Given a recorded advisory whose day has passed, when the comparison runs, then it fails.
+- Given a record of an advisory that lacks a reason or a day, when the comparison runs, then it fails.
+- Given a release that is being prepared while the comparison fails, when the release is checked, then it is not made.
+
+## Dependencies
+
+- Needs [`REQ-0189`][req189]: the recorded versions are what is compared with the advisories.
+
+## Notes
+
+- Seed A-28 said that one named tool "must run on every pull request from the first `Cargo.toml`".
+  The tool and the moment are design and a plan;
+  that the tool is there from the first manifest is the owner's settled point, and it stands in ADR 0016.
+  This file states the need behind it.
+- The seed was `low`.
+  The owner decided on 2026-12-27 that this file is `high`, since it serves no other requirement and a player needs it.
+- **Limit:** the comparison finds only faults that someone has reported.
+  A weekly run would have come after the attack that [`REQ-0189`][req189] describes was over
+  (inference, in [`R4-13`][r413-adv]).
+- Which checks run on every change in general is for RQ2-15.
+  Telling which released builds an advisory affects is for RQ2-10,
+  which holds the list of what a build contains and gathers the checks a release must pass.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r211-libs]: ../../../research/topics/techniques/R2-11-media-formats.mdx#rust-and-c-libraries-and-their-licences
+[r413-adv]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#advisories-malware-and-how-fast-attacks-move
+[r413-emus]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#what-the-rust-emulators-do
+[r413-imp]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#implications-for-rustalgia
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req189]: REQ-0189-build-each-version-from-recorded-inputs.mdx

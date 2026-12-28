@@ -1,0 +1,75 @@
+---
+id: REQ-0179
+title: Take a touch on an emulated screen
+category: emulation
+subcategory: accessories
+level: high
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Take a touch on an emulated screen
+
+## Statement
+
+Rustalgia must let the player touch any point of an emulated touch screen,
+with a finger on the picture or with a pointer, and give the game that point as the console's screen reports it,
+wherever and at whatever size the picture is shown.
+
+## Rationale
+
+- Some DS games cannot be played without the touch screen (from memory).
+  That the 3DS has a touch screen too is also from memory.
+- The console reports a touch in its own terms:
+  on the DS a controller chip beside the system's other small parts turns the touch into a 12-bit position on request
+  ([`R2-13`][r213-present]).
+- The player touches the picture where the [host][g-host] shows it, at whatever size and place a layout gives it.
+  One interface carries a pointer as a position across the game's picture, whatever its size on the screen
+  ([`R2-13`][r213-point]), and one studied emulator sends touches on a second display to the emulated touch screen
+  ([`R3-12`][r312-dual]).
+- A computer has no touch screen, so a pointer must serve.
+- Source: [`R2-13`][r213-present]; [`R2-13`][r213-point]; [`R3-12`][r312-dual]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program that reports the point touched,
+  when the player presses a pointer on each corner and on the centre of the emulated touch screen,
+  then the program reports each of those points.
+- Given the same program, when the picture is shown at twice the size and in another place on the host's screen,
+  then the same presses on the picture give the same reports.
+- Given the same program on a phone, when the player puts a finger on those points of the picture,
+  then the program reports them.
+- Given the same program, when the player drags across the screen, then it reports the points in between, in order,
+  and reports the release.
+- Given a press outside the emulated touch screen, when it is made, then the game sees no touch.
+- Given a replay that holds touches, when it is played, then the result is the same at every frame as when made.
+
+## Dependencies
+
+- Needs [`REQ-0004`][req4]: the touch screen is one of a console's screens, shown with the others.
+- Needs [`REQ-0124`][req124]: a touch is recorded input.
+
+## Notes
+
+- Proposed as `provisional`: the checks with a pointer can run on a computer with the first console
+  that has a touch screen.
+  The third check waits for the test phones of the first phone build, and passing there confirms this file.
+- The owner decided on 2026-12-27 that what games cannot run without is a `must`, and this file is one such.
+- No seed holds this.
+  [`REQ-0004`][req4] and [`REQ-0012`][req12] left touch on a screen to this file.
+- Touch controls drawn over the picture for a console's buttons are seed F-11, for RQ2-04.
+  Where each screen sits on a host, and a second display, are for RQ2-17.
+- A touch with a controller alone, for a host with neither touch nor pointer, is for RQ2-04.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r312-dual]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#dual-screens-and-layout
+[req12]: ../consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req4]: ../consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

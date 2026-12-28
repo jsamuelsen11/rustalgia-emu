@@ -1,0 +1,79 @@
+---
+id: REQ-0170
+title: Turn a console's picture into colour by one stated rule
+category: emulation
+subcategory: picture
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Turn a console's picture into colour by one stated rule
+
+## Statement
+
+Rustalgia must by default turn each console's picture into colours by one rule stated for that console,
+the same on every [host][g-host].
+
+## Rationale
+
+- Some consoles have no fixed colours inside.
+  The NES draws a television signal, "so an RGB palette is one decoding of that signal,
+  and decodings vary by television" ([`R2-04`][r204-screen]).
+- A handheld's screen changes the colours too: the studied handheld emulators offer colour correction,
+  one of them in seven modes ([`R1-92`][r192-class]).
+- With no stated rule, the same game looks different on two hosts or in two versions, and nobody can say which is right
+  (the project's judgement).
+- The studied emulators differ in where the colours are made, in the part that emulates the console or after it
+  (inference, in [`R2-04`][r204-screen]).
+  The research would keep the console's own values to the last step,
+  so that another choice of colours needs no second run ([`R2-04`][r204-imp]).
+- Source: [`R2-04`][r204-screen]; [`R2-04`][r204-imp]; [`R1-92`][r192-class]; the owner's decision of 2026-12-27.
+  The notes give these facts; no research note asks for one stated default, which is the project's judgement.
+
+## Acceptance criteria
+
+- Given each console, when the published description of what Rustalgia emulates is read,
+  then it names the rule that turns the console's picture into colours when no setting is changed.
+- Given a test program that shows every colour its console can make, and no setting changed, when it runs,
+  then each colour shown is the one the stated rule gives.
+- Given the same program, drawn in the reference way of [`REQ-0168`][req168],
+  when it runs on a host with an Arm processor and on a host with an x86 processor,
+  then the colours are the same in every dot.
+- Given a console whose published description names no rule, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: "show its picture" there means in the colours of the stated rule.
+- Needs [`REQ-0168`][req168]: the reference way of drawing, in which the third check compares hosts.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-27, as a `must`, knowing that no note asks for a stated default.
+- The rule is applied after the emulated result: [`REQ-0124`][req124] counts the picture before the host changes it.
+  So another choice of colours changes no result, as [`REQ-0167`][req167] asks.
+- Which rule a console gets is chosen with that console; this file asks only that there is one, and that it is stated.
+  It is the picture's counterpart of [`REQ-0126`][req126].
+- Other colours that a player may choose, such as a handheld screen's, are seed F-09, for RQ2-05.
+- **Legal risk:** filters that imitate a television travel between projects as small files (inference),
+  and several carry no licence or an unstated one ([`R2-04`][r204-screen]).
+  A rule that Rustalgia ships is written from the description of the signal in open references ([`R2-04`][r204-imp]),
+  and [`REQ-0057`][req57] binds it.
+- ADR 0009 also has a picture cross in the console's own values.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r204-imp]: ../../../research/topics/techniques/R2-04-video-2d.mdx#implications-for-rustalgia
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req124]: ../processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req126]: ../processors-memory-and-timing/REQ-0126-give-one-stated-behaviour-where-hardware-varies.mdx
+[req167]: REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req168]: REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx

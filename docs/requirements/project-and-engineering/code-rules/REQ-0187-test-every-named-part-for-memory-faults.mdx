@@ -1,0 +1,71 @@
+---
+id: REQ-0187
+title: Test every named part under a tool that reports memory faults
+category: project-and-engineering
+subcategory: code-rules
+seeds: [A-26]
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Test every named part under a tool that reports memory faults
+
+## Statement
+
+The tests of every part that [`REQ-0186`][req186] lists must run on every change under a tool
+that reports memory faults, where a tool can run the part;
+a part that no tool can run on a change must have its tests run on a device before each release.
+
+## Rationale
+
+- A written reason beside a use does not show that the reason holds; a tool that watches the code run can
+  (the project's reasoning).
+- Such a tool checks one run, and "fundamentally cannot ensure that your code is sound",
+  so it finds only what the tests exercise ([`R4-13`][r413-tools]).
+- One such tool cannot follow a call into another language,
+  so it never reaches the bridges to a phone's system or to a libretro frontend (inference, in [`R4-13`][r413-tools]).
+  Those parts are left to other tools, and to tests on a device ([`R4-13`][r413-tools]).
+- A study that did follow such calls found 46 cases of undefined or unwanted behaviour in 37 libraries
+  ([`R4-04`][r404-check]; a preprint).
+- The owner settled that every part with raw pointers runs under such a tool ([`R6-03`][r603-c9]).
+- Source: [`R4-13`][r413-tools]; [`R4-04`][r404-check]; [`R6-03`][r603-c9].
+
+## Acceptance criteria
+
+- Given each listed part that a tool can run, when a change is checked, then the part's tests run under the tool,
+  and a fault that the tool reports fails the check.
+- Given a listed part that has no test, when a change is checked, then the check fails.
+- Given a listed part that calls into a phone's system, when a release is prepared,
+  then a record shows that its tests ran on an iPhone and on an Android phone,
+  under a tool that reports memory faults wherever that host has one.
+- Given a test that reads past the end of its memory inside a listed part, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0186`][req186]: the listed parts are the only code that can break memory safety,
+  so they are tested for it.
+
+## Notes
+
+- Proposed as `provisional`: the third criterion needs the test phones and the Mac
+  that come with the first phone build ([`R6-05`][r605-rec]), and nothing else is bought for it.
+  The first run of those tests on an iPhone and on an Android phone confirms it.
+- Seed A-26 named Miri, "with sanitisers where Miri cannot reach".
+  The tools are design, which ADR 0016 holds:
+  "Every crate with raw pointers runs under Miri" is the owner's settled point, and it stands there.
+- **Risk:** the research lists no such tool for an iPhone ([`R4-04`][r404-check]),
+  so on that host the tests on a device may be the only check.
+- Which checks run on every change in general, and which before a release, is for RQ2-15.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r404-check]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#checking-unsafe-code-across-the-boundary
+[r413-tools]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#tools-that-check-unsafe-code
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req186]: REQ-0186-confine-memory-unsafe-code-to-named-parts.mdx

@@ -1,0 +1,81 @@
+---
+id: REQ-0195
+title: Show where a full-speed build spends its time
+category: project-and-engineering
+subcategory: tracing-and-profiling
+level: high
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Show where a full-speed build spends its time
+
+## Statement
+
+A developer should be able to measure, on every [host][g-host] whose system offers a means to measure,
+where a measuring build of Rustalgia spends its processor time, by function.
+A measuring build is one that differs from the release build only in settings that a published list names,
+and that runs no more than a stated share slower.
+
+## Rationale
+
+- Rustalgia has floors for speed on phones and on computers, from [`REQ-0042`][req42] to [`REQ-0046`][req46],
+  and a floor that is missed can be mended only once it is known where the time goes (the project's reasoning).
+- A slow build misleads.
+  Without a mark in the app, Android lets only a debuggable build be measured,
+  and such builds "aren't useful for measuring timing accurately" ([`R4-09`][r409-prof]).
+- The host matters too: one phone maker says
+  that measuring on a device gives "higher-fidelity measurements" than its simulator ([`R4-09`][r409-prof]).
+- A record names functions only if the build keeps the information for it,
+  so the research adds a build made for measuring beside the release build ([`R4-09`][r409-rec]).
+- Code that Rustalgia makes at run time has no names of its own.
+  One studied emulator writes a map of each block it makes, so that a measurement can name them ([`R4-09`][r409-prof]).
+- Source: [`R4-09`][r409-prof]; [`R4-09`][r409-rec]; [`R4-09`][r409-imp]; the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given each computer host and each test phone, and a measuring build that runs a test program,
+  when a developer records a stretch of it, then the record names Rustalgia's functions and the time spent in each.
+- Given a measuring build and the release build, when they are compared,
+  then they differ only in the settings that the published list names,
+  and the measuring build runs the same test program no more than 5 percent slower.
+- Given a console that runs through code made at run time, when a stretch is recorded,
+  then the record names the blocks of that code and the time spent in each.
+- Given a host on which no such record can be made, when the hosts are checked, then the check fails,
+  unless the published list of settings names the host as one whose system offers no means.
+
+## Notes
+
+- Proposed as `provisional`: the check on phones needs the test phones and the Mac
+  that come with the first phone build ([`R6-05`][r605-rec]), and nothing else is bought for it.
+  The third criterion waits for the first console that runs through code made at run time.
+  The first record made on an iPhone and on an Android phone, and the first with such a console, confirm it.
+- The owner added this sub-category on 2026-12-27, and decided on the same day that this file is a `should`.
+- The 5 percent of the second criterion is a first figure of the project's, and is marked as one:
+  no research note gives a figure for how close such a build must be to the release build's speed.
+  The first measuring build of the real code confirms it or changes it.
+- **Risk:** the research covers Linux, macOS, Windows, iOS, and Android only ([`R4-09`][r409-prof]),
+  and no handheld or television is bought for this file.
+  On those hosts the file is unchecked until the project owns one, or the list names the host.
+- The hosts whose systems offer no means to measure are named in this file's published list of settings.
+  That list is a developer's document, and is not the list for players that [`REQ-0041`][req41] asks for.
+- That code made at run time is named by block is the project's reading of the one emulator the research cites,
+  which writes a map of each block ([`R4-09`][r409-prof]).
+- Today's design is the research's: a build for measuring, and each host's own tools ([`R4-09`][r409-rec]).
+- What a performance measurement must do is for RQ2-08, and the figures a player sees are for RQ2-07.
+- What a build for players must leave out is in [`REQ-0197`][req197].
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r409-imp]: ../../../research/topics/rust-stack/R4-09-performance.mdx#implications-for-rustalgia
+[r409-prof]: ../../../research/topics/rust-stack/R4-09-performance.mdx#profiling-builds-and-sampling-profilers-on-each-host
+[r409-rec]: ../../../research/topics/rust-stack/R4-09-performance.mdx#recommendation
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req197]: REQ-0197-leave-networked-tracing-out-of-a-players-build.mdx

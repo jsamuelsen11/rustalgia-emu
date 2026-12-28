@@ -1,0 +1,76 @@
+---
+id: REQ-0188
+title: Give the same result whatever a build contains
+category: project-and-engineering
+subcategory: code-rules
+level: low
+priority: must
+status: draft
+date: 2026-12-27
+---
+
+# Give the same result whatever a build contains
+
+## Statement
+
+Two builds of one version of Rustalgia that both hold a console must give the same emulated result
+for it on one [host][g-host], whatever else each build holds and whether it was made for testing or for release.
+The result is what [`REQ-0124`][req124] defines.
+
+## Rationale
+
+- A check proves something about the build that players get only if the two behave alike (the project's reasoning).
+  In one studied emulator the exact processor paths are build options that no release turns on,
+  and in another the capture of cycles is one, "so the tested build is not the shipped one" ([`R1-67`][r167-poor]).
+- The build tool joins the options that every part of a build asks for.
+  An option that changes behaviour then changes the machine for every other user of that part
+  (inference, in [`R4-01`][r401-crates]).
+- A build made for testing checks arithmetic that a release build lets wrap,
+  so code that relies on wrapping stops in one and goes on in the other (inference, in [`R4-01`][r401-prof]).
+- The research keeps build options for optional parts and for hardware,
+  and makes levels of accuracy settings at run time ([`R4-01`][r401-rec]).
+- Source: [`R1-67`][r167-poor]; [`R4-01`][r401-crates]; [`R4-01`][r401-prof]; [`R4-01`][r401-rec];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a build that holds every console and a build that holds one, of the same version and on one host,
+  when the same recording of play is replayed on both for that console, then the result is the same at every frame.
+- Given a build made for testing and a build made for release, of the same version and on one host,
+  when the same recording is replayed on both, then the result is the same at every frame.
+- Given a build with the tools for developers in it and a build without them, on one host,
+  when the same recording is replayed on both, then the result is the same at every frame.
+- Given a build option that changes the result of one instruction, and a test program that uses that instruction,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: what a build holds is not among the things that may change a result.
+- Needs [`REQ-0127`][req127]: a choice that changes a result is a setting, stated as one.
+
+## Notes
+
+- No seed holds this.
+  ADR 0016 holds the rule as "A build feature chooses what a build contains, never how a core behaves".
+- The owner decided on 2026-12-27 that this is a file of its own, and not a criterion of [`REQ-0124`][req124].
+- A build made for testing and a build made for release may end differently after a fault in Rustalgia itself,
+  since one may stop where the other goes on.
+  The same result holds up to that point.
+- The result is compared on one host; what holds between hosts is in [`REQ-0124`][req124].
+- A build that lacks a console, or a way of running a processor, does not offer it;
+  [`REQ-0039`][req39] and [`REQ-0131`][req131] hold what follows.
+- How the replays are made and compared, and when, is for RQ2-08.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r167-poor]: ../../../research/emulators/multi-system/R1-67-rust-emulators.mdx#what-works-poorly
+[r401-crates]: ../../../research/topics/rust-stack/R4-01-rust-core-architecture.mdx#crates-features-and-targets
+[r401-prof]: ../../../research/topics/rust-stack/R4-01-rust-core-architecture.mdx#build-profiles-generated-tables-and-compile-cost
+[r401-rec]: ../../../research/topics/rust-stack/R4-01-rust-core-architecture.mdx#recommendation
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req131]: ../../emulation/processors-memory-and-timing/REQ-0131-give-the-same-result-however-a-processor-is-run.mdx

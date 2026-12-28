@@ -1,0 +1,83 @@
+---
+id: REQ-0191
+title: Build with the compiler of each Linux channel
+category: project-and-engineering
+subcategory: dependencies-and-toolchain
+seeds: [A-29]
+level: low
+priority: should
+status: draft
+date: 2026-12-27
+---
+
+# Build with the compiler of each Linux channel
+
+## Statement
+
+Rustalgia should build from its source with the compiler that each Linux channel it is offered through builds with,
+unless the channel's package of Rustalgia brings its own compiler.
+A Linux channel is a store or a distribution that builds Rustalgia itself, from source.
+
+## Rationale
+
+- The research recommends one such store as Rustalgia's main channel on Linux ([`R3-07`][r307-rec]).
+  A package built there compiles with the store's own compiler, which caps the newest that Rustalgia may need,
+  unless the package brings its own (inference, in [`R4-13`][r413-build]).
+- These channels trail the newest compiler: that store by two releases, and one distribution's newest branch by one,
+  when the research looked ([`R4-13`][r413-build]).
+  A project that asks for the newest compiler cannot be built by either (calculated, in [`R4-13`][r413-tc2]).
+- Outside code pushes the other way.
+  One package that Rustalgia may use needs a compiler three releases behind the newest,
+  and its need rises about one release every six weeks (calculated, in [`R4-13`][r413-imp]).
+- Source: [`R3-07`][r307-rec]; [`R4-13`][r413-build]; [`R4-13`][r413-tc2]; [`R4-13`][r413-imp];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given the oldest compiler that Rustalgia says it builds with, when its source is built with that compiler,
+  then it builds, and its tests pass.
+- Given each Linux channel that Rustalgia is offered through,
+  when the channel's compiler is compared with that oldest compiler, then the channel's is not the older,
+  or Rustalgia's package for that channel brings its own compiler.
+- Given a change that uses a part of the language newer than that oldest compiler, when the change is checked,
+  then the check fails.
+- Given a change that raises the oldest compiler above a channel's, when the change is checked,
+  then the check fails until the change names the channel that can no longer build Rustalgia.
+
+## Dependencies
+
+- Serves [`REQ-0028`][req28]: a Linux channel that builds from source can offer Rustalgia only if it can build it.
+- Needs [`REQ-0189`][req189]: the compiler that Rustalgia's own builds use is recorded there.
+
+## Notes
+
+- Proposed as `provisional`: which Linux channels Rustalgia is offered through is for RQ2-14,
+  and no build at the oldest compiler has been made yet.
+  The choice of channels, and the first such build of the real code, confirm it.
+- This is the second half of seed A-29, which said the workspace must "declare one minimum Rust version".
+  The seed and ADR 0016 make it a `must`.
+  The owner decided on 2026-12-27 that it is a `should`:
+  outside code can ask for a newer compiler through no fault of the project,
+  and a release can still ship everywhere else.
+  ADR 0016's check at the oldest compiler stands.
+- How the oldest compiler is chosen is design, which ADR 0016 holds as a written rule.
+  ADR 0016's list of work created asked for a requirement for that rule, and none is written: the rule picks a design,
+  and the need behind it is this file.
+- **Risk:** the stable releases of distributions lag far behind.
+  When the research looked, one's stable release was 15 releases behind the newest compiler,
+  and another's long-term release 7 ([`R4-13`][r413-build]).
+  Which channels count therefore decides whether this file can be met, and that list is RQ2-14's.
+- [`REQ-0078`][req78] asks that a person can build Rustalgia from its source with the tools its instructions name;
+  this file is about the tools a channel already has.
+
+## Change log
+
+- 2026-12-27: first version.
+
+[r307-rec]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#recommendation
+[r413-build]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#what-builders-and-dependencies-need
+[r413-imp]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#implications-for-rustalgia
+[r413-tc2]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#toolchain-2-latest-stable-only
+[req28]: ../../platforms/supported-devices/REQ-0028-run-on-linux.mdx
+[req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
+[req189]: REQ-0189-build-each-version-from-recorded-inputs.mdx
