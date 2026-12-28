@@ -37,11 +37,9 @@ or a settings file, whole.
   when the stand-in cuts the power at each step of the writing in turn,
   then the next start finds the earlier version or the new one, whole, every time.
 - Given the same check with a state and with the settings, when it is run, then the same holds.
-- Given a write that Rustalgia has reported to the player as stored, when the stand-in cuts the power afterwards,
-  then the next start finds the new version.
 - Given a stand-in that removes the drive in place of cutting the power, when the first check is run,
   then the same holds, and [`REQ-0113`][req113] says what the player sees during play.
-- Given a build that counts a file as stored before the storage has confirmed it, when the third check runs,
+- Given a build that writes a new version over the earlier one in place, when the first check runs,
   then the check fails.
 
 ## Dependencies

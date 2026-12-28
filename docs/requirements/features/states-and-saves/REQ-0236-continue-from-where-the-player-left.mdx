@@ -20,11 +20,10 @@ and offer to continue from that moment when the game is next opened.
 
 - Many games save only at certain places, and a player who has to stop cannot always reach one.
   A player on a phone stops often and for a short time (the project's judgement).
-- Three studied emulators keep states by themselves.
-  In one, automatic states "are made periodically in the background" ([`R1-65`][r165-states]);
-  one documents a way to continue quickly ([`R1-66`][r166-states]);
+- Two studied emulators keep states by themselves.
+  In one, automatic states "are made periodically in the background" ([`R1-65`][r165-states]),
   and one added a state that it keeps by itself to make loading recoverable ([`R1-51`][r151-state]).
-- Source: [`R1-65`][r165-states]; [`R1-66`][r166-states]; [`R1-51`][r151-state]; the owner's decision of 2026-12-28.
+- Source: [`R1-65`][r165-states]; [`R1-51`][r151-state]; the owner's decision of 2026-12-28.
   The notes show the practice; no research note states the need, which is the project's judgement.
 
 ## Acceptance criteria
@@ -33,11 +32,9 @@ and offer to continue from that moment when the game is next opened.
   then Rustalgia offers to continue, and taking the offer goes on from that frame.
 - Given the same offer, when the player declines it, then the game starts from its file,
   with its [save data][g-save] as the game last wrote it.
-- Given a game left a hundred times, when the states the player made are compared with what they were,
-  then each is the same to the byte, as [`REQ-0237`][req237] asks.
 - Given a device with no room left, when the player leaves a game, then Rustalgia says that the moment is not kept,
-  does not hold the player in the game, and the game's save data is written as before.
-- Given a kept state that cannot be continued, such as one whose game file has since been replaced by another,
+  does not hold the player in the game, and the game's save data is unchanged.
+- Given a kept state that cannot be continued, such as one that needs a firmware file that is now missing,
   when the game is next opened, then it starts from its file, and Rustalgia says why it did not offer to continue.
 - Given a build that keeps no state when a game is left, when the first check runs, then the check fails.
 
@@ -57,6 +54,8 @@ and offer to continue from that moment when the game is next opened.
   A game that the system puts in the background, suspends, or ends is for RQ2-13,
   and a game that ends in a fault is for RQ2-07.
 - A clock in the game moves forward by the time away, as [`REQ-0243`][req243] says.
+- That the states the player made stay as they are, however often a game is left,
+  is the first check of [`REQ-0237`][req237].
 - Risk: one store's rules bar "excessive write cycles to the solid state drive",
   which bounds how often a state that Rustalgia keeps by itself is written (inference, in [`R3-02`][r302-law]).
   This file asks for one write when a game is left.
@@ -71,7 +70,6 @@ and offer to continue from that moment when the game is next opened.
 [g-state]: ../../../glossary/terms.mdx#save-state
 [r151-state]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#how-state-is-saved
 [r165-states]: ../../../research/emulators/multi-system/R1-65-delta.mdx#save-states
-[r166-states]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#saves-states-and-sync
 [r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
 [req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
 [req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx

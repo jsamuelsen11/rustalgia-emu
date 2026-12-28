@@ -15,7 +15,7 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must be able to capture an emulated machine and put it back, the two together,
-in at most one tenth of the console's frame time, on the machine that the console's speed floor names.
+in at most one tenth of the console's frame time on average, on each machine that a speed floor names for the console.
 
 ## Rationale
 
@@ -24,13 +24,13 @@ in at most one tenth of the console's frame time, on the machine that the consol
   (calculated, in [`R2-07`][r207-cut]).
 - The research asks that the capture is "exact for audio state and cheap enough
   for several per frame" ([`R2-07`][r207-imp]),
-  and names "one exact, cheap snapshot" among what the features rest on ([`R1-92`][r192-core]).
-- No source gives a time.
-  "No source read gives the time of a save or load per frame for any core" ([`R2-08`][r208-ra]),
-  and no note says how long a capture may take ([`R6-04`][r604-num]).
+  and names "One exact, cheap snapshot" among what the features rest on ([`R1-92`][r192-core]).
+- No source gives a time for a capture in memory.
+  "No source read gives the time of a save or load per frame for any core, apart from PPSSPP's file-save stall,
+  which includes compression" ([`R2-08`][r208-ra]), and no note says how long a capture may take ([`R6-04`][r604-num]).
 - The nearest figure is a calculation: at an assumed copy rate of 10 GB/s, a 5 MB state takes about 0.5 ms to copy
   (calculated, in [`R2-08`][r208-ra]; the rate is an assumption).
-  A capture and a restore are two copies, about 1 ms; a tenth of a 60 Hz frame is 1.67 ms.
+  A capture and a restore are two copies, about 1 ms (inference); a tenth of a 60 Hz frame is 1.67 ms.
 - Source: [`R2-07`][r207-imp]; [`R2-07`][r207-cut]; [`R2-08`][r208-ra]; [`R1-92`][r192-core]; [`R6-04`][r604-num];
   the owner's decision of 2026-12-28.
   The notes give the need; no research note gives the figure, which is the project's first figure.
@@ -39,12 +39,8 @@ in at most one tenth of the console's frame time, on the machine that the consol
 
 - Given a console and the slowest program of its [benchmark set][g-bench],
   when its machine is captured and put back once in every frame for 15 minutes,
-  on the machine that the console's speed floor names,
+  on each machine that a speed floor names for the console,
   then a capture and a restore together take at most one tenth of the console's frame time on average.
-- Given the same run, when it is compared with a run with no capture and no restore,
-  then the result is the same at every frame.
-- Given a machine captured at a stop part of the way through a frame, when it is put back and goes on,
-  then the result is the same at every frame as in a run that did not stop.
 - Given each console, when the record of its measurements is read,
   then it holds the time that a capture and a restore took.
 - Given a build in which a capture and a restore together take more than one tenth of a frame,
@@ -53,16 +49,18 @@ in at most one tenth of the console's frame time, on the machine that the consol
 ## Dependencies
 
 - Serves [`REQ-0228`][req228]: the features that put a machine back every frame need the state to be cheap.
-- Needs [`REQ-0042`][req42]: the first of the speed floors, each of which names the machine its console is measured on.
+- Needs [`REQ-0042`][req42]: the first of the speed floors, which name the machines a console is measured on.
 
 ## Notes
 
 - Proposed as `provisional`: one tenth of a frame is a first figure, which the owner accepted on 2026-12-28.
   The first measurement of capture and restore for each console confirms it or replaces it,
   which the research leaves as an open question ([`R2-08`][r208-open]).
-- For the 8- and 16-bit consoles the machine is the [reference board][g-board],
-  which the project has planned to obtain and does not yet have.
+- The machines are those of the speed floors, from [`REQ-0042`][req42] on: the [reference board][g-board],
+  a flagship phone, and the reference computer, as each floor names them for a console.
+  The board and the phones are planned and not yet owned.
   No check here needs a machine that the speed floors do not already name.
+- That a machine put back goes on exactly is [`REQ-0228`][req228]'s, and its first two checks show it.
 - Risk: a console with a large memory may not meet a tenth of a frame; nothing measures it.
   Its measurement then changes this file for that console.
 - This rewrites seed A-17: "A core must capture and restore an exact snapshot in memory at any frame boundary,

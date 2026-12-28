@@ -26,8 +26,9 @@ and restore it so that play continues exactly as in a run that was never interru
   that is incomplete or wrong (inference, in [`R2-08`][r208-det]).
 - The end of a frame is not enough.
   A phone can stop a program at any moment, and the research asks that the machine "stops cleanly at any return,
-  writes a resume state on demand" ([`R3-04`][r304-rec]),
-  and gives "a full snapshot as bytes" at "a stop at any return of the run call" ([`R3-02`][r302-rec]).
+  writes a resume state on demand" ([`R3-04`][r304-rec]).
+  For an iPhone it lists "a stop at any return of the run call" and "a full snapshot
+  as bytes" among what must be allowed ([`R3-02`][r302-rec]).
 - The research names the test: save, load, and compare with an uninterrupted run ([`R2-08`][r208-test]).
 - Source: [`R1-92`][r192-base]; [`R1-92`][r192-core]; [`R2-08`][r208-det]; [`R2-08`][r208-test]; [`R3-04`][r304-rec];
   [`R3-02`][r302-rec]; the owner's decision of 2026-12-28.
@@ -39,8 +40,6 @@ and restore it so that play continues exactly as in a run that was never interru
   then every frame and the final state are the same as in a run that was never interrupted.
 - Given the same replay, when the state is saved at a stop part of the way through a frame, then the same holds.
 - Given the same state, when Rustalgia is closed and opened before the state is restored, then the same holds.
-- Given a console whose processor Rustalgia can run in more than one way,
-  when a state saved under one way is restored under each, then the same holds.
 - Given a test program that plays a sound, writes its [save data][g-save], and reads a controller in one frame,
   when a state is saved in that frame and restored, then the sound, the save data,
   and the controls go on as in a run that was never interrupted.
@@ -62,9 +61,13 @@ and restore it so that play continues exactly as in a run that was never interru
 - This answers what [`REQ-0130`][req130] and [`REQ-0134`][req134] left to RQ2-03: a state is taken at a stop,
   and a machine is put back to an earlier moment.
 - The owner decided on 2026-12-28 to write no file of its own for a state made under one way of running a processor
-  and continued under another; [`REQ-0131`][req131] holds it, and the fourth check here runs it.
-- The checks hand a restored machine the clock time that was recorded when the state was saved,
-  as [`REQ-0243`][req243] allows.
+  and continued under another; [`REQ-0131`][req131] holds it, and its second check is the one that runs it.
+- A state holds the machine's save memory as it stood, so a restored game finds the save data of that moment.
+  ADR 0011 says of a state's file that "Battery saves are not in it";
+  this file reads that line as being about the save file that is kept beside a state,
+  and [`REQ-0238`][req238] guards that file.
+- The checks restore each state with no device time passed since it was made,
+  so that [`REQ-0243`][req243] moves no clock.
 - The 600 frames of the first check are the seed's figure, and no research note gives one.
 - How fast a machine is captured and put back is [`REQ-0229`][req229]'s.
   A state on another [host][g-host] is [`REQ-0036`][req36]'s.
@@ -88,5 +91,6 @@ and restore it so that play continues exactly as in a run that was never interru
 [req130]: ../../emulation/processors-memory-and-timing/REQ-0130-stop-a-machine-at-any-stated-moment.mdx
 [req131]: ../../emulation/processors-memory-and-timing/REQ-0131-give-the-same-result-however-a-processor-is-run.mdx
 [req134]: ../../emulation/processors-memory-and-timing/REQ-0134-leave-no-trace-of-discarded-play.mdx
+[req238]: REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req229]: REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx
 [req243]: REQ-0243-bring-a-loaded-states-clock-forward.mdx

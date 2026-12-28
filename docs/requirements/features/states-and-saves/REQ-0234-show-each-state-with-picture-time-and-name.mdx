@@ -21,11 +21,11 @@ and the time it was made, and should let the player name it.
 
 - A player with many states has to find the right one, and a state's contents say nothing to a person.
 - A picture stored with the state recurs among the studied emulators,
-  for example in four of the popular ones ([`R1-92`][r192-base]).
+  for example in four of them ([`R1-92`][r192-base]).
 - In one studied frontend, states "carry a screenshot, a time, a core label,
   and a sync status" ([`R1-66`][r166-states]), and another offers "infinite named savestates" ([`R1-64`][r164-states]).
-- Source: [`R1-92`][r192-base]; [`R1-66`][r166-states]; [`R1-64`][r164-states]; the owner's decision of 2026-12-28.
-  The notes show the practice; no research note states the need for a time or a name, which is the project's judgement.
+- Source: [`R1-92`][r192-base]; [`R1-66`][r166-states]; [`R1-64`][r164-states].
+  The notes show the practice; no research note for the time or the name; the project's judgement.
 
 ## Acceptance criteria
 
@@ -36,8 +36,6 @@ and the time it was made, and should let the player name it.
   in the device's own time zone.
 - Given a state that the player has named, when Rustalgia is closed and opened, then the state is listed with that name,
   and a state with no name is listed with its picture and its time.
-- Given two devices that make a state of the same game at the same frame, when the two states are compared,
-  then nothing in the picture, the time, or the name tells which device made which, as [`REQ-0086`][req86] asks.
 - Given a build in which the picture shown with a state is of another frame than the state's, when the first check runs,
   then the check fails.
 
@@ -56,7 +54,9 @@ and the time it was made, and should let the player name it.
   The seed's check named "the frame shown"; the pull request lists that reading.
 - **Legal risk:** the picture is a frame of the game, so a player who passes a state on hands that frame over too.
   [`REQ-0117`][req117] and [`REQ-0119`][req119] record the wider risk, that a state can hold parts of a game.
-- A name is something the player typed, which [`REQ-0086`][req86] does not cover.
+- [`REQ-0086`][req86] holds for a state's picture and time, and its fourth check is the one that shows it.
+  A name that Rustalgia gives a state by default identifies nothing;
+  a name that the player types is the player's own choice of what to put in a file they may share.
 - ADR 0011 also has a state's file hold a picture of the screen.
 
 ## Change log

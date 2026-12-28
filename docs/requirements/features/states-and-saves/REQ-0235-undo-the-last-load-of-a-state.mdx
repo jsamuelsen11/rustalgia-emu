@@ -35,6 +35,8 @@ and go on from the moment before the load.
   and every later frame is the same as in a run where nothing was loaded.
 - Given a test program whose [save data][g-save] was set aside by the load, as [`REQ-0238`][req238] has it,
   when the load is undone, then the program finds the save data it had before the load.
+- Given a test program that reads a clock, and a load that moved the clock as [`REQ-0243`][req243] has it,
+  when the load is undone, then the clock is as it was at the moment before the load.
 - Given a game in which no state has been loaded, when the player asks to undo a load,
   then nothing changes and Rustalgia says there is nothing to undo.
 - Given a load that was refused, when the player asks to undo a load, then the game does not change,
@@ -53,6 +55,8 @@ and go on from the moment before the load.
 - The undo reaches the last load only, and only while the game stays open.
   That limit is the project's reading of the seed's "the last load", and is listed for the owner.
 - An undo puts back the exact moment, clock and all; [`REQ-0243`][req243] moves no clock at an undo.
+  The checks of an undo against [`REQ-0238`][req238] and [`REQ-0243`][req243] are kept here,
+  since those two are `must` and this file is a `should`.
 - Getting back a state that a new one replaced is not asked for; [`REQ-0237`][req237] guards against that loss.
 - Going back through earlier play step by step is rewind, for RQ2-05.
 

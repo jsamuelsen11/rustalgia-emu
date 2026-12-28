@@ -70,14 +70,14 @@ The setting of a clock is everything the clock holds, with the moment at which i
   A console's own settings, such as a time that the player sets in place of the device's, are settings and are RQ2-11's,
   even where the real console kept them beside its clock.
 - A [state][g-state] holds the clock as part of the machine,
-  and a stored state that is loaded has its clock set again as at a start, as [`REQ-0243`][req243] says;
-  the question was left to RQ2-03.
+  and a stored state that is loaded has its clock moved forward by the device time that passed since it was made,
+  as [`REQ-0243`][req243] says; the question was left to RQ2-03.
 - No seed holds this.
 
 ## Change log
 
 - 2026-12-28: a note that a state brings the clock it was saved with was reworded,
-  since a loaded state's clock is set again as at a start, after the owner's decision on RQ2-03.
+  since a loaded state's clock moves forward by the device time that passed, after the owner's decision on RQ2-03.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data

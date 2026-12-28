@@ -38,8 +38,6 @@ whatever has changed since in how [save states][g-state] are kept.
   save data that a test program wrote, when each is opened with its program, then the program finds its save.
 - Given a kept backup file from every earlier release, when each is brought back on an emptied device,
   then every save and setting in it is there, and its states load as [`REQ-0230`][req230] says.
-- Given a backup file that the project made with the mark of a later release, when it is brought back,
-  then it is refused with a message that names the release that made it, and nothing on the device changes.
 - Given an earlier release with no save data and no backup in the collection, when the check runs, then the check fails.
 - Given a build in which one item of the collection is not read, when a release is to be made from it,
   then the check fails and no release is made.
@@ -60,6 +58,8 @@ whatever has changed since in how [save states][g-state] are kept.
 - The owner agreed by name on 2026-12-28 to the half of this file on backups, knowing that no note supports it.
   It answers what [`REQ-0117`][req117] left to RQ2-03.
 - That a stored setting keeps its meaning in a later release is for RQ2-11.
+- A backup that a later release made in a form this release does not know is a file it cannot use,
+  which [`REQ-0089`][req89] refuses with a message and with nothing changed.
 - The collection holds only what the project's own test programs wrote.
 
 ## Change log
@@ -73,6 +73,7 @@ whatever has changed since in how [save states][g-state] are kept.
 [r208-fmt]: ../../../research/topics/techniques/R2-08-save-states.mdx#formats-and-how-long-their-states-last
 [r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
 [r603-c4]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-4-the-state-format
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
 [req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
 [req119]: ../../data-and-storage/backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
 [req230]: REQ-0230-load-every-state-of-an-earlier-release.mdx

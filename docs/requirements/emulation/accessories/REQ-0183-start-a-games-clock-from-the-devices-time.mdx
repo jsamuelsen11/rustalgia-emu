@@ -76,8 +76,10 @@ and must from then on advance only with emulated time.
   and is listed for the owner.
 - "When a game starts" is a start from the game's file or a reset by the player.
   A [save state][g-state] holds the clock as part of the machine.
-  When a stored state is loaded, the clock is set again as at a start, as [`REQ-0243`][req243] says;
-  the question was left to RQ2-03.
+  The load of a stored state is the one other moment at which the device's time moves a clock:
+  the clock then moves forward, from the value in the state, by the device time that passed since the state was made,
+  as [`REQ-0243`][req243] says.
+  "From then on" in the statement is read with that; the question was left to RQ2-03.
 - What is kept of a clock with a game's save, and what a save made by another emulator carries, are for RQ2-12.
 - A time that the player sets in place of the device's is a setting, for RQ2-11.
 - In an online session every player's machine takes the one recorded start time, as [`REQ-0125`][req125] asks;
@@ -85,13 +87,16 @@ and must from then on advance only with emulated time.
 - No seed holds this.
   ADR 0009 also has the host's time enter only through a clock whose mode is saved.
 - ADR 0010 lets the host's time enter at a load, at a reset, or at a frame boundary.
-  This default is narrower, a start and a reset only, and is not in conflict with it.
+  This default is narrower: a start, a reset, and the load of a stored state,
+  where [`REQ-0243`][req243] takes the device time that passed as a recorded input.
+  It is not in conflict with it.
 - The 60 minutes, the 10 minutes, and the 24 hours of the checks are the project's own figures.
 
 ## Change log
 
-- 2026-12-28: a note that a restored state brings the clock it was saved with was reworded,
-  since a loaded state's clock is set again as at a start, after the owner's decision on RQ2-03.
+- 2026-12-28: two notes were reworded, the one that a restored state brings the clock it was saved with,
+  and the one that the device's time enters at a start and a reset only,
+  since a loaded state's clock moves forward by the device time that passed, after the owner's decision on RQ2-03.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state

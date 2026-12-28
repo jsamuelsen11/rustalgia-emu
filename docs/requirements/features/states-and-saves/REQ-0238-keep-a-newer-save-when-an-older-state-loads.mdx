@@ -40,11 +40,11 @@ it must set that save data aside as it stood before the load, tell the player, a
 - Given that load, when the player brings B back and the game is started from its file, then the program finds B.
 - Given the same case on a console that saved to a memory card, and on one that kept saves in storage of its own,
   when the state is loaded, then the same holds for the card and for the storage.
-- Given a card that two test programs share, a state of the first, and a save that the second wrote afterwards,
-  when the state is loaded, then the second program's save is in what was set aside, and can be brought back.
+- Given a card that two test programs share, where Rustalgia offers one ([`REQ-0206`][req206]), a state of the first,
+  and a save that the second wrote afterwards, when the state is loaded,
+  then the second program's save is in what was set aside, and can be brought back.
 - Given a state and save data that has not changed since the state was made, when the state is loaded,
   then nothing is set aside and no message is shown.
-- Given a load that set save data aside, when the load is undone, then the program finds B again.
 - Given a build in which B is on the device nowhere after the load, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -64,7 +64,12 @@ it must set that save data aside as it stood before the load, tell the player, a
 - This answers what [`REQ-0178`][req178], [`REQ-0205`][req205], and [`REQ-0208`][req208] left to RQ2-03.
 - Save data that is set aside is the player's file, kept where [`REQ-0100`][req100] says.
   How long it is kept, and how many are kept, is design; none is removed unasked while it is the only copy.
-- The undo of the sixth check is [`REQ-0235`][req235]'s.
+- An undo of the load brings the save data back too; [`REQ-0235`][req235] holds that, and checks it.
+- A state holds the machine's save memory as it stood, which is why the program finds A after the load.
+  ADR 0011 says of a state's file that "Battery saves are not in it".
+  This file reads that line as being about the save file kept beside a state, which is what is set aside here;
+  if the ADR means that a load leaves the machine's save memory alone, this file departs from it,
+  by the owner's decision above.
 - No seed holds this.
 
 ## Change log
@@ -83,6 +88,7 @@ it must set that save data aside as it stood before the load, tell the player, a
 [req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
 [req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
 [req205]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req206]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0206-let-chosen-games-share-a-card.mdx
 [req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
 [req208]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx
 [req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
