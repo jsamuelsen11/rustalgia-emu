@@ -1,0 +1,62 @@
+---
+id: REQ-0280
+title: Enter text with a controller alone
+category: features
+subcategory: controls
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Enter text with a controller alone
+
+## Statement
+
+Wherever Rustalgia asks the player for text,
+it should let them enter it with a controller or a television's remote control alone.
+
+## Rationale
+
+- A handheld and a television have no keyboard ([`REQ-0030`][req30]; [`REQ-0031`][req31]).
+  A name for a save state or a game, or a search, would stop the player there (inference).
+- The makers of two kinds of handheld ask for it.
+  One store's badge requires "text entry by controller through Steam's on-screen keyboard
+  or the game's own" ([`R3-10`][r310-makers]); the other's pages "ask
+  for an automatic on-screen keyboard" ([`R3-12`][r312-hh]).
+- One studied emulator "tells the host when a text field gains focus,
+  so the host can open an on-screen keyboard" ([`R4-07`][r407-overlay]).
+- [`REQ-0030`][req30] left it here: "Entering text with a controller is for RQ2-04".
+- Source: [`R3-10`][r310-makers]; [`R3-12`][r312-hh]; [`R4-07`][r407-overlay]; [`REQ-0030`][req30].
+
+## Acceptance criteria
+
+- Given every place where Rustalgia takes text, listed by the test, and a virtual controller alone,
+  when the player enters a set line of letters, digits, and a space in each, then each holds exactly that line.
+- Given the same places, when the player removes the last character and leaves without accepting,
+  then both can be done with the controller alone, and the text is as it was before.
+- Given a television build and made-up presses of a remote control's keys, when the first check is run with them,
+  then it passes.
+- Given a build in which one place takes text from a keyboard only, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0030`][req30] and [`REQ-0031`][req31]: the hosts on which a controller or a remote is all there is.
+
+## Notes
+
+- Whether the system's keyboard or one of Rustalgia's own is shown is design; either meets this.
+- Text that a game itself asks for is entered with the game's own controls, and is not this file's.
+- Moving between Rustalgia's controls with a controller is for RQ2-07.
+- Writing systems that need more than a set of keys, and a screen reader's part, are for RQ2-06.
+- The third check runs on Android's television emulator; the others need only a computer and a virtual controller.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r312-hh]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#handheld-pcs-and-android-handhelds
+[r407-overlay]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#the-overlay-and-fullscreen-mode
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx

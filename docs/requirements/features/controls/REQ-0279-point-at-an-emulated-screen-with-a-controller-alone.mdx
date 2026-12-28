@@ -1,0 +1,74 @@
+---
+id: REQ-0279
+title: Point at an emulated screen with a controller alone
+category: features
+subcategory: controls
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Point at an emulated screen with a controller alone
+
+## Statement
+
+Rustalgia should let a player who has only a controller point at any spot of an emulated screen,
+moving a pointer with a stick and pressing with a button, for an emulated touch screen and for an emulated light gun.
+
+## Rationale
+
+- Some hosts have neither a touch screen nor a mouse: a handheld worked by its own controls ([`REQ-0030`][req30]),
+  and a television worked by a controller ([`REQ-0031`][req31]).
+  A game that needs a touch or a gun cannot be played there without this (inference).
+- The studied emulators make a pointer from what is at hand: in one, "With no host sensor,
+  motion is synthesised from buttons and a pointer",
+  and one interface's pointer "reports absolute coordinates from `-0x7FFF` to `0x7FFF` across the game image"
+  ([`R2-13`][r213-point]), whatever moved it.
+- Two approved requirements left it here: "A touch with a controller alone, for a host with neither touch nor pointer,
+  is for RQ2-04" ([`REQ-0179`][req179]), and "Pointing with a finger, a mouse, or a controller is mapping,
+  for RQ2-04" ([`REQ-0180`][req180]).
+- Source: [`R2-13`][r213-point]; [`REQ-0179`][req179]; [`REQ-0180`][req180]; [`REQ-0030`][req30]; [`REQ-0031`][req31].
+
+## Acceptance criteria
+
+- Given a test program that reports the point touched, and a virtual controller alone,
+  when the player moves the pointer to each corner and to the centre of the emulated touch screen and presses,
+  then the program reports each of those points.
+- Given the same program, when the player holds the button and moves the pointer across the screen,
+  then the program reports the points in between, in order, and the release.
+- Given a test program that draws a white target and reports a hit, and a virtual controller alone,
+  when the player moves the pointer onto the target and fires, then the program reports a hit.
+- Given a pointer moved by the stick, when the picture is read by the test, then it shows where the pointer is.
+- Given the stick held against the edge of the emulated screen, when it is held on,
+  then the pointer stays on the screen's edge, and a touch there is still reported.
+- Given a replay of those touches and shots, when it is played with no controller,
+  then the result is the same at every frame as when it was made.
+
+## Dependencies
+
+- Needs [`REQ-0179`][req179]: the touch that the pointer gives the game.
+- Needs [`REQ-0180`][req180]: the light gun that the pointer aims.
+- Needs [`REQ-0269`][req269]: the stick and the button are mapped like any other control.
+
+## Notes
+
+- A finger and a mouse are already held by [`REQ-0179`][req179] and [`REQ-0180`][req180], and are not repeated here.
+- [`REQ-0181`][req181] left "A sensor in a host's controller, and its mapping" to RQ2-04.
+  No requirement was written for it: a check would need a controller with a motion sensor,
+  which the project is not known to have, and none is to be bought.
+  [`REQ-0181`][req181]'s substitute feeds an emulated motion sensor meanwhile.
+- How fast the pointer moves, and whether the player can set that, is design.
+- These checks need only a computer, a virtual controller, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req180]: ../../emulation/accessories/REQ-0180-aim-a-light-gun-at-the-picture.mdx
+[req181]: ../../emulation/accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

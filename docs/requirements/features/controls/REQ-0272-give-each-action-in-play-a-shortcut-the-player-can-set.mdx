@@ -1,0 +1,79 @@
+---
+id: REQ-0272
+title: Give each action in play a shortcut the player can set
+category: features
+subcategory: controls
+seeds: [I-15]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Give each action in play a shortcut the player can set
+
+## Statement
+
+Rustalgia should give each action it offers for a running game a shortcut that the player can set,
+on a keyboard and on a controller, where a controller's shortcut may be buttons held together that act once
+after a time the player sets, and should tell the player when a shortcut they set is already in use.
+
+## Rationale
+
+- A player in the middle of a game wants to save a state or change speed without leaving it (inference).
+- The studied emulators have many shortcuts: one frontend has command binds, "64 of them counting that bind",
+  and another "has 21 hotkeys" ([`R2-13`][r213-map]); a third offers "10 save slots with hotkeys"
+  ([`R1-64`][r164-state]).
+- A controller has no spare buttons, so its shortcuts share them.
+  In one frontend "combination hotkeys can wait until the buttons are held for a set time,
+  so a brief chord in play does not fire them" ([`R3-11`][r311-add]),
+  and the research recommends "chords with a hold delay" ([`R3-11`][r311-rec]).
+- [`REQ-0212`][req212] left "The shortcut or menu entry that makes the switch" between a window
+  and the full screen to RQ2-04.
+- Source: seed I-15; [`R2-13`][r213-map]; [`R1-64`][r164-state]; [`R3-11`][r311-add]; [`R3-11`][r311-rec];
+  [`REQ-0212`][req212]; the owner's decision of 2026-12-28 on the seed's words.
+
+## Acceptance criteria
+
+- Given each action Rustalgia offers for a running game,
+  when the player sets a key for it and a made-up key event is sent, then the action is done once.
+- Given the same actions, when the player sets a button of a virtual controller for each and it is pressed,
+  then the action is done once.
+- Given a new installation on a computer, when the shortcuts are listed,
+  then the switch between a window and the full screen has one, and so does pausing.
+- Given a shortcut of two buttons held together with a time of half a second, when both are held for longer,
+  then the action is done once, however long they stay held.
+- Given the same shortcut, when both buttons are let go before the time has passed, then the action is not done,
+  and a test program has read both buttons as ordinary presses.
+- Given a key that is mapped to a control of the game, when the player sets it as a shortcut,
+  then Rustalgia says that it is already in use, and where.
+- Given the default shortcuts, when they are listed, then none uses a button that a system keeps for itself,
+  such as a controller's system button.
+
+## Dependencies
+
+- Needs [`REQ-0269`][req269]: the mapping of controls that a shortcut must not silently collide with.
+- Needs [`REQ-0212`][req212]: the switch between a window and the full screen, which a shortcut makes.
+
+## Notes
+
+- Seed I-15 reads "Rustalgia should let a chord of buttons act as one input after a set hold delay".
+  The owner agreed on 2026-12-28 to reword it and fold it into this file:
+  the research describes the chord as a way to give a controller shortcuts, not as an input to the game,
+  and a shortcut held for a time is its whole use.
+- The half a second is the project's own figure.
+- Which actions exist is for the files that hold them; reaching them without a shortcut, and pausing,
+  are requirements of starting and controlling a game, for RQ2-04.
+- Moving through Rustalgia's own screens with a controller is for RQ2-07.
+- These checks need only a computer, a virtual controller, made-up key events, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r164-state]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#save-states
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req212]: ../../platforms/showing-the-picture/REQ-0212-switch-between-a-window-and-the-full-screen.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

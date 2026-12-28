@@ -1,0 +1,62 @@
+---
+id: REQ-0275
+title: Answer a press on a touch control with a short pulse
+category: features
+subcategory: controls
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Answer a press on a touch control with a short pulse
+
+## Statement
+
+Where a device can, Rustalgia should answer each press of a touch control with a pulse of at most 20 ms,
+and should let the player turn that off.
+
+## Rationale
+
+- A flat screen gives a thumb no sign that a control was found; a short pulse does (inference).
+- The studied emulators offer it as a switch: "Haptics are mostly one switch" ([`R2-13`][r213-hap]).
+- A long pulse is worse than none.
+  Android's guidance reads "Given the choice of buzzy haptics or no haptics for touch feedback, choose no haptics",
+  and the note records from it that "a keyclick should last 10 to 20 ms";
+  one emulator's "100 ms pulse is five to ten times that length (calculated)" ([`R2-13`][r213-hap]).
+- Not every device can: the system's interface "finds no haptic hardware on iPad, iPod touch, or Vision Pro,
+  so apps check first" ([`R3-02`][r302-touch]).
+- Source: [`R2-13`][r213-hap]; [`R3-02`][r302-touch].
+  The 20 ms is the upper end of the guidance the note records.
+
+## Acceptance criteria
+
+- Given a phone with a motor and the pulse turned on, when a touch control is pressed,
+  then one command for a pulse of at most 20 ms is sent to the device, and none is sent while the control stays held.
+- Given the same phone, when the player turns the pulse off and presses a control, then no command is sent.
+- Given a device with no motor, when a touch control is pressed, then no command is sent, no error is shown,
+  and the press registers in the game.
+- Given a game that is paused, when a touch control of the game is pressed, then no command is sent.
+
+## Dependencies
+
+- Serves [`REQ-0273`][req273]: the touch controls whose presses are answered.
+- Needs [`REQ-0182`][req182]: a game's own rumble, which this pulse must not be taken for.
+
+## Notes
+
+- Proposed as `provisional`: the checks read the commands sent to the device, as [`REQ-0182`][req182]'s do,
+  and the first two need a phone with a motor.
+  The test phones, which are already planned, serve; nothing is bought for them.
+- This answers the half that [`REQ-0182`][req182] left to RQ2-04; a click as sound,
+  and what a player who cannot feel or hear needs, are for RQ2-06.
+- Which of a system's ready-made pulses is used is design.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-hap]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#haptics-and-accessibility
+[r302-touch]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#controllers-touch-and-haptics
+[req182]: ../../emulation/accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req273]: REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx

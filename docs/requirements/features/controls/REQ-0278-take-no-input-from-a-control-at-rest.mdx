@@ -1,0 +1,64 @@
+---
+id: REQ-0278
+title: Take no input from a control at rest
+category: features
+subcategory: controls
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Take no input from a control at rest
+
+## Statement
+
+Rustalgia must give a game no input from a stick or a trigger that is at rest,
+a trigger that rests at one end of its range included,
+and must let the player set how far a stick moves before it counts.
+
+## Rationale
+
+- A stick does not rest exactly at its centre, and a worn one rests further off (from memory).
+  A game that reads that as a push moves by itself.
+- Some triggers rest at one end of their range, not in the middle.
+  One emulator "records at connect which axes rest at an extreme, so triggers resting at -1 are not read as pressed",
+  and another "captures each axis's rest value at open, and sets the dead zone from it" ([`R2-13`][r213-map]).
+- How much to ignore differs between emulators: one's "default dead zone is 8000 of 32767", "about 24 % (calculated)"
+  ([`R2-13`][r213-map]), and another "applies a circular stick dead zone" ([`R2-13`][r213-point]).
+  So the player must be able to set it.
+- Source: [`R2-13`][r213-map]; [`R2-13`][r213-point].
+
+## Acceptance criteria
+
+- Given a new installation and a virtual controller whose stick rests 5 percent of its travel off centre,
+  when a test program reads its controls, then it reads no direction and a centred stick.
+- Given a virtual controller whose triggers report the lowest value of their range at rest,
+  when it is connected and nothing is touched, then the program reads no button mapped to a trigger as pressed.
+- Given the same controllers, when the stick is pushed to its end and a trigger is pulled to its end,
+  then the program reads a full push and a pressed button.
+- Given a stick that rests 15 percent off centre, when the player sets the distance to 20 percent,
+  then the program reads a centred stick, and a full push still registers.
+- Given a build that takes a trigger resting at the lowest value of its range as pressed, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0269`][req269]: a mapped stick or trigger gives input only when the player moves it.
+- Needs [`REQ-0176`][req176]: the game receives what its accessory would answer for the input given.
+
+## Notes
+
+- The 5, 15, and 20 percent are the project's own figures.
+  The default distance is design; the notes record one default of about 24 percent.
+- The shape of the ignored area, and whether a rest value is measured or assumed, are design.
+- These checks need only a computer, virtual controllers, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r213-point]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

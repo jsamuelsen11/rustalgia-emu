@@ -1,0 +1,71 @@
+---
+id: REQ-0276
+title: Press a button over and over while a control is held
+category: features
+subcategory: controls
+seeds: [I-12]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Press a button over and over while a control is held
+
+## Statement
+
+Rustalgia should let the player set any emulated button to be pressed and let go over and over,
+at a rate they choose in emulated frames, for as long as a control is held,
+with the button never changing between two reads of one frame.
+
+## Rationale
+
+- Pressing a button many times a second is hard or painful for some players, and old controllers sold a switch for it
+  (from memory).
+  The research recommends, for the game, "remapping, turbo and hold toggles" ([`R3-11`][r311-rec]).
+- The rate must be counted in the game's time, not the device's, so that it is the same on every device.
+  The research asks for "turbo and hotkeys in the frontend counted in emulated frames" ([`R2-13`][r213-imp]).
+  In one frontend "turbo has a period and duty cycle and counts input polls";
+  in one emulator turbo "flips a button each frame, so it runs at half the frame rate" ([`R2-13`][r213-map]).
+- A turbo that changes within a frame breaks games that read twice to be sure:
+  "a turbo pad must not toggle on each strobe, or such games hang" ([`R2-13`][r213-present]).
+- Source: seed I-12; [`R3-11`][r311-rec]; [`R2-13`][r213-imp]; [`R2-13`][r213-map]; [`R2-13`][r213-present].
+
+## Acceptance criteria
+
+- Given a test program that counts presses, and a button set to be pressed for two frames and let go for two,
+  when its control is held for 600 emulated frames, then the program counts 150 presses.
+- Given a test program that reads its controller twice in every frame, when the same control is held,
+  then both reads of each frame give the same value.
+- Given the first program played at twice normal speed, where Rustalgia offers that,
+  when the control is held for 600 emulated frames, then the program again counts 150 presses.
+- Given a replay recorded while the control was held, when it is played with no control held,
+  then the result is the same at every frame as when it was made.
+- Given the control let go, when the game next reads, then the button is read as let go,
+  whatever point of the pattern had been reached.
+- Given a rate faster than one press in two frames, when the player asks for it, then the fastest rate is used,
+  and play goes on.
+
+## Dependencies
+
+- Needs [`REQ-0269`][req269]: the mapping in which a control is given this behaviour.
+- Needs [`REQ-0124`][req124]: the presses are recorded input, so a replay repeats them.
+
+## Notes
+
+- Seed I-12 reads "Rustalgia should offer turbo on any emulated button"; its check is the first criterion.
+- The pattern of two frames and two, and the 600 frames, are the project's own figures.
+- Playing faster than normal speed is a requirement of speed, for RQ2-04.
+- Limits under online play and an achievements service are for RQ2-21.
+- These checks need only a computer, a virtual controller, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

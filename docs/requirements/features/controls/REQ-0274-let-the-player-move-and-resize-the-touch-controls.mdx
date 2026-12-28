@@ -1,0 +1,61 @@
+---
+id: REQ-0274
+title: Let the player move and resize the touch controls
+category: features
+subcategory: controls
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player move and resize the touch controls
+
+## Statement
+
+Rustalgia should let the player move and resize each touch control,
+separately for the device held upright and on its side, keep the arrangement when the screen's size changes,
+and return to the default arrangement when asked.
+
+## Rationale
+
+- Hands and screens differ, and a control out of a thumb's reach cannot be played with (inference).
+- The studied emulators keep an arrangement for each way of holding the device:
+  one "stores positions as fractions of the screen with a scale, separately
+  for each orientation" ([`R2-13`][r213-touch]).
+- Those that store places in fixed units fail when the screen changes: two "store absolute pixels per control",
+  "so a stored layout does not follow a screen-size change (inference)" ([`R2-13`][r213-touch]).
+  In a third, "Rotation faults recur in 1.4.1, 1.6.2, and 2.0.2" ([`R2-13`][r213-touch]).
+- Source: [`R2-13`][r213-touch].
+
+## Acceptance criteria
+
+- Given a touch control the player has moved and made larger with the device upright,
+  when Rustalgia is closed and started again, then the control has that place and size.
+- Given that arrangement, when the device is turned on its side, then the arrangement for that side is shown,
+  and turning back shows the upright one as the player left it.
+- Given an arrangement made on one screen size, when the same game is shown on a screen of another size,
+  then every control lies wholly on the screen, in the area that [`REQ-0215`][req215] keeps clear.
+- Given any arrangement, when the player returns to the default, then every control has its default place and size.
+- Given a control that the player drags off the screen, when they let go, then the control lies wholly on the screen.
+
+## Dependencies
+
+- Serves [`REQ-0273`][req273]: the touch controls that are moved.
+- Needs [`REQ-0215`][req215]: the area the controls must stay in.
+
+## Notes
+
+- Proposed as `provisional`: the checks run now on Android's emulator at several screen sizes, and the test phones,
+  which are already planned, confirm them.
+- How an arrangement is stored is design.
+- Whether an arrangement can differ from game to game is a question of settings, for RQ2-11.
+- The turn of a device during play is for RQ2-13; this file holds only that each way has its own arrangement.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-touch]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#touch-layouts-and-skins
+[req215]: ../../platforms/showing-the-picture/REQ-0215-keep-clear-of-cut-outs-corners-and-bars.mdx
+[req273]: REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx

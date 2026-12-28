@@ -1,0 +1,86 @@
+---
+id: REQ-0270
+title: Map the standard controls with no set-up
+category: features
+subcategory: controls
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Map the standard controls with no set-up
+
+## Statement
+
+Rustalgia must map every control of each console's standard controller with no set-up by the player: to a keyboard,
+and to any controller that the device reports in a standard layout.
+
+## Rationale
+
+- [`REQ-0001`][req1] has a game "take its controls" with no set-up, and does not say from what.
+  The roadmap notes that the seeds miss "a mapping that works with no setup" ([roadmap][rq]).
+- The hosts give a common layout to build on: a library can say "where a button or axis is on the device",
+  and the web's draft has a "standard" mapping ([`R2-13`][r213-apis]).
+  One frontend "scores a connected device against each autoconfiguration profile" ([`R2-13`][r213-map]).
+- The makers of two kinds of handheld ask for it.
+  One requires that "The default controller configuration must provide users with the ability to access all content."
+  ([`R3-10`][r310-makers]); the other that "Default setup on a handheld device must enable full gameplay access without
+  requiring players to modify any in-game settings for display, performance, or input to run well on the handheld using
+  only the controller." ([`R3-12`][r312-hh]).
+- Source: [`REQ-0001`][req1]; [`R2-13`][r213-apis]; [`R2-13`][r213-map]; [`R3-10`][r310-makers]; [`R3-12`][r312-hh];
+  the roadmap's entry for RQ2-04.
+
+## Acceptance criteria
+
+- Given a new installation and a virtual controller in a standard layout,
+  when a test program for each console reports its controls,
+  then every control of that console's standard controller registers from the virtual one.
+- Given a new installation and made-up key events, when the same programs run,
+  then every control of each console's standard controller registers from a key.
+- Given a new installation and two virtual controllers, when a test program for two players runs,
+  then the first controller works the first port and the second the second.
+- Given a virtual controller with fewer controls than a console's standard controller, when a game of it is opened,
+  then Rustalgia says which controls have no mapping, and the game still starts.
+- Given the default mappings of every console, when they are listed,
+  then none uses a button that a system keeps for itself, such as a controller's system button.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game takes its controls with no set-up.
+- Needs [`REQ-0269`][req269]: the mapping that these defaults fill in, and that the player can change.
+
+## Notes
+
+- Touch controls with no set-up are [`REQ-0273`][req273]'s.
+- A controller that the device does not report in a standard layout is mapped by the player under [`REQ-0269`][req269].
+  How many controllers Rustalgia knows without that is design.
+- No requirement names the community list of controller mappings.
+  If a design uses it, the list ships inside the build, under [`REQ-0057`][req57] and [`REQ-0194`][req194],
+  and is never fetched ([`REQ-0080`][req80]), though its README "asks apps to download the file
+  and load it" ([`R4-06`][r406-input]).
+  Legal risk, as recorded: "The mapping database is zlib, so a source distribution keeps the notice,
+  and an acknowledgement in the app is requested but not required" ([`R2-13`][r213-law]).
+  This answers what [`REQ-0175`][req175] left to RQ2-04; the half it left to RQ2-09 stays there.
+- A remote control with too few controls for a game is [`REQ-0031`][req31]'s.
+- These checks need only a computer, virtual controllers, made-up key events, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-apis]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#host-input-apis
+[r213-law]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#legal-risks
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r312-hh]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#handheld-pcs-and-android-handhelds
+[r406-input]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#input-gilrs-sdl-3-and-the-mapping-file
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx
+[req273]: REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[rq]: ../../../roadmap/requirements.mdx

@@ -1,0 +1,81 @@
+---
+id: REQ-0271
+title: Carry on when controllers come and go
+category: features
+subcategory: controls
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Carry on when controllers come and go
+
+## Statement
+
+Rustalgia must go on without a restart when a controller is connected or goes away: a new one is usable at once,
+one that returns takes back its mapping and its port, and a game pauses, and says why,
+when the controller a player was playing it with goes away.
+
+## Rationale
+
+- Controllers come and go in ordinary use: a battery runs out, a wireless link drops, a cable is pulled (inference).
+  One input library's own guide "asks every app to support hot-plugging" ([`R4-06`][r406-input]).
+- A controller that returns must be known again.
+  One library offers "hot-plug that reuses an identity on reconnect" ([`R4-06`][r406-input]).
+  The studied emulators show what goes wrong without it: one "names pads by index, which can move after hotplug",
+  in another "two identical pads share an identity",
+  and one emulator's "users had to remake input profiles twice" ([`R2-13`][r213-map]).
+- One frontend "numbers each hotplug so a late scan cannot overwrite a newer one" ([`R2-13`][r213-map]).
+- A layer of the system can show one controller twice: a program
+  that ignores it "sees each pad twice (inference)" ([`R3-07`][r307-steam]).
+- The pause rests on no research note.
+  The owner decided on 2026-12-28 that a game pauses, and says why,
+  when the controller a player was playing it with goes away:
+  a game that runs on with nobody at its controls loses the player's progress (the project's judgement).
+- Source: [`R4-06`][r406-input]; [`R2-13`][r213-map]; [`R3-07`][r307-steam]; the owner's decision of 2026-12-28.
+  The notes show the practice; no research note states the need.
+  The owner agreed to the list of files, with this priority, on 2026-12-28.
+
+## Acceptance criteria
+
+- Given a running test program and no controller, when a virtual controller is connected,
+  then within one second its presses register in the program, and nothing was restarted.
+- Given a controller whose mapping the player has changed, working the second port, when it goes away and returns,
+  then it works the second port with that mapping.
+- Given two virtual controllers that report the same name and the same maker's numbers, working two ports,
+  when one goes away and returns, then each works the port it had.
+- Given a test program that reports what is in its ports, when the controller working a port goes away,
+  then the program still reports the accessory in that port, with every control at rest.
+- Given a test program that counts frames, when the controller a player was playing it with goes away,
+  then the count stops, and Rustalgia says that the controller has gone.
+- Given that paused game, when the controller returns or the player takes up another control,
+  then the player can resume, and the game goes on from where it stopped.
+- Given a system that presents one controller a second time as a virtual one, when a button is pressed once,
+  then Rustalgia registers it once.
+
+## Dependencies
+
+- Needs [`REQ-0269`][req269]: the mapping a returning controller takes back.
+- Needs [`REQ-0175`][req175]: an emulated accessory is plugged in or out only by the player's own act.
+
+## Notes
+
+- The pause itself is a requirement of starting and controlling a game, for RQ2-04.
+- The pause does not hold during online play, which is for RQ2-21.
+- A controller of a second player that goes away pauses the game too, as it is a controller a player was playing with.
+- [`REQ-0030`][req30] checks the last criterion on a handheld; here it is checked with virtual devices.
+- The one second is the project's own figure.
+- How a controller is told from another of its kind is design.
+- These checks need only a computer, virtual controllers, and test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r307-steam]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#steam-input-and-handheld-input-daemons
+[r406-input]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#input-gilrs-sdl-3-and-the-mapping-file
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx
