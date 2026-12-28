@@ -1,0 +1,91 @@
+---
+id: REQ-0202
+title: Tell a cartridge's hardware and save memory from the game's file
+category: data-and-storage
+subcategory: game-identity
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Tell a cartridge's hardware and save memory from the game's file
+
+## Statement
+
+Rustalgia must tell what hardware a game's cartridge carried and the kind
+and size of its save memory without asking the player, and must still play a game it cannot tell.
+
+## Rationale
+
+- A game plays with no set-up ([`REQ-0001`][req1]), so the player is not asked what was in the cartridge.
+- Some files say it themselves: a NES file in the later of its two header forms declares its battery and memory sizes,
+  and the SNES's internal header gives sizes ([`R2-11`][r211-cart]; [`R2-11`][r211-save]).
+- Other files cannot.
+  The Game Boy Advance's header has no field for the kind of save, the Nintendo 64's original header has none,
+  and a DS cartridge's kind is found by counting the bytes a game sends ([`R1-02`][r102-save]).
+  For the Nintendo 64, "emulators normally work using a game database", in the words that note quotes.
+- The studied emulators mix the three ways.
+  One settles the kind of save on the first access that reveals it,
+  and keeps a built-in table for what that cannot find ([`R1-32`][r132-cart]).
+  Another's manual calls its own detection "not fail-safe in all cases", two named games detect the wrong size,
+  and it later gained a list of games ([`R1-35`][r135-state]).
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-save]; [`R1-02`][r102-save]; [`R1-32`][r132-cart]; [`R1-35`][r135-state];
+  [`REQ-0001`][req1].
+  That a game Rustalgia cannot tell still plays is the project's judgement.
+
+## Acceptance criteria
+
+- Given each console with cartridges, when the published description of what Rustalgia emulates is read,
+  then it says what a game's file can state of its cartridge and save memory,
+  and what Rustalgia takes when neither the file nor its data says.
+- Given a test program whose file states its cartridge's hardware and save memory, in each form that can state them,
+  when it is opened with settings at their defaults, then the program finds that hardware and that save memory.
+- Given a test program whose file cannot state its save memory,
+  and data in the form Rustalgia ships that holds an entry the project wrote for it, when it is opened,
+  then the program finds the save memory the entry names.
+- Given a test program whose file states nothing of its save memory and about which Rustalgia holds no data,
+  when it is opened, then it starts, with what the published description says is taken in that case.
+- Given a build from which the data about particular games is removed, when the second and fourth checks run,
+  then they pass.
+- Given a file whose header names hardware or a size that no cartridge of its console had, when it is opened,
+  then Rustalgia keeps running, and either plays it with what it could tell or says what it could not.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game plays from its file alone, with nothing to set up.
+- Needs [`REQ-0177`][req177]: the kinds of hardware a cartridge carried, which this file tells apart.
+- Needs [`REQ-0204`][req204]: what the data Rustalgia ships may hold, and where it may come from.
+- Needs [`REQ-0200`][req200]: an entry is found for a game known by its contents.
+
+## Notes
+
+- Proposed as `provisional`: the project holds no commercial games,
+  so that a sold game's cartridge is told rightly can never be checked inside the project.
+  The design of each console with cartridges confirms what its files can state, and these checks,
+  which need only a computer and test programs, confirm the rest.
+- Which of the file, the data, and a guess wins where they differ is design.
+  [`REQ-0203`][req203] has Rustalgia show which it used, and lets the player correct it.
+- This answers what [`REQ-0177`][req177] and [`REQ-0141`][req141] left to RQ2-12.
+- A file may come from a stranger, so [`REQ-0088`][req88], [`REQ-0089`][req89], and [`REQ-0090`][req90] hold for it.
+- The headers and byte orders of one console's files are for RQ2-20.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r132-cart]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#memory-and-cartridge-hardware
+[r135-state]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-state-is-saved
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req141]: ../../emulation/game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req177]: ../../emulation/accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req200]: REQ-0200-know-a-game-by-its-contents.mdx
+[req203]: REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx
+[req204]: ../game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

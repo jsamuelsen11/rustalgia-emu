@@ -1,0 +1,96 @@
+---
+id: REQ-0205
+title: Keep each game's saves on a card of its own
+category: data-and-storage
+subcategory: memory-cards-and-console-storage
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep each game's saves on a card of its own
+
+## Statement
+
+By default Rustalgia must keep each game's [saves][g-save] on a memory card, or in console storage,
+that is apart from every other game's, with the discs of one game sharing it.
+
+## Rationale
+
+- A real console had one card that every game shared, and it filled
+  (from memory): a PS1 card holds 128 KiB in sixteen blocks ([`R2-11`][r211-save]).
+  A player freed space on the console's own card screen, which is part of its firmware
+  (from memory); a player without the console's firmware cannot remove a save.
+- A card for each game never fills with other games' saves,
+  and one game's fault cannot reach another's saves (inference).
+- The studied emulators do it both ways.
+  In one, cards can switch automatically for each game, and the discs of one game share a card ([`R1-40`][r140-state]).
+  In the libretro core of another, without an option, "all games share 4 VMU save files",
+  and options give each game a unit of its own ([`R1-52`][r152-disc]).
+- A game on several discs goes on from its save after a change of disc ([`REQ-0140`][req140]),
+  so its discs must find one card.
+- Source: [`R2-11`][r211-save]; [`R1-40`][r140-state]; [`R1-52`][r152-disc]; [`REQ-0140`][req140];
+  the owner's decision of 2026-12-28.
+  The notes show both ways; no research note recommends a default.
+  The decision was put to the owner as one about memory cards;
+  that console storage follows it is the project's reading of that decision.
+
+## Acceptance criteria
+
+- Given two test programs for a console that saved to a memory card, each of which writes saves until its card is full,
+  when each is played in turn with settings at their defaults,
+  then each finds an empty card of the standard size at its first start, and neither finds a save of the other.
+- Given the first of those programs, when it is started again after the second has been played,
+  then it finds the saves it wrote, and no others.
+- Given two images that the project made as the discs of one test program,
+  when the program saves from the first disc and reads the card from the second, then it finds the save.
+- Given two test programs for a console that kept saves in storage of its own, when each saves and lists the storage,
+  then each finds only its own saves.
+- Given a game whose card file has gone missing or is damaged, when the game is opened, then Rustalgia says so,
+  sets a damaged file aside as [`REQ-0110`][req110] has it, gives the game no other game's card,
+  and puts no empty card in its place unasked.
+
+## Dependencies
+
+- Needs [`REQ-0178`][req178]: a card of the standard size is there with no set-up.
+- Needs [`REQ-0207`][req207]: the same for a console's own storage.
+- Needs [`REQ-0200`][req200]: which game a file is, so that a renamed file finds its card.
+- Needs [`REQ-0140`][req140]: which images are the discs of one game.
+- Needs [`REQ-0110`][req110]: a damaged file is set aside and never overwritten.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner decided on 2026-12-28 that the default is a card for each game, and that this file is a `must`,
+  knowing that no note recommends a default.
+  The question was put as one about memory cards,
+  and the list of files the owner agreed to named a memory card or console storage;
+  the console-storage half of this file is the project's reading, and is listed for the owner.
+- This departs from the real consoles, and from the emulators whose default is one shared card.
+- A card that chosen games share is [`REQ-0206`][req206]'s,
+  and seeing and moving what is on a card is [`REQ-0208`][req208]'s.
+- This answers what [`REQ-0178`][req178] and [`REQ-0140`][req140] left to RQ2-12.
+- A console's own settings, kept in its own memory, are not a game's saves, and are for RQ2-11.
+  So is a card of another size.
+- Guarding a newer save on a card against an older [state][g-state] that is loaded is for RQ2-03.
+- Where a card's file lives is [`REQ-0100`][req100]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r140-state]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-state-is-saved
+[r152-disc]: ../../../research/emulators/sega/R1-52-flycast.mdx#discs-persistence-peripherals-and-networking
+[r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
+[req100]: ../where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req110]: ../missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req200]: ../game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req206]: REQ-0206-let-chosen-games-share-a-card.mdx
+[req207]: REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req208]: REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx
