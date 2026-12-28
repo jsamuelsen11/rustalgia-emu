@@ -1,0 +1,98 @@
+---
+id: REQ-0208
+title: Show, copy, and delete the saves on a card or in a console's storage
+category: data-and-storage
+subcategory: memory-cards-and-console-storage
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show, copy, and delete the saves on a card or in a console's storage
+
+## Statement
+
+Rustalgia should show the player the [saves][g-save] on a memory card or in a console's storage,
+each with the game it belongs to, and let them copy one out as a file, bring one in,
+also from a card file made by another emulator, and delete one.
+
+## Rationale
+
+- On a card, one game's save is one of several things in one file,
+  so copying a save out and in ([`REQ-0119`][req119]) needs a way to reach it.
+- The research lists memory-card management among the features common to emulators of disc consoles
+  ([`R1-92`][r192-class]).
+  One studied emulator lists a card manager as working ([`R1-41`][r141-disc]),
+  another builds a card from files on the host ([`R1-42`][r142-card]),
+  and a third keeps each save as a folder of its own ([`R1-43`][r143-media]).
+- A real console's own card screen is part of its firmware
+  (from memory); a player without the console's firmware cannot remove a save they no longer want.
+- The research's set of formats includes memory cards for the consoles that used them ([`R2-11`][r211-rec]).
+- Source: [`R1-92`][r192-class]; [`R1-41`][r141-disc]; [`R1-42`][r142-card]; [`R1-43`][r143-media]; [`R2-11`][r211-rec];
+  [`REQ-0119`][req119].
+  No research note says what a card manager must do; the four actions here are the project's judgement.
+
+## Acceptance criteria
+
+- Given a card that holds saves of two test programs, when the player opens what is on it,
+  then each save is listed with the game it belongs to and the room it takes.
+- Given one of those saves, when the player copies it out and brings the file in on another card,
+  then the test program finds it there and goes on from it.
+- Given a card file that the project made in a form other emulators read, holding a save of a test program,
+  when the player brings it in, then its saves are listed,
+  and one copied to the game's own card is found by the program.
+- Given a save on a card, when the player deletes it, then Rustalgia asks first,
+  and afterwards the test program does not find it and every other save on the card is unchanged.
+- Given a card with no room left, when the player brings a save in,
+  then Rustalgia refuses with a message and the card is unchanged.
+- Given a file that the project made with the marks of a save encrypted by a real console, when the player brings it in,
+  then Rustalgia refuses it whole, with a message that says why, and decrypts nothing.
+- Given a card file of random bytes, or one whose list of saves points past its end, when the player brings it in,
+  then Rustalgia refuses it with a message, keeps running, and changes no card.
+
+## Dependencies
+
+- Needs [`REQ-0119`][req119]: copying one save out and in, which this file extends to a save on a card.
+- Needs [`REQ-0178`][req178] and [`REQ-0207`][req207]: the card and the storage that hold the saves.
+- Needs [`REQ-0144`][req144]: an encrypted file is refused whole.
+- Needs [`REQ-0200`][req200]: which game a save is shown with.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+  Which card files made elsewhere are read is design, chosen with each console.
+- **Legal risk:** the PS2's memory cards "use Sony's MagicGate encryption" ([`R1-03`][r103-mem]).
+  A save taken from a real console in its encrypted form is refused;
+  [`REQ-0058`][req58] and [`REQ-0059`][req59] bind this file, so Rustalgia holds no key and decrypts nothing.
+- A file brought in may come from a stranger, so [`REQ-0088`][req88], [`REQ-0089`][req89],
+  and [`REQ-0090`][req90] hold for it.
+- A save that names no game Rustalgia knows is shown with what the save says of itself.
+- This answers what [`REQ-0119`][req119] and [`REQ-0178`][req178] left to RQ2-12.
+- Guarding a newer save on a card against an older [state][g-state] that is loaded is for RQ2-03.
+- A card that is a small computer with a screen of its own is one console's, and is for RQ2-20.
+- The card files in the checks are made by the project from its own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r103-mem]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#memory-buses-and-storage
+[r141-disc]: ../../../research/emulators/sony/R1-41-pcsx-redux.mdx#discs-memory-cards-and-system-software
+[r142-card]: ../../../research/emulators/sony/R1-42-pcsx2.mdx#save-states-memory-cards-and-input-recording
+[r143-media]: ../../../research/emulators/sony/R1-43-play.mdx#state-saves-and-media
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req144]: ../../emulation/game-files-and-firmware/REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req200]: ../game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req207]: REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

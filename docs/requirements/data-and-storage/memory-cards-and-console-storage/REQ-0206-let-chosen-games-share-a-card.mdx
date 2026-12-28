@@ -1,0 +1,69 @@
+---
+id: REQ-0206
+title: Let the player make a card that chosen games share
+category: data-and-storage
+subcategory: memory-cards-and-console-storage
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Let the player make a card that chosen games share
+
+## Statement
+
+Rustalgia should let the player make a memory card that the games they choose share,
+each of those games then finding that card in place of its own.
+
+## Rationale
+
+- Some games read another game's [save][g-save], such as a sequel that carries progress over (from memory).
+  With a card for each game ([`REQ-0205`][req205]) such a game finds nothing.
+- A player who comes from a real console, or from an emulator whose games share one card,
+  has one card with the saves of many games on it (inference).
+- The default of one studied emulator's libretro core is shared cards, with a card for each game
+  as an option ([`R1-52`][r152-disc]); that shows the practice, not the need.
+- Source: [`R1-52`][r152-disc]; [`REQ-0205`][req205]; the owner's agreement to this file by name on 2026-12-28.
+  No research note states the need, which is the project's judgement,
+  and that games read each other's saves is from memory.
+
+## Acceptance criteria
+
+- Given two test programs, the second of which reads a save that the first writes,
+  and a card the player made for the two to share, when the first saves and the second runs,
+  then the second finds the save.
+- Given that shared card, when a third game that the player did not choose is played,
+  then it finds its own card and none of the shared card's saves.
+- Given a game that had saves on its own card before the player put it on a shared card,
+  when the player takes it off the shared card again, then it finds its own card as it was, to the byte.
+- Given a shared card that is full, when one of its games saves,
+  then the test program gets the answer a full card gives on the real console, and no save on the card is lost.
+- Given a shared card whose file is missing, when one of its games is opened,
+  then Rustalgia says that the card is missing, and does not put an empty card in its place unasked.
+
+## Dependencies
+
+- Serves [`REQ-0205`][req205]: it is the exception the player makes to that default.
+- Needs [`REQ-0178`][req178]: the card a game finds, and its standard size.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that no note states the need.
+- Moving one save between two cards is [`REQ-0208`][req208]'s, and serves a player who wants one save moved once.
+- This file covers a memory card only.
+  A game that reads another game's save from a console's own storage has no remedy here;
+  each console's design shows whether one is needed.
+- A card of another size is a setting, for RQ2-11.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r152-disc]: ../../../research/emulators/sega/R1-52-flycast.mdx#discs-persistence-peripherals-and-networking
+[req178]: ../../emulation/accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req205]: REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req208]: REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx

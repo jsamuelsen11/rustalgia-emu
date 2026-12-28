@@ -1,0 +1,86 @@
+---
+id: REQ-0209
+title: Keep an emulated clock's setting with the player's data
+category: data-and-storage
+subcategory: memory-cards-and-console-storage
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep an emulated clock's setting with the player's data
+
+## Statement
+
+Rustalgia must keep the setting of an emulated clock with the player's data for its game or its console,
+so that it survives closing and travels with a [save][g-save] that is copied out or brought in.
+The setting of a clock is everything the clock holds, with the moment at which it was last stored.
+
+## Rationale
+
+- A cartridge's clock "must keep time between sessions" (inference, in [`R1-01`][r101-mem]).
+  [`REQ-0183`][req183] has a clock that holds no date advance by the time passed since its value was last stored,
+  which can only be done if the value and that moment are kept.
+- A clock's setting is part of a game's progress: a save moved without it arrives with a clock
+  that starts again (inference).
+- Other emulators write it beside the save.
+  One writes a cartridge's memory "followed by a clock trailer in the layout other emulators use",
+  and also reads an older layout ([`R1-30`][r130-state]),
+  and the research recommends raw save files "with the shared clock trailer" ([`R2-11`][r211-rec]).
+- Source: [`R1-01`][r101-mem]; [`R1-30`][r130-state]; [`R2-11`][r211-rec]; [`REQ-0183`][req183].
+
+## Acceptance criteria
+
+- Given a test program whose clock holds no date, with a save copied out on one device,
+  when the save is brought in on another device and the program starts there,
+  then its clock has advanced from the stored value by the device time passed since it was stored.
+- Given a save that the project made in the form other emulators write, with the clock's part after the memory,
+  when it is brought in, then the test program reads a clock advanced from the value in that part;
+  and a save copied out carries the clock's part in that form.
+- Given such a save without the clock's part, when it is brought in, then Rustalgia accepts it,
+  says that it carried no clock, and the clock starts as a new cartridge's does.
+- Given a test program that stops its clock and is closed, when its save is copied out after Rustalgia was closed,
+  then the clock's part of the copy records that the clock was stopped, and the value it held.
+- Given a console with a clock of its own and a test program that changes what the clock holds beside the time,
+  when the program is started again after Rustalgia was closed, then it finds the change.
+- Given a save whose clock's part is cut short, when it is brought in, then Rustalgia keeps running, tells the player,
+  and does not give the game a clock made from the damaged part.
+
+## Dependencies
+
+- Serves [`REQ-0183`][req183]: what a game's clock shows at a start rests on what was stored.
+- Needs [`REQ-0119`][req119]: a save is copied out and brought in.
+
+## Notes
+
+- Proposed as `provisional`: the first console with a clock confirms it, by its design and by these checks,
+  which need only a computer and test programs.
+- This answers what [`REQ-0183`][req183] left to RQ2-12: what is kept of a clock with a save,
+  and what a save made by another emulator carries.
+  [`REQ-0125`][req125] left whether a clock runs on while a game is closed; [`REQ-0183`][req183] decides that,
+  and this file keeps what it needs.
+- The moment a clock was stored is device time, and enters a run only as [`REQ-0125`][req125] allows.
+- That a clock can be stopped by its game is from memory; the check uses a clock that can.
+  The check tests what is kept, not what a stopped clock shows at a start.
+  [`REQ-0183`][req183] is read as binding a running clock; that reading is listed for the owner.
+- A clock that holds a date shows the device's time at a start ([`REQ-0183`][req183]),
+  so its time is not what this file keeps; what else it holds is.
+- The line with RQ2-11: this file keeps what a game, or the software of a console, wrote into a clock.
+  A console's own settings, such as a time that the player sets in place of the device's, are settings and are RQ2-11's,
+  even where the real console kept them beside its clock.
+- A [state][g-state] brings the clock it was saved with; what it does on a later day is for RQ2-03.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#memory-buses-and-cartridges
+[r130-state]: ../../../research/emulators/nintendo/R1-30-sameboy.mdx#state-rewind-and-debugging
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req119]: ../backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
