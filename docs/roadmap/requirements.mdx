@@ -183,7 +183,7 @@ and the [folder guide][guide-change] says how a requirement is added, changed, c
 A sub-category expected to pass about twelve files has an item of its own, so that no review grows too large.
 The rest of a category is split so that an item stays near twenty-five files.
 RQ2-21 is a third: one group of files for each feature.
-The estimates of RQ2-10, RQ2-18, and RQ2-19 are the least certain of those the check produced,
+The estimates of RQ2-10 and RQ2-18 are the least certain of those the check produced,
 and each is split again once its size is known.
 RQ1-01 and RQ2-20 are the exceptions: their files are alike in form, one console after another,
 and each may take a pull request for each wave.
@@ -215,7 +215,7 @@ The estimates of RQ4-01 and RQ4-02 are guesses: no check of the research stands 
 | RQ2-16 | Emulation | Game files and firmware | 4 | 22 |
 | RQ2-17 | Platforms | Display and sound on the host | 0 | 18 |
 | RQ2-18 | Project and engineering | Sources and provenance | 0 | 35 |
-| RQ2-19 | Project and engineering | Running the project | 0 | 30 |
+| RQ2-19 | Project and engineering | Running the project | 0 | 2 |
 | RQ2-20 | Emulation | Each console's own needs | 0 | 70 |
 | RQ2-21 | Features | The later features in detail | 0 | 30 |
 | RQ4-01 | Testing | Kinds of test | 0 | 10 |
@@ -385,12 +385,17 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Who wrote what: the record of a contribution, and what is disclosed when a tool wrote it.
   - The checks that guard these rules, and what they must never let through.
 - **RQ2-19, running the project.** No seed.
-  - Contributions: the terms a contributor accepts.
-  - Money, hosting, and answering a request to take something down.
-  - How a document cites, quotes, and states what was verified.
+  Two requirements about the app: that it costs a player nothing,
+  and that it loses only the features that need it when a service the project runs comes to an end.
+  For RQ2-19, the owner decided on 2026-12-27 that a requirement says how the app works, not how the work is done.
+  So contributions, donations outside the app, hosting, takedown requests,
+  and how a document cites are development decisions; An ADR, a guide,
+  or the project's instructions holds such a rule where one is written, and no requirement does.
+  The RQ2-18 requirements stay, by the owner's decision of the same day.
 
-  The research holds several hundred rules for RQ2-18 and RQ2-19, and ADRs and checks already hold many.
+  The research holds several hundred rules for RQ2-18, and ADRs and checks already hold many.
   Each is still written as a requirement if it passes the test, since the requirements stand apart from other documents.
+  RQ2-19's other rules are left to ADRs, guides, and the project's instructions, by the owner's decision of 2026-12-27.
   A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
 - **RQ2-20, each console's own needs.** No seed.
   What one console of waves 2 to 7 needs that no other does: its accessories, its own file formats,
@@ -416,7 +421,9 @@ Where two items touch the same subject, this is which holds what:
 - **A build's licence duties:** RQ1-03 holds what the licence asks, RQ2-09 the licences of dependencies,
   and RQ2-10 how a release shows it has met them.
 - **Copied code:** RQ2-09 holds the rule on code in the tree; RQ2-18 holds what may be read and who wrote what.
-- **Money:** RQ2-19 holds it.
+- **Money:** RQ2-19 holds what the app costs a player.
+  Donations outside the app are a development decision, and no requirement holds them
+  (the owner's decision of 2026-12-27); the app itself asks for none ([REQ-0198][req198]).
 - **Models and regions:** RQ1-01 says which exist, RQ2-11 how the player chooses one,
   and RQ2-20 what one console alone needs.
 - **Memory cards:** RQ2-02 holds the emulated device, and RQ2-12 what is on a card as the player's data.
@@ -531,8 +538,9 @@ Done when every item that has not been dropped is done.
 - [x] **RQ2-18** Project and engineering: requirements for what may be read, who wrote what,
       and the checks that guard both.
       Depends on RQ1-03.
-- [ ] **RQ2-19** Project and engineering: requirements for contributions, money and hosting,
-      requests to take something down, and how a document cites.
+- [ ] **RQ2-19** Project and engineering: two requirements about the app,
+      on what it costs a player and on a service of the project's that ends; the rest is left
+      as development decisions (2026-12-27).
       Depends on RQ1-03 and RQ2-18.
       Settles [issue 267][i267].
 - [ ] **RQ2-20** Emulation: requirements for what each console of waves 2 to 7 needs alone.
@@ -668,6 +676,7 @@ The pull request that writes the requirement marks the entry.
 [r604]: ../research/topics/synthesis/R6-04-seed-requirements.mdx
 [r605]: ../research/topics/synthesis/R6-05-exit-review.mdx
 [req-tpl]: ../requirements/_template.mdx
+[req198]: ../requirements/project-and-engineering/money-hosting-and-takedowns/REQ-0198-charge-nothing-for-rustalgia.mdx
 [s507]: ../research/spikes/R5-07-toy-recompiler.mdx
 [living]: ../index.mdx#living-documents
 [guide]: ../requirements/index.mdx
