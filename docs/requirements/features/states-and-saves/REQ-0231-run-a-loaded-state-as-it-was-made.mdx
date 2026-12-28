@@ -1,0 +1,111 @@
+---
+id: REQ-0231
+title: Run a loaded state as it was made
+category: features
+subcategory: states-and-saves
+seeds: [A-15]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Run a loaded state as it was made
+
+## Statement
+
+Rustalgia must run a loaded [save state][g-state] as the console model it was made as, and with the start-up software,
+the settings that change emulation, and the accessories it was made with,
+whatever the player's choices of those three are now, and must show the player what differs from those choices.
+
+## Rationale
+
+- A state holds a machine as one model of a console, started in one way, left it.
+  Going on from it as another model, or on other start-up software, runs a game on memory it did not make (inference).
+- A player who picks a state wants that moment back,
+  and should not have to find out which choices it was made under and set them again first (the project's judgement).
+- The research has the settings that change emulation "travel with every state" ([`R2-08`][r208-rec]),
+  and has "the start state and any firmware's identity go into save states" ([`R2-12`][r212-imp]).
+- Accessories are part of the machine that a game sees.
+  One studied emulator learned that choosing the accessory already plugged in must change nothing,
+  because each restored state plugged it in again and released the buttons the player held ([`R2-13`][r213-struct]).
+- A state's setting already comes into force when the state is loaded on another host ([`REQ-0037`][req37]).
+- Source: [`R2-08`][r208-rec]; [`R2-12`][r212-imp]; [`R2-13`][r213-struct]; [`REQ-0037`][req37];
+  the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a state made with a setting that changes emulation at a choice other than the player's present one,
+  when the state is loaded, then the test program behaves as under the state's choice, and Rustalgia shows that.
+- Given a stand-in start-up image that the project wrote, a state made on it,
+  and a player who has since chosen Rustalgia's own start-up software,
+  when the state is loaded with the image in place and the test program then calls the start-up software again,
+  then the program reports the image's value, and Rustalgia shows which start-up software is in use.
+- Given a state made with an adapter for four players plugged in, and a player who has since taken it out,
+  when the state is loaded, then the test program finds the adapter, and Rustalgia shows what is plugged in.
+- Given a state made with the accessories that are plugged in now, and a button held, when the state is loaded,
+  then the test program sees the button stay held.
+- Given a build that runs a loaded state with the player's present choice of a setting in place of the state's,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0228`][req228]: play continues exactly only on the machine the state was made on.
+- Needs [`REQ-0128`][req128]: a state carries or names the model, the firmware, and the settings.
+- Needs [`REQ-0147`][req147]: Rustalgia shows which start-up software a game is running on.
+- Needs [`REQ-0175`][req175]: accessories are plugged in and taken out during play.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer, test programs, and a stand-in image.
+- The owner decided on 2026-12-28 that a state made on another console model, or on other start-up software,
+  than is chosen now loads and runs as it was made, and that Rustalgia shows what differs.
+  This departs from ADR 0011, whose "Loading" refuses a state "for another game, system, model, or firmware path",
+  and from ADR 0015, whose "Context" repeats that "a state from another path is refused".
+- The decision covers the model and the start-up software only.
+  That a state's settings come into force rests on the research and on [`REQ-0037`][req37],
+  and ADR 0011 and ADR 0012 already apply them in place of a refusal.
+  That a state brings its accessories rests on the research and is the project's judgement.
+- Each console is emulated as one model, and the player has no choice of model, so no check here needs a second one.
+  The case arises only if a later release emulates a console as another model than a kept state was made on;
+  the kept states of [`REQ-0230`][req230] then check it.
+- This is the need behind seed A-15, whose check was
+  that "loading a state under a different value of any field is refused".
+  What a state records is [`REQ-0128`][req128]'s, and what is still refused is [`REQ-0232`][req232]'s.
+- The same start-up software means the same contents, as [`REQ-0124`][req124] reads "the same firmware",
+  not only the same kind of start.
+- A state made on a [firmware][g-fw] file that is no longer there is refused
+  ([`REQ-0151`][req151]; [`REQ-0232`][req232]).
+  Loading a state is not a start, so [`REQ-0149`][req149] does not bar a load on a file the player has since set aside.
+- How long a state's choices stay in force, and how they sit with the player's own settings, is for RQ2-11.
+  Which of the device's controllers plays each accessory is for RQ2-04.
+- What a load does to the [save data][g-save] on a memory card is [`REQ-0238`][req238]'s,
+  and what it does to a clock is [`REQ-0243`][req243]'s.
+- This answers what [`REQ-0128`][req128], [`REQ-0147`][req147], [`REQ-0149`][req149], [`REQ-0151`][req151],
+  and [`REQ-0175`][req175] left to RQ2-03.
+  Of the start-up software a state was made on, nothing more is recorded than [`REQ-0128`][req128] asks,
+  and nothing more is done with it than this file says.
+- The stand-in image is one that the project writes; it holds no maker's firmware.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r212-imp]: ../../../research/topics/techniques/R2-12-firmware.mdx#implications-for-rustalgia
+[r213-struct]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#how-emulators-structure-devices-and-where-state-restore-bites
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req149]: ../../emulation/game-files-and-firmware/REQ-0149-never-start-on-other-start-up-software.mdx
+[req151]: ../../emulation/game-files-and-firmware/REQ-0151-never-copy-firmware-into-a-state.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req230]: REQ-0230-load-every-state-of-an-earlier-release.mdx
+[req232]: REQ-0232-refuse-a-state-that-cannot-be-continued.mdx
+[req238]: REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
+[req243]: REQ-0243-bring-a-loaded-states-clock-forward.mdx

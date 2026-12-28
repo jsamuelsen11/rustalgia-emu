@@ -1,0 +1,97 @@
+---
+id: REQ-0230
+title: Load every state made by an earlier release
+category: features
+subcategory: states-and-saves
+seeds: [F-04, A-14]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Load every state made by an earlier release
+
+## Statement
+
+Rustalgia must load every [save state][g-state] made by any earlier release of Rustalgia, and run it as it was made.
+An earlier release is any release published to players, from the first public one; a build made during development,
+before that one or after it, is not a release.
+
+## Rationale
+
+- Players expect a state to survive an update, and often it does not:
+  ten of the 30 studied emulators record states lost or refused across versions,
+  and one project's page advises "Do not rely on save states as long-term backups." ([`R1-92`][r192-base]).
+- The breaks are frequent where a state must match one version exactly.
+  One studied emulator raised its state version about 15, and later about 10, times a year,
+  each rise refusing every older state (calculated, in [`R2-08`][r208-fmt]).
+- One project's update made every earlier state of one console unloadable,
+  and the way out was a second program and a manual route of many steps ([`R1-65`][r165-states]).
+- The research recommends that each older version is converted on load,
+  and that a written promise holds from the first format ([`R2-08`][r208-rec]; [`R6-03`][r603-c4]).
+- Source: [`R1-92`][r192-base]; [`R2-08`][r208-fmt]; [`R2-08`][r208-rec]; [`R1-65`][r165-states]; [`R6-03`][r603-c4];
+  the owner's decisions of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a kept collection that holds, for every earlier release and every console that release offered,
+  a state made from a test program, when each state is loaded, then it loads,
+  and its test program goes on to the result expected of it.
+- Given a state of the collection made before a setting that changes emulation existed, when it is loaded,
+  then its test program reports the behaviour the state was made under, whatever the player's choice of that setting.
+- Given a state of the collection made on one [host][g-host], when it is loaded on another host that offers its console,
+  then the same holds.
+- Given an earlier release with no state in the collection for a console it offered, when the check runs,
+  then the check fails.
+- Given a build in which one state of the collection does not load, or its test program does not reach its result,
+  when a release is to be made from it, then the check fails and no release is made.
+
+## Dependencies
+
+- Needs [`REQ-0228`][req228]: what a state is, and what continuing from one means.
+- Needs [`REQ-0128`][req128]: a state names the version of Rustalgia that made it.
+- Needs [`REQ-0036`][req36]: a state loads on every host that offers its console.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+  The first check has nothing to load until a second release exists.
+- The owner decided on 2026-12-28 what "any earlier release" means, as the statement defines it.
+  [`REQ-0242`][req242] uses the same meaning.
+- The owner decided on 2026-12-28 that this file states the need only.
+  Seed A-14 asked for "a keyed format with its own version and a conversion from every older version".
+  That is a way of building it, which ADR 0011 holds, with a version for the file and one for each console's part;
+  this file merges the seed into F-04's need.
+- The owner also decided the check.
+  Seed F-04 had each kept state replay "its recorded input to the expected checksum", and ADR 0011 holds that check.
+  A later release that corrects a fault of emulation rightly gives other frames,
+  and [`REQ-0124`][req124] promises the same result only for the same version of Rustalgia.
+  So the check here is that the state loads and its test program reaches its result.
+- "As it was made" is [`REQ-0231`][req231]'s for the model, the start-up software, the settings, and the accessories.
+  This file adds that a later release changes none of them.
+  The test program of each kept state reports the model it runs on among its results,
+  so a state loaded as another model than it was made as fails the first check.
+- A state that a later release made in a form this release does not know is refused, as [`REQ-0232`][req232] says.
+- This answers what [`REQ-0036`][req36] and [`REQ-0128`][req128] left to RQ2-03: a state made by an older version,
+  and what a state converts.
+- The collection holds only states of the project's own test programs.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-states]: ../../../research/emulators/multi-system/R1-65-delta.mdx#save-states
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r208-fmt]: ../../../research/topics/techniques/R2-08-save-states.mdx#formats-and-how-long-their-states-last
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r603-c4]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-4-the-state-format
+[req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req231]: REQ-0231-run-a-loaded-state-as-it-was-made.mdx
+[req232]: REQ-0232-refuse-a-state-that-cannot-be-continued.mdx
+[req242]: REQ-0242-read-every-save-and-backup-of-an-earlier-release.mdx

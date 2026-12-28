@@ -1,0 +1,73 @@
+---
+id: REQ-0241
+title: Keep both versions when a save file is changed from outside during play
+category: features
+subcategory: states-and-saves
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep both versions when a save file is changed from outside during play
+
+## Statement
+
+When the file of a game's [save data][g-save] is changed from outside Rustalgia while the game runs,
+Rustalgia must overwrite neither version unasked: it must keep both and tell the player.
+
+## Rationale
+
+- The player can reach their save files from outside Rustalgia ([`REQ-0101`][req101]),
+  and a program that syncs a folder can replace one at any time.
+- While a game runs, its save data lives in the emulated machine.
+  In one studied frontend, "while a core runs its memory, not the file, is authoritative" ([`R1-63`][r163-state]),
+  so the next write from the game replaces whatever was put in the file's place (inference).
+- Either version may be the one the player wants: the file may be a save brought from another device,
+  and the game's memory holds the play of this sitting.
+  Rustalgia cannot tell, so it keeps both, as it does when two devices changed one save ([`REQ-0121`][req121]).
+- Source: [`R1-63`][r163-state]; [`REQ-0101`][req101]; [`REQ-0121`][req121]; the owner's decision of 2026-12-28.
+  No research note says what to do; that is the project's judgement.
+
+## Acceptance criteria
+
+- Given a running test program with save data,
+  when its save file is replaced from outside with other save data and the program then saves,
+  then both the replacement and the program's own save data are on the device, whole,
+  and Rustalgia tells the player and names each.
+- Given that case, when the game goes on, then it goes on with its own save data, with no change to the machine.
+- Given that case, when the game is next opened, then Rustalgia says which of the two it will use,
+  and lets the player choose the other.
+- Given a running test program whose save file is not touched from outside, when the program saves,
+  then no second version is kept and no message is shown.
+- Given a build in which the program's save replaces the file that was put there from outside,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0101`][req101]: the player reaches their files from outside, and here is what holds during play.
+- Needs [`REQ-0111`][req111]: each version is written whole.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The owner agreed to this file by name on 2026-12-28, knowing that no note says what to do.
+- This answers what [`REQ-0101`][req101] left to RQ2-03.
+  A file changed while Rustalgia was closed is [`REQ-0101`][req101]'s: the game uses the file that is there.
+- A file from outside is a file from a stranger, as [`REQ-0089`][req89] has it,
+  and a damaged one is set aside as [`REQ-0110`][req110] says.
+- A [save state][g-state] is read only when it is loaded, so this file does not cover one.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r163-state]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-save-states-rewind-run-ahead-and-replay
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req101]: ../../data-and-storage/where-things-live/REQ-0101-show-where-the-files-are.mdx
+[req110]: ../../data-and-storage/missing-and-damaged-files/REQ-0110-set-a-damaged-file-aside.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req121]: ../../data-and-storage/backup-and-moving-data/REQ-0121-keep-both-when-two-devices-differ.mdx

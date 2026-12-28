@@ -1,0 +1,79 @@
+---
+id: REQ-0242
+title: Read every save and backup written by an earlier release
+category: features
+subcategory: states-and-saves
+seeds: [A-16]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Read every save and backup written by an earlier release
+
+## Statement
+
+Rustalgia must read all [save data][g-save] and every backup file written by any earlier release of Rustalgia,
+whatever has changed since in how [save states][g-state] are kept.
+
+## Rationale
+
+- A game's own save is the progress a player trusts most.
+  One studied project tells its players that such saves "are more reliable than save states" ([`R1-65`][r165-states]),
+  and another recommends them for moving between cores ([`R1-66`][r166-states]).
+- A change to states must never reach them.
+  One studied emulator keeps its save version independent,
+  so "that a state change cannot make a player's saves unreadable" ([`R2-08`][r208-fmt]),
+  and the research leaves saves outside the form states are stored in ([`R2-08`][r208-rec]; [`R6-03`][r603-c4]).
+- A backup is what a player keeps for the day their device is lost ([`REQ-0117`][req117]).
+  One that a later release cannot read is no backup (the project's judgement).
+- Source: [`R2-08`][r208-fmt]; [`R2-08`][r208-rec]; [`R6-03`][r603-c4]; [`R1-65`][r165-states]; [`R1-66`][r166-states];
+  [`REQ-0117`][req117]; the owner's decisions of 2026-12-28.
+  No research note covers a backup made by an earlier release; that half is the project's judgement.
+
+## Acceptance criteria
+
+- Given a kept collection that holds, for every earlier release and every way a console of that release saved,
+  save data that a test program wrote, when each is opened with its program, then the program finds its save.
+- Given a kept backup file from every earlier release, when each is brought back on an emptied device,
+  then every save and setting in it is there, and its states load as [`REQ-0230`][req230] says.
+- Given an earlier release with no save data and no backup in the collection, when the check runs, then the check fails.
+- Given a build in which one item of the collection is not read, when a release is to be made from it,
+  then the check fails and no release is made.
+
+## Dependencies
+
+- Needs [`REQ-0230`][req230]: what "any earlier release" means, and the states inside a backup.
+- Needs [`REQ-0117`][req117]: the backup file.
+- Needs [`REQ-0119`][req119]: cartridge saves stay in the form that other emulators read.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+  The checks have nothing to read until a second release exists.
+- "Any earlier release" is defined in [`REQ-0230`][req230], by the owner's decision of 2026-12-28.
+- This rewrites seed A-16, "Battery saves must carry a version of their own, apart from states".
+  A version of their own is a way of building it, which ADR 0011 holds; this file states the need behind it.
+- The owner agreed by name on 2026-12-28 to the half of this file on backups, knowing that no note supports it.
+  It answers what [`REQ-0117`][req117] left to RQ2-03.
+- That a stored setting keeps its meaning in a later release is for RQ2-11.
+- A backup that a later release made in a form this release does not know is a file it cannot use,
+  which [`REQ-0089`][req89] refuses with a message and with nothing changed.
+- The collection holds only what the project's own test programs wrote.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r165-states]: ../../../research/emulators/multi-system/R1-65-delta.mdx#save-states
+[r166-states]: ../../../research/emulators/multi-system/R1-66-provenance.mdx#saves-states-and-sync
+[r208-fmt]: ../../../research/topics/techniques/R2-08-save-states.mdx#formats-and-how-long-their-states-last
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r603-c4]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-4-the-state-format
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req119]: ../../data-and-storage/backup-and-moving-data/REQ-0119-copy-one-save-in-and-out.mdx
+[req230]: REQ-0230-load-every-state-of-an-earlier-release.mdx

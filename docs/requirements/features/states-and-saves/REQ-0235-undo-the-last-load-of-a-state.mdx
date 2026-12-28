@@ -1,0 +1,76 @@
+---
+id: REQ-0235
+title: Undo the last load of a state
+category: features
+subcategory: states-and-saves
+seeds: [F-03]
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Undo the last load of a state
+
+## Statement
+
+Rustalgia should let the player undo the last load of a [save state][g-state],
+and go on from the moment before the load.
+
+## Rationale
+
+- A load throws away the play since the state was made.
+  A player who loads the wrong state, or presses load for save, loses it with one press.
+- An undo of the last load recurs among the studied emulators: four of them have it ([`R1-92`][r192-base]).
+  One of them made loading recoverable step by step: a failed load no longer reset the game,
+  then it kept a state by itself, and then one of its versions gained an undo of a load ([`R1-51`][r151-state]).
+- One studied frontend keeps the state before a load and the file
+  before a save, "so either can be undone" ([`R1-63`][r163-state]).
+- Source: [`R1-92`][r192-base]; [`R1-51`][r151-state]; [`R1-63`][r163-state].
+
+## Acceptance criteria
+
+- Given a replay of a test program, when a state is loaded and the load is then undone,
+  then the machine is the same as at the moment before the load,
+  and every later frame is the same as in a run where nothing was loaded.
+- Given a test program whose [save data][g-save] was set aside by the load, as [`REQ-0238`][req238] has it,
+  when the load is undone, then the program finds the save data it had before the load.
+- Given a test program that reads a clock, and a load that moved the clock as [`REQ-0243`][req243] has it,
+  when the load is undone, then the clock is as it was at the moment before the load.
+- Given a game in which no state has been loaded, when the player asks to undo a load,
+  then nothing changes and Rustalgia says there is nothing to undo.
+- Given a load that was refused, when the player asks to undo a load, then the game does not change,
+  since the refused load changed nothing.
+- Given a build in which the machine after an undo differs from the machine before the load, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0228`][req228]: a load that can be taken back makes states safe to use.
+- Needs [`REQ-0238`][req238]: the save data that a load set aside is what an undo brings back.
+- Needs [`REQ-0243`][req243]: a load moves a clock, and an undo puts it back.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only a computer and test programs.
+- The undo reaches the last load only, and only while the game stays open.
+  That limit is the project's reading of the seed's "the last load", and is listed for the owner.
+- An undo puts back the exact moment, clock and all; [`REQ-0243`][req243] moves no clock at an undo.
+  The checks of an undo against [`REQ-0238`][req238] and [`REQ-0243`][req243] are kept here,
+  since those two are `must` and this file is a `should`.
+- Getting back a state that a new one replaced is not asked for; [`REQ-0237`][req237] guards against that loss.
+- Going back through earlier play step by step is rewind, for RQ2-05.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r151-state]: ../../../research/emulators/nintendo/R1-51-snes9x.mdx#how-state-is-saved
+[r163-state]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#the-frontend-save-states-rewind-run-ahead-and-replay
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req237]: REQ-0237-never-replace-a-players-state-unasked.mdx
+[req238]: REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
+[req243]: REQ-0243-bring-a-loaded-states-clock-forward.mdx
