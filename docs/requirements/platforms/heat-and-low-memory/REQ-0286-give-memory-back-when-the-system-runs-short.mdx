@@ -1,0 +1,97 @@
+---
+id: REQ-0286
+title: Give memory back when the system runs short
+category: platforms
+subcategory: heat-and-low-memory
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Give memory back when the system runs short
+
+## Statement
+
+When the system warns that memory is short,
+Rustalgia must release within 1 second everything it holds in memory that it can make again,
+must give up the history it keeps for rewind only at a further warning and say that it has,
+and must do both with the game going on and no emulated result changed.
+
+## Rationale
+
+- A system that runs short of memory ends programs, and the one in front is not spared.
+  Android "asks apps to trim and then kills by priority",
+  and killing the program in front "looks like an application crash" ([`R3-04`][r304-mem]);
+  on an iPhone a visible app's end "will look like your app crashed" ([`R3-02`][r302-mem]).
+- The warning is the chance to avoid that:
+  "Failure to reduce your app's memory usage may result in your app's termination." ([`R4-02`][r402-life]).
+- A program cannot plan for a limit it is not told: "Apple publishes no memory limit",
+  and "Memory limits can change during the app life cycle" ([`R3-02`][r302-mem]).
+- What Rustalgia can make again costs the player nothing to lose; [`REQ-0114`][req114] already keeps it apart.
+  The history for rewind cannot be made again, so it goes last, and the player is told:
+  losing the reach of rewind is better than losing the game (the project's judgement).
+- Source: [`R3-04`][r304-mem]; [`R3-02`][r302-mem]; [`R4-02`][r402-life]; [`REQ-0114`][req114];
+  the owner's decisions of 2026-12-28.
+  No research note gives a time, and none speaks of rewind's history; 1 second is the project's first figure,
+  and the order is the owner's decision.
+
+## Acceptance criteria
+
+- Given a phone on which a test program has played until Rustalgia's caches in memory are filled,
+  when a tool sends the system's warning that memory is short,
+  then within 1 second Rustalgia's report of its own memory shows those caches empty.
+- Given a replay of a test program playing through that warning, when its result is compared with the replay as made,
+  then it is the same at every frame, and the game was never paused.
+- Given a build that offers rewind, and a game with a minute of history kept, when the first warning is sent,
+  then the player can still rewind that minute.
+- Given the same game, when a second warning is sent within ten seconds of the first,
+  then the history is released within 1 second, Rustalgia says that rewind's history was given up, and the game goes on.
+- Given a game after both warnings, when it plays for a minute more, then no error is shown,
+  and the player can rewind what has been played since.
+- Given a build that keeps its caches in memory through a warning, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0114`][req114]: what can be made again is known, kept apart, and made again when it is missing.
+- Needs [`REQ-0124`][req124]: the result that the second check compares.
+
+## Notes
+
+- Proposed as `provisional`: 1 second is a first figure, which the owner accepted on 2026-12-28,
+  and every check but the last needs the test phones and, for the iPhone, the Mac,
+  all planned with the first phone build and not yet owned.
+  The first pass on an Android phone and an iPhone confirms the file and the figure, or replaces the figure.
+- The owner decided on 2026-12-28 that rewind's history may be given up, last, after everything hidden,
+  and that Rustalgia says so.
+- The owner also asked on 2026-12-28 that the player can turn rewind off,
+  since "it will eat memory and hurt performance through the cache clears".
+  That is handed to RQ2-05, which writes rewind from seed F-07; this file asks nothing of rewind but its history.
+- Rewind is a `should` in its seed.
+  The third, fourth, and fifth checks bind a build that offers it; without it the first two are the whole of this file.
+- "A further warning" is one that comes within ten seconds of the release, or one that the system marks as graver.
+  The ten seconds are the project's own figure.
+- That a tool can send the warning on Android and on an iPhone is from memory.
+  On a computer and in a browser no such warning is known to the research; the file binds where a system sends one.
+- The check reads Rustalgia's own report of its memory, which a developer's build gives;
+  what it shows a player is for RQ2-07.
+- What Rustalgia holds while it is off the screen is not limited here.
+  Apple asks a program in the background to free memory ([`R3-02`][r302-life]);
+  a warning that arrives there is answered as any other.
+- This answers what [`REQ-0048`][req48] left here.
+- A frontend that runs Rustalgia as a core is sent its own warnings; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r302-life]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-app-lifecycle
+[r302-mem]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat
+[r304-mem]: ../../../research/topics/hosts/R3-04-android-platform.mdx#memory-the-low-memory-killer-and-device-spread
+[r402-life]: ../../../research/topics/rust-stack/R4-02-rust-with-swift.mdx#life-cycle-memory-warnings-panics-and-errors
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req48]: ../memory-size-and-idle-floors/REQ-0048-keep-a-web-build-under-4-gib.mdx
+[req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx

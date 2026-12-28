@@ -1,0 +1,116 @@
+---
+id: REQ-0281
+title: Pause a game when Rustalgia is not visible
+category: platforms
+subcategory: life-cycle
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Pause a game when Rustalgia is not visible
+
+## Statement
+
+Rustalgia must pause a running game within one frame when Rustalgia stops being visible,
+or when the system takes its sound for a call or an alarm, must emulate nothing while it is not visible,
+and must keep the game running while it is visible but is not the program in front.
+Rustalgia is not visible when it is off the screen, when its window is minimised or hidden,
+or when the device is asleep or locked.
+
+## Rationale
+
+- A game that goes on unseen is lost to the player: a call is answered, and the game is over when they return.
+- The phones leave no choice.
+  At deactivation Apple asks apps to "Pause gameplay automatically",
+  "iOS and tvOS restrict a background app's access to the GPU",
+  and the system suspends the app after about five seconds ([`R3-02`][r302-life]).
+  On Android a stopped activity's process can be killed at any time,
+  so "apps should cease all work while in the cached state" ([`R3-04`][r304-mem]).
+- The studied emulators pause there.
+  One pauses "on resigning active", and one pauses when the player switches between apps
+  that share the screen ([`R3-02`][r302-life]); a third "pauses in the pause callback" ([`R4-03`][r403-life]).
+- A call takes the sound even where the program stays on the screen:
+  "An interruption such as a call fades out and pauses the session" ([`R3-02`][r302-audio]),
+  and from Android 12 the system fades out a game's sound when another app takes over the sound ([`R3-04`][r304-audio]).
+  A game that went on in silence would be played blind (the project's judgement).
+- A player may read a guide beside the game, or keep a second program in front on a wide screen,
+  so a game that is still visible goes on (the project's judgement).
+  One studied emulator makes a pause on a switch of windows a choice of the player's ([`R1-65`][r165-host]).
+- Source: [`R3-02`][r302-life]; [`R3-02`][r302-audio]; [`R3-04`][r304-mem]; [`R3-04`][r304-audio]; [`R4-03`][r403-life];
+  [`R1-65`][r165-host]; the owner's decision of 2026-12-28.
+  The notes cover phones and tablets; for a computer, a browser, and a television there is no research note,
+  and the rule there is the project's judgement.
+
+## Acceptance criteria
+
+- Given a computer and a test program that counts frames, when Rustalgia's window is minimised for ten seconds,
+  then the count rises by at most one after the window goes, and not at all after that.
+- Given a phone and the same program, when a tool brings another app in front, and when a tool locks the phone,
+  then the same holds each time.
+- Given a phone on which the program plays in view, when a tool starts a call or an alarm that takes the sound,
+  then the count rises by at most one and then stops, though Rustalgia is still on the screen.
+- Given a computer on which Rustalgia's window is in view and a tool puts another program's window in front of it,
+  not covering it, when ten seconds pass, then the count has risen by the console's frame rate times ten seconds,
+  within 0.5 percent, and the program's tone is recorded at the sound output.
+- Given a tablet on which a tool puts Rustalgia and another app side by side and makes the other the one in front,
+  when ten seconds pass, then the same holds.
+- Given a build that goes on emulating while its window is minimised, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0259`][req259]: the pause that is made here, with the machine standing still and no sound.
+- Needs [`REQ-0050`][req50]: nothing else goes on while Rustalgia is off the screen.
+
+## Notes
+
+- Proposed as `provisional`: the second, third, and fifth checks need the test phones and a tablet,
+  and for the iPhone the Mac, all planned with the first phone build and not yet owned.
+  Their first pass there confirms this file.
+  The first, fourth, and sixth checks run on a computer now.
+  A browser tab that is hidden, and a television's home screen, are checked the same way with the first build for each.
+- The owner decided on 2026-12-28 that a game pauses only when Rustalgia is not visible,
+  or the system takes its sound for a call or an alarm, that a game still in view goes on,
+  and that the rule is the same on every [host][g-host].
+- The owner also decided on 2026-12-28 that a game does not pause when headphones are taken away.
+  Its sound moves to the other output, as [`REQ-0222`][req222] says; this file adds no pause there.
+- A game pauses too when the controller it is played with goes away; [`REQ-0271`][req271] holds that.
+- No game goes on off the screen.
+  One studied emulator "stays connected
+  for up to 30 seconds in the background" during online play ([`R1-65`][r165-multi]);
+  whether an online session is held open while its game stands still is for RQ2-21.
+- Risk: keeping a game running in the background under a mode meant
+  for playing sound "would fall outside guideline 2.5.4" of one store (inference, in [`R3-02`][r302-law]).
+  This file keeps Rustalgia clear of it.
+- This answers what [`REQ-0225`][req225] left here: with Rustalgia off the screen the game is paused,
+  and its fourth check of [`REQ-0050`][req50] binds a phone.
+  Whether other apps' sound comes back then is the system's doing, and this file does not ask for it.
+- One frame is the console's frame time.
+  The ten seconds and the 0.5 percent, which is [`REQ-0222`][req222]'s limit, are the project's own figures.
+- That a tool can start a call on Android's emulator, and set off an alarm on an iPhone through its test tools,
+  is from memory.
+  If no tool can do it on an iPhone, the third check runs on Android alone, and the file says so when it is confirmed.
+- A frontend that runs Rustalgia as a core owns its own life cycle; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r165-host]: ../../../research/emulators/multi-system/R1-65-delta.mdx#host-integration
+[r165-multi]: ../../../research/emulators/multi-system/R1-65-delta.mdx#multiplayer
+[r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
+[r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
+[r302-life]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-app-lifecycle
+[r304-audio]: ../../../research/topics/hosts/R3-04-android-platform.mdx#the-audio-stack-its-paths-and-device-latency
+[r304-mem]: ../../../research/topics/hosts/R3-04-android-platform.mdx#memory-the-low-memory-killer-and-device-spread
+[r403-life]: ../../../research/topics/rust-stack/R4-03-rust-with-kotlin.mdx#life-cycle-configuration-changes-saved-state-and-process-death
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req50]: ../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx
+[req222]: ../sound-devices/REQ-0222-carry-on-through-a-change-of-sound-output.mdx
+[req225]: ../sound-devices/REQ-0225-leave-other-programs-sound-alone.mdx
+[req259]: ../../features/starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req271]: ../../features/controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx

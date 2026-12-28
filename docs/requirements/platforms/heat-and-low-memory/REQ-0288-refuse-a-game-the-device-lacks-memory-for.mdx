@@ -1,0 +1,88 @@
+---
+id: REQ-0288
+title: Refuse a game the device lacks the memory for, and say why
+category: platforms
+subcategory: heat-and-low-memory
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Refuse a game the device lacks the memory for, and say why
+
+## Statement
+
+Where the system tells a program how much memory it may still take,
+Rustalgia should not start a game whose console needs more than that, by the memory stated for the console,
+and should say that the device lacks the memory, how much is needed, and how much there is.
+
+## Rationale
+
+- A game that is started without the memory for it ends with no word.
+  Past a system's hard limit a program "is killed silently" ([`R3-04`][r304-mem]),
+  and inside Rustalgia "a failed allocation still aborts with no hook" ([`R6-03`][r603-c9]).
+  To the player both look like a fault in Rustalgia.
+- The consoles differ widely.
+  By the research's estimate the largest needs "over 530 MiB" for the emulated machine alone,
+  and the smallest "about 24 MiB" (calculated, on the note's own assumption, in [`R6-02`][r602-waves]).
+- Some systems say what is left: on an iPhone one call "returns what the app may still allocate" ([`R3-02`][r302-mem]).
+  The research asks that the emulated machine gives "a report of its memory needs",
+  so that the program around it can plan (inference, in [`R3-02`][r302-rec]).
+- Source: [`R3-04`][r304-mem]; [`R6-03`][r603-c9]; [`R6-02`][r602-waves]; [`R3-02`][r302-mem]; [`R3-02`][r302-rec];
+  the owner's decision of 2026-12-28.
+  No research note states this need; it rests on the inference above and on the project's judgement.
+
+## Acceptance criteria
+
+- Given a device whose system reports less memory left than the memory stated for a console,
+  when the player opens a game of that console, then the game does not start,
+  and Rustalgia says how much the console needs and how much the device has left.
+- Given that refusal, when the player opens a game of a console that fits, then it plays, and Rustalgia was never ended.
+- Given a device whose system reports more than the stated memory, when the same game is opened, then it plays.
+- Given a device whose system reports nothing of the kind, when the same game is opened,
+  then Rustalgia tries to start it and says nothing about memory.
+- Given each console, when the slowest program of its [benchmark set][g-bench] has played for 15 minutes,
+  then the most memory Rustalgia used is no more than the memory stated for that console.
+- Given a build that starts the game of the first check and is ended by the system, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0001`][req1]: a game either plays or the player is told why it does not.
+
+## Notes
+
+- Proposed as `provisional`: the memory stated for each console waits for a measured build of it,
+  and the first check on an iPhone needs a test phone and the Mac, planned with the first phone build and not yet owned.
+  The first check runs on Android's emulator with its memory set low, as [`REQ-0047`][req47] sets a television's.
+  The first pass on an iPhone, and the first console measured, confirm it.
+- The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that it rests partly on an inference.
+- Which systems tell a program what it may still take is known for the iPhone alone ([`R3-02`][r302-mem]).
+  That Android reports a figure a program can use the same way is from memory, and a browser is not known to.
+  Where none does, the fourth check is all that binds.
+- The memory stated for a console is with every enhancement off.
+  Whether Rustalgia offers to start a game with its enhancements off when that would fit is design.
+- A file that asks for too much memory by its own contents is [`REQ-0090`][req90]'s, not this file's.
+- The 15 minutes of the fifth check are the speed floors' own length of run.
+- This answers, with [`REQ-0286`][req286], what [`REQ-0048`][req48] left here.
+- A frontend that runs Rustalgia as a core decides what it starts; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[r302-mem]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat
+[r302-rec]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#recommendation
+[r304-mem]: ../../../research/topics/hosts/R3-04-android-platform.mdx#memory-the-low-memory-killer-and-device-spread
+[r602-waves]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#what-each-wave-asks-of-memory
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req47]: ../memory-size-and-idle-floors/REQ-0047-keep-to-280-mb-on-a-1-gb-television.mdx
+[req48]: ../memory-size-and-idle-floors/REQ-0048-keep-a-web-build-under-4-gib.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
+[req286]: REQ-0286-give-memory-back-when-the-system-runs-short.mdx
