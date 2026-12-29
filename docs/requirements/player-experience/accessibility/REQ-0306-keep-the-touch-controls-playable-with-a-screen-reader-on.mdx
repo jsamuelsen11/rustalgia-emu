@@ -15,7 +15,8 @@ date: 2026-12-28
 ## Statement
 
 While the system's screen reader is on, Rustalgia must pass each touch on a touch control,
-and each touch on the picture of an emulated touch screen, to the game as it does while the screen reader is off,
+and each touch on a game's picture wherever such a touch reaches the game,
+to the game as it does while the screen reader is off,
 with four touch controls pressed at the same moment and a finger that slides from one to the next among them.
 
 ## Rationale
@@ -43,7 +44,9 @@ with four touch controls pressed at the same moment and a finger that slides fro
   then the program reads the first direction released and the second pressed.
 - Given a console with a touch screen of its own and a test program that reports the point touched,
   when a point of the emulated screen's picture is touched once with the screen reader on,
-  then the program reports that point at that one touch.
+  then the program reports that point at that one touch;
+  and where a build offers aiming an emulated light gun with a finger,
+  the same holds for a spot of the picture aimed at.
 - Given the same, when the screen reader is turned off and the first four checks are repeated,
   then each program reads the same as with it on.
 - Given a build whose touch controls are to the screen reader elements like any other, when the first check runs,
@@ -86,6 +89,9 @@ with four touch controls pressed at the same moment and a finger that slides fro
 - The seed names only the touch controls.
   The picture of an emulated touch screen is added because [`REQ-0179`][req179] has the player touch it with a finger,
   and a screen reader takes that touch in the same way (inference).
+  The statement covers every touch on a game's picture that reaches the game, so that no case is left without a holder.
+  Aiming a light gun with a finger is such a touch, and [`REQ-0279`][req279] holds it, as a `should`.
+  This file does not lean on it: its check for aiming runs only where a build offers it.
 - A touch control's name for the screen reader is in [`REQ-0305`][req305].
 
 ## Change log
@@ -100,4 +106,5 @@ with four touch controls pressed at the same moment and a finger that slides fro
 [r605-block]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#the-entries-that-block
 [req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
 [req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[req279]: ../../features/controls/REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
 [req305]: REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx

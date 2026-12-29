@@ -14,8 +14,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must flash nothing that it draws, other than a game's picture, more than three times in any one second.
-A flash is a tenth or more of the screen's area that turns brighter and darker again, or darker and brighter again,
-by a tenth or more of the brightest white, other than once for each press of the player.
+A flash is one connected area, a fortieth or more of the screen's area, whose mean brightness rises and falls again,
+or falls and rises again, by a tenth or more of the brightest white, other than once for each press of the player.
 
 ## Rationale
 
@@ -36,10 +36,10 @@ by a tenth or more of the brightest white, other than once for each press of the
   then the first check holds.
 - Given a mark that blinks once a second, such as one that shows where text is entered, when the first check runs,
   then it passes.
-- Given a control that fills a tenth of the screen and changes its look at each press,
+- Given a control that fills a fortieth of the screen and changes its look at each press,
   when a test presses it ten times in a second, then the first check counts no flash;
   and given a build that goes on changing it five times a second after one press, then the check fails.
-- Given a build in which a warning that fills a tenth of the screen blinks five times a second,
+- Given a build in which a warning that fills a fortieth of the screen blinks five times a second,
   when the first check runs, then the check fails.
 
 ## Dependencies
@@ -53,13 +53,17 @@ by a tenth or more of the brightest white, other than once for each press of the
   Playing faster than normal speed makes a game's own flashing faster, and black frames between frames add flashing.
   Whether Rustalgia warns of that is for RQ2-05, with black frames; playing faster is [`REQ-0263`][req263].
 - The measure of a flash in the statement is the project's own, from memory of WCAG 2.2's definition; no note gives it.
-  The tenth of the screen's area is the project's first figure.
-  The guideline's own smallest area is of that order: a quarter of a region of 341 by 256 CSS pixels,
-  at its reference viewing distance (from memory).
+  It counts one connected area whose brightness, taken as the mean over the area, changes as a whole;
+  single dots that each change, as in text that scrolls, are not added up.
+  The fortieth of the screen's area is the project's first figure,
+  chosen to be no laxer than the guideline's as remembered:
+  a quarter of a region of 341 by 256 CSS pixels at its reference viewing distance
+  (from memory),
+  which is 21,824 pixels, about 2.8 percent of a screen of 1024 by 768 (calculated); a fortieth is 2.5 percent.
 - A change the player causes press by press is not a flash of Rustalgia's own, unless Rustalgia repeats it.
   So a touch control that shows each press, as [`REQ-0316`][req316] asks,
   does not break this file however fast it is pressed.
-  It is not proposed as `provisional`: the check needs only a computer and the pictures the other tests draw.
+- It is not proposed as `provisional`: the check needs only a computer and the pictures the other tests draw.
   That a test can keep those pictures and compare them is from memory.
 - A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
   and this does not bind it.

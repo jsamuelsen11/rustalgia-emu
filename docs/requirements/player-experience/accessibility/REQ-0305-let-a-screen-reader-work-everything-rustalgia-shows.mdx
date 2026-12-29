@@ -16,8 +16,8 @@ date: 2026-12-28
 
 On every [host][g-host] that has a screen reader,
 Rustalgia must give that screen reader every control and every message it shows other than a game's picture,
-each with a name, a role, and its state, must let each control be worked through it,
-other than those that take touches directly under [`REQ-0306`][req306],
+and the picture of an emulated touch screen, each with a name, a role, and its state,
+must let each control be worked through it, other than those that take touches directly under [`REQ-0306`][req306],
 and must have it told of each message that appears unasked.
 A screen reader is the system's own program that speaks what is on the screen or sends it to a braille display.
 
@@ -50,7 +50,8 @@ A screen reader is the system's own program that speaks what is on the screen or
 - Given a message that Rustalgia shows without being asked, such as one that says why a game was paused,
   when it appears, then the screen reader is told of it.
 - Given a game playing with touch controls shown, when the test reads what the screen reader was given,
-  then each touch control is there, named in words for the console's control it presses.
+  then each touch control is there, named in words for the console's control it presses;
+  and for a console with a touch screen of its own, the picture of that screen is there, named as that screen.
 - Given a browser build, where Rustalgia offers one, when the first two checks run in it, then they pass.
 - Given a build in which one control has no name, when the first check runs, then the check fails.
 
