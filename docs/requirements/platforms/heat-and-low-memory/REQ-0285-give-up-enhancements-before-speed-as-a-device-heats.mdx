@@ -13,9 +13,9 @@ date: 2026-12-28
 
 ## Statement
 
-When a device reports that it is heating toward the point at which it slows itself, Rustalgia should lower, in steps,
-only work that changes no emulated result, should say that it has, should bring that work back when the report ends,
-and should let the player turn all of this off.
+When a device reports that it is heating toward the point at which it slows itself,
+Rustalgia should lower only work that changes no emulated result, should say that it has,
+should bring that work back when the report ends, and should let the player turn all of this off.
 
 ## Rationale
 
@@ -37,11 +37,14 @@ and should let the player turn all of this off.
   ([`R3-04`][r304-heat]), and no studied iPhone emulator mentions heat ([`R3-02`][r302-mem]).
   So nothing shows that it works, which is why this is not a `must`.
 - Source: [`R3-04`][r304-heat]; [`R3-04`][r304-rec]; [`R3-02`][r302-mem]; the owner's decision of 2026-12-28.
+  That Rustalgia says what it lowered, and that it brings the work back, have no research note;
+  both are the project's judgement.
 
 ## Acceptance criteria
 
 - Given a phone on which a test program plays with an enhancement of its picture in force,
-  when a tool makes the phone report the level of heat at which its system asks programs to do less,
+  when a tool makes the phone report heat
+  (on an iPhone the state called serious, on Android a headroom of 0.9),
   then Rustalgia lowers or turns off an enhancement, and says which.
 - Given a replay of a test program playing through that report, when its result is compared with the replay as made,
   then it is the same at every frame.
@@ -62,6 +65,11 @@ and should let the player turn all of this off.
   all planned with the first phone build and not yet owned.
   The first pass on an Android phone and an iPhone confirms it.
   Which level of heat lowers which work is design, and the phone runs inform it.
+- The research gives an iPhone four named states and Android no level,
+  only a headroom that "runs from 0.0 (none) to 1.0 (severe)" ([`R3-04`][r304-heat]).
+  The 0.9 of the first check is the project's first figure, with no measurement behind it; the pull request lists it,
+  and the first phone runs confirm or replace it.
+- An earlier draft said "in steps", after Google's advice; no check held it, and how many steps there are is design.
 - The owner agreed to this file by name on 2026-12-28, as a `should`.
 - That a tool can make a phone report a level of heat without heating it, on Android and on an iPhone, is from memory.
   If it cannot, the first four checks need a phone that is truly warm, after a long run, and the file says so then.
@@ -80,6 +88,8 @@ and should let the player turn all of this off.
 ## Change log
 
 - 2026-12-28: first version.
+- 2026-12-28: "in steps" dropped, Android's figure named as a first figure, and unsupported clauses marked,
+  after review.
 
 [r302-mem]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat
 [r304-heat]: ../../../research/topics/hosts/R3-04-android-platform.mdx#thermals-and-performance-hints

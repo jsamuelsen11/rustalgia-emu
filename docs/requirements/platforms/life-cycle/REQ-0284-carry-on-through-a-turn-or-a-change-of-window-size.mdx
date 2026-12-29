@@ -14,14 +14,16 @@ date: 2026-12-28
 ## Statement
 
 When a device is turned, folded, or unfolded, or the space Rustalgia is shown in changes size during play,
-the game must go on with no restart, no pause, and no change in its emulated result,
+and Rustalgia stays visible, the game must go on with no restart, no pause, and no change in its emulated result,
 and its picture must be shown whole in the new shape within 1 second.
 
 ## Rationale
 
 - A system rebuilds a program's screen when its shape changes, and a careless program restarts with it.
   On Android, changes of configuration "recreate an activity by default, among them rotation, multi-window, folding,
-  and keyboards" ([`R3-09`][r309-req]),
+  and keyboards", though "Starting with Android 17
+  (API level 37),
+  the system no longer restarts activities by default for several configuration changes" ([`R3-09`][r309-req]),
   and Google warns that "It is impossible to entirely disable Activity recreation." ([`R4-03`][r403-life]).
 - A program cannot count on refusing the change.
   On a large Android screen "the system ignores orientation, resizing, and aspect-ratio restrictions",
@@ -44,7 +46,8 @@ and its picture must be shown whole in the new shape within 1 second.
 - Given the same run, when 1 second has passed since the last resize, then the picture is whole in the window,
   in the shape [`REQ-0210`][req210] gives it.
 - Given a phone, when a tool turns it on its side and back during the replay, then the first two checks pass.
-- Given a tablet, when a tool puts Rustalgia beside another app and takes it out again during the replay,
+- Given Android's emulator set up as a tablet,
+  when a tool puts Rustalgia beside another app and takes it out again during the replay,
   then the first two checks pass.
 - Given a folding phone, when it is folded and unfolded during the replay, then the first two checks pass.
 - Given a build that starts the game again when the device is turned, when the third check runs, then the check fails.
@@ -57,13 +60,15 @@ and its picture must be shown whole in the new shape within 1 second.
 ## Notes
 
 - Proposed as `provisional`: 1 second is a first figure, which the owner accepted on 2026-12-28.
-  The third and fourth checks need the test phones, a tablet and, for the iPhone, the Mac,
-  all planned with the first phone build and not yet owned; their first pass confirms the file and the figure,
+  The third check needs the test phones and, for the iPhone, the Mac,
+  all planned with the first phone build and not yet owned; its first pass confirms the file and the figure,
   or replaces the figure.
   The first, second, and sixth checks run on a computer now.
-- The fifth check needs a folding phone, which the project does not own and does not plan to buy.
-  It runs on Android's emulator, set up as a folding phone; that the emulator offers one is from memory.
+- The fourth and fifth checks need a tablet and a folding phone,
+  which the project does not own and does not plan to buy.
+  They run on Android's emulator, set up as each; that the emulator offers both is from memory.
   This file asks for no purchase.
+- A fold that takes Rustalgia off the screen is a pause under [`REQ-0281`][req281], and is not this file's.
 - This answers what [`REQ-0210`][req210], [`REQ-0212`][req212], and [`REQ-0215`][req215] left here.
   The picture's shape and its place clear of cut-outs are theirs, and this file adds only that play goes on.
 - The touch controls keep an arrangement for each way a device is held;
@@ -78,6 +83,8 @@ and its picture must be shown whole in the new shape within 1 second.
 ## Change log
 
 - 2026-12-28: first version.
+- 2026-12-28: limited to a change while Rustalgia stays visible, and the tablet check moved to an emulator,
+  after review.
 
 [r213-touch]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#touch-layouts-and-skins
 [r309-req]: ../../../research/topics/hosts/R3-09-cross-platform-layers.mdx#what-the-platforms-require-now
@@ -90,4 +97,5 @@ and its picture must be shown whole in the new shape within 1 second.
 [req222]: ../sound-devices/REQ-0222-carry-on-through-a-change-of-sound-output.mdx
 [req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
 [req274]: ../../features/controls/REQ-0274-let-the-player-move-and-resize-the-touch-controls.mdx
+[req281]: REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
 [s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results

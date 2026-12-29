@@ -21,7 +21,7 @@ with its sound heard within 1 second and with no restart.
 ## Rationale
 
 - Coming back is where a program breaks.
-  A program on a phone treats what it draws on "as lost on every suspend" ([`R3-09`][r309-impl]),
+  The research has Rustalgia treat what it draws on "as lost on every suspend" ([`R3-09`][r309-impl]),
   and the project's own trial saw it "dropped and reattached" at each turn of the phone,
   with a wait of "85 to 226 ms" for it on Android's emulator ([`R5-01`][s501-res]).
 - The sound has to be taken back too.
@@ -44,9 +44,9 @@ with its sound heard within 1 second and with no restart.
   then within 1 second the picture of the frame it stopped at is shown, and the count has not risen.
 - Given that program shown again and still paused, when a minute passes with no action of the player,
   then the count has not risen.
-- Given that paused program, when the player resumes it,
+- Given that program shown again, when the player resumes it, at once or after any wait,
   then the next frame shown is the one after the frame it stopped at,
-  the tone is recorded at the sound output within 1 second, and nothing was restarted.
+  the tone is recorded at the sound output within 1 second of the resume, and nothing was restarted.
 - Given a phone and the same program,
   when a tool brings another app in front for a minute and then brings Rustalgia back,
   and when a tool locks and unlocks the phone, then the first three checks pass each time.
@@ -72,9 +72,13 @@ with its sound heard within 1 second and with no restart.
   or replaces the figure.
   The other checks run on a computer now.
 - The owner decided on 2026-12-28 that the game stays paused until the player acts.
+- The figure the owner accepted was that picture and sound are ready within 1 second of the return.
+  A paused game makes no sound, so "ready" is checked for sound as heard within 1 second of a resume made at any time
+  after the return, the earliest being at once.
 - A game that the player had paused before Rustalgia left the screen is paused when it returns, by the same rule.
 - How the player is shown that the game is paused, and which action resumes it, is design.
-- The player's choice of how game sound shares a phone is in force again once the game is resumed;
+- The player's choice of how game sound shares a phone is in force again when Rustalgia is visible again,
+  whether or not the game has been resumed: a game is open "paused or not", as [`REQ-0225`][req225] says.
   [`REQ-0226`][req226] holds that choice.
 - The ten seconds, the minute, and the 100 returns are the project's own figures.
 - A return after the system has ended Rustalgia is [`REQ-0283`][req283]'s.
@@ -85,6 +89,7 @@ with its sound heard within 1 second and with no restart.
 ## Change log
 
 - 2026-12-28: first version.
+- 2026-12-28: the sound figure measured from a resume made at once, and two notes corrected, after review.
 
 [r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
 [r302-open]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#open-questions
@@ -93,6 +98,7 @@ with its sound heard within 1 second and with no restart.
 [r312-web]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#the-web-graphics-audio-files-and-generated-code
 [req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req210]: ../showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req225]: ../sound-devices/REQ-0225-leave-other-programs-sound-alone.mdx
 [req226]: ../sound-devices/REQ-0226-let-the-player-choose-how-game-sound-shares-a-phone.mdx
 [req259]: ../../features/starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
 [req281]: REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
