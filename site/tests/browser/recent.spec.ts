@@ -203,6 +203,8 @@ test('scrolls in a box that a keyboard can reach, and is accessible', async ({ p
 test('takes the focus only while there is something to scroll', async ({ page }) => {
   // Long after the newest document only the eight are listed, over one day or up to eight, as their dates fall.
   await visit(page, 200);
+  // Only the newest day is open, and it may hold too few of the eight to overflow; all eight open do.
+  await openAll(page);
   await expect(box(page)).toHaveAttribute('tabindex', '0');
   // So that the dates make no difference, every day but the first is hidden and that one closed: one line is left.
   const hidden = await page.evaluate(() => {
