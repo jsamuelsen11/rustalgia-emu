@@ -3,8 +3,8 @@
  * the tones in turn, and a shape has its own. diagram-css.ts holds the colours, and what the names here mean. Mermaid
  * does not say in a drawing which shape a node has or whose an activation is, so both are read from where things are.
  */
-import { TURNS } from '../lib/diagram-css';
 import { isDiamond, isStadium, type Point } from '../lib/diagram-shapes';
+import { TURNS } from '../lib/diagram-turns';
 
 const turn = (index: number): string => TURNS[index % TURNS.length] ?? TURNS[0];
 

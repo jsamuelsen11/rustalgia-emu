@@ -51,19 +51,27 @@
 
   /*
    * The tones of the boxes of a diagram: a tinted fill for words in the text colour, at 4.5 or more, and an edge at 3
-   * or more on the page. diagram-css.ts says which box takes which. A group inside a group has the last two drawn over
-   * its parent's fill, which makes it a step lighter.
+   * or more on the page. A group is paler than a box of its tone, whose edge has 3 or more on it. diagram-css.ts says
+   * which box takes which.
+   *
+   * A group inside a group has the last two drawn over its parent's fill, which makes it a step lighter. The words
+   * keep 4.5 to three groups inside an outer one; more would need a lower opacity, and the test to count them.
    */
   --diagram-rust-fill: #fbd8c3;
   --diagram-rust-edge: #b8440c;
+  --diagram-rust-group: #feece1;
   --diagram-gold-fill: #f7e1a1;
   --diagram-gold-edge: #8a5f06;
+  --diagram-gold-group: #fbefc6;
   --diagram-violet-fill: #e1d5f8;
   --diagram-violet-edge: #7350c4;
+  --diagram-violet-group: #f1eafc;
   --diagram-leaf-fill: #d2e7c2;
   --diagram-leaf-edge: #3d7529;
+  --diagram-leaf-group: #e8f3de;
   --diagram-sky-fill: #cde1f9;
   --diagram-sky-edge: #2a66b0;
+  --diagram-sky-group: #e6f0fc;
   --diagram-neutral-fill: #e9e0ee;
   --diagram-neutral-edge: #6b5d84;
   --diagram-inner: var(--color-raised);
@@ -188,14 +196,19 @@
     --color-plank-side: #4d2a1c;
     --diagram-rust-fill: #5a2a26;
     --diagram-rust-edge: #ff8f57;
+    --diagram-rust-group: #3b2034;
     --diagram-gold-fill: #4c3a14;
     --diagram-gold-edge: #eeb035;
+    --diagram-gold-group: #33291f;
     --diagram-violet-fill: #43307a;
     --diagram-violet-edge: #b79cf0;
+    --diagram-violet-group: #322562;
     --diagram-leaf-fill: #24452f;
     --diagram-leaf-edge: #7dbb5e;
+    --diagram-leaf-group: #1b322b;
     --diagram-sky-fill: #1f3d6b;
     --diagram-sky-edge: #6aa5ec;
+    --diagram-sky-group: #1c2c55;
     --diagram-neutral-fill: #362c5a;
     --diagram-neutral-edge: #9d8fca;
     --diagram-inner: var(--color-text);

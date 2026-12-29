@@ -40,6 +40,13 @@ const example = (page: Page, id: string): Locator =>
 
 const groups = (page: Page): Locator => page.locator('.prose pre.mermaid').first().locator('.cluster > rect');
 
+/** Draws the page's first diagram again from another source, for what no document has yet. */
+const drawFrom = (page: Page, lines: string[]): Promise<void> =>
+  page.evaluate((source) => {
+    document.querySelector('.prose pre.mermaid')?.setAttribute('data-diagram', source);
+    document.documentElement.setAttribute('data-theme', document.documentElement.dataset['theme'] ?? 'light');
+  }, lines.join('\n'));
+
 test('a node of each class has the fill of its tone, and a risk has a dashed edge', async ({ page }) => {
   await open(page, 'guide/');
   for (const [name, tone] of Object.entries(CLASS_TONES)) {
@@ -62,6 +69,30 @@ test('groups differ from each other, and each shape from a plain box', async ({ 
     const fill = await fillOf(example(page, id));
     expect(fill, id).not.toBe(plain);
     expect(fill, id).toBe(await token(page, `--diagram-${tone}-fill`));
+  }
+});
+
+test('a group is paler than a node of its own tone', async ({ page }) => {
+  await open(page, 'guide/');
+  const group = page.locator('.prose pre.mermaid .cluster[data-tone="sky"] > rect');
+  await expect(group).toHaveCount(1);
+  expect(await fillOf(group)).toBe(await token(page, '--diagram-sky-group'));
+  // The node stands in that group.
+  const [outer, inner] = [await group.boundingBox(), await example(page, 'screen').boundingBox()];
+  expect(inner?.y).toBeGreaterThan(outer?.y ?? Infinity);
+  expect(await fillOf(example(page, 'screen'))).toBe(await token(page, '--diagram-sky-fill'));
+  expect(await fillOf(example(page, 'screen'))).not.toBe(await fillOf(group));
+});
+
+test('a rounded node has the tone of a start and stays round, and other shapes are plain', async ({ page }) => {
+  await open(page, 'guide/');
+  await drawFrom(page, ['flowchart LR', 'soft(Round) --> hexagon{{Hexagon}} --> lean[/Lean/]']);
+  const round = example(page, 'soft');
+  await expect(round).toHaveCount(1);
+  expect(await fillOf(round)).toBe(await token(page, '--diagram-sky-fill'));
+  await expect(round).not.toHaveCSS('rx', '0px');
+  for (const id of ['hexagon', 'lean']) {
+    expect(await fillOf(example(page, id)), id).toBe(await token(page, '--diagram-neutral-fill'));
   }
 });
 
@@ -125,12 +156,15 @@ test('participants differ, and each lifeline matches its own', async ({ page }) 
 
 test('an activation matches its participant, also one inside another', async ({ page }) => {
   await open(page, 'architecture/overview/');
-  // No document has an activation yet, so one drawing is made again from another source.
-  await page.evaluate(() => {
-    const source = 'sequenceDiagram\n actor A\n participant B\n A->>+B: one\n B->>+B: two\n B-->>-B: x\n B-->>-A: y';
-    document.querySelector('.prose pre.mermaid')?.setAttribute('data-diagram', source);
-    document.documentElement.setAttribute('data-theme', document.documentElement.dataset['theme'] ?? 'light');
-  });
+  await drawFrom(page, [
+    'sequenceDiagram',
+    'actor A',
+    'participant B',
+    'A->>+B: one',
+    'B->>+B: two',
+    'B-->>-B: three',
+    'B-->>-A: four',
+  ]);
   const drawing = page.locator('.prose pre.mermaid').first();
   await expect(drawing.locator('.activation0, .activation1')).toHaveCount(2);
   const box = drawing.locator('rect.actor[name="B"]').first();
@@ -163,6 +197,14 @@ test('a drawing keeps its tones when it is drawn again', async ({ page }) => {
   expect(await fillOf(risk)).toBe(await token(page, '--diagram-rust-fill'));
 });
 
+test('a state takes a class', async ({ page }) => {
+  await open(page, IPAD);
+  await drawFrom(page, ['stateDiagram-v2', '[*] --> Broken', 'Broken:::risk --> [*]']);
+  const state = page.locator('.prose pre.mermaid .node.risk > rect.label-container');
+  await expect(state).toHaveCount(1);
+  expect(await fillOf(state)).toBe(await token(page, '--diagram-rust-fill'));
+});
+
 test('a state has the look of a plain box', async ({ page }) => {
   await open(page, IPAD);
   const state = page.locator('.prose pre.mermaid .node.statediagram-state > rect.label-container').first();
@@ -176,7 +218,11 @@ for (const route of ['guide/', 'architecture/overview/', IPAD]) {
     await page.emulateMedia({ forcedColors: 'active' });
     await open(page, route);
     const tones = await Promise.all(
-      TONES.flatMap((tone) => [token(page, `--diagram-${tone}-fill`), token(page, `--diagram-${tone}-edge`)]),
+      TONES.flatMap((tone) =>
+        ['fill', 'edge', ...(tone === 'neutral' ? [] : ['group'])].map((part) =>
+          token(page, `--diagram-${tone}-${part}`),
+        ),
+      ),
     );
     expect(new Set(tones).size).toBe(tones.length);
     const colours = await page

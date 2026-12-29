@@ -74,8 +74,11 @@ They are read on the site, because GitHub shows their source.
 `mise run lint:mdx` checks the syntax, and `mise run site:preview` shows the page.
 
 The site colours a diagram's groups, shapes, and participants by itself.
+In a flowchart a cylinder is something kept, a diamond is a choice, and a rounded or stadium shape is a start or an end.
 Add a class with `:::name` when what a node is matters to the reader and its shape does not show it.
-The node's words must say it too, because some readers do not see the colour.
+Classes work in flowcharts and state diagrams only.
+Some readers do not see the colour, so the node's shape, icon, or words must show what `actor`, `store`, `external`,
+or `risk` says; `core` and `muted` only set emphasis.
 
 | Class | Meaning |
 |---|---|

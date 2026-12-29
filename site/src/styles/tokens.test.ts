@@ -21,34 +21,47 @@ function tokensOf(selector: string): Record<string, string> {
 const light = tokensOf(':root');
 const MODES = { light, dark: { ...light, ...tokensOf("[data-theme='dark']") } };
 
-/** The relative luminance of a token's colour, as WCAG 2 defines it. */
-function luminance(tokens: Record<string, string>, name: string): number {
+type Colour = [red: number, green: number, blue: number];
+
+/** A token's colour, each part from 0 to 1. */
+function colourOf(tokens: Record<string, string>, name: string): Colour {
   const value = tokens[name] ?? '';
   const alias = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
   if (alias !== undefined) {
-    return luminance(tokens, alias);
+    return colourOf(tokens, alias);
   }
   const digits = /^#([\da-f]{3}|[\da-f]{6})$/.exec(value)?.[1];
   if (digits === undefined) {
     throw new Error(`${name} is not a colour this test reads: ${value}`);
   }
   const hex = digits.length === 3 ? digits.replaceAll(/./g, '$&$&') : digits;
-  const [red = 0, green = 0, blue = 0] = [0, 2, 4].map((at) => {
-    const part = parseInt(hex.slice(at, at + 2), 16) / 255;
-    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
-  });
+  const [red = 0, green = 0, blue = 0] = [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255);
+  return [red, green, blue];
+}
+
+/** The relative luminance of a colour, as WCAG 2 defines it. */
+function luminance(colour: Colour): number {
+  const [red = 0, green = 0, blue = 0] = colour.map((part) =>
+    part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4,
+  );
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function contrast(tokens: Record<string, string>, one: string, other: string): number {
-  const [low = 0, high = 0] = [luminance(tokens, one), luminance(tokens, other)].toSorted((a, b) => a - b);
+function contrastOf(one: Colour, other: Colour): number {
+  const [low = 0, high = 0] = [luminance(one), luminance(other)].toSorted((a, b) => a - b);
   return (high + 0.05) / (low + 0.05);
 }
+
+const contrast = (tokens: Record<string, string>, one: string, other: string): number =>
+  contrastOf(colourOf(tokens, one), colourOf(tokens, other));
 
 const SURFACES = ['--color-sunken', '--color-page', '--color-panel', '--color-raised'];
 const CODE = Object.keys(light).filter((name) => /^--astro-code-(foreground|token-)/.test(name));
 const STATUSES = Object.keys(light).filter((name) => /^--status-\w+$/.test(name));
-const DIAGRAM_TONES = ['rust', 'gold', 'violet', 'leaf', 'sky', 'neutral'];
+const GROUP_TONES = ['rust', 'gold', 'violet', 'leaf', 'sky'];
+const DIAGRAM_TONES = [...GROUP_TONES, 'neutral'];
+/** How many groups may stand inside each other within the outer one, as tokens.css says. */
+const INNER_DEPTH = 3;
 
 /** Every pair, as what is drawn, what it is drawn on, and the least contrast. */
 const PAIRS: [string, string, number][] = [
@@ -70,16 +83,38 @@ const PAIRS: [string, string, number][] = [
     ['--color-text', `--diagram-${tone}-fill`, 4.5],
     [`--diagram-${tone}-edge`, '--color-page', 3],
   ]),
+  // The words of a group, and the edge of a box in a group of its own tone.
+  ...GROUP_TONES.flatMap((tone): [string, string, number][] => [
+    ['--color-text', `--diagram-${tone}-group`, 4.5],
+    [`--diagram-${tone}-edge`, `--diagram-${tone}-group`, 3],
+  ]),
 ];
 
 describe.each(Object.entries(MODES))('the %s mode', (_, tokens) => {
   it.each(PAIRS)('has %s on %s at %d or more', (drawn, surface, least) => {
     expect(contrast(tokens, drawn, surface)).toBeGreaterThanOrEqual(least);
   });
+
+  it.each(GROUP_TONES)('keeps the words of the groups inside a %s group at 4.5 or more', (tone) => {
+    const percent = /^(\d+)%$/.exec(tokens['--diagram-inner-opacity'] ?? '')?.[1];
+    const opacity = Number(percent) / 100;
+    expect(opacity).toBeGreaterThan(0);
+    const overlay = colourOf(tokens, '--diagram-inner');
+    const blend = (under: number, over: number): number => under * (1 - opacity) + over * opacity;
+    let [red, green, blue] = colourOf(tokens, `--diagram-${tone}-group`);
+    for (let depth = 1; depth <= INNER_DEPTH; depth += 1) {
+      [red, green, blue] = [blend(red, overlay[0]), blend(green, overlay[1]), blend(blue, overlay[2])];
+      const least = contrastOf(colourOf(tokens, '--color-text'), [red, green, blue]);
+      expect(least, `${String(depth)} deep`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });
 
-it('gives each diagram tone its own two colours in each mode', () => {
-  const names = DIAGRAM_TONES.flatMap((tone) => [`--diagram-${tone}-fill`, `--diagram-${tone}-edge`]);
+it('gives each diagram tone colours of its own in each mode', () => {
+  const names = [
+    ...DIAGRAM_TONES.flatMap((tone) => [`--diagram-${tone}-fill`, `--diagram-${tone}-edge`]),
+    ...GROUP_TONES.map((tone) => `--diagram-${tone}-group`),
+  ];
   for (const tokens of [light, tokensOf("[data-theme='dark']")]) {
     expect(new Set(names.map((name) => tokens[name] ?? '')).size).toBe(names.length);
   }

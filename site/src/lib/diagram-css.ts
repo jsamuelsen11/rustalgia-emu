@@ -13,14 +13,14 @@
  *   that is the line.
  * - `.icon-shape` is a node with an icon. It is no `.node`. Paths directly in its groups are the box behind the icon,
  *   with "none" or "transparent" for a part that is not drawn. The icon takes `color`, which Mermaid sets on a group.
- * - `.cluster` is a group of a flowchart, and `.statediagram-cluster` a state with states in it.
+ * - `.cluster` is a group of a flowchart, and `.statediagram-cluster` a state with states in it, which has a second
+ *   `rect`, `.inner`, below its title.
  * - `.actor` is a participant's box, also its words when it is a `text`; `.actor-man` is a stick figure. `.actor-line`
  *   is a lifeline, and `.activation0`, `.activation1`, and `.activation2` are its activations by depth.
  */
-export const DIAGRAM_CLASSES = ['actor', 'store', 'external', 'core', 'risk', 'muted'] as const;
+import { TURNS } from './diagram-turns';
 
-/** The tones groups and participants take in turn. Rust is last, because it is also the tone of a risk. */
-export const TURNS = ['sky', 'gold', 'violet', 'leaf', 'rust'] as const;
+export const DIAGRAM_CLASSES = ['actor', 'store', 'external', 'core', 'risk', 'muted'] as const;
 
 type Tone = (typeof TURNS)[number] | 'neutral';
 
@@ -35,6 +35,12 @@ const CLASS_TONES: Record<(typeof DIAGRAM_CLASSES)[number], Tone> = {
 
 const setTone = (tone: Tone): string =>
   `{ --box-fill: var(--diagram-${tone}-fill); --box-edge: var(--diagram-${tone}-edge); }`;
+/** A group is paler than a box, so that a box of its own tone stands out from it. */
+const setGroupTone = (
+  tone: Tone,
+): string => `.cluster[data-tone="${tone}"], .statediagram-cluster[data-tone="${tone}"] {
+    --box-fill: var(--diagram-${tone}-group);
+  }`;
 
 const FILL = 'var(--box-fill, var(--diagram-neutral-fill))';
 const EDGE = 'var(--box-edge, var(--diagram-neutral-edge))';
@@ -42,12 +48,14 @@ const EDGE = 'var(--box-edge, var(--diagram-neutral-edge))';
 // The classes come after the shapes, and win.
 const TONE_RULES = [
   ...TURNS.map((tone) => `[data-tone="${tone}"] ${setTone(tone)}`),
+  ...TURNS.map(setGroupTone),
   ...DIAGRAM_CLASSES.map((name) => `:is(.node, .icon-shape).${name} ${setTone(CLASS_TONES[name])}`),
 ].join('\n  ');
 
 /** A browser leaves the colours inside a drawing alone, so the reader's own are named here for each token in use. */
 const SYSTEM_COLOURS = [
   ...[...TURNS, 'neutral'].flatMap((tone) => [`--diagram-${tone}-fill: Canvas`, `--diagram-${tone}-edge: CanvasText`]),
+  ...TURNS.map((tone) => `--diagram-${tone}-group: Canvas`),
   ...['--diagram-inner', '--color-panel', '--color-sunken'].map((name) => `${name}: Canvas`),
   ...['--color-text', '--color-edge', '--color-accent'].map((name) => `${name}: CanvasText`),
 ].join('; ');
@@ -69,7 +77,8 @@ export const DIAGRAM_CSS = `
   .cluster rect, .statediagram-cluster rect {
     fill: ${FILL} !important; stroke: ${EDGE} !important; stroke-dasharray: 4 4; filter: none !important;
   }
-  [data-inner] rect { fill: var(--diagram-inner) !important; fill-opacity: var(--diagram-inner-opacity); }
+  .statediagram-cluster rect.inner { fill: none !important; }
+  [data-inner] rect:not(.inner) { fill: var(--diagram-inner) !important; fill-opacity: var(--diagram-inner-opacity); }
   .nodeLabel, .cluster-label, .cluster-label span, .label, .label text, .stateLabel, text.actor > tspan,
   .sectionTitle, .sectionTitle > tspan,
   .messageText, .loopText, .loopText > tspan, .noteText, .noteText > tspan, .labelText, .labelText > tspan,
