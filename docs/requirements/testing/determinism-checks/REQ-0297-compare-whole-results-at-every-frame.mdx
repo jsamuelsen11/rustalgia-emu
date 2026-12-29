@@ -1,0 +1,80 @@
+---
+id: REQ-0297
+title: Compare whole results at every frame
+category: testing
+subcategory: determinism-checks
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Compare whole results at every frame
+
+## Statement
+
+A check that compares two runs of Rustalgia must compare, at every frame,
+the whole result that [`REQ-0124`][req124] defines, must report the first frame at which the two differ,
+and where it compares by a digest must use one that gives the same value for the same result on every [host][g-host].
+
+## Rationale
+
+- A comparison of the last frame only, or of the picture only, misses a difference that later vanishes or never shows.
+  One studied check logs a checksum of the machine's memory each frame and passes "when every shared frame matches";
+  the research calls "a per-frame state checksum" a cheap way to check determinism (inference, in [`R2-15`][r215-eng]).
+- The first frame that differs is where the search for a fault starts:
+  "A per-frame hash list makes the first divergent frame,
+  and bisection over commits, cheap (inference)." ([`R2-15`][r215-replay]).
+  A digest of the last picture "names the failing ROM but not what changed" ([`R2-15`][r215-harn]).
+- A digest must not depend on the host or the compiler.
+  One studied emulator hashes with a function of which its language says "it
+  and its hashes should not be relied upon over releases", "so one compiler change can break every stored hash at
+  once (inference)" ([`R2-15`][r215-harn]).
+  The research would "use a specified hash algorithm" ([`R2-15`][r215-rec]).
+- A difference between two runs says that they differ, and not which is right:
+  the research would "label every hash a change detector" ([`R2-15`][r215-rec]).
+- Source: [`R2-15`][r215-eng]; [`R2-15`][r215-replay]; [`R2-15`][r215-harn]; [`R2-15`][r215-rec]; [`R2-08`][r208-test].
+
+## Acceptance criteria
+
+- Given two runs of one recording of play of a test program that give the same result, when a check compares them,
+  then it reports no difference, and the number of frames it compared is the number of frames run.
+- Given two such runs, one changed at one frame in one byte of state that reaches neither picture nor sound,
+  when a check compares them, then it reports that frame as the first that differs.
+- Given two such runs, one changed in one sample of sound at one frame, when a check compares them,
+  then it reports that frame.
+- Given a run changed at one frame only, and the same as the other run from the next frame to the end,
+  when a check compares them, then it still reports the difference.
+- Given one result, when its digest is taken on a host with an Arm processor and on a host with an x86 processor,
+  then the two digests are the same.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the same result at every frame can be shown only by a check that compares every frame.
+
+## Notes
+
+- No seed holds this.
+  `REQ-0124` and `REQ-0188` left to this item how runs are compared.
+- The whole result is the state, the sound, and the picture wherever Rustalgia computes it, as `REQ-0124` says.
+  Where the graphics chip of the device draws the picture, `REQ-0124` asks only the state and the sound,
+  and [`REQ-0168`][req168] holds how near such a picture must be.
+- Whether a check compares results themselves or digests of them is design; the statement binds either.
+- The recordings are of programs the project may hold: its own, or ones under a stated licence.
+  No check here needs a game, a firmware file, or a key.
+- The checks that plant a change need a way to alter one run; how is design.
+- Comparing one processor's record of instructions to find the first that differs is [`REQ-0196`][req196]'s.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r208-test]: ../../../research/topics/techniques/R2-08-save-states.mdx#how-determinism-is-tested
+[r215-eng]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#engines-checked-against-each-other-and-fuzzing
+[r215-harn]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge
+[r215-rec]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#recommendation
+[r215-replay]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#input-replays-and-console-verification
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req196]: ../../project-and-engineering/tracing-and-profiling/REQ-0196-record-a-processors-run-and-find-where-it-differs.mdx

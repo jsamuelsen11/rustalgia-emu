@@ -1,0 +1,70 @@
+---
+id: REQ-0304
+title: Judge a computer of equal speed by a stated run
+category: testing
+subcategory: performance-measurement
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Judge a computer of equal speed by a stated run
+
+## Statement
+
+A computer must count as of equal speed to the [reference computer][g-comp] only
+when one build of Rustalgia runs a stated program on it in a time within 5 percent of the time recorded for that build
+and that program on the reference computer.
+
+## Rationale
+
+- The glossary lets a speed floor be measured on the reference computer "or one of equal speed",
+  and [`REQ-0046`][req46] left to this item how another machine is judged.
+  Without a rule, any machine could be called equal.
+- A run of Rustalgia itself is the fairest measure, since it is Rustalgia's speed that the floor is about;
+  a processor's name or a general score says less (the project's judgement).
+- No research note; the project's judgement.
+  The 5 percent is a first figure with no measurement behind it.
+- Source: the owner's decision of 2026-12-28; the glossary's entry for the [reference computer][g-comp].
+
+## Acceptance criteria
+
+- Given a computer on which the stated program takes 4 percent longer than the time recorded on the reference computer
+  for the same build, when it is judged, then it counts as of equal speed.
+- Given a computer on which the program takes 6 percent longer, when it is judged, then it does not count.
+- Given a computer on which the program takes 6 percent less time, when it is judged, then it does not count.
+- Given a build for which no time is recorded on the reference computer, when another computer is judged with it,
+  then that computer does not count.
+- Given a floor measured on a computer that does not count as of equal speed, when the floor is judged,
+  then the measurement does not count.
+
+## Dependencies
+
+- Serves [`REQ-0046`][req46]: its floor is measured on the reference computer or one of equal speed.
+- Needs [`REQ-0301`][req301]: each of the two times is a measurement that repeats.
+- Needs [`REQ-0303`][req303]: the record of both runs.
+
+## Notes
+
+- Proposed as `provisional`: no research note supports the 5 percent.
+  The first times recorded on the reference computer, which the owner has,
+  and on one other computer confirm it or replace it; nothing is bought.
+- The owner accepted the figure on 2026-12-28, and agreed that this file is a `must`.
+- No seed holds this.
+- A faster computer does not count either: a floor met on it would say nothing of the reference computer.
+- Which program is stated is design; it is one the project may hold, so no check here needs a game or firmware.
+  A computer may be equal for one console's program and not for another's;
+  whether one program stands for all consoles is not settled, and the first measurements will show.
+- The [reference board][g-board] is defined by its kind of processor, with no stand-in of equal speed,
+  so this file does not reach it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-board]: ../../../glossary/terms.mdx#reference-board
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[req301]: REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx

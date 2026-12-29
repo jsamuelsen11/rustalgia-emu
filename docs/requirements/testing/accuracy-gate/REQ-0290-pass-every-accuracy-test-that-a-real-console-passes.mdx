@@ -1,0 +1,76 @@
+---
+id: REQ-0290
+title: Pass every accuracy test that a real console passes
+category: testing
+subcategory: accuracy-gate
+seeds: [Q-01]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Pass every accuracy test that a real console passes
+
+## Statement
+
+Each console that Rustalgia emulates should pass every [accuracy test][g-acc] whose expected result was taken from a
+real console of the model emulated.
+
+## Rationale
+
+- The floor of [`REQ-0289`][req289] promises nothing of how accurate a console is:
+  a console that passes three tests and keeps passing them meets it.
+  The research sets a goal beside the floor, "Full hardware-suite passes" ([`R6-02`][r602-rec]),
+  and the owner adopted it on 2026-12-14 as a goal.
+- Only a result taken from a real console says what the console did.
+  "Vectors that an emulator generated measure agreement with that emulator, not with hardware;
+  hardware-referenced program tests are the acceptance oracle" ([`R6-02`][r602-acc]).
+- The model matters.
+  One suite's tests "will fail half of the tests on CPUs which use other variant",
+  "So a pass is a pass on a named model (inference)." ([`R2-15`][r215-oracle]).
+  On one published table of 156 tests "real consoles score 123 to 132" ([`R6-02`][r602-acc]),
+  so a rule that asked for every test of every collection would ask for more than a console does.
+- Games do not stand in for tests.
+  One studied emulator "rates 1,572 of 1,603 Game Boy games completable while passing 1 of 97 Mooneye tests"
+  (secondary, in [`R6-02`][r602-acc]).
+- Source: [`R6-02`][r602-rec]; [`R6-02`][r602-acc]; [`R2-15`][r215-oracle]; [`R6-01`][r601-oracle];
+  the owner's decisions of 2026-12-14 and 2026-12-28.
+
+## Acceptance criteria
+
+- Given a console, and the accuracy tests recorded as taken from a real console of the model Rustalgia emulates,
+  when they run, then each passes.
+- Given a test whose expected result was taken from another model of the console, when a console is judged,
+  then the test is not counted for it.
+- Given a test whose expected result was taken from another emulator, or from an earlier build of Rustalgia,
+  when a console is judged, then the test is not counted for it.
+- Given a build in which a console fails one counted test, when the check runs,
+  then it reports the console as short of this requirement and names the test.
+
+## Notes
+
+- The owner decided on 2026-12-28 that this is a `should`,
+  limited to tests whose expected result was taken from a real console of the model emulated.
+  It names no collection of tests; which tests bind which console is for RQ4-02.
+- Seed Q-01 held this as its aim, for consoles whose tests the research grades Strong or Good ([`R6-01`][r601-oracle]).
+  The limit in the statement does that work without a grade:
+  a console with no test taken from a real console is asked nothing here, and [`REQ-0291`][req291] covers it.
+- What each test's expected result was taken from is recorded under [`REQ-0292`][req292].
+- This file and [`REQ-0289`][req289] are the `high` requirements on accuracy that the note in `REQ-0196` looks to.
+- A test that needs the console maker's firmware is no accuracy test ([`REQ-0294`][req294]),
+  so what such a test would show is outside this file.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against
+[r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles
+[r602-acc]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#accuracy
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req291]: REQ-0291-state-the-accuracy-of-a-console-no-test-checks-against-hardware.mdx
+[req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req294]: REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx

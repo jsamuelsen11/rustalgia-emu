@@ -6,7 +6,7 @@ subcategory: tracing-and-profiling
 level: high
 priority: should
 status: approved
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Record what an emulated processor did, and find where a run first differs
@@ -51,11 +51,14 @@ and to find the first point at which that record differs from a reference record
 - The owner added this sub-category on 2026-12-27, and decided on the same day that this file is a `should`.
 - The statement joins recording and comparing because they are one need:
   a record is of use only to find where a run first goes wrong.
-- It is `high` because the project needs it, and no `high` requirement on accuracy exists yet for it to serve;
-  RQ2-08 writes those.
+- It is `high` because the project needs it,
+  and when it was written no `high` requirement on accuracy existed for it to serve.
+  [`REQ-0289`][req289] and [`REQ-0290`][req290] now hold those; whether this file should serve one is the owner's.
 - This is a developer's tool for mending Rustalgia.
   A trace that a player sees in a debugger looks into the emulated machine as a feature, and is for RQ2-21.
-- Where a reference record comes from, and how much its agreement proves, is for RQ2-08.
+- Where a reference record comes from, and how much its agreement proves,
+  was left to RQ2-08. [`REQ-0292`][req292] has what each accuracy test is measured against recorded;
+  no file asks for a reference record.
   The research ranks such records: one trusted emulator's shows agreement, not correctness
   (inference, in [`R2-14`][r214-oracle]).
 - **Legal risk:** a record that prints the bytes of each instruction copies part of the game
@@ -67,6 +70,7 @@ and to find the first point at which that record differs from a reference record
 ## Change log
 
 - 2026-12-27: first version.
+- 2026-12-28: the notes name the accuracy requirements, now written; the statement is unchanged.
 
 [r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
 [r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
@@ -76,3 +80,6 @@ and to find the first point at which that record differs from a reference record
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
 [req158]: ../what-may-be-read/REQ-0158-open-no-page-that-offers-games-firmware-or-keys.mdx
+[req289]: ../../testing/accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req290]: ../../testing/accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req292]: ../../testing/accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx

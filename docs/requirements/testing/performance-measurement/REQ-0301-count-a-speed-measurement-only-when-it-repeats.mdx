@@ -1,0 +1,92 @@
+---
+id: REQ-0301
+title: Count a speed measurement only when it repeats
+category: testing
+subcategory: performance-measurement
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Count a speed measurement only when it repeats
+
+## Statement
+
+A measurement of speed must count toward a speed floor only when it is three runs,
+made on the machine that the floor names with no other work running there,
+whose results lie within 2 percent of one another, and the floor must then be judged by the slowest of the three.
+
+## Rationale
+
+- One timing proves little.
+  The most complete method the research found warns that "A low cv within a run does not make two runs comparable",
+  and that a single pair of runs once gave "a confident, entirely fictional 2.5% regression" ([`R4-09`][r409-teta]).
+- That method's rule for noise is that "under about 1 % cv is clean and over about 2 % is re-run",
+  with "nothing else running" ([`R4-09`][r409-teta]).
+- A quiet machine of the project's own can meet it: "the Pi 5 gives cv of 0.02 to 0.34 %" ([`R4-09`][r409-opt2]).
+  A shared machine cannot be trusted to: "Wall-clock verdicts come from dedicated hardware,
+  never from hosted runners." ([`R4-09`][r409-rec]).
+- Results are "comparable only within a session" ([`R4-09`][r409-opt2]),
+  and published numbers "are never a baseline" ([`R4-09`][r409-imp]),
+  so a figure from another machine or another project counts for nothing.
+- Source: [`R4-09`][r409-teta]; [`R4-09`][r409-opt2]; [`R4-09`][r409-rec]; [`R4-09`][r409-imp];
+  the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given three runs of one measurement on the machine a floor names,
+  whose slowest and fastest results differ by at most 2 percent of the fastest, when the floor is judged,
+  then the measurement counts, and the slowest result is the one compared with the floor.
+- Given three runs whose slowest and fastest results differ by 3 percent, when the floor is judged,
+  then the measurement does not count, and the floor is neither met nor failed by it.
+- Given one run, or two, when the floor is judged, then the measurement does not count.
+- Given three runs made on a machine other than the one the floor names, when the floor is judged,
+  then the measurement does not count.
+- Given a release for which a floor has no measurement that counts, when the release is checked,
+  then the check fails for that floor.
+
+## Dependencies
+
+- Serves [`REQ-0042`][req42]: a floor is met only by a measurement that can be trusted.
+  It serves [`REQ-0043`][req43], [`REQ-0044`][req44], [`REQ-0045`][req45], and [`REQ-0046`][req46] in the same way.
+- Needs [`REQ-0303`][req303]: the record that shows which machine a run was made on.
+
+## Notes
+
+- Proposed as `provisional`: three runs and 2 percent are first figures.
+  The research's rule is about the spread inside one run;
+  three whole runs within 2 percent is this file's figure from it, which the owner accepted on 2026-12-28.
+  The first measurements on the [reference board][g-board] confirm it for the floors measured there,
+  and the first on the test phones for the floors measured on a phone.
+  Both are planned and not yet owned; the [reference computer][g-comp] is owned.
+  A phone heats as it runs, so the figure may have to differ there (from memory; no measurement).
+- No seed holds this.
+  The speed floors left to this item "how a measurement is run and when it counts".
+- A run is the whole of what the floor asks: for a floor sustained over 15 minutes, three runs of 15 minutes.
+- "No other work" is a state of the machine that a check can only partly see.
+  The spread between the three runs is the test of it.
+- A computer of equal speed stands for the reference computer under [`REQ-0304`][req304].
+- That the build measured is the one a player receives is [`REQ-0302`][req302]'s.
+- The research's method also runs two builds turn by turn
+  and confirms a verdict with a second layout of the code ([`R4-09`][r409-teta]).
+  Those serve a comparison of two builds; a floor is judged on one, and this file does not ask for them.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-board]: ../../../glossary/terms.mdx#reference-board
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r409-imp]: ../../../research/topics/rust-stack/R4-09-performance.mdx#implications-for-rustalgia
+[r409-opt2]: ../../../research/topics/rust-stack/R4-09-performance.mdx#2-wall-clock-benchmarks-on-dedicated-hardware
+[r409-rec]: ../../../research/topics/rust-stack/R4-09-performance.mdx#recommendation
+[r409-teta]: ../../../research/topics/rust-stack/R4-09-performance.mdx#a-reproducible-emulator-benchmark-tetaness-method
+[req302]: REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req304]: REQ-0304-judge-a-computer-of-equal-speed-by-a-stated-run.mdx
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx

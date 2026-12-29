@@ -1,0 +1,63 @@
+---
+id: REQ-0303
+title: Record what every measurement was made on
+category: testing
+subcategory: performance-measurement
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Record what every measurement was made on
+
+## Statement
+
+Every measurement of Rustalgia's speed that counts toward a speed floor
+or is published must be recorded with the machine and its system, the build measured, the program run,
+the settings in force, the day, and the result of each run.
+
+## Rationale
+
+- A figure without its machine and its build cannot be checked or compared.
+  The research has it "that published numbers name machine, commit, and date
+  and are never a baseline" ([`R4-09`][r409-imp]).
+- The build has to be named exactly, because a change of how a build is made can leave the old build in place:
+  "a script can silently compare the old build with itself" ([`R4-09`][r409-teta]).
+- The result of each run, and not one mean, is what shows whether a measurement repeats ([`R4-09`][r409-teta]).
+- Source: [`R4-09`][r409-imp]; [`R4-09`][r409-teta].
+
+## Acceptance criteria
+
+- Given a measurement that counts toward a floor, when its record is read,
+  then it holds each of the six facts the statement names.
+- Given a record's build, when that build is fetched or made again and compared with the one recorded,
+  then the two are the same byte for byte.
+- Given a measurement whose record lacks one of the facts, when a floor is judged, then the measurement does not count.
+- Given a published figure of Rustalgia's speed with no such record, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0042`][req42]: a floor is shown to be met only by a measurement a reader can trace.
+  It serves [`REQ-0043`][req43], [`REQ-0044`][req44], [`REQ-0045`][req45], and [`REQ-0046`][req46] in the same way.
+
+## Notes
+
+- No seed holds this.
+- The second criterion leans on a build that can be made again the same.
+  Whether every build of Rustalgia can be is not asked here; a kept copy of the build measured meets the criterion too.
+- The form of the record is design.
+- The figures a player sees while playing are for RQ2-07; this file is about measurements the project makes.
+- A record names a machine, and no person: it holds the machine's model, processor, memory, and system.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r409-imp]: ../../../research/topics/rust-stack/R4-09-performance.mdx#implications-for-rustalgia
+[r409-teta]: ../../../research/topics/rust-stack/R4-09-performance.mdx#a-reproducible-emulator-benchmark-tetaness-method
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx

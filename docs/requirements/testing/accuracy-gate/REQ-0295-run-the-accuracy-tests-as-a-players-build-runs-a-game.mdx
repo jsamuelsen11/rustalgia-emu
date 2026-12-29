@@ -1,0 +1,80 @@
+---
+id: REQ-0295
+title: Run the accuracy tests as a player's build runs a game
+category: testing
+subcategory: accuracy-gate
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Run the accuracy tests as a player's build runs a game
+
+## Statement
+
+The result that Rustalgia counts for an [accuracy test][g-acc] must be the one that a build made
+as a release is made gives with every setting that can change an emulated result at its default,
+and Rustalgia must behave no differently because the program it runs is a test.
+
+## Rationale
+
+- A test result is worth what it says of the game a player runs.
+  A result reached with other settings, in another kind of build, or by a path made for the test, says nothing of that
+  (the project's judgement; no research note states the rule).
+- The defaults are where the console is as it was:
+  [`REQ-0247`][req247] lets no departure from the real console be in force when every setting is at its default.
+- Studied projects fix what a test runs with so that a result repeats: one zeroes memory at power-on,
+  one gives each test an empty save and a fixed clock ([`R2-15`][r215-harn]).
+  Those are inputs of a run, recorded with it, and not ways of emulating.
+- An emulator can pass a test by knowing it.
+  [`REQ-0204`][req204] lets Rustalgia ship nothing that changes how accurately one game is emulated;
+  the same has to hold of a test program, or a pass would measure the exception.
+- Source: [`R2-15`][r215-harn]; the owner's decision of 2026-12-28; the project's judgement.
+
+## Acceptance criteria
+
+- Given a build made as a release is made, with every setting at its default, when each accuracy test runs,
+  then its result is the one counted for that version.
+- Given an accuracy test and a copy that differs only in its file name and in one byte that the test never reads,
+  when both run, then both give the same verdict at the same emulated time,
+  apart from a test whose program is told by an entry of [`REQ-0204`][req204]'s data what its cartridge carried.
+- Given a setting switched to a choice that [`REQ-0247`][req247] lists as a departure from the real console,
+  when an accuracy test runs, then its result is not counted.
+- Given a build whose result for a test at the defaults differs from the result counted for it, when the check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0289`][req289]: the result that is kept is the one a player's build gives.
+- Needs [`REQ-0247`][req247]: the defaults are the console as it was.
+- Needs [`REQ-0188`][req188]: a build made for testing gives the same emulated result as a release build.
+
+## Notes
+
+- The owner agreed on 2026-12-28 that this is a `must`, knowing that it rests partly on judgement.
+- No seed holds this.
+- `REQ-0247` left "Running the accuracy tests at the defaults" to this item, and this file takes it.
+- `REQ-0204` left to this item how its fourth check is run and which tests count as tests of accuracy.
+  The check runs as this file says, and the tests are the [accuracy tests][g-acc] of the glossary.
+  The exception in the second criterion is `REQ-0204`'s own.
+- The starting contents of memory, the clock, and the recorded input are inputs of a run under [`REQ-0124`][req124],
+  not settings; a test may fix them, and its record says so.
+- A test may be run without a window, picture, or sound device;
+  [`REQ-0125`][req125] lets nothing of the host change a result, so the result is the one a player's build gives.
+- A frontend that runs Rustalgia as a core may set things otherwise; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-harn]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req188]: ../../project-and-engineering/code-rules/REQ-0188-give-the-same-result-whatever-a-build-contains.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx

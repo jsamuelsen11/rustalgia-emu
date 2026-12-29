@@ -1,0 +1,92 @@
+---
+id: REQ-0300
+title: Keep each benchmark's instruction count within 2 percent of its record
+category: testing
+subcategory: performance-measurement
+seeds: [Q-03]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep each benchmark's instruction count within 2 percent of its record
+
+## Statement
+
+Every build of Rustalgia must run each program of every console's [benchmark set][g-bench] in no more than 2 percent
+more instructions of the [host][g-host]'s processor than the count recorded for that program, and a recorded count must
+rise only together with a recorded reason.
+
+## Rationale
+
+- A speed floor is checked on one machine over 15 minutes, too rarely and too coarsely to show which change cost speed.
+  A count of instructions is the one signal that repeats on any machine:
+  the research calls instruction counts "the only signal stable on free runners" ([`R4-09`][r409-rec]),
+  and the guide of one benchmark tool, asked about timing on shared machines, answers "You probably shouldn't
+  (or, if you do, don't rely on the results)" and points to counting instructions ([`R4-09`][r409-harn]).
+- The research's floor for regressions is "Instruction count up 2 % at most" ([`R6-02`][r602-rec]),
+  and the owner adopted it on 2026-12-14.
+- The figure is thinly founded: "The 2 % regression gate is" one earlier decision's "threshold for a bus,
+  applied to every core (inference)" ([`R6-02`][r602-rec]).
+- A count is blind to what decides real speed
+  (how code fits the processor's cache, how it is laid out, how its branches are guessed) ([`R4-09`][r409-opt1]).
+  So this file guards against a slow drift, and the speed floors are what protect the player.
+- Read with no exception, the rule would keep out a change that makes a console more accurate at a cost of 3 percent.
+  A rise with its reason recorded lets it in, and leaves the cost on record.
+- Source: [`R6-02`][r602-rec]; [`R4-09`][r409-harn]; [`R4-09`][r409-opt1]; [`R4-09`][r409-rec];
+  the owner's decisions of 2026-12-14 and 2026-12-28.
+
+## Acceptance criteria
+
+- Given a build and the recorded count of each program of each benchmark set,
+  when each program runs with its instructions counted, then no count is more than 2 percent above its record.
+- Given a build whose count for one program is 3 percent above the record, when the check runs,
+  then it fails and names the program.
+- Given a recorded count that was raised, when the record is read, then a reason stands beside the rise.
+- Given a recorded count raised with no reason, when the record is checked, then the check fails.
+- Given a program of a benchmark set with no recorded count, when the record is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0042`][req42]: a build that keeps its counts does not drift away from its speed floor unseen.
+  It serves [`REQ-0043`][req43], [`REQ-0044`][req44], [`REQ-0045`][req45], and [`REQ-0046`][req46] in the same way.
+
+## Notes
+
+- Proposed as `provisional`: the 2 percent is an inference carried over from one part of one design,
+  and nothing has been counted for any console.
+  The first counts of the first console's benchmark set confirm it,
+  if two counts of one build differ by far less than 2 percent; otherwise the figure is changed.
+  Instructions can be counted only on Linux, on x86-64 and on 64-bit Arm ([`R4-09`][r409-harn]),
+  so the check needs a Linux machine of either kind; the owner's laptop is one, and nothing is bought.
+- The owner decided on 2026-12-28 to keep the 2 percent and to allow a rise that is recorded with its reason.
+- Seed Q-03 says "A pull request must not raise any benchmark's instruction count by more than 2 percent",
+  checked by "an instruction-count job on hosted runners".
+  The owner decided on 2026-12-28 that a seed worded as a rule about the work is written as a quality of a build;
+  "a pull request" and the job are how the work is done, and are turned down as development decisions.
+  ADR 0016 holds them.
+- A count may fall freely, and the record then falls with it, so many small rises cannot add up unseen:
+  each is measured against the lowest count reached, unless a reason was recorded.
+  The pull request lists that reading of "its record".
+- The research's own recommendation in [`R4-09`][r409-rec] is softer than the seed:
+  counts "flagged beyond each benchmark's historical fence; a merge gate only once history exists (inference)".
+  The 2 percent is [`R6-02`][r602-rec]'s.
+- What is in a benchmark set is for RQ2-15.
+  A set holds no commercial game, so no check here needs one.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[g-host]: ../../../glossary/terms.mdx#host
+[r409-harn]: ../../../research/topics/rust-stack/R4-09-performance.mdx#benchmark-harnesses-in-rust
+[r409-opt1]: ../../../research/topics/rust-stack/R4-09-performance.mdx#1-instruction-count-benchmarks-in-ci
+[r409-rec]: ../../../research/topics/rust-stack/R4-09-performance.mdx#recommendation
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx

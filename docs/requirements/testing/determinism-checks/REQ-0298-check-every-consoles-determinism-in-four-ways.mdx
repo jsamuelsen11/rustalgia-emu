@@ -1,0 +1,96 @@
+---
+id: REQ-0298
+title: Check every console's determinism in four ways
+category: testing
+subcategory: determinism-checks
+seeds: [A-06]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Check every console's determinism in four ways
+
+## Statement
+
+For every console that Rustalgia emulates, a recording of play must give the same result in four comparisons:
+between two separate runs, between a plain run and one in which every frame is put back and run again,
+between an uninterrupted run and one that is saved and loaded part-way,
+and between runs with and without each mode that changes how the [host][g-host] runs a game and not what is emulated.
+
+## Rationale
+
+- The research finds four tests that studied projects use, and that "can run on test programs rather than games"
+  (inference, in [`R2-08`][r208-test]).
+  Each finds a fault the others can miss (what each finds is this file's inference).
+  - Putting back every frame and running it again finds state that a save leaves out.
+  - Two separate runs find what leaks in from the host; that test "covers a state too large to roll back".
+  - A run with and without a host mode such as pacing finds a mode that reaches the emulated machine:
+    "A difference is a bug."
+  - Saving, loading, and comparing with an uninterrupted run finds what a load does not restore;
+    one study recommends it "for every core".
+- A fault of this kind is costly late:
+  a member of one project wrote that the faults of its free-running mode cannot be fixed ([`R2-08`][r208-det]),
+  and the research has determinism hold from the first console.
+  Checks for every console are what keep it true (inference; this file's).
+- Source: [`R2-08`][r208-test]; [`R2-08`][r208-det]; [`R2-08`][r208-rec]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given each console and a recording of play of a test program, when it is played in two separate runs,
+  then the results are the same at every frame.
+- Given the same recording, when it is played once plainly and once with every frame put back and run again,
+  then the results are the same at every frame.
+- Given the same recording, when one run is saved and loaded part-way and another is never interrupted,
+  then the results are the same at every frame after the load.
+- Given the same recording, when it is played with and without each mode that changes how the host runs a game,
+  such as pacing to the display, then the results are the same at every frame.
+- Given a build changed so that the host's clock reaches the emulated machine, when the four comparisons run,
+  then at least one reports a difference.
+- Given a console for which one of the four comparisons cannot be made, when the consoles are checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the four comparisons are how a console is shown to keep it.
+- Needs [`REQ-0297`][req297]: each comparison is of whole results at every frame.
+- Needs [`REQ-0134`][req134]: play that is put back and run again leaves no trace.
+- Needs [`REQ-0228`][req228]: a state can be saved at any moment and play goes on exactly.
+- Needs [`REQ-0125`][req125]: nothing of the host changes a result.
+
+## Notes
+
+- Seed A-06 says "CI must run R2-08's four determinism tests on every core",
+  with the check "the four jobs are required checks".
+  The owner decided on 2026-12-28 that a seed worded as a rule about the work is written as a quality of a build;
+  "CI must run" and "required checks" are how the work is done, and are turned down as development decisions.
+  ADR 0011 holds them: "four tests run in the test gate for every core, from the first".
+  What is kept is the quality: every console's build gives the same result in the four comparisons.
+- The files this one needs each hold a rule about Rustalgia, with a check on a test program.
+  This file adds that all four comparisons hold for every console.
+- A mode that changes how the host runs a game is one that [`REQ-0125`][req125] says changes no result: pacing,
+  the speed of play, and the like.
+  A setting that changes emulation is not one, and runs that differ in it need not match.
+- Comparing the ways of running a processor is [`REQ-0299`][req299]'s,
+  and comparing the ways of drawing a picture is [`REQ-0168`][req168]'s.
+- The recordings are of programs the project may hold; no check here needs a game, a firmware file, or a key.
+- A frontend that runs Rustalgia as a core may run it otherwise; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r208-test]: ../../../research/topics/techniques/R2-08-save-states.mdx#how-determinism-is-tested
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req134]: ../../emulation/processors-memory-and-timing/REQ-0134-leave-no-trace-of-discarded-play.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req297]: REQ-0297-compare-whole-results-at-every-frame.mdx
+[req299]: REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
