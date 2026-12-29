@@ -3,11 +3,12 @@ import { listDocuments } from './docs-source';
 import {
   SECTIONS,
   breadcrumbs,
-  dropdownFor,
+  menuFor,
   neighbours,
   sectionOf,
   sidebarFor,
   type DocRef,
+  type MenuNode,
   type Section,
 } from './nav';
 import { routeFor } from './routes';
@@ -93,16 +94,61 @@ describe('sectionOf', () => {
   });
 });
 
-describe('dropdownFor', () => {
-  it('derives one entry for each requirements category from the routes', () => {
-    expect(dropdownFor(section('Requirements'), SAMPLE)).toEqual([
-      { label: 'Emulation', href: 'requirements/emulation/' },
-      { label: 'Features', href: 'requirements/features/' },
-    ]);
+describe('menuFor', () => {
+  const DEEP = [
+    ...SAMPLE,
+    ...['research/topics/systems/', 'research/topics/systems/nintendo/', 'research/topics/systems/nintendo/r2-01/'].map(
+      ref,
+    ),
+  ];
+  const firstLevel = (nodes: MenuNode[]) => nodes.map(({ label, href }) => ({ label, href }));
+  const all = (nodes: MenuNode[]): string[] => nodes.flatMap((node) => [node.href, ...all(node.children)]);
+  const under = (nodes: MenuNode[], href: string): MenuNode[] =>
+    nodes.find((node) => node.href === href)?.children ?? [];
+
+  it('has at its first level the fixed entries that have a page, then the categories of the routes', () => {
+    const entry = (label: string, href: string) => ({ label, href });
+    const expected: Record<string, { label: string; href: string }[]> = {
+      Overview: [],
+      Requirements: [entry('Emulation', 'requirements/emulation/'), entry('Features', 'requirements/features/')],
+      Architecture: [entry('Overview', 'architecture/'), entry('Decisions', 'adr/')],
+      Research: [entry('Topics', 'research/topics/'), entry('Emulators', 'research/emulators/')],
+      Project: [entry('Plans', 'plans/')],
+      Glossary: [],
+    };
+    for (const each of SECTIONS) {
+      expect(firstLevel(menuFor(each, SAMPLE)), each.label).toEqual(expected[each.label]);
+    }
   });
 
-  it('leaves out an entry that has no page', () => {
-    expect(dropdownFor(section('Project'), SAMPLE).map((link) => link.label)).toEqual(['Plans']);
+  it('nests each folder under the folder above it, and lists no single document', () => {
+    const menu = menuFor(section('Research'), DEEP);
+    const topics = under(menu, 'research/topics/');
+    expect(topics.map((node) => node.href)).toEqual(['research/topics/hosts/', 'research/topics/systems/']);
+    expect(under(topics, 'research/topics/systems/')).toEqual([
+      { label: 'Nintendo', href: 'research/topics/systems/nintendo/', children: [] },
+    ]);
+    expect(all(menu)).not.toContain('research/topics/systems/nintendo/r2-01/');
+    expect(all(menu)).not.toContain('research/topics/hosts/r6-03/');
+  });
+
+  it('stops at the depth it is given', () => {
+    const menu = menuFor(section('Research'), DEEP, 2);
+    expect(all(menu)).toContain('research/topics/systems/');
+    expect(all(menu)).not.toContain('research/topics/systems/nintendo/');
+  });
+
+  it('puts a folder under the nearest folder that has a page', () => {
+    const routes = [...SAMPLE, ...['research/topics/a/b/', 'research/topics/a/b/c/'].map(ref)];
+    const topics = under(menuFor(section('Research'), routes), 'research/topics/');
+    expect(topics.map((node) => node.href)).toEqual(['research/topics/a/b/', 'research/topics/hosts/']);
+  });
+
+  it('names a folder below the first level from its path, not from the title of its page', () => {
+    const routes = [...SAMPLE, { route: 'research/topics/rust-stack/', title: 'A long title of a page' }];
+    routes.push(ref('research/topics/rust-stack/r4-01/'));
+    const topics = under(menuFor(section('Research'), routes), 'research/topics/');
+    expect(topics.map((node) => node.label)).toEqual(['Hosts', 'Rust stack']);
   });
 });
 

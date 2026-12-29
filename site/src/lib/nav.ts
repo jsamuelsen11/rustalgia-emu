@@ -89,19 +89,53 @@ function lastSegment(route: string): string {
   return route.split('/').filter(Boolean).at(-1) ?? route;
 }
 
-/** The dropdown of a section: its fixed entries that have a page, then its folders, when it lists them. */
-export function dropdownFor(section: Section, routes: readonly DocRef[]): Link[] {
-  const known = new Set(routes.map((doc) => doc.route));
-  const fixed = section.children.filter((child) => known.has(child.href));
+export interface MenuNode extends Link {
+  children: MenuNode[];
+}
+
+/** The first level of a section's menu: its fixed entries that have a page, then its folders, when it lists them. */
+function firstLevel(section: Section, routes: ReadonlySet<string>): Link[] {
+  const fixed = section.children.filter((child) => routes.has(child.href));
   const root = section.categoriesOf;
   if (root === undefined) {
     return fixed;
   }
-  const categories = [...known]
+  const categories = [...routes]
     .filter((route) => route.startsWith(root) && route.split('/').length === root.split('/').length + 1)
     .sort()
     .map((route) => ({ label: humanize(lastSegment(route)), href: route }));
   return [...fixed, ...categories];
+}
+
+/**
+ * The menu of a section, to `depth` levels in all. Below the first level it holds folders only, meaning pages with
+ * pages below them, each under the nearest folder above it, sorted by route and named from its path.
+ */
+export function menuFor(section: Section, routes: readonly DocRef[], depth = 3): MenuNode[] {
+  const known = new Set(routes.map((doc) => doc.route));
+  const folders = new Set<string>();
+  for (const route of known) {
+    for (let above = folderOf(route); above !== ''; above = folderOf(above)) {
+      if (known.has(above)) {
+        folders.add(above);
+      }
+    }
+  }
+  const parentOf = (route: string): string => {
+    let above = folderOf(route);
+    while (above !== '' && !folders.has(above)) {
+      above = folderOf(above);
+    }
+    return above;
+  };
+  const sorted = [...folders].sort();
+  const below = (parent: string, level: number): MenuNode[] =>
+    level > depth
+      ? []
+      : sorted
+          .filter((route) => parentOf(route) === parent)
+          .map((route) => ({ label: humanize(lastSegment(route)), href: route, children: below(route, level + 1) }));
+  return firstLevel(section, known).map((link) => ({ ...link, children: below(link.href, 2) }));
 }
 
 /** The tree of one section: each document sits under the nearest folder guide above it. Files sort by name. */

@@ -1,0 +1,168 @@
+/** The folder trees in the menus of the top bar, which reach every folder of the site. */
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expectAccessible } from './axe';
+
+const NINTENDO = 'research/topics/systems/nintendo/';
+
+const caret = (page: Page, section: string): Locator =>
+  page.getByRole('button', { name: `${section} pages`, exact: true });
+
+const menuOf = (page: Page, section: string): Locator => page.locator(`#menu-${section.toLowerCase()}`);
+
+/** Opens a menu and every folder in it. */
+async function openFully(page: Page, section: string): Promise<Locator> {
+  await caret(page, section).click();
+  const menu = menuOf(page, section);
+  const closed = menu.locator('[data-expand][aria-expanded="false"]:visible');
+  while ((await closed.count()) > 0) {
+    await closed.first().click();
+  }
+  return menu;
+}
+
+/** Presses Tab until the element has the focus, as a reader without a pointer does. */
+async function tabTo(page: Page, target: Locator): Promise<void> {
+  for (let press = 0; press < 80; press += 1) {
+    await page.keyboard.press('Tab');
+    if (await target.evaluate((element) => element === document.activeElement)) {
+      return;
+    }
+  }
+  throw new Error(`Tab never reached ${target.toString()}`);
+}
+
+test('reaches the deepest folder from the top of a page by keyboard alone', async ({ page }) => {
+  await page.goto('guide/');
+  for (const name of ['Research', 'Topics', 'Systems']) {
+    await tabTo(page, caret(page, name));
+    await page.keyboard.press('Enter');
+    await expect(caret(page, name)).toHaveAttribute('aria-expanded', 'true');
+  }
+  await tabTo(page, menuOf(page, 'Research').getByRole('link', { name: 'Nintendo', exact: true }));
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`/${NINTENDO}$`));
+});
+
+test('expands a folder with a button that names the list it controls', async ({ page }) => {
+  await page.goto('guide/');
+  const expanders = page.locator('.menu [data-expand]');
+  expect(await expanders.count()).toBeGreaterThan(5);
+  for (const expander of await expanders.all()) {
+    expect(await expander.evaluate((element) => element.tagName)).toBe('BUTTON');
+    await expect(expander).toHaveAttribute('aria-expanded', 'false');
+    const list = await expander.getAttribute('aria-controls');
+    await expect(page.locator(`ul#${list ?? ''}`)).toHaveCount(1);
+    await expect(page.locator(`ul#${list ?? ''}`)).toHaveAttribute('hidden', '');
+  }
+  await expect(page.locator('[role="menu"]')).toHaveCount(0);
+});
+
+test('keeps what was expanded when a menu is closed and opened again', async ({ page }) => {
+  await page.goto('guide/');
+  const research = caret(page, 'Research');
+  await research.click();
+  await caret(page, 'Topics').click();
+  await caret(page, 'Emulators').click();
+  // One branch does not close another.
+  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(menuOf(page, 'Research')).toBeHidden();
+  await research.click();
+  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
+  await expect(caret(page, 'Emulators')).toHaveAttribute('aria-expanded', 'true');
+  await caret(page, 'Topics').click();
+  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'false');
+  await expect(caret(page, 'Systems')).toBeHidden();
+});
+
+test('opens with the branch of the current page expanded, and marks its folder', async ({ page }) => {
+  await page.goto(NINTENDO);
+  await caret(page, 'Research').click();
+  const menu = menuOf(page, 'Research');
+  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
+  await expect(caret(page, 'Systems')).toHaveAttribute('aria-expanded', 'true');
+  await expect(caret(page, 'Emulators')).toHaveAttribute('aria-expanded', 'false');
+  const marked = menu.locator('a[aria-current]');
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toBeVisible();
+  await expect(marked).toHaveAttribute('aria-current', 'page');
+  await expect(marked).toHaveAttribute('href', new RegExp(`/${NINTENDO}$`));
+});
+
+test('marks the folder of a single document as holding the page', async ({ page }) => {
+  await page.goto('adr/0009-put-every-core-behind-one-trait-contract-with-host-services/');
+  await caret(page, 'Architecture').click();
+  const marked = menuOf(page, 'Architecture').locator('a[aria-current]');
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toHaveText('Decisions');
+  await expect(marked).toHaveAttribute('aria-current', 'true');
+});
+
+test('opens nothing when the pointer only hovers', async ({ page }) => {
+  await page.goto('guide/');
+  const link = page.locator('.entry > a', { hasText: 'Research' });
+  await link.hover();
+  await caret(page, 'Research').hover();
+  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.menu:visible')).toHaveCount(0);
+});
+
+test('keeps a long menu inside a small window, where it scrolls inside itself', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('phone'), 'the size is that of a phone');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('guide/');
+  const menu = await openFully(page, 'Requirements');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+  const box = await menu.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box?.x).toBeGreaterThanOrEqual(0);
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(360);
+  expect(box?.y).toBeGreaterThanOrEqual(0);
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(640);
+  expect(await menu.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeGreaterThan(0);
+  const last = menu.locator('a:visible').last();
+  await expect(last).not.toBeInViewport();
+  await menu.evaluate((element) => {
+    element.scrollTo(0, element.scrollHeight);
+  });
+  await expect(last).toBeInViewport();
+});
+
+test('keeps a long menu inside a wide window too, below the bar', async ({ page }, info) => {
+  test.skip(info.project.name.endsWith('phone'), 'the menu hangs from the bar on a wide screen only');
+  await page.setViewportSize({ width: 1280, height: 500 });
+  await page.goto('guide/');
+  const menu = await openFully(page, 'Requirements');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+  const box = await menu.boundingBox();
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(500);
+  expect(await menu.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeGreaterThan(0);
+  const beyond = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(beyond).toBeLessThanOrEqual(0);
+});
+
+test('has no accessibility fault with a menu open and expanded', async ({ page }) => {
+  await page.goto(NINTENDO);
+  await openFully(page, 'Research');
+  await expectAccessible(page);
+});
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows every folder of an open menu, with no button that would do nothing', async ({ page }) => {
+    await page.goto('guide/');
+    const link = page.locator('.entry > a', { hasText: 'Research' });
+    await link.focus();
+    const menu = menuOf(page, 'Research');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('[data-expand]:visible')).toHaveCount(0);
+    const nintendo = menu.locator(`a[href$="/${NINTENDO}"]`);
+    await nintendo.click();
+    await expect(page).toHaveURL(new RegExp(`/${NINTENDO}$`));
+  });
+});

@@ -183,6 +183,33 @@ describe('ADR 0009', () => {
   });
 });
 
+describe('the menus of the top bar', () => {
+  it('link, on every page, to every folder of the site', async () => {
+    const routes = (await listDocuments()).map(routeFor);
+    const folders = routes.filter((route) => routes.some((other) => other !== route && other.startsWith(route)));
+    expect(folders).toContain('research/topics/systems/nintendo/');
+    const pages = globSync('**/*.html', { cwd: DIST });
+    expect(pages.length).toBeGreaterThan(routes.length);
+    for (const file of pages) {
+      const html = readFileSync(join(DIST, file), 'utf8');
+      const bar = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+      const missing = folders.filter((route) => !bar.includes(`href="${BASE}/${route}"`));
+      expect(missing, file).toEqual([]);
+    }
+  });
+
+  it('are printed with the branch of the current page expanded, and its folder marked', () => {
+    const $ = page('research/topics/systems/nintendo');
+    for (const list of ['below-research-topics', 'below-research-topics-systems']) {
+      expect($(`#${list}`).attr('hidden'), list).toBeUndefined();
+      expect($(`[aria-controls="${list}"]`).attr('aria-expanded'), list).toBe('true');
+    }
+    expect($('#below-research-emulators').attr('hidden')).toBeDefined();
+    const marked = $('.menu a[aria-current="page"]');
+    expect(marked.map((_, link) => $(link).attr('href')).get()).toEqual([`${BASE}/research/topics/systems/nintendo/`]);
+  });
+});
+
 describe('the design of the site', () => {
   const $ = page(DESIGN);
 
