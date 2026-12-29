@@ -1,0 +1,31 @@
+# Heat and low memory requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: heat-and-low-memory`: what Rustalgia does as a device heats,
+when the system warns that memory is short, and when a device cannot give a game the memory it needs.
+The floors on memory are in [`memory-size-and-idle-floors`](../memory-size-and-idle-floors/index.mdx),
+and the speed a phone must keep for 15 minutes in [`speed-floors`](../speed-floors/index.mdx).
+Play for 15 minutes without a phone slowing itself from heat stays an aim,
+in the notes of [REQ-0050](../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx),
+and has no file here.
+Turning rewind off is for RQ2-05, and a fault in Rustalgia itself for RQ2-07.
+Which devices the checks cover is for RQ2-15.
+These requirements bind Rustalgia's own program, not a libretro frontend that loads it as a core:
+such a frontend owns its own memory and its own answer to heat,
+as [REQ-0033](../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx) says.
+[RQ2-13](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0285](REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx) | Give up enhancements before speed as a device heats |
+| [REQ-0286](REQ-0286-give-memory-back-when-the-system-runs-short.mdx) | Give memory back when the system runs short |
+| [REQ-0287](REQ-0287-keep-the-games-moment-on-a-memory-warning.mdx) | Keep the game's moment when the system warns that memory is short |
+| [REQ-0288](REQ-0288-refuse-a-game-the-device-lacks-memory-for.mdx) | Refuse a game the device lacks the memory for, and say why |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

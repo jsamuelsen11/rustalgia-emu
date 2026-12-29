@@ -1,0 +1,100 @@
+---
+id: REQ-0285
+title: Give up enhancements before speed as a device heats
+category: platforms
+subcategory: heat-and-low-memory
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Give up enhancements before speed as a device heats
+
+## Statement
+
+When a device reports that it is heating toward the point at which it slows itself,
+Rustalgia should lower only work that changes no emulated result, should say that it has,
+should bring that work back when the report ends, and should let the player turn all of this off.
+
+## Rationale
+
+- A phone slows itself when it is hot, and the game slows with it.
+  Phones "can only maintain a high level of performance for a limited amount of time
+  before being thermally throttled" ([`R3-04`][r304-heat]).
+  In one published test a flagship phone throttled "in the last minutes of a 30-minute PS2 emulation run"
+  (secondary, two phones, in [`R3-04`][r304-heat]).
+- The systems give warning.
+  Android reports how near a phone is to slowing, "with a forecast up to some seconds ahead" ([`R3-04`][r304-heat]);
+  an iPhone reports four states of heat, and at the one called serious "Apple asks apps to cut CPU
+  and GPU work" ([`R3-02`][r302-mem]).
+- An emulator cannot ask a game to do less.
+  Its "levers are host-side: internal resolution, enhancements, run-ahead, rewind, and the execution engine,
+  never emulated timing" (inference, in [`R3-04`][r304-heat]).
+- Google advises "shedding work in small steps tied to the app's own settings, with a user switch"
+  ([`R3-04`][r304-heat]), and the research recommends the same for Rustalgia ([`R3-04`][r304-rec]).
+- No studied emulator does it: "none of the three emulators' files searched calls the Thermal API"
+  ([`R3-04`][r304-heat]), and no studied iPhone emulator mentions heat ([`R3-02`][r302-mem]).
+  So nothing shows that it works, which is why this is not a `must`.
+- Source: [`R3-04`][r304-heat]; [`R3-04`][r304-rec]; [`R3-02`][r302-mem]; the owner's decision of 2026-12-28.
+  That Rustalgia says what it lowered, and that it brings the work back, have no research note;
+  both are the project's judgement.
+
+## Acceptance criteria
+
+- Given a phone on which a test program plays with an enhancement of its picture in force,
+  when a tool makes the phone report heat
+  (on an iPhone the state called serious, on Android a headroom of 0.9),
+  then Rustalgia lowers or turns off an enhancement, and says which.
+- Given a replay of a test program playing through that report, when its result is compared with the replay as made,
+  then it is the same at every frame.
+- Given that phone, when the tool ends the report, then the enhancement is in force again as the player set it.
+- Given a player who has turned this off, when the tool makes the same report, then no enhancement changes.
+- Given a device whose system reports no heat, when a game is played, then the game plays and no error is shown.
+- Given a build that answers the report by changing a setting that can change a result, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0127`][req127]: which settings can change a result, and so which work may be lowered.
+- Needs [`REQ-0125`][req125]: nothing of the device, its heat included, changes a result.
+
+## Notes
+
+- Proposed as `provisional`: every check but the fifth needs the test phones and, for the iPhone, the Mac,
+  all planned with the first phone build and not yet owned.
+  The first pass on an Android phone and an iPhone confirms it.
+  Which level of heat lowers which work is design, and the phone runs inform it.
+- The research gives an iPhone four named states and Android no level,
+  only a headroom that "runs from 0.0 (none) to 1.0 (severe)" ([`R3-04`][r304-heat]).
+  The 0.9 of the first check is the project's first figure, with no measurement behind it; the pull request lists it,
+  and the first phone runs confirm or replace it.
+- An earlier draft said "in steps", after Google's advice; no check held it, and how many steps there are is design.
+- The owner agreed to this file by name on 2026-12-28, as a `should`.
+- That a tool can make a phone report a level of heat without heating it, on Android and on an iPhone, is from memory.
+  If it cannot, the first four checks need a phone that is truly warm, after a long run, and the file says so then.
+- The work that may be lowered is the enhancements that RQ2-05 writes, such as a picture drawn at a higher resolution,
+  running ahead, and rewind.
+  A console that has none in force has nothing to lower, and the game goes on as the device allows.
+- This file never lets Rustalgia skip a console's frames or change its timing; the second check guards that.
+- The aim that a phone plays for 15 minutes without slowing itself is in the notes of [`REQ-0050`][req50];
+  the speed a phone must keep for 15 minutes is in [`REQ-0044`][req44] and [`REQ-0045`][req45].
+- The research also recommends telling the system which work matters, and a mode of steady speed ([`R3-04`][r304-rec]).
+  Both are ways of building it, and are design.
+- A frontend that runs Rustalgia as a core answers heat its own way; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this; seed Q-16 holds the aim.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r302-mem]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat
+[r304-heat]: ../../../research/topics/hosts/R3-04-android-platform.mdx#thermals-and-performance-hints
+[r304-rec]: ../../../research/topics/hosts/R3-04-android-platform.mdx#recommendation
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req44]: ../speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req45]: ../speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req50]: ../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx

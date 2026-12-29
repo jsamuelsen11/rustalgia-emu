@@ -89,6 +89,11 @@ and must take that elapsed time as an input recorded with the run.
   that holds a date differs from the device by, and each pause adds to it,
   since [`REQ-0183`][req183] stops the clock in a pause.
   Only a start from the game's file sets such a clock to the device's time again.
+- The straight return of [`REQ-0283`][req283],
+  into a game that was open when the system ended Rustalgia while it was not visible,
+  is not a load in this file's sense.
+  The owner decided on 2026-12-28 that it counts as the same pause going on, so the clock is as it was.
+  A kept moment that is continued later, after another game was started, is a load, and this file binds it.
 - A time that the player sets in place of the device's is a setting, for RQ2-11.
 - ADR 0010 also lets the host's time enter at a load.
 - The 24 hours, the 60 minutes, and the day of the checks are the project's own figures.
@@ -96,6 +101,7 @@ and must take that elapsed time as an input recorded with the run.
 
 ## Change log
 
+- 2026-12-28: a note added that the straight return after the system ended Rustalgia unseen is not a load.
 - 2026-12-28: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -108,3 +114,4 @@ and must take that elapsed time as an input recorded with the run.
 [req228]: REQ-0228-save-the-whole-state-at-any-moment.mdx
 [req235]: REQ-0235-undo-the-last-load-of-a-state.mdx
 [req236]: REQ-0236-continue-from-where-the-player-left.mdx
+[req283]: ../../platforms/life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx

@@ -1,0 +1,99 @@
+---
+id: REQ-0284
+title: Carry on through a turn of the device or a change of window size
+category: platforms
+subcategory: life-cycle
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Carry on through a turn of the device or a change of window size
+
+## Statement
+
+When a device is turned, folded, or unfolded, or the space Rustalgia is shown in changes size during play,
+and Rustalgia stays visible, the game must go on with no restart, no pause, and no change in its emulated result,
+and its picture must be shown whole in the new shape within 1 second.
+
+## Rationale
+
+- A system rebuilds a program's screen when its shape changes, and a careless program restarts with it.
+  On Android, changes of configuration "recreate an activity by default, among them rotation, multi-window, folding,
+  and keyboards", though "Starting with Android 17
+  (API level 37),
+  the system no longer restarts activities by default for several configuration changes" ([`R3-09`][r309-req]),
+  and Google warns that "It is impossible to entirely disable Activity recreation." ([`R4-03`][r403-life]).
+- A program cannot count on refusing the change.
+  On a large Android screen "the system ignores orientation, resizing, and aspect-ratio restrictions",
+  with an exemption that a game has to declare ([`R3-09`][r309-req]), and "an iPad app has to handle any window size"
+  (inference, in [`R3-09`][r309-req]).
+- It can be done: one studied emulator "keeps its native core running across rotation" ([`R4-03`][r403-life]),
+  and in the project's own trial, at a turn made twice, the "core kept running" ([`R5-01`][s501-res]).
+- It goes wrong in practice: in one studied iPhone emulator "Rotation faults recur in 1.4.1, 1.6.2,
+  and 2.0.2" ([`R2-13`][r213-touch]).
+- Source: [`R3-09`][r309-req]; [`R4-03`][r403-life]; [`R5-01`][s501-res]; [`R2-13`][r213-touch];
+  the owner's decision of 2026-12-28 on the figure.
+  No research note gives a time for the picture; 1 second is the project's first figure.
+  The notes cover phones and tablets; a window on a computer is the project's judgement.
+
+## Acceptance criteria
+
+- Given a computer and a replay of a test program, when Rustalgia's window is resized ten times in ten seconds,
+  then the result is the same at every frame as when the replay was made,
+  and the frames emulated in those ten seconds are within 0.5 percent of the console's frame rate times ten seconds.
+- Given the same run, when 1 second has passed since the last resize, then the picture is whole in the window,
+  in the shape [`REQ-0210`][req210] gives it.
+- Given a phone, when a tool turns it on its side and back during the replay, then the first two checks pass.
+- Given Android's emulator set up as a tablet,
+  when a tool puts Rustalgia beside another app and takes it out again during the replay,
+  then the first two checks pass.
+- Given a folding phone, when it is folded and unfolded during the replay, then the first two checks pass.
+- Given a build that starts the game again when the device is turned, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0210`][req210]: the picture whole, in its shape, in whatever space there is.
+- Needs [`REQ-0124`][req124]: the result that the first check compares.
+
+## Notes
+
+- Proposed as `provisional`: 1 second is a first figure, which the owner accepted on 2026-12-28.
+  The third check needs the test phones and, for the iPhone, the Mac,
+  all planned with the first phone build and not yet owned; its first pass confirms the file and the figure,
+  or replaces the figure.
+  The first, second, and sixth checks run on a computer now.
+- The fourth and fifth checks need a tablet and a folding phone,
+  which the project does not own and does not plan to buy.
+  They run on Android's emulator, set up as each; that the emulator offers both is from memory.
+  This file asks for no purchase.
+- A fold that takes Rustalgia off the screen is a pause under [`REQ-0281`][req281], and is not this file's.
+- This answers what [`REQ-0210`][req210], [`REQ-0212`][req212], and [`REQ-0215`][req215] left here.
+  The picture's shape and its place clear of cut-outs are theirs, and this file adds only that play goes on.
+- The touch controls keep an arrangement for each way a device is held;
+  [`REQ-0273`][req273] and [`REQ-0274`][req274] hold that.
+- Whether the player can hold Rustalgia to one way up is not asked here.
+- The ten resizes, the ten seconds, and the 0.5 percent, which is [`REQ-0222`][req222]'s limit,
+  are the project's own figures.
+- A frontend that runs Rustalgia as a core owns its own window; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-touch]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#touch-layouts-and-skins
+[r309-req]: ../../../research/topics/hosts/R3-09-cross-platform-layers.mdx#what-the-platforms-require-now
+[r403-life]: ../../../research/topics/rust-stack/R4-03-rust-with-kotlin.mdx#life-cycle-configuration-changes-saved-state-and-process-death
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req210]: ../showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req212]: ../showing-the-picture/REQ-0212-switch-between-a-window-and-the-full-screen.mdx
+[req215]: ../showing-the-picture/REQ-0215-keep-clear-of-cut-outs-corners-and-bars.mdx
+[req222]: ../sound-devices/REQ-0222-carry-on-through-a-change-of-sound-output.mdx
+[req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[req274]: ../../features/controls/REQ-0274-let-the-player-move-and-resize-the-touch-controls.mdx
+[req281]: REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
+[s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results
