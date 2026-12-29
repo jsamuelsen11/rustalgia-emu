@@ -121,6 +121,25 @@ for (const { name, group, properties, choices } of CASES) {
   });
 }
 
+test('a small heading grows with the text, and is never smaller than it', async ({ page }) => {
+  await page.goto(ADR);
+  await page.locator('.prose').evaluate((prose) => {
+    prose.append(...['h4', 'h5', 'h6'].map((name) => document.createElement(name)));
+  });
+  const sizeOf = async (selector: string) => parseFloat((await computed(page, selector, ['font-size']))[0] ?? '');
+  for (const label of ['Standard', 'Larger']) {
+    await choose(page, 'Text size', label);
+    const text = await sizeOf('.prose > p');
+    for (const heading of ['h4', 'h5', 'h6']) {
+      const size = await sizeOf(`.prose > ${heading}`);
+      expect(size, `${heading}, ${label}`).toBeGreaterThan(text);
+      if (label === 'Standard') {
+        expect(size, heading).toBe(18);
+      }
+    }
+  }
+});
+
 test('the attributes are on the page when its first paragraph is', async ({ page }) => {
   await stored(page, { 'text-size': 'large', 'text-width': 'full', 'line-spacing': 'roomy', typeface: 'serif' });
   await page.addInitScript(() => {
@@ -271,6 +290,23 @@ test('at 360 pixels the largest text makes no page scroll sideways, and the pane
   }
 });
 
+test('the panel opens below the whole bar in every typeface, also where the bar takes more rows', async ({ page }) => {
+  await page.goto(ADR);
+  for (const label of ['Sans', 'Serif', 'Legible', 'System']) {
+    await choose(page, 'Typeface', label);
+    await page.evaluate(() => document.fonts.ready);
+    await expect
+      .poll(async () => {
+        const bar = await boxOf(page, '.topbar');
+        return (await boxOf(page, '#reading-settings')).y - (bar.y + bar.height);
+      }, label)
+      .toBeGreaterThanOrEqual(0);
+    // Nothing lies over the button, so a press on it closes the panel.
+    await opener(page).click();
+    await expect(panel(page)).toBeHidden();
+  }
+});
+
 test.describe('beside the document', () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) <= 960, 'a narrow window folds the panels');
 
@@ -328,18 +364,23 @@ test('paper takes the defaults', async ({ page }) => {
   expect(await computed(page, '.prose > p', properties)).toEqual(plain);
 });
 
-/** How far the furthest label of a diagram reaches out of the box that was made for it, in pixels. */
+/**
+ * How far the furthest label of a diagram reaches out of the box that was made for it, in pixels. Without a label there
+ * is nothing to measure, which is no pass.
+ */
 const spill = (page: Page) =>
   page.locator('.prose pre.mermaid foreignObject').evaluateAll((boxes) =>
-    Math.max(
-      ...boxes.map((box) => {
-        const range = document.createRange();
-        range.selectNodeContents(box.firstElementChild ?? box);
-        const words = range.getBoundingClientRect();
-        const room = box.getBoundingClientRect();
-        return Math.max(words.width - room.width, words.height - room.height);
-      }),
-    ),
+    boxes.length === 0
+      ? Infinity
+      : Math.max(
+          ...boxes.map((box) => {
+            const range = document.createRange();
+            range.selectNodeContents(box.firstElementChild ?? box);
+            const words = range.getBoundingClientRect();
+            const room = box.getBoundingClientRect();
+            return Math.max(words.width - room.width, words.height - room.height);
+          }),
+        ),
   );
 
 test('the labels of a diagram keep to their boxes, whatever the settings', async ({ page }) => {

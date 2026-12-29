@@ -1,5 +1,5 @@
 /** The index tables: sorting by any column, and the order and the filter in the page's address. */
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { STATUSES } from '../../src/lib/status';
 import { expectAccessible } from './axe';
 
@@ -115,8 +115,8 @@ test('keeps the order and the filter in the address', async ({ page }) => {
   await status(page).selectOption(chosen);
   await text(page).fill('REQ');
   const shown = await rows(page).count();
-  const message = `${String(shown)} of ${String(total)}, by id, descending`;
-  await expect(count(page)).toHaveText(message);
+  // The line named the order when it changed, and a filter does not change it.
+  await expect(count(page)).toHaveText(`${String(shown)} of ${String(total)}`);
   const address = new URL(page.url());
   expect([...address.searchParams]).toEqual([
     ['sort', 'id'],
@@ -126,7 +126,8 @@ test('keeps the order and the filter in the address', async ({ page }) => {
   ]);
   const order = await links(page);
 
-  // The address alone brings the table back, in a fresh tab.
+  // The address alone brings the table back, in a fresh tab, where the order is new and is named.
+  const message = `${String(shown)} of ${String(total)}, by id, descending`;
   const other = await page.context().newPage();
   await other.goto(address.href);
   await expect(count(other)).toHaveText(message);
@@ -157,6 +158,10 @@ test('restores the built order and clears the address on "Reset"', async ({ page
   const total = built.length;
   await heading(page, 'Title').click();
   await text(page).fill('a');
+  const chosen = (await rows(page).first().getAttribute('data-status')) ?? '';
+  expect(chosen).not.toBe('');
+  await status(page).selectOption(chosen);
+  await expect(status(page)).toHaveValue(chosen);
   expect(await links(page)).not.toEqual(built);
   await reset(page).click();
   await expect(count(page)).toHaveText(`${String(total)} of ${String(total)}`);
@@ -191,6 +196,24 @@ test('sorts by a hidden column from the "Sort by" list of a phone', async ({ pag
   await expect(sortBy(page).locator('option')).toHaveText(['default order', ...columns.map((column) => column.label)]);
   // The built order has no direction to turn.
   await expect(direction(page)).toBeDisabled();
+  /** What tells a reader whether a button can be pressed, once any change of colour is finished. */
+  const look = (button: Locator) =>
+    button.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished));
+      const { color, cursor, boxShadow } = getComputedStyle(element);
+      return { color, cursor, boxShadow };
+    });
+  const live = await look(reset(page));
+  const dead = await look(direction(page));
+  expect(live.cursor).toBe('pointer');
+  expect(dead.cursor).toBe('default');
+  expect(dead.color).not.toBe(live.color);
+  expect(dead.boxShadow).not.toBe(live.boxShadow);
+  // Under the pointer the live one changes and the disabled one does not.
+  await reset(page).hover();
+  expect(await look(reset(page))).not.toEqual(live);
+  await direction(page).hover();
+  expect(await look(direction(page))).toEqual(dead);
 
   const column = columns.findIndex(({ key }) => key === 'date');
   await sortBy(page).selectOption({ label: 'Date' });

@@ -12,7 +12,7 @@ export interface Link {
 export interface Section extends Link {
   /** The route prefixes whose documents belong to this section. */
   roots: readonly string[];
-  /** The second-level entries of the dropdown, in order. */
+  /** The second-level entries of its menu in the top bar, in order. */
   children: readonly Link[];
   /** When set, one more entry for each folder directly under this route is added from the routes. */
   categoriesOf?: string;

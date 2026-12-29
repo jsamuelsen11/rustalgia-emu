@@ -2,7 +2,7 @@
  * `third-party-notices.txt`: the licence of each package the site depends on for the files its pages carry, as the
  * package gives it. The typefaces come first, then the packages in its scripts, the icons of diagrams among them, each
  * group by name. Vite and Rolldown are here for the small loading helpers their build writes into the site's scripts.
- * Not covered yet: the packages whose code is bundled inside Mermaid's scripts, such as D3 and KaTeX, have no part.
+ * The first line says what is not covered yet.
  */
 import type { APIRoute } from 'astro';
 import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/LICENSE?raw';
@@ -35,10 +35,13 @@ const NOTICES = [
   ['Vite', vite],
 ] as const;
 
+const GAP =
+  "Not covered yet: the packages bundled inside Mermaid's own files, such as D3 and KaTeX, have no notice here.";
+
 export const GET: APIRoute = () => {
   const parts = NOTICES.map(([name, ...files]) => {
     const text = files.map((file) => file.trim()).join('\n\n');
     return `${name}\n${'='.repeat(name.length)}\n\n${text}\n`;
   });
-  return new Response(parts.join('\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response([GAP, ...parts].join('\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

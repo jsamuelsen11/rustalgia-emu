@@ -121,7 +121,8 @@ test('an icon is drawn from the pack, without a request to another host', async 
 });
 
 test('a group inside a group is drawn over its fill, a step lighter', async ({ page }) => {
-  await open(page, 'architecture/overview/');
+  await open(page, 'guide/');
+  await drawFrom(page, ['flowchart LR', 'subgraph outer', 'subgraph within', 'one --> two', 'end', 'end']);
   const inner = page.locator('.prose pre.mermaid .cluster[data-inner] > rect');
   await expect(inner).toHaveCount(1);
   expect(await fillOf(inner)).toBe(await token(page, '--diagram-inner'));
@@ -131,8 +132,10 @@ test('a group inside a group is drawn over its fill, a step lighter', async ({ p
 });
 
 test('participants differ, and each lifeline matches its own', async ({ page }) => {
-  await open(page, 'architecture/overview/');
-  const drawing = page.locator('.prose pre.mermaid > svg[aria-roledescription="sequence"]').first();
+  await open(page, 'guide/');
+  await drawFrom(page, ['sequenceDiagram', 'participant A', 'participant B', 'participant C', 'A->>B: x', 'B->>C: y']);
+  const drawing = page.locator('.prose pre.mermaid > svg[aria-roledescription="sequence"]');
+  await expect(drawing).toHaveCount(1);
   const read = await drawing.evaluate((svg) => {
     const style = (element: Element | null) => (element ? getComputedStyle(element) : undefined);
     return [...svg.querySelectorAll('line.actor-line')].map((line) => {
@@ -144,7 +147,7 @@ test('participants differ, and each lifeline matches its own', async ({ page }) 
       };
     });
   });
-  expect(read.length).toBeGreaterThan(1);
+  expect(read).toHaveLength(3);
   expect(new Set(read.map(({ fills }) => fills[0])).size).toBe(read.length);
   for (const { fills, edges } of read) {
     // One box above the lifeline and one below it.

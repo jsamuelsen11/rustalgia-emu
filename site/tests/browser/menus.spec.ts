@@ -158,6 +158,49 @@ for (const way of ['a click', 'a key'] as const) {
   });
 }
 
+test('keeps a menu the pointer opened once Tab moves the focus into it', async ({ page }) => {
+  await page.goto('guide/');
+  await sectionLink(page, 'Research').hover();
+  await caret(page, 'Research').focus();
+  await page.keyboard.press('Tab');
+  const first = menuOf(page, 'Research').getByRole('link').first();
+  await expect(first).toBeFocused();
+  await moveAway(page);
+  await expect(menuOf(page, 'Research')).toBeVisible();
+  await expect(first).toBeFocused();
+  // Focus that leaves the entry closes it, as with any other menu.
+  await caret(page, 'Requirements').focus();
+  await expect(menuOf(page, 'Research')).toBeHidden();
+});
+
+test('keeps a pinned menu open at a press on a blank part of it, with no tab stop more', async ({ page }) => {
+  await page.goto('guide/');
+  await caret(page, 'Research').click();
+  await caret(page, 'Topics').click();
+  const menu = menuOf(page, 'Research');
+  // The indent of the list below "Topics", left of its first link.
+  const list = menu.locator('ul:visible').first();
+  const indent = await list.boundingBox();
+  const link = await list.getByRole('link').first().boundingBox();
+  if (!indent || !link) {
+    throw new Error('The folder is not open');
+  }
+  expect(link.x - indent.x).toBeGreaterThan(8);
+  await page.mouse.click(indent.x + 4, link.y + link.height / 2);
+  await expect(menu).toBeVisible();
+  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'true');
+  await moveAway(page);
+  await expect(menu).toBeVisible();
+  await expectAccessible(page);
+  // From the section's button, Tab goes to the first link and does not stop at the list.
+  await caret(page, 'Research').focus();
+  await page.keyboard.press('Tab');
+  await expect(menu.getByRole('link').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(caret(page, 'Research')).toBeFocused();
+});
+
 test('lets the pointer open no second menu beside one opened by a click', async ({ page }, info) => {
   test.skip(info.project.name.endsWith('phone'), 'an open menu moves the other sections on a phone');
   await page.goto('guide/');
@@ -194,6 +237,16 @@ test('keeps a long menu inside a small window, where it scrolls inside itself', 
     element.scrollTo(0, element.scrollHeight);
   });
   await expect(last).toBeInViewport();
+});
+
+test('leaves a menu room to read in on a phone held sideways', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('phone'), 'the size is that of a phone');
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto('guide/');
+  const menu = await openFully(page, 'Requirements');
+  const [scroll, client] = await menu.evaluate((element) => [element.scrollHeight, element.clientHeight]);
+  expect(scroll).toBeGreaterThan(client);
+  expect(client).toBeGreaterThanOrEqual(192);
 });
 
 test('keeps a long menu inside a wide window too, below the bar', async ({ page }, info) => {

@@ -60,6 +60,7 @@ const CODE = Object.keys(light).filter((name) => /^--astro-code-(foreground|toke
 const STATUSES = Object.keys(light).filter((name) => /^--status-\w+$/.test(name));
 const GROUP_TONES = ['rust', 'gold', 'violet', 'leaf', 'sky'];
 const DIAGRAM_TONES = [...GROUP_TONES, 'neutral'];
+const GROUPS = GROUP_TONES.map((tone) => `--diagram-${tone}-group`);
 /** How many groups may stand inside each other within the outer one, as tokens.css says. */
 const INNER_DEPTH = 3;
 
@@ -78,16 +79,16 @@ const PAIRS: [string, string, number][] = [
   // The labels of buttons and badges.
   ['--color-on-action', '--color-action', 4.5],
   ...STATUSES.map((status): [string, string, number] => [`${status}-text`, status, 4.5]),
-  // Diagrams: the words in a box, and its edge.
+  // Diagrams: the words in a box, and its edge, in a document's panel, in the viewer, which has the page's colour, and
+  // in a group of any tone. An icon has the colour of the edge and stands on the fill.
   ...DIAGRAM_TONES.flatMap((tone): [string, string, number][] => [
     ['--color-text', `--diagram-${tone}-fill`, 4.5],
-    [`--diagram-${tone}-edge`, '--color-page', 3],
+    ...['--color-page', '--color-panel', `--diagram-${tone}-fill`, ...GROUPS].map(
+      (surface): [string, string, number] => [`--diagram-${tone}-edge`, surface, 3],
+    ),
   ]),
-  // The words of a group, and the edge of a box in a group of its own tone.
-  ...GROUP_TONES.flatMap((tone): [string, string, number][] => [
-    ['--color-text', `--diagram-${tone}-group`, 4.5],
-    [`--diagram-${tone}-edge`, `--diagram-${tone}-group`, 3],
-  ]),
+  // The words of a group.
+  ...GROUPS.map((group): [string, string, number] => ['--color-text', group, 4.5]),
 ];
 
 describe.each(Object.entries(MODES))('the %s mode', (_, tokens) => {

@@ -682,6 +682,19 @@ describe('the look of every page', async () => {
     }
   });
 
+  it('declares only the Latin and Latin Extended files of the typefaces a reader can choose', () => {
+    for (const { path, faces } of read) {
+      for (const family of ['Source Serif 4', 'Atkinson Hyperlegible Next']) {
+        const own = faces.filter((face) => face.includes('url(') && face.includes(family));
+        expect(own.length, `${path}: ${family}`).toBe(4);
+        expect(
+          own.filter((face) => !/unicode-range:\s*U\+/i.test(face)),
+          `${path}: ${family}`,
+        ).toEqual([]);
+      }
+    }
+  });
+
   it('preloads the upright text typeface and no other', () => {
     for (const { path, faces, preloads } of read) {
       expect(preloads, path).toHaveLength(1);
@@ -734,6 +747,7 @@ describe('the look of every page', async () => {
       ['Rolldown', 'rolldown/LICENSE'],
       ['Vite', 'vite/LICENSE.md'],
     ] as const;
+    expect(published).toMatch(/^Not covered yet: the packages bundled inside Mermaid's own files, [^\n]+\.\n\n/);
     const starts = new Map<string, number>();
     let before = -1;
     for (const [title, file] of [...typefaces, ...scripts]) {

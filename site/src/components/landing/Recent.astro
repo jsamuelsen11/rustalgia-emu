@@ -185,6 +185,12 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
     margin: 2px;
   }
 
+  @media (forced-colors: active) {
+    .box {
+      border: 1px solid;
+    }
+  }
+
   summary {
     display: flex;
     align-items: center;

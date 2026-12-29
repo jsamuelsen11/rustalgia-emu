@@ -130,7 +130,8 @@ const { name, columns, rows, statuses } = Astro.props.index;
       let sort: string | undefined;
       let direction: Direction = 'asc';
 
-      const filterRows = (): void => {
+      /** Shows the rows that match, and says how many, with the order when that is what was set. */
+      const filterRows = (orderSet = false): void => {
         let shown = 0;
         for (const row of rows) {
           const visible = matches(row, text.value, status.value);
@@ -139,7 +140,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
         }
         const sorted = headings.find(({ key }) => key === sort);
         let message = shown === 0 ? 'No documents match.' : `${String(shown)} of ${String(rows.length)}`;
-        if (sorted && shown > 0) {
+        if (orderSet && sorted && shown > 0) {
           message += `, by ${sorted.label.toLowerCase()}, ${turn.textContent.toLowerCase()}`;
         }
         // A screen reader reads the line out when it is written, so it is written only when it changes.
@@ -168,7 +169,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
         const dates = direction === 'asc' ? 'Oldest first' : 'Newest first';
         const others = direction === 'asc' ? 'Ascending' : 'Descending';
         turn.textContent = sorted?.kind === 'date' ? dates : others;
-        filterRows();
+        filterRows(true);
       };
 
       const write = (): void => {
@@ -176,7 +177,8 @@ const { name, columns, rows, statuses } = Astro.props.index;
         try {
           history.replaceState(history.state, '', `${location.pathname}${writeState(state)}${location.hash}`);
         } catch {
-          // A browser can refuse many writes in a short time, as keys are typed; the next one carries the state.
+          // A browser can refuse many writes in a short time, as keys are typed. The address is then behind the
+          // fields until a later write.
         }
       };
 

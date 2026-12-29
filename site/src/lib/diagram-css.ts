@@ -20,7 +20,7 @@
  */
 import { TURNS } from './diagram-turns';
 
-export const DIAGRAM_CLASSES = ['actor', 'store', 'external', 'core', 'risk', 'muted'] as const;
+const DIAGRAM_CLASSES = ['actor', 'store', 'external', 'core', 'risk', 'muted'] as const;
 
 type Tone = (typeof TURNS)[number] | 'neutral';
 

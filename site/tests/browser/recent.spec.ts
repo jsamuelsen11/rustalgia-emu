@@ -1,5 +1,7 @@
 /** The landing page's "Recently changed" list: day by day, in a window counted back from the reader's day. */
 import { expect, type Page, test } from '@playwright/test';
+import { load } from 'cheerio';
+import { BASE } from '../../src/lib/doc-links';
 import { daysBefore } from '../../src/lib/recent-window';
 import { expectAccessible } from './axe';
 
@@ -38,6 +40,63 @@ async function visit(page: Page, after = 0): Promise<string> {
   return newest;
 }
 
+/** The newest of the days below, and the reader's day. */
+const OWN_TODAY = '2026-06-30';
+/**
+ * How many days before it each one lies, and how many documents it has. There are days in and out of each window, and
+ * the third is where the eight newest documents end, part-way.
+ */
+const OWN_DAYS = [
+  { before: 0, entries: 3 },
+  { before: 3, entries: 3 },
+  { before: 6, entries: 4 },
+  { before: 12, entries: 2 },
+  { before: 25, entries: 3 },
+  { before: 60, entries: 2 },
+];
+
+/**
+ * Opens the landing page with the days above in place of the built ones, `after` days after the newest, so that the
+ * dates of the documents make no difference. The entries and the markup of a day are the built ones.
+ */
+async function visitOwnDays(page: Page, after = 0): Promise<string> {
+  await page.route(
+    (url) => url.pathname === `${BASE}/`,
+    async (route) => {
+      const response = await route.fetch();
+      const $ = load(await response.text());
+      const built = $('[data-recent-box] details[data-day]');
+      const items = built.find('li').toArray();
+      expect(items.length, 'the page has entries to use').toBeGreaterThan(0);
+      const list = $('[data-recent-box]').empty();
+      let used = 0;
+      for (const { before, entries } of OWN_DAYS) {
+        const date = new Date(Date.parse(OWN_TODAY) - before * DAY).toISOString().slice(0, 10);
+        const day = built.first().clone();
+        day.attr('data-day', date);
+        day.find('summary time').attr('datetime', date).text(date);
+        if (before > 0) {
+          day.removeAttr('open');
+        }
+        const documents = day.find('ul').empty();
+        for (let entry = 0; entry < entries; entry += 1) {
+          const item = $(items[used % items.length]).clone();
+          // Each entry has an address of its own, so that a test can tell them apart.
+          item.find('a').attr('href', `#entry-${String(used)}`);
+          documents.append(item);
+          used += 1;
+        }
+        list.append(day);
+      }
+      await route.fulfill({ response, body: $.html() });
+    },
+  );
+  await page.clock.setFixedTime(new Date(Date.parse(`${OWN_TODAY}T12:00:00Z`) + after * DAY));
+  await page.goto('');
+  await expect(days(page)).toHaveCount(OWN_DAYS.length);
+  return OWN_TODAY;
+}
+
 /** The written days at most `window` days before `today`, and the count line they call for. */
 async function inside(page: Page, today: string, window: number) {
   const found = (await written(page)).filter(({ day }) => daysBefore(today, day) <= window);
@@ -60,10 +119,10 @@ function errorsOf(page: Page): string[] {
 }
 
 test('shows the days of the last week, and says how many documents they hold', async ({ page }) => {
-  const today = await visit(page);
+  const today = await visitOwnDays(page);
   await expect(select(page)).toHaveValue('7');
   const week = await inside(page, today, 7);
-  // A week is less than what the build wrote, so some days are left out.
+  // Some days are older than a week, so some are left out.
   expect((await written(page)).length).toBeGreaterThan(week.days.length);
   expect(await shownNames(page)).toEqual(week.days);
   await expect(count(page)).toHaveText(week.line);
@@ -83,7 +142,7 @@ test('opens the newest day only, and each summary gives its day and its count', 
 });
 
 test('shows a wider window when one is chosen, and holds the choice after a reload', async ({ page }) => {
-  const today = await visit(page);
+  const today = await visitOwnDays(page);
   const week = await inside(page, today, 7);
   const month = await inside(page, today, 30);
   expect(month.days.length).toBeGreaterThan(week.days.length);
@@ -99,7 +158,7 @@ test('shows a wider window when one is chosen, and holds the choice after a relo
 });
 
 test('offers the next wider window when a window holds nothing, and lists the eight newest', async ({ page }) => {
-  await visit(page, 200);
+  await visitOwnDays(page, 200);
   const eight = (
     await part(page)
       .locator('li a')
@@ -127,8 +186,7 @@ test('offers the next wider window when a window holds nothing, and lists the ei
       await expect(day.locator('summary')).toContainText(`· ${String(seen)} document`);
       cut ||= (await day.locator('li').count()) > seen;
     }
-    // Only a day the floor cuts part-way tests that a hidden entry is not seen. Without one, this test needs another
-    // way to make that case.
+    // Only a day the floor cuts part-way tests that a hidden entry is not seen.
     expect(cut, 'the floor of eight cuts no day part-way').toBe(true);
     if (next === undefined) {
       await expect(wider(page)).toHaveCount(0);
@@ -198,6 +256,13 @@ test('scrolls in a box that a keyboard can reach, and is accessible', async ({ p
   await page.keyboard.press('PageDown');
   await expect.poll(() => box(page).evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   await expectAccessible(page);
+});
+
+test('has an edge where forced colours take its frame away', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('');
+  await expect(box(page)).toHaveCSS('border-top-width', '1px');
+  await expect(box(page)).toHaveCSS('border-top-style', 'solid');
 });
 
 test('takes the focus only while there is something to scroll', async ({ page }) => {

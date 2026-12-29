@@ -46,6 +46,7 @@ const entries = SECTIONS.map((section) => ({
               <ul
                 class:list={['menu', { tree: menu.some((node) => node.children.length > 0) }]}
                 id={`menu-${section.label.toLowerCase()}`}
+                tabindex="-1"
               >
                 {menu.map((node) => (
                   <MenuNode node={node} current={current} />
@@ -242,8 +243,11 @@ const entries = SECTIONS.map((section) => ({
       flex-basis: 100%;
       width: auto;
 
-      /* The bar's height holds the open menu here, so what is above the menu is allowed for by a fixed length. */
-      max-height: calc(100dvh - 12rem);
+      /*
+       * The bar's height holds the open menu here, so what is above the menu is allowed for by a fixed length. A phone
+       * held sideways has little left, so there the menu keeps a least height, and the page scrolls to show all of it.
+       */
+      max-height: max(12rem, 100dvh - 12rem);
       margin: 0.25rem 0 0.75rem 0.4rem;
     }
   }
@@ -314,9 +318,9 @@ const entries = SECTIONS.map((section) => ({
   const caretOf = (entry: Element): HTMLButtonElement | null => entry.querySelector<HTMLButtonElement>('[data-more]');
   const isOpen = (button: HTMLButtonElement): boolean => button.getAttribute('aria-expanded') === 'true';
   /**
-   * The button whose menu the reader took hold of: opened by a click or a key, or had a folder expanded in it. That
-   * menu stays until it is closed on purpose, or the focus leaves it: the pointer neither closes it nor opens another
-   * over it.
+   * The button whose menu the reader took hold of: opened by a click or a key, or had a folder expanded or the focus
+   * in it. That menu stays until it is closed on purpose, or the focus leaves it: the pointer neither closes it nor
+   * opens another over it.
    */
   let pinned: HTMLButtonElement | null = null;
   const setOpen = (button: HTMLButtonElement, open: boolean): void => {
@@ -360,6 +364,11 @@ const entries = SECTIONS.map((section) => ({
       if (event.pointerType === 'mouse' && pinned !== button) {
         setOpen(button, false);
       }
+    });
+    // Were the pointer to close a menu with the focus in it, the focus would be lost. The list itself takes the focus
+    // at a press on a blank part of it, though not from Tab, so that such a press does not count as leaving.
+    entry.querySelector('.menu')?.addEventListener('focusin', () => {
+      pinned = button;
     });
     // Focus moving out of the entry, by Tab or by a click elsewhere, closes it.
     entry.addEventListener('focusout', (event) => {

@@ -120,6 +120,14 @@ time {
   color: var(--color-action-text);
 }
 
+/* One that cannot be pressed now: quieter, and the same under the pointer. */
+.button:disabled {
+  background: transparent;
+  box-shadow: var(--frame-faint);
+  color: var(--color-muted);
+  cursor: default;
+}
+
 .button-main,
 .button-large {
   position: relative;
@@ -447,8 +455,9 @@ details:not([open]) > summary::before {
 }
 
 /*
- * The reader's settings, `data-*` on <html>, set tokens; `standard` and `sans` are the defaults of tokens.css. Paper
- * takes the defaults. The width is set on a document's page, so the landing page keeps its own.
+ * The reader's settings, `data-*` on <html>, set tokens. `standard` is the default of tokens.css, and `sans` the text
+ * typeface of the Fonts feature. Paper takes the defaults. The width is set on a document's page, so the landing page
+ * keeps its own.
  */
 @media screen {
   [data-text-size='small'] {
@@ -529,6 +538,11 @@ details:not([open]) > summary::before {
 
 .prose h3 {
   margin: 2.25rem 0 0.5rem;
+}
+
+/* In step with the reader's text size, so that none is smaller than the text below it. */
+.prose :is(h4, h5, h6) {
+  font-size: 1.125em;
 }
 
 .prose h4 {

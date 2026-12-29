@@ -45,9 +45,12 @@ const names = Object.keys(SETTINGS) as SettingName[];
 </div>
 
 <style>
-  /* Below the top bar, at the right of the window. On a narrow screen the bar does not stick: below its first row. */
+  /*
+   * Below the top bar, at the right of the window. The bar's script publishes its height, which grows as it wraps, also
+   * where the bar does not stick.
+   */
   .settings {
-    --top: calc(var(--stuck) + 0.25rem);
+    --top: calc(var(--topbar-height, 0px) + 0.25rem);
 
     inset: var(--top) 0.5rem auto auto;
     width: min(21rem, 100vw - 1rem);
@@ -63,10 +66,6 @@ const names = Object.keys(SETTINGS) as SettingName[];
   }
 
   @media (width <= 60rem) {
-    .settings {
-      --top: 3.5rem;
-    }
-
     .settings-button {
       padding-inline: 0.5rem;
     }

@@ -51,8 +51,8 @@
 
   /*
    * The tones of the boxes of a diagram: a tinted fill for words in the text colour, at 4.5 or more, and an edge at 3
-   * or more on the page. A group is paler than a box of its tone, whose edge has 3 or more on it. diagram-css.ts says
-   * which box takes which.
+   * or more on the page, the panel, every group, and its own fill, where an icon has the colour of the edge. A group
+   * is paler than a box of its tone. diagram-css.ts says which box takes which.
    *
    * A group inside a group has the last two drawn over its parent's fill, which makes it a step lighter. The words
    * keep 4.5 to three groups inside an outer one; more would need a lower opacity, and the test to count them.
@@ -113,9 +113,11 @@
 
   /*
    * The pixel frame: four hard shadows, one to a side, so the corners are missing as on a sprite.
-   * It takes no room in the layout. `--frame-tall` has a side below it, as something that stands up from the page.
+   * It takes no room in the layout. `--frame-faint` is for what cannot be used now. `--frame-tall` has a side below it,
+   * as something that stands up from the page.
    */
   --frame: 0 -2px var(--color-edge), 0 2px var(--color-edge), -2px 0 var(--color-edge), 2px 0 var(--color-edge);
+  --frame-faint: 0 -2px var(--color-line), 0 2px var(--color-line), -2px 0 var(--color-line), 2px 0 var(--color-line);
   --frame-tall: var(--frame), 0 6px var(--color-shade);
   --frame-action:
     0 -2px var(--color-action), 0 2px var(--color-action), -2px 0 var(--color-action), 2px 0 var(--color-action);
