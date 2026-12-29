@@ -105,6 +105,8 @@ The site reads each checkbox item of a roadmap and gives it one state, the first
 - The bar is one image to a screen reader, named with the roadmap's title and the same words.
 - A roadmap whose items are all done or deferred shows a full bar.
 - The same bar and line show at the top of each roadmap's own page.
+- The table of roadmaps uses the same words in its progress column, and sorts it by the share that is closed.
+- A share too small to show its pattern is drawn one cell wide, so the bar may overstate it slightly.
 - With the reader's own colours the segments keep their borders and the words carry the counts.
 
 ### The kind of a requirement
@@ -115,15 +117,18 @@ A new frontmatter field, `kind`, holds one of three values:
   Its test: it can be shown once, and then it is true.
 - `quality`: the statement sets how well, as a measure or a property of all behaviour.
   Its test: it is measured, or checked across all cases.
-- `constraint`: the statement limits what the product or the project may do or contain.
-  Its test: it is kept by an absence.
+- `constraint`: the statement limits what the product or the project may do or contain,
+  or binds how the project is made.
+  Its test: it is kept by an absence, or by a rule the project follows.
 - The kind follows the statement, not the folder.
   "Record what an emulated processor did" is `functional`, though it serves developers.
   "Keep every accuracy test passing once it passes" is `quality`.
   "Leave tracing that can use the network out of a player's build" is `constraint`.
 - So testing and observability are not kinds: a need for a tool is functional, a need for a level is a quality,
   and a need to keep something out is a constraint.
-- A statement that sets a number on a behaviour, such as a start within two seconds, is `quality`.
+- A statement whose point is a number, such as a start within two seconds, is `quality`.
+  A feature with a bound, such as rewinding at least 60 seconds,
+  stays `functional` when its criteria show the behaviour.
   A statement that Rustalgia "must not" do something is `constraint`, unless the "not" only words a behaviour,
   as in "must not lose a save", which is a `quality` of reliability.
 - When two fit, the one the acceptance criteria test decides.
@@ -136,6 +141,9 @@ A new frontmatter field, `kind`, holds one of three values:
 On the site:
 
 - The requirements index gets a "Kind" column between category and priority, which sorts in the order above.
+  Seven columns do not fit beside both side panels, so there the category and the date are hidden,
+  the "Sort by" list offers them, and the text filter still finds a category.
+  Closing a panel shows both.
 - A "Kind" list beside the status filter narrows the table, and is kept in the address as `kind`.
 - A requirement's page shows its kind beside its priority.
 
@@ -160,8 +168,16 @@ On the site:
   The notices page is built from the licence files of the packages the site names and of every package they depend on
   when installed, so the packages inside Mermaid's files are covered.
   It may list a package whose code the bundler dropped; too many notices harm nothing.
-  This closes the legal risk the reader enhancements recorded.
-- **Menus in the folded top bar open by click and keyboard only.**
+  This narrows the legal risk the reader enhancements recorded, and does not close it.
+  A package that was compiled into another package's published files is in no list of dependencies, so it is not found:
+  ten such packages sit inside Mermaid and its parser, among them Langium and js-yaml,
+  and the Rust crates inside Pagefind's WebAssembly were not examined.
+  The page says so.
+  Closing it needs a list kept by hand or built from the bundled files' own licence comments.
+  Two listed packages are under licences that ask for more than a notice if their terms are not met: DOMPurify,
+  under MPL-2.0 or Apache-2.0, and ELK, under EPL-2.0 or GPL-3.0-or-later.
+  Both offer a choice that fits a site under GPL-3.0-or-later; this is recorded as a finding.
+- **Menus in the folded top bar open by click and keyboard only,** with scripts on or off.
   There a menu sits in the flow of the page, so opening one on hover moved the page under the pointer.
   Hover still opens menus in the wide layout, as the owner decided on 2026-12-28.
 - **Arrowheads in state diagrams** take the link colour in dark mode.
