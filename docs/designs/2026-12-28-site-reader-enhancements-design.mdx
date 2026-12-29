@@ -1,0 +1,292 @@
+# Reader enhancements for the documentation site
+
+- **Date:** 2026-12-28
+- **Status:** Approved
+- **Scope:** Sortable index tables, reader settings, text width, a diagram viewer, diagram colour, the recent list,
+  and deeper menus
+
+## Intent
+
+The owner has read the site for some days and kept a list of nine things that get in the way.
+Paragraphs are larger than tables and stop short of the pane's edge, so a page looks uneven.
+Index tables cannot be sorted, large diagrams cannot be looked at closely, and every diagram is one colour.
+The landing page shows only the eight newest documents, and the top bar reaches only one level below a section.
+
+Success is that the owner reads and reviews on the site with none of these in the way,
+and that a reader whose eyes or screen differ from the owner's can set the text to suit them.
+
+This design covers the seven items that change only the site.
+Two items change documents that another session is writing now, and wait for a second design:
+states for roadmap items with a fuller progress bar, and a kind for each requirement.
+
+Items marked **(call)** were decided by the design author.
+Everything else was decided by the owner, in the list of 2026-12-28 or in conversation that day.
+
+## Goals
+
+- A reader can sort each index table by any column, and the order survives "Back" and a shared link.
+- Paragraph text is the size of table text by default, and fills the content pane when both side panels are open.
+- A reader can choose text size, text width, line spacing, and typeface, and the choice holds on every page and visit.
+- A reader can open any diagram to the whole window, and pan and zoom it by pointer, touch, and keyboard.
+- No diagram is drawn in one flat fill, with no change to its document.
+  A diagram with groups, special shapes, or participants shows several tones.
+  Each colour holds its contrast in both modes.
+- The landing page lists every document dated in the last week, in a box that scrolls,
+  and the reader can widen the window.
+- A reader can reach any folder of the site from the top bar.
+- Every page still reads, links, and navigates with scripts off.
+
+## Non-goals
+
+- States for roadmap items and a new progress bar: item 1 of the list, for the second design.
+- A kind for each requirement, such as functional: item 7 of the list, for the second design.
+- Editing any diagram's source to add classes or icons.
+  That pass touches about 51 documents and waits for the second design.
+- Sorting the tables written inside documents; only the four index tables sort.
+- Settings that follow a reader from one browser to another.
+- A new look.
+  The palette, the pixel frame, and the two typefaces of today stay as the default.
+
+## Anti-goals
+
+- A setting that makes the page jump after it is first drawn.
+- Colour as the only sign of what a node is.
+- A menu that opens on hover alone, or that a keyboard or a touch screen cannot work.
+- A check loosened to let a change pass, or a contrast that `tokens.test.ts` does not compute.
+- The page asking another host for a typeface, an icon, or a script.
+
+## Approaches
+
+Three ways to carry these out were weighed.
+
+- **Scripts over built HTML.**
+  The filter, the theme toggle, and the side panels work this way, and a page reads without them.
+  Each feature has its own script to write and test.
+- **A framework island for each part.** State handling comes ready-made.
+  It adds a runtime the site does not have, and little would work with scripts off.
+- **Parts of a ready-made theme.**
+  The least to write, but the site design of 2026-12-23 rules a theme out.
+
+**(call)** The first is used: the site already works this way, and it meets the last goal at no cost.
+The owner spoke of outcomes and left the means to the author.
+
+One pull request carries the whole design, as the owner asked for as few as possible.
+It is written in a worktree, since another session is writing requirements in the main checkout.
+
+## Design
+
+### Sortable index tables
+
+The four index tables sort: requirements, decisions, research notes, and roadmaps.
+
+- Each column heading holds a button.
+  A press sorts ascending by that column, a second press descending.
+  **(call)** There is no third "unsorted" state; a "Reset" control in the filter row restores the built order.
+- The sorted heading carries `aria-sort` and an arrow drawn in steps of a pixel.
+  The row count line, which is a live region, also says the order, so a screen reader hears the change.
+- **(call)** One column sorts at a time, and a tie keeps the built order, so the sort is stable.
+- Identifiers and progress sort with a numeric collator, so `R2-01` comes before `R10-01`.
+  Dates sort as dates.
+  **(call)** Status sorts in the order of `STATUSES`, and priority as `must`, `should`, `could`, not by alphabet.
+- **(call)** The column and direction are kept in the page's address as query parameters, beside nothing else today.
+  The filter's text and status join them there, so a shared link shows the same rows in the same order.
+- Sorting moves the rows that exist; the filter still hides rows and counts them.
+- A narrow table hides some columns, headings included.
+  **(call)** There the filter row shows a "Sort by" list of every column and a direction button,
+  so any column can still be sorted on a phone.
+- With scripts off the headings are plain text and the built order shows, as today.
+
+### Reader settings
+
+A button labelled "Aa", with the accessible name "Reading settings", stands in the top bar beside the theme toggle.
+It opens a panel made with the `popover` attribute, as the glossary's term card is.
+
+| Setting      | Choices                                         | Default  |
+| ------------ | ----------------------------------------------- | -------- |
+| Text size    | Small, Standard, Large, Larger                  | Standard |
+| Text width   | Narrow, Standard, Full                          | Standard |
+| Line spacing | Compact, Standard, Roomy                        | Standard |
+| Typeface     | Source Sans, a serif, a high-legibility, System | Sans     |
+
+- Each setting is a group of radio buttons drawn as one segmented control, and a change applies at once.
+  A "Reset" button returns all four to their defaults.
+- **(call)** Standard text size makes paragraphs 1rem, the size of table text today; they were 1.1875rem.
+  Small is about 0.9375rem, Large 1.125rem, Larger 1.25rem.
+  Sizes are in `rem`, so a reader's own browser setting still scales everything.
+- **(call)** Text size scales the document's paragraphs, lists, tables and code together, and the index tables.
+  The top bar, the side panels, and the headings in the display typeface keep their size.
+- **(call)** Line spacing is 1.4, 1.55, and 1.75; 1.55 is today's.
+- **(call)** The serif is Source Serif 4 and the high-legibility typeface is Atkinson Hyperlegible Next.
+  Both are under the SIL Open Font License, as the site's typefaces are (from memory; the builder confirms it).
+  System uses the reader's own interface typeface and ships no file.
+  The typeface setting changes body text only; headings keep Jersey 25.
+- **(call)** A typeface's files are fetched only when a reader chooses it, so the default page is no heavier.
+  **(call)** A chosen typeface may swap in once after the page is drawn, as any web typeface does.
+  Each added typeface is listed on the font licences page, and `REUSE.toml` covers its files.
+- The choices are stored in `localStorage`, one key to a setting, as the theme is.
+  The script in the page's head that sets the theme also sets four attributes on `<html>` before the first paint.
+  The style sheet maps each attribute to custom properties, so no component reads the store.
+- With scripts off the button is hidden and the defaults apply.
+- **(call)** Print ignores the settings and uses the defaults.
+
+### Text width
+
+"Fill the pane" was chosen by the owner on 2026-12-28.
+
+- With both side panels open the document column is 44rem, and paragraphs, lists, and quotations fill it.
+  At the standard size that is about 100 characters to a line.
+- With a side panel closed the column grows to 76rem.
+  Text keeps to 44rem in the middle of it, and tables, code, and diagrams reach out to both sides, as today.
+- This narrows what pull request #304 did, where text grew to 66rem when a panel closed.
+  **(call)** The "Full" width restores that: text grows to 66rem when a panel is closed, and no further.
+  With both panels open, "Full" and "Standard" are the same.
+- **(call)** "Narrow" is 30rem, about 70 characters at the standard size.
+  It sits at the left of the column with both panels open, and in the middle with one closed, as text does today.
+- **(call)** The width is set in `rem`, not in characters, so text and tables keep one edge at every text size.
+- On the landing page the lead and the note under the banner are capped at 34rem, about half of the box.
+  **(call)** Both caps go: the words fill the box's text column beside the buttons.
+  The consoles' paragraph loses its cap the same way.
+  The reader's width setting does not apply to the landing page.
+
+### Diagram viewer
+
+- Each drawn diagram gets an "Expand" button at its top right corner, added by script once Mermaid has drawn it.
+- The button opens a `<dialog>` that covers the window, shown with `showModal()`, so focus is held and Escape closes it.
+  The dialog shows a copy of the drawing, fitted to the window, on the page's surface colour.
+- A toolbar has "Zoom in", "Zoom out", "Fit", "Actual size", and "Close".
+- Dragging pans, the wheel zooms about the pointer, and two fingers pinch.
+  The arrow keys pan, `+` and `-` zoom, and `0` fits.
+- **(call)** Zoom runs from the fitted size to eight times the drawing's own size.
+- **(call)** The `@panzoom/panzoom` package does the panning and zooming.
+  The site design of 2026-12-23 leaves such jobs to third-party tools, and pinch handling is easy to get wrong.
+  It is loaded when a reader first opens a diagram, not with the page.
+- A change of mode redraws every diagram, and an open viewer closes when that happens.
+- Focus returns to the diagram's button on close.
+  A reader who asks for reduced motion gets no animated zoom.
+- With scripts off there are no diagrams at all, as today, so there is no fallback to build.
+
+### Diagram colour
+
+Today `DIAGRAM_CSS` in `astro.config.ts` gives every node one fill and one edge, and overrides what a diagram sets.
+Colour comes in two ways, chosen by the owner on 2026-12-28: by structure, and by named classes.
+
+**By structure**, with no change to any document:
+
+- Groups take the palette in turn, so neighbouring groups differ, and a group inside a group is a step lighter.
+- A node's shape sets its tone: a cylinder is a store, a diamond is a choice,
+  a rounded or stadium shape is a start or an end.
+- A plain box gets a better base style, chosen by the owner on 2026-12-28:
+  a tinted fill and a coloured edge in place of the flat fill of today.
+  26 of the 55 flowcharts are plain boxes with no groups, and this is all the colour they get until the later pass.
+  A state in a state diagram is styled as a plain box.
+- In a sequence diagram each participant takes the palette in turn, and its lifeline and activations match it.
+- Links keep the accent colour; a note keeps the sunken surface.
+
+**By named classes**, which a diagram's author may attach with `:::name`:
+
+| Class      | Meaning                                             |
+| ---------- | --------------------------------------------------- |
+| `actor`    | A person: the player, the owner, a contributor      |
+| `store`    | Something kept: a file, a cache, a database         |
+| `external` | Outside Rustalgia: a host system, a service, a tool |
+| `core`     | The part the diagram is about                       |
+| `risk`     | Something that can fail or is not allowed           |
+| `muted`    | Context that is not the point                       |
+
+- **(call)** The six names above are the whole set; a seventh is a change to this design.
+- The site styles the classes; a document never writes `classDef` or a colour.
+  A named class wins over the shape's tone.
+- **(call)** The palette is the five tones of the banner plus a neutral.
+  Each tone gets a fill and an edge for each mode, as new `--diagram-*` tokens in `tokens.css`.
+  Words on a fill keep a contrast of 4.5 and an edge keeps 3 against the page, and `tokens.test.ts` computes both.
+- Colour never stands alone: a class pairs with a shape, an icon, or the node's own words.
+  `risk` also gets a dashed edge.
+- **(call)** One icon pack is registered through the integration's `iconPacks` option, from an installed package.
+  Its data is built into the site, so no page asks another host for it.
+  No document uses an icon yet; registering the pack now lets the later pass add them with no site change.
+- The classes and the icon pack are described in the "MDX" section of `docs/index.mdx`, so an agent can use them.
+- With the reader's own colours, under `forced-colors`, a diagram keeps the system colours as today.
+
+Known limit: Mermaid's class names for shapes are not a public contract.
+A Mermaid upgrade can break a selector, and a browser test of one diagram of each kind guards it.
+
+### Recently changed
+
+- A document's day is its `date` field, chosen by the owner on 2026-12-28.
+  A document without a status or a date is not listed, as today.
+- The build writes every listed document dated in the 90 days before the build, newest first.
+  **(call)** If that gives fewer than eight, the eight newest are written whatever their dates,
+  so the box is never empty.
+- A script counts back from the reader's own day and shows the entries inside the window.
+  The window is a `<select>`: 7 days, 14 days, 30 days, 90 days.
+  **(call)** A list of fixed windows is used, not a free field, since it cannot be given a wrong value.
+  The default is 7 days, and the choice is stored as the reading settings are.
+- Entries are grouped by day.
+  About 290 documents carry a date in the week before 2026-12-28, and one day has 122.
+  **(call)** So each day is a `<details>` element whose summary gives the day and its count.
+  The newest day is open and the others are closed, and a reader opens what they want.
+  A line above the list says how many documents the window holds, as a live region.
+- **(call)** When the window holds nothing, the line says so and offers the next wider window as a button.
+- The list sits in a box of fixed height that scrolls, about as tall as the "Progress" part beside it.
+  The box can take focus, so a keyboard can scroll it, and it keeps the existing `scrollable` behaviour.
+- With scripts off the whole written list shows in the scrolling box, day by day, with no window control.
+
+### Deeper menus
+
+- A section's menu shows the folders below it as a tree, to four levels counting the bar.
+  **(call)** Four reaches every folder that exists today: `research/topics/systems/nintendo/` is the deepest.
+- **(call)** The tree holds folders only, meaning pages with pages below them.
+  Single documents stay in the page's sidebar; one sub-category holds 25.
+- A folder with folders below it has its name as a link and, beside it, a button that expands it in place.
+  Nothing flies out to the side, so the menu works the same by pointer, touch, and keyboard.
+- **(call)** This is the disclosure pattern: buttons with `aria-expanded` and plain lists of links.
+  The ARIA `menu` role is not used, since it promises desktop-menu keys that a site's navigation does not need.
+- The branch that holds the current page opens with the menu, and the current folder is marked.
+- **(call)** A menu taller than the window scrolls inside itself.
+- `nav.ts` builds the tree from the routes, as it builds the sidebar's, so no list is kept by hand.
+  The fixed `children` of `SECTIONS` stay as the second level and its order.
+- On a narrow screen the same tree shows in the top bar's folded layout.
+
+### What else changes
+
+- The site design of 2026-12-23 is kept current: its parts on text width, diagrams, the landing page,
+  and the top bar are updated in the same pull request.
+- New packages: `@panzoom/panzoom`, two typeface packages, and one icon pack.
+  Each is pinned in the lockfile.
+- **(call)** The font licences page becomes a page of third-party notices.
+  It is built from the licence files of the installed packages, so it is not kept by hand.
+  It covers the typefaces, the pan and zoom package, the icon pack, and the script packages the pages already carry.
+- Nothing under `.github/` changes.
+  **(call)** Under `.config/`, only the spelling allowlist changes, and only if a correct word needs adding.
+
+## Proof
+
+- Sorting: a browser test sorts each index table by each column, both ways, and checks the first and last rows.
+  It checks `R2` before `R10`, `must` before `should`, and that a reload of the address gives the same order.
+- Settings: a browser test sets each choice, reloads, and finds it applied before the first paint, with no layout shift.
+  That covers size, width, and spacing; a chosen typeface may swap once.
+  The accessibility test passes with every text size and typeface.
+- Width: at 1440 pixels with both panels open,
+  a paragraph and a table in one document have the same left and right edges.
+- Viewer: a browser test opens a diagram, zooms by button and by key, pans, closes with Escape,
+  and finds focus back on the button.
+- Colour: `tokens.test.ts` fails when a diagram tone is changed to one that breaks its contrast.
+  A browser test finds more than one fill in a flowchart with groups and in a sequence diagram, in both modes.
+  A sample with `:::store` and an icon passes `lint:merman` and draws; if the lint rejects either,
+  the builder says so before going on, since the later pass depends on it.
+- Recent: a unit test gives the list a fixed "today" and checks each window, the empty window,
+  and the eight-entry floor.
+- Menus: a browser test reaches `research/topics/systems/nintendo/` from the top bar by keyboard alone.
+- Scripts off: the built-page test finds every index row, the recent list, and every menu link in the HTML.
+- `mise run check` passes, and the live site is looked at in Chromium and Firefox, in both modes, on a phone width.
+
+## Left to the builder
+
+- The selectors that find each Mermaid shape, and the order in which groups and participants take the palette.
+- The exact fills and edges of the diagram tones, within the contrasts above.
+- Which icon pack, and whether a subset of it, within a size the builder states in the pull request.
+- The drawing of the "Aa" button, the sort arrows, and the viewer's toolbar, in the site's pixel style.
+- The names of the query parameters, the storage keys, and the attributes on `<html>`.
+- The height of the recent box, and how the day headings look.
+- Whether a branch of a menu closes when another opens.
+- How the work is split into commits.
