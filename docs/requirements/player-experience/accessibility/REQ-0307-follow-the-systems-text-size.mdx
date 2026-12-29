@@ -1,0 +1,68 @@
+---
+id: REQ-0307
+title: Follow the system's text size
+category: player-experience
+subcategory: accessibility
+seeds: [I-03]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Follow the system's text size
+
+## Statement
+
+Wherever the system has a setting for the size of text, Rustalgia must show its own text at the size that setting asks,
+up to at least 200 percent, with no text cut off and none drawn over another.
+
+## Rationale
+
+- A player with low sight sets the size of text once, for the whole device, and expects every program to follow.
+- The makers ask for it.
+  One "asks apps and games that text enlarge, ideally by at least 200 percent" ([`R3-11`][r311-plat]); of another,
+  "Starting in Android 14, the system supports font scaling up to 200%", on a curve that is not even,
+  "so sizes must be converted through the platform's methods" ([`R3-11`][r311-plat]).
+- A program that draws its own text gets none of this for free:
+  "A drawn Rust interface on Windows therefore gets no text scaling unless its toolkit reads the factor"
+  (an inference of [`R3-11`][r311-plat]).
+- Larger text needs more room, and text that is cut off cannot be read at any size.
+- Source: seed I-03; [`R3-11`][r311-plat]; [`R3-11`][r311-imp].
+
+## Acceptance criteria
+
+- Given each screen of Rustalgia, listed by the test, and the system's text size at its default,
+  when the screen is shown, then no text on it is cut off, and none is drawn over another.
+- Given the same screens and the system's text size at 200 percent, when each is shown,
+  then each text is drawn at the size the system gives for that setting, which the test reads from the system,
+  and no text is cut off or drawn over another.
+- Given a message shown over a running game, and the touch controls' own labels, at 200 percent, when they are shown,
+  then the second check holds for them too.
+- Given a system with no setting for the size of text, when Rustalgia runs, then the first check holds.
+- Given a build in which one text keeps its size whatever the setting, when the second check runs, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: no source the research read says how a test finds cut-off text in an interface
+  that draws itself ([`R3-11`][r311-open]). "a method chosen
+  and tried on the first drawn interface answers it" ([`R6-05`][r605-block]), and confirms this file.
+  One method is to compare the room each text needs with the room it is given (the project's judgement).
+- On the phones the makers' own audits report clipped text ([`R3-11`][r311-test]).
+  They run on Android's emulator and, for an iPhone, on a Mac, which is already planned.
+- Windows lets a user set "text from 100 to 225 percent" ([`R3-11`][r311-plat]).
+  The seed's 200 percent is kept as the least; nothing here stops Rustalgia from following a larger setting.
+- A game's own text is part of its picture, and is not this file's.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-imp]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#implications-for-rustalgia
+[r311-open]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#open-questions
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
+[r605-block]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#the-entries-that-block
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx

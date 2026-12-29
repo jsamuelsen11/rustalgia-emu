@@ -1,0 +1,73 @@
+---
+id: REQ-0317
+title: Let a player tell a game's colours apart
+category: player-experience
+subcategory: accessibility
+seeds: [I-16]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Let a player tell a game's colours apart
+
+## Statement
+
+Rustalgia could let a player who does not see some colours apart choose an aid for a game's picture
+that makes such colours differ, for each of three kinds of colour vision, with nothing in the emulated result changed.
+The three kinds are the two in which red and green are confused and the one in which blue and yellow are.
+
+## Rationale
+
+- Many games tell two things apart by red and green alone, and a player who does not see those apart cannot play them
+  (from memory).
+- The emulators studied leave it to the device: one's list of 38 picture effects has "no colour-vision filter",
+  another's texts have none, "so in what was read colour help for the game comes from the host"
+  (an inference of [`R3-11`][r311-add]).
+- One system has its own, which "applies red-green, blue-yellow,
+  and greyscale filters to everything on screen" ([`R3-11`][r311-plat]); a player on a system without one has nothing.
+- The research puts "a colour-vision filter" among what comes "Later, on request" ([`R3-11`][r311-rec]).
+- Source: seed I-16; [`R3-11`][r311-add]; [`R3-11`][r311-plat]; [`R3-11`][r311-rec].
+
+## Acceptance criteria
+
+- Given, for each of the three kinds,
+  a test picture of two colours that a published model of that kind of vision shows as alike,
+  when the aid for that kind is on and the picture Rustalgia shows is put through the same model,
+  then the two colours differ in it by more than they did.
+- Given the aid off, when a test picture is shown, then it is the same, dot for dot, as with no aid in the build.
+- Given a replay recorded with the aid off, when it is played with each aid on,
+  then the emulated result is the same at every frame.
+- Given a build whose aid changes nothing in the picture, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0167`][req167]: nothing about how the picture is shown changes an emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the aid confirms it, by these checks,
+  which need only a computer and test pictures.
+- The owner decided on 2026-12-28 that this is a `could`.
+- Seed I-16 reads "Rustalgia could filter its output for colour vision".
+  It is rewritten as the need behind it: a filter over the picture is one way,
+  and another choice of colours for a console that had only shades of one is another.
+  The seed's check, "the filter changes only the output picture", is the third check here,
+  and [`REQ-0167`][req167] holds the rule.
+- That there are three common kinds, and that published models of them exist for a test to use, are from memory;
+  the research names only the pairs of colours one system's own filters treat ([`R3-11`][r311-plat]).
+- Rustalgia's own interface is not this file's: [`REQ-0310`][req310] has it say nothing by colour alone.
+- A frontend that runs Rustalgia as a core shows the picture itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req310]: REQ-0310-never-say-a-thing-by-colour-alone.mdx

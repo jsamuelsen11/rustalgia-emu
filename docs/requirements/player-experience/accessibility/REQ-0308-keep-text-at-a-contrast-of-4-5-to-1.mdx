@@ -1,0 +1,68 @@
+---
+id: REQ-0308
+title: Keep text at a contrast of 4.5 to 1
+category: player-experience
+subcategory: accessibility
+seeds: [I-04]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep text at a contrast of 4.5 to 1
+
+## Statement
+
+Every text Rustalgia shows of its own must have a contrast ratio of at least 4.5:1 against what is behind it,
+whatever its size and whatever a game's picture shows there.
+The contrast ratio of two colours is the one WCAG 2.2 defines, from how bright each is.
+
+## Rationale
+
+- Text that differs too little from its ground cannot be read by a player with low sight,
+  nor by anyone on a phone in sunlight (inference).
+- The makers set the figure.
+  One asks for "contrast of at least 4.5:1 for text up to 17 pt and 3:1 at 18 pt or bold";
+  another "asks for contrast of 4.5:1 for text under 18 sp
+  (or bold under 14 sp) and 3:1 otherwise" ([`R3-11`][r311-plat]).
+- Rustalgia shows messages and labels over a game, whose picture may be any colour.
+  A text that is clear over one game is lost over another unless something is put behind it (inference).
+- Source: seed I-04; [`R3-11`][r311-plat]; [`R3-11`][r311-rec]; the owner's decision of 2026-12-28 on the figure.
+
+## Acceptance criteria
+
+- Given each screen of Rustalgia, listed by the test, in each colour scheme Rustalgia offers,
+  when the test takes the colour of each text and of what is behind it from the picture drawn,
+  then the contrast ratio of each is at least 4.5:1.
+- Given a test program whose picture is all white, when each message and label Rustalgia shows over a game is shown,
+  then the first check holds for it; and the same when the picture is all black.
+- Given a text of 18 pt or larger, or a bold one, when the first check runs, then it asks 4.5:1 of that text too.
+- Given a build in which one label is grey on white at 3:1, when the first check runs, then the check fails.
+
+## Notes
+
+- The owner decided on 2026-12-28 on one figure, 4.5:1 for all text.
+  The makers allow 3:1 for large text; one figure is stricter, and simpler to check.
+- A control that cannot be used at the moment is not excepted (the project's judgement).
+- The makers' audits include contrast ([`R3-11`][r311-test]); the first check does not rest on them,
+  since it computes the ratio from the picture.
+  That the definition is WCAG 2.2's, and how it is computed, are from memory; the research names WCAG 2.2
+  ([`R3-11`][r311-guide]) without the formula.
+- These checks need only a computer, and for the phones Android's emulator and a Mac, which is already planned.
+  This file is not proposed as `provisional`: the check on a computer covers the rule.
+- More contrast when the system asks for it is [`REQ-0309`][req309].
+- A game's own text is part of its picture, and is not this file's.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req309]: REQ-0309-give-more-contrast-when-the-system-asks.mdx

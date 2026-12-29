@@ -1,0 +1,67 @@
+---
+id: REQ-0312
+title: Stop animation when the system asks for less motion
+category: player-experience
+subcategory: accessibility
+seeds: [I-06]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Stop animation when the system asks for less motion
+
+## Statement
+
+While the system's setting for less motion is on, Rustalgia must run no animation of its own.
+An animation of its own is any movement or fading that Rustalgia draws outside a game's picture and that goes on
+after the picture in which a change is first shown.
+
+## Rationale
+
+- Movement on a screen makes some players dizzy or sick, and they say so once, in the system's settings (from memory).
+- One maker's guidance: "Under Reduce Motion, apps and games cut automatic
+  and repetitive animation" ([`R3-11`][r311-plat]).
+  On Linux the desktop's settings give "a reduced-motion preference" ([`R3-11`][r311-plat]).
+- One studied emulator has "a setting that turns off the menu's background animation" ([`R3-11`][r311-add]),
+  so the need is known among emulators too.
+- A game's own picture moves because the game does; Rustalgia does not change it.
+- Source: seed I-06; [`R3-11`][r311-plat]; [`R3-11`][r311-add]; [`R3-11`][r311-rec].
+
+## Acceptance criteria
+
+- Given a system with a setting for less motion, turned on, and each screen of Rustalgia at rest, listed by the test,
+  when two pictures are taken one second apart, then they are the same outside a game's picture.
+- Given the same setting, when the player goes from one screen to another, then no picture drawn shows a part of both,
+  or either one partly faded.
+- Given the same setting and a game playing, when a message of Rustalgia appears and goes,
+  then it is whole in the first picture that shows it and gone in the first that does not,
+  and the game's picture moves as it does with the setting off.
+- Given the setting turned on while Rustalgia is running, when the next screen is shown, then the first check holds.
+- Given a build in which a mark that shows work in progress turns with the setting on,
+  when the first check runs on its screen, then the check fails.
+
+## Notes
+
+- Proposed as `provisional` for the phones' half only: the first phone build confirms it, on Android's emulator and,
+  for an iPhone, on a Mac, which is already planned.
+  The checks on a computer need nothing more.
+  That a test can turn the setting on, on each system, is from memory.
+- The seed's check reads "with the setting on, no interface animation runs";
+  the second sentence of the statement says what counts, as the project's judgement.
+  A list that moves one step at each press is not an animation by it; one that glides after the press is.
+- A system with no such setting is not bound.
+- That Rustalgia's own interface never flashes fast is [`REQ-0313`][req313], whatever this setting says.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req313]: REQ-0313-never-flash-the-interface-more-than-three-times-a-second.mdx

@@ -1,0 +1,74 @@
+---
+id: REQ-0320
+title: Show itself in the device's language
+category: player-experience
+subcategory: language
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show itself in the device's language
+
+## Statement
+
+Rustalgia must show itself in the first of the device's preferred languages that it is offered in,
+in English when it is offered in none of them,
+and must let the player choose any other language it is offered in and keep that choice from one start to the next.
+
+## Rationale
+
+- A player has already told the device which languages they read, and in what order.
+  A program that asks again, or starts in a language they cannot read, puts a wall before the first screen (inference).
+- Some players want a program in another language than the device's, and one system has a setting for it:
+  "Android 13 added a per-app language setting with public APIs to keep an in-app picker in step"
+  ([`R3-10`][r310-a11y]).
+- The device's language can be read on every [host][g-host]: one library "reads the user's locale on Android, iOS,
+  macOS, Linux, Windows, and the web" ([`R3-11`][r311-formats]).
+- The studied emulators show a gap: the survey "found no accessibility feature
+  and no interface-language choice in any survey or study", beyond one frontend's own request ([`R3-11`][r311-settle]).
+- An emulated console's language starts from the language Rustalgia is shown in ([`REQ-0253`][req253]),
+  so that language must be one thing the player can see and set.
+- Source: [`R3-10`][r310-a11y]; [`R3-11`][r311-formats]; [`R3-11`][r311-settle]; [`REQ-0253`][req253].
+
+## Acceptance criteria
+
+- Given a build offered in English and in one made-up translation,
+  and a device whose preferred languages are one that Rustalgia lacks and then the made-up one,
+  when Rustalgia starts for the first time, then it is shown in the made-up one.
+- Given a device none of whose preferred languages Rustalgia is offered in, when it starts, then it is shown in English.
+- Given Rustalgia shown in English, when the player chooses the made-up translation, then it is shown in that,
+  and after it is closed and started again it still is.
+- Given a system with a setting of its own for one program's language, when the player sets it there,
+  then Rustalgia is shown in that language, and Rustalgia's own choice shows the same.
+- Given a build that always starts in English, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0319`][req319]: every text can be shown in another language, and English stands in where one is missing.
+
+## Notes
+
+- No seed holds this.
+  It is not proposed as `provisional`: the checks need only a computer and Android's emulator,
+  and a made-up translation stands in for a second language, since no requirement names one
+  (the owner's decision of 2026-12-28).
+  That a test can set a device's preferred languages is from memory.
+- Where the choice is made, in Rustalgia or in the system's settings, is design; the fourth check keeps the two in step.
+- What an emulated console's language is, and that a recording keeps it, are held by [`REQ-0253`][req253];
+  this file changes nothing there.
+- A frontend that runs Rustalgia as a core chooses the language itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r310-a11y]: ../../../research/topics/hosts/R3-10-user-interface.mdx#accessibility-text-and-controller-navigation-in-drawn-interfaces
+[r311-formats]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#formats-rust-libraries-and-the-platforms-catalogues
+[r311-settle]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-approved-notes-already-settle
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req253]: ../../data-and-storage/console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx
+[req319]: REQ-0319-make-every-text-translatable.mdx

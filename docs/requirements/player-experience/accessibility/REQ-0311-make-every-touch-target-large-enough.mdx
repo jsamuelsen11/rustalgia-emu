@@ -1,0 +1,75 @@
+---
+id: REQ-0311
+title: Make every touch target large enough
+category: player-experience
+subcategory: accessibility
+seeds: [I-05]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Make every touch target large enough
+
+## Statement
+
+Every control of Rustalgia that is worked by touch, the touch controls of a game in their default arrangement included,
+must take a touch over an area of at least 44 by 44 pt on Apple's systems and 48 by 48 dp on every other.
+A pt and a dp are the units in which those systems measure a screen, whatever the size of its dots.
+
+## Rationale
+
+- A small target is missed by a thumb, and more often by a player whose hands shake
+  or who cannot see it well (inference).
+- The makers give the sizes: "44 by 44 pt for frequent game controls on Apple"
+  and "48 by 48 dp on Android" ([`R2-13`][r213-hap]); Android's guide asks
+  for "targets of at least 48 by 48 dp" ([`R3-11`][r311-plat]).
+- The touch controls of the frontends studied keep no such floor: "No format read declares a minimum"
+  ([`R2-13`][r213-hap]).
+  The research's own list for touch asks for "controls with screen-reader labels
+  and minimum target sizes" ([`R2-13`][r213-imp]).
+- Source: seed I-05; [`R2-13`][r213-hap]; [`R2-13`][r213-imp]; [`R3-11`][r311-plat];
+  the owner's decision of 2026-12-28 on the sizes.
+
+## Acceptance criteria
+
+- Given each screen of Rustalgia on an iPhone, listed by the test,
+  when the area in which each control takes a touch is measured, then it is at least 44 by 44 pt.
+- Given the same on Android, when the areas are measured, then each is at least 48 by 48 dp.
+- Given the default arrangement of the touch controls of each console, with the device upright and on its side,
+  on each size of screen the tests cover, when the area of each touch control is measured,
+  then it is at least the size for that system.
+- Given a device with a touch screen that is neither Apple's nor Android, when the first check runs there,
+  then each area is at least 48 by 48 dp, taking a dp as one 160th of an inch.
+- Given a build in which one control takes a touch over 30 by 30 pt, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0305`][req305]: Rustalgia can be used by a player for whom the default sizes are too small or too fine.
+- Needs [`REQ-0273`][req273]: the touch controls whose default arrangement this binds.
+
+## Notes
+
+- Proposed as `provisional`: the audits of hit regions on the first phone build confirm it.
+  Apple's audit covers "hit regions" ([`R3-11`][r311-test]) and needs a Mac, which is already planned;
+  the sizes are in the systems' own units, so Android's emulator serves for Android.
+- The owner decided on 2026-12-28: 44 pt on Apple's systems and 48 dp elsewhere, binding the default arrangement.
+  That 48 dp holds on every system other than Apple's and Android is the project's judgement;
+  the research has only "24 by 24 CSS pixels in WCAG 2.2", "web guidance used by analogy" ([`R2-13`][r213-hap]).
+  That a dp is one 160th of an inch is from memory.
+- The player may still make a touch control smaller under [`REQ-0274`][req274]; this binds what Rustalgia sets.
+- This answers what [`REQ-0273`][req273] left to RQ2-06, the size of a control.
+- A television's controls are worked by a remote control, not by touch, and are not this file's.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r213-hap]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#haptics-and-accessibility
+[r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
+[req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[req274]: ../../features/controls/REQ-0274-let-the-player-move-and-resize-the-touch-controls.mdx
+[req305]: REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx

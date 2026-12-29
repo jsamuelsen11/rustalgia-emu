@@ -1,0 +1,66 @@
+---
+id: REQ-0322
+title: Follow the language's rules for plurals, numbers, and dates
+category: player-experience
+subcategory: language
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Follow the language's rules for plurals, numbers, and dates
+
+## Statement
+
+Rustalgia must form every text of its own that holds a count, a number, a date,
+or a time by the rules of the language it is shown in and of the region the device is set to.
+
+## Rationale
+
+- English has two forms for a count, one and many; other languages have more or fewer.
+  The published chart "gives Arabic six cardinal categories, Polish four, and Japanese one" ([`R3-11`][r311-fonts]).
+  A text built for "one or many" is wrong in most of them (inference).
+- One studied emulator's translation files cannot say it at all:
+  "A key-equals-value file such as PPSSPP's cannot express them" (an inference of [`R3-11`][r311-fonts]).
+- Numbers and dates differ too: which mark divides a number, and whether the day or the month comes first (from memory).
+  A date of a save read the wrong way round names the wrong save.
+- Source: [`R3-11`][r311-fonts]; [`R3-11`][r311-formats].
+  For numbers, dates, and times: no research note beyond that one format has "number
+  and date formatting" ([`R3-11`][r311-formats]); the project's judgement.
+
+## Acceptance criteria
+
+- Given a test translation into a language with six forms for a count, and a text that holds a count,
+  when the text is shown for 0, 1, 2, 5, 11, and 100, then each shows the form the published rules give that count.
+- Given a test translation into a language with one form, when the same text is shown for 1 and for 5,
+  then both show that form.
+- Given a device set to a region that writes the day before the month, when a date is shown, then the day is first;
+  and given a region that writes the month first, then the month is.
+- Given a device set to a region that divides a number's whole part from the rest with a comma,
+  when a number with a part after it is shown, then a comma divides them.
+- Given a build that picks between two forms by whether a count is 1, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0319`][req319]: a translated text is right, not only present.
+
+## Notes
+
+- No seed holds this.
+  It is not proposed as `provisional`: the checks need only a computer and test translations.
+- The test translations use languages' published rules as test data.
+  They do not make those languages ones Rustalgia is offered in; no requirement names a language
+  (the owner's decision of 2026-12-28).
+- A date or a number inside a game's own picture is the game's, and is not this file's.
+  Nor is the format of a date inside a file Rustalgia writes for programs to read.
+- The order of names in a list is [`REQ-0323`][req323].
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-fonts]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#plurals-right-to-left-text-and-fonts
+[r311-formats]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#formats-rust-libraries-and-the-platforms-catalogues
+[req319]: REQ-0319-make-every-text-translatable.mdx
+[req323]: REQ-0323-order-names-as-the-language-orders-them.mdx

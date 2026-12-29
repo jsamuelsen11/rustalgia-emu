@@ -1,0 +1,63 @@
+---
+id: REQ-0309
+title: Give more contrast when the system asks
+category: player-experience
+subcategory: accessibility
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Give more contrast when the system asks
+
+## Statement
+
+While the system's setting for more contrast is on, Rustalgia should show its own text, and the edges of its controls,
+at a contrast ratio of at least 7:1 against what is behind them.
+
+## Rationale
+
+- Some players need more contrast than most, and say so once, in the system's settings.
+- One maker asks for "a higher-contrast scheme when the system's Increase Contrast is on" ([`R3-11`][r311-plat]).
+  On Linux the desktop's settings give "a contrast preference" to a program that asks ([`R3-11`][r311-plat]).
+- A program that draws its own interface must read the setting itself:
+  the research adds to what a toolkit must do "reading the host's text scale, contrast,
+  and reduced motion" ([`R4-07`][r407-settle]).
+- Source: [`R3-11`][r311-plat]; [`R4-07`][r407-settle]; the owner's decision of 2026-12-28.
+  The figure of 7:1: no research note; the project's judgement.
+
+## Acceptance criteria
+
+- Given a system with a setting for more contrast, turned on, and each screen of Rustalgia, listed by the test,
+  when the test takes the colours from the picture drawn,
+  then each text has a contrast ratio of at least 7:1 against what is behind it.
+- Given the same, when the test takes the colour of each control's edge and of what is beside it,
+  then their contrast ratio is at least 7:1.
+- Given the setting turned on while Rustalgia is running, when the next screen is shown,
+  then the first two checks hold for it.
+- Given a build that does not read the setting, when the first check runs with text at 4.5:1, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0308`][req308]: the contrast every text has, and how the ratio is defined.
+
+## Notes
+
+- The owner agreed to this file by name on 2026-12-28, as a `should`.
+- The 7:1 is a first figure, from memory of the stricter level of WCAG 2.2; no note gives it.
+  It is not proposed as `provisional`: nothing measured later would confirm it, and a better figure is an edit.
+- That a test can turn the setting on is from memory.
+  These checks need only a computer, and for the phones Android's emulator and a Mac, which is already planned.
+- A system with no such setting is not bound.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[r407-settle]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#what-the-approved-notes-already-settle
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req308]: REQ-0308-keep-text-at-a-contrast-of-4-5-to-1.mdx

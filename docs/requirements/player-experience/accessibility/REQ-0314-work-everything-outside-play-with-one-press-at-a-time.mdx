@@ -1,0 +1,75 @@
+---
+id: REQ-0314
+title: Work everything outside play with one press at a time
+category: player-experience
+subcategory: accessibility
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Work everything outside play with one press at a time
+
+## Statement
+
+Rustalgia should let the player do everything it offers outside play with single presses made one at a time,
+none of which has to be held, made together with another, made within a set time, or made by dragging.
+
+## Rationale
+
+- A player with one hand, with little strength, or with a switch in place of a controller can press one thing, let go,
+  and press the next; a hold, two presses together, a drag, or a deadline shuts them out (inference).
+- One maker's guidelines say that remapping alone does not remove such barriers,
+  and the research records that they ask "for toggles and automatic holds for long-held controls,
+  single presses in menus, and labels that follow a remap" ([`R3-11`][r311-guide]).
+- WCAG 2.2 has criteria for "adjustable timing (2.2.1)" and "dragging movements (2.5.7)" ([`R3-11`][r311-guide]).
+- One system "lets people drive the device from separate hardware, game controllers, or sounds" ([`R3-11`][r311-plat]):
+  such a player sends one press at a time.
+- Source: [`R3-11`][r311-guide]; [`R3-11`][r311-plat]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given every action and setting Rustalgia offers outside play, listed by the test, and a virtual controller,
+  when the test does each with presses of a tenth of a second, one at a time and five seconds apart, then each is done.
+- Given the same list on a device with a touch screen, when the test does each with single taps,
+  one at a time and five seconds apart, then each is done.
+- Given a place where Rustalgia lets something be moved or sized by dragging, such as a touch control,
+  when the test moves and sizes it with single presses alone, then it ends where a drag would have put it.
+- Given a question Rustalgia asks the player, when no press is made for ten minutes, then the question is still there,
+  and nothing was chosen for the player.
+- Given a build in which one action is reached only by holding a control for a second, when the first check runs,
+  then the check fails.
+
+## Notes
+
+- The owner agreed to this file by name on 2026-12-28, as a `should`; no seed holds it.
+- It binds Rustalgia's own menus, lists, and settings, not play.
+  For play, other requirements hold the aids: a button pressed over and over ([`REQ-0276`][req276]),
+  a hold by one press ([`REQ-0277`][req277]), slower speed ([`REQ-0264`][req264]),
+  and shortcuts the player sets ([`REQ-0272`][req272]).
+- Moving and sizing a touch control is [`REQ-0274`][req274]; the third check adds a way to do it without a drag.
+- That every control is reached with a controller alone is for RQ2-07; this adds that no reach needs a hold,
+  two presses together, a deadline, or a drag.
+- The tenth of a second, the five seconds, and the ten minutes are the project's own figures for the checks.
+- These checks need only a computer, a virtual controller, and Android's emulator for the taps
+  (that a test can make a virtual controller and send taps is from memory).
+  No switch device is needed.
+- The research infers that a controller may itself be a player's assistive switch,
+  "an assistive input that an emulator ought not to seize for itself (inference; not tested)" ([`R3-11`][r311-plat]).
+  No file asks for that: a check would need such a device, which the project is not known to have.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req264]: ../../features/speed/REQ-0264-play-slower-than-normal-speed.mdx
+[req272]: ../../features/controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
+[req274]: ../../features/controls/REQ-0274-let-the-player-move-and-resize-the-touch-controls.mdx
+[req276]: ../../features/controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
+[req277]: ../../features/controls/REQ-0277-let-one-press-hold-a-button-until-the-next.mdx

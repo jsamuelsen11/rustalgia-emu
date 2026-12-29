@@ -1,0 +1,78 @@
+---
+id: REQ-0324
+title: Show every character of its languages and of the player's names
+category: player-experience
+subcategory: language
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show every character of its languages and of the player's names
+
+## Statement
+
+Rustalgia must show every character of each language it is offered in,
+and every character of the names of the player's games and files for which the device has a font,
+as that character and never as a mark for a missing one.
+
+## Rationale
+
+- A translation is of no use if its letters come out as empty boxes.
+  Nor is a list of games: many games are named in Japanese, and a player's files carry those names (from memory).
+- One font does not hold every script.
+  The research recommends "one bundled OFL font with its notices, and system fonts
+  for CJK chosen by locale" ([`R3-11`][r311-rec]).
+- Falling back to the system's fonts is not given everywhere.
+  One library "falls back to system fonts, but not on Linux without fontconfig at run time" ([`R3-11`][r311-fonts]);
+  another gives it on three desktop systems
+  and says "Other platforms may need to implement font fallback capabilities" ([`R4-07`][r407-a11y]).
+- Source: [`R3-11`][r311-rec]; [`R3-11`][r311-fonts]; [`R4-07`][r407-a11y].
+
+## Acceptance criteria
+
+- Given a build with a test translation in each of twelve scripts, among them Arabic, Chinese, Cyrillic, Greek, Hebrew,
+  Japanese, Korean, and Thai, on a device with a font for each, when a screen is shown in each,
+  then no character is shown as the mark for a missing one.
+- Given games whose files are named in each of those scripts, on the same device, when the list of games is shown,
+  then every name is shown whole, with no such mark.
+- Given a name that holds one character for which the device has no font, when it is shown,
+  then that character alone is the mark, the rest of the name is whole, and the game can still be started.
+- Given the same checks on each [host][g-host] Rustalgia is built for, when they run, then they pass.
+- Given a build that draws text from one font of Latin letters and asks the system for no other,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0319`][req319]: a text that is translated can also be read.
+
+## Notes
+
+- No seed holds this.
+- Proposed as `provisional`: the first build for each host confirms it there, since which fonts a system gives,
+  and whether Rustalgia can reach them, differs by host.
+  The checks run on a computer, on Android's emulator, and, for an iPhone, on a Mac, which is already planned.
+  That a test can ask whether a character was drawn from a font or as the missing mark is from memory.
+- The twelve scripts are test data and the project's own figure.
+  They do not make their languages ones Rustalgia is offered in; no requirement names one
+  (the owner's decision of 2026-12-28).
+- Chinese and Japanese share characters that each writes a little differently, so the font for them follows the language
+  ([`R3-11`][r311-fonts], which has the reason from memory).
+  No check here asks for it: a machine cannot judge it without a picture to compare with.
+- The notices a bundled font asks for are held by [`REQ-0194`][req194].
+- A game's own text is part of its picture, and is not this file's.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r311-fonts]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#plurals-right-to-left-text-and-fonts
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r407-a11y]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#accessibility-and-text-in-drawn-toolkits
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req319]: REQ-0319-make-every-text-translatable.mdx

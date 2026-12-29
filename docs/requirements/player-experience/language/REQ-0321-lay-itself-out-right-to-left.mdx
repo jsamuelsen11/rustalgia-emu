@@ -1,0 +1,90 @@
+---
+id: REQ-0321
+title: Lay itself out right to left
+category: player-experience
+subcategory: language
+seeds: [I-10, I-11]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Lay itself out right to left
+
+## Statement
+
+In every right-to-left language it is offered in,
+Rustalgia must lay out all that it shows of its own from right to left, with no text cut off,
+with text of the other direction inside it kept in its own order,
+and with a game's picture and its touch controls left where they are.
+
+## Rationale
+
+- Arabic, Hebrew, and Persian are read from right to left, and a reader of them expects the whole screen to follow:
+  what comes first is on the right (from memory).
+- Emulators do ship them: four of the six studied "ship Arabic, Persian, or Hebrew" ([`R3-11`][r311-fonts]).
+- A system's own interface parts do it unasked: "System-provided UI frameworks support right-to-left (RTL) by default"
+  ([`R3-10`][r310-a11y]).
+  An interface that draws itself does not: of one toolkit,
+  the changelog "has no entry for it" and the work is an open proposal ([`R5-09`][r509-res]).
+- A game's name is often in Latin letters, and must read in its own order inside a right-to-left line (inference).
+  A console's controls were where they were for every player, so the touch controls do not swap sides (inference).
+- Source: seeds I-10 and I-11; [`R3-11`][r311-fonts]; [`R3-10`][r310-a11y]; [`R5-09`][r509-res];
+  the owner's decisions of 2026-12-15 and 2026-12-28.
+
+## Acceptance criteria
+
+- Given a build with a made-up right-to-left translation, and every screen of Rustalgia, listed by the test,
+  when each is shown and the place of each control is read, then each is the mirror of its place in English:
+  what was nearest the left edge is nearest the right.
+- Given the same build, when each screen and message is shown, then no text is cut off.
+- Given a game named in Latin letters, when its name is shown inside a right-to-left line,
+  then its letters are in the order of the name.
+- Given a game playing in that build, when its picture and touch controls are shown,
+  then each is where it is in English.
+- Given a build offered in no right-to-left language, when it is checked, then this file asks nothing of it.
+- Given a build that shows a right-to-left translation in the left-to-right layout, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0319`][req319]: every text can be translated, without which no right-to-left language is offered.
+
+## Notes
+
+- Proposed as `provisional`: the made-up right-to-left translation,
+  run on the first phone build and on the first interface Rustalgia draws on a computer, confirms it.
+  The checks need a computer, Android's emulator, which has such a made-up language of its own ([`R3-11`][r311-test]),
+  and for an iPhone a Mac, which is already planned.
+  That a test can read the place of each control is from memory.
+- Seed I-10 reads "Rustalgia's native phone shells must lay their interface out right to left
+  for right-to-left languages", and seed I-11 "Rustalgia's drawn layer, the desktop shell and the in-game overlay,
+  must lay its interface out right to left from the first right-to-left translation it ships".
+  The owner split them so on 2026-12-15, and decided on 2026-12-28 to merge them into this one file,
+  for all that Rustalgia shows.
+  The split was about when each part is done, which a requirement does not say.
+  This file binds only once a right-to-left language is offered, which keeps what the split was for.
+- The owner also decided on 2026-12-28 that no requirement uses the seeds' word "overlay",
+  which they use both for the touch controls and for the menu drawn over a game.
+  With the word gone, the case issue 259 lists for seed I-11 is no disagreement:
+  [ADR 0021][adr21] gives "Touch controls on phones" to one part and "anything drawn over the game" to another,
+  and this file names no part.
+- One toolkit the research recommends has no released right-to-left text ([`R4-07`][r407-a11y]).
+  What is done about that is design; this file is not weakened for it.
+- No requirement names a language (the owner's decision of 2026-12-28), so none promises a right-to-left one.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[adr21]: ../../../adr/0021-divide-rustalgia-into-eleven-modules-with-a-shared-system-runtime-in-components.mdx
+[r310-a11y]: ../../../research/topics/hosts/R3-10-user-interface.mdx#accessibility-text-and-controller-navigation-in-drawn-interfaces
+[r311-fonts]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#plurals-right-to-left-text-and-fonts
+[r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
+[r407-a11y]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#accessibility-and-text-in-drawn-toolkits
+[r509-res]: ../../../research/spikes/R5-09-settings-screen-toolkits.mdx#results
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req319]: REQ-0319-make-every-text-translatable.mdx
