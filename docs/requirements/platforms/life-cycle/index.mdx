@@ -1,0 +1,33 @@
+# The app's life cycle requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: life-cycle`: what Rustalgia does when it stops being visible,
+when it is visible again, when the system ends it unseen, and when a device is turned or a window changes size.
+A game that the player leaves on purpose is
+[REQ-0236](../../features/states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx)'s, and what Rustalgia may
+do in the background is
+[REQ-0050](../memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx)'s.
+A fault in Rustalgia itself is for RQ2-07, and an online session that is held open off the screen for RQ2-21.
+A game does not pause when headphones are taken away: its sound moves to the other output,
+as [REQ-0222](../sound-devices/REQ-0222-carry-on-through-a-change-of-sound-output.mdx) says
+(the owner's decision of 2026-12-28).
+Which devices the checks cover is for RQ2-15.
+These requirements bind Rustalgia's own program, not a libretro frontend that loads it as a core:
+such a frontend owns its own life cycle,
+as [REQ-0033](../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx) says.
+[RQ2-13](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0281](REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx) | Pause a game when Rustalgia is not visible |
+| [REQ-0282](REQ-0282-bring-a-game-back-as-it-was.mdx) | Bring a game back as it was when Rustalgia is visible again |
+| [REQ-0283](REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx) | Lose nothing when the system ends Rustalgia unseen |
+| [REQ-0284](REQ-0284-carry-on-through-a-turn-or-a-change-of-window-size.mdx) | Carry on through a turn of the device or a change of window size |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.

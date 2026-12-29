@@ -1,0 +1,91 @@
+---
+id: REQ-0287
+title: Keep the game's moment when the system warns that memory is short
+category: platforms
+subcategory: heat-and-low-memory
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Keep the game's moment when the system warns that memory is short
+
+## Statement
+
+When the system warns that memory is short during play, Rustalgia should keep the game's [state][g-state] by itself,
+at most once a minute and without pausing the game,
+so that the next start can return to that moment if the system then ends Rustalgia.
+
+## Rationale
+
+- A warning is often the last word before the end.
+  A system that is short of memory ends the program in front too, and
+  that "looks like an application crash" ([`R3-04`][r304-mem]).
+- Rustalgia cannot save at such an end: "a failed allocation still aborts with no hook,
+  so the last periodic snapshot is the only recovery" ([`R6-03`][r603-c9]), and a system's end gives no call either.
+  A state kept at the warning is newer than one kept by the clock (inference).
+- The research asks that a game can be kept at such a moment: the emulated machine "stops cleanly at any return,
+  writes a resume state on demand" ([`R3-04`][r304-rec]).
+- Warnings can come in runs, and every one written wears the storage, so the writes are capped
+  (the project's judgement).
+- Source: [`R3-04`][r304-mem]; [`R3-04`][r304-rec]; [`R6-03`][r603-c9]; the owner's decision of 2026-12-28.
+  No research note gives the cap; once a minute is the project's first figure.
+
+## Acceptance criteria
+
+- Given a phone and a test program that counts frames, when a tool sends the system's warning that memory is short,
+  ends Rustalgia once the state is reported kept, and starts it again, then a state of that program is kept,
+  and continued it has a count no lower than its count at the warning.
+- Given the same program, when ten warnings are sent within one minute, then one state was written to storage,
+  and the count never stopped rising.
+- Given a device with no room left, when ten warnings are sent, then the game goes on, and Rustalgia says once,
+  and not at each warning, that the moment is not kept.
+- Given a build that writes nothing at a warning, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves seed A-32: progress that outlives an end which Rustalgia cannot answer.
+- Needs [`REQ-0228`][req228]: the state that is kept, and continuing from it exactly.
+- Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
+- Needs [`REQ-0112`][req112]: a state that Rustalgia keeps by itself and cannot write does not pause the game.
+
+## Notes
+
+- Proposed as `provisional`: once a minute is a first figure, and the first two checks need the test phones and,
+  for the iPhone, the Mac, all planned with the first phone build and not yet owned.
+  The first pass on an Android phone and an iPhone confirms it, or replaces the figure.
+- The owner agreed to this file by name on 2026-12-28, as a `should`.
+  The cap of once a minute was not put to the owner; it is listed in the pull request.
+- Risk: one store's rules bar "excessive write cycles to the solid state drive" ([`R3-02`][r302-law]).
+  The cap bounds the writes at one a minute while warnings last; it is recorded as a risk.
+- The ten warnings are the project's own figure.
+- No time is set by which the state is kept after a warning; the first check waits until it is reported kept.
+  A first figure would make the file firmer, and none is proposed until a phone has been measured.
+- Whether the next start offers that moment or goes to it unasked is not said here, and is left to RQ2-07.
+  The owner decided on 2026-12-28 that an end while Rustalgia is in view stays with ADR 0017,
+  under which the next start offers the recovery state; seed A-32's check is the same.
+  The straight return of [`REQ-0283`][req283] holds only for an end while Rustalgia is not visible.
+- That a tool can send the warning on Android and on an iPhone is from memory.
+- The state kept from time to time, and what follows a fault in Rustalgia, are seed A-32's, for RQ2-07.
+  ADR 0017 also has the host write "a recovery save from time to time".
+  The item that writes A-32's file replaces the seed in "Serves" with its link.
+- Giving memory back at the same warning is [`REQ-0286`][req286]'s.
+- A frontend that runs Rustalgia as a core is sent its own warnings; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
+[r304-mem]: ../../../research/topics/hosts/R3-04-android-platform.mdx#memory-the-low-memory-killer-and-device-spread
+[r304-rec]: ../../../research/topics/hosts/R3-04-android-platform.mdx#recommendation
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req237]: ../../features/states-and-saves/REQ-0237-never-replace-a-players-state-unasked.mdx
+[req283]: ../life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
+[req286]: REQ-0286-give-memory-back-when-the-system-runs-short.mdx

@@ -1,0 +1,93 @@
+---
+id: REQ-0319
+title: Make every text translatable
+category: player-experience
+subcategory: language
+seeds: [I-09]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Make every text translatable
+
+## Statement
+
+Rustalgia must let every text it shows of its own, messages from emulation included,
+be translated with no change to its code, must show the English text wherever a translation lacks one,
+and must cut off no translated text that is up to 40 percent longer than the English.
+
+## Rationale
+
+- A player reads Rustalgia in their own language only if every text can be put into it.
+  One text fixed in the code stays English for ever,
+  and the worst place for that is a message that says what went wrong (inference).
+- Translations arrive a few texts at a time and are never all finished
+  (inference from how the studied projects work: "Every studied project relies on volunteer translators",
+  [`R3-11`][r311-how]).
+  So a missing text must fall back alone: the research recommends "English with per-string fallback"
+  ([`R3-11`][r311-rec]).
+  One system shows what a missing text costs where nothing stands in for it:
+  if its default file is "missing a string that your app needs, then your app doesn't run
+  and shows an error" ([`R3-11`][r311-formats]).
+- Translated text is often longer than English.
+  One maker's guide "suggests lengthening English text by 40 percent" to test for it ([`R3-11`][r311-test]).
+- All of it can be checked with no translator: "Pseudo-localisation needs no translator,
+  so it is the one translation test a small project can run on every change" (an inference of [`R3-11`][r311-test]).
+- Source: seed I-09; [`R3-11`][r311-rec]; [`R3-11`][r311-test]; [`R3-11`][r311-formats]; [`R3-11`][r311-how].
+
+## Acceptance criteria
+
+- Given a build whose translation is a made-up one that changes every text, and every screen and message of Rustalgia,
+  listed by the test, when each is shown, then no text of Rustalgia's own is shown unchanged.
+- Given a message that comes from emulation, such as one that names the console a save state needs,
+  when it is shown in that build, then it too is changed.
+- Given a made-up translation that makes every text 40 percent longer, when each screen and message is shown,
+  then no text is cut off.
+- Given a translation that lacks one text, when its screen is shown,
+  then that text is in English and every other text on the screen is translated.
+- Given the name of a player's game or file, and a game's own picture, when they are shown in the first build,
+  then they are unchanged.
+- Given a build in which one text is written in the code and not in the translation, when the first check runs,
+  then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the third check needs a way to find cut-off text in an interface that draws itself,
+  which no source the research read gives ([`R3-11`][r311-open]).
+  Trying one on the first interface Rustalgia draws confirms this file, as it confirms [`REQ-0307`][req307].
+  The checks need only a computer, and for the phones Android's emulator and a Mac, which is already planned.
+- The owner decided on 2026-12-28 that a requirement names no language as one Rustalgia is offered in.
+  English is whole, by this file's fallback, and other languages come as they are translated.
+  Which languages ship stays the roadmap's waiting entry.
+- This answers what three files left to RQ2-06: the language of a message ([`REQ-0038`][req38]),
+  of the statement that no maker is affiliated, where the app shows it ([`REQ-0075`][req75]),
+  and of what a network feature says it sends ([`REQ-0082`][req82]).
+- Who translates, on what service, how a translation is reviewed,
+  and the language of the website are development decisions, by the owner's decision of 2026-12-27,
+  and no requirement holds them.
+- Seed I-09 reads "Rustalgia must make every interface string translatable,
+  with English as the fallback for each untranslated string".
+  This file asks more, as the project's judgement: it says that messages from emulation are among the texts,
+  and it takes the seed's check, that a lengthened made-up language shows no clipped string, into the statement.
+- The 40 percent is the research's figure for a test.
+  Using it as the length up to which no text may be cut off is the project's own choice,
+  and is no promise about any language.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-formats]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#formats-rust-libraries-and-the-platforms-catalogues
+[r311-how]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#how-the-studied-emulators-translate-and-who-keeps-it-up
+[r311-open]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#open-questions
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req38]: ../../platforms/same-on-every-host/REQ-0038-say-why-a-state-cannot-be-opened.mdx
+[req75]: ../../legal-privacy-and-security/legal-limits/REQ-0075-state-that-no-maker-is-affiliated.mdx
+[req82]: ../../legal-privacy-and-security/privacy/REQ-0082-say-what-a-network-feature-sends.mdx
+[req307]: ../accessibility/REQ-0307-follow-the-systems-text-size.mdx

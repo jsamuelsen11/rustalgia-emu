@@ -1,0 +1,59 @@
+---
+id: REQ-0323
+title: Order names as the language orders them
+category: player-experience
+subcategory: language
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Order names as the language orders them
+
+## Statement
+
+Wherever Rustalgia puts names in order, it should order them as the language it is shown in orders them,
+with a capital letter and its small letter together.
+
+## Rationale
+
+- A list ordered by the numbers a computer gives to letters puts every capital before every small letter,
+  and every letter with a mark after the whole alphabet (from memory).
+  A player then looks for a game where their language's order would put it, and does not find it.
+- Languages order the same letters differently (from memory), so one order cannot serve them all.
+- [`REQ-0267`][req267] orders the list of games by name, and left this here: "The order of names in each language,
+  and of capitals and small letters, is for RQ2-06".
+- Source: no research note; the project's judgement,
+  and the owner's decision of 2026-12-28. [`REQ-0267`][req267] holds the list this orders.
+
+## Acceptance criteria
+
+- Given a list of names that differ only in capitals and small letters, and others that begin with each,
+  when it is ordered by name, then a name with a capital stands beside the same name with a small letter,
+  not apart from it.
+- Given a list of names with letters that two languages order differently, taken from each language's published rules,
+  when it is ordered with Rustalgia shown in the one and then in the other, then each order is that language's.
+- Given a build that orders names by the numbers of their letters, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0267`][req267]: the list of games, which the player orders by name.
+- Needs [`REQ-0320`][req320]: which language Rustalgia is shown in.
+
+## Notes
+
+- The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that no research note supports it.
+- The second check uses languages' published rules as test data.
+  That does not make them languages Rustalgia is offered in; a requirement names no language as such
+  (the owner's decision of 2026-12-28).
+- Whether a number inside a name is ordered by its value is left to design.
+- These checks need only a computer.
+- This answers what [`REQ-0267`][req267] left to RQ2-06.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[req267]: ../../features/library/REQ-0267-let-the-player-find-a-game-in-the-list.mdx
+[req320]: REQ-0320-show-itself-in-the-devices-language.mdx

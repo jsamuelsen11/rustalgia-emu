@@ -1,0 +1,155 @@
+---
+id: REQ-0283
+title: Lose nothing when the system ends Rustalgia unseen
+category: platforms
+subcategory: life-cycle
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Lose nothing when the system ends Rustalgia unseen
+
+## Statement
+
+When the system ends Rustalgia after it has been not visible for 3 seconds or more with a game open,
+the next start of Rustalgia, unless the player makes it by choosing a game's file, must go straight back into that game,
+with no question asked, paused at the moment Rustalgia stopped being visible,
+with its [save data][g-save] as the game last wrote it and any clock of the game reading as it did at that moment.
+
+## Rationale
+
+- A system ends a program it cannot see, and tells nobody.
+  On an iPhone "the system terminates background apps as needed", and a suspended app "is ended with no callback"
+  (inference, in [`R3-02`][r302-life]); on Android "the system kills whole processes" ([`R3-09`][r309-req]).
+  The player who answered a call comes back to a program that has started afresh.
+- So the moment Rustalgia leaves the screen is the last at which the game can be kept.
+  Apple asks an app that leaves the front to "save data and quiet your app's behavior",
+  and the call that tells an app it is in the background "has five seconds to perform any tasks
+  and return" ([`R3-02`][r302-life]).
+  Whether the newer form of that call has the same five seconds "is not stated" ([`R3-02`][r302-life]).
+- The studied emulators keep the game there.
+  One writes a temporary state and "boots from that file when the process has died" ([`R4-03`][r403-life]);
+  one "flushes save files on backgrounding" ([`R3-02`][r302-life]).
+- The project's own trial did it once: after the system's tool ended the program, it had "saved frame 1,431 in 14.5 ms",
+  and the next start "resumed at frame 1,431" ([`R5-01`][s501-res]).
+  That was a small test core on Android's emulator, not a console.
+- [`REQ-0239`][req239] lets a game's save data wait five seconds before it is stored.
+  A system may end a program sooner than that after it leaves the screen, so this file asks for less (inference).
+- Source: [`R3-02`][r302-life]; [`R3-09`][r309-req]; [`R4-03`][r403-life]; [`R5-01`][s501-res]; [`REQ-0239`][req239];
+  the owner's decisions of 2026-12-28.
+  No research note gives a time; 3 seconds is the project's first figure, set below Apple's five.
+  The notes cover phones; that the same holds on every [host][g-host] is the owner's decision.
+
+## Acceptance criteria
+
+- Given an Android phone and a test program that counts frames, when a tool brings another app in front,
+  ends Rustalgia 3 seconds later as the system would, and starts it again, then Rustalgia shows that program, paused,
+  with the count it had when it left the screen, and asks nothing.
+- Given a test program that writes its save data in the frame before Rustalgia leaves the screen and shows a clock,
+  when the same is done with the device's time an hour later at the new start, then the program finds that save data,
+  and its clock reads as it did when Rustalgia left the screen.
+- Given an iPhone, with the developer's tool ending Rustalgia in the background, and a computer,
+  with Rustalgia's window minimised and its process ended 3 seconds later with no chance to close,
+  when the first two checks are run on each, then they pass.
+- Given the console whose [state][g-state] is the largest, on the oldest of the test phones,
+  when the first check is run 100 times, then it passes each time.
+- Given Rustalgia ended as in the first check, when it is next started by handing it the file of a second test program,
+  then the second program plays, and the first program's kept state is on the device, unchanged.
+- Given a device with no room left, when Rustalgia stops being visible with a game open, then Rustalgia says,
+  when it is next seen, that the moment could not be kept, and the game's save data is whole.
+- Given a build that stores a game only when the game is closed, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0281`][req281]: the pause when Rustalgia stops being visible, and what "visible" means.
+- Needs [`REQ-0228`][req228]: the state that is kept, and continuing from it exactly.
+- Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
+- Needs [`REQ-0111`][req111]: an end in the middle of a write leaves the earlier version or the new one, whole.
+- Needs [`REQ-0112`][req112]: what Rustalgia says when the moment cannot be written.
+- Needs [`REQ-0257`][req257]: a start that the player makes by choosing a file starts that file.
+
+## Notes
+
+- Proposed as `provisional`: 3 seconds is a first figure, which the owner accepted on 2026-12-28.
+  The fourth check confirms it or replaces it:
+  the first measurement of the largest console on the oldest of the test phones,
+  which the research leaves as an open question ([`R3-02`][r302-open]).
+  Which phones the test phones are is not yet recorded; the oldest of them stands for the oldest phone supported.
+  The first, second, and fourth checks, and the iPhone's half of the third, need the test phones and, for the iPhone,
+  the Mac, all planned with the first phone build and not yet owned; the rest run on a computer now.
+  A browser tab that the browser discards is checked the same way with the first web build.
+- The owner decided on 2026-12-28 that this file is a `must` on every host, though [`REQ-0236`][req236],
+  for a game that the player leaves on purpose, is a `should`.
+  This file does not lean on that one: the state it asks for is its own.
+- The owner decided on 2026-12-28 that the next start goes straight back into the paused game, with no question,
+  and decided again on that day, after a review, that this holds only when the system ended Rustalgia unseen.
+  ADR 0017 names the case under its recovery save: "A process the system ends runs none either
+  (this ADR's addition)", and says of the recovery state that "It is loaded only when the user accepts it".
+  This file departs from that wording for the unseen case, by the owner's decision.
+  The reason: there the game was already paused and its exact moment stored, so nothing is lost and nothing is in doubt,
+  and a question would only stand between the player and the game.
+  An end while Rustalgia is in view stays with ADR 0017: the next start offers the recovery state,
+  and RQ2-07 writes that.
+- A start that the player makes by choosing a file starts that file, as [`REQ-0257`][req257] says.
+  The kept moment then stays as its game's kept state, on the terms of [`REQ-0236`][req236] and [`REQ-0237`][req237],
+  and nothing deletes it.
+  Continuing from it later is [`REQ-0236`][req236]'s, where a build offers that; this file does not ask for it.
+  Such a later continuing is a load under [`REQ-0236`][req236] and [`REQ-0243`][req243],
+  so the game's clock moves forward by the time away; only the straight return of this file holds the clock still.
+  This is the project's reading, and the pull request lists it.
+- The game comes back paused, and goes on when the player acts, as [`REQ-0282`][req282] says of any return.
+- Every end counts that Rustalgia did not ask for and had no chance to answer.
+  Where a system says that the player ended Rustalgia themselves, from its list of running programs,
+  this file still binds; the choice is listed in the pull request.
+- An end while Rustalgia is in view is not covered here.
+  [`REQ-0239`][req239] holds the save data then, and a state kept from time to time is seed A-32's, for RQ2-07.
+- A kept moment that can no longer be continued, such as one whose firmware file has gone, is refused with its reason,
+  as [`REQ-0232`][req232] says, and the game then starts from its file.
+- The owner decided on 2026-12-28 that this return counts as the same pause going on: a game's clock is as it was,
+  exactly as if Rustalgia had stayed alive, since a paused clock stands still under [`REQ-0183`][req183].
+  The return is not a load in the sense of [`REQ-0243`][req243], and that file says so.
+  Otherwise an hour away would leave the clock still or an hour ahead, by whether the system ended Rustalgia,
+  which the player cannot tell.
+- Risk: one store's rules bar "excessive write cycles to the solid state drive" ([`R3-02`][r302-law]).
+  This file asks for one write each time Rustalgia stops being visible with a game open.
+  It is recorded as a risk; the measurement above shows what the write costs.
+- How many such moments are kept, and when one is removed, is design.
+- That a tool can end a program in the background is tested for Android ([`R5-01`][s501-res]).
+  The system recorded that end as one the user asked for
+  (the note gives the reason's name from memory),
+  not as an end for want of memory; that the two leave a program alike is the project's assumption.
+  That stopping an app from the developer's tool on an iPhone does the same is the research's plan
+  ([`R5-01`][s501-method]) and has not been run.
+- A frontend that runs Rustalgia as a core owns its own life cycle; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
+[r302-life]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-app-lifecycle
+[r302-open]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#open-questions
+[r309-req]: ../../../research/topics/hosts/R3-09-cross-platform-layers.mdx#what-the-platforms-require-now
+[r403-life]: ../../../research/topics/rust-stack/R4-03-rust-with-kotlin.mdx#life-cycle-configuration-changes-saved-state-and-process-death
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req232]: ../../features/states-and-saves/REQ-0232-refuse-a-state-that-cannot-be-continued.mdx
+[req236]: ../../features/states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx
+[req237]: ../../features/states-and-saves/REQ-0237-never-replace-a-players-state-unasked.mdx
+[req239]: ../../features/states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
+[req243]: ../../features/states-and-saves/REQ-0243-bring-a-loaded-states-clock-forward.mdx
+[req257]: ../../features/starting-and-controlling/REQ-0257-start-a-game-from-a-file-the-player-chooses.mdx
+[req281]: REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
+[req282]: REQ-0282-bring-a-game-back-as-it-was.mdx
+[s501-method]: ../../../research/spikes/R5-01-mobile-shells.mdx#run-on-owner-hardware
+[s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results
