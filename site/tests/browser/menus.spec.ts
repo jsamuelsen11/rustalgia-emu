@@ -107,36 +107,83 @@ async function moveAway(page: Page): Promise<void> {
 
 const sectionLink = (page: Page, section: string): Locator => page.locator('.entry > a', { hasText: section });
 
-test('opens a menu under the pointer, and closes it when the pointer leaves', async ({ page }) => {
-  await page.goto('guide/');
-  await sectionLink(page, 'Research').hover();
-  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'true');
-  await expect(menuOf(page, 'Research')).toBeVisible();
-  await moveAway(page);
-  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'false');
-  await expect(menuOf(page, 'Research')).toBeHidden();
-});
-
-for (const way of ['a click', 'a key'] as const) {
-  test(`keeps a menu the pointer opened once ${way} expands a folder in it`, async ({ page }) => {
+for (const [width, opens] of [
+  [360, false],
+  [960, false],
+  [961, true],
+  [1440, true],
+] as const) {
+  test(`at ${String(width)} pixels the pointer ${opens ? 'opens' : 'does not open'} a menu, and a click does`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 740 });
     await page.goto('guide/');
-    await sectionLink(page, 'Research').hover();
-    const topics = caret(page, 'Topics');
-    await (way === 'a click' ? topics.click() : topics.press('Enter'));
+    const research = caret(page, 'Research');
+    for (const target of [sectionLink(page, 'Research'), research]) {
+      await target.hover();
+      await expect(research).toHaveAttribute('aria-expanded', String(opens));
+      await expect(page.locator('.menu:visible')).toHaveCount(opens ? 1 : 0);
+    }
+    await research.click();
+    await expect(menuOf(page, 'Research')).toBeVisible();
     await moveAway(page);
     await expect(menuOf(page, 'Research')).toBeVisible();
-    await expect(topics).toHaveAttribute('aria-expanded', 'true');
-    await expect(caret(page, 'Systems')).toBeVisible();
-    await page.keyboard.press('Escape');
+    await research.click();
     await expect(menuOf(page, 'Research')).toBeHidden();
-    await expect(caret(page, 'Research')).toBeFocused();
-    // Closed, it is a menu like any other: the pointer opens it, with the folder still expanded, and closes it.
-    await sectionLink(page, 'Research').hover();
-    await expect(topics).toHaveAttribute('aria-expanded', 'true');
-    await moveAway(page);
-    await expect(menuOf(page, 'Research')).toBeHidden();
+    await research.press('Enter');
+    await expect(menuOf(page, 'Research')).toBeVisible();
   });
 }
+
+test.describe('where the pointer opens menus', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) <= 960, 'the pointer opens no menu of a folded bar');
+
+  test('opens a menu under the pointer, and closes it when the pointer leaves', async ({ page }) => {
+    await page.goto('guide/');
+    await sectionLink(page, 'Research').hover();
+    await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'true');
+    await expect(menuOf(page, 'Research')).toBeVisible();
+    await moveAway(page);
+    await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'false');
+    await expect(menuOf(page, 'Research')).toBeHidden();
+  });
+
+  for (const way of ['a click', 'a key'] as const) {
+    test(`keeps a menu the pointer opened once ${way} expands a folder in it`, async ({ page }) => {
+      await page.goto('guide/');
+      await sectionLink(page, 'Research').hover();
+      const topics = caret(page, 'Topics');
+      await (way === 'a click' ? topics.click() : topics.press('Enter'));
+      await moveAway(page);
+      await expect(menuOf(page, 'Research')).toBeVisible();
+      await expect(topics).toHaveAttribute('aria-expanded', 'true');
+      await expect(caret(page, 'Systems')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(menuOf(page, 'Research')).toBeHidden();
+      await expect(caret(page, 'Research')).toBeFocused();
+      // Closed, it is a menu like any other: the pointer opens it, with the folder still expanded, and closes it.
+      await sectionLink(page, 'Research').hover();
+      await expect(topics).toHaveAttribute('aria-expanded', 'true');
+      await moveAway(page);
+      await expect(menuOf(page, 'Research')).toBeHidden();
+    });
+  }
+
+  test('keeps a menu the pointer opened once Tab moves the focus into it', async ({ page }) => {
+    await page.goto('guide/');
+    await sectionLink(page, 'Research').hover();
+    await caret(page, 'Research').focus();
+    await page.keyboard.press('Tab');
+    const first = menuOf(page, 'Research').getByRole('link').first();
+    await expect(first).toBeFocused();
+    await moveAway(page);
+    await expect(menuOf(page, 'Research')).toBeVisible();
+    await expect(first).toBeFocused();
+    // Focus that leaves the entry closes it, as with any other menu.
+    await caret(page, 'Requirements').focus();
+    await expect(menuOf(page, 'Research')).toBeHidden();
+  });
+});
 
 for (const way of ['a click', 'a key'] as const) {
   test(`keeps a menu opened by ${way} open when the pointer leaves it or passes another`, async ({ page }) => {
@@ -157,21 +204,6 @@ for (const way of ['a click', 'a key'] as const) {
     await expect(page.locator('.menu:visible')).toHaveCount(1);
   });
 }
-
-test('keeps a menu the pointer opened once Tab moves the focus into it', async ({ page }) => {
-  await page.goto('guide/');
-  await sectionLink(page, 'Research').hover();
-  await caret(page, 'Research').focus();
-  await page.keyboard.press('Tab');
-  const first = menuOf(page, 'Research').getByRole('link').first();
-  await expect(first).toBeFocused();
-  await moveAway(page);
-  await expect(menuOf(page, 'Research')).toBeVisible();
-  await expect(first).toBeFocused();
-  // Focus that leaves the entry closes it, as with any other menu.
-  await caret(page, 'Requirements').focus();
-  await expect(menuOf(page, 'Research')).toBeHidden();
-});
 
 test('keeps a pinned menu open at a press on a blank part of it, with no tab stop more', async ({ page }) => {
   await page.goto('guide/');
@@ -283,5 +315,22 @@ test.describe('without scripts', () => {
     const nintendo = menu.locator(`a[href$="/${NINTENDO}"]`);
     await nintendo.click();
     await expect(page).toHaveURL(new RegExp(`/${NINTENDO}$`));
+  });
+  test('in a folded bar the pointer opens no menu, and a click on its button or the focus does', async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 740 });
+    await page.goto('guide/');
+    await sectionLink(page, 'Research').hover();
+    await caret(page, 'Research').hover();
+    // Nothing tells that a menu will not open, so what the pointer is over is read, and then the menus.
+    expect(await caret(page, 'Research').evaluate((button) => button.matches(':hover'))).toBe(true);
+    await expect(page.locator('.menu:visible')).toHaveCount(0);
+    const before = await caret(page, 'Research').boundingBox();
+    await caret(page, 'Research').click();
+    await expect(menuOf(page, 'Research')).toBeVisible();
+    expect(await caret(page, 'Research').boundingBox()).toEqual(before);
+    await page.locator('main h1').click();
+    await expect(page.locator('.menu:visible')).toHaveCount(0);
+    await sectionLink(page, 'Research').focus();
+    await expect(menuOf(page, 'Research')).toBeVisible();
   });
 });
