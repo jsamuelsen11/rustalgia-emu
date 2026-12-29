@@ -49,6 +49,7 @@ const words = new Intl.Collator('en');
 /** How a column compares, said again here, so that the test does not use the code it checks. */
 function comparison(key: string): (a: string, b: string) => number {
   if (key === 'priority') return rankIn(['must', 'should', 'could']);
+  if (key === 'kind') return rankIn(['functional', 'quality', 'constraint']);
   if (key === 'status') return rankIn(STATUSES);
   if (key === 'id' || key === 'progress') return (a, b) => numbers.compare(a, b);
   // Dates are written year first, so their order as words is their order in time.

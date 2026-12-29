@@ -9,7 +9,7 @@ interface Props {
   index: DocIndex;
 }
 
-const { name, columns, rows, statuses } = Astro.props.index;
+const { name, columns, rows, statuses, kinds } = Astro.props.index;
 ---
 
 <section class="index" aria-label={name} data-index data-pagefind-ignore>
@@ -27,6 +27,17 @@ const { name, columns, rows, statuses } = Astro.props.index;
         ))}
       </select>
     </label>
+    {kinds.length > 0 && (
+      <label>
+        Kind
+        <select class="input" name="index-kind" data-index-kind>
+          <option value="">Any kind</option>
+          {kinds.map((kind) => (
+            <option value={kind}>{kind}</option>
+          ))}
+        </select>
+      </label>
+    )}
     <!-- For a narrow table, which hides some headings and their buttons with them. -->
     <div class="sorting">
       <label>
@@ -60,7 +71,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr data-status={row.status ?? ''}>
+          <tr data-status={row.status ?? ''} data-kind={row.kind}>
             {columns.map(({ key }) => (
               <td class={key} data-value={key === 'progress' ? row.share : undefined}>
                 {key === 'title' ? (
@@ -87,6 +98,8 @@ const { name, columns, rows, statuses } = Astro.props.index;
     const filter = index?.querySelector<HTMLElement>('[data-index-filter]');
     const text = index?.querySelector<HTMLInputElement>('[data-index-text]');
     const status = index?.querySelector<HTMLSelectElement>('[data-index-status]');
+    // Only an index whose rows have kinds has this list.
+    const kind = index?.querySelector<HTMLSelectElement>('[data-index-kind]');
     const sortBy = index?.querySelector<HTMLSelectElement>('[data-index-sort]');
     const turn = index?.querySelector<HTMLButtonElement>('[data-index-direction]');
     const reset = index?.querySelector<HTMLButtonElement>('[data-index-reset]');
@@ -116,6 +129,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
           // The cells apart, so that no word runs from the end of one into the next.
           text: cells.map((cell) => cell.textContent.trim()).join(' '),
           status: element.dataset['status'] ?? '',
+          kind: element.dataset['kind'] ?? '',
         };
       });
 
@@ -127,7 +141,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
       const filterRows = (orderSet = false): void => {
         let shown = 0;
         for (const row of rows) {
-          const visible = matches(row, text.value, status.value);
+          const visible = matches(row, text.value, status.value, kind?.value ?? '');
           row.element.hidden = !visible;
           shown += visible ? 1 : 0;
         }
@@ -166,7 +180,13 @@ const { name, columns, rows, statuses } = Astro.props.index;
       };
 
       const write = (): void => {
-        const state = { ...(sort === undefined ? {} : { sort }), dir: direction, q: text.value, status: status.value };
+        const state = {
+          ...(sort === undefined ? {} : { sort }),
+          dir: direction,
+          q: text.value,
+          status: status.value,
+          kind: kind?.value ?? '',
+        };
         try {
           history.replaceState(history.state, '', `${location.pathname}${writeState(state)}${location.hash}`);
         } catch {
@@ -182,9 +202,14 @@ const { name, columns, rows, statuses } = Astro.props.index;
         direction = state.dir;
         text.value = state.q;
         status.value = state.status;
-        // A status that the list does not have is no filter.
-        if (status.selectedIndex === -1) {
-          status.value = '';
+        if (kind) {
+          kind.value = state.kind;
+        }
+        // A status or a kind that its list does not have is no filter.
+        for (const list of [status, kind]) {
+          if (list?.selectedIndex === -1) {
+            list.value = '';
+          }
         }
         order();
       };
@@ -208,6 +233,9 @@ const { name, columns, rows, statuses } = Astro.props.index;
       reset.addEventListener('click', () => {
         text.value = '';
         status.value = '';
+        if (kind) {
+          kind.value = '';
+        }
         sortAndWrite(undefined, 'asc');
       });
       filter.addEventListener('input', (event) => {
@@ -320,6 +348,9 @@ const { name, columns, rows, statuses } = Astro.props.index;
     min-width: 0;
     border: 0;
     border-bottom: 1px solid var(--color-line);
+
+    /* Less than in a table of a document: seven columns beside two side panels leave a title little room. */
+    padding-inline: 0.5rem;
     text-align: start;
     vertical-align: top;
   }
@@ -395,7 +426,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
       border: 0;
     }
 
-    .scroller :is(.category, .priority, .folder, .date) {
+    .scroller :is(.category, .kind, .priority, .folder, .date) {
       display: none;
     }
 

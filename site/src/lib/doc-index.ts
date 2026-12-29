@@ -1,6 +1,7 @@
 /** The index tables of four folder guides: which page has one, its columns, and its rows. */
 import type { DocKind, DocRecord } from './doc-records';
 import { summaryOf, talliesOf, type Tally } from './progress';
+import { REQUIREMENT_KINDS, type RequirementKind } from './requirement-kinds';
 import type { SortKind } from './row-sort';
 import { STATUSES, type Status } from './status';
 
@@ -8,6 +9,7 @@ const LABELS = {
   id: 'Id',
   title: 'Title',
   category: 'Category',
+  kind: 'Kind',
   priority: 'Priority',
   folder: 'Folder',
   progress: 'Progress',
@@ -22,6 +24,7 @@ export const SORT_KINDS: Record<ColumnKey, SortKind> = {
   id: 'natural',
   title: 'text',
   category: 'text',
+  kind: 'requirement-kind',
   priority: 'priority',
   folder: 'text',
   progress: 'natural',
@@ -34,6 +37,7 @@ export interface IndexRow extends Partial<Record<ColumnKey, string>> {
   title: string;
   /** The share of a roadmap's items that are closed, in parts of 10000, by which its progress sorts. */
   share?: string;
+  kind?: RequirementKind;
   status?: Status;
 }
 
@@ -43,6 +47,8 @@ export interface DocIndex {
   rows: IndexRow[];
   /** The statuses the rows have, in the order of `STATUSES`. */
   statuses: { status: Status; count: number }[];
+  /** The kinds a reader can narrow the rows to; none where no row has a kind. */
+  kinds: readonly RequirementKind[];
 }
 
 interface Table {
@@ -58,7 +64,7 @@ const TABLES = new Map<string, Table>([
     {
       kind: 'requirement',
       name: 'All requirements',
-      columns: ['id', 'title', 'category', 'priority', 'status', 'date'],
+      columns: ['id', 'title', 'category', 'kind', 'priority', 'status', 'date'],
     },
   ],
   ['adr/', { kind: 'decision', name: 'All decisions', columns: ['id', 'title', 'status', 'date'], newestFirst: true }],
@@ -81,13 +87,14 @@ function folderOf(docPath: string): string {
 
 /** `counts` is a roadmap's. */
 function rowOf(record: DocRecord, counts: Tally | undefined): IndexRow {
-  const { route, title, id, category, priority, status, date } = record;
+  const { route, title, id, category, requirementKind, priority, status, date } = record;
   return {
     route,
     title,
     folder: folderOf(record.docPath),
     ...(id === undefined ? {} : { id }),
     ...(category === undefined ? {} : { category }),
+    ...(requirementKind === undefined ? {} : { kind: requirementKind }),
     ...(priority === undefined ? {} : { priority }),
     ...(counts === undefined
       ? {}
@@ -117,5 +124,6 @@ export function indexFor(route: string, records: DocRecord[]): DocIndex | undefi
       status,
       count: rows.filter((row) => row.status === status).length,
     })).filter(({ count }) => count > 0),
+    kinds: rows.some((row) => row.kind !== undefined) ? REQUIREMENT_KINDS : [],
   };
 }

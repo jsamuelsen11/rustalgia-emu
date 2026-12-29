@@ -21,7 +21,11 @@ const records = [
   record('adr/index.mdx'),
   record('adr/0009-x.mdx', { title: 'Nine', status: 'approved', date: '2026-12-16' }),
   record('adr/0021-y.mdx', { status: 'superseded' }),
-  record('requirements/platforms/speed/REQ-0042-x.mdx', { category: 'platforms', priority: 'must' }),
+  record('requirements/platforms/speed/REQ-0042-x.mdx', {
+    category: 'platforms',
+    requirementKind: 'quality',
+    priority: 'must',
+  }),
   record('requirements/emulation/consoles/REQ-0005-x.mdx'),
   record('research/topics/hosts/R10-01-x.mdx', { status: 'draft' }),
   record('research/spikes/R5-02-x.mdx', { status: 'approved' }),
@@ -66,6 +70,7 @@ describe('indexFor', () => {
       'Id',
       'Title',
       'Category',
+      'Kind',
       'Priority',
       'Status',
       'Date',
@@ -77,7 +82,11 @@ describe('indexFor', () => {
 
   it('fills the cells from the document', () => {
     expect(indexFor('adr/', records)?.rows[1]).toMatchObject({ title: 'Nine', status: 'approved', date: '2026-12-16' });
-    expect(indexFor('requirements/', records)?.rows[1]).toMatchObject({ category: 'platforms', priority: 'must' });
+    expect(indexFor('requirements/', records)?.rows[1]).toMatchObject({
+      category: 'platforms',
+      kind: 'quality',
+      priority: 'must',
+    });
     expect(indexFor('research/', records)?.rows.map((row) => row.folder)).toEqual([
       'emulators/sega',
       'spikes',
@@ -106,6 +115,11 @@ describe('indexFor', () => {
     ]);
   });
 
+  it('offers the kinds only where rows have one', () => {
+    expect(indexFor('requirements/', records)?.kinds).toEqual(['functional', 'quality', 'constraint']);
+    expect(indexFor('adr/', records)?.kinds).toEqual([]);
+  });
+
   it('counts the statuses present, in the order of the status list', () => {
     expect(indexFor('research/', records)?.statuses).toEqual([
       { status: 'draft', count: 1 },
@@ -120,6 +134,7 @@ describe('SORT_KINDS', () => {
       id: 'natural',
       title: 'text',
       category: 'text',
+      kind: 'requirement-kind',
       priority: 'priority',
       folder: 'text',
       progress: 'natural',

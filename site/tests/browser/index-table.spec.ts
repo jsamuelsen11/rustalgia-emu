@@ -99,15 +99,17 @@ test('fits its box sideways at any width, with whole words in its cells', async 
   }
   await page.goto('requirements/');
   // A value of one word is one line high: "emulation" is not cut in two.
-  const { found, cut } = await page.locator('[data-index] :is(td.category, td.priority)').evaluateAll((cells) => {
-    const single = cells.filter((element) => /^\w+$/.test(element.textContent.trim()));
-    const broken = single.filter((element) => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return new Set([...range.getClientRects()].map((box) => box.top)).size > 1;
+  const { found, cut } = await page
+    .locator('[data-index] :is(td.category, td.kind, td.priority)')
+    .evaluateAll((cells) => {
+      const single = cells.filter((element) => /^\w+$/.test(element.textContent.trim()));
+      const broken = single.filter((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set([...range.getClientRects()].map((box) => box.top)).size > 1;
+      });
+      return { found: single.length, cut: broken.map((element) => element.textContent.trim()) };
     });
-    return { found: single.length, cut: broken.map((element) => element.textContent.trim()) };
-  });
   expect(found).toBeGreaterThan(0);
   expect(cut).toEqual([]);
 });

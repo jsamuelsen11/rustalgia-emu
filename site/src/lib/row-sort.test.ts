@@ -16,6 +16,11 @@ describe('compareCells', () => {
     expect(sorted('status', 'superseded', 'approved', 'draft')).toEqual(STATUSES);
   });
 
+  it('orders the kinds of a requirement as the contract lists them', () => {
+    const kinds = sorted('requirement-kind', 'constraint', 'functional', 'quality');
+    expect(kinds).toEqual(['functional', 'quality', 'constraint']);
+  });
+
   it('orders dates and words', () => {
     expect(sorted('date', '2026-12-01', '2026-11-30')).toEqual(['2026-11-30', '2026-12-01']);
     expect(sorted('text', 'bus', 'Audio')).toEqual(['Audio', 'bus']);
@@ -42,17 +47,17 @@ describe('the address', () => {
   const columns = ['id', 'date'];
 
   it('drops a column and a direction it does not know', () => {
-    expect(readState('?sort=nope&dir=sideways&q=a+b', ['id'])).toEqual({ dir: 'asc', q: 'a b', status: '' });
+    expect(readState('?sort=nope&dir=sideways&q=a+b', ['id'])).toEqual({ dir: 'asc', q: 'a b', status: '', kind: '' });
   });
 
   it('is written back as it was read', () => {
-    const search = '?sort=date&dir=desc&q=bus&status=draft';
+    const search = '?sort=date&dir=desc&q=bus&status=draft&kind=quality';
     expect(writeState(readState(search, columns))).toBe(search);
   });
 
   it('leaves the defaults out', () => {
-    expect(writeState({ dir: 'asc', q: '', status: '' })).toBe('');
-    expect(writeState({ dir: 'desc', q: '', status: '' })).toBe('');
-    expect(writeState({ sort: 'id', dir: 'asc', q: '', status: '' })).toBe('?sort=id');
+    expect(writeState({ dir: 'asc', q: '', status: '', kind: '' })).toBe('');
+    expect(writeState({ dir: 'desc', q: '', status: '', kind: '' })).toBe('');
+    expect(writeState({ sort: 'id', dir: 'asc', q: '', status: '', kind: '' })).toBe('?sort=id');
   });
 });

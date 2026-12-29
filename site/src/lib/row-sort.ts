@@ -1,6 +1,7 @@
 /** The sorting of the index tables, and its place in the address. It runs in the browser, like the filter. */
+import { REQUIREMENT_KINDS } from './requirement-kinds';
 
-export type SortKind = 'text' | 'natural' | 'date' | 'status' | 'priority';
+export type SortKind = 'text' | 'natural' | 'date' | 'status' | 'priority' | 'requirement-kind';
 
 export type Direction = 'asc' | 'desc';
 
@@ -33,6 +34,8 @@ export function compareCells(kind: SortKind, a: string, b: string, statuses: rea
       return rank(statuses, a) - rank(statuses, b);
     case 'priority':
       return rank(PRIORITIES, a) - rank(PRIORITIES, b);
+    case 'requirement-kind':
+      return rank(REQUIREMENT_KINDS, a) - rank(REQUIREMENT_KINDS, b);
     case 'text':
       return WORDS.compare(a, b);
   }
@@ -61,9 +64,10 @@ export interface TableState {
   dir: Direction;
   q: string;
   status: string;
+  kind: string;
 }
 
-/** Reads the four parameters. A `sort` not in `columns`, or a `dir` that is neither word, is dropped. */
+/** Reads the five parameters. A `sort` not in `columns`, or a `dir` that is neither word, is dropped. */
 export function readState(search: string, columns: readonly string[]): TableState {
   const parameters = new URLSearchParams(search);
   const sort = parameters.get('sort');
@@ -72,6 +76,7 @@ export function readState(search: string, columns: readonly string[]): TableStat
     dir: parameters.get('dir') === 'desc' ? 'desc' : 'asc',
     q: parameters.get('q') ?? '',
     status: parameters.get('status') ?? '',
+    kind: parameters.get('kind') ?? '',
   };
 }
 
@@ -90,6 +95,9 @@ export function writeState(state: TableState): string {
   }
   if (state.status !== '') {
     parameters.set('status', state.status);
+  }
+  if (state.kind !== '') {
+    parameters.set('kind', state.kind);
   }
   const query = parameters.toString();
   return query === '' ? '' : `?${query}`;

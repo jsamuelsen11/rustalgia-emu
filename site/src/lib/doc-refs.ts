@@ -45,7 +45,7 @@ export function getDocRecords(): Promise<DocRecord[]> {
       }
       const docPath = docPathOf(entry.filePath);
       const id = docIdOf(docPath);
-      const { date, category, priority } = entry.data;
+      const { date, category, kind, priority } = entry.data;
       return {
         ...ref,
         docPath,
@@ -54,6 +54,7 @@ export function getDocRecords(): Promise<DocRecord[]> {
         ...(id === undefined ? {} : { id }),
         ...(date === undefined ? {} : { date: date.toISOString().slice(0, 10) }),
         ...(category === undefined ? {} : { category }),
+        ...(kind === undefined ? {} : { requirementKind: kind }),
         ...(priority === undefined ? {} : { priority }),
       };
     });

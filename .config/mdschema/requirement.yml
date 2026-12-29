@@ -32,6 +32,10 @@ frontmatter:
     - name: priority
       type: string
       enum: [must, should, could]
+    # Defined under "The kind of a requirement" in docs/requirements/index.mdx. The site holds the same list.
+    - name: kind
+      type: string
+      enum: [functional, quality, constraint]
     - name: status
       type: string
       enum: [draft, approved, provisional, rejected, retired]
