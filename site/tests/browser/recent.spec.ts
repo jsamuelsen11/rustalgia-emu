@@ -121,10 +121,15 @@ test('offers the next wider window when a window holds nothing, and lists the ei
     await expect(links).toHaveCount(8);
     expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))).toEqual(eight);
     // The counts of the summaries are those of the entries seen under them.
+    let cut = false;
     for (const day of await shownDays(page).all()) {
       const seen = await day.locator('li:visible').count();
       await expect(day.locator('summary')).toContainText(`· ${String(seen)} document`);
+      cut ||= (await day.locator('li').count()) > seen;
     }
+    // Only a day the floor cuts part-way tests that a hidden entry is not seen. Without one, this test needs another
+    // way to make that case.
+    expect(cut, 'the floor of eight cuts no day part-way').toBe(true);
     if (next === undefined) {
       await expect(wider(page)).toHaveCount(0);
     } else {
@@ -196,15 +201,28 @@ test('scrolls in a box that a keyboard can reach, and is accessible', async ({ p
 });
 
 test('takes the focus only while there is something to scroll', async ({ page }) => {
-  // Long after the newest document only the eight are listed, so closing their days leaves a line or two.
+  // Long after the newest document only the eight are listed, over one day or up to eight, as their dates fall.
   await visit(page, 200);
   await expect(box(page)).toHaveAttribute('tabindex', '0');
-  await days(page).evaluateAll((all) => {
-    for (const day of all) {
-      day.removeAttribute('open');
+  // So that the dates make no difference, every day but the first is hidden and that one closed: one line is left.
+  const hidden = await page.evaluate(() => {
+    const [first, ...others] = document.querySelectorAll<HTMLDetailsElement>('[data-part="recent"] details[data-day]');
+    first?.removeAttribute('open');
+    const shown = others.filter((day) => !day.hidden);
+    for (const day of shown) {
+      day.hidden = true;
     }
+    return shown.map((day) => day.getAttribute('data-day') ?? '');
   });
   await expect(box(page)).not.toHaveAttribute('tabindex');
+  // All eight again, which overflow the box however they are split into days.
+  for (const day of hidden) {
+    await part(page)
+      .locator(`details[data-day="${day}"]`)
+      .evaluate((element) => {
+        element.removeAttribute('hidden');
+      });
+  }
   await openAll(page);
   await expect(box(page)).toHaveAttribute('tabindex', '0');
 });
