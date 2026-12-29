@@ -46,7 +46,8 @@ A filter is a file that says how the picture of a game is changed on its way to 
   then the emulated result is still the same at every frame, and the player can take the filter off again.
 - Given made-up filters that each try one thing more, to read a file of the device, to make a network request,
   and to read memory other than the picture handed to it, when the player hands each over, then Rustalgia refuses each,
-  says why, shows the picture without it, and the file, the request, and the memory are untouched.
+  says why, shows the picture without it, and no file is read, no request is made,
+  and the filter is given no memory but the picture.
 - Given every file of a release, when each filter among them is looked up in the record
   that [`REQ-0057`][req57] asks for, then it has a recorded origin and the licence or right under
   which it is given away.
@@ -86,6 +87,11 @@ A filter is a file that says how the picture of a game is changed on its way to 
   the limit in the statement here, and the fifth check, are what stands in its place.
 - The bar on shipping binds every build, whether or not it loads a player's filter; [`REQ-0057`][req57], a `must`,
   holds it, and the list of licences is in the record that file asks for.
+- The limit on a player's filter binds every build that loads one, whatever this file's priority,
+  since [`REQ-0088`][req88], a `must`, rests on it and says so in its own statement.
+  A build may leave the feature out; it may not load a filter without the limit.
+  That a `must` here leans on a `could` file is read as no breach for that reason;
+  the reading is listed for the review item RQ3-01, and the pull request tells the owner.
 
 ## Change log
 
@@ -93,6 +99,7 @@ A filter is a file that says how the picture of a game is changed on its way to 
 
 [r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
 [r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
 [req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
 [req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
 [req361]: REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx
