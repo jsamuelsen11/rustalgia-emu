@@ -55,8 +55,9 @@ or when the device is asleep or locked; a window that other windows cover is sti
 - Given a phone on which the program plays in view, when a tool starts a call or an alarm that takes the sound,
   then the count rises by at most one and then stops, though Rustalgia is still on the screen.
 - Given a computer on which Rustalgia's window is in view and a tool puts another program's window in front of it,
-  not covering it, when ten seconds pass, then the count has risen by the console's frame rate times ten seconds,
-  within 0.5 percent, and the program's tone is recorded at the sound output.
+  once not covering it and once covering it wholly, when ten seconds pass each time,
+  then the count has risen by the console's frame rate times ten seconds, within 0.5 percent,
+  and the program's tone is recorded at the sound output.
 - Given Android's emulator set up as a tablet,
   on which a tool puts Rustalgia and another app side by side and makes the other the one in front,
   when ten seconds pass, then the same holds.
@@ -87,6 +88,8 @@ or when the device is asleep or locked; a window that other windows cover is sti
   This is the project's reading of the owner's decision, and the pull request lists it.
 - Sound that another app or an assistant takes while Rustalgia is in view, with no call and no alarm,
   does not pause the game; how the two sounds share is the player's choice under [`REQ-0226`][req226].
+  The two cases differ in that a call takes the player away from the device,
+  while another app's sound leaves them in front of a game they can still see and pause.
   `REQ-0226` left "another interruption during a game" to this item.
   This too is the project's reading, and the pull request lists it.
 - The owner also decided on 2026-12-28 that a game does not pause when headphones are taken away.
@@ -115,8 +118,6 @@ or when the device is asleep or locked; a window that other windows cover is sti
 ## Change log
 
 - 2026-12-28: first version.
-- 2026-12-28: online play left out, "visible" defined, the tablet check moved to an emulator, and notes added,
-  after review.
 
 [g-host]: ../../../glossary/terms.mdx#host
 [r165-host]: ../../../research/emulators/multi-system/R1-65-delta.mdx#host-integration

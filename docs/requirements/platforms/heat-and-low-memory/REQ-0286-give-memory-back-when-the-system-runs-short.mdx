@@ -43,11 +43,11 @@ A further warning is one that comes within ten seconds of the release, or one th
 
 - Given a phone on which a test program has played until Rustalgia's report of its own memory shows at least 1 MiB held
   that it can make again, when a tool sends the system's warning that memory is short,
-  then within 1 second the report shows none of it held.
+  then at some moment within 1 second the report shows none of it held.
 - Given a replay of a test program playing through that warning, when its result is compared with the replay as made,
   then it is the same at every frame, and the game was never paused.
-- Given a build that offers rewind, and a game with a minute of history kept, when the first warning is sent,
-  then the player can still rewind that minute.
+- Given a build that offers rewind, and a game with a minute of history kept,
+  when a first warning is sent that the system does not mark as graver, then the player can still rewind that minute.
 - Given the same game, when a second warning is sent within ten seconds of the first,
   then either the player can still rewind that minute, or Rustalgia has said that rewind's history was given up;
   in both cases the game goes on.
@@ -98,8 +98,6 @@ A further warning is one that comes within ten seconds of the release, or one th
 ## Change log
 
 - 2026-12-28: first version.
-- 2026-12-28: the trigger for rewind's history defined and its giving up made a "may", and notes corrected,
-  after review.
 
 [r302-life]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-app-lifecycle
 [r302-mem]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#presentation-memory-and-heat

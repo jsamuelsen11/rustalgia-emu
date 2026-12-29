@@ -56,7 +56,7 @@ with its [save data][g-save] as the game last wrote it and any clock of the game
 - Given the console whose [state][g-state] is the largest, on the oldest of the test phones,
   when the first check is run 100 times, then it passes each time.
 - Given Rustalgia ended as in the first check, when it is next started by handing it the file of a second test program,
-  then the second program plays, and the first is still kept at its moment, to be continued when it is next opened.
+  then the second program plays, and the first program's kept state is on the device, unchanged.
 - Given a device with no room left, when Rustalgia stops being visible with a game open, then Rustalgia says,
   when it is next seen, that the moment could not be kept, and the game's save data is whole.
 - Given a build that stores a game only when the game is closed, when the first check runs, then the check fails.
@@ -69,7 +69,6 @@ with its [save data][g-save] as the game last wrote it and any clock of the game
 - Needs [`REQ-0111`][req111]: an end in the middle of a write leaves the earlier version or the new one, whole.
 - Needs [`REQ-0112`][req112]: what Rustalgia says when the moment cannot be written.
 - Needs [`REQ-0257`][req257]: a start that the player makes by choosing a file starts that file.
-- Needs [`REQ-0236`][req236]: the kept state of a game that is not the one started, and continuing from it.
 
 ## Notes
 
@@ -96,6 +95,9 @@ with its [save data][g-save] as the game last wrote it and any clock of the game
 - A start that the player makes by choosing a file starts that file, as [`REQ-0257`][req257] says.
   The kept moment then stays as its game's kept state, on the terms of [`REQ-0236`][req236] and [`REQ-0237`][req237],
   and nothing deletes it.
+  Continuing from it later is [`REQ-0236`][req236]'s, where a build offers that; this file does not ask for it.
+  Such a later continuing is a load under [`REQ-0236`][req236] and [`REQ-0243`][req243],
+  so the game's clock moves forward by the time away; only the straight return of this file holds the clock still.
   This is the project's reading, and the pull request lists it.
 - The game comes back paused, and goes on when the player acts, as [`REQ-0282`][req282] says of any return.
 - Every end counts that Rustalgia did not ask for and had no chance to answer.
@@ -127,8 +129,6 @@ with its [save data][g-save] as the game last wrote it and any clock of the game
 ## Change log
 
 - 2026-12-28: first version.
-- 2026-12-28: a start by a chosen file excepted, the clock held still, a check for a full device added,
-  and the note on ADR 0017 completed, after review.
 
 [g-host]: ../../../glossary/terms.mdx#host
 [g-save]: ../../../glossary/terms.mdx#save-data

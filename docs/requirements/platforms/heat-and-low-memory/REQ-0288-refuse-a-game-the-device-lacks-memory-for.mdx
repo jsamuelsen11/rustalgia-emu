@@ -46,7 +46,7 @@ and should say at a refusal that the device lacks the memory, how much is needed
 - Given a device whose system reports more than the stated memory, when the same game is opened, then it plays.
 - Given a device whose system reports nothing of the kind, when the same game is opened,
   then Rustalgia tries to start it and says nothing about memory.
-- Given each console on the [reference computer][g-comp],
+- Given each console on the [reference computer][g-comp], with every enhancement off,
   when the slowest program of its [benchmark set][g-bench] has played for 15 minutes,
   then the most memory Rustalgia used is no more than the memory stated for that console,
   and the stated memory is no more than a quarter above it.
@@ -78,6 +78,9 @@ and should say at a refusal that the device lacks the memory, how much is needed
   The quarter is the project's first figure, with no research note; the pull request lists it.
   The memory is measured on the reference computer, which the owner has;
   that a console uses the same memory on a phone is assumed, and the first phone build shows it.
+- The statement holds a figure and a refusal in one sentence, because each needs the other:
+  the refusal is judged by the figure, and the figure has no other use here.
+  Splitting it into two files is listed for the owner in the pull request.
 - The memory stated for a console is with every enhancement off.
   Whether Rustalgia offers to start a game with its enhancements off when that would fit is design.
 - A file that asks for too much memory by its own contents is [`REQ-0090`][req90]'s, not this file's.
@@ -92,8 +95,6 @@ and should say at a refusal that the device lacks the memory, how much is needed
 ## Change log
 
 - 2026-12-28: first version.
-- 2026-12-28: a stated memory for each console added and bounded both ways, the machine named, and notes corrected,
-  after review.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set
 [g-comp]: ../../../glossary/terms.mdx#reference-computer
