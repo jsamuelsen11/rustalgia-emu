@@ -448,7 +448,8 @@ details:not([open]) > summary::before {
 
 /* The document body. */
 .prose {
-  font-size: 1.1875rem;
+  font-size: var(--text-size);
+  line-height: var(--line-spacing);
   overflow-wrap: anywhere;
 }
 
@@ -621,7 +622,7 @@ details:not([open]) > summary::before {
   border-collapse: collapse;
   background: var(--color-raised);
   box-shadow: var(--frame);
-  font-size: 1rem;
+  font-size: var(--text-size);
   font-variant-numeric: tabular-nums;
   scrollbar-width: thin;
 }
@@ -703,14 +704,14 @@ details:not([open]) > summary::before {
 }
 
 /*
- * With a side panel closed the text grows with the document, up to 66rem, which is about 140 characters on a line.
- * Where the document is wider still, the text stays in a column in the middle of it: tables and code reach out to both
- * sides as far as they need, and diagrams and index tables take the whole width. A percentage here is of the
- * document's width, so the gutter is 0 where there is no more than the text takes.
+ * With a side panel closed the document grows, and the text takes `--measure-wide` of it. Where the document is wider,
+ * the text stays in a column in the middle of it: tables and code reach out to both sides as far as they need, and
+ * diagrams and index tables take the whole width. A percentage here is of the document's width, so the gutter is 0
+ * where there is no more than the text takes.
  */
 @media screen and (width > 60rem) {
   :is([data-sidebar='closed'], [data-outline='closed']) .page {
-    --measure: 66rem;
+    --measure: var(--measure-wide);
     --gutter: max(0px, (100% - var(--measure)) / 2);
 
     /* A long title fills its line, where it is broken into even lines beside the panels. */

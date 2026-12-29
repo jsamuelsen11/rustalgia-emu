@@ -130,8 +130,16 @@
     80% 30%
   );
 
-  /* The width of a column of text: about 70 characters to a line, and under 80, by measurement. */
-  --measure: 35.25rem;
+  /* The size of the words of a document and of its tables, and the height of their lines. */
+  --text-size: 1rem;
+  --line-spacing: 1.55;
+
+  /*
+   * The width of a column of text, which is the document's beside both panels: about 100 characters to a line.
+   * `--measure-wide` is its width with a panel closed.
+   */
+  --measure: 44rem;
+  --measure-wide: 44rem;
 }
 
 /* Paper is light: a dark page is printed in the light colours, as its dark surfaces are left out in print. */

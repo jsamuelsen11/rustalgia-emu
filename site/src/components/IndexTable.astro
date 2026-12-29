@@ -110,7 +110,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
     /* The table adapts to its own width: beside the sidebar and the outline it can be narrow on a wide screen. */
     container-type: inline-size;
     margin-block: 1rem 3rem;
-    font-size: 1rem;
+    font-size: var(--text-size);
   }
 
   .filter:not([hidden]) {
