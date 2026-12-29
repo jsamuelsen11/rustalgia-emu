@@ -167,10 +167,10 @@
 
   /*
    * The width of a column of text, which is the document's beside both panels: about 100 characters to a line.
-   * `--measure-wide` is its width with a panel closed.
+   * `--measure-wide` is the most it takes with a panel closed, on a screen; paper takes `--measure`.
    */
   --measure: 44rem;
-  --measure-wide: 44rem;
+  --measure-wide: 66rem;
 }
 
 /* Paper is light: a dark page is printed in the light colours, as its dark surfaces are left out in print. */

@@ -104,7 +104,7 @@ It opens a panel made with the `popover` attribute, as the glossary's term card 
 | Setting      | Choices                                         | Default  |
 | ------------ | ----------------------------------------------- | -------- |
 | Text size    | Small, Standard, Large, Larger                  | Standard |
-| Text width   | Narrow, Standard, Full                          | Standard |
+| Text width   | Narrow, Medium, Full                            | Full     |
 | Line spacing | Compact, Standard, Roomy                        | Standard |
 | Typeface     | Source Sans, a serif, a high-legibility, System | Sans     |
 
@@ -139,10 +139,11 @@ It opens a panel made with the `popover` attribute, as the glossary's term card 
 - With both side panels open the document column is 44rem, and paragraphs, lists, and quotations fill it.
   At the standard size that is about 100 characters to a line.
 - With a side panel closed the column grows to 76rem.
-  Text keeps to 44rem in the middle of it, and tables, code, and diagrams reach out to both sides, as today.
-- This narrows what pull request #304 did, where text grew to 66rem when a panel closed.
-  **(call)** The "Full" width restores that: text grows to 66rem when a panel is closed, and no further.
-  With both panels open, "Full" and "Standard" are the same.
+  The owner decided on 2026-12-29 that text grows with it, to 66rem and no further, as pull request #304 did.
+  It stays in the middle, and tables, code, and diagrams that need more reach out to both sides.
+- The choices are "Narrow", "Medium", and "Full", and "Full" is the default.
+  "Medium" keeps text to 44rem with a panel closed; with both panels open, it and "Full" are the same.
+- On paper text keeps to 44rem.
 - **(call)** "Narrow" is 30rem, about 70 characters at the standard size.
   It sits at the left of the column with both panels open, and in the middle with one closed, as text does today.
 - **(call)** The width is set in `rem`, not in characters, so text and tables keep one edge at every text size.

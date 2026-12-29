@@ -35,8 +35,10 @@ const boxOf = async (page: Page, selector: string) => {
   return box;
 };
 
-/** The widest the column of text gets with a panel closed: 44rem, about 100 characters. */
-const TEXT = 704;
+/** The column of text beside both panels, 44rem or about 100 characters, and with the text width "Medium". */
+const MEDIUM = 704;
+/** The widest the column of text gets with a panel closed, where the reader has not chosen a width: 66rem. */
+const TEXT = 1056;
 
 /** The most characters on one line of a paragraph or a list item of the document. */
 const longestLine = (page: Page) =>
@@ -186,13 +188,28 @@ test.describe('beside the document', () => {
     expect(await size('.prose > p')).toBe(await size('.prose td'));
   });
 
-  test('with the sidebar closed text keeps its width, in the middle of the document', async ({ page }) => {
+  test('with the sidebar closed text grows with the document, to 66rem at the most', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await stored(page, { sidebar: 'closed' });
     await page.goto(ADR);
     const paragraph = await boxOf(page, '.prose > p');
     const doc = await boxOf(page, '.doc');
-    expect(Math.abs(paragraph.width - TEXT)).toBeLessThanOrEqual(1);
+    expect(paragraph.width).toBeGreaterThan(MEDIUM + 100);
+    expect(paragraph.width).toBeLessThanOrEqual(TEXT);
+    expect(Math.abs(paragraph.width - Math.min(doc.width, TEXT))).toBeLessThanOrEqual(1);
+    expect(Math.abs(paragraph.x + paragraph.width / 2 - (doc.x + doc.width / 2))).toBeLessThanOrEqual(4);
+  });
+
+  test('medium text keeps its width with the sidebar closed, in the middle of the document', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await stored(page, { sidebar: 'closed' });
+    await page.addInitScript(() => {
+      localStorage.setItem('text-width', 'medium');
+    });
+    await page.goto(ADR);
+    const paragraph = await boxOf(page, '.prose > p');
+    const doc = await boxOf(page, '.doc');
+    expect(Math.abs(paragraph.width - MEDIUM)).toBeLessThanOrEqual(1);
     expect(Math.abs(paragraph.x + paragraph.width / 2 - (doc.x + doc.width / 2))).toBeLessThanOrEqual(4);
   });
 
@@ -215,11 +232,14 @@ test.describe('beside the document', () => {
         widths.push(doc.width);
         // The first paragraph is as wide as the heading above it: as the document, or the limit.
         const text = Math.min(doc.width, TEXT);
+        const { x } = await boxOf(page, '.prose > h1');
         for (const selector of ['.prose > p', '.prose > h1', '.prose > h2']) {
-          expect(Math.abs((await boxOf(page, selector)).width - text), selector).toBeLessThanOrEqual(1);
+          const box = await boxOf(page, selector);
+          expect(Math.abs(box.width - text), selector).toBeLessThanOrEqual(1);
+          expect(Math.abs(box.x - x), selector).toBeLessThanOrEqual(1);
         }
-        // The same ceiling as beside the panels, since the text keeps its width.
-        expect(await longestLine(page)).toBeLessThan(120);
+        // The text is half as wide again at the most, and so is the ceiling on its lines.
+        expect(await longestLine(page)).toBeLessThan(180);
         const beyond = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(beyond).toBeLessThanOrEqual(0);
       }
@@ -237,7 +257,8 @@ test.describe('beside the document', () => {
       await stored(page, { [name]: 'closed' });
       await page.goto(ADR);
       const { width } = await boxOf(page, '.doc');
-      expect(width).toBeGreaterThan(704);
+      expect(width).toBeGreaterThan(MEDIUM);
+      expect((await boxOf(page, '.prose > p')).width).toBeGreaterThan(MEDIUM);
       for (const selector of ['.prose > p', '.prose > h1']) {
         expect(Math.abs((await boxOf(page, selector)).width - Math.min(width, TEXT)), selector).toBeLessThanOrEqual(1);
       }
@@ -246,6 +267,10 @@ test.describe('beside the document', () => {
 
   test('a long title fills its line when a panel is closed', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
+    // A column of the same width open and closed, so that only the way the title breaks can change.
+    await page.addInitScript(() => {
+      localStorage.setItem('text-width', 'medium');
+    });
     const firstLine = () =>
       page.locator('.prose > h1').evaluate((title) => {
         const range = document.createRange();
@@ -261,13 +286,17 @@ test.describe('beside the document', () => {
       await button(page, name).click();
     }
     expect(await firstLine()).toBeGreaterThan(balanced + 150);
-    expect(await firstLine()).toBeGreaterThan(0.75 * TEXT);
+    expect(await firstLine()).toBeGreaterThan(0.75 * MEDIUM);
   });
 
   test('a wide table takes the freed room and stays centred on the text, and a small one starts with it', async ({
     page,
   }) => {
     await stored(page, { sidebar: 'closed', outline: 'closed' });
+    // What is wider than the text needs room beside it, which text of 66rem leaves only on the widest page.
+    await page.addInitScript(() => {
+      localStorage.setItem('text-width', 'medium');
+    });
     for (const width of [961, 1280, 1600]) {
       await page.setViewportSize({ width, height: 900 });
       const wide = { TABLE: 0, PRE: 0 };
