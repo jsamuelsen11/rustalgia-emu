@@ -502,10 +502,10 @@ describe('the landing page', async () => {
     });
     const shown = $('[data-part="progress"] li')
       .map((_, item) => {
-        const bar = $(item).find('progress');
-        const [, done, total] = /(\d+) of (\d+) items done/.exec($(item).text()) ?? [];
-        expect([bar.attr('value'), bar.attr('max')]).toEqual([done, total]);
-        expect(bar.attr('aria-label')).toBe($(item).find('a').text());
+        const bar = $(item).find('[role="img"]');
+        const words = $(item).find('p').text();
+        const [, done, total] = /^(\d+) of (\d+) done/.exec(words) ?? [];
+        expect(bar.attr('aria-label')).toBe(`${$(item).find('a').text()}: ${words}`);
         return {
           href: $(item).find('a').attr('href'),
           status: $(item).find('.badge').text(),

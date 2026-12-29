@@ -1,0 +1,96 @@
+---
+/** A roadmap's progress: a bar with a segment for each of three states, and all its counts in words below. */
+import { summaryOf, type Tally } from '../lib/progress';
+
+interface Props {
+  /** The roadmap's title. */
+  title: string;
+  counts: Tally;
+}
+
+const { title, counts } = Astro.props;
+const words = summaryOf(counts);
+const segments = (['done', 'started', 'deferred'] as const).filter((state) => counts[state] > 0);
+---
+
+<div class="bar" role="img" aria-label={`${title}: ${words}`}>
+  {segments.map((state) => (
+    <span data-state={state} style={`--share: ${String((100 * counts[state]) / counts.total)}%`} />
+  ))}
+</div>
+<!-- The name of the bar has the same words, so a screen reader would read them twice. -->
+<p aria-hidden="true">{words}</p>
+
+<style>
+  /* An energy bar of a game. What is still to do is empty. */
+  .bar {
+    --ink: var(--color-action);
+
+    display: flex;
+    height: 1rem;
+    margin: 2px;
+    background: var(--color-sunken);
+    box-shadow: var(--frame);
+  }
+
+  span {
+    flex: none;
+    width: var(--share);
+
+    /* The patterns are backgrounds, which print leaves out otherwise. */
+    print-color-adjust: exact;
+  }
+
+  /* A gap, within its share, sets a segment apart from the one before it, whose last cell may be cut short. */
+  span + span {
+    padding-left: 2px;
+  }
+
+  /* Solid cells. */
+  [data-state='done'] {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 10px) content-box;
+  }
+
+  /* Diagonal stripes. */
+  [data-state='started'] {
+    background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px) content-box;
+  }
+
+  /* The same cells as for done, hollow: their two sides, then their tops and bottoms. */
+  [data-state='deferred'] {
+    --ends: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 10px);
+
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px, var(--ink) 6px 8px, transparent 8px 10px)
+        content-box,
+      var(--ends) top / 100% 2px no-repeat content-box,
+      var(--ends) bottom / 100% 2px no-repeat content-box;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  /* With the reader's own colours the frame is lost, so the bar and each segment get a border. The patterns stay. */
+  @media (forced-colors: active) {
+    .bar {
+      --ink: CanvasText;
+
+      border: 1px solid;
+    }
+
+    span {
+      border: 2px solid CanvasText;
+      forced-color-adjust: none;
+    }
+
+    [data-state='started'] {
+      border-style: dashed;
+    }
+
+    [data-state='deferred'] {
+      border-style: dotted;
+    }
+  }
+</style>

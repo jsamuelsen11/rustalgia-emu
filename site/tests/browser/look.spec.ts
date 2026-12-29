@@ -168,7 +168,7 @@ test('what is drawn with a background is kept on paper', async ({ page }) => {
   for (const [route, selector] of [
     ['roadmap/research/', '.prose input[type="checkbox"]:checked'],
     ['roadmap/research/', '.badge'],
-    ['', 'progress'],
+    ['', '[data-part="progress"] [data-state]'],
     ['', '.button-main'],
   ] as const) {
     await page.goto(route);

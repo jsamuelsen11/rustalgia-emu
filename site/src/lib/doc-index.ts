@@ -1,6 +1,6 @@
 /** The index tables of four folder guides: which page has one, its columns, and its rows. */
 import type { DocKind, DocRecord } from './doc-records';
-import { progressOf } from './progress';
+import { itemsOf, tally } from './progress';
 import type { SortKind } from './row-sort';
 import { STATUSES, type Status } from './status';
 
@@ -79,7 +79,7 @@ function folderOf(docPath: string): string {
 
 function rowOf(record: DocRecord): IndexRow {
   const { route, title, id, category, priority, status, date } = record;
-  const { done, total } = record.kind === 'roadmap' ? progressOf(record.source) : { done: 0, total: 0 };
+  const { done, total } = tally(record.kind === 'roadmap' ? (itemsOf([record]).get(route) ?? []) : []);
   return {
     route,
     title,
