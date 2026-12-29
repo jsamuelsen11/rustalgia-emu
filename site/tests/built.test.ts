@@ -587,12 +587,6 @@ describe('the look of every page', async () => {
   /** Whether an address on the site is that of a file in dist/. */
   const isFile = (address: string): boolean =>
     address.startsWith(`${BASE}/`) && existsSync(join(DIST, address.slice(BASE.length)));
-  const packages = [
-    '@fontsource/jersey-25',
-    '@fontsource-variable/source-sans-3',
-    '@fontsource-variable/source-serif-4',
-    '@fontsource-variable/atkinson-hyperlegible-next',
-  ];
 
   it('declares every typeface, each for text upright and italic, from files of the site', () => {
     for (const { path, $ } of read) {
@@ -665,15 +659,41 @@ describe('the look of every page', async () => {
     }
   });
 
-  it('publishes the licence of each typeface, which the footer links to', () => {
-    const published = readFileSync(join(DIST, 'font-licences.txt'), 'utf8');
-    for (const name of packages) {
-      const licence = readFileSync(fileURLToPath(new URL(`../node_modules/${name}/LICENSE`, import.meta.url)), 'utf8');
-      expect(licence).toContain('SIL Open Font License');
-      expect(published, name).toContain(licence.trim());
+  it('publishes the notices of the packages whose files the pages carry, which the footer links to', () => {
+    const published = readFileSync(join(DIST, 'third-party-notices.txt'), 'utf8');
+    const licenceOf = (file: string): string =>
+      readFileSync(fileURLToPath(new URL(`../node_modules/${file}`, import.meta.url)), 'utf8').trim();
+    // Each part's title and the licence file under it, in the order of the page: typefaces, then script packages.
+    const typefaces = [
+      ['Atkinson Hyperlegible Next', '@fontsource-variable/atkinson-hyperlegible-next/LICENSE'],
+      ['Jersey 25', '@fontsource/jersey-25/LICENSE'],
+      ['Source Sans 3', '@fontsource-variable/source-sans-3/LICENSE'],
+      ['Source Serif 4', '@fontsource-variable/source-serif-4/LICENSE'],
+    ] as const;
+    const scripts = [
+      ['astro-mermaid', 'astro-mermaid/LICENSE'],
+      ['Mermaid', 'mermaid/LICENSE'],
+      ['Pagefind', 'pagefind/LICENSE/LICENSE'],
+      ['Rolldown', 'rolldown/LICENSE'],
+      ['Vite', 'vite/LICENSE.md'],
+    ] as const;
+    let before = -1;
+    for (const [title, file] of [...typefaces, ...scripts]) {
+      const at = published.indexOf(`${title}\n${'='.repeat(title.length)}\n\n${licenceOf(file)}\n`);
+      expect(at, title).toBeGreaterThan(before);
+      before = at;
     }
-    const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Fonts');
-    expect(link.attr('href')).toBe(`${BASE}/font-licences.txt`);
+    for (const [title, file] of typefaces) {
+      expect(licenceOf(file), title).toContain('SIL Open Font License');
+    }
+    expect(published).toContain(licenceOf('mermaid/THIRD_PARTY_NOTICES'));
+
+    expect(existsSync(join(DIST, 'font-licences.txt'))).toBe(false);
+    for (const { path, $ } of read) {
+      expect($('a[href$="font-licences.txt"]'), path).toHaveLength(0);
+    }
+    const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Third-party notices');
+    expect(link.attr('href')).toBe(`${BASE}/third-party-notices.txt`);
   });
 
   it("colours code with the site's own properties, so that it follows the mode", () => {

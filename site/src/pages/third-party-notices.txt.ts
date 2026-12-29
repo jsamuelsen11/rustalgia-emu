@@ -1,0 +1,38 @@
+/**
+ * `third-party-notices.txt`: the licence of each package whose files the pages carry, as the package gives it. The
+ * typefaces come first, then the script packages, each group by name. Vite and Rolldown are here for the small
+ * loading helpers their build writes into the site's scripts.
+ */
+import type { APIRoute } from 'astro';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/LICENSE?raw';
+import sourceSans from '@fontsource-variable/source-sans-3/LICENSE?raw';
+import sourceSerif from '@fontsource-variable/source-serif-4/LICENSE?raw';
+import jersey from '@fontsource/jersey-25/LICENSE?raw';
+import astroMermaid from '../../node_modules/astro-mermaid/LICENSE?raw';
+import mermaid from '../../node_modules/mermaid/LICENSE?raw';
+import mermaidNotices from '../../node_modules/mermaid/THIRD_PARTY_NOTICES?raw';
+// Pagefind's `LICENSE` is a folder. The other file in it is for the package's downloader, which no page carries.
+import pagefind from '../../node_modules/pagefind/LICENSE/LICENSE?raw';
+import rolldown from '../../node_modules/rolldown/LICENSE?raw';
+import vite from '../../node_modules/vite/LICENSE.md?raw';
+
+/** Each part's title, then the files the package gives for it. */
+const NOTICES = [
+  ['Atkinson Hyperlegible Next', atkinson],
+  ['Jersey 25', jersey],
+  ['Source Sans 3', sourceSans],
+  ['Source Serif 4', sourceSerif],
+  ['astro-mermaid', astroMermaid],
+  ['Mermaid', mermaid, mermaidNotices],
+  ['Pagefind', pagefind],
+  ['Rolldown', rolldown],
+  ['Vite', vite],
+] as const;
+
+export const GET: APIRoute = () => {
+  const parts = NOTICES.map(([name, ...files]) => {
+    const text = files.map((file) => file.trim()).join('\n\n');
+    return `${name}\n${'='.repeat(name.length)}\n\n${text}\n`;
+  });
+  return new Response(parts.join('\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};
