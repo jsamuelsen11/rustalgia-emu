@@ -1,0 +1,81 @@
+---
+id: REQ-0345
+title: Leave game content and the player's details out of the log and the report
+category: player-experience
+subcategory: diagnostics-and-support
+level: low
+priority: must
+status: approved
+date: 2026-12-28
+---
+
+# Leave game content and the player's details out of the log and the report
+
+## Statement
+
+Rustalgia must put into its log, and into the file it makes for a report of a fault, nothing copied from a game,
+[save data][g-save], a [save state][g-state], or [firmware][g-fw],
+and nothing that identifies the player or their device, the names of the player's folders included.
+
+## Rationale
+
+- A log is made to be handed to a stranger.
+  A player who posts one in public should not find afterwards that it held their name, the layout of their disk,
+  or a piece of a game.
+- A piece of a game or of firmware in a posted file is a copy that the project then hosts or passes on,
+  which the project's limits on what it distributes do not allow (inference from [`REQ-0085`][req85]).
+- The folders matter most: on a computer the path to a file usually holds the name of the person's account
+  (from memory), and a log line that names a file would carry it.
+- The two files that hold these limits for a crash record name neither the log nor the report:
+  [`REQ-0085`][req85] speaks of "a crash record", and [`REQ-0086`][req86] lists "a crash record, a save state,
+  a recording of play, a screenshot, or a copy of the settings".
+- Source: [`REQ-0085`][req85]; [`REQ-0086`][req86];
+  the owner's addition to this item on 2026-12-27 of what the log must leave out.
+  No research note; the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program whose file, save data, and state each hold a run of bytes found nowhere else,
+  played from a folder whose path holds a made-up name, on a device whose account and name are made up,
+  when a session is played at the greatest detail and a report file is made,
+  then neither the log nor the report holds any of those runs of bytes.
+- Given the same session, when the log and the report are searched for the account's name, the device's name,
+  and each part of the folder's path, then none is found.
+- Given a made-up firmware file with a run of bytes of its own, when a console is started from it,
+  then neither file holds that run.
+- Given an error that concerns one file, when its line in the log is read,
+  then it names the file by its own name without its folders, or by what kind of file it is.
+- Given a build that writes the whole path of a game's file to the log, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0086`][req86]: nothing that identifies the player or their device is in a file that players share.
+- Needs [`REQ-0085`][req85]: what a crash record, which the report carries, may hold of a game.
+
+## Notes
+
+- It serves [`REQ-0086`][req86] and not the file that asks for the log, so that no `must` leans on a `should`:
+  if a log is kept, this binds it.
+- As in [`REQ-0085`][req85], a game's title and a number computed from the game to identify it are allowed.
+  A file's own name is allowed too, since the player chose it and can see it in the report before sending;
+  this is the project's reading, and the pull request lists it.
+- The model of the device and the version of its system are not details that identify one device,
+  and the report carries them.
+- What a game itself took from the player, such as a name typed into it, cannot reach the log,
+  since nothing copied from a game or its save does.
+- Legal risk: a log that held a player's details
+  and was posted in public would be personal data made public by the project's tool.
+  It is recorded as a risk; the second check is the guard.
+- The runs of bytes are 16 bytes long in the check's first use; the length is the project's own figure.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-fw]: ../../../glossary/terms.mdx#firmware
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx

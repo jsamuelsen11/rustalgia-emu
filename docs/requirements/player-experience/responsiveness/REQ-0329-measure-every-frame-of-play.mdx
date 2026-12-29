@@ -1,0 +1,70 @@
+---
+id: REQ-0329
+title: Measure every frame of play
+category: player-experience
+subcategory: responsiveness
+seeds: [Q-11]
+level: low
+priority: must
+status: approved
+date: 2026-12-28
+---
+
+# Measure every frame of play
+
+## Statement
+
+For every frame of play, Rustalgia must be able to give the [time that emulation took][g-core], the frame's own length,
+whether the frame was shown once, shown again, or dropped, and each gap in the sound.
+
+## Rationale
+
+- A floor that is not measured is not kept.
+  The floors on dropped frames, on gaps in the sound, and on held frames can be checked only from these figures.
+- The research asks for them: the quality targets need "the pacing record
+  (clock, measured rate, dropped and repeated frames)
+  as a measured target" ([`R2-07`][r207-imp]),
+  and the boundary between an emulated console and the rest "has to report what these targets measure:
+  core time a frame, the frame's actual length, dropped and repeated frames, and audio underruns" ([`R6-02`][r602-imp]).
+- The same figures are what a player who asks how a game is running is shown (inference).
+- Source: seed Q-11; [`R6-02`][r602-imp]; [`R6-03`][r603-imp]; [`R2-07`][r207-imp].
+
+## Acceptance criteria
+
+- Given a test program and a run of 1,000 frames with nothing forced, when the figures are read,
+  then there are 1,000 entries, each with a time of emulation above zero, each shown once, and no gap in the sound.
+- Given the same program, when a tool holds Rustalgia still for 50 ms at frame 600,
+  then the figures show frames dropped or shown again at that frame, and none elsewhere.
+- Given the same program, when a tool starves the sound output at frame 900,
+  then the figures show one gap in the sound at that frame, and none elsewhere.
+- Given a test program whose console changes the length of its frames, when it plays,
+  then the length given for each frame is the one the program made, in emulated time.
+- Given a build that gives no gap at the starved frame, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0327`][req327]: play with no frame dropped and no gap in the sound is checked from these figures.
+
+## Notes
+
+- The seed says "The core must report", and the research names "the core boundary" ([`R6-03`][r603-imp]).
+  This file names no part: it says what Rustalgia can give, and the design says which part measures what.
+  The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them.
+  ADR 0009 holds the design: "of Q-11's figures, a core reports each frame's actual length",
+  and the other figures "are measured by the host around the run call,
+  since a core has no host clock and owns no output".
+  That ADR stands.
+- "Can give" means that a check, the view of a running game, and the log can each read them;
+  it does not ask that they are kept for longer than the play they describe.
+- Showing the figures to a player is a file of its own under diagnostics and support.
+- The 1,000 frames and the 50 ms are the project's own figures.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-core]: ../../../glossary/terms.mdx#core-time
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r602-imp]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#implications-for-rustalgia
+[req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[r603-imp]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#implications-for-rustalgia

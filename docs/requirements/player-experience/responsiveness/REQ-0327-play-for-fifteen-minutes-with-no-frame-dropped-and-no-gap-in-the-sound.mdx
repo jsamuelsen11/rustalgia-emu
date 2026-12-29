@@ -1,0 +1,114 @@
+---
+id: REQ-0327
+title: Play for fifteen minutes with no frame dropped and no gap in the sound
+category: player-experience
+subcategory: responsiveness
+seeds: [Q-09]
+level: high
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Play for fifteen minutes with no frame dropped and no gap in the sound
+
+## Statement
+
+At normal speed, with its caches for the game filled,
+on a display whose refresh rate is a whole multiple of the console's frame rate to within the range
+that the pitch limit of [`REQ-0174`][req174] allows, or that changes its rate to follow the game,
+Rustalgia must play for 15 minutes with every frame shown once, in order, and with no gap in the sound.
+The range that the limit allows is what is left of it once the drift of the device's sound clock is taken away.
+
+## Rationale
+
+- A frame that is dropped or shown twice is seen as a jerk in every scrolling picture,
+  and a gap in the sound is heard as a click.
+  Either one, once in a few minutes, is enough for a player to call the game broken (the project's judgement).
+- The research set this floor, "No dropped frame
+  or underrun", measured by a "15-minute pacing record" ([`R6-02`][r602-rec]).
+- No console's rate equals a display's:
+  "a 60 Hz display runs 0.456 % fast for the Game Boy and 0.164 % slow for the NES,
+  and rate control within about 0.5 % keeps every frame; the Neo Geo MVS at 59.19 Hz falls outside it"
+  ([`R6-02`][r602-lat]).
+  So the floor binds where the two rates are near enough for the sound to follow,
+  and where the display follows the game.
+- The device's sound clock runs apart from its display, and how far is not known:
+  "How large is crystal drift between the audio and display clocks on the target phones and desktops?
+  No fetched source gives a figure" ([`R2-07`][r207-open]).
+- Source: seed Q-09; [`R6-02`][r602-rec]; [`R6-02`][r602-lat]; [`R2-07`][r207-open];
+  the owner's adoption of the floors on 2026-12-14.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp], a build as players get it,
+  a test program for each console that numbers its frames in the picture and plays a steady tone,
+  Rustalgia's caches for the program filled, a made-up sound clock with no drift,
+  and a made-up display clock 0.5 percent faster than the console's rate,
+  when the program plays for 15 minutes at normal speed, then the record of every frame shows each one shown once,
+  in order, and no gap in the sound.
+- Given the same with a display clock 0.5 percent slower, and with one at twice the console's rate,
+  when the program plays for 15 minutes, then the same holds.
+- Given a made-up sound clock that drifts by 0.2 percent
+  and a made-up display clock 0.3 percent off the console's rate the other way,
+  so that the two together use the whole of the limit, when the program plays for 15 minutes, then the same holds.
+- Given a made-up display that changes its rate to follow the game, when the program plays for 15 minutes,
+  then the same holds.
+- Given each of the test phones and its own display,
+  for each console whose rate is in that range of it by the drift measured on that phone,
+  when the program plays for 15 minutes, then the same holds.
+- Given the first check, when a tool holds Rustalgia still for 50 ms once in the run, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0216`][req216]: speed within 0.5 percent, and frames in order, on a display of any rate.
+- Needs [`REQ-0174`][req174]: the pitch stays within half a percent while the sound follows the display.
+- Needs [`REQ-0171`][req171]: the sound that emulated time calls for, so that a gap is Rustalgia's and not the game's.
+- Needs [`REQ-0329`][req329]: the record of every frame that the checks read.
+- Needs [`REQ-0046`][req46]: a computer runs every console at full speed; the other speed floors hold the rest.
+
+## Notes
+
+- Proposed as `provisional`: the size of the drift between a device's sound clock and its display is unmeasured,
+  and the fifth check needs the test phones, which are planned and not yet owned.
+  The first measurement of that drift on the reference computer and on the test phones confirms the file.
+  The first four checks run on the reference computer now; no variable-refresh display is needed for them.
+- The seed's aim is "the same with the display 0.5 percent off the console's rate"; it is not part of the statement.
+  [`REQ-0174`][req174] notes that with the display a full 0.5 percent off,
+  the aim leaves the sound no room for drift in the device's sound clock.
+  So the statement binds the range that the pitch limit allows once that drift is taken from it,
+  and gives no figure for the range, since no note gives one for the drift.
+  The aim is reached in full only where the two clocks do not drift.
+  This is the project's reading, and the pull request lists it.
+- The 15 minutes are counted with the caches for the game filled.
+  What may happen before they are filled is bounded by [`REQ-0330`][req330], from the second minute of play on.
+- A display outside that range of a multiple of the console's rate is outside this file.
+  [`REQ-0216`][req216] holds speed and order there, and frames are then dropped or shown again by need.
+- It binds a device that runs the console at full speed, as the speed floors say; a slower device is outside it.
+- A game's own missed frames, which the console would have shown the same way, are not Rustalgia's and do not count.
+- Play faster or slower than normal speed is outside it; [`REQ-0265`][req265] holds the sound there.
+- The 50 ms of the last check, and the 0.2 and 0.3 percent of the third, are the project's own figures.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
+- A frontend that runs Rustalgia as a core paces the picture and the sound itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r207-open]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#open-questions
+[r602-lat]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#latency-and-pacing
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req171]: ../../emulation/sound/REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx
+[req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
+[req265]: ../../features/speed/REQ-0265-keep-sound-whole-away-from-normal-speed.mdx
+[req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req330]: REQ-0330-never-hold-a-frame-back-for-a-tenth-of-a-second.mdx

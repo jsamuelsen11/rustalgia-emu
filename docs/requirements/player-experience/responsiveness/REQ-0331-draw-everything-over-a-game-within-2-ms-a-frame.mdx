@@ -1,0 +1,75 @@
+---
+id: REQ-0331
+title: Draw everything over a game within 2 ms a frame
+category: player-experience
+subcategory: responsiveness
+seeds: [I-08]
+level: low
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Draw everything over a game within 2 ms a frame
+
+## Statement
+
+All that Rustalgia draws over a game's picture must together cost no more than 2 ms of a frame on the
+[reference board][g-board].
+
+## Rationale
+
+- A frame at 60 a second lasts 16.7 ms, and the game has to be emulated and drawn inside it.
+  What Rustalgia adds on top, such as touch controls, a message, or a menu, is taken from the same frame,
+  and a frame that runs over is dropped (inference).
+- The research asks that what is drawn over a game stay "within one to two milliseconds a frame",
+  which is one library's "own expectation" ([`R4-07`][r407-imp]).
+  The seed made the upper figure the floor and the lower one the aim.
+- The figure names no machine in its note; the seed placed it on the reference board,
+  the slowest machine on which speed is measured.
+- Source: seed I-08; [`R4-07`][r407-imp].
+
+## Acceptance criteria
+
+- Given the reference board, a build as players get it, and a test program, with touch controls, a message,
+  the menu for a running game, and, where a build offers it, the view of how the game is running all shown,
+  when 1,000 frames play with them shown and 1,000 with nothing shown,
+  then the mean time of a frame differs by no more than 2 ms.
+- Given the same on the test program of a console with two screens, when the check runs, then it passes.
+- Given a build that waits 3 ms in each frame while it draws a message, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0327`][req327]: a frame that Rustalgia's own drawing makes late is a frame dropped.
+- Needs [`REQ-0329`][req329]: the time of each frame that the check compares.
+- Needs [`REQ-0261`][req261]: the menu for a running game that is among what is drawn.
+
+## Notes
+
+- Proposed as `provisional`: the figure is one library's expectation, measured on no machine of the project's.
+  The first run of the first check on the reference board confirms it or replaces it.
+  The board is planned and not yet owned; until then the check runs on the reference computer, which is owned,
+  and shows only that the cost is measured.
+- The aim is 1 ms; it is not part of the statement.
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
+  which keeps the seed's `must` while the file is provisional.
+- The seed's own word for what is drawn is left out, since it names one way of building it; the pull request lists this.
+- A tool for developers that draws over a game, such as a debugger's windows, is not counted here.
+  The note's figure covers a debugger as well; leaving it out departs from the note, since a player's build shows none,
+  and is the project's reading.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
+- The 1,000 frames are the project's own figure.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-board]: ../../../glossary/terms.mdx#reference-board
+[r407-imp]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#implications-for-rustalgia
+[req261]: ../../features/starting-and-controlling/REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx
+[req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx

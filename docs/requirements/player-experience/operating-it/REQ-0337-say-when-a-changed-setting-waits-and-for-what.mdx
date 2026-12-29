@@ -1,0 +1,65 @@
+---
+id: REQ-0337
+title: Say when a changed setting waits, and for what
+category: player-experience
+subcategory: operating-it
+level: high
+priority: should
+status: approved
+date: 2026-12-28
+---
+
+# Say when a changed setting waits, and for what
+
+## Statement
+
+When the player changes a setting, Rustalgia should put the change in force at once,
+or say at that moment that it waits, and whether for the game's next start or for Rustalgia's own.
+
+## Rationale
+
+- A player changes a setting to see what it does.
+  If nothing happens and nothing is said, they cannot tell a setting that waits from one that does nothing,
+  and they report a fault that is none.
+- Some changes cannot take force in a running game: a console's own settings are read by its game at the start,
+  as a real console's were (inference).
+  Others can, and then waiting would be a fault of Rustalgia's.
+- Source: [`REQ-0245`][req245] and [`REQ-0254`][req254],
+  which leave to this item when a change takes effect and what is said of one that waits.
+  No research note; the project's judgement.
+
+## Acceptance criteria
+
+- Given a running test program, when a test changes each setting in turn,
+  then for each one either the value in force is the new value at once,
+  or Rustalgia says at that moment that the change waits and for which of the two starts.
+- Given a change that waits for the game's next start, when the game is started again, then the new value is in force.
+- Given a change that waits for Rustalgia's own next start, when the game alone is started again,
+  then the old value is still in force, and Rustalgia still says what the change waits for.
+- Given no game running, when a test changes a setting that waits only for a game's next start,
+  then Rustalgia says nothing of waiting.
+- Given a build in which one setting waits and nothing is said, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0245`][req245]: the value in force, which the checks read.
+
+## Notes
+
+- Which settings wait is design, and differs from console to console.
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
+  that this file is written as a `should`.
+- A change that takes force at once in a running game may change an emulated result;
+  [`REQ-0127`][req127] holds which settings can, and this file does not add to that.
+- A setting that a loaded [state][g-state] brings with it is [`REQ-0246`][req246]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req245]: ../../data-and-storage/settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
+[req246]: ../../data-and-storage/settings-layers/REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx
+[req254]: ../../data-and-storage/console-settings/REQ-0254-let-the-player-change-a-consoles-own-settings.mdx

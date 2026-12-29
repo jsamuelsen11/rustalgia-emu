@@ -1,0 +1,85 @@
+---
+id: REQ-0342
+title: Say what failed, why, and what the player can do
+category: player-experience
+subcategory: errors-and-recovery
+level: high
+priority: must
+status: approved
+date: 2026-12-28
+---
+
+# Say what failed, why, and what the player can do
+
+## Statement
+
+Whenever Rustalgia cannot do what the player asked, or stops doing it, it must say so at that time, naming what failed,
+the reason, and what the player can do where there is something to do,
+in a message that stays until the player dismisses it or that can be read again afterwards.
+
+## Rationale
+
+- A player who is told nothing tries again, then gives up, then blames the game file.
+  A player who is told "it failed" can do no more.
+  Only the reason lets them fix what is theirs to fix: a file to add, a folder to pick again, room to make.
+- The shared interface most emulators use shows how little is usual: its "load returns true or false with no reason;
+  errors reach the player through a timed message" ([`R2-10`][r210-err]).
+  A timed message is gone before a player who looked away has read it.
+- Messages are needed while a game plays too: "Achievements, netplay messages,
+  and the contract's user messages need notices over the game in every mode" (inference, in [`R3-10`][r310-menus]).
+- Source: [`R2-10`][r210-err]; [`R3-10`][r310-menus].
+  No seed sets the general rule; the seeds give a message for three failures only,
+  and this file is the rule for the rest.
+
+## Acceptance criteria
+
+- Given a list, made from the code, of every kind of failure that Rustalgia can report to a player,
+  when a test forces each one in turn, then each shows a message at that time that names what failed and gives a reason.
+- Given the same list, when the messages are read, then each one either says what the player can do,
+  or is recorded in the list as a failure about which nothing can be done.
+- Given a message that goes away by itself, when it has gone,
+  then the player can read it again until Rustalgia is closed.
+- Given two failures with different reasons, when both are forced, then their messages differ.
+- Given a build in which one kind of failure shows only that something went wrong, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0319`][req319]: every text Rustalgia shows can be translated, a message included.
+
+## Notes
+
+- The files that hold the reasons one kind of thing brings stay as they are:
+  [`REQ-0145`][req145] for a file that is not played, [`REQ-0038`][req38] for a state that cannot be opened,
+  [`REQ-0152`][req152] for a built-in service that is not provided,
+  [`REQ-0112`][req112] for a save that cannot be written, and [`REQ-0199`][req199] for a service that has ended.
+  The first two and the last left the general rule on errors to this item, and this file is that rule;
+  the other two hold their own cases whole.
+- This file governs that a reason is named.
+  How exact the reason is for a file that is not played is [`REQ-0145`][req145]'s, a `should`:
+  where a build does not tell that file's three reasons apart,
+  "this file is not played" with the one reason it has still meets this file,
+  and the fourth check counts those reasons as one.
+- The wording of each message is design, and is not set here.
+  That a message can be understood is judged by a person, so no check asks for it.
+- A fault of Rustalgia's own is told as [`REQ-0341`][req341] says, at the latest at the next start.
+- As a core, Rustalgia passes the reason to the frontend that loaded it, which shows it its own way;
+  [`REQ-0033`][req33] holds that.
+- That a screen reader speaks a message is [`REQ-0305`][req305]'s.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r210-err]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#errors-threads-and-versioning
+[r310-menus]: ../../../research/topics/hosts/R3-10-user-interface.mdx#menus-and-notices-over-the-game
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req38]: ../../platforms/same-on-every-host/REQ-0038-say-why-a-state-cannot-be-opened.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req145]: ../../emulation/game-files-and-firmware/REQ-0145-say-why-a-recognised-file-is-not-played.mdx
+[req152]: ../../emulation/game-files-and-firmware/REQ-0152-say-when-a-built-in-service-is-not-provided.mdx
+[req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
+[req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
+[req319]: ../language/REQ-0319-make-every-text-translatable.mdx
+[req341]: REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx

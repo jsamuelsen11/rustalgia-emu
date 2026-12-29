@@ -1,0 +1,108 @@
+---
+id: REQ-0338
+title: Lose no more than two minutes of play, however Rustalgia ends
+category: player-experience
+subcategory: never-losing-progress
+seeds: [A-32]
+level: high
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Lose no more than two minutes of play, however Rustalgia ends
+
+## Statement
+
+However Rustalgia ends during play without the player asking, an end with no warning included,
+Rustalgia must be able to return the player at its next start to a moment of the game no more than 2 minutes
+before the end.
+
+## Rationale
+
+- Many games save only at set places, and a player can be an hour from the last one.
+  When the program vanishes, that hour is gone, and the player does not ask whose fault it was.
+- Some ends give Rustalgia no chance to act.
+  In the research's words, "a failed allocation still aborts with no hook,
+  so the last periodic snapshot is the only recovery" ([`R6-03`][r603-c9]).
+  A system that is short of memory ends the program in front too, and
+  that "looks like an application crash" ([`R3-04`][r304-mem]).
+  A driver's fault, a flat battery, and a pulled plug are the same to the player (inference).
+- So the only cover that holds for every end is a [state][g-state] kept from time to time,
+  and the promise is how old it may be.
+- Source: seed A-32, as the need behind it; [`R6-03`][r603-c9]; [`R3-04`][r304-mem].
+  No research note gives the time; 2 minutes is the project's first figure.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp] and a test program that counts frames, played in view for ten minutes,
+  when a tool ends Rustalgia's process with no warning and Rustalgia is started again,
+  then a kept moment of that program is on the device whose count is no more than 2 minutes of frames below the count at
+  the end.
+- Given the same on each of the test phones, with the system's own tool ending Rustalgia, when the check runs,
+  then it passes.
+- Given the same program, when a test makes an allocation fail during play and Rustalgia is started again,
+  then the same holds.
+- Given a program played for 30 seconds, when Rustalgia is ended the same way and started again,
+  then the program can be played from its start with its [save data][g-save] as last stored,
+  whether or not a moment was kept.
+- Given a device with no room left, when the program is played for ten minutes, then the game goes on,
+  and Rustalgia says once that moments are not being kept.
+- Given a build that keeps a moment every five minutes, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0228`][req228]: the state that is kept, and continuing from it exactly.
+- Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
+- Needs [`REQ-0111`][req111]: an end in the middle of a write leaves the earlier version or the new one, whole.
+- Needs [`REQ-0112`][req112]: a state that Rustalgia keeps by itself and cannot write does not pause the game.
+- Needs [`REQ-0239`][req239]: the game's save data is in storage within five seconds of the game writing it.
+
+## Notes
+
+- Proposed as `provisional`: 2 minutes is a first figure.
+  The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them;
+  the owner did not choose the figure, which is the project's, and the pull request lists it.
+  The first measurement of what keeping the largest console's state costs on the oldest of the test phones confirms it
+  or replaces it; that is the same run that [`REQ-0283`][req283] waits for.
+  The second check needs the test phones, and for an iPhone the Mac, all planned and not yet owned;
+  the others run on the reference computer now.
+- The seed says how: "flush the battery save and keep the last frame-boundary snapshot".
+  This file states the need behind it,
+  the two files that serve it hold what is kept at a fault and what the next start offers,
+  and ADR 0017 holds the design: the host "writes a recovery save from time to time,
+  since a failed allocation runs no hook", and leaves how often to the design.
+- Risk: one store's rules bar "excessive write cycles to the solid state drive" ([`R3-02`][r302-law]).
+  A moment written every 2 minutes is 30 writes for an hour of play; it is recorded as a risk.
+- An end after Rustalgia has been not visible for 3 seconds or more is held more closely by [`REQ-0283`][req283],
+  which loses nothing.
+  An end sooner than that after it left the screen is bound by this file, as an end in view is.
+  A warning that memory is short is [`REQ-0287`][req287]'s, which keeps a newer moment than the clock would.
+- A driver's fault that ends the whole program, which [`REQ-0221`][req221] leaves to this item, is such an end:
+  nothing runs, and the moment kept from time to time is what the player has.
+- What the next start does with the moment is [`REQ-0340`][req340]'s.
+- A browser tab that is closed counts as an end; whether a web build can write as often is unmeasured.
+- The ten minutes, the 30 seconds, and the five minutes of the checks are the project's own figures.
+- A frontend that runs Rustalgia as a core keeps its own states; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r302-law]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#legal-and-policy-risks
+[r304-mem]: ../../../research/topics/hosts/R3-04-android-platform.mdx#memory-the-low-memory-killer-and-device-spread
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req237]: ../../features/states-and-saves/REQ-0237-never-replace-a-players-state-unasked.mdx
+[req239]: ../../features/states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
+[req283]: ../../platforms/life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
+[req287]: ../../platforms/heat-and-low-memory/REQ-0287-keep-the-games-moment-on-a-memory-warning.mdx
+[req340]: REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx

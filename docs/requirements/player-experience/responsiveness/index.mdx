@@ -1,0 +1,31 @@
+# Responsiveness requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: responsiveness`: how soon a press is seen,
+how evenly a game's frames and sound come out, and what Rustalgia may cost a frame besides the game.
+[RQ2-07](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0326](REQ-0326-add-at-most-two-frames-between-a-press-and-the-picture.mdx) | Add at most two frames between a press and the picture |
+| [REQ-0327](REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx) | Play for fifteen minutes with no frame dropped and no gap in the sound |
+| [REQ-0328](REQ-0328-hold-back-no-more-than-21-3-ms-of-sound-on-a-computer.mdx) | Hold back no more than 21.3 ms of sound on a computer |
+| [REQ-0329](REQ-0329-measure-every-frame-of-play.mdx) | Measure every frame of play |
+| [REQ-0330](REQ-0330-never-hold-a-frame-back-for-a-tenth-of-a-second.mdx) | Never hold a frame back for a tenth of a second |
+| [REQ-0331](REQ-0331-draw-everything-over-a-game-within-2-ms-a-frame.mdx) | Draw everything over a game within 2 ms a frame |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+How fast a console must run on each device lives under [speed floors](../../platforms/speed-floors/index.mdx),
+and a game's speed and frame order on any display under
+[showing the picture](../../platforms/showing-the-picture/index.mdx).
+An aim beyond a floor is given in a file's "Notes", never in its statement.
+The delay that a display, a controller, or a wireless sound output adds by itself is outside these files:
+Rustalgia cannot change it.
+No file here holds how late the sound is on a phone or a wireless output;
+the owner agreed on 2026-12-28 to the recommendation that none is written.

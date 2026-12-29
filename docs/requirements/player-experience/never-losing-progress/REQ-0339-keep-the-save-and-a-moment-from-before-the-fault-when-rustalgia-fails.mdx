@@ -1,0 +1,108 @@
+---
+id: REQ-0339
+title: Keep the save and a moment from before the fault when Rustalgia fails
+category: player-experience
+subcategory: never-losing-progress
+seeds: [A-32]
+level: low
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Keep the save and a moment from before the fault when Rustalgia fails
+
+## Statement
+
+When Rustalgia ends through a fault of its own during play,
+it must first store the game's [save data][g-save] as it stood when the kept state was made or later,
+and in any case before the fault, keeping the copy that this replaces,
+and keep a [state][g-state] from before the fault,
+and it must let nothing made after the fault reach the player's files.
+
+## Rationale
+
+- At a fault of its own Rustalgia still runs for a moment, and can use it.
+  What the game wrote in the last seconds, and a moment to go back to, can both be kept then.
+- What is kept must come from before the fault.
+  The research has the save at a fault "never a state captured after the panic"
+  (inference, in [`R6-03`][r603-c9]), "because state after a core panic cannot be trusted" ([`R5-01`][s501-imp]).
+  A save written from a machine in an unknown state could spoil the one thing the player cannot make again.
+- The copy that the stored save replaces is kept for the same reason: if the last save data was already wrong,
+  the player still has the one before it (the project's judgement).
+- Source: seed A-32; [`R6-03`][r603-c9]; [`R5-01`][s501-imp]; the owner's decision of 2026-12-14,
+  that a build ends at a fault only after such a save.
+
+## Acceptance criteria
+
+- Given a build as players get it and a test program that counts its frames
+  and writes the count into its save data in every frame,
+  when a test forces a fault after ten minutes of play and Rustalgia has ended,
+  then the count in the stored save data is no lower than the kept state's count and is below the count at the fault.
+- Given the same run, when the device's files are read,
+  then the copy of the save data that the store replaced is beside the new one, unchanged.
+- Given the same run, when the kept state is continued, then its count is below the count at the fault,
+  and no further below it than the 2 minutes that [`REQ-0338`][req338] allows.
+- Given a fault forced while the program is in the middle of writing its save data, when the files are read,
+  then the save data in storage is whole as it stood at the end of a frame,
+  and holds nothing of the write that the fault cut short.
+- Given the same run, when the states the player made are compared with copies taken before the fault,
+  then each is unchanged.
+- Given a build that captures its state after the fault, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0338`][req338]: after a fault the player loses less than the 2 minutes that file allows.
+- Needs [`REQ-0228`][req228]: the state that is kept, and continuing from it exactly.
+- Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
+- Needs [`REQ-0111`][req111]: an end in the middle of a write leaves the earlier version or the new one, whole.
+- Needs [`REQ-0341`][req341]: after the fault the game is run no further.
+
+## Notes
+
+- Proposed as `provisional`: no fault has been forced in a build on a phone.
+  The first pass of the checks on an Android phone and an iPhone confirms the file; a web build, where one is made,
+  is checked the same way and does not hold the confirmation up.
+  The phones and the Mac are planned and not yet owned; the checks run on the reference computer, which is owned, now.
+- The seed has both the save and the kept state "marked as from a failed session".
+  Here only the kept state is shown as kept at a failure, which [`REQ-0340`][req340] holds,
+  and the save is stored with the copy it replaces kept.
+  The owner agreed on 2026-12-28 to that recommendation:
+  a mark would have to live in or beside a file that other emulators also read.
+  ADR 0017 holds the same: "The battery save is flushed to its own file, as the owner decided",
+  "and the copy it replaces is kept beside it", and "The recovery state is a file of its own,
+  marked as from a failed session."
+  That ADR stands.
+- Which save is stored is as ADR 0017 has it: "the last snapshot the host kept,
+  and the battery save as it stood at the same return of the run call".
+  The statement allows that or a later one from before the fault, and asks for no more than the ADR.
+  How old the kept state may be is bounded only through [`REQ-0338`][req338], which the third check reads.
+- A fault at which nothing can run, such as a failed allocation, is outside this file;
+  [`REQ-0338`][req338] holds what the player has then.
+- Risk: on some host the code that runs at a fault may be unable to write to storage.
+  ADR 0017 names a browser as the likely case, from memory and not checked.
+  The file would be unmet there at a fault, and only the moment kept from time to time would hold.
+- The kept state is a state like any other and stays on the device.
+  [`REQ-0086`][req86] holds what it may contain, and [`REQ-0085`][req85] notes that it is no part of a crash record.
+- How long the earlier copy of the save is kept is design; it is not removed before the player has been told of it.
+- A core loaded by another project's frontend does not end, and that frontend keeps the save;
+  [`REQ-0033`][req33] holds that, and this does not bind it.
+- The ten minutes are the project's own figure.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r603-c9]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-9-engineering-rules
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req237]: ../../features/states-and-saves/REQ-0237-never-replace-a-players-state-unasked.mdx
+[req338]: REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx
+[req340]: REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx
+[req341]: ../errors-and-recovery/REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx
+[s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia

@@ -1,0 +1,82 @@
+---
+id: REQ-0356
+title: Run the player's scripts on a game
+category: features
+subcategory: cheats-and-tools
+seeds: [F-19]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Run the player's scripts on a game
+
+## Statement
+
+Rustalgia could run a script that the player supplies, only when the player asks for it,
+let it read a running game's memory at each frame, changing no emulated result,
+and stop a script that fails or does not hand back, with the game going on.
+
+## Rationale
+
+- Players use scripts to show what a game hides, to practise, and to test their own programs (inference).
+  Scripting or control from outside is in "ten of 30" of the emulators studied ([`R1-92`][r192-rare]).
+- The frame is the common ground.
+  One emulator's documented interface "offers frame-level callbacks only", with "memory reads by domain"
+  ([`R2-14`][r214-script]), and the research recommends "scripting at frame level first" ([`R2-14`][r214-rec]).
+- It is a promise that lasts: "a scripting surface is a published interface with its own versioning cost (inference)"
+  ([`R2-14`][r214-script]).
+- It is a risk where it is left open.
+  Two studied emulators' servers "listen on every interface with no authentication described" ([`R1-92`][r192-rare]).
+- Source: seed F-19; [`R1-92`][r192-rare]; [`R2-14`][r214-script]; [`R2-14`][r214-rec].
+
+## Acceptance criteria
+
+- Given a test program that writes a new value to a known place in every frame, and a script that reads that place,
+  when the program plays for 600 frames, then the script reports, for each frame, the value the program wrote.
+- Given a replay of a test program recorded with no script, when it is played with that script running,
+  then the emulated result is the same at every frame.
+- Given a script that never hands back, and one that fails, when each runs,
+  then Rustalgia stops the script within 1 second, says why, and the game goes on.
+- Given every setting at its default, and a script beside a game's file, when the game is started from its file,
+  from a state, or from a recording, then no script runs.
+- Given a build in which a file that is opened starts a script by itself, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0133`][req133]: a feature reads a machine's memory by area without changing it.
+- Needs [`REQ-0094`][req94]: a script is kept from the device's files, the network, and other programs.
+- Needs [`REQ-0088`][req88]: no file that Rustalgia opens starts anything by itself.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
+  such as the language of a script, and whether a script may write to memory, press a game's controls,
+  or draw over the picture.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-19 reads "Rustalgia could run user scripts that read a game's memory each frame".
+- Every check runs on the reference computer, which is owned, with test programs and scripts that the tests make up.
+- The 600 frames and the 1 second are the project's own figures.
+- This file asks only that a script reads.
+  A script that changed the machine would be an input, which [`REQ-0124`][req124] takes in as recorded.
+- A tool in another program that drives Rustalgia by commands is under [`REQ-0093`][req93],
+  off until the player turns it on.
+- **Risk:** a script from a stranger is a program from a stranger.
+  [`REQ-0094`][req94] keeps it inside the game unless the player allows more, and holds the checks of that.
+- An achievements service's strict mode bars scripts, and [`REQ-0357`][req357] holds that.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-rare]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[r214-rec]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#recommendation
+[r214-script]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#scripting
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req93]: ../../legal-privacy-and-security/security/REQ-0093-take-no-command-unless-let-in.mdx
+[req94]: ../../legal-privacy-and-security/security/REQ-0094-keep-a-script-inside-the-game.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx

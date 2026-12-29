@@ -1,0 +1,87 @@
+---
+id: REQ-0335
+title: Work everything outside play with the device's own means of input
+category: player-experience
+subcategory: operating-it
+level: high
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Work everything outside play with the device's own means of input
+
+## Statement
+
+[Outside play][g-out], the player must be able to work everything Rustalgia offers by touch alone on a phone or tablet,
+with a keyboard and pointer alone on a computer, and with the four directions, select,
+and back of the remote control alone on a television.
+Outside play is on every screen of Rustalgia's own, those it shows for a running game included;
+only what is sent to the game is play.
+
+## Rationale
+
+- Every device comes with one means of input, and it is the only one a new player is sure to have.
+  A phone has no controller until one is bought, and a television has its remote.
+- The makers ask for it.
+  One asks a game "to support each platform's default input, with a controller as an addition: touch on iOS and iPadOS,
+  keyboard and pointer on macOS, the remote on tvOS" ([`R3-10`][r310-makers]).
+- A television store decides by it whether an app is shown at all:
+  "The app functionality is navigable using five-way D-pad controls", with "no dependence on a Menu button"
+  ([`R3-10`][r310-makers]), and "TV apps must always support a D-pad remote control." ([`R3-12`][r312-tv]).
+  That store allows another way, "for an app
+  that requires a controller, every function by standard controller keys" ([`R3-10`][r310-makers]).
+  This file takes the first way, so that a player who has only the remote can work what they are shown
+  (the project's judgement).
+- Source: [`R3-10`][r310-makers]; [`R3-12`][r312-tv].
+  No seed holds this; the owner agreed on 2026-12-28 to the list of files and to the recommendation put to them.
+
+## Acceptance criteria
+
+- Given a phone and made-up touches as the only input, when a test opens each screen of Rustalgia outside play,
+  then it can work every control on it.
+- Given a computer and made-up key presses and pointer movements as the only input, when the same is done,
+  then it can work every control.
+- Given a television build on the system's own television emulator, with only the remote's four directions, select,
+  and back, when the same is done, then it can work every control, and no step needs another key.
+- Given each of the three and a running game, when the test opens the screens for that game,
+  works every control on them, and leaves the game, then each step succeeds with that means of input alone.
+- Given a build with a setting that only a controller's button opens, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0261`][req261]: leaving a running game for Rustalgia's screens and going back.
+
+## Notes
+
+- Proposed as `provisional`: the first check needs the test phones, and the third a television build.
+  The phones are planned and not yet owned; the television check runs on an emulator, which needs no television.
+  The first pass on a phone and on the television emulator confirms the file.
+- [`REQ-0261`][req261] left to this item that everything for a running game is reached with a television's remote;
+  the statement's second sentence holds it.
+- Play itself is outside this file.
+  A game is played by touch through [`REQ-0273`][req273], and with a keyboard through [`REQ-0270`][req270].
+  A remote control has too few keys for most games, as [`REQ-0031`][req31] says;
+  that file holds what a television build asks of the player.
+- It is a `must` though a television is a host that Rustalgia could run on: it binds a television build that is made,
+  as the floors for a television's memory do.
+  The owner agreed on 2026-12-28 to that recommendation.
+- "Keyboard and pointer" are taken together: this file does not ask that a keyboard alone is enough.
+  [`REQ-0305`][req305] holds what a screen reader's user needs, which on a computer is the keyboard.
+- That a test can make up touches, keys, and a remote's keys on each host is from memory.
+- A frontend that runs Rustalgia as a core has its own screens; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r312-tv]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#televisions-apple-tv-android-tv-and-fire-tv
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req261]: ../../features/starting-and-controlling/REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx
+[req270]: ../../features/controls/REQ-0270-map-the-standard-controls-with-no-set-up.mdx
+[req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
+[g-out]: ../../../glossary/terms.mdx#outside-play

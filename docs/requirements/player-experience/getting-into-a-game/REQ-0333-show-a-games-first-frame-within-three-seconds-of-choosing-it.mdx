@@ -1,0 +1,80 @@
+---
+id: REQ-0333
+title: Show a game's first frame within three seconds of choosing it
+category: player-experience
+subcategory: getting-into-a-game
+level: high
+priority: should
+status: provisional
+date: 2026-12-28
+---
+
+# Show a game's first frame within three seconds of choosing it
+
+## Statement
+
+Rustalgia should show a game's first frame within 3 seconds of the player choosing it,
+for a game on the device's own storage with Rustalgia's caches empty, and,
+whenever any start takes longer than 1 second, should show from then until the game's first frame that it is working.
+
+## Rationale
+
+- The player chose a game to play it.
+  A console showed its first picture within a few seconds of its switch,
+  and an emulator that takes longer than the machine it stands for is felt as slow (the project's judgement).
+- The caches are the risk.
+  A cache is something Rustalgia can make again, and making it must not be what the player waits for:
+  one studied emulator "replays 62 cached pipelines at boot in 140 ms" ([`R6-02`][r602-start]),
+  which shows the size of the work when it is done ahead.
+- A wait with nothing on the screen looks like a fault, so the player is shown that the game is coming.
+- Source: [`REQ-0257`][req257] and [`REQ-0114`][req114], which leave the time to this item; [`R6-02`][r602-start].
+  No research note gives a figure; 3 seconds and 1 second are the project's first figures.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp], the caches of Rustalgia empty,
+  and for each console the largest of the project's own test programs, when a test chooses the program,
+  then its first frame is on the screen within 3 seconds of the choice.
+- Given the same with the caches filled, when a test chooses the program, then the same holds.
+- Given a tool that slows the reading of the file so that the start takes 5 seconds, when a test chooses the program,
+  then from 1 second after the choice until the first frame Rustalgia shows that it is working.
+- Given each of the test phones, when the first check runs, then it passes.
+- Given a build that fills a cache for 4 seconds before the first frame, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0257`][req257]: the start of a game from a file the player chooses.
+- Needs [`REQ-0114`][req114]: what can be made again is kept apart from what cannot.
+
+## Notes
+
+- Proposed as `provisional`: 3 seconds and 1 second are first figures, and the fourth check needs the test phones,
+  which are planned and not yet owned.
+  The first measurement of the first console that plays games from discs,
+  on the reference computer and on the test phones, confirms them or replaces them.
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
+  that this file is written as a `should`.
+  The owner did not choose the 3 seconds or the 1 second; both are the project's first figures,
+  and the pull request lists them.
+- The sign that Rustalgia is working binds every start that takes longer than 1 second,
+  also where the 3 seconds do not bind, such as a wait that another file allows.
+- The first frame is the first one the emulated console makes, whatever it shows;
+  a console that starts from the player's firmware shows that firmware's own screen first.
+- The checks use the project's own test programs, since the project obtains no commercial game.
+  They cannot show the time for a large game from a disc, or from a compressed image; that is a known limit.
+- A file that has to be fetched first, as [`REQ-0108`][req108] describes, is outside it: the wait is the network's.
+- A start that the device has no memory for is refused, as [`REQ-0288`][req288] says, and is outside it.
+- The 5 seconds and the 4 seconds of the checks are the project's own figures.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r602-start]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#startup-time
+[req108]: ../../data-and-storage/reaching-the-players-files/REQ-0108-wait-for-a-file-in-the-cloud.mdx
+[req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req257]: ../../features/starting-and-controlling/REQ-0257-start-a-game-from-a-file-the-player-chooses.mdx
+[req288]: ../../platforms/heat-and-low-memory/REQ-0288-refuse-a-game-the-device-lacks-memory-for.mdx

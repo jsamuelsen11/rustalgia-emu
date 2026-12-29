@@ -1,0 +1,79 @@
+---
+id: REQ-0350
+title: Step a game one frame at a time
+category: features
+subcategory: speed
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Step a game one frame at a time
+
+## Statement
+
+While a game is paused, Rustalgia could let one press of the player run it for exactly one frame and pause it again.
+
+## Rationale
+
+- A player who studies a game, or who cannot press in time even at slow speed, plays it a frame at a time (inference).
+  One studied emulator defines it so: "Frame advance emulates one more frame and pauses" ([`R1-64`][r164-time]).
+- It is the measure a player uses to set other features.
+  A guide to running ahead "tells users to count frame-advance presses
+  until the character moves, minus one" ([`R2-07`][r207-cut]).
+- It is known well enough to be named in a service's rules: an achievements service's strict mode "blocks state loading,
+  rewind, slow motion, frame advance, and cheats" ([`R2-10`][r210-state]).
+- How many emulators have it the research does not say: its table of features has no column for it
+  (observed in [`R1-92`][r192-matrix]).
+- Source: [`R1-64`][r164-time]; [`R2-07`][r207-cut]; [`R2-10`][r210-state]; [`REQ-0264`][req264], which hands it over.
+  No seed holds it.
+
+## Acceptance criteria
+
+- Given a test program that counts frames, paused at a count, when the step control is pressed once,
+  then the picture shows the next count, and the game stands still and silent as a paused game does.
+- Given the same, when the control is pressed ten times, then the count has risen by ten, and each count was shown once,
+  in order.
+- Given a test program that reports its controls, paused,
+  when a button of the game is held and the step control pressed, then the program reports that button for that frame.
+- Given a replay of a test program, when it is played with a pause and 100 single steps in its middle,
+  then the result is the same at every frame as in the replay played straight through.
+- Given a build in which one press runs two frames, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0259`][req259]: the pause that a step starts from and returns to.
+- Needs [`REQ-0125`][req125]: the speed at which a game is played changes no result.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only the reference computer, which is owned, and test programs.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`,
+  and to the recommendation to write it though no seed holds it.
+- It lives under `speed`, the home whose question it answers: how fast a game goes.
+  The choice of home is the project's, and the pull request lists it.
+- The 100 steps of the fourth check are the project's own figure.
+- The control is a shortcut, under [`REQ-0272`][req272].
+- What a press does while a game is not paused is design.
+- An achievements service's strict mode bars it, and [`REQ-0357`][req357] holds that.
+- Running one instruction of a game and stopping is [`REQ-0355`][req355]'s.
+- A frontend that runs Rustalgia as a core steps a game itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- The ten presses of the second check are the project's own figure.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r164-time]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#how-time-advances
+[r192-matrix]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#feature-matrix
+[r207-cut]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#what-cuts-latency-link-by-link
+[r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
+[req259]: ../starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req264]: REQ-0264-play-slower-than-normal-speed.mdx
+[req272]: ../controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
+[req355]: ../cheats-and-tools/REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx

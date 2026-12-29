@@ -6,7 +6,7 @@ subcategory: security
 level: high
 priority: must
 status: approved
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Let no file reach beyond the emulated console
@@ -16,7 +16,8 @@ date: 2026-12-27
 Rustalgia must never let a file it opens run code outside the emulated console, reach a file the player has not chosen,
 or use the network without a feature the player has turned on.
 The parts of a game that its own files name, beside them in the same folder, count as chosen;
-a script is held by [`REQ-0094`][req94] instead.
+a script is held by [`REQ-0094`][req94] instead, and a picture filter that the player supplies by [`REQ-0362`][req362],
+whose limit binds any build that loads one.
 
 ## Rationale
 
@@ -52,7 +53,8 @@ a script is held by [`REQ-0094`][req94] instead.
   save data, a save state, firmware, a recording of play, settings, a picture, a texture, or a touch layout.
 - A script is a file whose purpose is to run, so [`REQ-0094`][req94] lets a player allow it more.
 - A filter for the picture is code too, and runs on the graphics processor.
-  Whether a player may add one, and what it may do, is for RQ2-05.
+  The owner decided on 2026-12-28 that a player may add one, tightly limited;
+  [`REQ-0362`][req362] holds what it is given and what it may reach.
 - What arrives over a network is for the requirements on network features.
 - ADR 0011 holds that a state is untrusted input.
   The owner decided on 2026-12-27 that this file, [`REQ-0089`][req89], and [`REQ-0090`][req90] cover it,
@@ -61,6 +63,9 @@ a script is held by [`REQ-0094`][req94] instead.
 
 ## Change log
 
+- 2026-12-28: a picture filter that the player supplies is held by REQ-0362 instead,
+  whose limit binds any build that loads one, as a script is by REQ-0094, by the owner's decision of that day;
+  the note that left the question to RQ2-05 now gives the answer.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -71,3 +76,4 @@ a script is held by [`REQ-0094`][req94] instead.
 [req89]: REQ-0089-keep-running-whatever-a-file-contains.mdx
 [req90]: REQ-0090-limit-what-a-file-can-take.mdx
 [req94]: REQ-0094-keep-a-script-inside-the-game.mdx
+[req362]: ../../features/picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

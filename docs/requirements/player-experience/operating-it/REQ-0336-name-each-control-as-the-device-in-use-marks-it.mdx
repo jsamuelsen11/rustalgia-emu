@@ -1,0 +1,75 @@
+---
+id: REQ-0336
+title: Name each control as the device in use marks it
+category: player-experience
+subcategory: operating-it
+level: low
+priority: should
+status: approved
+date: 2026-12-28
+---
+
+# Name each control as the device in use marks it
+
+## Statement
+
+Wherever Rustalgia tells the player which control to use, it should name the control of the device the player last used,
+as that device marks it, or in plain words where Rustalgia does not know its marks,
+and as the player's own mapping stands.
+
+## Rationale
+
+- A hint that names a button the player's controller does not have is worse than none:
+  the player hunts for a letter that is not there.
+- The makers ask for it: one "asks for the connected controller's own glyphs" and one handheld's review for "glyphs
+  that match the input" ([`R3-10`][r310-makers]).
+  The research takes it up for the design,
+  which "keeps controller glyphs to the connected controller and no maker branding" ([`R4-07`][r407-imp]).
+- A player who has moved an action to another control must be told of that one, or the hint is wrong (inference).
+- Source: [`R3-10`][r310-makers]; [`R4-07`][r407-imp]; [`REQ-0074`][req74],
+  which leaves how the names are shown to this item.
+  No seed holds this; the owner agreed on 2026-12-28 to the list of files and to the recommendation put to them.
+
+## Acceptance criteria
+
+- Given two made-up controllers that mark their buttons differently, one with letters and one with shapes,
+  when a press comes from the first, then every hint Rustalgia shows names the first one's marks,
+  and when a press then comes from the second, then every hint names the second one's.
+- Given a keyboard as the device last used, when a hint is shown, then it names a key.
+- Given a player who has moved an action in play to another control, when Rustalgia shows the hint for that action,
+  then it names the control the player chose.
+- Given a controller whose marks Rustalgia does not know, when a hint is shown,
+  then it names the control in plain words by where it sits, and uses no other maker's marks.
+- Given a build that always shows one controller's letters, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0334`][req334]: a player who works everything with a controller is told which of its controls to press.
+- Needs [`REQ-0272`][req272]: the shortcuts the player can set, which the hints follow.
+- Needs [`REQ-0074`][req74]: a maker's products are named in plain words, with no logo and no picture of a controller.
+
+## Notes
+
+- [`REQ-0074`][req74] bars a maker's logo and a picture of a controller.
+  A letter or a simple shape by which a device marks a button is taken to be neither; that is the project's reading,
+  and the pull request lists it.
+  That file's own note is about the buttons of the emulated console, and leaves how they are shown to this item.
+  No file here holds how the console's own buttons are named: this one covers the controls of the player's device.
+- Legal risk: "Console face-button symbols are recognisable maker marks;
+  drawing them to label the player's own connected controller is a nominative use"
+  (inference, in [`R4-07`][r407-legal], which adds that "no source on glyph fonts' trade-mark status was read").
+  It is recorded as a risk; the fourth check gives the fallback, plain words.
+- Touch controls name themselves by what is drawn on them; [`REQ-0273`][req273] holds those.
+- That a system tells Rustalgia how a controller marks its buttons is from memory, and not on every host.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r407-imp]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#implications-for-rustalgia
+[r407-legal]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#legal-risks
+[req74]: ../../legal-privacy-and-security/legal-limits/REQ-0074-name-consoles-in-plain-words-only.mdx
+[req272]: ../../features/controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
+[req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
+[req334]: REQ-0334-reach-and-work-everything-with-a-controller-alone.mdx
