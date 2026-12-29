@@ -1,0 +1,93 @@
+---
+id: REQ-0352
+title: Record play and play it back
+category: features
+subcategory: rewind-run-ahead-and-replay
+seeds: [F-17]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Record play and play it back
+
+## Statement
+
+Rustalgia could let the player record a game's input from its start, with every reset made on the way,
+and play the recording back to the same result at every frame,
+refusing a recording that cannot be repeated with its reason and leaving that recording's file unchanged.
+
+## Rationale
+
+- A recording of input is how players share a run and how a run is proved (inference).
+  The research finds it "a TAS audience", served by five of the emulators studied ([`R1-92`][r192-rare]).
+- A recording is only worth keeping if it plays back.
+  A site that judges such runs keeps eleven versions of one emulator "because a movie replays only on its own"
+  ([`R1-92`][r192-rare]).
+- The same record serves other features: what a watcher of an online session receives "is what a replay file holds,
+  so spectating and replay can share a format (inference)" ([`R2-09`][r209-desync]).
+- Rustalgia's own tests replay recorded input to compare runs, so the ability exists before the feature does
+  (inference, from [`R2-08`][r208-rec], whose ninth point puts those tests "in CI from the first core").
+- Source: seed F-17; [`R1-92`][r192-rare]; [`R2-09`][r209-desync]; [`R2-08`][r208-rec].
+
+## Acceptance criteria
+
+- Given a test program, when a recording is made from its start over 600 frames of input and then played back,
+  then the result is the same at every frame as in the play that was recorded.
+- Given a recording in which the player reset the game at one frame by the console's reset button
+  and at a later frame by turning its power off and on, when it is played back, then each reset happens at its frame,
+  and the result is the same at every frame.
+- Given a recording made of another game, when the player asks for it to be played, then Rustalgia refuses it whole,
+  names the reason, and leaves the recording's file and any running game unchanged.
+- Given a recording that names a firmware file that is missing,
+  or a version of Rustalgia whose results this one does not repeat, when the player asks for it to be played,
+  then the same holds, and the reason names what is missing.
+- Given a recording whose file is cut short or damaged, when the player asks for it to be played, then the same holds.
+- Given a build that plays a recording of another game against the game that is open, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0124`][req124]: the same input gives the same result at every frame.
+- Needs [`REQ-0128`][req128]: a recording carries or names everything its result depends on.
+- Needs [`REQ-0176`][req176]: a game receives its controls as recorded, at the moment it reads them.
+- Needs [`REQ-0260`][req260]: the resets that a recording holds.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-17 reads "Rustalgia could record input and play it back".
+  The start, the resets, and the refusal are added here,
+  from the hand-overs of [`REQ-0128`][req128] and [`REQ-0260`][req260].
+- Every check runs on the reference computer, which is owned, with test programs and recordings that the tests make.
+- The 600 frames are the figure that seed F-01 uses for a state; no research note gives one for a recording.
+- Saying in which frames a game read its controls, which the makers of recordings ask for,
+  was handed over by [`REQ-0176`][req176]; it is detail of this feature, and passes to RQ2-21.
+- Also for RQ2-21: a recording that starts from a [save state][g-state] and not from the game's start,
+  going on recording from a moment inside a recording, and what a playback does with the game's own [save data][g-save].
+- **Legal risk:** a recording of input holds none of a game.
+  One that started from a state would hold the game's memory, and a game's memory may hold its code
+  (an inference of [`R2-09`][r209-peer], made there about states sent between players).
+  This file asks only for a recording from the start, which holds no state.
+- The settings that a recording brings are in force only while it plays, as [`REQ-0246`][req246] says.
+- An achievements service's strict mode bars playing a recording back, and [`REQ-0357`][req357] holds that.
+- ADR 0012 has a replay carry each change of a setting.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-rare]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req246]: ../../data-and-storage/settings-layers/REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx
+[req260]: ../starting-and-controlling/REQ-0260-reset-a-game-as-its-console-did.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx

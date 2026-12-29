@@ -7,7 +7,7 @@ seeds: [A-18]
 level: low
 priority: must
 status: approved
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Read an emulated machine's memory without disturbing it
@@ -43,8 +43,8 @@ without changing the machine or any later result.
 
 ## Dependencies
 
-- Serves seed F-05: cheats that the player enters, which change a running game's memory.
-  This file also serves seeds F-15, F-18, and F-19.
+- Serves [`REQ-0353`][req353]: cheats that the player enters, which change a running game's memory.
+  This file also serves [`REQ-0355`][req355], [`REQ-0357`][req357], and [`REQ-0356`][req356].
 - Needs [`REQ-0130`][req130]: a machine that can be stopped at a stated moment.
 
 ## Notes
@@ -57,6 +57,8 @@ without changing the machine or any later result.
 
 ## Change log
 
+- 2026-12-28: the seeds named in the "Serves" line became links to the requirements written from them (RQ2-05);
+  the statement is unchanged.
 - 2026-12-27: first version.
 
 [r192-core]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-that-constrain-core-design
@@ -66,3 +68,7 @@ without changing the machine or any later result.
 [r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
 [req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req130]: REQ-0130-stop-a-machine-at-any-stated-moment.mdx
+[req353]: ../../features/cheats-and-tools/REQ-0353-let-the-player-enter-cheat-codes.mdx
+[req355]: ../../features/cheats-and-tools/REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req356]: ../../features/cheats-and-tools/REQ-0356-run-the-players-scripts-on-a-game.mdx
+[req357]: ../../features/achievements/REQ-0357-award-achievements-from-a-games-memory.mdx

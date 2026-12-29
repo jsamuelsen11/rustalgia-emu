@@ -1,0 +1,101 @@
+---
+id: REQ-0365
+title: Show a black frame between frames on a fast display
+category: features
+subcategory: picture-enhancements
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Show a black frame between frames on a fast display
+
+## Statement
+
+On a display that redraws at a whole multiple of a game's frame rate,
+Rustalgia could let the player have black shown between the game's frames, off by default,
+with a warning of flicker when it is turned on, and stopping by itself when a frame is late.
+
+## Rationale
+
+- A modern display holds each picture still until the next, which blurs a moving picture to the eye;
+  the televisions of the consoles' time lit each picture only briefly.
+  Black between frames brings some of that back (all from memory; no research note says it).
+- The research has one line on it.
+  One studied frontend's "black frame insertion
+  and shader sub-frames present extra frames on a display at a multiple of the content rate",
+  and none of four other emulators "offers black frames in the settings files read (inference)"
+  ([`R2-07`][r207-bridge]).
+- It flickers by its nature, and flicker can harm a player who is sensitive to flashing light (from memory).
+  If a game's frame comes late while black frames go on, the picture is lit for longer than its neighbours,
+  which shows as a bright flash (inference).
+  So the player is warned before it starts, and it stops when a frame is late.
+- Source: [`R2-07`][r207-bridge]; the roadmap item RQ2-05, which names it; the hand-overs of [`REQ-0211`][req211],
+  [`REQ-0216`][req216], and [`REQ-0313`][req313].
+  No seed holds it; that it is offered, and its three safeguards, are the project's judgement.
+
+## Acceptance criteria
+
+- Given a simulated display clock at twice a test program's frame rate, with black frames turned on,
+  when the pictures handed to the display are read back, then they alternate between a frame of the program and black,
+  and every frame of the program is there once, in order.
+- Given a simulated display clock at three and at four times the program's frame rate, when the same is done,
+  then at least one black picture lies between each two frames of the program,
+  and every frame of the program is shown for the same number of redraws.
+- Given a simulated display clock at the program's own frame rate, or at two and a half times it,
+  when the player asks for black frames, then none is shown, and Rustalgia says why.
+- Given every setting at its default, when a game is played on any display, then no black frame is shown.
+- Given the player turning black frames on, when the choice is made,
+  then Rustalgia shows a warning that names flicker and the risk to a player sensitive to flashing light,
+  and no black frame is shown before the warning has been.
+- Given black frames on, and a test that holds one frame of the program back past its redraw,
+  when the pictures are read back, then no black picture follows the late frame,
+  Rustalgia says that black frames have stopped, and the game goes on.
+- Given a build that goes on showing black frames after a late frame, when the sixth check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0216`][req216]: a game plays at its console's speed, its frames in order, at any refresh rate.
+- Needs [`REQ-0167`][req167]: nothing about how a picture is shown changes an emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and may change what the checks can ask,
+  such as how long a frame is lit at each multiple, and whether black frames come back by themselves after they stop.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation to write this file
+  as a `could`, off by default, with a warning of flicker when it is turned on,
+  and stopping by itself when a frame is late.
+  The other choice put was to write no file, since one line of research supports it.
+- Every check runs on the reference computer, which is owned, with a simulated display clock,
+  as the checks of [`REQ-0216`][req216] do, and with the project's own test programs.
+  No display faster than 60 Hz is needed.
+  Whether the reference computer's own display is faster is not recorded,
+  and a variable-refresh monitor is not confirmed owned; this file asks for no purchase.
+  So the checks show what Rustalgia hands to a display, and not what a real fast display then does with it.
+- **Risk, recorded:** this feature makes the screen flicker on purpose, and a late frame under it is a bright flash.
+  The warning and the stop are the answer.
+  [`REQ-0313`][req313] binds Rustalgia's own interface and not a game's picture,
+  and it handed to this file whether Rustalgia warns; the fifth check is that warning.
+  A game's own flashing made faster by faster play is another matter, which that file leaves with [`REQ-0263`][req263].
+- A display that changes its rate to match the game is [`REQ-0217`][req217]'s.
+- What an achievements service's strict mode does with this is for RQ2-21;
+  one studied frontend pauses that mode for it ([`R2-14`][r214-hc]).
+- A device that heats may have this turned off, as [`REQ-0285`][req285] allows.
+- A frontend that runs Rustalgia as a core shows the picture itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate
+[r214-hc]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#hardcore-mode-and-its-enforcement
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req211]: ../../platforms/showing-the-picture/REQ-0211-scale-by-whole-numbers-and-hide-television-edges.mdx
+[req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
+[req217]: ../../platforms/showing-the-picture/REQ-0217-show-each-frame-for-the-consoles-frame-time.mdx
+[req263]: ../speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
+[req313]: ../../player-experience/accessibility/REQ-0313-never-flash-the-interface-more-than-three-times-a-second.mdx

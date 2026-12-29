@@ -1,0 +1,92 @@
+---
+id: REQ-0363
+title: Draw a game's picture at a higher resolution
+category: features
+subcategory: picture-enhancements
+seeds: [F-20]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Draw a game's picture at a higher resolution
+
+## Statement
+
+Rustalgia could let the player have the picture of a console
+that draws in three dimensions drawn at a whole multiple of the console's own resolution,
+off by default and with no emulated result changed.
+
+## Rationale
+
+- A picture drawn in three dimensions for a small screen shows coarse edges on a large one,
+  and can be drawn finer from the same shapes (inference).
+- Players of such consoles expect it: of the twelve popular emulators studied, upscaling or replacement art is in "8
+  (three partial)"
+  ([`R1-92`][r192-base]), and it "is recorded in seven of the nine surveys of 3D-capable families"
+  ([`R1-92`][r192-class]).
+- The emulators that have it start without it: three studied "all start at native resolution" ([`R2-05`][r205-acc]).
+- It breaks some games, which "were made to run at exactly 480x272 and only tested at
+  that resolution" ([`R2-05`][r205-acc]); one emulator's list
+  for single games "documents ten upscaling fixes" ([`R2-05`][r205-acc]).
+  So it is a choice, and never the default.
+- Source: seed F-20; [`R1-92`][r192-base]; [`R1-92`][r192-class]; [`R2-05`][r205-acc].
+
+## Acceptance criteria
+
+- Given a test program for a console that draws in three dimensions,
+  when the player chooses a multiple of two and then of three and the picture that was drawn is read back,
+  then its width and its height are that multiple of the console's own.
+- Given a test program that draws one slanted edge, when it is drawn at a multiple of two,
+  then the edge in the picture read back has twice as many steps as the edge drawn at the console's own resolution.
+- Given a replay of a test program that reads its own picture back, recorded at the console's own resolution,
+  when it is played at each multiple that Rustalgia offers, then the emulated result is the same at every frame.
+- Given every setting at its default, when the program is played,
+  then the picture is drawn at the console's own resolution.
+- Given a multiple that the device's graphics chip cannot hold, when the player chooses it,
+  then Rustalgia draws at the largest multiple the chip can hold, says so, and the game goes on.
+- Given a build in which a game reads back the enlarged picture, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0167`][req167]: a higher resolution inside changes no emulated result.
+- Needs [`REQ-0168`][req168]: the picture at the console's own resolution, which this departs from only by choice.
+- Needs [`REQ-0247`][req247]: at the defaults a game is given the console as it was.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it,
+  with the first console that draws in three dimensions, and RQ2-21 writes its detail, such as the multiples offered.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-20 reads "Rustalgia could render 3D systems at a multiple of their native resolution".
+  That it is off by default is added here; three studied emulators start so,
+  and [`REQ-0247`][req247] asks it of every choice that departs from the console.
+- Every check runs on the reference computer, which is owned, and its graphics chip,
+  with the project's own test programs.
+  A phone's graphics chip is checked with the test phones, which are planned and not yet owned.
+- **Known limit:** some games show faults when drawn larger, and other emulators mend them game by game.
+  Rustalgia ships no entry that changes how one game is emulated ([`REQ-0204`][req204]), so such a fault stays,
+  and the player can go back to the console's own resolution.
+- A device that heats may have the multiple lowered, as [`REQ-0285`][req285] allows, and the player is told.
+- This takes the hand-overs of [`REQ-0167`][req167], [`REQ-0168`][req168], and [`REQ-0247`][req247].
+- Two enhancements are asked by no file:
+  a picture made brighter or wider in colour than the console's own on an HDR display,
+  which [`REQ-0218`][req218] handed over, and showing more than a console's picture hardware could,
+  such as more sprites on a line.
+  The owner agreed on 2026-12-28 to the recommendation to write no file for either;
+  [`REQ-0167`][req167] binds either if it is ever made.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r205-acc]: ../../../research/topics/techniques/R2-05-video-3d.mdx#accuracy-against-enhancement
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req218]: ../../platforms/showing-the-picture/REQ-0218-show-the-stated-colours-on-a-wide-colour-display.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx

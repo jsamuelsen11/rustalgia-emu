@@ -1,0 +1,126 @@
+---
+id: REQ-0358
+title: Play a game with another player over a network
+category: features
+subcategory: online-play-links-and-sync
+seeds: [F-13]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Play a game with another player over a network
+
+## Statement
+
+Rustalgia could let two or more players, each on a device of their own, play one game together over a network,
+each seeing the same result at every frame,
+and could bring a session that has fallen out of step back into step or end it with its reason.
+
+## Rationale
+
+- Games for two players were made for two people in one room, and players now are often apart (inference).
+  Of the twelve popular emulators studied, online or link play is in "10
+  (one partial)"
+  ([`R1-92`][r192-base]); the research names its cost, "large work on determinism (inference)" ([`R1-92`][r192-imp]).
+- Sessions fall out of step, and few programs mend it.
+  Of five programs the research compares, three do not repair it, one of which "reports and stops checking",
+  and only one both detects it and repairs it: "the client loads the host's state" ([`R2-09`][r209-desync]).
+- The research asks for the repair: "A detected desync has to be repaired by sending the host's state"
+  ([`R2-09`][r209-sum]), and recommends the path that "keeps play exact, recovers from desyncs, and lets one engine
+  serve every system" ([`R2-09`][r209-rec]).
+- A player who goes away is ordinary: "on phones suspended hosts, carrier NAT,
+  and local-network permissions make a relay and a vanished peer normal cases, not errors" ([`R2-09`][r209-sum]).
+- Source: seed F-13; [`R1-92`][r192-base]; [`R1-92`][r192-imp]; [`R2-09`][r209-sum]; [`R2-09`][r209-desync];
+  [`R2-09`][r209-rec].
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia joined in a session,
+  each with the same test program for two players and its own recorded input, when they play for ten minutes,
+  and again over a made-up network that delays each message by 100 milliseconds and loses one in a hundred,
+  then both report the same result at every frame.
+- Given a session in which the test changes one place in one copy's emulated memory, when play goes on,
+  then within 10 seconds either both copies report the same result at every frame again,
+  or both have ended the session and each says why.
+- Given a session in which one copy is ended without warning, when 10 seconds have passed,
+  then the other has said that the session ended and why, and goes on working.
+- Given a second copy whose game, console model, firmware, version of Rustalgia,
+  or setting that changes emulation differs from the first's, when it asks to join, then the session does not start,
+  and both are told which differs.
+- Given a session of a test program that shows a clock, between two copies whose devices' clocks differ by an hour,
+  when it starts, then both show the same time.
+- Given a session, when a player asks for a [save state][g-state], then one is made, or Rustalgia refuses and says why,
+  and in both cases the session goes on with the same result on both copies.
+- Given a build that never compares the two copies' results, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0124`][req124]: the same input gives the same result at every frame on every host.
+- Needs [`REQ-0128`][req128]: a session carries or names everything its result depends on.
+- Needs [`REQ-0183`][req183]: a game's clock, which every player's machine starts from one recorded time.
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned the feature on.
+- Needs [`REQ-0095`][req95]: only what the feature cannot work without is sent.
+- Needs [`REQ-0096`][req96]: nothing that arrives is trusted.
+- Needs [`REQ-0097`][req97]: only those whom the player who started the session accepted can join or watch.
+- Needs [`REQ-0098`][req98]: a state is sent only to a player who has every game it holds.
+- Needs [`REQ-0070`][req70]: no online service of a console's maker is ever used.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
+  such as watching a session, how players find one another, and what a session does on a phone that is put away.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-13 reads "Rustalgia could play online between two hosts".
+  Its check, the same result at every frame, is in the statement; falling out of step is added from the research.
+- The checks run now as two processes on the reference computer, which is owned, with test programs.
+  The first check across two devices waits for the test phones, which are planned and not yet owned.
+  The comparison at every frame is the one that `REQ-0297`, which RQ2-08 writes, defines.
+- The ten minutes, the 100 milliseconds, the one in a hundred, and the 10 seconds are the project's own first figures;
+  the design replaces them.
+- Whether a state can be made during a session was handed over by [`REQ-0228`][req228].
+  The answer here is that it is made, or refused with its reason; which, is the feature's design.
+- The aids that a session turns off, such as rewind, a slower speed, or cheats, are its design too.
+  Saying beside an aid that a session has turned it off follows the general rule of `REQ-0342`, which RQ2-07 writes.
+- A session may pass through a server that the project runs, to bring two players together.
+  [`REQ-0081`][req81] limits what such a server may keep,
+  and [`REQ-0199`][req199] has Rustalgia lose only this feature when it is gone.
+- Wireless play between two emulated consoles, as on the DS and the PSP,
+  was handed over by [`REQ-0012`][req12] and [`REQ-0022`][req22].
+  On one device it is [`REQ-0359`][req359]'s kind of link; between devices it is this file's session.
+  Which consoles have it is detail, for RQ2-21, and none of it ever uses a maker's service ([`REQ-0070`][req70]).
+- **Legal risks, recorded:** "a server that emulates a maker's service sits on that line,
+  while a relay or matchmaker for Rustalgia's own protocol emulates no maker's service (inference)"
+  ([`R2-09`][r209-desync]); and a state sent to mend a session holds the game's memory, which [`REQ-0098`][req98]
+  answers.
+- Which library carries the session, and its fixed version, are design.
+- A frontend that runs Rustalgia as a core has its own online play; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-rec]: ../../../research/topics/techniques/R2-09-netplay.mdx#recommendation
+[r209-sum]: ../../../research/topics/techniques/R2-09-netplay.mdx#summary
+[req12]: ../../emulation/consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req22]: ../../emulation/consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req70]: ../../legal-privacy-and-security/legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req183]: ../../emulation/accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req359]: REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx

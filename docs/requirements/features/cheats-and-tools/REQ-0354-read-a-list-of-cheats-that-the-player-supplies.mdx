@@ -1,0 +1,82 @@
+---
+id: REQ-0354
+title: Read a list of cheats that the player supplies
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Read a list of cheats that the player supplies
+
+## Statement
+
+Rustalgia could read a file of cheat codes that the player supplies and offer each code in it as
+if the player had entered it, while it ships, fetches, and points to no such file.
+
+## Rationale
+
+- Entering many long codes one at a time is slow, above all with a controller or on a phone (inference).
+  A player who already has their codes in a file should be able to hand that file over.
+- No research note asks for this.
+  The research says "accept user-entered codes only" ([`R2-14`][r214-imp]), written against shipping a list:
+  lists "are compilations of codes by device makers and hobbyists, derived from games' memory layouts (inference)",
+  and "None studied states an origin and a grant" ([`R2-14`][r214-legal]).
+- Reading a file that the player chose is what Rustalgia already does for a patch ([`REQ-0142`][req142]).
+  The risk the research names lies in giving such a list out, not in reading the player's own (inference).
+- Source: no research note asks for it; the project's judgement, on [`R2-14`][r214-imp] and [`R2-14`][r214-legal],
+  and the hand-over of [`REQ-0064`][req64].
+
+## Acceptance criteria
+
+- Given a made-up file of three codes for a test program, in a form that Rustalgia states it reads,
+  when the player hands it over for that program, then the three codes are listed for it, and each, once turned on,
+  holds its value as a code that was entered does.
+- Given that file handed over, when it is read again from storage, then it is unchanged,
+  and after Rustalgia is closed and the program started again, the three codes are still listed.
+- Given a file in which one line of four is in no form Rustalgia reads, when the player hands it over,
+  then Rustalgia names that line as not read, and the game goes on.
+- Given a file that is not a list of codes at all, when the player hands it over, then Rustalgia refuses it, says why,
+  lists no code from it, and the game goes on.
+- Given every file of a release, and all traffic recorded while these checks run with every setting at its default,
+  when both are searched, then no file holds a list of codes for a game or the address of one,
+  and Rustalgia has made no network request.
+- Given a build that offers to fetch a list of codes, when the fifth check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0353`][req353]: the codes that the player enters, which a file hands over many at a time.
+- Needs [`REQ-0064`][req64]: Rustalgia ships no list of codes.
+- Needs [`REQ-0088`][req88]: a file that Rustalgia opens reaches nothing beyond the console.
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned on a feature that needs one.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only the reference computer, which is owned, test programs,
+  and files that the tests make up.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation to write this file
+  as a `could`, though no research note asks for it.
+  It changes nothing in [`REQ-0064`][req64], which stays as approved.
+- **Legal risk:** lists of codes pass between people as files of unstated origin.
+  The research found none that "states an origin and a grant" ([`R2-14`][r214-legal]).
+  Rustalgia reads the file the player chose, as it reads their patch, and never ships one, fetches one,
+  or points to where one can be had; a player who shares a list does so by their own act.
+- Which forms of file are read is design, and each is stated.
+  A form that needs a key or a secret table is not read, as [`REQ-0353`][req353] says of a code.
+- Whether a file with a line that cannot be read is taken without that line or refused whole is design;
+  the third check asks only that the line is named.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req64]: ../../legal-privacy-and-security/legal-limits/REQ-0064-ship-no-cheat-list.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req142]: ../../emulation/game-files-and-firmware/REQ-0142-play-a-game-with-a-patch-the-player-chose.mdx
+[req353]: REQ-0353-let-the-player-enter-cheat-codes.mdx

@@ -1,0 +1,100 @@
+---
+id: REQ-0361
+title: Show a game as its kind of screen showed it
+category: features
+subcategory: picture-enhancements
+seeds: [F-09]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show a game as its kind of screen showed it
+
+## Statement
+
+Rustalgia should let the player choose to see a handheld console's game in the colours of that handheld's screen
+and with that screen's blending of each frame into the next,
+and a television console's game with the look of a television's signal of the console's time,
+each choice changing only what is shown.
+
+## Rationale
+
+- A game was drawn for the screen it was sold with,
+  and looks other than its makers saw it on a modern display (inference).
+- For handhelds the research finds the need common: "Colour correction, frame blending for the LCD's ghosting,
+  and palettes belong to this class", and one survey "calls these common to the leaders" ([`R1-92`][r192-class]).
+- For televisions the picture never had exact colours:
+  one early console "draws a composite waveform and has no RGB inside, so an RGB palette is one decoding of that signal,
+  and decodings vary by television" ([`R2-04`][r204-screen]).
+- Every project studied that emulates several consoles offers such looks: "All five have save states, rewind,
+  and filters or shaders" ([`R1-92`][r192-class]), and the research recommends "Colour, LCD,
+  and output filters" for the handhelds ([`R1-92`][r192-imp]).
+- The look must stay outside the game: "Correction outside the emulated state keeps recordings valid"
+  ([`R2-04`][r204-screen]).
+- Source: seed F-09; [`R1-92`][r192-class]; [`R1-92`][r192-imp]; [`R2-04`][r204-screen].
+
+## Acceptance criteria
+
+- Given a handheld console's test program that shows a chart of known colours,
+  when the player chooses the handheld screen's colours and the picture handed to the display is read back,
+  then each colour is the one that the rule stated for that choice gives, and differs from the default's.
+- Given a handheld console's test program that turns one dot on and off in alternate frames,
+  when the player chooses the screen's blending,
+  then that dot's value in every picture read back lies between its on and its off value,
+  and with the choice off it alternates between the two.
+- Given a television console's test program that shows a fine pattern, when the player chooses the television look,
+  then the picture read back is the one that the rule stated for that look gives for the pattern,
+  and is the same on a second run.
+- Given a replay of each of those programs recorded with every such choice off, and a [save state][g-state] from it,
+  when the replay is played and the state continued with each choice on,
+  then the emulated result is the same at every frame.
+- Given every setting at its default, when each program is played, then no such choice is in force,
+  and the colours are those of the console's default rule.
+- Given a build whose blending changes what a game reads back from its own picture, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0167`][req167]: nothing about how a picture is shown changes an emulated result.
+- Needs [`REQ-0170`][req170]: the default rule for a console's colours, which these choices stand beside.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only the reference computer, which is owned,
+  and the project's own test programs.
+  They read the picture that Rustalgia hands to the display and measure no light, so no special display is needed.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation
+  that one file covers handhelds and televisions.
+  Seed F-09 reads "Rustalgia should offer the colour correction and LCD filters of the handheld class";
+  it is widened here to the look of a television, since it is one need: to see a game as its screen showed it.
+- Which looks each console has, and the rule for each, are stated with the console; that is detail, for RQ2-21.
+  The rule for a look is written by the project.
+- **Legal risk, recorded:** such looks "travel between projects as small files (inference)",
+  and the research found some with a licence that is unstated or missing ([`R2-04`][r204-screen]).
+  Rustalgia's own looks are written from descriptions of the screens and the signals, not from another project's files.
+  [`REQ-0362`][req362] holds a look that the player supplies.
+- A choice that helps a player tell colours apart is another thing; the accessibility requirements hold it.
+- A choice made for one console or one game follows [`REQ-0244`][req244], where a build offers that.
+- A device that heats may have a costly look turned off, as [`REQ-0285`][req285] allows.
+- This takes the hand-overs of [`REQ-0170`][req170], [`REQ-0210`][req210], and [`REQ-0211`][req211].
+- A frontend that runs Rustalgia as a core applies its own looks; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req170]: ../../emulation/picture/REQ-0170-turn-a-picture-into-colour-by-one-stated-rule.mdx
+[req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req211]: ../../platforms/showing-the-picture/REQ-0211-scale-by-whole-numbers-and-hide-television-edges.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
+[req362]: REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

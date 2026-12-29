@@ -1,0 +1,93 @@
+---
+id: REQ-0355
+title: Stop a game at a chosen point and show the machine
+category: features
+subcategory: cheats-and-tools
+seeds: [F-15]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Stop a game at a chosen point and show the machine
+
+## Statement
+
+Rustalgia could let the player have a game stop when it reaches a chosen instruction or reads
+or writes a chosen place in memory, see the emulated machine's registers and memory at that stop, run one instruction,
+and go on, with nothing in the machine changed by the looking.
+
+## Rationale
+
+- People who write programs for the old consoles, and people who find faults in Rustalgia,
+  need to see inside the emulated machine (inference).
+  Of the twelve popular emulators studied, a debugger or developer tools are in "8
+  (three partial)"
+  ([`R1-92`][r192-base]); the research calls it "for developers, not players (inference)" ([`R1-92`][r192-imp]).
+- The stops the studied tools offer are of these kinds.
+  One emulator's "watchpoints are write, read, read-write, change, and write-that-changes" ([`R2-14`][r214-bp]).
+- Looking must not disturb: one project's notes ask that memory reads "should not affect the game" ([`R2-14`][r214-bp]).
+  On real hardware some places change when they are read,
+  so a tool that reads them as the game does alters the run it is showing (inference).
+- A tool that another program can reach is a risk: such a tool "grants memory writes,
+  so an exposed one is remote control of the emulated machine (inference)" ([`R2-14`][r214-gdb]).
+- Source: seed F-15; [`R1-92`][r192-base]; [`R1-92`][r192-imp]; [`R2-14`][r214-bp]; [`R2-14`][r214-gdb].
+
+## Acceptance criteria
+
+- Given a test program whose every instruction and register value the project has written down,
+  and a stop set at one instruction, when the program runs, then it stops before that instruction runs,
+  and the registers shown are those written down for that point.
+- Given a stop set on a write to one place in memory, when the program runs,
+  then it stops at the first instruction that writes there, and the place is shown with its value.
+- Given the program stopped, when the player runs one instruction, then exactly one instruction has run,
+  and the registers shown are those written down for the next point.
+- Given a place in a test program's machine whose value changes when the machine itself reads it,
+  when the player looks at that place ten times at a stop and then goes on,
+  then the result is the same at every later frame as in a run that was never stopped.
+- Given a replay of a test program, when it is played with twenty stops, a look and a single instruction at each,
+  then the result is the same at every frame as in the replay played straight through.
+- Given every setting at its default,
+  when a game is played and another program on the device tries to connect to Rustalgia, then no connection is accepted.
+- Given a build whose look at a place reads it as the game would, when the fourth check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0130`][req130]: a machine can be stopped at any stated moment, and a run cut into stops is the same run.
+- Needs [`REQ-0133`][req133]: a stopped machine's memory is read without changing the machine.
+- Needs [`REQ-0093`][req93]: no command is taken from another program unless the player has let it in.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
+  such as a stop under a condition, a record of every instruction run, going one instruction back,
+  and changing a register or a place in memory from the tool.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-15 reads "Rustalgia could stop a game at a breakpoint and show its registers and memory".
+  It is stated here as what the player can do; a stop on a read or a write, the single instruction,
+  and the looking that changes nothing are added from the research and from the hand-over of [`REQ-0130`][req130].
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- This file looks into the emulated machine, not into Rustalgia itself.
+- Rustalgia may take commands for this from a debugger in another program on the same device.
+  That is off until the player turns it on, and [`REQ-0093`][req93] binds it; the sixth check guards the default.
+- **Legal risk:** what such a tool writes to a file can copy part of a game.
+  The research names "a trace that prints instruction bytes" and "a graphics dump of a commercial game" among things
+  that "each copy part of the game" (an inference of [`R2-14`][r214-legal]).
+  This file asks for nothing to be written to a file; what the detail allows is for RQ2-21, with this risk before it.
+- An achievements service's strict mode bars the tool, and [`REQ-0357`][req357] holds that.
+- ADR 0009 holds how a machine is stopped and looked at.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r214-bp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#breakpoints-conditions-and-side-effect-free-access
+[r214-gdb]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#gdb-stubs-and-debugger-threads
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req93]: ../../legal-privacy-and-security/security/REQ-0093-take-no-command-unless-let-in.mdx
+[req130]: ../../emulation/processors-memory-and-timing/REQ-0130-stop-a-machine-at-any-stated-moment.mdx
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx
