@@ -43,6 +43,11 @@ const { docs, dated = false } = Astro.props;
     border-bottom: 0;
   }
 
+  /* A flex box would show in spite of the attribute. */
+  li[hidden] {
+    display: none;
+  }
+
   a {
     flex: 1 1 18rem;
     text-decoration: none;

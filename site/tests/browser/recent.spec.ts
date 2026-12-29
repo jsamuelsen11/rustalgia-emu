@@ -1,0 +1,200 @@
+/** The landing page's "Recently changed" list: day by day, in a window counted back from the reader's day. */
+import { expect, type Page, test } from '@playwright/test';
+import { daysBefore } from '../../src/lib/recent-window';
+import { expectAccessible } from './axe';
+
+const DAY = 86_400_000;
+
+// The reader's day is then the day of the time a test sets.
+test.use({ timezoneId: 'UTC' });
+
+const part = (page: Page) => page.locator('[data-part="recent"]');
+const box = (page: Page) => page.getByRole('region', { name: 'Recently changed documents' });
+const days = (page: Page) => part(page).locator('details[data-day]');
+const shownDays = (page: Page) => part(page).locator('details[data-day]:visible');
+const count = (page: Page) => part(page).getByRole('status');
+const select = (page: Page) => page.getByRole('combobox', { name: 'Show the last' });
+const wider = (page: Page) => part(page).getByRole('button');
+
+/** Every written day and the number of its entries, newest first. */
+const written = (page: Page) =>
+  days(page).evaluateAll((all) =>
+    all.map((day) => ({ day: day.getAttribute('data-day') ?? '', entries: day.querySelectorAll('li').length })),
+  );
+
+/** Opens the landing page as a reader would whose day is `after` days after that of the newest document. */
+async function visit(page: Page, after = 0): Promise<string> {
+  await page.goto('');
+  const newest = (await days(page).first().getAttribute('data-day')) ?? '';
+  await page.clock.setFixedTime(new Date(Date.parse(`${newest}T12:00:00Z`) + after * DAY));
+  await page.reload();
+  return newest;
+}
+
+/** The written days at most `window` days before `today`, and the count line they call for. */
+async function inside(page: Page, today: string, window: number) {
+  const found = (await written(page)).filter(({ day }) => daysBefore(today, day) <= window);
+  const entries = found.reduce((sum, day) => sum + day.entries, 0);
+  const noun = entries === 1 ? 'document' : 'documents';
+  return { days: found.map(({ day }) => day), line: `${String(entries)} ${noun} in the last ${String(window)} days` };
+}
+
+const shownNames = (page: Page) => shownDays(page).evaluateAll((all) => all.map((day) => day.getAttribute('data-day')));
+
+function errorsOf(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      errors.push(message.text());
+    }
+  });
+  return errors;
+}
+
+test('shows the days of the last week, and says how many documents they hold', async ({ page }) => {
+  const today = await visit(page);
+  await expect(select(page)).toHaveValue('7');
+  const week = await inside(page, today, 7);
+  // A week is less than what the build wrote, so some days are left out.
+  expect((await written(page)).length).toBeGreaterThan(week.days.length);
+  expect(await shownNames(page)).toEqual(week.days);
+  await expect(count(page)).toHaveText(week.line);
+  await expect(wider(page)).toHaveCount(0);
+});
+
+test('opens the newest day only, and each summary gives its day and its count', async ({ page }) => {
+  await visit(page);
+  const all = await written(page);
+  expect(all.length).toBeGreaterThan(1);
+  await expect(days(page).first()).toHaveAttribute('open', '');
+  await expect(part(page).locator('details[data-day][open]')).toHaveCount(1);
+  await expect(days(page).locator('summary')).toHaveText(
+    all.map(({ day, entries }) => `${day} · ${String(entries)} ${entries === 1 ? 'document' : 'documents'}`),
+  );
+  await expect(days(page).first().locator('summary time')).toHaveAttribute('datetime', all[0]?.day ?? 'none');
+});
+
+test('shows a wider window when one is chosen, and holds the choice after a reload', async ({ page }) => {
+  const today = await visit(page);
+  const week = await inside(page, today, 7);
+  const month = await inside(page, today, 30);
+  expect(month.days.length).toBeGreaterThan(week.days.length);
+  await select(page).selectOption({ label: '30 days' });
+  for (const when of ['at once', 'after a reload']) {
+    if (when === 'after a reload') {
+      await page.reload();
+    }
+    await expect(select(page), when).toHaveValue('30');
+    expect(await shownNames(page), when).toEqual(month.days);
+    await expect(count(page), when).toHaveText(month.line);
+  }
+});
+
+test('offers the next wider window when a window holds nothing, and lists the eight newest', async ({ page }) => {
+  await visit(page, 200);
+  for (const [window, next] of [
+    [7, 14],
+    [14, 30],
+    [30, 90],
+    [90, undefined],
+  ] as const) {
+    await expect(select(page)).toHaveValue(String(window));
+    await expect(count(page)).toHaveText(`Nothing changed in the last ${String(window)} days.`);
+    await expect(shownDays(page).first()).toHaveAttribute('open', '');
+    // The counts of the summaries are those of the entries listed under them.
+    const listed = await shownDays(page).evaluateAll((all) =>
+      all.map((day) => ({
+        said: Number(/· (\d+)/.exec(day.querySelector('summary')?.textContent ?? '')?.[1]),
+        entries: day.querySelectorAll('li:not([hidden])').length,
+      })),
+    );
+    expect(listed.reduce((sum, { entries }) => sum + entries, 0)).toBe(8);
+    for (const { said, entries } of listed) {
+      expect(said).toBe(entries);
+    }
+    if (next === undefined) {
+      await expect(wider(page)).toHaveCount(0);
+    } else {
+      await wider(page)
+        .filter({ hasText: `Show ${String(next)} days` })
+        .click();
+      // The button that was pressed is gone or changed, so the focus goes to the list of windows.
+      await expect(select(page)).toBeFocused();
+    }
+  }
+});
+
+test('shows every entry of a day again once a window holds something', async ({ page }) => {
+  await visit(page, 20);
+  await expect(count(page)).toHaveText('Nothing changed in the last 7 days.');
+  await select(page).selectOption({ label: '30 days' });
+  const all = await written(page);
+  await expect(part(page).locator('li[hidden]')).toHaveCount(0);
+  await expect(days(page).first().locator('summary')).toContainText(`· ${String(all[0]?.entries)} `);
+});
+
+test('counts back from the day where the reader is, not from that of another zone', async ({ browser, baseURL }) => {
+  // Fourteen hours ahead of UTC: noon UTC is already the next day there.
+  const context = await browser.newContext({ timezoneId: 'Pacific/Kiritimati', ...(baseURL ? { baseURL } : {}) });
+  const page = await context.newPage();
+  await visit(page, 7);
+  await expect(count(page)).toHaveText('Nothing changed in the last 7 days.');
+  await context.close();
+});
+
+test('takes a stored value that is not a window as the default, without an error', async ({ page }) => {
+  const errors = errorsOf(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('recent-days', '3');
+  });
+  const today = await visit(page);
+  await expect(select(page)).toHaveValue('7');
+  await expect(count(page)).toHaveText((await inside(page, today, 7)).line);
+  expect(errors).toEqual([]);
+});
+
+test('works without an error when storage is blocked', async ({ page }) => {
+  const errors = errorsOf(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get: () => {
+        throw new DOMException('blocked', 'SecurityError');
+      },
+    });
+  });
+  const today = await visit(page);
+  await select(page).selectOption({ label: '30 days' });
+  await expect(count(page)).toHaveText((await inside(page, today, 30)).line);
+  expect(errors).toEqual([]);
+});
+
+test('scrolls in a box that a keyboard can reach, and is accessible', async ({ page }) => {
+  await visit(page);
+  await select(page).selectOption({ label: '90 days' });
+  await days(page).evaluateAll((all) => {
+    for (const day of all) {
+      day.setAttribute('open', '');
+    }
+  });
+  const [scroll, client] = await box(page).evaluate((element) => [element.scrollHeight, element.clientHeight]);
+  expect(scroll).toBeGreaterThan(client);
+  await box(page).focus();
+  await expect(box(page)).toBeFocused();
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => box(page).evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expectAccessible(page);
+});
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows every written day, with no window control, in the scrolling box', async ({ page }) => {
+    await page.goto('');
+    await expect(select(page)).toBeHidden();
+    await expect(shownDays(page)).toHaveCount(await days(page).count());
+    await expect(days(page).first()).toHaveAttribute('open', '');
+    const [scroll, client] = await box(page).evaluate((element) => [element.scrollHeight, element.clientHeight]);
+    expect(scroll).toBeGreaterThan(client);
+  });
+});

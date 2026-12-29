@@ -1,16 +1,195 @@
 ---
 import type { DocRecord } from '../../lib/doc-records';
-import { recentDocs } from '../../lib/landing';
+import { recentWindow } from '../../lib/landing';
+import { DEFAULT_WINDOW, WINDOWS } from '../../lib/recent-window';
 import DocList from '../DocList.astro';
 
 interface Props {
   records: DocRecord[];
 }
 
-const SHOWN = 8;
+// The day of the build, in UTC. The script counts again from the reader's own day.
+const today = new Date().toISOString().slice(0, 10);
+// Every one of them has a date.
+const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date = '' }) => date)];
 ---
 
 <section aria-labelledby="recent" data-part="recent">
   <h2 id="recent">Recently changed</h2>
-  <DocList docs={recentDocs(Astro.props.records, SHOWN)} dated />
+  <div class="window" data-recent-window hidden>
+    <label for="recent-days">Show the last</label>
+    <select id="recent-days" class="input" autocomplete="off">
+      {WINDOWS.map((window) => (
+        <option value={window} selected={window === DEFAULT_WINDOW}>{`${String(window)} days`}</option>
+      ))}
+    </select>
+  </div>
+  <!-- The script writes here; the line is on the page from the start, so that each change of it is read out. -->
+  <div class="count">
+    <p role="status" data-recent-count></p>
+  </div>
+  <!-- A section with a name is a region. -->
+  <section class="box" aria-label="Recently changed documents" data-recent-box>
+    {days.map(([day, docs], position) => (
+      <details data-day={day} open={position === 0}>
+        <summary class="caret">
+          <span>
+            <time datetime={day}>{day}</time>{' '}
+            <span
+              data-recent-day-count
+            >{`· ${String(docs.length)} ${docs.length === 1 ? 'document' : 'documents'}`}</span>
+          </span>
+        </summary>
+        <DocList docs={docs} dated />
+      </details>
+    ))}
+  </section>
 </section>
+
+<script>
+  import { inWindow, nextWindow, windowOf } from '../../lib/recent-window';
+
+  /** How many documents are listed when the window holds nothing, so that the box is never empty. */
+  const FLOOR = 8;
+  const KEY = 'recent-days';
+
+  const part = document.querySelector<HTMLElement>('[data-part="recent"]');
+  const row = part?.querySelector<HTMLElement>('[data-recent-window]');
+  const select = row?.querySelector('select');
+  const line = part?.querySelector<HTMLElement>('[data-recent-count]');
+
+  // The box scrolls, so a keyboard must reach it. Without scripts the links in it take the focus and scroll it.
+  const box = part?.querySelector<HTMLElement>('[data-recent-box]');
+  if (box) {
+    box.tabIndex = 0;
+  }
+
+  if (part && row && select && line) {
+    const days = [...part.querySelectorAll<HTMLDetailsElement>('details[data-day]')];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button';
+
+    const documents = (count: number): string => `${String(count)} ${count === 1 ? 'document' : 'documents'}`;
+
+    /** The reader's own day, as `YYYY-MM-DD`. */
+    const localDay = (): string => {
+      const now = new Date();
+      const two = (number: number): string => String(number).padStart(2, '0');
+      return `${String(now.getFullYear())}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    };
+
+    const show = (window: number): void => {
+      const today = localDay();
+      const inside = new Set(days.filter((day) => inWindow(day.dataset['day'] ?? '', today, window)));
+      let room = FLOOR;
+      let listed = 0;
+      for (const day of days) {
+        const items = [...day.querySelectorAll('li')];
+        // All of a day in the window; with an empty window, the newest entries up to the floor.
+        const count = inside.size > 0 ? (inside.has(day) ? items.length : 0) : Math.min(room, items.length);
+        room -= count;
+        listed += count;
+        day.hidden = count === 0;
+        for (const [position, item] of items.entries()) {
+          item.hidden = count > 0 && position >= count;
+        }
+        const said = day.querySelector('[data-recent-day-count]');
+        if (said && count > 0) {
+          said.textContent = `· ${documents(count)}`;
+        }
+      }
+      const newest = days.find((day) => !day.hidden);
+      if (newest) {
+        newest.open = true;
+      }
+
+      const last = `in the last ${String(window)} days`;
+      line.textContent = inside.size > 0 ? `${documents(listed)} ${last}` : `Nothing changed ${last}.`;
+      const next = inside.size > 0 ? undefined : nextWindow(window);
+      if (next === undefined) {
+        button.remove();
+      } else {
+        button.textContent = `Show ${String(next)} days`;
+        line.after(button);
+      }
+    };
+
+    const choose = (window: number): void => {
+      select.value = String(window);
+      show(window);
+      try {
+        localStorage.setItem(KEY, String(window));
+      } catch {
+        // Storage can be blocked; the choice then lasts for this page only.
+      }
+    };
+
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(KEY);
+    } catch {
+      // Storage can be blocked; it then counts as empty.
+    }
+    select.value = String(windowOf(stored));
+    show(windowOf(stored));
+    row.hidden = false;
+
+    select.addEventListener('change', () => choose(windowOf(select.value)));
+    button.addEventListener('click', () => {
+      const next = nextWindow(windowOf(select.value));
+      if (next !== undefined) {
+        // The button goes, or changes what it does, so the focus moves to the list of windows.
+        select.focus();
+        choose(next);
+      }
+    });
+  }
+</script>
+
+<style>
+  .window,
+  .count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .window[hidden] {
+    display: none;
+  }
+
+  .count {
+    margin-block: 0.5rem;
+  }
+
+  .count p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  /* About as tall, with what is above it, as the "Progress" part beside it. The days scroll in it. */
+  .box {
+    max-height: 15rem;
+    overflow-y: auto;
+    padding-inline: 0.75rem;
+    scrollbar-width: thin;
+    box-shadow: var(--frame);
+    margin: 2px;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

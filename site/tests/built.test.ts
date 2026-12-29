@@ -13,7 +13,7 @@ import { kindOf, type DocRecord } from '../src/lib/doc-records';
 import { DOCS_URL, listDocuments } from '../src/lib/docs-source';
 import { BASE } from '../src/lib/doc-links';
 import { EVERYDAY_WORDS, GLOSSARY_ROUTE } from '../src/lib/glossary';
-import { countsByKind, recentDocs, statusMeanings } from '../src/lib/landing';
+import { countsByKind, recentWindow, statusMeanings } from '../src/lib/landing';
 import { routeFor } from '../src/lib/routes';
 import { STATUSES } from '../src/lib/status';
 
@@ -491,17 +491,26 @@ describe('the landing page', async () => {
     expect(shown).toEqual(expected);
   });
 
-  it('lists the eight documents changed last, each with the status and date of its file', () => {
+  it('lists, day by day, the documents of the last 90 days, each with the status and date of its file', () => {
     const shown = $('[data-part="recent"] li')
       .map((_, item) => ({
         href: $(item).find('a').attr('href'),
         status: $(item).find('.badge').text(),
         date: $(item).find('time').attr('datetime'),
+        day: $(item).closest('details').attr('data-day'),
       }))
       .get();
-    expect(shown).toHaveLength(8);
+    // The day of the build, in UTC.
+    const expected = recentWindow(all, new Date().toISOString().slice(0, 10));
+    expect(shown.length).toBeGreaterThanOrEqual(8);
     expect(shown).toEqual(
-      recentDocs(all, 8).map(({ route, status, date }) => ({ href: `${BASE}/${route}`, status, date })),
+      expected.map(({ route, status, date }) => ({ href: `${BASE}/${route}`, status, date, day: date })),
+    );
+    const groups = $('[data-part="recent"] details');
+    expect(groups.map((_, group) => $(group).attr('data-day')).get()).toEqual([...new Set(shown.map((s) => s.day))]);
+    // Only the newest is open.
+    expect(groups.map((_, group) => $(group).attr('open') !== undefined).get()).toEqual(
+      groups.map((index) => index === 0).get(),
     );
   });
 
@@ -576,8 +585,14 @@ describe('the landing page', async () => {
     expect(readme).toContain(statement);
   });
 
-  it('is complete without scripts: nothing in it is hidden, and it has no control that needs one', () => {
-    expect($('main, footer').find('[hidden], button, input, select, dialog, template')).toHaveLength(0);
+  it('is complete without scripts: it hides only the list of windows, and has no other control that needs one', () => {
+    expect($('main, footer').find('button, input, dialog, template')).toHaveLength(0);
+    const hidden = $('main, footer').find('[hidden]');
+    expect(hidden).toHaveLength(1);
+    expect(hidden.is('[data-part="recent"] [data-recent-window]')).toBe(true);
+    const selects = $('main, footer').find('select');
+    expect(selects).toHaveLength(1);
+    expect(selects.closest('[hidden]')).toHaveLength(1);
   });
 });
 
