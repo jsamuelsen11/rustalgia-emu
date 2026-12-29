@@ -1,0 +1,83 @@
+---
+id: REQ-0289
+title: Keep every accuracy test passing once it passes
+category: testing
+subcategory: accuracy-gate
+seeds: [Q-01]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Keep every accuracy test passing once it passes
+
+## Statement
+
+A build of Rustalgia must give, on every [accuracy test][g-acc], the outcome recorded for that test in that build,
+a pass or a failure, and a release must pass every accuracy test that an earlier release passed,
+unless the test has been withdrawn with a stated reason.
+
+## Rationale
+
+- The research sets one floor for accuracy, "Never below pinned results", beside a goal of full passes
+  ([`R6-02`][r602-rec]), and the owner adopted both on 2026-12-14.
+- A recorded result for each test shows one fault in either direction.
+  In the project's own trial an unfinished Game Boy passed 42 of 103 tests, failed 35, and ran out of time on 26;
+  one change to its timer turned a passing test to a failure and changed a second from its expected failure,
+  and the check reported those two tests and no others ([`R5-05`][s505-res]).
+- Of the studied projects only one makes tests recorded on a console block a change;
+  the note calls its "pass list that grows" part of the strongest gate it found (inference, in [`R2-15`][r215-harn]).
+- A count alone can stay level while one test is lost and another gained.
+  A result for each test cannot (inference from the trial above; this file's).
+- Source: [`R6-02`][r602-rec]; [`R6-02`][r602-acc]; [`R2-15`][r215-harn]; [`R5-05`][s505-res];
+  the owner's decisions of 2026-12-14 and 2026-12-28.
+
+## Acceptance criteria
+
+- Given a build and the record of its accuracy tests, when every test runs,
+  then each test gives the outcome recorded for it.
+- Given a build in which a test recorded as passing fails, when the check runs, then it fails and names the test.
+- Given a build in which a test recorded as failing passes, when the check runs, then it fails and names the test,
+  until the record says that the test passes.
+- Given two releases, when the tests that each passed are compared,
+  then every test the earlier passed either passes in the later or is recorded as withdrawn, with a reason.
+- Given a later release that fails a test an earlier one passed, with no withdrawal recorded, when the two are compared,
+  then the check fails.
+
+## Notes
+
+- The owner decided on 2026-12-28 that a seed worded as a rule about the work is written as a quality of a build
+  or of a release.
+  Seed Q-01's check, "the manifest gate on every pull request", is how the work is done,
+  and is turned down here as a development decision.
+  ADR 0016 holds it: "No pull request may pass fewer tests of a suite than its pinned expected result".
+- The seed counts: "never pass fewer tests of any suite than its pinned expected result".
+  This file speaks of each test, since a count lets one test be traded for another.
+  The pull request lists that choice.
+- That a test recorded as failing must not pass unrecorded, the third criterion, is this file's rule;
+  it follows from "the outcome recorded", and the pull request lists it.
+- "Outcome" here is a pass or a failure on Rustalgia.
+  A test's "expected result" in [`REQ-0292`][req292] is another thing: what the test's reference gave.
+- The seed's aim, full passes where a real console is the measure, is [`REQ-0290`][req290];
+  a console with no such test is [`REQ-0291`][req291]'s.
+- What is recorded of each test is [`REQ-0292`][req292]'s.
+  Which tests bind which console is for RQ4-02.
+  Whether a test that did not run counts as failed is for RQ2-15.
+- A test is withdrawn when it is found wrong for the model emulated, or when the project may no longer run it.
+  The reason stands in the record, where a reader of two releases can find it.
+- No check here needs a game, a firmware file, or a key; [`REQ-0294`][req294] holds that.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-harn]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#harnesses-in-the-studied-projects-and-which-ones-gate-a-merge
+[r602-acc]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#accuracy
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req290]: REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req291]: REQ-0291-state-the-accuracy-of-a-console-no-test-checks-against-hardware.mdx
+[req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req294]: REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[s505-res]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#results

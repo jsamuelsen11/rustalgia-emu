@@ -1,0 +1,81 @@
+---
+id: REQ-0291
+title: State the accuracy of a console that no test checks against hardware
+category: testing
+subcategory: accuracy-gate
+seeds: [Q-01]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# State the accuracy of a console that no test checks against hardware
+
+## Statement
+
+For the 3DS, the Sega CD, the 32X, the Saturn, the Dreamcast, the GameCube, the graphics chip of the PS2,
+and any other console or part of one
+that has no [accuracy test][g-acc] whose expected result was taken from a real console of its model,
+Rustalgia must state which accuracy tests, at least one, measure it, what each test's expected result was taken from,
+and the result it must reach on each, set from a measurement of Rustalgia's own build.
+
+## Rationale
+
+- For these consoles the research found "No published hardware-referenced results" ([`R6-01`][r601-oracle]),
+  and the PS2's graphics chip "has no public hardware test,
+  so no accuracy target for it can be set before a measurement" ([`R6-02`][r602-acc]).
+- The research therefore gives them no aim: they "are pinned against regressions and compared with published results,
+  with no pass target", and the graphics chip "gets no accuracy target until a measurement exists"
+  (inference, in [`R6-02`][r602-rec]).
+- With no aim, nothing says how accurate such a console has to be:
+  [`REQ-0290`][req290] asks nothing of a console with no test taken from a real console,
+  and [`REQ-0289`][req289] only keeps what was reached.
+  A stated level, measured first, closes that gap (the project's judgement; no research note sets the levels).
+- The project has no console to measure and none will be bought for it ([`R6-01`][r601-oracle]),
+  so the level rests on tests others publish and on agreement between emulators,
+  which shows agreement and not correctness (inference, in [`R6-01`][r601-oracle] and [`R6-02`][r602-acc]).
+- Source: [`R6-01`][r601-oracle]; [`R6-02`][r602-acc]; [`R6-02`][r602-rec]; the requirements roadmap, item RQ2-08.
+  That a level is stated at all, and what each level is, rest on no research note; they are the project's judgement.
+
+## Acceptance criteria
+
+- Given a release that emulates one of the consoles or parts named, when its statement of accuracy is read,
+  then it names at least one accuracy test, what each test's expected result was taken from,
+  and the result required on each.
+- Given that statement, when the tests it names run on the release, then each gives the required result.
+- Given a required result, when the measurements of Rustalgia's builds are read,
+  then one of them shows a build reaching that result.
+- Given a release that emulates one of the consoles or parts named and states nothing for it,
+  when the release is checked, then the check fails.
+- Given a console that the list above does not name, that has no accuracy test taken from a real console of its model,
+  and for which a release states nothing, when the release is checked, then the check fails.
+
+## Notes
+
+- Proposed as `provisional`: the statement holds the rule and no level yet, since no such console has been measured.
+  Each console's first measurement of its tests on Rustalgia's own build sets its level,
+  and that level is then added to this file.
+  The measurements need no machine beyond the owner's laptop.
+- Seed Q-01 touches this and asks less.
+  It says that consoles "graded Weak are pinned against regressions with no pass aim";
+  the requirements roadmap adds that each is given an aim from a measurement.
+  Its words "before the console is called done" speak of the order of work and are left out:
+  this file says what is true of a release that holds the console.
+- The list in the statement is the research's grade of Weak, with the PS2's graphics chip ([`R6-01`][r601-oracle]).
+  A console leaves the list when a test taken from a real console of its model exists;
+  [`REQ-0290`][req290] then asks for it, and this file is changed.
+- Which tests those are for each console is for RQ4-02; this file holds the rule and, in time, the levels.
+- Risk: a level set from the project's own measurement can be set low.
+  The statement says what each test is measured against so that a reader can judge the level.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles
+[r602-acc]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#accuracy
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req290]: REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
