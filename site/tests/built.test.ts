@@ -505,7 +505,7 @@ describe('the landing page', async () => {
         const bar = $(item).find('[role="img"]');
         const words = $(item).find('p').text();
         const [, done, total] = /^(\d+) of (\d+) done/.exec(words) ?? [];
-        expect(bar.attr('aria-label')).toBe(`${$(item).find('a').text()}: ${words}`);
+        expect(bar.attr('aria-label')).toBe(`${$(item).find('a').text()}: ${words.replaceAll(' · ', ', ')}`);
         return {
           href: $(item).find('a').attr('href'),
           status: $(item).find('.badge').text(),
@@ -772,7 +772,18 @@ describe('the look of every page', async () => {
   it('publishes a notice for every package that the packages in its scripts depend on', () => {
     const published = readFileSync(join(DIST, 'third-party-notices.txt'), 'utf8');
     expect(published).toMatch(/^This list is built from the packages installed when the site was built/);
-    expect(published).not.toContain('Not covered');
+    // Before the contents, it names what it is known to leave out.
+    const [introduction = ''] = published.split('\nContents\n');
+    const missing = introduction.slice(introduction.indexOf('\nKnown to be missing:\n')).replaceAll(/\s+/g, ' ');
+    for (const words of [
+      '@mermaid-js/parser: langium, chevrotain-allstar, vscode-jsonrpc, vscode-languageserver-protocol, ' +
+        'vscode-languageserver-types, vscode-languageserver-textdocument, and vscode-uri. ' +
+        'Those files hold lodash-es too, which is in this list only because another package depends on it.',
+      'mermaid: fastdom and js-yaml.',
+      'The Rust crates compiled into the WebAssembly of pagefind, which were not examined.',
+    ]) {
+      expect(missing).toContain(words);
+    }
     const contents = /^Contents\n=+\n\n([\s\S]*?)\n\n/m.exec(published)?.[1]?.split('\n') ?? [];
     const listed = contents.map((line) => /^(\S+ \S+): (\S.*)$/.exec(line)?.[1] ?? line);
     expect(new Set(listed).size).toBe(listed.length);
@@ -806,8 +817,12 @@ describe('the look of every page', async () => {
       expect(published.split(`\n${label}\n${'='.repeat(label.length)}\n\nLicence: ${licence}\n\n`)).toHaveLength(2);
     }
     // Only Mermaid depends on this one.
-    const elk = listed.find((label) => label.startsWith('elkjs ')) ?? 'no elkjs';
-    expect(published.split(`\n${elk}\n`)[1]).toContain('Eclipse Public License');
+    const elk = others.findIndex((label) => label.startsWith('elkjs '));
+    expect(elk).toBeGreaterThan(-1);
+    const startOf = (label: string | undefined): number =>
+      label === undefined ? published.length : published.indexOf(`\n${label}\n${'='.repeat(label.length)}\n`);
+    const elkPart = published.slice(startOf(others[elk]), startOf(others[elk + 1]));
+    expect(elkPart).toContain('Eclipse Public License');
   });
 
   // Other packages choose the copy of these three that ships. The page reads the site's own direct one, so the two

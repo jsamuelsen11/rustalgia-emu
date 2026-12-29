@@ -31,7 +31,7 @@ const { name, columns, rows, statuses, kinds } = Astro.props.index;
       <label>
         Kind
         <select class="input" name="index-kind" data-index-kind>
-          <option value="">Any kind ({rows.length})</option>
+          <option value="">any ({rows.length})</option>
           {kinds.map(({ kind, count }) => (
             <option value={kind}>{`${kind} (${String(count)})`}</option>
           ))}
@@ -384,11 +384,12 @@ const { name, columns, rows, statuses, kinds } = Astro.props.index;
   }
 
   /*
-   * A table with a Kind column has seven, which leave a title little room in the column of text, as wide as it is
-   * beside two side panels. The category and the date go, and the list sorts by them. The text filter still reads them.
+   * A table with a Kind column has seven, which leave a title under 14rem in a table narrower than this. The category
+   * and the date go, and the list sorts by them. The text filter still reads them. Without scripts there is no list,
+   * so they stay: the filter shows once the script runs.
    */
-  @container (40rem <= width <= 44rem) {
-    .scroller:has(th.kind) :is(.category, .date) {
+  @container (40rem <= width < 53rem) {
+    .filter:not([hidden]) ~ .scroller:has(th.kind) :is(.category, .date) {
       display: none;
     }
 

@@ -19,16 +19,18 @@ const ROADMAPS = FILES.toSorted().map((file) => {
 const ITEMS = itemsOf(ROADMAPS);
 const CASES = ROADMAPS.map(({ route, title }) => {
   const counts = tally(ITEMS.get(route) ?? []);
-  return { route, title, counts, words: summaryOf(counts) };
+  return { route, title, counts, words: summaryOf(counts), name: `${title}: ${summaryOf(counts, ', ')}` };
 }).filter(({ counts }) => counts.total > 0);
 
 /** The bars that have a segment: one of a roadmap with nothing done has none. */
 const DRAWN = '[role="img"]:has([data-state])';
+/** The width of one cell of a pattern: the least width of the first segment. */
+const CELL = 8;
 /** The least width of a segment after the first: a gap and one whole cell of its pattern. */
 const LEAST = 10;
 
-const barIn = (scope: Page | Locator, { title, words }: (typeof CASES)[number]) =>
-  scope.getByRole('img', { name: `${title}: ${words}`, exact: true });
+const barIn = (scope: Page | Locator, { name }: (typeof CASES)[number]) =>
+  scope.getByRole('img', { name, exact: true });
 
 /** The width of each segment of a bar, by state, and of the bar, in pixels. */
 const widthsOf = (bar: Locator) =>
@@ -85,22 +87,33 @@ for (const where of ['the landing page', 'its own page'] as const) {
         expect(Math.abs((segments[state] ?? 0) - width), `${roadmap.title}: ${state}`).toBeLessThan(2.5);
       }
       const filled = Object.values(segments).reduce((sum, width) => sum + width, 0);
-      expect(filled / whole, roadmap.title).toBeCloseTo((closed + started) / total, 2);
+      // A share too small to show the patterns is drawn as wide as a cell of each.
+      const least = present.length === 0 ? 0 : CELL + LEAST * (present.length - 1);
+      const share = Math.max((closed + started) / total, least / whole);
+      expect(filled / whole, roadmap.title).toBeCloseTo(share, 2);
     }
   });
 }
 
 test('the bar of a roadmap with only done and deferred items is full', async ({ page }) => {
-  const finished = CASES.filter(({ counts }) => counts.closed === counts.total);
-  expect(finished.length).toBeGreaterThan(0);
   await page.goto('');
-  for (const roadmap of finished) {
-    const gap = await barIn(page, roadmap).evaluate((bar) => {
-      const last = [...bar.querySelectorAll('[data-state]')].at(-1);
-      return bar.getBoundingClientRect().right - (last?.getBoundingClientRect().right ?? 0);
+  const expectFull = async (bar: Locator, title: string) => {
+    const gap = await bar.evaluate((element) => {
+      const last = [...element.querySelectorAll('[data-state]')].at(-1);
+      return element.getBoundingClientRect().right - (last?.getBoundingClientRect().right ?? 0);
     });
-    expect(Math.abs(gap), roadmap.title).toBeLessThan(0.5);
+    expect(Math.abs(gap), title).toBeLessThan(0.5);
+  };
+  for (const roadmap of CASES.filter(({ counts }) => counts.closed === counts.total)) {
+    await expectFull(barIn(page, roadmap), roadmap.title);
   }
+  // There may be no such roadmap today, so one is drawn as well.
+  const bar = page.locator(`[data-part="progress"] ${DRAWN}`).first();
+  await drawSegments(bar, { done: '97%', deferred: '3%' });
+  await bar.locator('.fill').evaluate((fill) => {
+    fill.style.setProperty('--share', '100%');
+  });
+  await expectFull(bar, 'drawn');
 });
 
 test('the bar is above the text on a roadmap, and on no other document', async ({ page }) => {

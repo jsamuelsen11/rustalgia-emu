@@ -10,13 +10,15 @@ interface Props {
 
 const { title, counts } = Astro.props;
 const words = summaryOf(counts);
+// Some screen readers say "middle dot" for the sign between the visible counts.
+const name = `${title}: ${summaryOf(counts, ', ')}`;
 const segments = (['done', 'started', 'deferred'] as const).filter((state) => counts[state] > 0);
 const filled = segments.reduce((sum, state) => sum + counts[state], 0);
 const largest = segments.toSorted((a, b) => counts[b] - counts[a])[0];
 const share = (count: number, whole: number): string => `--share: ${String((100 * count) / whole)}%`;
 ---
 
-<div class="bar" role="img" aria-label={`${title}: ${words}`}>
+<div class="bar" role="img" aria-label={name}>
   {filled > 0 && (
     <span class="fill" style={share(filled, counts.total)}>
       {segments.map((state) => (
@@ -25,7 +27,7 @@ const share = (count: number, whole: number): string => `--share: ${String((100 
     </span>
   )}
 </div>
-<!-- The name of the bar has the same words, so a screen reader would read them twice. -->
+<!-- The name of the bar has the same counts, so a screen reader would read them twice. -->
 <p aria-hidden="true">{words}</p>
 
 <style>

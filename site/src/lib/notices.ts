@@ -1,12 +1,12 @@
 /** The installed packages behind a page's scripts, found through `node_modules`, and what each says of its licence. */
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 
 interface Manifest {
   name: string;
   version: string;
-  license?: string | { type?: string };
-  licenses?: { type?: string }[];
+  license?: string | { type?: string } | null;
+  licenses?: ({ type?: string } | null)[] | null;
   dependencies?: Record<string, string>;
   optionalDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
@@ -26,7 +26,7 @@ const manifestOf = (folder: string): Manifest =>
   JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as Manifest;
 
 function declaredLicence({ license, licenses }: Manifest): string | undefined {
-  const names = [license, ...(licenses ?? [])].map((each) => (typeof each === 'object' ? each.type : each));
+  const names = [license, ...(licenses ?? [])].map((each) => (typeof each === 'object' ? each?.type : each));
   // npm's word for a package that nobody may use is no licence.
   return names.filter((name) => name && name !== 'UNLICENSED').join(' OR ') || undefined;
 }
@@ -41,24 +41,32 @@ export function packageAt(folder: string): InstalledPackage {
   };
 }
 
-/** The folder that Node would load `name` from for a file in `from`: the nearest `node_modules` that has it. */
-function resolvePackage(from: string, name: string): string | undefined {
-  for (let folder = from; ; folder = dirname(folder)) {
+/**
+ * The folder that Node would load `name` from for a file in `from`: the nearest `node_modules` that has it. Node also
+ * looks in the folders above the project, whose packages are not the project's, so this stops at the project's.
+ */
+function resolvePackage(project: string, from: string, name: string): string | undefined {
+  for (let folder = from; folder === project || folder.startsWith(project + sep); folder = dirname(folder)) {
     const candidate = join(folder, 'node_modules', name);
     if (existsSync(join(candidate, 'package.json'))) {
       return realpathSync(candidate);
     }
-    if (folder === dirname(folder)) {
-      return undefined;
-    }
   }
+  return undefined;
 }
 
 /**
  * The packages in `roots` and all they depend on, by name and version, each version once. A peer or an optional
- * dependency counts when it is installed. `skipped` names packages that are not followed.
+ * dependency counts when it is installed in `modules`, the project's `node_modules`. `skipped` names packages that
+ * are not followed.
  */
-export function installedTree(roots: readonly string[], skipped: readonly string[] = []): InstalledPackage[] {
+export function installedTree(
+  modules: string,
+  roots: readonly string[],
+  skipped: readonly string[] = [],
+): InstalledPackage[] {
+  // The real folder, as those of the packages are: `modules` may be a link.
+  const project = dirname(realpathSync(modules));
   const found = new Map<string, InstalledPackage>();
   const waiting = roots.map((root) => realpathSync(root));
   // The list grows as it is read.
@@ -73,7 +81,7 @@ export function installedTree(roots: readonly string[], skipped: readonly string
       if (skipped.includes(name)) {
         continue;
       }
-      const target = resolvePackage(folder, name);
+      const target = resolvePackage(project, folder, name);
       if (target !== undefined) {
         waiting.push(target);
       } else if (name in dependencies && !(name in optionalDependencies)) {

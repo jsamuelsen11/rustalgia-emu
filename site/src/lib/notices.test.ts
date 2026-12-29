@@ -4,10 +4,13 @@ import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { installedTree, licenceNotice, packageAt } from './notices';
 
+/** A folder with a project in it, and the project's `node_modules`. */
 let root = '';
+let modules = '';
 
 beforeEach(() => {
   root = realpathSync(mkdtempSync(join(tmpdir(), 'notices-')));
+  modules = join(root, 'project', 'node_modules');
 });
 
 afterEach(() => {
@@ -16,7 +19,7 @@ afterEach(() => {
 
 /** Installs a package as pnpm does: its real folder in the store, with links beside it to what it depends on. */
 function install(name: string, version: string, manifest: object = {}, links: Record<string, string> = {}): string {
-  const beside = join(root, '.pnpm', `${name.replace('/', '+')}@${version}`, 'node_modules');
+  const beside = join(modules, '.pnpm', `${name.replace('/', '+')}@${version}`, 'node_modules');
   const folder = join(beside, name);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, 'package.json'), JSON.stringify({ name, version, license: 'MIT', ...manifest }));
@@ -28,7 +31,7 @@ function install(name: string, version: string, manifest: object = {}, links: Re
 }
 
 const labels = (roots: string[], skipped?: string[]): string[] =>
-  installedTree(roots, skipped).map(({ name, version }) => `${name} ${version}`);
+  installedTree(modules, roots, skipped).map(({ name, version }) => `${name} ${version}`);
 
 describe('installedTree', () => {
   it('follows links to every package, once for each version, also around a circle', () => {
@@ -61,9 +64,22 @@ describe('installedTree', () => {
     expect(labels([top], ['peer'])).toEqual(['extra 1.0.0', 'top 1.0.0']);
   });
 
+  it('takes no package from a folder above the project', () => {
+    const beside = join(root, 'node_modules', 'stray');
+    mkdirSync(beside, { recursive: true });
+    writeFileSync(join(beside, 'package.json'), JSON.stringify({ name: 'stray', version: '1.0.0', license: 'MIT' }));
+    expect(labels([install('one', '1.0.0', { optionalDependencies: { stray: '1' } })])).toEqual(['one 1.0.0']);
+    expect(labels([install('two', '1.0.0', { peerDependencies: { stray: '1' } })])).toEqual(['two 1.0.0']);
+    const three = install('three', '1.0.0', { dependencies: { stray: '1' } });
+    expect(() => labels([three])).toThrow(/^stray, which .* is not installed$/);
+    // The project's own folder is the last one searched.
+    symlinkSync(install('stray', '2.0.0'), join(modules, 'stray'));
+    expect(labels([three])).toEqual(['stray 2.0.0', 'three 1.0.0']);
+  });
+
   it('fails on a dependency that is not installed', () => {
     const top = install('top', '1.0.0', { dependencies: { gone: '1' } });
-    expect(() => installedTree([top])).toThrow(/^gone, which .* depends on, is not installed$/);
+    expect(() => installedTree(modules, [top])).toThrow(/^gone, which .* depends on, is not installed$/);
   });
 });
 
@@ -104,7 +120,7 @@ describe('licenceNotice', () => {
     );
   });
 
-  it.each([undefined, 'UNLICENSED'])('fails on a package without a licence: %s', (license) => {
+  it.each([undefined, null, 'UNLICENSED'])('fails on a package without a licence: %s', (license) => {
     expect(() => noticeOf({ license }, {})).toThrow('one 1.0.0 declares no licence and has no licence file');
   });
 });

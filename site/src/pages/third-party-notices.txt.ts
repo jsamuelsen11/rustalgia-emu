@@ -47,7 +47,14 @@ const BUILDS_PAGES = ['astro'];
 const INTRODUCTION = `This list is built from the packages installed when the site was built: those named first, and
 every package that the ones in the site's scripts depend on. It may name a package whose code the build left out.
 Code that a package's authors copied into its files before they published it has a notice here only when that
-package gives one, or when its source is itself in the list.`;
+package gives one, or when its source is itself in the list.
+
+Known to be missing:
+- The packages compiled into the published files of @mermaid-js/parser: langium, chevrotain-allstar, vscode-jsonrpc,
+  vscode-languageserver-protocol, vscode-languageserver-types, vscode-languageserver-textdocument, and vscode-uri.
+  Those files hold lodash-es too, which is in this list only because another package depends on it.
+- The packages compiled into the published files of mermaid: fastdom and js-yaml.
+- The Rust crates compiled into the WebAssembly of pagefind, which were not examined.`;
 
 const part = (title: string, text: string): string => `${title}\n${'='.repeat(title.length)}\n\n${text}\n`;
 
@@ -55,7 +62,9 @@ export const GET: APIRoute = () => {
   const folderOf = (name: string): string => fileURLToPath(new URL(`node_modules/${name}`, root));
   const named = NAMED.map(([title, name, ...files]) => ({ title, files, ...packageAt(folderOf(name)) }));
   const folders = new Set(named.map(({ folder }) => folder));
-  const others = installedTree(IN_BROWSER.map(folderOf), BUILDS_PAGES).filter(({ folder }) => !folders.has(folder));
+  const others = installedTree(folderOf(''), IN_BROWSER.map(folderOf), BUILDS_PAGES).filter(
+    ({ folder }) => !folders.has(folder),
+  );
   const contents = [...named, ...others].map(
     ({ name, version, licence }) => `${name} ${version}: ${licence ?? UNNAMED}`,
   );

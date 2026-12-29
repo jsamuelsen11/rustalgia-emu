@@ -13,14 +13,14 @@ export interface Item {
 
 export type Tally = Record<ItemState, number> & { total: number; closed: number };
 
-/** An item's identifier, in parts: the letters of its roadmap, the digit of its phase, its two digits. */
-const ID = /\b([A-Z]{1,2})(\d)-(\d{2})\b/;
+/** An item's identifier, in parts: the letters of its roadmap, the number of its phase, its two digits. */
+const ID = /\b([A-Z]{1,2})(\d+)-(\d{2})\b/;
 const RANGE = new RegExp(`${ID.source}\\s+to\\s+${ID.source}`, 'g');
 const EVERY_ID = new RegExp(ID.source, 'g');
 /** From "Depends on" to the end of the sentence, over as many lines as it takes. */
 const DEPENDS_ON = /\bDepends\s+on\s([\s\S]*?)(?:\.(?=\s|$)|\n\n|$)/g;
 /** "every item of phases 1, 2, and 4", or "every item in phases 1 to 5". */
-const PHASES = /\bevery item (?:of|in) phases? (\d(?:(?:,? and |, | to )\d)*)/g;
+const PHASES = /\bevery item (?:of|in) phases? (\d+(?:(?:,? and |, | to )\d+)*)/g;
 
 const DEFERRED = /^Deferred by the owner on\b/m;
 const STARTED = /^Started on \d{4}-\d{2}-\d{2}\b/m;
@@ -92,8 +92,8 @@ function partsOf(id: string): { letters: string; phase: number; number: number }
 
 /** The phases a list such as "1, 2, and 4" or "1 to 5" names. */
 function phasesIn(list: string): number[] {
-  const single = [...list.matchAll(/\d/g)].map(([digit]) => Number(digit));
-  const ranges = [...list.matchAll(/(\d) to (\d)/g)].flatMap(([, first, last]) =>
+  const single = [...list.matchAll(/\d+/g)].map(([number]) => Number(number));
+  const ranges = [...list.matchAll(/(\d+) to (\d+)/g)].flatMap(([, first, last]) =>
     Array.from({ length: Math.max(0, Number(last) - Number(first) + 1) }, (_, step) => Number(first) + step),
   );
   return [...single, ...ranges];
@@ -160,11 +160,11 @@ export function talliesOf(roadmaps: { route: string; source: string }[]): Map<st
 }
 
 /** "116 of 119 done · 3 deferred": done first, then each other state that is not zero, in the order of ITEM_STATES. */
-export function summaryOf(counts: Tally): string {
+export function summaryOf(counts: Tally, separator = ' · '): string {
   return [
     `${String(counts.done)} of ${String(counts.total)} done`,
     ...ITEM_STATES.filter((state) => state !== 'done' && counts[state] > 0).map(
       (state) => `${String(counts[state])} ${state}`,
     ),
-  ].join(' · ');
+  ].join(separator);
 }

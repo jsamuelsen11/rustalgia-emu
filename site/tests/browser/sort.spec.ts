@@ -276,6 +276,29 @@ for (const panel of ['sidebar', 'outline']) {
   });
 }
 
+test('leaves a title room in a table with one panel closed', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
+  for (const panel of ['sidebar', 'outline']) {
+    await page.goto('requirements/');
+    await page.evaluate((name) => {
+      localStorage.clear();
+      localStorage.setItem(name, 'closed');
+    }, panel);
+    await page.reload();
+    await expect(page.locator('[data-index-filter]')).toBeVisible();
+    for (const width of [1024, 1100, 1200, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const title = page.locator('[data-index] th.title');
+      // 14rem, about 30 characters.
+      await expect
+        .poll(async () => (await title.boundingBox())?.width, `the ${panel} closed at ${String(width)}`)
+        .toBeGreaterThanOrEqual(224);
+      // Either every heading shows, or the list sorts by those that do not.
+      await expect(sortBy(page)).toBeVisible({ visible: !(await page.locator('[data-index] th.date').isVisible()) });
+    }
+  }
+});
+
 test('has plain headings and the built order without scripts', async ({ page, browser, baseURL }) => {
   await page.goto('adr/');
   const built = await links(page);

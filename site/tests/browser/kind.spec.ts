@@ -25,7 +25,7 @@ test('narrows the requirements by kind, and "Reset" clears it', async ({ page })
   const built = await page.locator('[data-index] td.kind').allTextContents();
   const counted = (kind: string) => built.filter((value) => value.trim() === kind).length;
   await expect(kindList(page).locator('option')).toHaveText([
-    `Any kind (${String(all)})`,
+    `any (${String(all)})`,
     ...KINDS.map((kind) => `${kind} (${String(counted(kind))})`),
   ]);
   for (const kind of KINDS) {
@@ -82,7 +82,7 @@ test('takes no notice of a kind it does not know', async ({ page }) => {
   const all = await total(page);
   await expect(count(page)).toHaveText(`${String(all)} of ${String(all)}`);
   await expect(kindList(page)).toHaveValue('');
-  await expect(kindList(page).locator('option:checked')).toHaveText(/^Any kind/);
+  await expect(kindList(page).locator('option:checked')).toHaveText(/^any \(/);
 });
 
 test('offers no kind on an index whose rows have none', async ({ page }) => {
@@ -100,9 +100,17 @@ test('shows the kinds and no list without scripts', async ({ browser, baseURL, v
   await expect(page.locator('[data-index-kind]')).toHaveCount(1);
   await expect(page.locator('[data-index-kind]')).toBeHidden();
   await expect(rows(page)).toHaveCount(await total(page));
-  // A narrow table hides the column, as it hides the priority.
+  // A narrow table hides the column, as it hides the priority. Beside both panels every column shows, since the list
+  // that would sort by a hidden one needs the script.
   if ((viewport?.width ?? 0) >= 1280) {
-    await expect(rows(page).first().locator('td.kind')).toBeVisible();
+    for (const width of [1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const column of ['kind', 'category', 'date']) {
+        await expect(page.locator(`[data-index] th.${column}`)).toBeVisible();
+      }
+      const scroller = page.locator('[data-index-scroller]');
+      expect(await scroller.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+    }
   }
   await context.close();
 });

@@ -94,6 +94,15 @@ describe('what an item depends on', () => {
     expect(stateWith(text)).toBe('ready');
   });
 
+  it('takes a phase of more than one digit', () => {
+    const roadmap = (text: string) =>
+      read(`- [ ] **D11-01** a\n      ${text}\n- [ ] **D10-02** b\n- [x] **D1-01** c\n- [x] **D2-01** d`)[0];
+    for (const text of ['D10-02', 'D2-01 to D10-03', 'every item of phase 10', 'every item in phases 2 to 10']) {
+      expect(roadmap(`Depends on ${text}.`), text).toEqual({ id: 'D11-01', state: 'waiting' });
+    }
+    expect(roadmap('Depends on every item of phases 1 and 2.')?.state).toBe('ready');
+  });
+
   it('is found in another roadmap, and a phase only in its own', () => {
     const items = itemsOf([
       {
@@ -168,5 +177,6 @@ describe('tally and summaryOf', () => {
       '4 of 13 done · 1 started · 2 ready · 6 waiting',
     );
     expect(summaryOf(countsOf({ ready: 1, dropped: 2 }))).toBe('0 of 1 done · 1 ready · 2 dropped');
+    expect(summaryOf(countsOf({ ready: 1, dropped: 2 }), ', ')).toBe('0 of 1 done, 1 ready, 2 dropped');
   });
 });
