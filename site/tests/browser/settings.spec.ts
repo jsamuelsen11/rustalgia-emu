@@ -5,7 +5,7 @@ import { diagramsDrawn, expectAccessible } from './axe';
 const ADR = 'adr/0009-put-every-core-behind-one-trait-contract-with-host-services/';
 const DEFAULT_ATTRIBUTES = {
   'data-text-size': 'standard',
-  'data-text-width': 'standard',
+  'data-text-width': 'full',
   'data-line-spacing': 'standard',
   'data-typeface': 'sans',
 };
@@ -40,7 +40,7 @@ const CASES = [
     properties: ['--measure', '--measure-wide'],
     choices: [
       { value: 'narrow', label: 'Narrow', expected: [/^30rem$/, /^30rem$/] },
-      { value: 'standard', label: 'Standard', expected: [/^44rem$/, /^44rem$/] },
+      { value: 'medium', label: 'Medium', expected: [/^44rem$/, /^44rem$/] },
       { value: 'full', label: 'Full', expected: [/^44rem$/, /^66rem$/] },
     ],
   },
@@ -121,6 +121,14 @@ for (const { name, group, properties, choices } of CASES) {
   });
 }
 
+test('the text widths are offered from the narrowest to the widest, with the widest chosen', async ({ page }) => {
+  await page.goto(ADR);
+  await opener(page).click();
+  const group = panel(page).getByRole('group', { name: 'Text width' });
+  await expect(group.locator('label')).toHaveText(['Narrow', 'Medium', 'Full']);
+  await expect(radio(page, 'Text width', 'Full')).toBeChecked();
+});
+
 test('a small heading grows with the text, and is never smaller than it', async ({ page }) => {
   await page.goto(ADR);
   await page.locator('.prose').evaluate((prose) => {
@@ -183,7 +191,7 @@ test('"Reset" returns every setting to its default and forgets the choices', asy
   expect(await keys()).toEqual([null, null, null, null]);
   for (const [group, label] of [
     ['Text size', 'Standard'],
-    ['Text width', 'Standard'],
+    ['Text width', 'Full'],
     ['Line spacing', 'Standard'],
     ['Typeface', 'Sans'],
   ] as const) {
@@ -199,11 +207,13 @@ test('a stored value that is not a choice means the default, without an error', 
       errors.push(message.text());
     }
   });
-  await stored(page, { 'text-size': 'huge' });
+  // `standard` was a text width once.
+  await stored(page, { 'text-size': 'huge', 'text-width': 'standard' });
   await page.goto(ADR);
   await expectAttributes(page, DEFAULT_ATTRIBUTES);
   await opener(page).click();
   await expect(radio(page, 'Text size', 'Standard')).toBeChecked();
+  await expect(radio(page, 'Text width', 'Full')).toBeChecked();
   expect(errors).toEqual([]);
 });
 
@@ -328,14 +338,18 @@ test.describe('beside the document', () => {
     expect(Math.abs(middled.x + middled.width / 2 - (doc.x + doc.width / 2))).toBeLessThanOrEqual(4);
   });
 
-  test('full text is wider than standard with a panel closed, up to 66rem', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await stored(page, { sidebar: 'closed', 'text-width': 'full' });
+  test('full text is wider than medium with a panel closed, up to 66rem', async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await stored(page, { sidebar: 'closed', outline: 'closed' });
     await page.goto(ADR);
-    const paragraph = await boxOf(page, '.prose > p');
     const doc = await boxOf(page, '.doc');
-    expect(Math.abs(paragraph.width - Math.min(doc.width, 1056))).toBeLessThanOrEqual(1);
-    expect(paragraph.width).toBeGreaterThan(900);
+    // Wider than the limit, or the limit could not be checked.
+    expect(doc.width).toBeGreaterThan(1056);
+    const full = await boxOf(page, '.prose > p');
+    expect(Math.abs(full.width - 1056)).toBeLessThanOrEqual(1);
+    expect(Math.abs(full.x + full.width / 2 - (doc.x + doc.width / 2))).toBeLessThanOrEqual(1);
+    await choose(page, 'Text width', 'Medium');
+    expect(Math.abs((await boxOf(page, '.prose > p')).width - 704)).toBeLessThanOrEqual(1);
   });
 });
 
@@ -343,14 +357,14 @@ test('the landing page ignores the text width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('');
   const widths: number[] = [];
-  for (const label of ['Standard', 'Narrow']) {
+  for (const label of ['Full', 'Medium', 'Narrow']) {
     await choose(page, 'Text width', label);
     widths.push((await boxOf(page, '.hero .lead')).width);
   }
   await expect(page.locator('html')).toHaveAttribute('data-text-width', 'narrow');
   // Wider than the narrow column, or the check could not fail.
   expect(widths[0]).toBeGreaterThan(480);
-  expect(widths[1]).toBe(widths[0]);
+  expect(widths).toEqual([widths[0], widths[0], widths[0]]);
 });
 
 test('paper takes the defaults', async ({ page }) => {
@@ -362,6 +376,16 @@ test('paper takes the defaults', async ({ page }) => {
   expect(await computed(page, '.prose > p', properties)).not.toEqual(plain);
   await page.emulateMedia({ media: 'print' });
   expect(await computed(page, '.prose > p', properties)).toEqual(plain);
+});
+
+test('printed text keeps to 44rem with a panel closed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await stored(page, { sidebar: 'closed', outline: 'closed' });
+  await page.goto(ADR);
+  // Wider than that on a screen, or the check could not fail.
+  expect((await boxOf(page, '.prose > p')).width).toBeGreaterThan(704);
+  await page.emulateMedia({ media: 'print' });
+  expect(Math.abs((await boxOf(page, '.prose > p')).width - 704)).toBeLessThanOrEqual(1);
 });
 
 /**

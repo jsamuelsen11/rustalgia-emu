@@ -455,9 +455,9 @@ details:not([open]) > summary::before {
 }
 
 /*
- * The reader's settings, `data-*` on <html>, set tokens. `standard` is the default of tokens.css, and `sans` the text
- * typeface of the Fonts feature. Paper takes the defaults. The width is set on a document's page, so the landing page
- * keeps its own.
+ * The reader's settings, `data-*` on <html>, set tokens. The defaults are those of tokens.css, `standard` and for the
+ * text width `full`, and `sans` is the text typeface of the Fonts feature. Paper takes the defaults. The width is set
+ * on a document's page, so the landing page keeps its own.
  */
 @media screen {
   [data-text-size='small'] {
@@ -485,8 +485,8 @@ details:not([open]) > summary::before {
     --measure-wide: 30rem;
   }
 
-  [data-text-width='full'] .page {
-    --measure-wide: 66rem;
+  [data-text-width='medium'] .page {
+    --measure-wide: 44rem;
   }
 
   /* `html` outweighs the `:root` rule that names the text typeface. */

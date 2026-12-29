@@ -5,7 +5,7 @@
  */
 export const SETTINGS = {
   'text-size': ['small', 'standard', 'large', 'larger'],
-  'text-width': ['narrow', 'standard', 'full'],
+  'text-width': ['narrow', 'medium', 'full'],
   'line-spacing': ['compact', 'standard', 'roomy'],
   typeface: ['sans', 'serif', 'legible', 'system'],
 } as const;
@@ -14,7 +14,7 @@ export type SettingName = keyof typeof SETTINGS;
 
 export const DEFAULTS: Record<SettingName, string> = {
   'text-size': 'standard',
-  'text-width': 'standard',
+  'text-width': 'full',
   'line-spacing': 'standard',
   typeface: 'sans',
 };
