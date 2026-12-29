@@ -1,0 +1,130 @@
+---
+id: REQ-0348
+title: Rewind play
+category: features
+subcategory: rewind-run-ahead-and-replay
+seeds: [F-07]
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Rewind play
+
+## Statement
+
+Rustalgia should let the player take a game back through earlier play,
+at the defaults through at least the last 60 seconds, or less where 60 seconds does not fit a memory floor,
+and go on from the moment they choose exactly as from a [save state][g-state] made at that moment,
+with rewind on until the player turns it off.
+
+## Rationale
+
+- A player who makes a mistake wants the last moments back without having saved first (inference).
+  Every project studied that emulates several consoles has it: "All five have save states, rewind,
+  and filters or shaders" ([`R1-92`][r192-class]).
+- The research recommends rewind, on the basis "all five multi-system projects; tests the snapshot (inference)"
+  ([`R1-92`][r192-imp]).
+- No note says how far it should reach: "No note gives how long rewind should reach back,
+  or how long a snapshot may take" ([`R6-04`][r604-nonum]).
+- The nearest figures are two.
+  One studied frontend's ready budget is 20 MiB, and its "default comment asks
+  for about 15 to 20 MB a minute" ([`R2-08`][r208-rw]); one studied emulator has "rewind of up to 30 seconds"
+  ([`R1-67`][r167-state]).
+- History costs memory, and a large console's costs much:
+  one emulator's record has "600 MB cut to 40 to 80 MB for ten seconds" of one console ([`R2-08`][r208-rw]).
+  So the reach gives way where a memory floor would be broken.
+- Source: seed F-07; [`R1-92`][r192-class]; [`R1-92`][r192-imp]; [`R2-08`][r208-rw]; [`R1-67`][r167-state];
+  [`R6-04`][r604-nonum].
+  No research note gives a length, or says whether rewind is on at the start;
+  the 60 seconds and the default rest on the owner's decision of 2026-12-28, made on the project's recommendation.
+
+## Acceptance criteria
+
+- Given a test program that counts frames, played for 90 seconds with every setting at its default,
+  when the player rewinds until the game goes back no further,
+  then the count shown is lower than the count at the start of the rewind by at least 60 seconds of the console's
+  frames.
+- Given the same program, when the player rewinds, then every count shown is lower than the one shown before it.
+- Given a run of that program with recorded input,
+  when it is rewound by 300 frames and play goes on from there with the input of the first run from that moment,
+  then the result is the same at every frame as in the first run.
+- Given a game that has rewound as far as its history reaches, when the player asks to go back further,
+  then the game stands at the oldest moment kept, no error is shown, and it goes on when the player stops rewinding.
+- Given Android's television emulator set to 1 GB,
+  and a test program of the console whose [state][g-state] is the smallest offered there,
+  when the first check is run there, then it passes.
+- Given a build whose rewind reaches 30 seconds on the reference computer, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0228`][req228]: a game goes on from a moment exactly as in a run that was never interrupted.
+- Needs [`REQ-0229`][req229]: capturing a machine is cheap enough to do while a game plays.
+- Needs [`REQ-0047`][req47]: the memory floor of a television, which counts the store for rewind.
+- Needs [`REQ-0048`][req48]: the memory floor of a web build.
+- Needs [`REQ-0286`][req286]: the history may be given up when the system runs short of memory.
+
+## Notes
+
+- Proposed as `provisional`: 60 seconds is the project's first figure, with no research note behind it.
+  The first measurement of how large a console's state is, and of what its capture costs, confirms it or replaces it;
+  the research leaves that measurement as an open question ([`R2-08`][r208-open]).
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendations put to them:
+  that rewind is on when the player has changed nothing;
+  and that it reaches at least 60 seconds within the memory floors, the floor winning where 60 seconds does not fit.
+  The reason given for the default was that a feature that is off is one most players never find,
+  and that the memory floors are already checked with rewind on.
+- Seed F-07 reads "Rustalgia should rewind play within the memory floors of Q-12 and Q-14".
+  The 60 seconds and the default are added here.
+  How the player goes back, by a control that is held or in another way, is design.
+- The 90 seconds, the 300 frames, and the 30 seconds of the checks are the project's own figures.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The fifth uses Android's television emulator on that computer,
+  and shows that the floor shortens no reach that fits it;
+  that the floor itself holds with rewind on is the fourth check of [`REQ-0047`][req47].
+  A real television with 1 GB is that file's own check too.
+- Turning rewind off, and choosing how much history is kept, is [`REQ-0349`][req349].
+- Where a console's history for 60 seconds does not fit a floor, the reach there is what fits.
+  Rustalgia's record of its measurements holds the reach for each console and floor;
+  how the player is shown it is design.
+- A device that heats may have rewind lowered, as [`REQ-0285`][req285] allows, and the player is told.
+- What the player hears while a game goes back, and how smoothly the picture goes back, are design.
+- What a rewind does to [save data][g-save] that the game wrote in the stretch gone back over is not settled here.
+  [`REQ-0238`][req238] holds the case of a state that the player loads; the case of rewind is detail, for RQ2-21.
+- An achievements service's strict mode bars rewind, and [`REQ-0357`][req357] holds that.
+  Whether rewind works in an online session is the design of [`REQ-0358`][req358].
+- A control for it is a shortcut, under [`REQ-0272`][req272].
+- ADR 0011 also holds the fast copy of a machine that rewind is built on.
+- A frontend that runs Rustalgia as a core has its own rewind; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- The reach of the statement is the reach at the defaults.
+  It is shorter when the player chooses less history ([`REQ-0349`][req349]), when a device heats ([`REQ-0285`][req285]),
+  and when the system runs short of memory ([`REQ-0286`][req286]).
+- What a rewind does to save data, named above, is among the detail that the roadmap gives RQ2-21.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r167-state]: ../../../research/emulators/multi-system/R1-67-rust-emulators.mdx#state-1
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r208-open]: ../../../research/topics/techniques/R2-08-save-states.mdx#open-questions
+[r208-rw]: ../../../research/topics/techniques/R2-08-save-states.mdx#rewind
+[r604-nonum]: ../../../research/topics/synthesis/R6-04-seed-requirements.mdx#what-the-sources-leave-without-a-number
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req47]: ../../platforms/memory-size-and-idle-floors/REQ-0047-keep-to-280-mb-on-a-1-gb-television.mdx
+[req48]: ../../platforms/memory-size-and-idle-floors/REQ-0048-keep-a-web-build-under-4-gib.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req229]: ../states-and-saves/REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx
+[req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
+[req272]: ../controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
+[req286]: ../../platforms/heat-and-low-memory/REQ-0286-give-memory-back-when-the-system-runs-short.mdx
+[req349]: REQ-0349-let-the-player-turn-rewind-off-and-choose-how-much-it-keeps.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx
+[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx

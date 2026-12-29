@@ -1,0 +1,98 @@
+---
+id: REQ-0351
+title: Run ahead of the shown frame to cut the delay
+category: features
+subcategory: rewind-run-ahead-and-replay
+seeds: [F-16]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Run ahead of the shown frame to cut the delay
+
+## Statement
+
+Rustalgia could let the player have a game shown a chosen number of frames ahead of where it is,
+so that the answer to a press is seen that many frames sooner, off by default and with no emulated result changed.
+
+## Rationale
+
+- Many games answer a press some frames after they read it, as they did on the real console (from memory).
+  Running ahead "removes the game's own lag, which no pacing setting touches" ([`R2-07`][r207-ra]).
+- It is rare: "seven of 30", "mostly frontends and SNES or NES emulators",
+  and "none of the eight handheld studies" records it as present ([`R1-92`][r192-rare]).
+- It costs much work: "N + 1 frames of work a host frame, plus a save and a load;
+  jitter if N exceeds the game's own lag" ([`R2-07`][r207-ra]).
+  One studied emulator "says values above about four are rarely useful" ([`R2-08`][r208-ra]).
+- It must leave nothing behind: "Speculative frames must leak into no kept state, audio,
+  or tool history" ([`R2-08`][r208-ra]).
+- The research recommends it as one of the "options", "off by default" ([`R2-07`][r207-rec]).
+- Source: seed F-16; [`R1-92`][r192-rare]; [`R2-07`][r207-ra]; [`R2-07`][r207-rec]; [`R2-08`][r208-ra].
+
+## Acceptance criteria
+
+- Given a test program whose picture answers a press three frames after the press is read,
+  when the player has chosen two frames ahead, a press is sent, and the pictures handed to the display are read back,
+  then the answer appears two frames sooner than with running ahead off.
+- Given a replay of a test program recorded with running ahead off,
+  when it is played with each number of frames that Rustalgia offers,
+  then the emulated result is the same at every frame.
+- Given a test program that writes its [save data][g-save] in every frame,
+  when it plays for one minute with two frames ahead,
+  then the save data in storage is the same as after the same minute with running ahead off.
+- Given a [save state][g-state] made while running ahead,
+  when it is loaded with running ahead off and the same input given,
+  then play goes on the same at every frame as in the run it was made in.
+- Given every setting at its default, when a game is started, then running ahead is off.
+- Given a build in which a frame that was run ahead changes the game that is kept, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0134`][req134]: play that is run ahead and thrown away leaves no trace.
+- Needs [`REQ-0228`][req228]: a machine is put back to an earlier moment exactly.
+- Needs [`REQ-0229`][req229]: capturing a machine and putting it back is cheap enough to do in every frame.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
+  such as the largest number of frames, what the sound does, and what happens on a device too slow for the choice.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-16 reads "Rustalgia could run ahead of the shown frame to cut input latency".
+  That the player chooses the number of frames, and that it is off by default, are added here from the research.
+- Every check runs on the reference computer, which is owned, with test programs.
+  The checks read the pictures that Rustalgia hands to the display; none measures light from a screen,
+  and none needs a camera.
+  The delay a player truly meets between a press and the picture is for RQ2-07.
+- The three frames, the two frames, and the one minute of the checks are the project's own figures.
+- A device that heats may have running ahead lowered, as [`REQ-0285`][req285] allows.
+- A game whose own delay is shorter than the number chosen shows a picture that jumps;
+  the research records the warning ([`R2-07`][r207-ra]).
+  Telling the player a fitting number for a game is detail, and no list of games is shipped,
+  as [`REQ-0204`][req204] has it.
+- ADR 0009 holds how a frame is marked as kept or thrown away.
+- A frontend that runs Rustalgia as a core runs ahead itself; [`REQ-0033`][req33] holds that, and this does not bind it.
+- [`REQ-0134`][req134] is a `must`, and the files it names as those it serves, this one and [`REQ-0358`][req358],
+  are each a `could`.
+  Its own notes give the reason: the checks of determinism, rewind, and a loaded state need the same ability.
+  The project reads that as no breach, and the reading is listed for the review item RQ3-01.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-rare]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[r207-ra]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#run-ahead-as-a-latency-layer
+[r207-rec]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#recommendation
+[r208-ra]: ../../../research/topics/techniques/R2-08-save-states.mdx#run-ahead
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req134]: ../../emulation/processors-memory-and-timing/REQ-0134-leave-no-trace-of-discarded-play.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req229]: ../states-and-saves/REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
+[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx

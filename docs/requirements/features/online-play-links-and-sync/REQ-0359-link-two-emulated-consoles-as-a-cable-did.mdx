@@ -1,0 +1,94 @@
+---
+id: REQ-0359
+title: Link two emulated consoles as a cable did
+category: features
+subcategory: online-play-links-and-sync
+seeds: [F-14]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Link two emulated consoles as a cable did
+
+## Statement
+
+Rustalgia could let the player join two emulated consoles on one device, each running its own game,
+so that the games trade and play together as they did over the console's own link.
+
+## Rationale
+
+- Some games can only be finished, or only be played by two, over a link (from memory).
+  For handhelds "Local link play is the expected multiplayer form" (an inference of the note, [`R1-92`][r192-class]).
+- A link is too quick for a network: a byte between two of the oldest handhelds "takes 0.98 ms" ([`R2-09`][r209-hw]),
+  and the research concludes that "link timing cannot survive a network" ([`R2-09`][r209-rec]).
+  So both consoles run on one device, and a session over a network runs both on every player's device.
+- Done that way a link is exact: the research lists "exact,
+  deterministic links that save into states and movies" among its gains ([`R2-09`][r209-opt]).
+- It is hard to get right: one emulator "needed years of fixes at attach, window closing,
+  and link-mode changes" ([`R2-09`][r209-opt]).
+- Source: seed F-14; [`R1-92`][r192-class]; [`R2-09`][r209-hw]; [`R2-09`][r209-opt]; [`R2-09`][r209-rec].
+
+## Acceptance criteria
+
+- Given two emulated consoles joined on one device, each running the project's link test program,
+  when the programs trade data, then each reports its passing result.
+- Given the same two consoles, each running a different test program, when one sends and the other receives,
+  then the second reports the data the first sent.
+- Given that session played twice with the same recorded input for both consoles, when the runs are compared,
+  then the result of each console is the same at every frame.
+- Given a [save state][g-state] made in the middle of a transfer between the two, when it is restored and play goes on,
+  then the transfer ends with the passing result, as in a run that was never interrupted.
+- Given the link taken away in the middle of a transfer, when play goes on,
+  then each program reports what the project has written down for a cable pulled out, neither console stops,
+  and after the link is joined again a new transfer passes.
+- Given two consoles joined but running programs that never use the link, when they play,
+  then each gives the result at every frame that it gives alone.
+- Given a build in which data reaches the second console a frame after the first sent it, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0135`][req135]: several machines run at once in one copy of Rustalgia, each as it runs alone.
+- Needs [`REQ-0175`][req175]: what a game sees when something is plugged in or pulled out during play.
+- Needs [`REQ-0228`][req228]: the state, which here holds both consoles.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
+  such as more than two consoles, an adapter for four, which consoles had a wireless link,
+  and how two pictures are shown and two sets of controls given.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation that this stays a `could`,
+  as in its seed, though the research calls local link play the expected form for handhelds.
+  The reason given was the owner's rule of 2026-12-15 that later features are `could`.
+- Seed F-14 reads "Rustalgia could link two emulated machines, as a link cable does".
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No check needs a second device.
+- This is another thing than [`REQ-0002`][req2], where one console uses another console's game or an add-on.
+  Here each console runs its own game.
+- A link between players on two devices is a session of [`REQ-0358`][req358], in which every device runs both consoles.
+- A state of two linked consoles holds both games,
+  so [`REQ-0098`][req98] asks that a player have both before it is sent to them.
+- This takes the hand-overs of [`REQ-0002`][req2], [`REQ-0135`][req135], and [`REQ-0175`][req175].
+- ADR 0009 has link data pass between a core and its host, and ADR 0010 has linked machines stop between frames.
+- Wireless play between two emulated consoles on one device, as on the DS and the PSP, is this file's kind of link;
+  [`REQ-0012`][req12] and [`REQ-0022`][req22] handed it over.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r209-hw]: ../../../research/topics/techniques/R2-09-netplay.mdx#link-hardware-and-its-timing
+[r209-opt]: ../../../research/topics/techniques/R2-09-netplay.mdx#links-emulated-between-instances-in-one-process-first
+[r209-rec]: ../../../research/topics/techniques/R2-09-netplay.mdx#recommendation
+[req2]: ../../emulation/consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx
+[req135]: ../../emulation/processors-memory-and-timing/REQ-0135-run-several-machines-at-once.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req12]: ../../emulation/consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req22]: ../../emulation/consoles-and-models/REQ-0022-emulate-the-psp.mdx

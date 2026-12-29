@@ -1,0 +1,128 @@
+---
+id: REQ-0353
+title: Let the player enter cheat codes
+category: features
+subcategory: cheats-and-tools
+seeds: [F-05]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Let the player enter cheat codes
+
+## Statement
+
+Rustalgia must let the player enter codes that change a running game's memory,
+in the forms of the console's cheat devices that can be read with no key and no secret table,
+turn each code on and off during play, find the codes again whenever that game is played,
+and have the codes that are on kept in a [save state][g-state] and every switch of a code kept in a recording of play.
+A cheat device is an accessory that was sold for a console and changed what a game read from its cartridge
+or held in its memory.
+
+## Rationale
+
+- Players expect it: of the twelve popular emulators studied, cheats are in "11
+  (one partial)",
+  a count that is an inference of the note ([`R1-92`][r192-base]),
+  and the research recommends "Cheats entered by the user" on that basis ([`R1-92`][r192-imp]).
+- The codes players have are in the devices' forms.
+  The research infers two kinds of device, "a read substitution on the cartridge bus,
+  and a RAM writer run once a frame inside the game" ([`R2-14`][r214-dev]).
+- Some later forms are enciphered, and "Encrypted formats need decoders that the register closes
+  as possible seed tables" ([`R2-14`][r214-dev]).
+  So the research recommends to "accept user-entered codes only, parse each device format per system into one record,
+  ship no cheat database, and support no encrypted format whose decoder needs seed tables" ([`R2-14`][r214-imp]).
+- A code the player enters leaves the game's file alone.
+  A court described one such device as one that "does not alter the data
+  that is stored in the game cartridge" ([`R2-14`][r214-dev]),
+  and the research reads "User-entered codes stay on the Galoob side (inference)" ([`R2-14`][r214-legal]).
+- A code can be made to act the same on every run:
+  "A cheat applied at a fixed emulated point is deterministic given the same list (inference)" ([`R2-14`][r214-cheat]).
+- Source: seed F-05; [`R1-92`][r192-base]; [`R1-92`][r192-imp]; [`R2-14`][r214-dev]; [`R2-14`][r214-cheat];
+  [`R2-14`][r214-legal]; [`R2-14`][r214-imp].
+
+## Acceptance criteria
+
+- Given a test program that changes a place in its memory in every frame, and a code that holds a value at that place,
+  in each form that Rustalgia states it reads for the program's console, when the code is entered and turned on,
+  then the program reads that value there in every frame, and the game's file in storage is unchanged.
+- Given a code that is on, when the player turns it off during play,
+  then from the next frame the program reads its own values, and when the player turns it on again,
+  the value is held again.
+- Given codes entered for one game, some on and some off, when Rustalgia is closed and that game is started again,
+  then the same codes are listed for it, each on or off as it was left, and none is listed for another game.
+- Given a [save state][g-state] made while one code was on and another off,
+  when both are switched and the state is then loaded, then the first is on and the second off,
+  as when the state was made.
+- Given a replay in which a code was turned on at one frame and off at a later one, when it is played back,
+  then it gives the same result at every frame as the play it recorded.
+- Given a line that is in no form Rustalgia reads, or is in a form that needs a key or a secret table,
+  when the player enters it, then Rustalgia refuses it, says why, and the game goes on unchanged.
+- Given a build that writes a code's value once and not in every frame, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0133`][req133]: a feature reaches a machine's memory by area.
+- Needs [`REQ-0124`][req124]: a change that a feature makes to memory is an input, recorded with the run.
+- Needs [`REQ-0228`][req228]: the state that carries which codes are on.
+- Needs [`REQ-0064`][req64]: Rustalgia ships no list of codes; the player brings their own.
+
+## Notes
+
+- Not proposed as `provisional`: the checks need only the reference computer, which is owned,
+  and the project's own test programs with codes that the tests make up.
+  No check uses a code for a game that is sold.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation that this stays a `must`,
+  the seed's own reading of 11 of 12 as nearly all.
+- Seed F-05 reads "Rustalgia must let the user enter cheat codes that change a running game's memory".
+  The devices' forms, the bar on forms that need a key or a secret table, turning a code on and off,
+  and finding it again are added here, from the research and from the hand-overs of [`REQ-0064`][req64],
+  [`REQ-0069`][req69], and [`REQ-0142`][req142].
+- Every check runs now, with a test program, for the plainest form: a code that holds a value at a place in memory.
+  That is enough to pass or fail this file for any console.
+  What waits is the list of the other forms that each console's devices had, and which of them can be read with no key:
+  each is stated with its console, joins the first check when it is, and is detail that the roadmap gives RQ2-21.
+  That later forms are enciphered is from memory in the research itself ([`R2-14`][r214-dev]).
+- **Legal risk:** a list of codes is another matter than a code.
+  Such lists "are compilations of codes by device makers and hobbyists"
+  (an inference of [`R2-14`][r214-legal]), and none studied "states an origin and a grant".
+  [`REQ-0064`][req64] ships none, and [`REQ-0354`][req354] holds what Rustalgia does with one the player supplies.
+- A code that changes what a console's check reads is the player's act, on the player's own copy;
+  [`REQ-0069`][req69] bars only what Rustalgia does "on its own initiative".
+- Searching a game's memory to find a place worth a code is not asked here; it is detail, for RQ2-21.
+- Whether the codes kept for a game travel with a backup or with sync is not settled here.
+  [`REQ-0120`][req120] names saves, states, and settings; the question is listed for RQ2-21.
+- An achievements service's strict mode bars cheats, and [`REQ-0357`][req357] holds that.
+  What an online session does with them is the design of [`REQ-0358`][req358].
+- ADR 0011 makes room in a state for "the active cheats and achievement progress",
+  ADR 0013 has a recompiler told when a code writes over program code,
+  and ADR 0015 says "A patch or a cheat the user supplies is the user's".
+- A frontend that runs Rustalgia as a core has its own cheats; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- The count of 11 of 12 is "Counted over the twelve starred rows (inference, from the matrix)" ([`R1-92`][r192-base]).
+- That a state keeps which codes are on answers the hand-over in the guide of the states folder.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
+[r214-cheat]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheats-states-determinism-and-recompilers
+[r214-dev]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheat-devices-as-hardware
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req64]: ../../legal-privacy-and-security/legal-limits/REQ-0064-ship-no-cheat-list.mdx
+[req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx
+[req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req142]: ../../emulation/game-files-and-firmware/REQ-0142-play-a-game-with-a-patch-the-player-chose.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req354]: REQ-0354-read-a-list-of-cheats-that-the-player-supplies.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx
+[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx

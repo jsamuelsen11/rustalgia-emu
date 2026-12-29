@@ -1,0 +1,89 @@
+---
+id: REQ-0360
+title: Offer sync between the player's devices
+category: features
+subcategory: online-play-links-and-sync
+seeds: [F-22]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Offer sync between the player's devices
+
+## Statement
+
+Rustalgia could offer the player a way to keep their data in step between their own devices,
+off until the player turns it on.
+
+## Rationale
+
+- A player with a phone and a computer wants to go on, on one, with the game they left on the other (inference).
+- It is rare, and found where phones are: the research counts it in four of the 30 emulators studied
+  ([`R1-92`][r192-rare]), and says that touch controls, a library, "cloud sync, and per-game settings appear together
+  only in" the two phone apps it studied ([`R1-92`][r192-class]).
+- It has a limit the research names: "Syncing games and firmware carries legal exposure" ([`R1-92`][r192-rare]).
+- What sync must carry, where it may send it, and how it keeps a save safe are already written, for a sync that is made.
+  This file says only that one is offered.
+- Source: seed F-22; [`R1-92`][r192-rare]; [`R1-92`][r192-class]; [`REQ-0120`][req120],
+  which the owner widened on 2026-12-27 from the seed's battery saves to saves, states, and settings.
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia, each with its own data, and storage that the test stands in for,
+  with sync turned on in both, when a test program writes its [save data][g-save] on the first
+  and the second then starts that program, then the program finds that save data on the second.
+- Given every setting at its default, when a game is played and saves, and all traffic is recorded,
+  then Rustalgia has made no network request, and nothing has been written to the stand-in storage.
+- Given sync turned on and then off again, when a game saves, then nothing more is written to the stand-in storage,
+  and the data on the device is as it was.
+- Given the stand-in storage taken away during play, when a game saves, then the game plays on,
+  and its save data is whole on the device.
+- Given a build with no way to turn sync on, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0120`][req120]: what sync carries.
+- Needs [`REQ-0099`][req99]: where sync may send it.
+- Needs [`REQ-0121`][req121]: what happens when two devices have changed the same save.
+- Needs [`REQ-0122`][req122]: how soon a save is handed over, and showing which have not left the device.
+- Needs [`REQ-0123`][req123]: no save is ever lost through sync.
+- Needs [`REQ-0071`][req71]: no game and no firmware file is ever copied from one device to another.
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned the feature on.
+
+## Notes
+
+- Proposed as `provisional`: the design of sync confirms it, and says what storage a player may choose.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- This file is short on purpose: it does not repeat [`REQ-0120`][req120] to [`REQ-0123`][req123] or [`REQ-0099`][req99],
+  which say what sync must do if it is made.
+- Those five files are each a `must`, and this one is a `could`.
+  None of them leans on this file: each binds sync only if it is made, and none names this file as the one it serves.
+  The project reads that as no breach of the rule that no `must` leans on a weaker file,
+  and the reading is listed for the review item RQ3-01.
+- Seed F-22 reads "Rustalgia could sync battery saves between the user's devices".
+  The owner widened what is carried on 2026-12-27; [`REQ-0120`][req120] records it.
+- The checks run now as two copies on the reference computer, which is owned,
+  with a folder that the test stands in for the player's storage.
+  A check between a computer and a phone waits for the test phones, which are planned and not yet owned.
+- **Legal risk, recorded:** a sync that carried a game or a firmware file would copy it between devices.
+  [`REQ-0071`][req71] bars that, and [`REQ-0099`][req99] keeps the data where the project cannot read it.
+- A frontend that runs Rustalgia as a core has its own sync or none; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r192-rare]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#rare-features-and-who-has-them
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req99]: ../../legal-privacy-and-security/network-features/REQ-0099-sync-only-to-the-players-own-storage.mdx
+[req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
+[req121]: ../../data-and-storage/backup-and-moving-data/REQ-0121-keep-both-when-two-devices-differ.mdx
+[req122]: ../../data-and-storage/backup-and-moving-data/REQ-0122-send-a-save-within-a-minute.mdx
+[req123]: ../../data-and-storage/backup-and-moving-data/REQ-0123-never-lose-a-save-through-sync.mdx

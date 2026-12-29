@@ -1,0 +1,25 @@
+# Picture enhancements requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: picture-enhancements`:
+choices that change how a game's picture looks and never what the game does: the look of an old screen, a filter,
+a higher resolution, replaced textures, and black frames between frames.
+[RQ2-05](../../../roadmap/requirements.mdx) wrote them, one for each feature; RQ2-21 adds each feature's detail.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0361](REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx) | Show a game as its kind of screen showed it |
+| [REQ-0362](REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx) | Load a picture filter that the player supplies |
+| [REQ-0363](REQ-0363-draw-a-games-picture-at-a-higher-resolution.mdx) | Draw a game's picture at a higher resolution |
+| [REQ-0364](REQ-0364-replace-a-games-textures-with-the-players-own-files.mdx) | Replace a game's textures with the player's own files |
+| [REQ-0365](REQ-0365-show-a-black-frame-between-frames-on-a-fast-display.mdx) | Show a black frame between frames on a fast display |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+How a console's picture is drawn lives under `emulation`, and how it is fitted to a display under `platforms`.
+Every choice here is off when the player has changed nothing.

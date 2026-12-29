@@ -1,0 +1,101 @@
+---
+id: REQ-0364
+title: Replace a game's textures with the player's own files
+category: features
+subcategory: picture-enhancements
+seeds: [F-21]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Replace a game's textures with the player's own files
+
+## Statement
+
+Rustalgia could draw pictures that the player supplies in place of a game's own textures,
+only once the player has turned that on and with no emulated result changed, while it ships, fetches,
+and points to no such pictures and to no shared store of a game's drawing programs.
+A texture is a picture that a game hands to its console to be drawn on a shape.
+
+## Rationale
+
+- A game's textures were made for a small screen, and some players redraw them finer (inference).
+  Four studied emulators can draw such pictures in a game's place,
+  and three of them "load packs only when the user turns it on" ([`R2-05`][r205-acc]).
+- A set of such pictures is tied to one game: the emulators "key packs by a hash of guest texture data,
+  so a pack is tied to the game's bytes and to the hash rule" ([`R2-05`][r205-acc]).
+- The sets are made from the game: "A texture pack is made by dumping the game's textures while it runs
+  and editing them", "so sharing one redistributes edited game art (inference)" ([`R2-05`][r205-legal]).
+  So the research separates two acts: "Shipping
+  or hosting packs exposes the project more than loading the user's own (inference)" ([`R2-05`][r205-legal]).
+- A shared store of the drawing programs that a game hands its console is a like case:
+  "Sharing such a cache distributes parts of a game", which the note marks as an inference ([`R2-05`][r205-legal]).
+- Source: seed F-21; [`R2-05`][r205-acc]; [`R2-05`][r205-legal].
+
+## Acceptance criteria
+
+- Given a test program that draws one texture, and a made-up red picture that the player supplies for that texture,
+  when the player has turned replacement on and the picture drawn is read back,
+  then the red picture is drawn wherever the program's own texture was.
+- Given a replay of that program recorded with replacement off, when it is played with replacement on,
+  then the emulated result is the same at every frame.
+- Given the red picture in place and every setting at its default, when the program plays,
+  then its own texture is drawn.
+- Given a supplied picture that is damaged, when the program plays with replacement on,
+  then the program's own texture is drawn in its place, Rustalgia says which file it could not use,
+  and the game goes on.
+- Given every file of a release, and all traffic recorded while these checks run, when both are searched,
+  then no file holds a picture for a game's texture, a store of a game's drawing programs, or the address of either,
+  and Rustalgia has made no network request.
+- Given a build that draws a supplied picture while replacement is off, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0167`][req167]: nothing about how a picture is drawn changes an emulated result.
+- Needs [`REQ-0088`][req88]: "Rustalgia must never let a file it opens run code outside the emulated console,
+  reach a file the player has not chosen, or use the network without a feature the player has turned on".
+- Needs [`REQ-0065`][req65]: Rustalgia ships, downloads, and points to no artwork of a game.
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned on a feature that needs one.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the first console that draws textures,
+  and RQ2-21 writes its detail.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
+- Seed F-21 reads "Rustalgia could replace a game's textures with files the user supplies".
+  That it is off until turned on, and the bar on shipping, fetching, and pointing,
+  are added from the research and from the hand-over of [`REQ-0167`][req167].
+- Every check runs on the reference computer, which is owned, and its graphics chip,
+  with test programs and pictures that the tests make up.
+  No check uses a texture of a game that is sold.
+- **Legal risk, recorded:** a set of replacement pictures is edited game art,
+  and it passes between people as files of unstated origin; the legal study "found no decision on packs"
+  (secondary, in [`R2-05`][r205-legal]).
+  Rustalgia draws what the player put there and gives out nothing; a player who shares a set does so by their own act.
+- **Legal risk, recorded:** writing a game's own textures out to files, which is how such sets are begun,
+  copies part of the game.
+  This file does not ask for it; whether it is offered is for RQ2-21, with this risk before it.
+- How a supplied picture is matched to a texture is design.
+  A change of that rule in a later release would leave a player's pictures unmatched;
+  the design says how long a rule is kept.
+- This takes the hand-over of [`REQ-0167`][req167], whose notes record both risks.
+- A picture that the player supplies is data, not code: it is read and drawn, and nothing in it runs.
+  So [`REQ-0088`][req88] binds it unchanged, with no exception such as a filter has.
+- The bars in the statement bind every build, whether or not it draws a player's pictures.
+  [`REQ-0065`][req65], a `must`, holds that no artwork of a game is shipped, downloaded, or pointed to,
+  and the project reads a picture made from a game's texture as such artwork.
+  The bar on a shared store of a game's drawing programs is held by this file alone, at this file's priority;
+  the pull request tells the owner so.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r205-acc]: ../../../research/topics/techniques/R2-05-video-3d.mdx#accuracy-against-enhancement
+[r205-legal]: ../../../research/topics/techniques/R2-05-video-3d.mdx#legal-and-provenance-findings
+[req65]: ../../legal-privacy-and-security/legal-limits/REQ-0065-use-no-game-artwork.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx

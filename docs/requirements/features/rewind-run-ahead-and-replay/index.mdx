@@ -1,0 +1,23 @@
+# Rewind, run-ahead and replay requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: rewind-run-ahead-and-replay`: going back through earlier play,
+showing a game ahead of where it is, and recording play to play it back.
+[RQ2-05](../../../roadmap/requirements.mdx) wrote them, one for each feature; RQ2-21 adds each feature's detail.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0348](REQ-0348-rewind-play.mdx) | Rewind play |
+| [REQ-0349](REQ-0349-let-the-player-turn-rewind-off-and-choose-how-much-it-keeps.mdx) | Let the player turn rewind off and choose how much it keeps |
+| [REQ-0351](REQ-0351-run-ahead-of-the-shown-frame-to-cut-the-delay.mdx) | Run ahead of the shown frame to cut the delay |
+| [REQ-0352](REQ-0352-record-play-and-play-it-back.mdx) | Record play and play it back |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+Stepping a game one frame at a time lives under [speed](../speed/index.mdx).
+Saving and loading a state, and undoing a load, live under [states and saves](../states-and-saves/index.mdx).
