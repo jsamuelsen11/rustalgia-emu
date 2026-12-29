@@ -17,6 +17,7 @@
  *   `rect`, `.inner`, below its title.
  * - `.actor` is a participant's box, also its words when it is a `text`; `.actor-man` is a stick figure. `.actor-line`
  *   is a lifeline, and `.activation0`, `.activation1`, and `.activation2` are its activations by depth.
+ * - `marker` with an id that has `-barbEnd` is an arrowhead of a state diagram. It is no `.marker`.
  */
 import { TURNS } from './diagram-turns';
 
@@ -94,7 +95,7 @@ export const DIAGRAM_CSS = `
     stroke: var(--color-accent) !important; stroke-width: 2px !important;
   }
   .actor-line { stroke: ${EDGE} !important; }
-  .marker, .marker path, .arrowheadPath, #arrowhead path, [id$="arrowhead"] path {
+  .marker, .marker path, .arrowheadPath, #arrowhead path, [id$="arrowhead"] path, marker[id*="-barbEnd"] path {
     fill: var(--color-accent) !important; stroke: var(--color-accent) !important;
   }
   .note, .labelBox, .statediagram-note path {

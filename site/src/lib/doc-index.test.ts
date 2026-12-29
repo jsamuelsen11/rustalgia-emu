@@ -21,7 +21,11 @@ const records = [
   record('adr/index.mdx'),
   record('adr/0009-x.mdx', { title: 'Nine', status: 'approved', date: '2026-12-16' }),
   record('adr/0021-y.mdx', { status: 'superseded' }),
-  record('requirements/platforms/speed/REQ-0042-x.mdx', { category: 'platforms', priority: 'must' }),
+  record('requirements/platforms/speed/REQ-0042-x.mdx', {
+    category: 'platforms',
+    requirementKind: 'quality',
+    priority: 'must',
+  }),
   record('requirements/emulation/consoles/REQ-0005-x.mdx'),
   record('research/topics/hosts/R10-01-x.mdx', { status: 'draft' }),
   record('research/spikes/R5-02-x.mdx', { status: 'approved' }),
@@ -66,6 +70,7 @@ describe('indexFor', () => {
       'Id',
       'Title',
       'Category',
+      'Kind',
       'Priority',
       'Status',
       'Date',
@@ -77,14 +82,42 @@ describe('indexFor', () => {
 
   it('fills the cells from the document', () => {
     expect(indexFor('adr/', records)?.rows[1]).toMatchObject({ title: 'Nine', status: 'approved', date: '2026-12-16' });
-    expect(indexFor('requirements/', records)?.rows[1]).toMatchObject({ category: 'platforms', priority: 'must' });
+    expect(indexFor('requirements/', records)?.rows[1]).toMatchObject({
+      category: 'platforms',
+      kind: 'quality',
+      priority: 'must',
+    });
     expect(indexFor('research/', records)?.rows.map((row) => row.folder)).toEqual([
       'emulators/sega',
       'spikes',
       'topics/hosts',
     ]);
     // A roadmap with no items has no progress to tell.
-    expect(indexFor('roadmap/', records)?.rows.map((row) => row.progress)).toEqual([undefined, '1 of 2']);
+    expect(indexFor('roadmap/', records)?.rows.map((row) => row.progress)).toEqual([
+      undefined,
+      '1 of 2 done · 1 ready',
+    ]);
+  });
+
+  it('gives a roadmap its counts in words, and sorts it by the share of its items that are closed', () => {
+    const rows = indexFor('roadmap/', [
+      record('roadmap/a.mdx', { source: '- [x] **A1-01** a\n- [ ] **A1-02** a\n      Depends on B1-01.\n' }),
+      record('roadmap/b.mdx', { source: '- [ ] **B1-01** b\n' }),
+      record('roadmap/c.mdx', { source: '- [x] c\n- [ ] c\n      Deferred by the owner on 2026-12-13.\n' }),
+      record('roadmap/d.mdx'),
+    ])?.rows;
+    expect(rows?.map(({ progress, share }) => [progress, share])).toEqual([
+      // Its open item waits for one of another roadmap.
+      ['1 of 2 done · 1 waiting', '5000'],
+      ['0 of 1 done · 1 ready', '0'],
+      ['1 of 2 done · 1 deferred', '10000'],
+      [undefined, undefined],
+    ]);
+  });
+
+  it('counts the kinds present, and only where rows have one', () => {
+    expect(indexFor('requirements/', records)?.kinds).toEqual([{ kind: 'quality', count: 1 }]);
+    expect(indexFor('adr/', records)?.kinds).toEqual([]);
   });
 
   it('counts the statuses present, in the order of the status list', () => {
@@ -101,6 +134,7 @@ describe('SORT_KINDS', () => {
       id: 'natural',
       title: 'text',
       category: 'text',
+      kind: 'requirement-kind',
       priority: 'priority',
       folder: 'text',
       progress: 'natural',

@@ -154,10 +154,10 @@ flowchart TB
     end
     subgraph hosts["Three ways to host a core"]
         nat["Native wrapper"]
-        ra["Embedded RetroArch"]
+        ra["Embedded RetroArch"]:::external
         thin["Thin libretro host (unreleased)"]
     end
-    cores["Bundled cores: 148 entries in the licence inventory"]
+    cores["Bundled cores: 148 entries in the licence inventory"]:::external
     out["Metal presentation, filters, audio"]
     pk["Shared packages, used by three apps"]
     meta --> ui

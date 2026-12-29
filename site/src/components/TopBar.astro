@@ -292,12 +292,13 @@ const entries = SECTIONS.map((section) => ({
     }
   }
 
-  /* Without scripts nothing can set aria-expanded, so focus inside an entry, or the pointer over it, opens its menu. */
+  /* Without scripts nothing can set aria-expanded, so focus inside an entry opens its menu, as does a click there. */
   html:not([data-js]) .topbar .entry:focus-within > .menu {
     display: block;
   }
 
-  @media (hover: hover) {
+  /* So does the pointer over it, though not in the folded bar, where the menu would move the page under the pointer. */
+  @media (hover: hover) and (width > 60rem) {
     html:not([data-js]) .topbar .entry:hover > .menu {
       display: block;
     }
@@ -323,6 +324,8 @@ const entries = SECTIONS.map((section) => ({
    * opens another over it.
    */
   let pinned: HTMLButtonElement | null = null;
+  /** The folded bar, as in the styles. A menu there is part of the page's flow, and would move it under the pointer. */
+  const folded = matchMedia('(width <= 60rem)');
   const setOpen = (button: HTMLButtonElement, open: boolean): void => {
     button.setAttribute('aria-expanded', String(open));
     if (!open && pinned === button) {
@@ -353,9 +356,10 @@ const entries = SECTIONS.map((section) => ({
         pinned = button;
       }
     });
-    // The pointer opens and closes a menu through the same attribute, so what shows is what is announced.
+    // The pointer opens and closes a menu through the same attribute, so what shows is what is announced. In the folded
+    // bar only a click or a key opens one.
     entry.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && pinned === null) {
+      if (event.pointerType === 'mouse' && pinned === null && !folded.matches) {
         closeAll(entry);
         setOpen(button, true);
       }

@@ -6,6 +6,7 @@ import DocLayout from '../layouts/DocLayout.astro';
 import { indexFor } from '../lib/doc-index';
 import { getDocRecords, titleOf } from '../lib/doc-refs';
 import { listDocuments } from '../lib/docs-source';
+import type { RequirementKind } from '../lib/requirement-kinds';
 import { assertUniqueRoutes } from '../lib/routes';
 import type { Status } from '../lib/status';
 
@@ -32,6 +33,8 @@ export async function getStaticPaths() {
           title: titleOf(entry.id, entry.data.title, headings),
           status: entry.data.status,
           date: entry.data.date,
+          kind: entry.data.kind,
+          priority: entry.data.priority,
         },
       };
     }),
@@ -46,14 +49,25 @@ interface Props {
   title: string;
   status: Status | undefined;
   date: Date | undefined;
+  kind: RequirementKind | undefined;
+  priority: string | undefined;
 }
 
-const { Content, headings, route, filePath, title, status, date } = Astro.props;
+const { Content, headings, route, filePath, title, status, date, kind, priority } = Astro.props;
 // Only a guide with an index table has its title printed by a component.
 const hasIndex = indexFor(route, await getDocRecords()) !== undefined;
 const components: Record<string, unknown> = hasIndex ? { h1: IndexHeading } : {};
 ---
 
-<DocLayout title={title} route={route} filePath={filePath} headings={headings} status={status} date={date}>
+<DocLayout
+  title={title}
+  route={route}
+  filePath={filePath}
+  headings={headings}
+  status={status}
+  date={date}
+  kind={kind}
+  priority={priority}
+>
   <Content components={components} />
 </DocLayout>

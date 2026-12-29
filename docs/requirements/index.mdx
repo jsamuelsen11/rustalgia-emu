@@ -68,6 +68,7 @@ Each file records where it belongs in its frontmatter, and what it rests on in i
 | `category` | One of the nine categories, the name of the file's category folder |
 | `subcategory` | One sub-category of that category, as its guide gives it; the name of the file's folder |
 | `seeds` | The seeds of [R6-04][r604] the file comes from, such as `[F-01]`; left out when it comes from none |
+| `kind` | `functional`, `quality`, or `constraint`, as [The kind of a requirement](#the-kind-of-a-requirement) says |
 | "Rationale" | A last line that starts `Source:` and links what the need rests on |
 
 - **A requirement need not come from a seed.**
@@ -126,6 +127,38 @@ They show the test; the item that owns each seed decides its file.
 
 When a seed is rewritten, the file says so in "Notes", and the item opens an issue if no ADR records the how.
 This guide reads each example; the item that owns the seed may decide otherwise.
+
+### The kind of a requirement
+
+Every file states its `kind`: what sort of thing its statement asks for.
+
+- `functional`: the statement names something Rustalgia does, an action or an output.
+  Its test: it can be shown once, and then it is true.
+- `quality`: the statement sets how well, as a measure or a property of all behaviour.
+  Its test: it is measured, or checked across all cases.
+- `constraint`: the statement limits what the product or the project may do or contain,
+  or binds how the project is made.
+  Its test: it is kept by an absence, or by a rule the project follows.
+
+To choose between them:
+
+- **The kind follows the statement, not the folder.**
+  "Record what an emulated processor did" is `functional`, though it serves developers.
+  "Keep every accuracy test passing once it passes" is a `quality`.
+  "Leave tracing that can use the network out of a player's build" is a `constraint`.
+- **A feature with a bound stays `functional`** when its criteria show the behaviour,
+  as in "rewind at least 60 seconds".
+  It is a `quality` when the number is the point, as in "start within two seconds".
+- **A statement that Rustalgia must not do something is a `constraint`,** unless the "not" only words a behaviour,
+  as in "must not lose a save", a `quality` of reliability.
+- **When two kinds fit,** what the acceptance criteria test for decides between them.
+- **Testing and observability are not kinds.**
+  A need for a tool is `functional`, a need for a level is a `quality`,
+  and a need to keep something out is a `constraint`.
+
+Adding the field on 2026-12-29 changed each file's form and not its need,
+so no `date` changed and no "Change log" line was added.
+Changing a file's kind later is a change like any other.
 
 ### Where a requirement belongs
 
@@ -186,7 +219,8 @@ Only the owner approves, by merging.
 
 - **Adding:** a new file with the next unused id, as `draft`, in any stage, in a normal pull request.
   If it was waiting for a decision, the same pull request marks its entry in the roadmap's list.
-- **Changing:** the file is edited in place, whatever changes: its wording, a number, a criterion, or its priority.
+- **Changing:** the file is edited in place, whatever changes: its wording, a number, a criterion, its priority,
+  or its kind.
   The change sets `date`, and adds a line to "Change log": the day, what changed, and why.
   The same pull request updates every document the change makes untrue.
 - **Confirming:** a `provisional` requirement names, in its own text, the work that confirms it,

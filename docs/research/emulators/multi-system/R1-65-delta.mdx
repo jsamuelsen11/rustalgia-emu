@@ -140,12 +140,13 @@ flowchart TB
     end
     harmony["Harmony, no licence: database sync"]
     roxas["Roxas, MIT: utilities"]
-    cloud["Google Drive or Dropbox, in the user's account"]
+    cloud@{ icon: "pixelarticons:cloud", form: "square", label: "Google Drive or Dropbox, in the user's account" }
     app --> dc
     dc --> cores
     app --> harmony
     harmony --> cloud
     app --> roxas
+    class cloud external
 ```
 
 The diagram is drawn from the README and is not a map of the code.

@@ -1,0 +1,124 @@
+---
+/** A roadmap's progress: a bar with a segment for each of three states, and all its counts in words below. */
+import { summaryOf, type Tally } from '../lib/progress';
+
+interface Props {
+  /** The roadmap's title. */
+  title: string;
+  counts: Tally;
+}
+
+const { title, counts } = Astro.props;
+const words = summaryOf(counts);
+// Some screen readers say "middle dot" for the sign between the visible counts.
+const name = `${title}: ${summaryOf(counts, ', ')}`;
+const segments = (['done', 'started', 'deferred'] as const).filter((state) => counts[state] > 0);
+const filled = segments.reduce((sum, state) => sum + counts[state], 0);
+const largest = segments.toSorted((a, b) => counts[b] - counts[a])[0];
+const share = (count: number, whole: number): string => `--share: ${String((100 * count) / whole)}%`;
+---
+
+<div class="bar" role="img" aria-label={name}>
+  {filled > 0 && (
+    <span class="fill" style={share(filled, counts.total)}>
+      {segments.map((state) => (
+        <span data-state={state} class:list={{ largest: state === largest }} style={share(counts[state], filled)} />
+      ))}
+    </span>
+  )}
+</div>
+<!-- The name of the bar has the same counts, so a screen reader would read them twice. -->
+<p aria-hidden="true">{words}</p>
+
+<style>
+  /* An energy bar of a game. What is still to do is empty. */
+  .bar {
+    --ink: var(--color-action);
+    --gap: 0px;
+    --edge: 0px;
+
+    display: flex;
+    height: 1rem;
+    margin: 2px;
+    background: var(--color-sunken);
+    box-shadow: var(--frame);
+
+    /* All of it is backgrounds and shadows, which print leaves out otherwise. The segments inherit this. */
+    print-color-adjust: exact;
+  }
+
+  .fill {
+    display: flex;
+    flex: none;
+    width: var(--share);
+
+    /* Never less than its segments need. */
+    min-width: min-content;
+  }
+
+  /* As wide as its share, and at least one whole cell of its pattern. */
+  [data-state] {
+    flex: 0 1 var(--share);
+    min-width: calc(8px + var(--gap) + 2 * var(--edge));
+    padding-left: var(--gap);
+  }
+
+  /* It takes what the others leave, and so gives the room that a small one needs. */
+  .largest {
+    flex: 1 1 0;
+  }
+
+  /* A gap, within its share, sets a segment apart from the one before it, whose last cell may be cut short. */
+  [data-state] + [data-state] {
+    --gap: 2px;
+  }
+
+  /* Solid cells. */
+  [data-state='done'] {
+    background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 10px) content-box;
+  }
+
+  /* Diagonal stripes. */
+  [data-state='started'] {
+    background: repeating-linear-gradient(135deg, var(--ink) 0 3px, transparent 3px 6px) content-box;
+  }
+
+  /* The same cells as for done, hollow: their two sides, then their tops and bottoms. */
+  [data-state='deferred'] {
+    --ends: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 10px);
+
+    background:
+      repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px, var(--ink) 6px 8px, transparent 8px 10px)
+        content-box,
+      var(--ends) top / 100% 2px no-repeat content-box,
+      var(--ends) bottom / 100% 2px no-repeat content-box;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  /* With the reader's own colours the frame is lost, so the bar and each segment get a border. The patterns stay. */
+  @media (forced-colors: active) {
+    .bar {
+      --ink: CanvasText;
+      --edge: 2px;
+
+      border: 1px solid;
+    }
+
+    [data-state] {
+      border: var(--edge) solid CanvasText;
+      forced-color-adjust: none;
+    }
+
+    [data-state='started'] {
+      border-style: dashed;
+    }
+
+    [data-state='deferred'] {
+      border-style: dotted;
+    }
+  }
+</style>

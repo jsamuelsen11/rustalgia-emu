@@ -502,10 +502,10 @@ describe('the landing page', async () => {
     });
     const shown = $('[data-part="progress"] li')
       .map((_, item) => {
-        const bar = $(item).find('progress');
-        const [, done, total] = /(\d+) of (\d+) items done/.exec($(item).text()) ?? [];
-        expect([bar.attr('value'), bar.attr('max')]).toEqual([done, total]);
-        expect(bar.attr('aria-label')).toBe($(item).find('a').text());
+        const bar = $(item).find('[role="img"]');
+        const words = $(item).find('p').text();
+        const [, done, total] = /^(\d+) of (\d+) done/.exec(words) ?? [];
+        expect(bar.attr('aria-label')).toBe(`${$(item).find('a').text()}: ${words.replaceAll(' · ', ', ')}`);
         return {
           href: $(item).find('a').attr('href'),
           status: $(item).find('.badge').text(),
@@ -747,7 +747,6 @@ describe('the look of every page', async () => {
       ['Rolldown', 'rolldown/LICENSE'],
       ['Vite', 'vite/LICENSE.md'],
     ] as const;
-    expect(published).toMatch(/^Not covered yet: the packages bundled inside Mermaid's own files, [^\n]+\.\n\n/);
     const starts = new Map<string, number>();
     let before = -1;
     for (const [title, file] of [...typefaces, ...scripts]) {
@@ -768,6 +767,62 @@ describe('the look of every page', async () => {
     }
     const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Third-party notices');
     expect(link.attr('href')).toBe(`${BASE}/third-party-notices.txt`);
+  });
+
+  it('publishes a notice for every package that the packages in its scripts depend on', () => {
+    const published = readFileSync(join(DIST, 'third-party-notices.txt'), 'utf8');
+    expect(published).toMatch(/^This list is built from the packages installed when the site was built/);
+    // Before the contents, it names what it is known to leave out.
+    const [introduction = ''] = published.split('\nContents\n');
+    const missing = introduction.slice(introduction.indexOf('\nKnown to be missing:\n')).replaceAll(/\s+/g, ' ');
+    for (const words of [
+      '@mermaid-js/parser: langium, chevrotain-allstar, vscode-jsonrpc, vscode-languageserver-protocol, ' +
+        'vscode-languageserver-types, vscode-languageserver-textdocument, and vscode-uri. ' +
+        'Those files hold lodash-es too, which is in this list only because another package depends on it.',
+      'mermaid: fastdom and js-yaml.',
+      'The Rust crates compiled into the WebAssembly of pagefind, which were not examined.',
+    ]) {
+      expect(missing).toContain(words);
+    }
+    const contents = /^Contents\n=+\n\n([\s\S]*?)\n\n/m.exec(published)?.[1]?.split('\n') ?? [];
+    const listed = contents.map((line) => /^(\S+ \S+): (\S.*)$/.exec(line)?.[1] ?? line);
+    expect(new Set(listed).size).toBe(listed.length);
+
+    // Read here without the code of the page: a package's dependencies are beside its real folder, and theirs likewise.
+    const installed = fileURLToPath(new URL('../node_modules/', import.meta.url));
+    const read = (folder: string) =>
+      JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as {
+        name: string;
+        version: string;
+        dependencies?: Record<string, string>;
+      };
+    const folders = new Set(
+      ['mermaid', '@panzoom/panzoom', 'pagefind'].map((name) => realpathSync(join(installed, name))),
+    );
+    for (const folder of folders) {
+      const { name, version, dependencies = {} } = read(folder);
+      expect(listed).toContain(`${name} ${version}`);
+      const beside = folder.slice(0, -name.length);
+      for (const dependency of Object.keys(dependencies)) {
+        folders.add(realpathSync(join(beside, dependency)));
+      }
+    }
+    expect(folders.size).toBeGreaterThan(100);
+
+    // After the parts with titles of their own, each package has one part, with its licence.
+    const others = listed.slice(listed.findIndex((label) => label.startsWith('vite ')) + 1);
+    expect(others).toEqual([...others].sort());
+    for (const label of others) {
+      const licence = contents[listed.indexOf(label)]?.slice(label.length + 2) ?? '';
+      expect(published.split(`\n${label}\n${'='.repeat(label.length)}\n\nLicence: ${licence}\n\n`)).toHaveLength(2);
+    }
+    // Only Mermaid depends on this one.
+    const elk = others.findIndex((label) => label.startsWith('elkjs '));
+    expect(elk).toBeGreaterThan(-1);
+    const startOf = (label: string | undefined): number =>
+      label === undefined ? published.length : published.indexOf(`\n${label}\n${'='.repeat(label.length)}\n`);
+    const elkPart = published.slice(startOf(others[elk]), startOf(others[elk + 1]));
+    expect(elkPart).toContain('Eclipse Public License');
   });
 
   // Other packages choose the copy of these three that ships. The page reads the site's own direct one, so the two

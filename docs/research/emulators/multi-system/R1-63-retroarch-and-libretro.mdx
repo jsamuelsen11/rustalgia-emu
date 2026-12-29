@@ -305,7 +305,7 @@ and the video and audio driver layers are each over 400 kB, and the menu setting
 flowchart TD
   HOST["Host main loop and platform driver"]
   LOOP["Run loop: state check, then one outcome"]
-  CORE["Core: loaded library, or linked in"]
+  CORE["Core: loaded library, or linked in"]:::external
   VID["Video driver, shader chain, optional video thread"]
   AUD["Audio: filters, rate control, resampler, mixer, driver"]
   INP["Input: device drivers, binds, remaps"]

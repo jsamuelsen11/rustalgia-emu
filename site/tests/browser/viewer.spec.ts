@@ -20,7 +20,12 @@ interface Box {
 async function boxOf(element: Locator): Promise<Box> {
   return element.evaluate(async (node) => {
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-    await Promise.all(node.getAnimations().map((animation) => animation.finished));
+    // A move that another one replaces is cancelled, which rejects its promise; the new one is waited for in its turn.
+    // One that keeps its effect once it has finished stays in the list, so only those that run count.
+    const running = () => node.getAnimations().filter(({ playState }) => playState === 'running');
+    for (let moves = running(); moves.length > 0; moves = running()) {
+      await Promise.allSettled(moves.map((animation) => animation.finished));
+    }
     const { x, y, width, height } = node.getBoundingClientRect();
     return { x, y, width, height };
   });

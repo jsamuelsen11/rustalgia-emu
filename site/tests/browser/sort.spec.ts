@@ -49,6 +49,7 @@ const words = new Intl.Collator('en');
 /** How a column compares, said again here, so that the test does not use the code it checks. */
 function comparison(key: string): (a: string, b: string) => number {
   if (key === 'priority') return rankIn(['must', 'should', 'could']);
+  if (key === 'kind') return rankIn(['functional', 'quality', 'constraint']);
   if (key === 'status') return rankIn(STATUSES);
   if (key === 'id' || key === 'progress') return (a, b) => numbers.compare(a, b);
   // Dates are written year first, so their order as words is their order in time.
@@ -232,10 +233,70 @@ test('sorts by a hidden column from the "Sort by" list of a phone', async ({ pag
 
 test('needs no "Sort by" list where every heading shows', async ({ page }, info) => {
   test.skip(!info.project.name.endsWith('wide'), 'only a wide table shows every column');
-  await page.goto('requirements/?sort=date&dir=desc');
+  await page.goto('adr/?sort=date&dir=desc');
   await expect(sortBy(page)).toBeHidden();
   await expect(direction(page)).toBeHidden();
   await expectAccessible(page);
+});
+
+for (const panel of ['sidebar', 'outline']) {
+  test(`hides two columns beside both panels, until the ${panel} closes`, async ({ page }, info) => {
+    test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('requirements/');
+    const date = page.locator('[data-index] th.date');
+    const category = page.locator('[data-index] th.category');
+    await expect(date).toBeHidden();
+    await expect(category).toBeHidden();
+    for (const label of ['Category', 'Date']) {
+      await expect(sortBy(page).locator('option', { hasText: label })).toHaveCount(1);
+    }
+    await sortBy(page).selectOption({ label: 'Category' });
+    await expect(count(page)).toHaveText(/, by category, ascending$/);
+    await sortBy(page).selectOption({ label: 'Date' });
+    await expect(count(page)).toHaveText(/, by date, oldest first$/);
+
+    // A hidden column is still text to filter by.
+    const all = await rows(page).count();
+    await text(page).fill('emulation');
+    await expect.poll(() => rows(page).count()).toBeLessThan(all);
+    const found = await rows(page).locator('td.category').allTextContents();
+    expect(found.map((value) => value.trim())).toContain('emulation');
+    // No title or other cell need hold the word: every row of the category is among those found.
+    const inCategory = page.locator('[data-index] tbody tr:has(td.category:text-is("emulation"))');
+    await expect(rows(page).and(inCategory)).toHaveCount(await inCategory.count());
+
+    await page.evaluate((name) => {
+      localStorage.setItem(name, 'closed');
+    }, panel);
+    await page.reload();
+    await expect(date).toBeVisible();
+    await expect(category).toBeVisible();
+    await expect(sortBy(page)).toBeHidden();
+  });
+}
+
+test('leaves a title room in a table with one panel closed', async ({ page }, info) => {
+  test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
+  for (const panel of ['sidebar', 'outline']) {
+    await page.goto('requirements/');
+    await page.evaluate((name) => {
+      localStorage.clear();
+      localStorage.setItem(name, 'closed');
+    }, panel);
+    await page.reload();
+    await expect(page.locator('[data-index-filter]')).toBeVisible();
+    for (const width of [1024, 1100, 1200, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const title = page.locator('[data-index] th.title');
+      // 14rem, about 30 characters.
+      await expect
+        .poll(async () => (await title.boundingBox())?.width, `the ${panel} closed at ${String(width)}`)
+        .toBeGreaterThanOrEqual(224);
+      // Either every heading shows, or the list sorts by those that do not.
+      await expect(sortBy(page)).toBeVisible({ visible: !(await page.locator('[data-index] th.date').isVisible()) });
+    }
+  }
 });
 
 test('has plain headings and the built order without scripts', async ({ page, browser, baseURL }) => {
