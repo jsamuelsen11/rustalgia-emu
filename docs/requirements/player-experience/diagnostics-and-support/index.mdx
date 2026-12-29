@@ -1,0 +1,31 @@
+# Diagnostics and support requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: diagnostics-and-support`: the log Rustalgia keeps,
+what a player can hand over with a report of a fault, and what a player can see of how a game is running.
+[RQ2-07](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0344](REQ-0344-keep-a-log-on-the-device.mdx) | Keep a log on the device |
+| [REQ-0345](REQ-0345-leave-game-content-and-the-players-details-out-of-the-log-and-the-report.mdx) | Leave game content and the player's details out of the log and the report |
+| [REQ-0346](REQ-0346-make-one-file-to-send-with-a-report-of-a-fault.mdx) | Make one file to send with a report of a fault |
+| [REQ-0347](REQ-0347-show-the-player-how-a-game-is-running.mdx) | Show the player how a game is running |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+What a crash record may hold, and that nothing is sent by itself,
+live under [privacy](../../legal-privacy-and-security/privacy/index.mdx).
+What a developer measures and traces lives under
+[tracing and profiling](../../project-and-engineering/tracing-and-profiling/index.mdx).
+No file here holds a public list of how each game runs.
+The owner agreed on 2026-12-28 to the recommendation that no requirement holds one:
+such a list is how the project works, the project obtains no commercial game to fill or check it,
+and a list that names games carries a legal risk.
+No file here says how reports are received or answered: that is a development decision,
+by the owner's decision of 2026-12-27.

@@ -1,0 +1,73 @@
+---
+id: REQ-0328
+title: Hold back no more than 21.3 ms of sound on a computer
+category: player-experience
+subcategory: responsiveness
+seeds: [Q-10]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Hold back no more than 21.3 ms of sound on a computer
+
+## Statement
+
+On a computer, Rustalgia must hold no more than 21.3 ms of a game's sound waiting to be played,
+beyond what the device itself holds.
+
+## Rationale
+
+- Sound that waits is sound that is late: the player hears a jump after seeing it.
+  Every millisecond held is added to whatever the device adds.
+- The research set this floor, a "21.3 ms desktop buffer", with an aim of "10 ms" ([`R6-02`][r602-rec]).
+  The figure is what one sound library holds ready: "1,024 frames, 21.3 ms at 48 kHz",
+  where one system "renders in 10 ms periods" ([`R6-02`][r602-lat]).
+- A phone is left out: its system's rules allow "about 25 ms to 100 ms of output"
+  (calculated, in [`R6-02`][r602-lat]), so there the system decides and not Rustalgia (inference).
+- Source: seed Q-10; [`R6-02`][r602-rec]; [`R6-02`][r602-lat]; the owner's adoption of the floors on 2026-12-14.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp], its default sound output, every setting at its default,
+  and a test program that plays a steady tone, when the program plays for one minute at normal speed,
+  then the sound Rustalgia holds waiting, the buffer it asks the system for included, is never above 21.3 ms,
+  which is 1,024 samples at 48,000 a second.
+- Given the same on Windows, on Linux, and on macOS, when the check runs on each, then it passes.
+- Given a build that holds 2,048 samples, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0327`][req327]: the sound that plays with no gap is also no later than this.
+- Needs [`REQ-0171`][req171]: the sound that emulated time calls for.
+- Needs [`REQ-0225`][req225]: Rustalgia shares the device's sound output and takes it from no other program.
+
+## Notes
+
+- The aim is 10 ms ([`R6-02`][r602-rec]); it is not part of the statement.
+- The seed's check is "the host's reported output latency".
+  What a system reports also holds the device's own share, which Rustalgia cannot change,
+  so the check counts what Rustalgia holds and asks for; this is the project's reading, and the pull request lists it.
+- How late the sound is on a phone, a television, or a wireless output has no requirement.
+  The owner agreed on 2026-12-28 to the recommendation put to them that none is written:
+  Rustalgia cannot shorten a delay that the device adds,
+  and holding the picture back to match would add delay to the controls.
+- Proposed as `provisional`: the macOS half of the second check needs the Mac, which is planned and not yet owned.
+  The first pass of that check on the Mac confirms the file.
+  The Windows and Linux halves run on the reference computer, which is owned, now.
+- The one minute of the first check is the project's own figure.
+- A frontend that runs Rustalgia as a core plays the sound itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r602-lat]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#latency-and-pacing
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req171]: ../../emulation/sound/REQ-0171-produce-exactly-the-sound-emulated-time-calls-for.mdx
+[req225]: ../../platforms/sound-devices/REQ-0225-leave-other-programs-sound-alone.mdx
+[req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx

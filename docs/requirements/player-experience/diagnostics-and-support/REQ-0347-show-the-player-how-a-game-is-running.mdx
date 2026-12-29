@@ -1,0 +1,88 @@
+---
+id: REQ-0347
+title: Show the player how a game is running
+category: player-experience
+subcategory: diagnostics-and-support
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Show the player how a game is running
+
+## Statement
+
+During play, Rustalgia should let the player turn on a view of the game's speed against normal speed,
+the time each frame took against the console's frame time, the frames dropped and shown again,
+and the gaps in the sound.
+
+## Rationale
+
+- A player who feels a game run badly wants to know whether it is slow, uneven, or neither,
+  and whether a setting they changed helped.
+  Without figures they can only guess, and a report of "it lags" names nothing.
+- The studied emulators show such figures: one "shows emulated and host frame rates, emulation, software render, GUI,
+  and total frame time, skipped frames, and instructions per second",
+  one "reports speed and the maximum speed its working time allows", and one "shows frame rate, last frame time,
+  and largest gap" ([`R4-09`][r409-inst]).
+- The research recommends a larger view for Rustalgia: "an in-app view shows frame time by stage" ([`R4-09`][r409-sum]).
+  This file takes the part of it that a player reads.
+- Source: [`R4-09`][r409-inst]; [`R4-09`][r409-sum];
+  the owner's addition of the live figures to this item on 2026-12-27.
+
+## Acceptance criteria
+
+- Given a test program at normal speed on the [reference computer][g-comp], when the view is turned on,
+  then it shows a speed between 99 and 101 percent, and a frame time below the console's.
+- Given the same program, when a tool holds Rustalgia still for 50 ms,
+  then the view's count of frames dropped and shown again rises by the number that the record of every frame gives for
+  that hold.
+- Given the same program, when a tool starves the sound output once, then the view's count of gaps rises by one.
+- Given the program played at twice normal speed, when the view is read,
+  then it shows a speed between 198 and 202 percent.
+- Given a game being played with the view off, when the player turns the view on and then off again,
+  then the four figures are shown, and then are gone.
+- Given a build whose view shows no dropped frame at the hold, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0329`][req329]: the figures of every frame that the view shows.
+- Needs [`REQ-0261`][req261]: the view is turned on from a running game without closing it.
+
+## Notes
+
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them:
+  the view holds these four figures, and neither the memory Rustalgia holds nor the frame time split by stage.
+  Those two serve a developer, and [`REQ-0195`][req195] holds where a build spends its time.
+  [`REQ-0286`][req286] left open what a player is shown of memory: nothing, by this file.
+- [`REQ-0195`][req195] and [`REQ-0303`][req303] leave the figures a player sees to this item;
+  this file is those figures.
+- The research's own recommendation is frame time "by stage"; the view here is the smaller one,
+  and a later change may widen it.
+- The view is off until the player turns it on, and turning it on does not pause the game; neither is checked here,
+  since the statement holds only that the player can turn it on.
+- The view is drawn over the game, so its cost is within the limit of [`REQ-0331`][req331].
+- That a screen reader can read the view is [`REQ-0305`][req305]'s.
+- The play at twice normal speed is [`REQ-0263`][req263]'s.
+- The bounds of 1 percent, and the 50 ms, are the project's own figures.
+- A frontend that runs Rustalgia as a core shows its own figures; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r409-inst]: ../../../research/topics/rust-stack/R4-09-performance.mdx#instrumented-profilers-gpu-timing-and-overlays
+[r409-sum]: ../../../research/topics/rust-stack/R4-09-performance.mdx#summary
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req195]: ../../project-and-engineering/tracing-and-profiling/REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx
+[req261]: ../../features/starting-and-controlling/REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx
+[req263]: ../../features/speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req286]: ../../platforms/heat-and-low-memory/REQ-0286-give-memory-back-when-the-system-runs-short.mdx
+[req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
+[req329]: ../responsiveness/REQ-0329-measure-every-frame-of-play.mdx
+[req331]: ../responsiveness/REQ-0331-draw-everything-over-a-game-within-2-ms-a-frame.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx

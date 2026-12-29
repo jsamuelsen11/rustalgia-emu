@@ -1,0 +1,92 @@
+---
+id: REQ-0326
+title: Add at most two frames between a press and the picture
+category: player-experience
+subcategory: responsiveness
+seeds: [Q-08]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Add at most two frames between a press and the picture
+
+## Statement
+
+With every setting at its default, Rustalgia must add no more than two of the console's frame times to the time the
+console itself takes between a press and its result on the screen.
+
+## Rationale
+
+- A game that answers late is harder to play, and the player blames the game.
+  The delay is the first thing by which players judge an emulator against the console (the project's judgement).
+- The research set this floor: "Two frames over the game's own", with an aim of "One frame" ([`R6-02`][r602-rec]).
+  It is "the tester's RetroArch result, one frame over the console,
+  plus one frame of margin for phones whose queues cannot be shortened" (inference, in [`R6-02`][r602-rec]).
+- That tester is the only source: "No studied emulator publishes a repeatable latency measurement with raw data;
+  the only figures are one forum tester's", and the note calls them a lead ([`R6-02`][r602-lat]).
+- The largest share is in Rustalgia's hands: a queue of frames waiting to be shown can hold "about three frames,
+  50 ms at 60 Hz" by one graphics library's default
+  (calculated, in [`R6-02`][r602-lat]), where a system's shortest path "reaches one frame" ([`R6-02`][r602-lat]).
+- Source: seed Q-08; [`R6-02`][r602-rec]; [`R6-02`][r602-lat]; [`R2-07`][r207-imp];
+  the owner's adoption of the floors on 2026-12-14.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp], a build as players get it,
+  and a test program that reads its controls once a frame and changes its picture in the frame in
+  which it reads a press, when a tool sends 1,000 presses at moments of its own choosing,
+  then for every press the time from the device's report of the press to the handing of the first frame
+  that shows it to the display, with the queue the system reports added,
+  is no more than two frame times longer than the console's own, which is the wait for that read and one frame.
+- Given the same program on each of the test phones, when the same check runs, then it passes.
+- Given a build that keeps three frames waiting to be shown, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0176`][req176]: a game is given its controls as they are when it reads them.
+- Needs [`REQ-0329`][req329]: the figures of each frame that the count is made from.
+- Needs [`REQ-0216`][req216]: the game plays at its console's speed, so that a frame time means what it says.
+
+## Notes
+
+- Proposed as `provisional`: the floor comes from one tester's figures,
+  and the check counts only what Rustalgia can count.
+  The research asks for "a camera or photodiode rig with raw data,
+  since no studied emulator publishes one" ([`R2-07`][r207-imp]).
+  One run of such a rig with the first phone build, set beside this check's own count for the same presses,
+  confirms the file or replaces its figure.
+  A rig is a camera of 240 pictures a second or a light sensor, with a lamp wired to a button.
+  It is planned with the first phone build, by the owner's decision of 2026-12-14, and not yet owned;
+  it implies a purchase, and a test phone's own slow-motion camera may serve
+  (that phones record 240 pictures a second is from memory).
+  The first check runs on the reference computer, which is owned; the second waits for the test phones,
+  which are planned.
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them:
+  the check is the build's own count, run by a machine, and one rig run confirms it.
+- The check leaves out what Rustalgia cannot change: the delay of the display itself and of the controller.
+- The aim is one frame ([`R6-02`][r602-rec]); it is not part of the statement.
+- A feature that shows a press sooner than the console would, by running the game ahead, is for RQ2-05.
+  It is off at the defaults, so it does not count here.
+- The 1,000 presses are the project's own figure.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
+- A frontend that runs Rustalgia as a core shows the picture itself; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[r207-imp]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#implications-for-rustalgia
+[r602-lat]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#latency-and-pacing
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
+[req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx

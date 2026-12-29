@@ -1,0 +1,91 @@
+---
+id: REQ-0341
+title: Never go on with a game after a fault of Rustalgia's own
+category: player-experience
+subcategory: errors-and-recovery
+seeds: [A-31]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Never go on with a game after a fault of Rustalgia's own
+
+## Statement
+
+After a fault of its own during play, Rustalgia must never run that game's emulated machine further,
+and must tell the player what happened no later than at its next start.
+A fault of Rustalgia's own is a mistake in its code that the code itself detects,
+not an error in a file or on the device.
+
+## Rationale
+
+- A machine that goes on after such a fault is in a state nobody intended.
+  It may play on for a while and then write a save from memory that is wrong,
+  and the player loses more than the session.
+  The research ends the game "because state after a core panic cannot be trusted" ([`R5-01`][s501-imp]).
+- A fault that is hidden is as bad.
+  In the project's own trial a fault that was caught left the "process alive; frames stuck at 2,531;
+  audio callbacks went on" ([`R5-01`][s501-res]): "a running app with a dead core and silent audio,
+  and nothing tells the user" ([`R5-01`][s501-imp]).
+- The owner chose between carrying on
+  and ending: "the owner chose abort in release builds on 2026-12-11" ([`R6-03`][r603-eng]).
+- Source: seed A-31, as the need behind it; [`R5-01`][s501-res]; [`R5-01`][s501-imp]; [`R6-03`][r603-eng];
+  the owner's decision of 2026-12-11.
+
+## Acceptance criteria
+
+- Given a build as players get it and a test program that counts frames and plays a tone,
+  when a test forces a fault in the code that runs the emulated machine at frame 600,
+  then no frame after that one is made or shown, and no sound after it is played.
+- Given the same program, when the fault is forced in the code that plays the sound,
+  and again in the code that draws the picture, then the same holds each time.
+- Given either run, when Rustalgia is next started, or sooner, then it tells the player that a fault ended the game.
+- Given Rustalgia built as a core, where that build is made, and loaded by a small frontend of the project's own,
+  when a fault is forced at frame 600, then the frontend's process goes on,
+  every later request to run the machine makes no frame, and the frontend is told that the core has failed.
+- Given each of the test phones, and a web build where one is made, when the first three checks run, then they pass.
+- Given a build that catches the fault and runs the machine on, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0084`][req84]: the record of the fault that is left on the device.
+- Needs [`REQ-0089`][req89]: no file's contents can cause such a fault, so a fault is always Rustalgia's own.
+
+## Notes
+
+- Proposed as `provisional`: no fault has been forced in a build on a phone.
+  The first pass of the fifth check on an Android phone and an iPhone confirms the file;
+  a web build does not hold the confirmation up.
+  The phones and the Mac are planned and not yet owned; the other checks run on the reference computer, which is owned,
+  now.
+- The seed says how: "A shipped build must stop at a panic".
+  This file states the need behind it, so that every kind of build can be checked against it.
+  The owner agreed on 2026-12-28 to that recommendation.
+  ADR 0017 holds the design: "The release build of an app Rustalgia ships ends the process at a panic, on any thread",
+  and "In a libretro build each export catches the panic and marks the core faulted,
+  and a faulted core is never run again".
+  That ADR stands.
+- Two research notes recommended catching the fault in the apps and keeping them open with the game gone.
+  The owner's decision of 2026-12-11 went the other way, and was confirmed on 2026-12-28; either way meets this file.
+- "That game's emulated machine" is the one that was running; where several run at once, all of them stop.
+  The game can be started again from its file, or from a kept moment, as a new machine.
+- What is kept at the fault is [`REQ-0339`][req339]'s, and what the next start offers [`REQ-0340`][req340]'s.
+- An error in a file, a state that is refused, and a firmware file that is missing are not faults of this kind;
+  Rustalgia says why and carries on, as [`REQ-0342`][req342] asks.
+- As a core, Rustalgia tells the player through the frontend that loaded it, which shows the message its own way.
+- The frame 600 is the project's own figure.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r603-eng]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#engineering-rules
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req339]: ../never-losing-progress/REQ-0339-keep-the-save-and-a-moment-from-before-the-fault-when-rustalgia-fails.mdx
+[req340]: ../never-losing-progress/REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx
+[req342]: REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia
+[s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results

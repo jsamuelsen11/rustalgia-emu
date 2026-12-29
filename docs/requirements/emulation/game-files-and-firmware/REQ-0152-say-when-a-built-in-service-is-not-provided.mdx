@@ -6,7 +6,7 @@ subcategory: game-files-and-firmware
 level: low
 priority: must
 status: provisional
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Say when a game calls a built-in service that is not provided
@@ -58,12 +58,16 @@ and must never go on as if the call had been answered.
   so both may be hard to meet for some consoles;
   for the Saturn no open source the research read lists the services ([`R2-12`][r212-boot]).
 - Whether the game is stopped or paused when the call is made is design.
-  Where the record is kept is for RQ2-07.
+  Where the record is kept is design.
+  A player reads it in the log of [`REQ-0344`][req344], where a build offers one.
 - This file takes "which of the BIOS's services are answered" from five console files, [`REQ-0007`][req7] among them.
 - ADR 0020 also has an unwritten call reported.
 
 ## Change log
 
+- 2026-12-28: the note left to RQ2-07 where the record is kept;
+  that item left it to design and named the log as one place a player reads it, and the note now says so;
+  the statement is unchanged.
 - 2026-12-27: first version.
 
 [r212-boot]: ../../../research/topics/techniques/R2-12-firmware.mdx#what-each-system-boots-with
@@ -73,3 +77,4 @@ and must never go on as if the call had been answered.
 [req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req61]: ../../legal-privacy-and-security/legal-limits/REQ-0061-base-own-system-software-on-named-sources.mdx
 [req7]: ../consoles-and-models/REQ-0007-emulate-the-game-boy-advance.mdx
+[req344]: ../../player-experience/diagnostics-and-support/REQ-0344-keep-a-log-on-the-device.mdx
