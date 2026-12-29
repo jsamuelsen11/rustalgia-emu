@@ -64,9 +64,10 @@ and delete, and which Rustalgia never sends anywhere by itself.
   a fault of the graphics chip ([`REQ-0221`][req221]),
   and a built-in service that a game called and Rustalgia does not provide ([`REQ-0152`][req152]).
   The error shown to the player is [`REQ-0342`][req342]'s.
-  Three of those files are a `must` and this one is a `should`.
-  Each of their records is kept whether or not a build offers a log, as the crash record is;
-  where it is kept then is design, and this log is one place in which a player reads them.
+  [`REQ-0152`][req152] is a `must` whose statement asks for a record, and this file is a `should`.
+  That record is kept whether or not a build offers a log, as the crash record is; where it is kept then is design,
+  and this log is one place in which a player reads it.
+  The statements of the three files on drawing ask for no record; the lines for them are this file's own.
 - The log is not the crash record: [`REQ-0084`][req84] holds that, and it is kept whether or not a log is.
 - How many levels of detail there are, and what each holds, is design.
   A level that traces what a game's program does is a tool for developers, and is outside this file.

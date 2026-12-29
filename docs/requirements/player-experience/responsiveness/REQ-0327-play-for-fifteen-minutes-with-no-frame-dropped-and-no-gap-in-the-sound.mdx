@@ -41,7 +41,7 @@ The range that the limit allows is what is left of it once the drift of the devi
 
 ## Acceptance criteria
 
-- Given the [reference computer][g-comp],
+- Given the [reference computer][g-comp], a build as players get it,
   a test program for each console that numbers its frames in the picture and plays a steady tone,
   Rustalgia's caches for the program filled, a made-up sound clock with no drift,
   and a made-up display clock 0.5 percent faster than the console's rate,
@@ -70,9 +70,9 @@ The range that the limit allows is what is left of it once the drift of the devi
 ## Notes
 
 - Proposed as `provisional`: the size of the drift between a device's sound clock and its display is unmeasured,
-  and the fourth check needs the test phones, which are planned and not yet owned.
+  and the fifth check needs the test phones, which are planned and not yet owned.
   The first measurement of that drift on the reference computer and on the test phones confirms the file.
-  The first three checks run on the reference computer now; no variable-refresh display is needed for them.
+  The first four checks run on the reference computer now; no variable-refresh display is needed for them.
 - The seed's aim is "the same with the display 0.5 percent off the console's rate"; it is not part of the statement.
   [`REQ-0174`][req174] notes that with the display a full 0.5 percent off,
   the aim leaves the sound no room for drift in the device's sound clock.
@@ -88,9 +88,8 @@ The range that the limit allows is what is left of it once the drift of the devi
 - A game's own missed frames, which the console would have shown the same way, are not Rustalgia's and do not count.
 - Play faster or slower than normal speed is outside it; [`REQ-0265`][req265] holds the sound there.
 - The 50 ms of the last check, and the 0.2 and 0.3 percent of the third, are the project's own figures.
-- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
-  and what is recorded with it [`REQ-0303`][req303]'s.
-  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
 - A frontend that runs Rustalgia as a core paces the picture and the sound itself; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 

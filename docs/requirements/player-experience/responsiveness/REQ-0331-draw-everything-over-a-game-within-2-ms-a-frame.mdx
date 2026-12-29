@@ -31,8 +31,8 @@ All that Rustalgia draws over a game's picture must together cost no more than 2
 
 ## Acceptance criteria
 
-- Given the reference board and a test program, with touch controls, a message, the menu for a running game, and,
-  where a build offers it, the view of how the game is running all shown,
+- Given the reference board, a build as players get it, and a test program, with touch controls, a message,
+  the menu for a running game, and, where a build offers it, the view of how the game is running all shown,
   when 1,000 frames play with them shown and 1,000 with nothing shown,
   then the mean time of a frame differs by no more than 2 ms.
 - Given the same on the test program of a console with two screens, when the check runs, then it passes.
@@ -57,9 +57,8 @@ All that Rustalgia draws over a game's picture must together cost no more than 2
 - A tool for developers that draws over a game, such as a debugger's windows, is not counted here.
   The note's figure covers a debugger as well; leaving it out departs from the note, since a player's build shows none,
   and is the project's reading.
-- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
-  and what is recorded with it [`REQ-0303`][req303]'s.
-  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
 - The 1,000 frames are the project's own figure.
 
 ## Change log

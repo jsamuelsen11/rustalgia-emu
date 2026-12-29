@@ -34,9 +34,9 @@ console itself takes between a press and its result on the screen.
 
 ## Acceptance criteria
 
-- Given the [reference computer][g-comp] and a test program that reads its controls once a frame
-  and changes its picture in the frame in which it reads a press,
-  when a tool sends 1,000 presses at moments of its own choosing,
+- Given the [reference computer][g-comp], a build as players get it,
+  and a test program that reads its controls once a frame and changes its picture in the frame in
+  which it reads a press, when a tool sends 1,000 presses at moments of its own choosing,
   then for every press the time from the device's report of the press to the handing of the first frame
   that shows it to the display, with the queue the system reports added,
   is no more than two frame times longer than the console's own, which is the wait for that read and one frame.
@@ -70,10 +70,8 @@ console itself takes between a press and its result on the screen.
 - A feature that shows a press sooner than the console would, by running the game ahead, is for RQ2-05.
   It is off at the defaults, so it does not count here.
 - The 1,000 presses are the project's own figure.
-- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
-  and what is recorded with it [`REQ-0303`][req303]'s.
-  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
-  The time of every press is kept with the result, since the research asks for raw data.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
 - A frontend that runs Rustalgia as a core shows the picture itself; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 

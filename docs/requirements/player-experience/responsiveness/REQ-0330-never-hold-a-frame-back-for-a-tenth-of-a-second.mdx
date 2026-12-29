@@ -36,7 +36,7 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
 
 ## Acceptance criteria
 
-- Given the [reference computer][g-comp] and a test program for each console,
+- Given the [reference computer][g-comp], a build as players get it, and a test program for each console,
   when each plays for 15 minutes at normal speed,
   then after the first minute its record shows no frame shown 100 ms or more after it was due.
 - Given a test program whose picture a graphics chip draws and that draws in a new way once a second,
@@ -69,9 +69,10 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
   It is not running, and no frame is due, while the player has paused it ([`REQ-0259`][req259]),
   while Rustalgia has paused it because a save cannot be written ([`REQ-0112`][req112]),
   because its controller went away ([`REQ-0271`][req271]), or because Rustalgia is not visible ([`REQ-0281`][req281]),
-  and while a state is loaded ([`REQ-0229`][req229]), the game is reset ([`REQ-0260`][req260]),
+  and while a stored state is loaded ([`REQ-0228`][req228]), the game is reset ([`REQ-0260`][req260]),
   or its disc is changed ([`REQ-0140`][req140]).
-  Each of those files holds what its own case may take.
+  The files on the four pauses hold what each may take.
+  No file sets a time for a load, a reset, or a change of disc.
 - A fault of the graphics chip is outside it too:
   [`REQ-0221`][req221] gives Rustalgia 5 seconds to show the picture again, and that file holds the case.
 - A frame is due at the end of the console's frame time after the frame before it.
@@ -79,9 +80,8 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
 - A hold that the system causes, such as when it takes the display away, is outside it.
 - The 15 minutes, the ten seconds, and the once a second of the checks are the project's own figures;
   the seed's check is "a frame-time record" of no stated length.
-- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
-  and what is recorded with it [`REQ-0303`][req303]'s.
-  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
 - A frontend that runs Rustalgia as a core shows the frames itself; [`REQ-0033`][req33] holds that,
   and this binds only the time Rustalgia takes to hand a frame over there.
 
@@ -108,3 +108,4 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
 [req271]: ../../features/controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx
 [req281]: ../../platforms/life-cycle/REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
 [req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
