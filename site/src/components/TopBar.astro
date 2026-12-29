@@ -2,6 +2,7 @@
 import { SECTIONS, dropdownFor, sectionOf, type DocRef } from '../lib/nav';
 import { REPOSITORY, pageUrl } from '../lib/urls';
 import Logo from './Logo.astro';
+import ReaderSettings from './ReaderSettings.astro';
 import Search from './Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -59,6 +60,7 @@ const entries = SECTIONS.map((section) => ({
       GitHub
     </a>
     <Search />
+    <ReaderSettings />
     <ThemeToggle />
   </div>
 </header>
@@ -193,8 +195,17 @@ const entries = SECTIONS.map((section) => ({
   @media (width <= 60rem) {
     /* The name and the tools share the first row, and the sections take the rows below. */
     .topbar {
-      gap: 0.25rem 1rem;
+      gap: 0.25rem 0.5rem;
       padding-inline: 0.75rem;
+    }
+
+    /* Close together, so that all of them fit beside the name on a phone 360 pixels wide. */
+    .tools {
+      gap: 0.25rem;
+    }
+
+    .repository {
+      padding-inline: 0;
     }
 
     .topbar > nav {

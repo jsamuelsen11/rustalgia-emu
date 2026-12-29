@@ -56,6 +56,23 @@ const SOURCE_SANS = {
   fallbacks: ['sans-serif'] as [string],
 };
 
+// The two typefaces a reader can choose in place of the text typeface.
+const SOURCE_SERIF = {
+  ...SOURCE_SANS,
+  name: 'Source Serif 4 Variable',
+  cssVariable: '--font-serif',
+  options: { package: '@fontsource-variable/source-serif-4' },
+  fallbacks: ['serif'] as [string],
+};
+
+const ATKINSON = {
+  ...SOURCE_SANS,
+  name: 'Atkinson Hyperlegible Next Variable',
+  cssVariable: '--font-legible',
+  options: { package: '@fontsource-variable/atkinson-hyperlegible-next' },
+  weights: ['200 800'] as [string],
+};
+
 export default defineConfig({
   site: 'https://jsamuelsen11.github.io',
   base: BASE,
@@ -66,9 +83,9 @@ export default defineConfig({
       fs: { allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('assets/', DOCS_URL))] },
     },
   },
-  // Both typefaces come from installed packages, and `remote: false` keeps the build off the network. Each gets a
-  // stand-in of much the same measurements, made from Arial, so little moves when it arrives. The text typeface has
-  // a file for its italic, so it has two entries; Astro warns that the package has no italic, because it reads the
+  // Every typeface comes from an installed package, and `remote: false` keeps the build off the network. Each gets a
+  // stand-in of much the same measurements, made from a system typeface, so little moves when it arrives. A typeface
+  // with a file for its italic has two entries; Astro warns that the package has no italic, because it reads the
   // upright file's.
   fonts: [
     {
@@ -89,6 +106,24 @@ export default defineConfig({
       ...SOURCE_SANS,
       styles: ['italic'],
       options: { ...SOURCE_SANS.options, file: 'wght-italic.css' },
+    },
+    {
+      ...SOURCE_SERIF,
+      styles: ['normal'],
+    },
+    {
+      ...SOURCE_SERIF,
+      styles: ['italic'],
+      options: { ...SOURCE_SERIF.options, file: 'wght-italic.css' },
+    },
+    {
+      ...ATKINSON,
+      styles: ['normal'],
+    },
+    {
+      ...ATKINSON,
+      styles: ['italic'],
+      options: { ...ATKINSON.options, file: 'wght-italic.css' },
     },
   ],
   // MDX extends the markdown configuration by default, so `docLinks` and `termMarks` run on the documents.

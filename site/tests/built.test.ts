@@ -587,9 +587,14 @@ describe('the look of every page', async () => {
   /** Whether an address on the site is that of a file in dist/. */
   const isFile = (address: string): boolean =>
     address.startsWith(`${BASE}/`) && existsSync(join(DIST, address.slice(BASE.length)));
-  const packages = ['@fontsource/jersey-25', '@fontsource-variable/source-sans-3'];
+  const packages = [
+    '@fontsource/jersey-25',
+    '@fontsource-variable/source-sans-3',
+    '@fontsource-variable/source-serif-4',
+    '@fontsource-variable/atkinson-hyperlegible-next',
+  ];
 
-  it('declares both typefaces, the text one upright and italic, from files of the site', () => {
+  it('declares every typeface, each for text upright and italic, from files of the site', () => {
     for (const { path, $ } of read) {
       const faces =
         $('style')
@@ -597,15 +602,15 @@ describe('the look of every page', async () => {
           .match(/@font-face\s*\{[^}]*\}/g) ?? [];
       const own = faces.filter((face) => face.includes('url('));
       expect(own.filter((face) => /font-family:\s*"?Jersey 25/.test(face)).length, path).toBeGreaterThan(0);
-      const text = own.filter((face) => /font-family:\s*"?Source Sans 3/.test(face));
-      expect(
-        text.some((face) => /font-style:\s*normal/.test(face)),
-        path,
-      ).toBe(true);
-      expect(
-        text.some((face) => /font-style:\s*italic/.test(face)),
-        path,
-      ).toBe(true);
+      for (const family of ['Source Sans 3', 'Source Serif 4', 'Atkinson Hyperlegible Next']) {
+        const text = own.filter((face) => new RegExp(`font-family:\\s*"?${family}`).test(face));
+        for (const style of ['normal', 'italic']) {
+          expect(
+            text.some((face) => new RegExp(`font-style:\\s*${style}`).test(face)),
+            `${path}: ${family} ${style}`,
+          ).toBe(true);
+        }
+      }
       const files = own.flatMap((face) => [...face.matchAll(/url\(["']?([^"')]+)/g)].map(([, file = '']) => file));
       expect(
         files.filter((file) => !isFile(file)),

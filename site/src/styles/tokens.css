@@ -1,7 +1,8 @@
 /*
  * The site's tokens. Warm paper is the default; Cozy night applies when <html> has data-theme="dark".
  * Every colour of the site is named here, and no component names one: Stylelint checks that.
- * `--font-display` and `--font-body` come from the Fonts feature, set up in astro.config.ts.
+ * The `--font-*` of the typefaces come from the Fonts feature, set up in astro.config.ts. base.css gives the sizes,
+ * widths, and text typeface of a reader's choice.
  */
 :root {
   color-scheme: light;
