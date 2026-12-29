@@ -625,17 +625,44 @@ describe('the landing page', async () => {
 
 describe('the look of every page', async () => {
   const pages = ['404.html', ...(await listDocuments()).map((path) => `${routeFor(path)}index.html`), 'index.html'];
-  const read = pages.map((path) => ({ path, $: load(readFileSync(join(DIST, path), 'utf8')) }));
   /** Whether an address on the site is that of a file in dist/. */
   const isFile = (address: string): boolean =>
     address.startsWith(`${BASE}/`) && existsSync(join(DIST, address.slice(BASE.length)));
+  /**
+   * What the tests below read of each page, taken from one parsed page at a time.
+   * Every parsed page at once would not fit in memory.
+   */
+  const read = pages.map((path) => {
+    const $ = load(readFileSync(join(DIST, path), 'utf8'));
+    const faces =
+      $('style')
+        .text()
+        .match(/@font-face\s*\{[^}]*\}/g) ?? [];
+    const preloads = $('link[rel="preload"][as="font"]');
+    const icon = $('link[rel="icon"]');
+    return {
+      path,
+      faces,
+      preloads: preloads.map((_, link) => $(link).attr('href') ?? 'none').get(),
+      loaded: $('[src], [srcset], link:not([rel="canonical"])')
+        .map((_, element) => [
+          $(element).attr('src'),
+          $(element).is('link') ? $(element).attr('href') : undefined,
+          ...($(element).attr('srcset') ?? '').split(', ').map((entry) => entry.split(' ')[0]),
+        ])
+        .get()
+        .filter((address): address is string => Boolean(address)),
+      icon: { type: icon.attr('type'), href: icon.attr('href') },
+      logo: { text: $('.topbar .logo').text().trim(), picture: $('.topbar .logo img[alt=""]').attr('src') },
+      oldLicenceLinks: $('a[href$="font-licences.txt"]').length,
+      codeStyles: $('pre.astro-code, pre.astro-code span[style]')
+        .map((_, element) => $(element).attr('style'))
+        .get(),
+    };
+  });
 
   it('declares every typeface, each for text upright and italic, from files of the site', () => {
-    for (const { path, $ } of read) {
-      const faces =
-        $('style')
-          .text()
-          .match(/@font-face\s*\{[^}]*\}/g) ?? [];
+    for (const { path, faces } of read) {
       const own = faces.filter((face) => face.includes('url('));
       expect(own.filter((face) => /font-family:\s*"?Jersey 25/.test(face)).length, path).toBeGreaterThan(0);
       for (const family of ['Source Sans 3', 'Source Serif 4', 'Atkinson Hyperlegible Next']) {
@@ -656,29 +683,16 @@ describe('the look of every page', async () => {
   });
 
   it('preloads the upright text typeface and no other', () => {
-    for (const { path, $ } of read) {
-      const preloads = $('link[rel="preload"][as="font"]');
+    for (const { path, faces, preloads } of read) {
       expect(preloads, path).toHaveLength(1);
-      const face = (
-        $('style')
-          .text()
-          .match(/@font-face\s*\{[^}]*\}/g) ?? []
-      ).find((rule) => rule.includes(preloads.attr('href') ?? 'none'));
+      const face = faces.find((rule) => rule.includes(preloads[0] ?? 'none'));
       expect(face, path).toMatch(/font-family:\s*"?Source Sans 3/);
       expect(face, path).toMatch(/font-style:\s*normal/);
     }
   });
 
   it('loads no picture, script, font, or stylesheet from another host', () => {
-    for (const { path, $ } of read) {
-      const loaded = $('[src], [srcset], link:not([rel="canonical"])')
-        .map((_, element) => [
-          $(element).attr('src'),
-          $(element).is('link') ? $(element).attr('href') : undefined,
-          ...($(element).attr('srcset') ?? '').split(', ').map((entry) => entry.split(' ')[0]),
-        ])
-        .get()
-        .filter((address): address is string => Boolean(address));
+    for (const { path, loaded } of read) {
       expect(loaded.length, path).toBeGreaterThan(0);
       expect(
         loaded.filter((address) => !isFile(address)),
@@ -692,12 +706,11 @@ describe('the look of every page', async () => {
   });
 
   it('shows the crab beside the name, hidden from screen readers, and as the icon of the page', () => {
-    for (const { path, $ } of read) {
-      const icon = $('link[rel="icon"]');
-      expect(icon.attr('type'), path).toBe('image/svg+xml');
-      expect(isFile(icon.attr('href') ?? ''), path).toBe(true);
-      expect($('.topbar .logo').text().trim(), path).toBe('Rustalgia');
-      expect($('.topbar .logo img[alt=""]').attr('src'), path).toBe(icon.attr('href'));
+    for (const { path, icon, logo } of read) {
+      expect(icon.type, path).toBe('image/svg+xml');
+      expect(isFile(icon.href ?? ''), path).toBe(true);
+      expect(logo.text, path).toBe('Rustalgia');
+      expect(logo.picture, path).toBe(icon.href);
     }
   });
 
@@ -734,8 +747,8 @@ describe('the look of every page', async () => {
     expect(mermaidPart).toContain(licenceOf('mermaid/THIRD_PARTY_NOTICES'));
 
     expect(existsSync(join(DIST, 'font-licences.txt'))).toBe(false);
-    for (const { path, $ } of read) {
-      expect($('a[href$="font-licences.txt"]'), path).toHaveLength(0);
+    for (const { path, oldLicenceLinks } of read) {
+      expect(oldLicenceLinks, path).toBe(0);
     }
     const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Third-party notices');
     expect(link.attr('href')).toBe(`${BASE}/third-party-notices.txt`);
@@ -758,11 +771,7 @@ describe('the look of every page', async () => {
   });
 
   it("colours code with the site's own properties, so that it follows the mode", () => {
-    const styles = read.flatMap(({ $ }) =>
-      $('pre.astro-code, pre.astro-code span[style]')
-        .map((_, element) => $(element).attr('style'))
-        .get(),
-    );
+    const styles = read.flatMap(({ codeStyles }) => codeStyles);
     expect(styles.length).toBeGreaterThan(0);
     const colours = styles.flatMap((style) => [...style.matchAll(/color:\s*([^;]+)/g)].map(([, colour]) => colour));
     expect(colours.filter((colour) => !/^var\(--astro-code-[a-z-]+\)$/.test(colour ?? ''))).toEqual([]);
@@ -841,23 +850,23 @@ describe('the glossary', async () => {
       .get();
     return {
       route,
-      html,
       slugs,
-      misplaced: $('a.term').not('.prose a.term').add(':is(h1, h2, h3, h4, h5, h6) a.term'),
+      misplaced: $('a.term').not('.prose a.term').add(':is(h1, h2, h3, h4, h5, h6) a.term').length,
+      // A parser takes a link out of a link, so nesting is looked for in the text: each link closes before the next.
+      nested: (html.match(/<a[ >]|<\/a>/g) ?? []).join('').replaceAll(/<a[ >]<\/a>/g, ''),
     };
   });
 
   it('is linked from a page once for each term, to its entry, and from no heading or link', () => {
     expect(marks.flatMap(({ slugs }) => slugs).length).toBeGreaterThan(0);
-    for (const { route, html, slugs, misplaced } of marks) {
+    for (const { route, slugs, misplaced, nested } of marks) {
       expect(slugs, route).toEqual([...new Set(slugs)]);
       expect(
         slugs.filter((slug) => terms[slug] === undefined),
         route,
       ).toEqual([]);
-      expect(misplaced, route).toHaveLength(0);
-      // A parser takes a link out of a link, so nesting is looked for in the text: each link closes before the next.
-      expect((html.match(/<a[ >]|<\/a>/g) ?? []).join('').replaceAll(/<a[ >]<\/a>/g, ''), route).toBe('');
+      expect(misplaced, route).toBe(0);
+      expect(nested, route).toBe('');
     }
   });
 
