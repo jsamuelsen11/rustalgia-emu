@@ -1,0 +1,187 @@
+# Item states, requirement kinds, and the diagram pass
+
+- **Date:** 2026-12-29
+- **Status:** Draft; the owner approves it by merging
+- **Scope:** States for roadmap items with a fuller progress bar, a kind for each requirement,
+  classes and icons in the documents' diagrams, and three follow-ups of the reader enhancements
+
+## Intent
+
+The [reader enhancements][reader] left two items of the owner's list of 2026-12-28 for a second design,
+because they change documents that another session was writing.
+That session has stopped, and on 2026-12-29 the owner asked for the rest in one pull request,
+and handed every decision in it to the design author: "I trust you, don't ask me for input on this."
+
+So every choice below is a **(call)** unless it says otherwise.
+The owner's merge of the pull request is the approval of each.
+
+- **Item 1.**
+  The research roadmap is `completed`, yet its bar shows 116 of 119 items done.
+  The three others were deferred by the owner, which the bar cannot say.
+- **Item 7.**
+  The 365 requirements cannot be told apart by what sort of thing each asks for.
+- **The diagram pass.**
+  The site can colour a node by a named class and draw an icon, and no document uses either.
+
+## Goals
+
+- A reader sees, for each roadmap, how many items are done, started, ready, waiting, deferred, and dropped.
+- A roadmap whose open items are all deferred reads as finished.
+- Every requirement states its kind, and the requirements index sorts and filters by it.
+- Every flowchart and state diagram uses the classes where they apply.
+- The notices page covers every package whose code reaches a reader's browser.
+
+## Non-goals
+
+- A state that a person must keep current by hand beyond one line in the roadmap.
+- Changing what any requirement asks for, its priority, or its status.
+- Redrawing a diagram: no node, link, or word changes, only classes and icons.
+
+## Anti-goals
+
+- A count that disagrees with the roadmap's own rules for when an item is closed.
+- Colour or pattern as the only sign of a state.
+- A kind that depends on the folder a requirement sits in, so that it adds nothing to the category.
+- A changed `date` on a document whose meaning did not change.
+
+## Approaches
+
+For the states of an item:
+
+- **Read the marks the roadmaps already use.**
+  A tick, a struck-through line, and "Deferred by the owner on" exist today.
+  Costs nothing to adopt, and the three deferred items of the research roadmap are counted with no edit.
+- **A new mark in the checkbox, such as `[~]`.**
+  Compact, but it is not Markdown: GitHub and the formatter would show it as text.
+- **A table of items with a state column.**
+  Exact, but every roadmap would be rewritten.
+
+The first is used, with one new line for a started item.
+
+For the kind of a requirement:
+
+- **Two kinds, functional and non-functional.**
+  Familiar, but "non-functional" mixes a speed floor with a licence rule, which the owner's own note found unclear.
+- **Three kinds: functional, quality, constraint.**
+  Each has a one-line test, and testing and tracing needs fall into them by what the statement asks.
+- **The quality model of ISO 25010,** with eight or more qualities.
+  Precise, but the categories already carry most of it.
+
+The second is used.
+
+## Design
+
+### States of a roadmap item
+
+The site reads each checkbox item of a roadmap and gives it one state, the first that fits:
+
+| State      | The item                                                                           |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `dropped`  | starts struck through                                                              |
+| `done`     | is ticked                                                                          |
+| `deferred` | holds a line that starts "Deferred by the owner on"                                |
+| `started`  | holds a line that starts "Started on" and a day                                    |
+| `waiting`  | names, after "Depends on", an item that is not `done`, `deferred`, or `dropped`     |
+| `ready`    | is none of these                                                                   |
+
+- A dependency is looked up by its id in every roadmap; an id that no roadmap holds does not hold an item back.
+- "Deferred" is the word the research roadmap uses, and it keeps its meaning there: the item is closed,
+  holds nothing back, and may return.
+  The owner's note suggested "descoped"; "deferred" says it may come back.
+- A ticked item with a line such as "Device runs deferred by the owner" stays `done`.
+- "Started on" is new and optional.
+  Whoever starts an item may add it, and ticking the item makes it moot.
+  No check requires it: a roadmap is a tool, and an item with no such line is `ready` or `waiting`.
+- The roadmap template describes the marks, and the guide to the roadmaps points to it.
+
+### The progress bar
+
+- The total leaves out dropped items, as today.
+- The bar has a segment for done, one for started, and one for deferred; the rest is empty.
+  Done keeps today's cells; started is striped; deferred is outlined cells.
+  Each differs in pattern, not only in tone.
+- A line below gives the counts in words, leaving out a state with none: "116 of 119 done · 3 deferred",
+  or "4 of 13 done · 1 started · 2 ready · 6 waiting".
+- The bar is one image to a screen reader, named with the roadmap's title and the same words.
+- A roadmap whose items are all done or deferred shows a full bar.
+- The same bar and line show at the top of each roadmap's own page.
+- With the reader's own colours the segments keep their borders and the words carry the counts.
+
+### The kind of a requirement
+
+A new frontmatter field, `kind`, holds one of three values:
+
+- `functional`: the statement names something Rustalgia does, an action or an output.
+  Its test: it can be shown once, and then it is true.
+- `quality`: the statement sets how well, as a measure or a property of all behaviour.
+  Its test: it is measured, or checked across all cases.
+- `constraint`: the statement limits what the product or the project may do or contain.
+  Its test: it is kept by an absence.
+- The kind follows the statement, not the folder.
+  "Record what an emulated processor did" is `functional`, though it serves developers.
+  "Keep every accuracy test passing once it passes" is `quality`.
+  "Leave tracing that can use the network out of a player's build" is `constraint`.
+- So testing and observability are not kinds: a need for a tool is functional, a need for a level is a quality,
+  and a need to keep something out is a constraint.
+- A statement that sets a number on a behaviour, such as a start within two seconds, is `quality`.
+  A statement that Rustalgia "must not" do something is `constraint`, unless the "not" only words a behaviour,
+  as in "must not lose a save", which is a `quality` of reliability.
+- When two fit, the one the acceptance criteria test decides.
+- The contract requires the field, the template explains it, and the guide to the requirements defines it.
+- All 365 files get the field in this pull request.
+  Adding it changes a file's form and not its need, so no `date` changes and no "Change log" line is added;
+  the guide says so.
+  An approved file stays approved.
+
+On the site:
+
+- The requirements index gets a "Kind" column between category and priority, which sorts in the order above.
+- A "Kind" list beside the status filter narrows the table, and is kept in the address as `kind`.
+- A requirement's page shows its kind beside its priority.
+
+### The diagram pass
+
+- Every flowchart and state diagram in `docs/` is read, and each node that fits a class gets it.
+  The six classes and their meanings are those of the reader enhancements; none is added.
+- A node gets no class where none fits.
+  Most steps of a process stay plain.
+- A class never contradicts a shape: a cylinder is already a store, and needs no class.
+- At most one `core` in a diagram, or one group of them, and only where the text says what the diagram is about.
+- Icons are used sparingly: only for a thing a reader would know by sight, such as a person, a file, a folder,
+  or a device, never for a step, and at most three in a diagram.
+  An icon node replaces the node's box, so it is used only where the box carried no meaning.
+- No word, node, link, or order changes.
+  A diagram that the linter or the site draws worse is left as it was.
+- Styling does not change what a document says, so no `date` or status changes, in an approved document too.
+
+### Follow-ups of the reader enhancements
+
+- **Notices for every package that reaches the browser.**
+  The notices page is built from the licence files of the packages the site names and of every package they depend on
+  when installed, so the packages inside Mermaid's files are covered.
+  It may list a package whose code the bundler dropped; too many notices harm nothing.
+  This closes the legal risk the reader enhancements recorded.
+- **Menus in the folded top bar open by click and keyboard only.**
+  There a menu sits in the flow of the page, so opening one on hover moved the page under the pointer.
+  Hover still opens menus in the wide layout, as the owner decided on 2026-12-28.
+- **Arrowheads in state diagrams** take the link colour in dark mode.
+
+## Proof
+
+- Unit tests give each state from a short roadmap text,
+  and the counts of the three real roadmaps are pinned only as rules: every item has exactly one state,
+  and the states sum to the items.
+- A browser test reads the landing page's bars: the words match the counts, and a full bar is full.
+- The contract fails a requirement with no kind or an unknown one.
+- Browser tests sort and filter the requirements index by kind.
+- The diagram linter passes on every changed document, and the site's diagram tests pass.
+- A built test finds a notice for a package that only Mermaid depends on.
+- `mise run check` passes.
+
+## Left to the builder
+
+- The names of functions and files, the patterns of the bar's segments, and where the kind sits on a page.
+- How the notices page orders and groups several hundred packages.
+- Which nodes of each diagram take which class, within the rules above.
+
+[reader]: 2026-12-28-site-reader-enhancements-design.mdx

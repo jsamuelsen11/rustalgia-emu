@@ -1,0 +1,160 @@
+# Item States, Requirement Kinds, and Diagram Pass Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL:
+> use superpowers:subagent-driven-development (recommended)
+> or superpowers:executing-plans to implement this plan task-by-task.
+> Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Show the state of every roadmap item, give every requirement a kind the index can sort and filter by,
+use the diagram classes and icons in the documents, and close three follow-ups of the reader enhancements.
+
+**Architecture:** The states are computed at build time from the roadmap text by a pure module.
+The kind is a frontmatter field that the contract requires and the site's index reads like priority.
+The diagram pass edits only Mermaid sources.
+Each site change is a pure module with unit tests, a component, and a browser test, as the reader enhancements were.
+
+**Tech Stack:** Astro 7, `astro-mermaid`, Mermaid, Vitest, Playwright with axe, mdschema, and the mise tasks.
+
+**Spec:** `docs/designs/2026-12-29-item-states-kinds-and-diagram-pass-design.mdx`
+
+All work is done in the worktree `~/rustalgia-wt/site-enhancements`, on the branch `feat/site-states-kinds-diagrams`.
+
+## Global Constraints
+
+- Every page still reads, links, and navigates with scripts off.
+- No page asks another host for a typeface, an icon, or a script.
+- Every colour is a token in `site/src/styles/tokens.css`, and `tokens.test.ts` computes every promised contrast.
+- No check is loosened, and no git hook is skipped.
+- Nothing under `.github/` changes.
+  Under `.config/`, only `mdschema/requirement.yml`, `typos.toml`,
+  and a task under `mise/tasks/` that must learn the new field may change.
+- No requirement's statement, priority, status, or `date` changes.
+  No document's words change in the diagram pass.
+- No line in a tracked text file is longer than 120 characters, and a commit subject is at most 72.
+- Never run `pnpm install` where `site/node_modules` is a symbolic link.
+- Names fixed for every task:
+
+| Thing             | Name                                                                    |
+| ----------------- | ----------------------------------------------------------------------- |
+| Item states       | `done`, `started`, `ready`, `waiting`, `deferred`, `dropped`            |
+| Marks in roadmaps | "Deferred by the owner on", "Started on", "Depends on", a struck line   |
+| Requirement field | `kind`, with `functional`, `quality`, `constraint`, in that order       |
+| Query parameter   | `kind`                                                                  |
+| Diagram classes   | `actor`, `store`, `external`, `core`, `risk`, `muted`                   |
+
+## Review Focus
+
+- A roadmap item whose "Depends on" names ids over two lines, a range such as "R1-01 to R1-05", or another roadmap's id.
+- A ticked item that also holds the word "deferred" stays `done`.
+- A roadmap with no items shows no bar, and one with every item dropped does not divide by nothing.
+- A requirement page and the index with scripts off: the kind shows, and the filter list stays hidden.
+- An address with `kind=nonsense` loads the whole table with no error.
+
+## Tasks
+
+### Task 1: States of a roadmap item and the progress bar
+
+**Files:**
+
+- Modify: `site/src/lib/progress.ts`, its test, `site/src/components/landing/Progress.astro`
+- Create: a shared bar component used by the landing page and by a roadmap's page; `site/tests/browser/progress.spec.ts`
+- Modify: `docs/roadmap/_template.mdx`, `docs/roadmap/index.mdx`, `site/src/styles/tokens.css` if a token is needed
+
+**Interfaces:**
+
+```ts
+export const ITEM_STATES = ['done', 'started', 'ready', 'waiting', 'deferred', 'dropped'] as const;
+export type ItemState = (typeof ITEM_STATES)[number];
+export interface Item { id: string | undefined; state: ItemState }
+/** Every checkbox item of every roadmap, by route, each with one state. Dependencies resolve across roadmaps. */
+export function itemsOf(roadmaps: { route: string; source: string }[]): Map<string, Item[]>;
+/** Counts by state; `total` leaves out dropped items; `closed` is done plus deferred. */
+export function tally(items: Item[]): Record<ItemState, number> & { total: number; closed: number };
+/** "116 of 119 done · 3 deferred": done first, then each other state that is not zero, in the order of ITEM_STATES. */
+export function summaryOf(counts: ReturnType<typeof tally>): string;
+```
+
+- [ ] **Step 1: Write failing unit tests** from short roadmap texts: each row of the design's state table;
+      a ticked item with "Device runs deferred by the owner" is `done`;
+      a dependency on a deferred or dropped item does not hold an item back; ids listed over two lines,
+      and a range "D1-01 to D1-03", are all read; an unknown id holds nothing back;
+      a dependency in another roadmap is resolved;
+      every item of the three real roadmaps has one state and the counts sum to the items;
+      `summaryOf` for the research roadmap's counts is "116 of 119 done · 3 deferred" as long as its text stands,
+      asserted from a copy of the rule and not from the live file.
+- [ ] **Step 2: Run, expect failure; implement; run, expect pass.**
+- [ ] **Step 3: Write failing browser tests:** each bar's words equal `summaryOf` for its roadmap;
+      the bar has one accessible name holding the title and the words;
+      a roadmap of only done and deferred items fills the bar; the segments differ in more than colour
+      (a pattern or border each);
+      axe passes in both modes; a roadmap's own page shows the same bar; under forced colours the segments keep borders.
+- [ ] **Step 4: Build the bar** as the design's "The progress bar" says,
+      and use it on the landing page and on a roadmap's page, above the document's text.
+- [ ] **Step 5: Update the roadmap template's "Milestones" guidance** with the marks and what each state means,
+      with an example of a deferred and a started item, and one sentence in `docs/roadmap/index.mdx` pointing to it.
+- [ ] **Step 6: Run the covering tests and `git add -A && mise run check`; commit.**
+
+### Task 2: The kind field, its contract, and the site
+
+**Files:**
+
+- Modify: `.config/mdschema/requirement.yml`, `docs/requirements/_template.mdx`, `docs/requirements/index.mdx`
+- Modify: `site/src/content.config.ts`, `site/src/lib/doc-records.ts`, `doc-refs.ts`, `doc-index.ts`, `row-sort.ts`,
+  `site/src/components/IndexTable.astro`, the requirement page's header, and their tests
+- Create: `site/tests/browser/kind.spec.ts`
+- Input: `kinds.tsv` in the plan's workspace, one line for each requirement: its id, a tab, its kind
+- [ ] **Step 1: Apply `kinds.tsv`** with a script that adds `kind: <value>` on the line
+      after `priority:` in each file's frontmatter and changes nothing else.
+      It fails if a file has no line in the table, if a line names no file, or if a value is not one of the three.
+      The template gets `kind: functional`.
+- [ ] **Step 2: Require the field in the contract,** with its enum,
+      and explain it in the template's table and in a new part of `docs/requirements/index.mdx`,
+      "The kind of a requirement", with the design's table, its three examples,
+      and the rule that adding the field changed no `date`.
+- [ ] **Step 3: Write failing tests:** unit tests for a `kind` sort in the order of the enum and for the index row;
+      browser tests that the requirements index has a "Kind" column between category and priority, sorts by it,
+      narrows by a "Kind" list, keeps `kind` in the address and after Back, ignores `kind=nonsense`,
+      and that with scripts off the column shows and the list is hidden; a requirement's page shows its kind.
+- [ ] **Step 4: Implement,** following how priority and the status filter are done.
+- [ ] **Step 5: Run the covering tests and `git add -A && mise run check`; commit.**
+
+### Task 3: The diagram pass
+
+**Files:**
+
+- Modify: every document under `docs/` with a flowchart or a state diagram
+- [ ] **Step 1: List the documents** with `flowchart`, `graph`, or `stateDiagram` fences.
+- [ ] **Step 2: For each, add classes and icons** by the design's rules and the "MDX" section of `docs/index.mdx`.
+      Change no word, node, link, or order, and no frontmatter.
+- [ ] **Step 3: Run `mise run lint:merman`** on each changed file, then the site's diagram tests.
+- [ ] **Step 4: Save screenshots** of six changed diagrams of different shapes, in both modes, for the controller.
+- [ ] **Step 5: `git add -A && mise run check`; commit.**
+
+### Task 4: Follow-ups
+
+**Files:**
+
+- Modify: `site/src/pages/third-party-notices.txt.ts`, `site/tests/built.test.ts`, `site/src/components/TopBar.astro`,
+  `site/tests/browser/menus.spec.ts`, `site/src/lib/diagram-css.ts`
+- [ ] **Step 1: Notices.**
+      Write a failing built test: the page holds a notice for a package that only Mermaid depends on,
+      names every package once with its version and licence, and no longer says it leaves any out.
+      Build the list from the installed dependency tree of the packages whose code reaches the browser.
+      A package with no licence file is listed with the licence its `package.json` declares;
+      the build fails on one that declares none.
+- [ ] **Step 2: Folded menus.**
+      Failing test: at 360px wide, resting the pointer on a section opens nothing, and a click opens it;
+      at 1440px hover still opens.
+      Implement.
+- [ ] **Step 3: State diagram arrowheads.**
+      Failing test: in dark mode an arrowhead's fill equals the link colour.
+      Implement.
+- [ ] **Step 4: Run the covering tests and `git add -A && mise run check`; commit.**
+
+### Task 5: Records, the whole check, and the pull request
+
+- [ ] **Step 1:** Bring `docs/designs/2026-12-23-docs-site-design.mdx` and this plan's design up to date
+      where the build differed.
+- [ ] **Step 2:** `git add -A && mise run check`.
+- [ ] **Step 3:** Open one pull request that follows `.github/PULL_REQUEST_TEMPLATE.md`,
+      with every call listed for the owner and the change under `.config/` called out.
