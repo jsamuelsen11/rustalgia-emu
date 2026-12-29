@@ -141,8 +141,9 @@ A new frontmatter field, `kind`, holds one of three values:
 On the site:
 
 - The requirements index gets a "Kind" column between category and priority, which sorts in the order above.
-  Seven columns do not fit beside both side panels, so there the category and the date are hidden,
-  the "Sort by" list offers them, and the text filter still finds a category.
+  Seven columns do not fit a table narrower than 53rem, as beside both side panels,
+  so there the category and the date are hidden, with scripts on or off, the "Sort by" list offers them,
+  and the text filter still finds a category.
   Closing a panel shows both.
 - A "Kind" list beside the status filter narrows the table, and is kept in the address as `kind`.
 - A requirement's page shows its kind beside its priority.
@@ -158,6 +159,9 @@ On the site:
 - Icons are used sparingly: only for a thing a reader would know by sight, such as a person, a file, a folder,
   or a device, never for a step, and at most three in a diagram.
   An icon node replaces the node's box, so it is used only where the box carried no meaning.
+- `external` means outside the program the diagram is about, and never one of its own layers that faces the host.
+  A feature, such as save states, is not a `store`; the file it writes is.
+  The whole-branch review removed sixteen classes that broke these two rules.
 - No word, node, link, or order changes.
   A diagram that the linter or the site draws worse is left as it was.
 - Styling does not change what a document says, so no `date` or status changes, in an approved document too.
@@ -170,7 +174,7 @@ On the site:
   It may list a package whose code the bundler dropped; too many notices harm nothing.
   This narrows the legal risk the reader enhancements recorded, and does not close it.
   A package that was compiled into another package's published files is in no list of dependencies, so it is not found:
-  ten such packages sit inside Mermaid and its parser, among them Langium and js-yaml,
+  nine such packages sit inside Mermaid and its parser with no notice, among them Langium and js-yaml,
   and the Rust crates inside Pagefind's WebAssembly were not examined.
   The page says so.
   Closing it needs a list kept by hand or built from the bundled files' own licence comments.
@@ -178,6 +182,8 @@ On the site:
   under MPL-2.0 or Apache-2.0, and ELK, under EPL-2.0 or GPL-3.0-or-later.
   Both offer a choice that fits a site under GPL-3.0-or-later; this is recorded as a finding.
 - **Menus in the folded top bar open by click and keyboard only,** with scripts on or off.
+  With scripts off a click opens a menu only in a browser that gives a clicked button the focus;
+  this was checked in Chromium alone, and the keyboard and the section's own link work everywhere.
   There a menu sits in the flow of the page, so opening one on hover moved the page under the pointer.
   Hover still opens menus in the wide layout, as the owner decided on 2026-12-28.
 - **Arrowheads in state diagrams** take the link colour in dark mode.
