@@ -62,18 +62,11 @@ const { name, columns, rows, statuses } = Astro.props.index;
         {rows.map((row) => (
           <tr data-status={row.status ?? ''}>
             {columns.map(({ key }) => (
-              <td class={key} data-value={key === 'progress' ? row.progress : undefined}>
+              <td class={key} data-value={key === 'progress' ? row.share : undefined}>
                 {key === 'title' ? (
                   <a href={pageUrl(row.route)}>{row.title}</a>
                 ) : key === 'status' ? (
                   row.status && <StatusBadge status={row.status} />
-                ) : key === 'progress' ? (
-                  row.progress && (
-                    <>
-                      {row.progress}
-                      <span class="unit">{' items done'}</span>
-                    </>
-                  )
                 ) : (
                   row[key]
                 )}
@@ -358,14 +351,8 @@ const { name, columns, rows, statuses } = Astro.props.index;
 
   .id,
   .status,
-  .progress,
   .date {
     white-space: nowrap;
-  }
-
-  /* The filter finds these words in a wide table too. */
-  .unit {
-    display: none;
   }
 
   /*
@@ -415,11 +402,6 @@ const { name, columns, rows, statuses } = Astro.props.index;
     .id,
     .progress {
       grid-area: id;
-    }
-
-    /* Away from its heading a bare "5 of 32" does not say what it counts. */
-    .unit {
-      display: inline;
     }
 
     .title {

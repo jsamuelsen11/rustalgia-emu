@@ -74,7 +74,9 @@ describe('what an item depends on', () => {
     'Depends on every item of phase 1.',
     'Depends on every item in phases 1 and 2.',
     'Depends on every item of phases 0, 1, and 2.',
+    'Depends on every item of phases 0, 2, and 1.',
     'Depends on every item in phases 0 to 3.',
+    'It is late. Depends\n      on D1-02.',
   ])('is read from %j', (text) => {
     expect(stateWith(text)).toBe('waiting');
   });

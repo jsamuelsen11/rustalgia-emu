@@ -11,12 +11,19 @@ interface Props {
 const { title, counts } = Astro.props;
 const words = summaryOf(counts);
 const segments = (['done', 'started', 'deferred'] as const).filter((state) => counts[state] > 0);
+const filled = segments.reduce((sum, state) => sum + counts[state], 0);
+const largest = segments.toSorted((a, b) => counts[b] - counts[a])[0];
+const share = (count: number, whole: number): string => `--share: ${String((100 * count) / whole)}%`;
 ---
 
 <div class="bar" role="img" aria-label={`${title}: ${words}`}>
-  {segments.map((state) => (
-    <span data-state={state} style={`--share: ${String((100 * counts[state]) / counts.total)}%`} />
-  ))}
+  {filled > 0 && (
+    <span class="fill" style={share(filled, counts.total)}>
+      {segments.map((state) => (
+        <span data-state={state} class:list={{ largest: state === largest }} style={share(counts[state], filled)} />
+      ))}
+    </span>
+  )}
 </div>
 <!-- The name of the bar has the same words, so a screen reader would read them twice. -->
 <p aria-hidden="true">{words}</p>
@@ -25,25 +32,43 @@ const segments = (['done', 'started', 'deferred'] as const).filter((state) => co
   /* An energy bar of a game. What is still to do is empty. */
   .bar {
     --ink: var(--color-action);
+    --gap: 0px;
+    --edge: 0px;
 
     display: flex;
     height: 1rem;
     margin: 2px;
     background: var(--color-sunken);
     box-shadow: var(--frame);
-  }
 
-  span {
-    flex: none;
-    width: var(--share);
-
-    /* The patterns are backgrounds, which print leaves out otherwise. */
+    /* All of it is backgrounds and shadows, which print leaves out otherwise. The segments inherit this. */
     print-color-adjust: exact;
   }
 
+  .fill {
+    display: flex;
+    flex: none;
+    width: var(--share);
+
+    /* Never less than its segments need. */
+    min-width: min-content;
+  }
+
+  /* As wide as its share, and at least one whole cell of its pattern. */
+  [data-state] {
+    flex: 0 1 var(--share);
+    min-width: calc(8px + var(--gap) + 2 * var(--edge));
+    padding-left: var(--gap);
+  }
+
+  /* It takes what the others leave, and so gives the room that a small one needs. */
+  .largest {
+    flex: 1 1 0;
+  }
+
   /* A gap, within its share, sets a segment apart from the one before it, whose last cell may be cut short. */
-  span + span {
-    padding-left: 2px;
+  [data-state] + [data-state] {
+    --gap: 2px;
   }
 
   /* Solid cells. */
@@ -76,12 +101,13 @@ const segments = (['done', 'started', 'deferred'] as const).filter((state) => co
   @media (forced-colors: active) {
     .bar {
       --ink: CanvasText;
+      --edge: 2px;
 
       border: 1px solid;
     }
 
-    span {
-      border: 2px solid CanvasText;
+    [data-state] {
+      border: var(--edge) solid CanvasText;
       forced-color-adjust: none;
     }
 

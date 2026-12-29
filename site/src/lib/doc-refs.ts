@@ -5,7 +5,7 @@ import { docIdOf } from './doc-ids';
 import { kindOf, type DocRecord } from './doc-records';
 import { docPathOf } from './docs-source';
 import type { DocRef } from './nav';
-import { itemsOf, tally, type Tally } from './progress';
+import { talliesOf, type Tally } from './progress';
 
 /** A document's title: its frontmatter, else its first heading, else its route. */
 export function titleOf(route: string, title: string | undefined, headings: { depth: number; text: string }[]): string {
@@ -67,11 +67,8 @@ export function getCitedBy(): Promise<Map<string, DocRecord[]>> {
   return cachedCitedBy;
 }
 
-/** The counts of each roadmap's items by state, by route. A roadmap with no items, or only dropped ones, has none. */
+/** The counts of each roadmap's items by state, by route, worked out once per build. */
 export function getRoadmapCounts(): Promise<Map<string, Tally>> {
-  cachedCounts ??= getDocRecords().then((records) => {
-    const items = itemsOf(records.filter(({ kind }) => kind === 'roadmap'));
-    return new Map([...items].map(([route, own]) => [route, tally(own)] as const).filter(([, { total }]) => total > 0));
-  });
+  cachedCounts ??= getDocRecords().then((records) => talliesOf(records.filter(({ kind }) => kind === 'roadmap')));
   return cachedCounts;
 }

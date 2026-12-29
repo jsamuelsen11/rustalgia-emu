@@ -1,11 +1,18 @@
 /** The bar of a roadmap's progress, on the landing page and at the top of the roadmap's own page. */
 import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, type Locator, type Page, test } from '@playwright/test';
+import { globSync } from 'tinyglobby';
 import { DOCS_URL } from '../../src/lib/docs-source';
 import { itemsOf, summaryOf, tally } from '../../src/lib/progress';
 import { expectAccessible } from './axe';
 
-const ROADMAPS = ['project', 'requirements', 'research'].map((name) => {
+const FILES = globSync(['*.mdx', '!_template.mdx', '!index.mdx'], {
+  cwd: fileURLToPath(new URL('roadmap/', DOCS_URL)),
+});
+const ROADMAPS = FILES.toSorted().map((file) => {
+  const name = basename(file, '.mdx');
   const source = readFileSync(new URL(`roadmap/${name}.mdx`, DOCS_URL), 'utf8');
   return { route: `roadmap/${name}/`, source, title: /^title: (.+)$/m.exec(source)?.[1] ?? '' };
 });
@@ -13,21 +20,27 @@ const ITEMS = itemsOf(ROADMAPS);
 const CASES = ROADMAPS.map(({ route, title }) => {
   const counts = tally(ITEMS.get(route) ?? []);
   return { route, title, counts, words: summaryOf(counts) };
-});
+}).filter(({ counts }) => counts.total > 0);
+
+/** The bars that have a segment: one of a roadmap with nothing done has none. */
+const DRAWN = '[role="img"]:has([data-state])';
+/** The least width of a segment after the first: a gap and one whole cell of its pattern. */
+const LEAST = 10;
 
 const barIn = (scope: Page | Locator, { title, words }: (typeof CASES)[number]) =>
   scope.getByRole('img', { name: `${title}: ${words}`, exact: true });
 
-/** The share of a bar that each of its segments fills, by state. */
-const sharesOf = (bar: Locator) =>
-  bar.evaluate((element) =>
-    Object.fromEntries(
+/** The width of each segment of a bar, by state, and of the bar, in pixels. */
+const widthsOf = (bar: Locator) =>
+  bar.evaluate((element) => ({
+    whole: element.clientWidth,
+    segments: Object.fromEntries(
       [...element.querySelectorAll<HTMLElement>('[data-state]')].map((segment) => [
         segment.dataset['state'] ?? '',
-        segment.getBoundingClientRect().width / element.clientWidth,
+        segment.getBoundingClientRect().width,
       ]),
     ),
-  );
+  }));
 
 /** Gives a bar one segment of each state, whatever its roadmap holds today, and says how each is drawn. */
 const drawEach = (bar: Locator) =>
@@ -39,10 +52,10 @@ const drawEach = (bar: Locator) =>
     const segments = ['done', 'started', 'deferred'].map((state) => {
       const segment = first.cloneNode() as HTMLElement;
       segment.dataset['state'] = state;
-      segment.style.setProperty('--share', '30%');
+      segment.style.setProperty('--share', '33%');
       return segment;
     });
-    element.replaceChildren(...segments);
+    first.parentElement?.replaceChildren(...segments);
     return segments.map((segment) => {
       const { backgroundImage, borderTopStyle, borderTopWidth } = getComputedStyle(segment);
       return { backgroundImage, borderTopStyle, borderTopWidth };
@@ -59,13 +72,17 @@ for (const where of ['the landing page', 'its own page'] as const) {
       await expect(bar.locator('xpath=following-sibling::p')).toHaveText(roadmap.words);
 
       const { done, started, deferred, total, closed } = roadmap.counts;
-      const shares = await sharesOf(bar);
-      const expected = { done, started, deferred };
-      for (const [state, count] of Object.entries(expected)) {
-        expect(shares[state] ?? 0, `${roadmap.title}: ${state}`).toBeCloseTo(count / total, 2);
+      const { whole, segments } = await widthsOf(bar);
+      const present = Object.entries({ done, started, deferred }).filter(([, count]) => count > 0);
+      expect(Object.keys(segments), roadmap.title).toEqual(present.map(([state]) => state));
+      // The largest segment gives the room that a small one needs for a whole cell.
+      const largest = Math.max(done, started, deferred);
+      for (const [state, count] of present.filter(([, own]) => own < largest)) {
+        const width = Math.max(LEAST, (whole * count) / total);
+        expect(Math.abs((segments[state] ?? 0) - width), `${roadmap.title}: ${state}`).toBeLessThan(2.5);
       }
-      const filled = Object.values(shares).reduce((sum, share) => sum + share, 0);
-      expect(filled, roadmap.title).toBeCloseTo((closed + started) / total, 2);
+      const filled = Object.values(segments).reduce((sum, width) => sum + width, 0);
+      expect(filled / whole, roadmap.title).toBeCloseTo((closed + started) / total, 2);
     }
   });
 }
@@ -76,8 +93,8 @@ test('the bar of a roadmap with only done and deferred items is full', async ({ 
   await page.goto('');
   for (const roadmap of finished) {
     const gap = await barIn(page, roadmap).evaluate((bar) => {
-      const last = bar.lastElementChild ?? bar;
-      return bar.getBoundingClientRect().right - last.getBoundingClientRect().right;
+      const last = [...bar.querySelectorAll('[data-state]')].at(-1);
+      return bar.getBoundingClientRect().right - (last?.getBoundingClientRect().right ?? 0);
     });
     expect(Math.abs(gap), roadmap.title).toBeLessThan(0.5);
   }
@@ -96,7 +113,7 @@ test('the bar is above the text on a roadmap, and on no other document', async (
 
 test('the segments differ in their pattern, and not only in colour', async ({ page }) => {
   await page.goto('');
-  const drawn = await drawEach(page.locator('[data-part="progress"] [role="img"]').first());
+  const drawn = await drawEach(page.locator(`[data-part="progress"] ${DRAWN}`).first());
   // The patterns with every colour made the same.
   const patterns = drawn.map(({ backgroundImage }) => backgroundImage.replaceAll(/rgba?\([^)]*\)/g, 'colour'));
   expect(new Set(patterns).size).toBe(3);
@@ -106,13 +123,33 @@ test('the segments differ in their pattern, and not only in colour', async ({ pa
 test('in the colours of the reader the bar and its segments have borders', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('');
-  const bar = page.locator('[data-part="progress"] [role="img"]').first();
+  const bar = page.locator(`[data-part="progress"] ${DRAWN}`).first();
   await expect(bar).toHaveCSS('border-top-style', 'solid');
   const drawn = await drawEach(bar);
   expect(new Set(drawn.map(({ borderTopStyle }) => borderTopStyle)).size).toBe(3);
   for (const { borderTopStyle, borderTopWidth } of drawn) {
     expect(borderTopStyle).not.toBe('none');
     expect(parseFloat(borderTopWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('a small segment shows a whole cell of its pattern, inside the bar', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('');
+  const bar = page.locator(`[data-part="progress"] li:has(a[href$="/roadmap/research/"]) ${DRAWN}`);
+  // As the roadmap has it, then as one item of a thousand would.
+  for (const share of ['', '0.1%']) {
+    const deferred = await bar.locator('[data-state="deferred"]').evaluate((segment, value) => {
+      if (value !== '') {
+        segment.style.setProperty('--share', value);
+      }
+      const { paddingLeft } = getComputedStyle(segment);
+      const { right } = segment.getBoundingClientRect();
+      return { cell: segment.clientWidth - parseFloat(paddingLeft), right };
+    }, share);
+    expect(deferred.cell).toBeGreaterThanOrEqual(8);
+    const edge = await bar.evaluate((element) => element.getBoundingClientRect().right);
+    expect(deferred.right).toBeLessThanOrEqual(edge + 0.01);
   }
 });
 
@@ -139,7 +176,7 @@ test('the bar and its words fit at every text size', async ({ page }) => {
 test('has no accessibility fault with a segment of each state', async ({ page }) => {
   for (const route of ['', 'roadmap/requirements/']) {
     await page.goto(route);
-    await drawEach(page.locator('main [role="img"]:has([data-state])').first());
+    await drawEach(page.locator(`main ${DRAWN}`).first());
     await expectAccessible(page);
   }
 });

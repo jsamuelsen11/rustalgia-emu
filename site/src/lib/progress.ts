@@ -18,7 +18,7 @@ const ID = /\b([A-Z]{1,2})(\d)-(\d{2})\b/;
 const RANGE = new RegExp(`${ID.source}\\s+to\\s+${ID.source}`, 'g');
 const EVERY_ID = new RegExp(ID.source, 'g');
 /** From "Depends on" to the end of the sentence, over as many lines as it takes. */
-const DEPENDS_ON = /\bDepends on\s([\s\S]*?)(?:\.(?=\s|$)|\n\n|$)/g;
+const DEPENDS_ON = /\bDepends\s+on\s([\s\S]*?)(?:\.(?=\s|$)|\n\n|$)/g;
 /** "every item of phases 1, 2, and 4", or "every item in phases 1 to 5". */
 const PHASES = /\bevery item (?:of|in) phases? (\d(?:(?:,? and |, | to )\d)*)/g;
 
@@ -151,6 +151,12 @@ export function tally(items: Item[]): Tally {
     counts[state] += 1;
   }
   return { ...counts, total: items.length - counts.dropped, closed: counts.done + counts.deferred };
+}
+
+/** The counts of each roadmap, by route. One with no items, or only dropped ones, has none. */
+export function talliesOf(roadmaps: { route: string; source: string }[]): Map<string, Tally> {
+  const tallies = [...itemsOf(roadmaps)].map(([route, items]) => [route, tally(items)] as const);
+  return new Map(tallies.filter(([, { total }]) => total > 0));
 }
 
 /** "116 of 119 done · 3 deferred": done first, then each other state that is not zero, in the order of ITEM_STATES. */

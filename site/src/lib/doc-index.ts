@@ -1,6 +1,6 @@
 /** The index tables of four folder guides: which page has one, its columns, and its rows. */
 import type { DocKind, DocRecord } from './doc-records';
-import { itemsOf, tally } from './progress';
+import { summaryOf, talliesOf, type Tally } from './progress';
 import type { SortKind } from './row-sort';
 import { STATUSES, type Status } from './status';
 
@@ -32,6 +32,8 @@ export const SORT_KINDS: Record<ColumnKey, SortKind> = {
 export interface IndexRow extends Partial<Record<ColumnKey, string>> {
   route: string;
   title: string;
+  /** The share of a roadmap's items that are closed, in parts of 10000, by which its progress sorts. */
+  share?: string;
   status?: Status;
 }
 
@@ -77,9 +79,9 @@ function folderOf(docPath: string): string {
   return docPath.split('/').slice(1, -1).join('/');
 }
 
-function rowOf(record: DocRecord): IndexRow {
+/** `counts` is a roadmap's. */
+function rowOf(record: DocRecord, counts: Tally | undefined): IndexRow {
   const { route, title, id, category, priority, status, date } = record;
-  const { done, total } = tally(record.kind === 'roadmap' ? (itemsOf([record]).get(route) ?? []) : []);
   return {
     route,
     title,
@@ -87,7 +89,9 @@ function rowOf(record: DocRecord): IndexRow {
     ...(id === undefined ? {} : { id }),
     ...(category === undefined ? {} : { category }),
     ...(priority === undefined ? {} : { priority }),
-    ...(total === 0 ? {} : { progress: `${String(done)} of ${String(total)}` }),
+    ...(counts === undefined
+      ? {}
+      : { progress: summaryOf(counts), share: String(Math.round((10_000 * counts.closed) / counts.total)) }),
     ...(status === undefined ? {} : { status }),
     ...(date === undefined ? {} : { date }),
   };
@@ -100,10 +104,11 @@ export function indexFor(route: string, records: DocRecord[]): DocIndex | undefi
     return undefined;
   }
   const direction = table.newestFirst === true ? -1 : 1;
-  const rows = records
-    .filter((record) => record.kind === table.kind)
+  const own = records.filter((record) => record.kind === table.kind);
+  const counts = table.kind === 'roadmap' ? talliesOf(own) : new Map<string, Tally>();
+  const rows = own
     .toSorted((a, b) => direction * NUMERIC.compare(sortKey(a), sortKey(b)))
-    .map(rowOf);
+    .map((record) => rowOf(record, counts.get(record.route)));
   return {
     name: table.name,
     columns: table.columns.map((key) => ({ key, label: LABELS[key] })),

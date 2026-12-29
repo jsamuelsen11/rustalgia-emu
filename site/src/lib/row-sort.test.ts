@@ -6,9 +6,9 @@ const STATUSES = ['draft', 'approved', 'superseded'];
 const sorted = (kind: SortKind, ...values: string[]) => values.toSorted((a, b) => compareCells(kind, a, b, STATUSES));
 
 describe('compareCells', () => {
-  it('compares the numbers in identifiers and progress as numbers', () => {
+  it('compares the numbers in identifiers and shares as numbers', () => {
     expect(sorted('natural', 'R10-01', 'R2-01')).toEqual(['R2-01', 'R10-01']);
-    expect(sorted('natural', '11 of 12', '3 of 12')).toEqual(['3 of 12', '11 of 12']);
+    expect(sorted('natural', '10000', '975')).toEqual(['975', '10000']);
   });
 
   it('orders priorities and statuses by rank, not by alphabet', () => {

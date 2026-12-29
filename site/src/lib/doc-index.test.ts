@@ -84,7 +84,26 @@ describe('indexFor', () => {
       'topics/hosts',
     ]);
     // A roadmap with no items has no progress to tell.
-    expect(indexFor('roadmap/', records)?.rows.map((row) => row.progress)).toEqual([undefined, '1 of 2']);
+    expect(indexFor('roadmap/', records)?.rows.map((row) => row.progress)).toEqual([
+      undefined,
+      '1 of 2 done · 1 ready',
+    ]);
+  });
+
+  it('gives a roadmap its counts in words, and sorts it by the share of its items that are closed', () => {
+    const rows = indexFor('roadmap/', [
+      record('roadmap/a.mdx', { source: '- [x] **A1-01** a\n- [ ] **A1-02** a\n      Depends on B1-01.\n' }),
+      record('roadmap/b.mdx', { source: '- [ ] **B1-01** b\n' }),
+      record('roadmap/c.mdx', { source: '- [x] c\n- [ ] c\n      Deferred by the owner on 2026-12-13.\n' }),
+      record('roadmap/d.mdx'),
+    ])?.rows;
+    expect(rows?.map(({ progress, share }) => [progress, share])).toEqual([
+      // Its open item waits for one of another roadmap.
+      ['1 of 2 done · 1 waiting', '5000'],
+      ['0 of 1 done · 1 ready', '0'],
+      ['1 of 2 done · 1 deferred', '10000'],
+      [undefined, undefined],
+    ]);
   });
 
   it('counts the statuses present, in the order of the status list', () => {
