@@ -58,16 +58,19 @@ rise only together with a recorded reason.
   and nothing has been counted for any console.
   The first counts of the first console's benchmark set confirm it,
   if two counts of one build differ by far less than 2 percent; otherwise the figure is changed.
-  Instructions can be counted only on Linux, on x86-64 and on 64-bit Arm ([`R4-09`][r409-harn]),
+  Instructions can be counted only on Linux, on x86-64 and on 64-bit Arm
+  (inference, in [`R4-09`][r409-harn]),
   so the check needs a Linux machine of either kind; the owner's laptop is one, and nothing is bought.
 - The owner decided on 2026-12-28 to keep the 2 percent and to allow a rise that is recorded with its reason.
 - Seed Q-03 says "A pull request must not raise any benchmark's instruction count by more than 2 percent",
   checked by "an instruction-count job on hosted runners".
   The owner decided on 2026-12-28 that a seed worded as a rule about the work is written as a quality of a build;
   "a pull request" and the job are how the work is done, and are turned down as development decisions.
-  ADR 0016 holds them.
-- A count may fall freely, and the record then falls with it, so many small rises cannot add up unseen:
-  each is measured against the lowest count reached, unless a reason was recorded.
+  No ADR records the how of this rule for each change.
+  The gap is recorded for P2-01, on the open issue for ADR outcomes.
+- "The count recorded" is one figure for each program, which rises only with a reason, as the statement says.
+  So small rises cannot add up unseen: each build is measured against the same record until a reason moves it.
+  Whether the record is lowered when a count falls is not asked here.
   The pull request lists that reading of "its record".
 - The research's own recommendation in [`R4-09`][r409-rec] is softer than the seed:
   counts "flagged beyond each benchmark's historical fence; a merge gate only once history exists (inference)".

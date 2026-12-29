@@ -15,8 +15,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia must end each [accuracy test][g-acc] at a limit of emulated time recorded for that test,
-must count as failed a test that reaches its limit with no verdict,
-and must count as failed a test whose verdict differs between two runs of one build.
+must count as failed a test that reaches its limit with no verdict, and must count as failed a test that,
+run twice on one build, gives two verdicts.
 
 ## Rationale
 
@@ -40,8 +40,8 @@ and must count as failed a test whose verdict differs between two runs of one bu
   then it is ended at its limit of emulated time and counted as failed.
 - Given an accuracy test run once on an idle machine and once on the same machine made ten times slower,
   when both runs end, then the verdict and the emulated time at which it was given are the same.
-- Given a test that passes in one run of a build and fails in another, when the result is counted,
-  then the test counts as failed.
+- Given each accuracy test, when it is run twice on one build, then both runs give the same verdict;
+  a test that gives two counts as failed.
 - Given an accuracy test with no recorded limit, when the record is checked, then the check fails.
 
 ## Dependencies
@@ -53,6 +53,11 @@ and must count as failed a test whose verdict differs between two runs of one bu
 
 - The owner decided on 2026-12-28 that the limit is a file of its own, in emulated time.
   Seed Q-02 holds it as one field, "time budget per ROM", among the facts of [`REQ-0292`][req292].
+- The owner saw this file in the list as giving every test's verdict "the same on every machine".
+  The limit in emulated time and the two runs are the two halves of that: one verdict whatever the machine,
+  and one verdict whenever it is run.
+- Two runs, and the machine made ten times slower in the third criterion, are this file's figures;
+  the pull request lists them.
 - How long each limit is belongs to design.
   The research would set it "a little above the longest finishing test"
   (inference, in [`R5-05`][s505-imp]), and ADR 0016 says the same.

@@ -19,9 +19,9 @@ no commercial game, and no key present.
 
 ## Rationale
 
-- The project never obtains, uses, or stores a commercial game, firmware, or a key,
-  so a test that needs one cannot run at all, and "firmware is the cause named most often for suites that never run"
-  (inference, in [`R2-15`][r215-est]).
+- The project obtains, uses, and stores no maker's firmware, no key,
+  and no game it has no right to hold ([`REQ-0158`][req158]), so a test that needs one cannot run at all,
+  and "firmware is the cause named most often for suites that never run" (inference, in [`R2-15`][r215-est]).
 - A test need not need it.
   In the project's trial 103 tests ran with no boot ROM:
   "Test ROMs need no boot ROM" when the console "starts in the documented post-boot state" ([`R5-05`][s505-imp]).
@@ -59,10 +59,10 @@ no commercial game, and no key present.
   What is kept is the quality: the tests need no firmware.
 - The seed names firmware; games and keys are added, since the project may hold none of the three.
 - **Legal risk:** some test collections carry material that the project must not hold.
-  The research's findings, none of which says that anyone infringes:
+  The research's findings:
   - "Some suites pull in system software or restricted code": one Nintendo 64 collection's boot code,
-    one PlayStation collection's library "said to hold lifted Sony code", and one PS2 collection's build kit,
-    "which is walled by its licence" ([`R2-15`][r215-legal]).
+    a library that one PlayStation collection links, whose origin the register records as in doubt,
+    and one PS2 collection's build kit, "which is walled by its licence" ([`R2-15`][r215-legal]).
   - The PS2 collection's programs "are built with ps2sdk, which the register walls as not GPL-compatible,
     so vendoring them would put walled library code in a GPL tree, while fetching them at test time would not"
     (inference, in [`R4-10`][r410-content]).
@@ -70,7 +70,8 @@ no commercial game, and no key present.
   - "Nintendo's own test cartridges are its software and are not used" ([`R2-15`][r215-legal]).
 
   Whether a test built with such material may be fetched and run is not settled by the notes.
-  Under [`REQ-0292`][req292] it is no accuracy test unless its stated licence lets the project fetch and run it.
+  By the glossary's definition it is an [accuracy test][g-acc] only if its stated licence lets the project fetch
+  and run it and the register does not close its source.
 - A test of how Rustalgia treats firmware that a player supplies is not an accuracy test, and is for RQ4-02.
 
 ## Change log
@@ -83,6 +84,7 @@ no commercial game, and no key present.
 [r215-opt1]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#1-public-test-suites-in-ci-with-recorded-expected-results
 [r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
 [r410-legal]: ../../../research/topics/rust-stack/R4-10-testing.mdx#legal-and-provenance-findings
+[req158]: ../../project-and-engineering/what-may-be-read/REQ-0158-open-no-page-that-offers-games-firmware-or-keys.mdx
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
 [req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
 [s505-imp]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#implications-for-rustalgia

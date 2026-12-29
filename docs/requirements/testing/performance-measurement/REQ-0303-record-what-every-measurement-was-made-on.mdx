@@ -14,8 +14,9 @@ date: 2026-12-28
 ## Statement
 
 Every measurement of Rustalgia's speed that counts toward a speed floor
-or is published must be recorded with the machine and its system, the build measured, the program run,
-the settings in force, the day, and the result of each run.
+or is published must be recorded with the machine and its system,
+the build measured in a way that identifies it exactly, the program run, the settings in force, the day,
+and the result of each run.
 
 ## Rationale
 
@@ -24,17 +25,19 @@ the settings in force, the day, and the result of each run.
   and are never a baseline" ([`R4-09`][r409-imp]).
 - The build has to be named exactly, because a change of how a build is made can leave the old build in place:
   "a script can silently compare the old build with itself" ([`R4-09`][r409-teta]).
-- The result of each run, and not one mean, is what shows whether a measurement repeats ([`R4-09`][r409-teta]).
+- The result of each run, and not one mean, is what shows whether a measurement repeats
+  (inference; this file's, from [`R4-09`][r409-teta]).
 - Source: [`R4-09`][r409-imp]; [`R4-09`][r409-teta].
 
 ## Acceptance criteria
 
 - Given a measurement that counts toward a floor, when its record is read,
   then it holds each of the six facts the statement names.
-- Given a record's build, when that build is fetched or made again and compared with the one recorded,
-  then the two are the same byte for byte.
+- Given two builds that differ in one byte, when a measurement of each is recorded,
+  then the two records name different builds.
 - Given a measurement whose record lacks one of the facts, when a floor is judged, then the measurement does not count.
-- Given a published figure of Rustalgia's speed with no such record, when the release is checked, then the check fails.
+- Given a figure of Rustalgia's speed in anything a release publishes
+  (its notes, its pages, or its results) with no such record, when the release is checked, then the check fails.
 
 ## Dependencies
 
@@ -44,8 +47,9 @@ the settings in force, the day, and the result of each run.
 ## Notes
 
 - No seed holds this.
-- The second criterion leans on a build that can be made again the same.
-  Whether every build of Rustalgia can be is not asked here; a kept copy of the build measured meets the criterion too.
+- How a build is identified exactly is design;
+  the second criterion checks only that two different builds are never recorded as one.
+  Whether a build can be made again the same is not asked here.
 - The form of the record is design.
 - The figures a player sees while playing are for RQ2-07; this file is about measurements the project makes.
 - A record names a machine, and no person: it holds the machine's model, processor, memory, and system.

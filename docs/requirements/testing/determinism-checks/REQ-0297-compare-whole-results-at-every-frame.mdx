@@ -13,7 +13,7 @@ date: 2026-12-28
 
 ## Statement
 
-A check that compares two runs of Rustalgia must compare, at every frame,
+A check of determinism that compares two runs of a recording of play must compare, at every frame,
 the whole result that [`REQ-0124`][req124] defines, must report the first frame at which the two differ,
 and where it compares by a digest must use one that gives the same value for the same result on every [host][g-host].
 
@@ -22,6 +22,8 @@ and where it compares by a digest must use one that gives the same value for the
 - A comparison of the last frame only, or of the picture only, misses a difference that later vanishes or never shows.
   One studied check logs a checksum of the machine's memory each frame and passes "when every shared frame matches";
   the research calls "a per-frame state checksum" a cheap way to check determinism (inference, in [`R2-15`][r215-eng]).
+  That check compares the machine's memory alone ([`R2-08`][r208-test]);
+  that sound and picture are compared too is this file's, since [`REQ-0124`][req124] counts them in the result.
 - The first frame that differs is where the search for a fault starts:
   "A per-frame hash list makes the first divergent frame,
   and bisection over commits, cheap (inference)." ([`R2-15`][r215-replay]).
@@ -45,7 +47,7 @@ and where it compares by a digest must use one that gives the same value for the
   then it reports that frame.
 - Given a run changed at one frame only, and the same as the other run from the next frame to the end,
   when a check compares them, then it still reports the difference.
-- Given one result, when its digest is taken on a host with an Arm processor and on a host with an x86 processor,
+- Given one result, when its digest is taken on a 64-bit Arm host and on an x86-64 host, each running Linux,
   then the two digests are the same.
 
 ## Dependencies
@@ -60,6 +62,10 @@ and where it compares by a digest must use one that gives the same value for the
   Where the graphics chip of the device draws the picture, `REQ-0124` asks only the state and the sound,
   and [`REQ-0168`][req168] holds how near such a picture must be.
 - Whether a check compares results themselves or digests of them is design; the statement binds either.
+- The statement binds the checks of [`REQ-0298`][req298], which compare runs of a recording of play.
+  The comparison of [`REQ-0299`][req299] is of generated code, at the end of each sequence, and is not bound.
+- Seed A-06 and ADR 0011 speak of state alone: "A core gives a checksum of its state".
+  Comparing sound and picture as well goes beyond both; it is this file's, and the pull request lists it.
 - The recordings are of programs the project may hold: its own, or ones under a stated licence.
   No check here needs a game, a firmware file, or a key.
 - The checks that plant a change need a way to alter one run; how is design.
@@ -78,3 +84,5 @@ and where it compares by a digest must use one that gives the same value for the
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
 [req196]: ../../project-and-engineering/tracing-and-profiling/REQ-0196-record-a-processors-run-and-find-where-it-differs.mdx
+[req298]: REQ-0298-check-every-consoles-determinism-in-four-ways.mdx
+[req299]: REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx

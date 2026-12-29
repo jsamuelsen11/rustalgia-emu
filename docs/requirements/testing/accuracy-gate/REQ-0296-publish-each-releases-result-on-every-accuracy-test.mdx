@@ -19,12 +19,12 @@ with what each test's expected result was taken from and the version that gave t
 
 ## Rationale
 
-- The research recommends it "from the first release": "each release publishes suite results by system, core, host,
-  and renderer, named by version and commit", which gives "claims a reader can check and compare over time"
+- The research recommends it: "each release publishes suite results by system, core, host, and renderer,
+  named by version and commit", which gives "claims a reader can check and compare over time"
   ([`R2-15`][r215-opt5]; [`R2-15`][r215-rec]).
 - A list of games that run says less.
   One studied emulator "rates 1,572 of 1,603 Game Boy games completable while passing 1 of 97 Mooneye tests"
-  (secondary, in [`R6-02`][r602-acc]).
+  (secondary in [`R2-15`][r215-compat], as [`R6-02`][r602-acc] gives it).
 - Lists of games also age: their grades mix speed with fixes
   and lose the version they were made on ([`R2-15`][r215-opt4]).
 - A result is worth only what it was measured against, so the table says
@@ -63,6 +63,7 @@ with what each test's expected result was taken from and the version that gave t
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-compat]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#compatibility-lists
 [r215-opt4]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#4-a-public-compatibility-list
 [r215-opt5]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#5-a-machine-results-table-per-release
 [r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against

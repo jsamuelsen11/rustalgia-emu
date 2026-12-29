@@ -14,8 +14,8 @@ date: 2026-12-28
 
 ## Statement
 
-A build of Rustalgia must give, on every [accuracy test][g-acc], the result recorded as expected of that build,
-and a release must pass every accuracy test that an earlier release passed,
+A build of Rustalgia must give, on every [accuracy test][g-acc], the outcome recorded for that test in that build,
+a pass or a failure, and a release must pass every accuracy test that an earlier release passed,
 unless the test has been withdrawn with a stated reason.
 
 ## Rationale
@@ -36,7 +36,7 @@ unless the test has been withdrawn with a stated reason.
 ## Acceptance criteria
 
 - Given a build and the record of its accuracy tests, when every test runs,
-  then each test gives the result recorded as expected of it.
+  then each test gives the outcome recorded for it.
 - Given a build in which a test recorded as passing fails, when the check runs, then it fails and names the test.
 - Given a build in which a test recorded as failing passes, when the check runs, then it fails and names the test,
   until the record says that the test passes.
@@ -55,6 +55,10 @@ unless the test has been withdrawn with a stated reason.
 - The seed counts: "never pass fewer tests of any suite than its pinned expected result".
   This file speaks of each test, since a count lets one test be traded for another.
   The pull request lists that choice.
+- That a test recorded as failing must not pass unrecorded, the third criterion, is this file's rule;
+  it follows from "the outcome recorded", and the pull request lists it.
+- "Outcome" here is a pass or a failure on Rustalgia.
+  A test's "expected result" in [`REQ-0292`][req292] is another thing: what the test's reference gave.
 - The seed's aim, full passes where a real console is the measure, is [`REQ-0290`][req290];
   a console with no such test is [`REQ-0291`][req291]'s.
 - What is recorded of each test is [`REQ-0292`][req292]'s.

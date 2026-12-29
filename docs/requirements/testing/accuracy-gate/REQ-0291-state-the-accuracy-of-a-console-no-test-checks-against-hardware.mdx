@@ -3,6 +3,7 @@ id: REQ-0291
 title: State the accuracy of a console that no test checks against hardware
 category: testing
 subcategory: accuracy-gate
+seeds: [Q-01]
 level: high
 priority: must
 status: draft
@@ -15,8 +16,8 @@ date: 2026-12-28
 
 For the 3DS, the Sega CD, the 32X, the Saturn, the Dreamcast, the GameCube, the graphics chip of the PS2,
 and any other console or part of one
-that has no [accuracy test][g-acc] whose expected result was taken from a real console,
-Rustalgia must state which accuracy tests measure it, what each test's expected result was taken from,
+that has no [accuracy test][g-acc] whose expected result was taken from a real console of its model,
+Rustalgia must state which accuracy tests, at least one, measure it, what each test's expected result was taken from,
 and the result it must reach on each, set from a measurement of Rustalgia's own build.
 
 ## Rationale
@@ -35,6 +36,7 @@ and the result it must reach on each, set from a measurement of Rustalgia's own 
   so the level rests on tests others publish and on agreement between emulators,
   which shows agreement and not correctness (inference, in [`R6-01`][r601-oracle] and [`R6-02`][r602-acc]).
 - Source: [`R6-01`][r601-oracle]; [`R6-02`][r602-acc]; [`R6-02`][r602-rec]; the requirements roadmap, item RQ2-08.
+  That a level is stated at all, and what each level is, rest on no research note; they are the project's judgement.
 
 ## Acceptance criteria
 
@@ -46,8 +48,8 @@ and the result it must reach on each, set from a measurement of Rustalgia's own 
   then one of them shows a build reaching that result.
 - Given a release that emulates one of the consoles or parts named and states nothing for it,
   when the release is checked, then the check fails.
-- Given a console that the statement leaves out and that has no accuracy test taken from a real console,
-  when the release is checked, then the check fails.
+- Given a console that the list above does not name, that has no accuracy test taken from a real console of its model,
+  and for which a release states nothing, when the release is checked, then the check fails.
 
 ## Notes
 
@@ -55,8 +57,8 @@ and the result it must reach on each, set from a measurement of Rustalgia's own 
   Each console's first measurement of its tests on Rustalgia's own build sets its level,
   and that level is then added to this file.
   The measurements need no machine beyond the owner's laptop.
-- No seed holds this.
-  Seed Q-01 says that consoles "graded Weak are pinned against regressions with no pass aim";
+- Seed Q-01 touches this and asks less.
+  It says that consoles "graded Weak are pinned against regressions with no pass aim";
   the requirements roadmap adds that each is given an aim from a measurement.
   Its words "before the console is called done" speak of the order of work and are left out:
   this file says what is true of a release that holds the console.

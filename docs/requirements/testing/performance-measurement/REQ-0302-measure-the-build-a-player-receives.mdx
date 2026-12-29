@@ -15,7 +15,8 @@ date: 2026-12-28
 
 A measurement of speed must count toward a speed floor only when it is of a build made as a release is made,
 started afresh for each run, with every setting at its default,
-and with the machine in no mode that a player cannot put it in.
+with the machine in no mode that is reached only through a developer's tool or setting, and,
+for a floor of [full speed][g-full], with the picture shown as a player's build shows it.
 
 ## Rationale
 
@@ -33,9 +34,11 @@ and with the machine in no mode that a player cannot put it in.
 
 ## Acceptance criteria
 
-- Given a measurement of a build made as a release is made, started afresh for each run,
-  with every setting at its default and the machine as a player has it, when a floor is judged,
-  then the measurement may count.
+- Given the record of a measurement that counts toward a floor, when it is read,
+  then it shows a build made as a release is made, a fresh start for each run, every setting at its default,
+  and no mode of the machine reached through a developer's tool or setting.
+- Given a run toward a floor of full speed made with no picture shown, when the floor is judged,
+  then the run does not count.
 - Given a measurement of a build made with other settings of the compiler, or with a tool for measuring built in,
   when a floor is judged, then it does not count.
 - Given a measurement made with a setting of Rustalgia changed from its default, when a floor is judged,
@@ -63,7 +66,14 @@ and with the machine in no mode that a player cannot put it in.
 - A mode that a player can choose, such as a system's own setting to save power, is not excluded by the statement.
   Which such modes a floor must hold in is not written; no research note gives it.
 - A run with no picture shown measures less than a player's run.
-  The floors are in [core time][g-core], which leaves the showing out, so such a run may count.
+  Toward a floor in [core time][g-core], which leaves the showing out, such a run may count: [`REQ-0042`][req42],
+  [`REQ-0043`][req43], and the third criterion of [`REQ-0046`][req46].
+  Toward a floor of full speed it does not, since there the device's graphics chip does part of the work.
+  This is the project's reading, and the pull request lists it.
+- A default may follow the device, as [`REQ-0037`][req37] allows;
+  the value in force is recorded with the measurement under [`REQ-0303`][req303].
+- "A developer's tool or setting" takes in a system's developer options, which a player can switch on.
+  A measurement made with one changed does not count; the line is this file's.
 - A frontend that runs Rustalgia as a core is not measured here; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 
@@ -72,14 +82,16 @@ and with the machine in no mode that a player cannot put it in.
 - 2026-12-28: first version.
 
 [g-core]: ../../../glossary/terms.mdx#core-time
+[g-full]: ../../../glossary/terms.mdx#full-speed
 [r304-therm]: ../../../research/topics/hosts/R3-04-android-platform.mdx#thermals-and-performance-hints
 [r409-teta]: ../../../research/topics/rust-stack/R4-09-performance.mdx#a-reproducible-emulator-benchmark-tetaness-method
-[req195]: ../../project-and-engineering/tracing-and-profiling/REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx
-[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
-[req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
 [req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
 [req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
 [req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
 [req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
 [req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req195]: ../../project-and-engineering/tracing-and-profiling/REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
