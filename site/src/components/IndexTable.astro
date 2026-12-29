@@ -385,10 +385,10 @@ const { name, columns, rows, statuses, kinds } = Astro.props.index;
 
   /*
    * A table with a Kind column has seven, which leave a title little room in the column of text, as wide as it is
-   * beside two side panels. The date goes, and the list sorts by it.
+   * beside two side panels. The category and the date go, and the list sorts by them. The text filter still reads them.
    */
   @container (40rem <= width <= 44rem) {
-    .scroller:has(th.kind) .date {
+    .scroller:has(th.kind) :is(.category, .date) {
       display: none;
     }
 

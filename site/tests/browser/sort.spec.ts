@@ -240,21 +240,38 @@ test('needs no "Sort by" list where every heading shows', async ({ page }, info)
 });
 
 for (const panel of ['sidebar', 'outline']) {
-  test(`offers "Date" under "Sort by" while the panels hide it, until the ${panel} closes`, async ({ page }, info) => {
+  test(`hides two columns beside both panels, until the ${panel} closes`, async ({ page }, info) => {
     test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('requirements/');
     const date = page.locator('[data-index] th.date');
+    const category = page.locator('[data-index] th.category');
     await expect(date).toBeHidden();
-    await expect(sortBy(page).locator('option', { hasText: 'Date' })).toHaveCount(1);
+    await expect(category).toBeHidden();
+    for (const label of ['Category', 'Date']) {
+      await expect(sortBy(page).locator('option', { hasText: label })).toHaveCount(1);
+    }
+    await sortBy(page).selectOption({ label: 'Category' });
+    await expect(count(page)).toHaveText(/, by category, ascending$/);
     await sortBy(page).selectOption({ label: 'Date' });
     await expect(count(page)).toHaveText(/, by date, oldest first$/);
+
+    // A hidden column is still text to filter by.
+    const all = await rows(page).count();
+    await text(page).fill('emulation');
+    await expect.poll(() => rows(page).count()).toBeLessThan(all);
+    const found = await rows(page).locator('td.category').allTextContents();
+    expect(found.map((value) => value.trim())).toContain('emulation');
+    // No title or other cell need hold the word: every row of the category is among those found.
+    const inCategory = page.locator('[data-index] tbody tr:has(td.category:text-is("emulation"))');
+    await expect(rows(page).and(inCategory)).toHaveCount(await inCategory.count());
 
     await page.evaluate((name) => {
       localStorage.setItem(name, 'closed');
     }, panel);
     await page.reload();
     await expect(date).toBeVisible();
+    await expect(category).toBeVisible();
     await expect(sortBy(page)).toBeHidden();
   });
 }
