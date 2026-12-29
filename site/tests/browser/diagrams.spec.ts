@@ -203,9 +203,25 @@ test('a drawing keeps its tones when it is drawn again', async ({ page }) => {
 test('a state takes a class', async ({ page }) => {
   await open(page, IPAD);
   await drawFrom(page, ['stateDiagram-v2', '[*] --> Broken', 'Broken:::risk --> [*]']);
-  const state = page.locator('.prose pre.mermaid .node.risk > rect.label-container');
+  // The drawing of the document has a state of this class too, so the new one is known by its name.
+  const state = page.locator('.prose pre.mermaid .node.risk', { hasText: 'Broken' }).locator('> rect.label-container');
   await expect(state).toHaveCount(1);
   expect(await fillOf(state)).toBe(await token(page, '--diagram-rust-fill'));
+});
+
+test('the arrowheads of a state diagram have the colour of its lines', async ({ page }) => {
+  await open(page, IPAD);
+  const drawing = page.locator('.prose pre.mermaid > svg.statediagram').first();
+  const line = drawing.locator('path.transition').first();
+  const accent = await token(page, '--color-accent');
+  expect(await edgeOf(line)).toBe(accent);
+  const used = await line.evaluate((path) => /#([^")]+)/.exec(getComputedStyle(path).markerEnd)?.[1] ?? '');
+  const heads = await drawing.locator(`marker[id="${used}"] path`).all();
+  expect(heads).toHaveLength(1);
+  for (const head of heads) {
+    expect(await fillOf(head)).toBe(accent);
+    expect(await edgeOf(head)).toBe(accent);
+  }
 });
 
 test('a state has the look of a plain box', async ({ page }) => {
