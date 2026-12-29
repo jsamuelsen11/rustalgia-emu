@@ -17,6 +17,18 @@ updates:
       default-days: 7
     commit-message:
       prefix: build
+    # Versions that the site's other packages do not support yet. Dependabot does not say when one becomes usable, so
+    # each rule names what to wait for; remove the rule then.
+    ignore:
+      # Until typescript-eslint and Astro's checker, @astrojs/check, support TypeScript 7.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
+      # Until @astrojs/markdown-satteri depends on 0.12. The site must use the same copy as it does.
+      - dependency-name: satteri
+        versions: [">=0.12.0"]
+      # Until astro-mermaid supports Mermaid 13 and the diagrams are ported. It drops `themeCSS`, which colours them.
+      - dependency-name: mermaid
+        versions: [">=13.0.0"]
     # Grouped, so each pull request has a short title, such as "build: bump the site-dev group in /site with 12
     # updates" (about 60 characters; the title check allows 72). One package's own title can be longer than that.
     # Two groups keep the packages that shape the built pages apart from the tools that only check them.
