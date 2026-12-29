@@ -1,0 +1,76 @@
+---
+id: REQ-0299
+title: Compare the ways of running a processor on generated code
+category: testing
+subcategory: determinism-checks
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Compare the ways of running a processor on generated code
+
+## Statement
+
+For every emulated processor that Rustalgia can run in more than one way,
+each way must give the same state and the same emulated time
+as every other on sequences of instructions generated from a recorded seed, and any difference must count as a failure.
+
+## Rationale
+
+- Test programs use the instructions their authors thought of.
+  Generated code reaches the rest, and needs no content at all:
+  the research counts "engine drift caught at once" and "no content at all" among the gains ([`R2-15`][r215-opt2]).
+- The research would have "every faster engine" "fuzzed against the interpreter,
+  failing on any difference in state or cycles" ([`R2-15`][r215-opt2]), "strict from its first day"
+  ([`R2-15`][r215-rec]).
+- A lenient comparison finds little.
+  One studied emulator compares each of its ways with its plain one on generated code,
+  but "by default only a crash fails" ([`R2-15`][r215-eng]).
+- Agreement between two ways is not correctness: "agreement is not correctness" ([`R2-15`][r215-opt2]).
+  This file checks that the ways agree; the [accuracy tests][g-acc] check the way they agree on.
+- Source: [`R2-15`][r215-opt2]; [`R2-15`][r215-eng]; [`R2-15`][r215-rec]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a processor with two ways of running it and sequences of instructions generated from a recorded seed,
+  when each way runs each sequence from the same starting state,
+  then the state and the emulated time are the same at the end of each sequence.
+- Given the seed of a sequence on which two ways differed, when the comparison runs again from that seed,
+  then the same sequence is generated and the same difference is found.
+- Given a way changed so that one instruction sets one flag wrongly, when the comparison runs,
+  then it reports a difference and names the sequence.
+- Given two ways that reach the same state on a sequence and differ only in the emulated time taken,
+  when the comparison runs, then it fails.
+- Given a processor with a way that no such comparison covers, when the processors are checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0124`][req124]: the way a processor is run must not change a result.
+- Needs [`REQ-0131`][req131]: every way gives the same result and the same emulated time.
+
+## Notes
+
+- The owner agreed on 2026-12-28 that this is a `must`.
+- No seed holds this.
+  `REQ-0131` "names no method of testing" and left that to this item; its own checks run test programs.
+- [`REQ-0131`][req131] is itself `low`, so this file serves the `high` file above both.
+- ADR 0013 holds the how: every way must reach the reference way's state and count of cycles at the end of every block,
+  "checked by a lockstep test that is strict from its first day".
+  This file names no reference way and no point of comparison finer than the end of a sequence; those are design.
+- For a processor with one way of running it, there is nothing to compare until a second exists.
+- How many sequences are generated, and how long each is, is design.
+  The research does not say how many are enough.
+- Generated code is no game and no firmware; no check here needs either.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-eng]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#engines-checked-against-each-other-and-fuzzing
+[r215-opt2]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#2-differential-testing-against-reference-engines
+[r215-rec]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#recommendation
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req131]: ../../emulation/processors-memory-and-timing/REQ-0131-give-the-same-result-however-a-processor-is-run.mdx

@@ -7,7 +7,7 @@ seeds: [Q-05]
 level: high
 priority: must
 status: provisional
-date: 2026-12-23
+date: 2026-12-28
 ---
 
 # Run the early 32- and 64-bit consoles in half a frame
@@ -36,7 +36,7 @@ sustained over 15 minutes on the [reference board][g-board].
 ## Notes
 
 - Proposed as `provisional`: the project does not have the reference board yet ([`R6-02`][r602-rec]).
-  The first run of the benchmark on the board confirms it.
+  The first measurement on the board that counts under [`REQ-0301`][req301] confirms it.
 - The seed said "each 32- and 64-bit system".
   The research narrows the class to these six
   (inference, in [`R6-02`][r602-rec], with the list in [`R6-01`][r601-rec]):
@@ -47,6 +47,7 @@ sustained over 15 minutes on the [reference board][g-board].
 
 ## Change log
 
+- 2026-12-28: the note on what confirms the file names the measurement that counts; the statement is unchanged.
 - 2026-12-23: first version.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set
@@ -57,3 +58,4 @@ sustained over 15 minutes on the [reference board][g-board].
 [r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
 [req44]: REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
 [req45]: REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx

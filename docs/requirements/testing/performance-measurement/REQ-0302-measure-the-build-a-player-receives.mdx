@@ -1,0 +1,97 @@
+---
+id: REQ-0302
+title: Measure the build a player receives
+category: testing
+subcategory: performance-measurement
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Measure the build a player receives
+
+## Statement
+
+A measurement of speed must count toward a speed floor only when it is of a build made as a release is made,
+started afresh for each run, with every setting at its default,
+with the machine in no mode that is reached only through a developer's tool or setting, and,
+for a floor of [full speed][g-full], with the picture shown as a player's build shows it.
+
+## Rationale
+
+- A floor promises a speed to a player, so it has to be measured on what the player has.
+  A build made otherwise, a setting changed for speed, or a machine tuned for the test, measures something else
+  (the project's judgement; no research note states the rule whole).
+- A phone can be tuned in a way no player has:
+  "The fixed performance mode pins clocks for benchmarks through a debug command" ([`R3-04`][r304-therm]).
+- A run not started afresh misleads.
+  In the method the research studied, a console reset between runs "left cartridge state behind
+  (21.9 % cv against 0.17 %)", so each run builds a new one ([`R4-09`][r409-teta]).
+- A change of how a build is made can go unmeasured: "a script can silently compare the old build with itself"
+  ([`R4-09`][r409-teta]).
+- Source: [`R4-09`][r409-teta]; [`R3-04`][r304-therm]; the owner's decision of 2026-12-28; the project's judgement.
+
+## Acceptance criteria
+
+- Given the record of a measurement that counts toward a floor, when it is read,
+  then it shows a build made as a release is made, a fresh start for each run, every setting at its default,
+  and no mode of the machine reached through a developer's tool or setting.
+- Given a run toward a floor of full speed made with no picture shown, when the floor is judged,
+  then the run does not count.
+- Given a measurement of a build made with other settings of the compiler, or with a tool for measuring built in,
+  when a floor is judged, then it does not count.
+- Given a measurement made with a setting of Rustalgia changed from its default, when a floor is judged,
+  then it does not count.
+- Given a measurement made on a phone whose clocks were fixed through a developer's command, when a floor is judged,
+  then it does not count.
+- Given a run that began from a game already running, and not from a fresh start of Rustalgia and of the game,
+  when a floor is judged, then the run does not count.
+
+## Dependencies
+
+- Serves [`REQ-0042`][req42]: the speed a floor promises is the speed of the build a player receives.
+  It serves [`REQ-0043`][req43], [`REQ-0044`][req44], [`REQ-0045`][req45], and [`REQ-0046`][req46] in the same way.
+- Needs [`REQ-0303`][req303]: the record that shows the build, the settings, and the machine.
+
+## Notes
+
+- The owner agreed on 2026-12-28 that this is a `must`, knowing that it rests partly on judgement.
+- No seed holds this.
+- A build for measuring where time goes is [`REQ-0195`][req195]'s; it differs from a release build by a stated list,
+  and a measurement of it does not count toward a floor.
+- The defaults are the choice of every player who changes nothing,
+  and under [`REQ-0247`][req247] they hold no enhancement.
+  A measurement with other settings may be published; it counts toward no floor.
+- A mode that a player can choose, such as a system's own setting to save power, is not excluded by the statement.
+  Which such modes a floor must hold in is not written; no research note gives it.
+- A run with no picture shown measures less than a player's run.
+  Toward a floor in [core time][g-core], which leaves the showing out, such a run may count: [`REQ-0042`][req42],
+  [`REQ-0043`][req43], and the third criterion of [`REQ-0046`][req46].
+  Toward a floor of full speed it does not, since there the device's graphics chip does part of the work.
+  This is the project's reading, and the pull request lists it.
+- A default may follow the device, as [`REQ-0037`][req37] allows;
+  the value in force is recorded with the measurement under [`REQ-0303`][req303].
+- "A developer's tool or setting" takes in a system's developer options, which a player can switch on.
+  A measurement made with one changed does not count; the line is this file's.
+- A frontend that runs Rustalgia as a core is not measured here; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-core]: ../../../glossary/terms.mdx#core-time
+[g-full]: ../../../glossary/terms.mdx#full-speed
+[r304-therm]: ../../../research/topics/hosts/R3-04-android-platform.mdx#thermals-and-performance-hints
+[r409-teta]: ../../../research/topics/rust-stack/R4-09-performance.mdx#a-reproducible-emulator-benchmark-tetaness-method
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req195]: ../../project-and-engineering/tracing-and-profiling/REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx

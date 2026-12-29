@@ -1,0 +1,125 @@
+---
+id: REQ-0292
+title: Record what each accuracy test is measured against
+category: testing
+subcategory: accuracy-gate
+seeds: [Q-02]
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Record what each accuracy test is measured against
+
+## Statement
+
+Rustalgia must record, for every [accuracy test][g-acc], where the test comes from and at which version, its licence,
+the recorded judgement of its source, what its expected result was taken from, the console model that result holds for,
+how the test gives its verdict, its expected result, and the reason for each failure that is expected.
+
+## Rationale
+
+- A pass means only what it was measured against.
+  The research sorts what tests are measured against into six kinds,
+  from a real console to "The emulator's own earlier output" and "Expected values in the test's source,
+  origin unstated" ([`R2-15`][r215-oracle]),
+  and has each kind recorded beside the expected result ([`R2-15`][r215-imp]).
+- A result taken from a console holds
+  for one model: "So a pass is a pass on a named model (inference)." ([`R2-15`][r215-oracle]).
+  In the project's trial, nine tests written for other models failed on the model emulated,
+  as their names predict ([`R5-05`][s505-res]).
+- Tests give their verdict in different ways
+  (in registers or memory, as text, as an exact picture),
+  and one way needs a person to read a screen ([`R2-15`][r215-verdict]); a check that a machine runs has to know which.
+- An expected failure with its reason kept an unfinished console's check passing
+  while one change still showed in both directions ([`R5-05`][s505-imp]).
+- A collection with no licence "grants no right to copy"
+  (inference, in [`R4-10`][r410-content]),
+  and the research would have "no unlicensed or closed suite" in the check ([`R4-10`][r410-rec]).
+- Source: [`R2-15`][r215-oracle]; [`R2-15`][r215-verdict]; [`R2-15`][r215-imp]; [`R4-10`][r410-content];
+  [`R4-10`][r410-rec]; [`R5-05`][s505-res]; [`R5-05`][s505-imp]; the owner's decisions of 2026-12-28.
+
+## Acceptance criteria
+
+- Given the record of accuracy tests, when the entry of each test is read,
+  then it holds each of the eight facts the statement names; for a test of the project's own,
+  "the project's own" stands in place of a licence and a recorded judgement.
+- Given an entry that lacks one of the facts, or that says neither "the project's own" nor a licence and a judgement,
+  when the record is checked, then the check fails and names the test and the fact.
+- Given a test that is expected to fail and whose entry gives no reason, when the record is checked,
+  then the check fails.
+- Given a test that a build runs as an accuracy test and that has no entry, when the record is checked,
+  then the check fails.
+- Given an entry for a test that is not the project's own, when the project's recorded judgement of its source is read,
+  then a judgement exists, it gives the licence that the entry gives, and it does not close the source to the project.
+- Given an entry whose source has no recorded judgement, or one that closes it, when the record is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0289`][req289]: a result can be kept only where what it was measured against is known.
+- Needs [`REQ-0157`][req157]: the recorded judgement of each source.
+
+## Notes
+
+- A research seed and an architecture decision disagreed here, and the owner decided the case on 2026-12-28.
+  Seed Q-02 says: "The test manifest must record, for each suite, its source, commit, licence, oracle kind,
+  console model, verdict signal, firmware need, expected result, expected failures with a reason, hash,
+  and time budget per ROM."
+  ADR 0016 says: "Left to design: each tool's settings, the lint lists, the version numbers, the manifest's fields,
+  the CI jobs, and what nightly is used for."
+  The decision: this file lists the facts that must be known of each test, and their form is design.
+  ADR 0016 stands.
+- Three of the seed's fields are not in the statement.
+  The "hash" is a form, as the owner decided, and this file asks for none.
+  The "firmware need" has nothing to record, since [`REQ-0294`][req294] has every accuracy test run without firmware.
+  The "time budget" is [`REQ-0293`][req293]'s.
+- The seed records "for each suite"; this file records for each test, as [`REQ-0289`][req289] speaks of each test.
+  Facts shared by a whole collection may be recorded once for it; that is form.
+- The seed's check, "CI validates the manifest against its schema", says how the work is done,
+  and the owner decided on 2026-12-28 that such a check is turned down as a development decision.
+  What is kept is the quality: every entry holds every fact.
+- The owner decided on 2026-12-28 that only a test that is the project's own,
+  or that carries a stated licence letting the project fetch and run it, counts as an accuracy test.
+  The glossary's definition holds that rule, once; this file has the facts it is judged by recorded.
+  The definition adds that the register must not close the test's source.
+  A source can be closed under a permissive licence: one Game Boy Advance collection's `bios` folder is.
+  That addition is the project's, and the pull request lists it.
+  ADR 0016 says the record "holds no unlicensed or closed suite".
+- ADR 0006 says that running "an open-tier or walled-tier test program, and using its results, is not reading its code."
+  The research reads that as still allowing the project to run an unlicensed collection and cite its results
+  (inference, in [`R4-10`][r410-content]); the owner's decision is stricter, and such a result counts for nothing here.
+- **Legal risk:** the research does not settle the standing of several widely used collections.
+  Its findings:
+  - Of the 43 collections one survey lists, "about ten carry no licence" ([`R4-10`][r410-content]).
+  - "A suite with no licence grants no right to copy, so blargg's tests, the ARMWrestler copies, krom's GBA, SNES,
+    and PlayStation code, and pspautotests cannot be vendored or rehosted" (inference, in [`R4-10`][r410-content]).
+  - One Game Boy Advance collection is built with an assembler whose page "calls it freeware
+    and states no licence" ([`R4-10`][r410-legal]).
+  - One NES collection's tree "holds a Windows assembler binary of unstated licence" ([`R4-10`][r410-content]).
+  - "Unlicensed mirrors of test ROMs are closed" (inference, in [`R2-15`][r215-legal]).
+
+  Until a collection states a licence that lets the project fetch and run it, none of its tests is an accuracy test,
+  and a console that leans on it has fewer tests to be judged by.
+  Collections that carry restricted material are listed in [`REQ-0294`][req294].
+- Which collections are recorded for which console is for RQ4-02.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-imp]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#implications-for-rustalgia
+[r215-legal]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#legal-and-provenance-risks
+[r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against
+[r215-verdict]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#how-a-suite-reports-its-verdict
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-legal]: ../../../research/topics/rust-stack/R4-10-testing.mdx#legal-and-provenance-findings
+[r410-rec]: ../../../research/topics/rust-stack/R4-10-testing.mdx#recommendation
+[req157]: ../../project-and-engineering/what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req293]: REQ-0293-end-every-accuracy-test-within-a-limit-of-emulated-time.mdx
+[req294]: REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[s505-imp]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#implications-for-rustalgia
+[s505-res]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#results

@@ -1,0 +1,74 @@
+---
+id: REQ-0296
+title: Publish each release's result on every accuracy test
+category: testing
+subcategory: accuracy-gate
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Publish each release's result on every accuracy test
+
+## Statement
+
+Each release of Rustalgia should publish, in a form a program can read,
+its result on every [accuracy test][g-acc] of every console,
+with what each test's expected result was taken from and the version that gave the result.
+
+## Rationale
+
+- The research recommends it: "each release publishes suite results by system, core, host, and renderer,
+  named by version and commit", which gives "claims a reader can check and compare over time"
+  ([`R2-15`][r215-opt5]; [`R2-15`][r215-rec]).
+- A list of games that run says less.
+  One studied emulator "rates 1,572 of 1,603 Game Boy games completable while passing 1 of 97 Mooneye tests"
+  (secondary in [`R2-15`][r215-compat], as [`R6-02`][r602-acc] gives it).
+- Lists of games also age: their grades mix speed with fixes
+  and lose the version they were made on ([`R2-15`][r215-opt4]).
+- A result is worth only what it was measured against, so the table says
+  that beside each result ([`R2-15`][r215-oracle]).
+- Source: [`R2-15`][r215-opt5]; [`R2-15`][r215-opt4]; [`R2-15`][r215-rec]; [`R2-15`][r215-oracle]; [`R6-02`][r602-acc];
+  the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given a release, when its published results are read by a program,
+  then every accuracy test of every console it emulates has an entry with its result,
+  what its expected result was taken from, and the version of Rustalgia.
+- Given the published results of a release, when the accuracy tests run on that release,
+  then each gives the result published.
+- Given a test that the release fails, when the published results are read, then the test is shown as failed.
+- Given a release whose published results leave out an accuracy test, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0290`][req290]: a reader can see how near each console is to what a real console passes.
+- Needs [`REQ-0292`][req292]: the record of what each test is measured against.
+
+## Notes
+
+- The owner decided on 2026-12-28 that this file is written here, as a `should`.
+- No seed holds this.
+- The research's table is also divided by host and by the way a picture is drawn.
+  [`REQ-0124`][req124] makes a result the same on every host,
+  so one entry for a test is enough wherever Rustalgia computes the result;
+  where the graphics chip of the device draws the picture, how the entries are divided is design.
+- Where the results are published, and in which form, is design.
+- A list of how games run, made from players' reports, is a different thing; this file asks for none.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-compat]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#compatibility-lists
+[r215-opt4]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#4-a-public-compatibility-list
+[r215-opt5]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#5-a-machine-results-table-per-release
+[r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against
+[r215-rec]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#recommendation
+[r602-acc]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#accuracy
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req290]: REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
