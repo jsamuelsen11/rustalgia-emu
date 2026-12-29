@@ -15,8 +15,9 @@ date: 2026-12-28
 ## Statement
 
 While the system's setting for less motion is on, Rustalgia must run no animation of its own.
-An animation of its own is any movement or fading that Rustalgia draws outside a game's picture and that goes on
-after the picture in which a change is first shown.
+An animation of its own is any movement or fading, other than a game's picture,
+that Rustalgia draws and that goes on after the picture in which a change is first shown; a value that changes,
+such as a clock, and the mark that shows where text is entered, are not.
 
 ## Rationale
 
@@ -32,7 +33,8 @@ after the picture in which a change is first shown.
 ## Acceptance criteria
 
 - Given a system with a setting for less motion, turned on, and each screen of Rustalgia at rest, listed by the test,
-  when two pictures are taken one second apart, then they are the same outside a game's picture.
+  when two pictures are taken one second apart, then they are the same, other than a game's picture,
+  a value that changed, and the mark that shows where text is entered.
 - Given the same setting, when the player goes from one screen to another, then no picture drawn shows a part of both,
   or either one partly faded.
 - Given the same setting and a game playing, when a message of Rustalgia appears and goes,

@@ -25,7 +25,7 @@ none of which has to be held, made together with another, made within a set time
   single presses in menus, and labels that follow a remap" ([`R3-11`][r311-guide]).
 - WCAG 2.2 has criteria for "adjustable timing (2.2.1)" and "dragging movements (2.5.7)" ([`R3-11`][r311-guide]).
 - One system "lets people drive the device from separate hardware, game controllers, or sounds" ([`R3-11`][r311-plat]):
-  such a player sends one press at a time.
+  such a player sends one press at a time (inference).
 - Source: [`R3-11`][r311-guide]; [`R3-11`][r311-plat]; the owner's decision of 2026-12-28.
 
 ## Acceptance criteria
@@ -35,7 +35,10 @@ none of which has to be held, made together with another, made within a set time
 - Given the same list on a device with a touch screen, when the test does each with single taps,
   one at a time and five seconds apart, then each is done.
 - Given a place where Rustalgia lets something be moved or sized by dragging, such as a touch control,
-  when the test moves and sizes it with single presses alone, then it ends where a drag would have put it.
+  and a place and a size named by the test, when the test moves and sizes it with single presses alone,
+  then it is at that place and size, to within the step one press moves it.
+- Given a place where the player sets a shortcut of buttons held together,
+  when the test names those buttons with single presses, one at a time, then the shortcut holds exactly those buttons.
 - Given a question Rustalgia asks the player, when no press is made for ten minutes, then the question is still there,
   and nothing was chosen for the player.
 - Given a build in which one action is reached only by holding a control for a second, when the first check runs,
@@ -49,6 +52,8 @@ none of which has to be held, made together with another, made within a set time
   a hold by one press ([`REQ-0277`][req277]), slower speed ([`REQ-0264`][req264]),
   and shortcuts the player sets ([`REQ-0272`][req272]).
 - Moving and sizing a touch control is [`REQ-0274`][req274]; the third check adds a way to do it without a drag.
+  A shortcut of buttons held together is [`REQ-0272`][req272]: using it is play, but setting it is not,
+  so the fourth check adds a way to set it without pressing them together.
 - That every control is reached with a controller alone is for RQ2-07; this adds that no reach needs a hold,
   two presses together, a deadline, or a drag.
 - The tenth of a second, the five seconds, and the ten minutes are the project's own figures for the checks.

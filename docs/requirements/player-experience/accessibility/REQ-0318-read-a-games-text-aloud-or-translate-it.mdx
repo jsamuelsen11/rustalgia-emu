@@ -13,12 +13,14 @@ date: 2026-12-28
 
 ## Statement
 
-At the player's request, Rustalgia could read aloud the text in a game's picture, or show it in the player's language,
-on the device itself, with nothing in the emulated result changed.
+At the player's request, Rustalgia could read aloud the text in a game's picture,
+and could show it in the player's language, on the device itself, saying so when it finds no text,
+with nothing in the emulated result changed.
 
 ## Rationale
 
-- A screen reader cannot help with the game: "the game's frame is a picture the host cannot read" ([`R3-11`][r311-two]).
+- A screen reader cannot help with the game: "the game's frame is a picture the host cannot read"
+  (an inference of [`R3-11`][r311-two]).
   Reading the picture's text aloud is the one aid a player who cannot see has for the game itself (inference).
 - Many games were never published in a player's language, and their text is in the picture too (from memory).
 - One studied frontend does both through a service the user sets, which can give "a live translation of a game,

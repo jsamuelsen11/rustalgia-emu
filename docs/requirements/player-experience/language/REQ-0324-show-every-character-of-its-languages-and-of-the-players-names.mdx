@@ -13,9 +13,8 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia must show every character of each language it is offered in,
-and every character of the names of the player's games and files for which the device has a font,
-as that character and never as a mark for a missing one.
+Rustalgia must show every character of each language it is offered in, and of the names of the player's games and files,
+as that character and never as a mark for a missing one, wherever the device has a font for it.
 
 ## Rationale
 
@@ -32,13 +31,13 @@ as that character and never as a mark for a missing one.
 
 ## Acceptance criteria
 
-- Given a build with a test translation in each of twelve scripts, among them Arabic, Chinese, Cyrillic, Greek, Hebrew,
-  Japanese, Korean, and Thai, on a device with a font for each, when a screen is shown in each,
-  then no character is shown as the mark for a missing one.
+- Given a build with a test translation in each of twelve scripts, Arabic, Armenian, Chinese, Cyrillic, Devanagari,
+  Georgian, Greek, Hebrew, Japanese, Korean, Latin, and Thai, on a device with a font for each,
+  when a screen is shown in each, then no character is shown as the mark for a missing one.
 - Given games whose files are named in each of those scripts, on the same device, when the list of games is shown,
   then every name is shown whole, with no such mark.
 - Given a name that holds one character for which the device has no font, when it is shown,
-  then that character alone is the mark, the rest of the name is whole, and the game can still be started.
+  then that character alone is the mark, and the rest of the name is whole.
 - Given the same checks on each [host][g-host] Rustalgia is built for, when they run, then they pass.
 - Given a build that draws text from one font of Latin letters and asks the system for no other,
   when the second check runs, then the check fails.
@@ -55,12 +54,15 @@ as that character and never as a mark for a missing one.
   The checks run on a computer, on Android's emulator, and, for an iPhone, on a Mac, which is already planned.
   That a test can ask whether a character was drawn from a font or as the missing mark is from memory.
 - The twelve scripts are test data and the project's own figure.
-  They do not make their languages ones Rustalgia is offered in; no requirement names one
+  They do not make their languages ones Rustalgia is offered in; a requirement names no language as such
   (the owner's decision of 2026-12-28).
 - Chinese and Japanese share characters that each writes a little differently, so the font for them follows the language
   ([`R3-11`][r311-fonts], which has the reason from memory).
   No check here asks for it: a machine cannot judge it without a picture to compare with.
-- The notices a bundled font asks for are held by [`REQ-0194`][req194].
+- A bundled font is material under [`REQ-0057`][req57], which has the project ship only what it may give away.
+  No file yet names the notices a font's licence asks for.
+- Where a device has no font for a character, the mark for a missing one is all Rustalgia can show;
+  the third check holds that case, and the statement's last words allow it.
 - A game's own text is part of its picture, and is not this file's.
 - A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
   and this does not bind it.
@@ -74,5 +76,5 @@ as that character and never as a mark for a missing one.
 [r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
 [r407-a11y]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#accessibility-and-text-in-drawn-toolkits
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
-[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
 [req319]: REQ-0319-make-every-text-translatable.mdx

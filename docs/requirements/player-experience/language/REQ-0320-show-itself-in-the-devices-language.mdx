@@ -24,8 +24,8 @@ and must let the player choose any other language it is offered in and keep that
 - Some players want a program in another language than the device's, and one system has a setting for it:
   "Android 13 added a per-app language setting with public APIs to keep an in-app picker in step"
   ([`R3-10`][r310-a11y]).
-- The device's language can be read on every [host][g-host]: one library "reads the user's locale on Android, iOS,
-  macOS, Linux, Windows, and the web" ([`R3-11`][r311-formats]).
+- The device's language can be read: one library "reads the user's locale on Android, iOS, macOS, Linux, Windows,
+  and the web" ([`R3-11`][r311-formats]).
 - The studied emulators show a gap: the survey "found no accessibility feature
   and no interface-language choice in any survey or study", beyond one frontend's own request ([`R3-11`][r311-settle]).
 - An emulated console's language starts from the language Rustalgia is shown in ([`REQ-0253`][req253]),
@@ -38,10 +38,9 @@ and must let the player choose any other language it is offered in and keep that
   and a device whose preferred languages are one that Rustalgia lacks and then the made-up one,
   when Rustalgia starts for the first time, then it is shown in the made-up one.
 - Given a device none of whose preferred languages Rustalgia is offered in, when it starts, then it is shown in English.
-- Given Rustalgia shown in English, when the player chooses the made-up translation, then it is shown in that,
-  and after it is closed and started again it still is.
-- Given a system with a setting of its own for one program's language, when the player sets it there,
-  then Rustalgia is shown in that language, and Rustalgia's own choice shows the same.
+- Given Rustalgia shown in English, when the player chooses the made-up translation, by the means Rustalgia gives,
+  then it is shown in that, and after it is closed and started again it still is.
+- Given that choice made, when the player chooses English again, then Rustalgia is shown in English.
 - Given a build that always starts in English, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -52,10 +51,10 @@ and must let the player choose any other language it is offered in and keep that
 
 - No seed holds this.
   It is not proposed as `provisional`: the checks need only a computer and Android's emulator,
-  and a made-up translation stands in for a second language, since no requirement names one
-  (the owner's decision of 2026-12-28).
+  and a made-up translation stands in for a second language,
+  since a requirement names no language as one Rustalgia is offered in (the owner's decision of 2026-12-28).
   That a test can set a device's preferred languages is from memory.
-- Where the choice is made, in Rustalgia or in the system's settings, is design; the fourth check keeps the two in step.
+- Where the choice is made, in Rustalgia or in a system's own setting for one program's language, is design.
 - What an emulated console's language is, and that a recording keeps it, are held by [`REQ-0253`][req253];
   this file changes nothing there.
 - A frontend that runs Rustalgia as a core chooses the language itself; [`REQ-0033`][req33] holds that,
@@ -65,7 +64,6 @@ and must let the player choose any other language it is offered in and keep that
 
 - 2026-12-28: first version.
 
-[g-host]: ../../../glossary/terms.mdx#host
 [r310-a11y]: ../../../research/topics/hosts/R3-10-user-interface.mdx#accessibility-text-and-controller-navigation-in-drawn-interfaces
 [r311-formats]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#formats-rust-libraries-and-the-platforms-catalogues
 [r311-settle]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-the-approved-notes-already-settle

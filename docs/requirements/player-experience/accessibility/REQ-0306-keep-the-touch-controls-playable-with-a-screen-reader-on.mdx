@@ -14,14 +14,14 @@ date: 2026-12-28
 
 ## Statement
 
-While the system's screen reader is on,
-Rustalgia must pass each press on a touch control to the game as it does while the screen reader is off,
-with four controls pressed at the same moment and a finger that slides from one to the next among them.
+While the system's screen reader is on, Rustalgia must pass each touch on a touch control,
+and each touch on the picture of an emulated touch screen, to the game as it does while the screen reader is off,
+with four touch controls pressed at the same moment and a finger that slides from one to the next among them.
 
 ## Rationale
 
 - A phone's screen reader takes every touch for itself: a touch reads an element aloud, and a second gesture presses it
-  (from memory).
+  (from memory; the research takes it as known and does not state it).
   A game cannot be played that way, since it needs several controls at once
   and at the instant of the touch ([`REQ-0273`][req273]).
 - A player with low sight may keep the screen reader on for Rustalgia's menus and still play by touch (inference).
@@ -41,8 +41,11 @@ with four controls pressed at the same moment and a finger that slides from one 
 - Given the same, when four touch controls are pressed together, then all four register.
 - Given the same, when a finger slides from one direction to the next without lifting,
   then the program reads the first direction released and the second pressed.
-- Given the same, when the screen reader is turned off and the first three checks are repeated,
-  then the program reads the same as with it on.
+- Given a console with a touch screen of its own and a test program that reports the point touched,
+  when a point of the emulated screen's picture is touched once with the screen reader on,
+  then the program reports that point at that one touch.
+- Given the same, when the screen reader is turned off and the first four checks are repeated,
+  then each program reads the same as with it on.
 - Given a build whose touch controls are to the screen reader elements like any other, when the first check runs,
   then the check fails.
 
@@ -50,6 +53,7 @@ with four controls pressed at the same moment and a finger that slides from one 
 
 - Serves [`REQ-0305`][req305]: a player who uses a screen reader can use all of Rustalgia, play by touch included.
 - Needs [`REQ-0273`][req273]: the touch controls, and what they register with no screen reader.
+- Needs [`REQ-0179`][req179]: a touch on the picture of an emulated touch screen, with no screen reader.
 
 ## Notes
 
@@ -60,11 +64,16 @@ with four controls pressed at the same moment and a finger that slides from one 
   "Swipes sent through `adb shell input`
   and through the emulator's console moved TalkBack's focus in no app" ([`R5-09`][r509-res]).
   That made-up touches reach a program at all while a screen reader is on is not shown by any note.
-- From that try on, a machine check guards this file: a test reads what the screen reader is given,
-  and finds on the area of the touch controls the system's mark for touches taken directly
-  (that a test can read that mark is from memory).
-- No way is known on Android.
+- From that try on, a machine check guards this file.
+  On Apple's systems a test reads what the screen reader is given,
+  and finds on the touch controls and on the picture of an emulated touch screen the system's mark
+  for touches taken directly (that a test can read that mark is from memory).
+- No way is known on Android, so its machine check is defined once a way is known.
   If the try finds none, this file returns to the owner, by the owner's decision of 2026-12-28.
+- The try by hand is made on each test phone.
+  On any other device with a touch screen, such as a computer with one, the checks above run by machine alone,
+  with touches the test sends and the system's screen reader on
+  (that a test can do so there is from memory); no person tries it, and no device is asked for.
 - The owner decided on 2026-12-28 that this is a `must`.
 - Seed I-02 reads "The touch overlay must be marked for direct interaction under VoiceOver and its Android equivalent".
   It is rewritten as the need behind it: the mark is one way, and the need is that the controls stay playable.
@@ -74,7 +83,9 @@ with four controls pressed at the same moment and a finger that slides from one 
   [ADR 0021][adr21] has "Touch controls on phones | Shells", and [ADR 0018][adr18] says "touch controls are a shell's";
   this file names no part of the program.
 - The seed says phones; this follows [`REQ-0273`][req273], which covers any device with a touch screen.
-- A touch on an emulated touch screen while a screen reader is on is not asked for here.
+- The seed names only the touch controls.
+  The picture of an emulated touch screen is added because [`REQ-0179`][req179] has the player touch it with a finger,
+  and a screen reader takes that touch in the same way (inference).
 - A touch control's name for the screen reader is in [`REQ-0305`][req305].
 
 ## Change log
@@ -87,5 +98,6 @@ with four controls pressed at the same moment and a finger that slides from one 
 [r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
 [r509-res]: ../../../research/spikes/R5-09-settings-screen-toolkits.mdx#results
 [r605-block]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#the-entries-that-block
+[req179]: ../../emulation/accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
 [req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
 [req305]: REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx

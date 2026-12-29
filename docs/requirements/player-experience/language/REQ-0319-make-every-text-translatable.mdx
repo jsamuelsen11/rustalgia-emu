@@ -28,8 +28,9 @@ and must cut off no translated text that is up to 40 percent longer than the Eng
   [`R3-11`][r311-how]).
   So a missing text must fall back alone: the research recommends "English with per-string fallback"
   ([`R3-11`][r311-rec]).
-  One system's own catalogues do worse by default: "if it's missing a string that your app needs,
-  then your app doesn't run and shows an error" ([`R3-11`][r311-formats]).
+  One system shows what a missing text costs where nothing stands in for it:
+  if its default file is "missing a string that your app needs, then your app doesn't run
+  and shows an error" ([`R3-11`][r311-formats]).
 - Translated text is often longer than English.
   One maker's guide "suggests lengthening English text by 40 percent" to test for it ([`R3-11`][r311-test]).
 - All of it can be checked with no translator: "Pseudo-localisation needs no translator,
@@ -57,7 +58,7 @@ and must cut off no translated text that is up to 40 percent longer than the Eng
   which no source the research read gives ([`R3-11`][r311-open]).
   Trying one on the first interface Rustalgia draws confirms this file, as it confirms [`REQ-0307`][req307].
   The checks need only a computer, and for the phones Android's emulator and a Mac, which is already planned.
-- The owner decided on 2026-12-28 that no requirement names a language.
+- The owner decided on 2026-12-28 that a requirement names no language as one Rustalgia is offered in.
   English is whole, by this file's fallback, and other languages come as they are translated.
   Which languages ship stays the roadmap's waiting entry.
 - This answers what three files left to RQ2-06: the language of a message ([`REQ-0038`][req38]),
@@ -66,7 +67,13 @@ and must cut off no translated text that is up to 40 percent longer than the Eng
 - Who translates, on what service, how a translation is reviewed,
   and the language of the website are development decisions, by the owner's decision of 2026-12-27,
   and no requirement holds them.
-- The 40 percent is the research's figure for a test, not a promise about any language.
+- Seed I-09 reads "Rustalgia must make every interface string translatable,
+  with English as the fallback for each untranslated string".
+  This file asks more, as the project's judgement: it says that messages from emulation are among the texts,
+  and it takes the seed's check, that a lengthened made-up language shows no clipped string, into the statement.
+- The 40 percent is the research's figure for a test.
+  Using it as the length up to which no text may be cut off is the project's own choice,
+  and is no promise about any language.
 - A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 

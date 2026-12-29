@@ -15,15 +15,17 @@ date: 2026-12-28
 ## Statement
 
 On every [host][g-host] that has a screen reader,
-Rustalgia must give that screen reader every control and every message it shows outside a game's picture,
+Rustalgia must give that screen reader every control and every message it shows other than a game's picture,
 each with a name, a role, and its state, must let each control be worked through it,
+other than those that take touches directly under [`REQ-0306`][req306],
 and must have it told of each message that appears unasked.
 A screen reader is the system's own program that speaks what is on the screen or sends it to a braille display.
 
 ## Rationale
 
 - A player who cannot see the screen uses Rustalgia through the screen reader alone.
-  It reaches only what a program hands it: "Every tool inspects the platform's tree,
+  It reaches only what a program hands it (inference).
+  The makers' checking tools are in the same place: "Every tool inspects the platform's tree,
   so a drawn layer is invisible to all of them until it exports one" (an inference of [`R3-11`][r311-test]).
 - An interface that draws itself hands over nothing by default:
   "A drawn interface is one opaque view to TalkBack unless the app supplies a virtual hierarchy" ([`R3-10`][r310-a11y]).
@@ -32,7 +34,8 @@ A screen reader is the system's own program that speaks what is on the screen or
 - A tree with one element in it would be of no use, so each control needs a name, a role, and a state.
   One store lets a program claim screen-reader support "only
   if all common tasks can be done with it" ([`R3-11`][r311-guide]).
-- A game's own picture is out of reach: "the game's frame is a picture the host cannot read" ([`R3-11`][r311-two]).
+- A game's own picture is out of reach: "the game's frame is a picture the host cannot read"
+  (an inference of [`R3-11`][r311-two]).
 - Source: seed I-01; [`R3-11`][r311-test]; [`R3-11`][r311-guide]; [`R3-11`][r311-two]; [`R3-10`][r310-a11y];
   [`R5-09`][r509-res]; the owner's decision of 2026-12-28 on the seed's words.
 
@@ -42,8 +45,8 @@ A screen reader is the system's own program that speaks what is on the screen or
   when the test reads what Rustalgia gives the screen reader,
   then every control and every message on that screen is there, each with a name that is not empty and a role,
   and each control that can be on or off, or holds a value, with that state.
-- Given each control found by the first check, when the test works it through what the screen reader was given,
-  then the same happens as when the player presses it.
+- Given each control found by the first check, other than a touch control,
+  when the test works it through what the screen reader was given, then the same happens as when the player presses it.
 - Given a message that Rustalgia shows without being asked, such as one that says why a game was paused,
   when it appears, then the screen reader is told of it.
 - Given a game playing with touch controls shown, when the test reads what the screen reader was given,
@@ -58,9 +61,10 @@ A screen reader is the system's own program that speaks what is on the screen or
   The checks run on a computer, on Android's emulator, and, for an iPhone, on a Mac, which is already planned;
   no braille display is needed, since it is fed from what the checks read.
 - That a test can read what a screen reader is given is shown for Android,
-  where a trial listed an app's nodes with the system's own tool ([`R5-09`][r509-res]), and for Apple's systems,
-  whose tests "can run an accessibility audit" ([`R3-11`][r311-test]);
-  for a computer it is "inference that it can run there" ([`R4-07`][r407-rec]).
+  where a trial listed an app's nodes with the system's own tool ([`R5-09`][r509-res]),
+  and for a computer it is "inference that it can run there" ([`R4-07`][r407-rec]).
+  For Apple's systems the research shows only that a test can run the maker's audit ([`R3-11`][r311-test]);
+  that a test can read there what a screen reader is given, and in a browser too, is from memory.
 - Seed I-01 reads "Every interface surface of Rustalgia must give a screen reader a non-empty accessibility tree on
   every host".
   The owner decided on 2026-12-28 to ask for more: every control and message has a name, a role, and a state,
@@ -73,12 +77,13 @@ A screen reader is the system's own program that speaks what is on the screen or
   a touch control's name ([`REQ-0273`][req273]), what a screen reader says of a held button ([`REQ-0277`][req277]),
   which the state in the first check covers, and a screen reader's part in entering text ([`REQ-0280`][req280]),
   which the first two checks cover.
-- Playing with the touch controls while a screen reader is on is [`REQ-0306`][req306].
+- The touch controls and the picture of an emulated touch screen take touches directly, under [`REQ-0306`][req306],
+  so they are excepted from being worked through the screen reader; their names are still given to it.
 - [ADR 0021][adr21] gives "Translations and accessibility" to "Shells and the Host library, each for what it draws".
   That says which part does the work; this file names no part.
 - **Risk:** one store's accessibility labels are voluntary now, but "over time,
   you'll be required to share accessibility support details to submit new apps and app updates to the App Store",
-  and a misleading label falls under that store's rule on accurate descriptions ([`R3-11`][r311-guide]).
+  and a misleading label falls under that store's guideline 2.3 ([`R3-11`][r311-guide]).
   A build that fails these checks could claim no screen-reader support there.
 - **Legal risk:** the European Accessibility Act reaches listed products and services, and its text names no games;
   a free emulator is neither, "so the Act's duties do not reach Rustalgia as planned

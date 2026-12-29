@@ -36,7 +36,8 @@ The contrast ratio of two colours is the one WCAG 2.2 defines, from how bright e
   when the test takes the colour of each text and of what is behind it from the picture drawn,
   then the contrast ratio of each is at least 4.5:1.
 - Given a test program whose picture is all white, when each message and label Rustalgia shows over a game is shown,
-  then the first check holds for it; and the same when the picture is all black.
+  then the first check holds for it; and the same when the picture is all black,
+  when it is all of that text's own colour, and when each of its dots is a colour picked at random.
 - Given a text of 18 pt or larger, or a bold one, when the first check runs, then it asks 4.5:1 of that text too.
 - Given a build in which one label is grey on white at 3:1, when the first check runs, then the check fails.
 
@@ -45,6 +46,9 @@ The contrast ratio of two colours is the one WCAG 2.2 defines, from how bright e
 - The owner decided on 2026-12-28 on one figure, 4.5:1 for all text.
   The makers allow 3:1 for large text; one figure is stricter, and simpler to check.
 - A control that cannot be used at the moment is not excepted (the project's judgement).
+- Seed I-04 reads "Rustalgia's interface text must have a contrast ratio of at least 4.5:1".
+  "Whatever a game's picture shows there" asks more than the seed, as the project's judgement:
+  text shown over a game is interface text too, and the seed gives it no ground to be measured against.
 - The makers' audits include contrast ([`R3-11`][r311-test]); the first check does not rest on them,
   since it computes the ratio from the picture.
   That the definition is WCAG 2.2's, and how it is computed, are from memory; the research names WCAG 2.2

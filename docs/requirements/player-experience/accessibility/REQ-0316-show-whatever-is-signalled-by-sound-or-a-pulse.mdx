@@ -3,7 +3,7 @@ id: REQ-0316
 title: Show whatever is signalled by sound or a pulse
 category: player-experience
 subcategory: accessibility
-level: low
+level: high
 priority: should
 status: draft
 date: 2026-12-28
@@ -22,7 +22,7 @@ it should also show on the screen, in the first picture drawn after the signal b
   If either is the only sign that a press was taken, that player plays blind to it (inference).
 - A press on a touch control is the common case: Rustalgia answers it with a pulse ([`REQ-0275`][req275]),
   and glass gives nothing back to the finger by itself.
-- [`REQ-0275`][req275] left "what a player who cannot feel or hear needs" to RQ2-06.
+- [`REQ-0275`][req275] left it here: "What a player who cannot feel or hear needs is for RQ2-06".
 - Source: no research note; the project's judgement,
   and the owner's decision of 2026-12-28. [`REQ-0275`][req275] holds the pulse this stands beside.
 
@@ -38,18 +38,16 @@ it should also show on the screen, in the first picture drawn after the signal b
 - Given a build in which a pressed touch control looks the same as one at rest, when the first check runs,
   then the check fails.
 
-## Dependencies
-
-- Serves [`REQ-0305`][req305]: nothing Rustalgia tells the player depends on one sense alone.
-
 ## Notes
 
 - The owner agreed to this file by name on 2026-12-28, as a `should`, knowing that no research note supports it.
 - A game's own sound and its rumble are not Rustalgia's signals, and are not this file's;
   [`REQ-0182`][req182] holds what an emulated accessory gives out.
-- This answers the half that [`REQ-0275`][req275] and [`REQ-0182`][req182] left to RQ2-06.
-  A click as sound for a press, which they also named, has no file: no note shows the need,
-  and the pulse and what is shown answer a press.
+- This answers what [`REQ-0275`][req275] left to RQ2-06, what a player who cannot feel or hear needs.
+  A click as sound for a press, which [`REQ-0182`][req182] and [`REQ-0275`][req275] named, has no file:
+  no note shows the need, and the pulse and what is shown answer a press.
+- A press shown this way is the player's own change, press by press,
+  so it is no flash under [`REQ-0313`][req313] however fast a control is pressed.
 - That a state is never shown by colour alone is [`REQ-0310`][req310], and binds how a press is shown.
 - These checks need only a computer and Android's emulator, with touches the test sends
   (that it can send several at once is from memory).
@@ -63,5 +61,5 @@ it should also show on the screen, in the first picture drawn after the signal b
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req182]: ../../emulation/accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
 [req275]: ../../features/controls/REQ-0275-answer-a-press-on-a-touch-control-with-a-short-pulse.mdx
-[req305]: REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
 [req310]: REQ-0310-never-say-a-thing-by-colour-alone.mdx
+[req313]: REQ-0313-never-flash-the-interface-more-than-three-times-a-second.mdx

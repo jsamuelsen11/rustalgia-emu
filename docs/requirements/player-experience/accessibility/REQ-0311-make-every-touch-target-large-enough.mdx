@@ -4,7 +4,7 @@ title: Make every touch target large enough
 category: player-experience
 subcategory: accessibility
 seeds: [I-05]
-level: low
+level: high
 priority: must
 status: draft
 date: 2026-12-28
@@ -16,7 +16,8 @@ date: 2026-12-28
 
 Every control of Rustalgia that is worked by touch, the touch controls of a game in their default arrangement included,
 must take a touch over an area of at least 44 by 44 pt on Apple's systems and 48 by 48 dp on every other.
-A pt and a dp are the units in which those systems measure a screen, whatever the size of its dots.
+A pt and a dp are the units in which Apple's systems and Android measure a screen whatever the size of its dots,
+and on any other system a dp stands for that system's own such unit.
 
 ## Rationale
 
@@ -40,13 +41,12 @@ A pt and a dp are the units in which those systems measure a screen, whatever th
 - Given the default arrangement of the touch controls of each console, with the device upright and on its side,
   on each size of screen the tests cover, when the area of each touch control is measured,
   then it is at least the size for that system.
-- Given a device with a touch screen that is neither Apple's nor Android, when the first check runs there,
-  then each area is at least 48 by 48 dp, taking a dp as one 160th of an inch.
+- Given a computer whose system is neither Apple's nor Android, with touches the test sends,
+  when the areas are measured in that system's own unit, then each is at least 48 by 48.
 - Given a build in which one control takes a touch over 30 by 30 pt, when the first check runs, then the check fails.
 
 ## Dependencies
 
-- Serves [`REQ-0305`][req305]: Rustalgia can be used by a player for whom the default sizes are too small or too fine.
 - Needs [`REQ-0273`][req273]: the touch controls whose default arrangement this binds.
 
 ## Notes
@@ -54,10 +54,14 @@ A pt and a dp are the units in which those systems measure a screen, whatever th
 - Proposed as `provisional`: the audits of hit regions on the first phone build confirm it.
   Apple's audit covers "hit regions" ([`R3-11`][r311-test]) and needs a Mac, which is already planned;
   the sizes are in the systems' own units, so Android's emulator serves for Android.
-- The owner decided on 2026-12-28: 44 pt on Apple's systems and 48 dp elsewhere, binding the default arrangement.
-  That 48 dp holds on every system other than Apple's and Android is the project's judgement;
-  the research has only "24 by 24 CSS pixels in WCAG 2.2", "web guidance used by analogy" ([`R2-13`][r213-hap]).
-  That a dp is one 160th of an inch is from memory.
+- The owner decided on 2026-12-28: 44 pt on Apple's systems and 48 dp everywhere else, binding the default arrangement.
+  The owner agreed to "everywhere else" knowing that it rests on the project's judgement:
+  for a system that is neither Apple's nor Android the research has only "24 by 24 CSS pixels in WCAG 2.2",
+  "web guidance used by analogy" ([`R2-13`][r213-hap]).
+  Taking such a system's own unit for a dp is the project's judgement too.
+- The fourth check needs no device: touches the test sends on a computer stand in for a touch screen.
+  That a test can send them, and can measure the area in which a control takes a touch, on Android as well,
+  is from memory.
 - The player may still make a touch control smaller under [`REQ-0274`][req274]; this binds what Rustalgia sets.
 - This answers what [`REQ-0273`][req273] left to RQ2-06, the size of a control.
 - A television's controls are worked by a remote control, not by touch, and are not this file's.
@@ -72,4 +76,3 @@ A pt and a dp are the units in which those systems measure a screen, whatever th
 [r311-test]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#testing-accessibility-and-translations
 [req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
 [req274]: ../../features/controls/REQ-0274-let-the-player-move-and-resize-the-touch-controls.mdx
-[req305]: REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
