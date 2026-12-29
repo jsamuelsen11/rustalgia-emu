@@ -119,10 +119,13 @@ It opens a panel made with the `popover` attribute, as the glossary's term card 
 - **(call)** The serif is Source Serif 4 and the high-legibility typeface is Atkinson Hyperlegible Next.
   Both are under the SIL Open Font License, as the site's typefaces are (from memory; the builder confirms it).
   System uses the reader's own interface typeface and ships no file.
-  The typeface setting changes body text only; headings keep Jersey 25.
+  **(call, 2026-12-28)** The typeface setting changes everything set in the body typeface: documents, the top bar,
+  the side panels, and the words in diagrams.
+  Headings keep Jersey 25.
+  A reader who needs the legible typeface needs it in the navigation too.
 - **(call)** A typeface's files are fetched only when a reader chooses it, so the default page is no heavier.
   **(call)** A chosen typeface may swap in once after the page is drawn, as any web typeface does.
-  Each added typeface is listed on the font licences page, and `REUSE.toml` covers its files.
+  Each added typeface is listed on the third-party notices page, and `REUSE.toml` covers its files.
 - The choices are stored in `localStorage`, one key to a setting, as the theme is.
   The script in the page's head that sets the theme also sets four attributes on `<html>` before the first paint.
   The style sheet maps each attribute to custom properties, so no component reads the store.
@@ -157,6 +160,8 @@ It opens a panel made with the `popover` attribute, as the glossary's term card 
 - Dragging pans, the wheel zooms about the pointer, and two fingers pinch.
   The arrow keys pan, `+` and `-` zoom, and `0` fits.
 - **(call)** Zoom runs from the fitted size to eight times the drawing's own size.
+  **(call, 2026-12-29)** A drawing smaller than the window is enlarged to fit,
+  so for it "Actual size" goes below the fitted size; "Fit" restores the floor.
 - **(call)** The `@panzoom/panzoom` package does the panning and zooming.
   The site design of 2026-12-23 leaves such jobs to third-party tools, and pinch handling is easy to get wrong.
   It is loaded when a reader first opens a diagram, not with the page.
@@ -199,11 +204,18 @@ Colour comes in two ways, chosen by the owner on 2026-12-28: by structure, and b
 - **(call)** The palette is the five tones of the banner plus a neutral.
   Each tone gets a fill and an edge for each mode, as new `--diagram-*` tokens in `tokens.css`.
   Words on a fill keep a contrast of 4.5 and an edge keeps 3 against the page, and `tokens.test.ts` computes both.
+  **(call, 2026-12-29)** A group takes a paler step of its tone, a `--diagram-<tone>-group` token,
+  so a node always stands out from the group it sits in.
+  Groups nest to three levels inside an outer one.
+  A small script marks each shape and group with its tone, since CSS alone cannot tell a diamond from a box.
 - Colour never stands alone: a class pairs with a shape, an icon, or the node's own words.
   `risk` also gets a dashed edge.
 - **(call)** One icon pack is registered through the integration's `iconPacks` option, from an installed package.
   Its data is built into the site, so no page asks another host for it.
   No document uses an icon yet; registering the pack now lets the later pass add them with no site change.
+  **(call, 2026-12-29)** The pack is Pixelarticons, under the MIT licence, to match the site's pixel look.
+  The whole pack would add about 245 kB to every page, so the build registers only the icons that diagrams name,
+  and fails on a name the pack does not have.
 - The classes and the icon pack are described in the "MDX" section of `docs/index.mdx`, so an agent can use them.
 - With the reader's own colours, under `forced-colors`, a diagram keeps the system colours as today.
 
@@ -243,6 +255,13 @@ A Mermaid upgrade can break a selector, and a browser test of one diagram of eac
   The ARIA `menu` role is not used, since it promises desktop-menu keys that a site's navigation does not need.
 - The branch that holds the current page opens with the menu, and the current folder is marked.
 - **(call)** A menu taller than the window scrolls inside itself.
+- A menu opens when the pointer rests on its section, on a click, and by keyboard.
+  The owner chose on 2026-12-28 to keep opening on hover.
+  **(call, 2026-12-28)** A menu opened by hover closes when the pointer leaves.
+  One opened by click or keyboard, one in which a folder was expanded,
+  and one that focus has entered stay open until the reader closes them.
+  While one is held open, hovering another section opens nothing.
+- **(call, 2026-12-28)** Below the second level a folder's label is its folder name in words.
 - `nav.ts` builds the tree from the routes, as it builds the sidebar's, so no list is kept by hand.
   The fixed `children` of `SECTIONS` stay as the second level and its order.
 - On a narrow screen the same tree shows in the top bar's folded layout.
@@ -256,6 +275,11 @@ A Mermaid upgrade can break a selector, and a browser test of one diagram of eac
 - **(call)** The font licences page becomes a page of third-party notices.
   It is built from the licence files of the installed packages, so it is not kept by hand.
   It covers the typefaces, the pan and zoom package, the icon pack, and the script packages the pages already carry.
+  **(call, 2026-12-29)** Those are astro-mermaid, Mermaid, Pagefind, Vite, and Rolldown.
+  The packages bundled inside Mermaid's own files are not yet covered, such as D3, KaTeX, Cytoscape, ELK, and DOMPurify.
+  The page says so.
+  This is a legal risk: their licences ask for a notice,
+  and closing it means generating the notices from the built client files.
 - Nothing under `.github/` changes.
   **(call)** Under `.config/`, only the spelling allowlist changes, and only if a correct word needs adding.
 
