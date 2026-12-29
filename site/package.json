@@ -12,11 +12,13 @@
     "@fontsource-variable/source-sans-3": "^5.3.2",
     "@fontsource-variable/source-serif-4": "^6.0.1",
     "@fontsource/jersey-25": "^5.3.1",
+    "@iconify-json/pixelarticons": "^1.2.10",
     "astro": "7.5.3",
     "astro-mermaid": "^2.2.2",
     "astro-pagefind": "^2.0.1",
     "mermaid": "^12.4.1",
     "pagefind": "^1.6.0",
+    "pixelarticons": "^2.4.2",
     "rolldown": "~1.5.1",
     "tinyglobby": "^0.2.17",
     "vite": "^8.4.5"

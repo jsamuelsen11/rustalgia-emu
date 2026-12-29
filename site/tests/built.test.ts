@@ -729,6 +729,7 @@ describe('the look of every page', async () => {
       ['astro-mermaid', 'astro-mermaid/LICENSE'],
       ['Mermaid', 'mermaid/LICENSE'],
       ['Pagefind', 'pagefind/LICENSE/LICENSE'],
+      ['Pixelarticons', 'pixelarticons/LICENSE'],
       ['Rolldown', 'rolldown/LICENSE'],
       ['Vite', 'vite/LICENSE.md'],
     ] as const;
@@ -768,6 +769,11 @@ describe('the look of every page', async () => {
       const theirs = realpathSync(join(realpathSync(join(installed, consumer)), '..', name));
       expect(realpathSync(join(installed, name)), `${name}, as ${consumer} has it`).toBe(theirs);
     }
+    // The icons ship from a package without a licence file, made from the one whose licence is read.
+    const versionIn = (file: string, field: string): unknown =>
+      (JSON.parse(readFileSync(join(installed, file), 'utf8')) as Record<string, unknown>)[field];
+    const icons = versionIn('@iconify-json/pixelarticons/package.json', 'iconSetVersion');
+    expect(icons).toBe(versionIn('pixelarticons/package.json', 'version'));
   });
 
   it("colours code with the site's own properties, so that it follows the mode", () => {

@@ -48,6 +48,7 @@ function contrast(tokens: Record<string, string>, one: string, other: string): n
 const SURFACES = ['--color-sunken', '--color-page', '--color-panel', '--color-raised'];
 const CODE = Object.keys(light).filter((name) => /^--astro-code-(foreground|token-)/.test(name));
 const STATUSES = Object.keys(light).filter((name) => /^--status-\w+$/.test(name));
+const DIAGRAM_TONES = ['rust', 'gold', 'violet', 'leaf', 'sky', 'neutral'];
 
 /** Every pair, as what is drawn, what it is drawn on, and the least contrast. */
 const PAIRS: [string, string, number][] = [
@@ -64,12 +65,24 @@ const PAIRS: [string, string, number][] = [
   // The labels of buttons and badges.
   ['--color-on-action', '--color-action', 4.5],
   ...STATUSES.map((status): [string, string, number] => [`${status}-text`, status, 4.5]),
+  // Diagrams: the words in a box, and its edge.
+  ...DIAGRAM_TONES.flatMap((tone): [string, string, number][] => [
+    ['--color-text', `--diagram-${tone}-fill`, 4.5],
+    [`--diagram-${tone}-edge`, '--color-page', 3],
+  ]),
 ];
 
 describe.each(Object.entries(MODES))('the %s mode', (_, tokens) => {
   it.each(PAIRS)('has %s on %s at %d or more', (drawn, surface, least) => {
     expect(contrast(tokens, drawn, surface)).toBeGreaterThanOrEqual(least);
   });
+});
+
+it('gives each diagram tone its own two colours in each mode', () => {
+  const names = DIAGRAM_TONES.flatMap((tone) => [`--diagram-${tone}-fill`, `--diagram-${tone}-edge`]);
+  for (const tokens of [light, tokensOf("[data-theme='dark']")]) {
+    expect(new Set(names.map((name) => tokens[name] ?? '')).size).toBe(names.length);
+  }
 });
 
 it('reads the tokens it means to, and computes the two ends of the scale', () => {

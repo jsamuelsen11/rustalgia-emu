@@ -49,6 +49,26 @@
   --tone-leaf: #7dbb5e;
   --tone-sky: #6aa5ec;
 
+  /*
+   * The tones of the boxes of a diagram: a tinted fill for words in the text colour, at 4.5 or more, and an edge at 3
+   * or more on the page. diagram-css.ts says which box takes which. A group inside a group has the last two drawn over
+   * its parent's fill, which makes it a step lighter.
+   */
+  --diagram-rust-fill: #fbd8c3;
+  --diagram-rust-edge: #b8440c;
+  --diagram-gold-fill: #f7e1a1;
+  --diagram-gold-edge: #8a5f06;
+  --diagram-violet-fill: #e1d5f8;
+  --diagram-violet-edge: #7350c4;
+  --diagram-leaf-fill: #d2e7c2;
+  --diagram-leaf-edge: #3d7529;
+  --diagram-sky-fill: #cde1f9;
+  --diagram-sky-edge: #2a66b0;
+  --diagram-neutral-fill: #e9e0ee;
+  --diagram-neutral-edge: #6b5d84;
+  --diagram-inner: var(--color-raised);
+  --diagram-inner-opacity: 55%;
+
   /* Three stripes, 6 pixels high in all, along the top bar and the footer. */
   --stripes: linear-gradient(var(--tone-gold) 0 2px, var(--tone-rust) 2px 4px, var(--tone-violet) 4px);
 
@@ -166,6 +186,20 @@
     --color-mark: #6b4a1a;
     --color-plank: #7d4a30;
     --color-plank-side: #4d2a1c;
+    --diagram-rust-fill: #5a2a26;
+    --diagram-rust-edge: #ff8f57;
+    --diagram-gold-fill: #4c3a14;
+    --diagram-gold-edge: #eeb035;
+    --diagram-violet-fill: #43307a;
+    --diagram-violet-edge: #b79cf0;
+    --diagram-leaf-fill: #24452f;
+    --diagram-leaf-edge: #7dbb5e;
+    --diagram-sky-fill: #1f3d6b;
+    --diagram-sky-edge: #6aa5ec;
+    --diagram-neutral-fill: #362c5a;
+    --diagram-neutral-edge: #9d8fca;
+    --diagram-inner: var(--color-text);
+    --diagram-inner-opacity: 8%;
     --astro-code-token-comment: #a79dc2;
     --astro-code-token-keyword: #e29bf0;
     --astro-code-token-string: #a4d68a;
