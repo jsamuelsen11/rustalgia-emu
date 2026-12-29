@@ -113,6 +113,8 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | The same | No seed: REQ-0257, REQ-0266, REQ-0274, REQ-0275, REQ-0279 | First phone build |
 | The same | No seed: REQ-0281 to REQ-0288 | First phone build |
 | The same, for the phone half of a check | REQ-0321, from I-10, I-11; no seed: REQ-0324, REQ-0325 | First phone build |
+| The same | REQ-0327, REQ-0330, REQ-0338 to REQ-0341, from Q-09, Q-18, A-32, A-31 | First phone build |
+| The same | REQ-0328, from Q-10, on the Mac; no seed: REQ-0333, REQ-0335 | First phone build |
 | The latency rig | Q-08 | First phone build |
 | A replay on four hosts, and frame hashes in CI | A-01 | First phone build; the workspace's CI |
 | A television emulator at 1 GB, then a device | Q-12, Q-13 | First television build |
@@ -322,9 +324,12 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   - Errors and recovery: A-31.
     The seeds give a failure message only for missing firmware, an encrypted image, and a mismatched state;
     none sets a general rule.
-  - Diagnostics and support: what a player can hand over with a bug report, and a list of how well each game runs;
-    a log kept on the device, with its detail, its size, and what it must leave out;
-    and showing the player how well a game is running, such as frame time, dropped frames, and gaps in the sound.
+  - Diagnostics and support: what a player can hand over with a bug report; a log kept on the device, with its detail,
+    its size, and what it must leave out; and showing the player how well a game is running, such as frame time,
+    dropped frames, and gaps in the sound.
+    A public list of how well each game runs has no requirement:
+    the owner accepted on 2026-12-28 that it is how the project works, and it carries a legal risk,
+    since it names games under trade mark.
     No seed; Q-11, under responsiveness, has those figures reported, but not shown or kept.
     The owner added the log and the live figures on 2026-12-27.
 - **RQ2-08, accuracy, determinism and speed.**
@@ -518,7 +523,7 @@ Done when every item that has not been dropped is done.
 - [x] **RQ2-06** Player experience: requirements for accessibility and language.
       Depends on RQ1-02 and RQ2-04.
       Settles [issue 259][i259].
-- [ ] **RQ2-07** Player experience: requirements for responsiveness, getting into a game, operating it,
+- [x] **RQ2-07** Player experience: requirements for responsiveness, getting into a game, operating it,
       never losing progress, errors and recovery, and diagnostics and support.
       Depends on RQ1-02, RQ1-04, RQ2-03, and RQ2-04.
       Settles [issue 260][i260].
