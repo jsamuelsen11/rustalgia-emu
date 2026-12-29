@@ -1,0 +1,111 @@
+---
+id: REQ-0330
+title: Never hold a frame back for a tenth of a second
+category: player-experience
+subcategory: responsiveness
+seeds: [Q-18]
+level: high
+priority: must
+status: provisional
+date: 2026-12-28
+---
+
+# Never hold a frame back for a tenth of a second
+
+## Statement
+
+After the first minute of play, while a game is running at normal speed,
+Rustalgia must show no frame 100 ms or more after it was due, whatever else Rustalgia is doing,
+such as preparing a way of drawing, filling a cache, or keeping a [state][g-state].
+
+## Rationale
+
+- A game that stops for a moment, again and again, is the complaint that players of the later consoles make most
+  (the project's judgement).
+  Where a game's picture is drawn by programs that are made during play,
+  an emulator "holds the emulated CPU while the driver compiles; usually under a frame",
+  but "stutters of over a second are possible" in heavy scenes ([`R2-05`][r205-why]).
+- The research set this floor, "No 100 ms stall after a minute", with the aim "None once cached" ([`R6-02`][r602-rec]).
+  It "is about six frames at 60 Hz, the cost of one Metal compile"
+  (inference, in [`R6-02`][r602-rec]);
+  one such compile was measured at "85 to 110 ms with a maximum near 470 ms" ([`R2-05`][r205-why]).
+- A player does not care why the game stopped.
+  A state that Rustalgia keeps by itself, or a cache it fills, must fit the same floor (the project's judgement).
+- Source: seed Q-18; [`R6-02`][r602-rec]; [`R2-05`][r205-why]; the owner's adoption of the floors on 2026-12-14.
+  The seed names no cause; that every cause counts is the project's reading.
+
+## Acceptance criteria
+
+- Given the [reference computer][g-comp], a build as players get it, and a test program for each console,
+  when each plays for 15 minutes at normal speed,
+  then after the first minute its record shows no frame shown 100 ms or more after it was due.
+- Given a test program whose picture a graphics chip draws and that draws in a new way once a second,
+  with Rustalgia's caches empty, when it plays for 15 minutes, then the same holds.
+- Given a test program for the console whose state is the largest,
+  when a test makes a state every ten seconds for 15 minutes while Rustalgia also keeps states by itself,
+  then the same holds.
+- Given each of the test phones, when the first three checks run, then they pass.
+- Given the first check, when a tool holds Rustalgia still for 100 ms in the second minute, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0329`][req329]: the record of every frame that the checks read.
+- Needs [`REQ-0229`][req229]: a state is captured within a tenth of a frame.
+- Needs [`REQ-0046`][req46]: a computer runs every console at full speed; the other speed floors hold the rest.
+
+## Notes
+
+- Proposed as `provisional`: no console whose picture a graphics chip draws with programs made during play has been
+  built, and the fourth check needs the test phones, which are planned and not yet owned.
+  The first such console's 15-minute record on the reference computer and on the test phones confirms the file,
+  or replaces its figure.
+  The first three checks run on the reference computer, which is owned.
+- The aim is no held frame at all once the caches are filled ([`R6-02`][r602-rec]); it is not part of the statement.
+- The first minute is the seed's; what may happen in it is not limited here,
+  and the time to a game's first frame has a file of its own under getting into a game.
+  This file is what bounds the time before Rustalgia's caches for a game are filled.
+  Once they are, [`REQ-0327`][req327] asks for more: no frame dropped at all.
+- A game is running while its emulated machine is meant to advance.
+  It is not running, and no frame is due, while the player has paused it ([`REQ-0259`][req259]),
+  while Rustalgia has paused it because a save cannot be written ([`REQ-0112`][req112]),
+  because its controller went away ([`REQ-0271`][req271]), or because Rustalgia is not visible ([`REQ-0281`][req281]),
+  and while a stored state is loaded ([`REQ-0228`][req228]), the game is reset ([`REQ-0260`][req260]),
+  or its disc is changed ([`REQ-0140`][req140]).
+  The files on the four pauses hold what each may take.
+  No file sets a time for a load, a reset, or a change of disc.
+- A fault of the graphics chip is outside it too:
+  [`REQ-0221`][req221] gives Rustalgia 5 seconds to show the picture again, and that file holds the case.
+- A frame is due at the end of the console's frame time after the frame before it.
+- A game that itself misses frames, as its console did, is not held back by Rustalgia and does not count.
+- A hold that the system causes, such as when it takes the display away, is outside it.
+- The 15 minutes, the ten seconds, and the once a second of the checks are the project's own figures;
+  the seed's check is "a frame-time record" of no stated length.
+- [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
+  not this file.
+- A frontend that runs Rustalgia as a core shows the frames itself; [`REQ-0033`][req33] holds that,
+  and this binds only the time Rustalgia takes to hand a frame over there.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r205-why]: ../../../research/topics/techniques/R2-05-video-3d.mdx#why-shader-compilation-stutters
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req46]: ../../platforms/speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
+[req229]: ../../features/states-and-saves/REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx
+[req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
+[req259]: ../../features/starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req260]: ../../features/starting-and-controlling/REQ-0260-reset-a-game-as-its-console-did.mdx
+[req271]: ../../features/controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx
+[req281]: ../../platforms/life-cycle/REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
+[req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx

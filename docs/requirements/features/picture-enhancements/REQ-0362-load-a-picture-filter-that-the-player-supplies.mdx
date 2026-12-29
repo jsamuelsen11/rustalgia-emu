@@ -1,0 +1,105 @@
+---
+id: REQ-0362
+title: Load a picture filter that the player supplies
+category: features
+subcategory: picture-enhancements
+level: low
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Load a picture filter that the player supplies
+
+## Statement
+
+Rustalgia could load a filter for the picture that the player supplies,
+giving it only the game's picture and taking from it only a picture, so that it reaches no file, no network,
+and no other memory, and refusing a filter that tries to,
+while it ships no filter that the project has no right to give away.
+A filter is a file that says how the picture of a game is changed on its way to the display.
+
+## Rationale
+
+- Players have looks they like, and many more exist than a project can write (inference).
+  Every project studied that emulates several consoles has "filters or shaders" ([`R1-92`][r192-class]),
+  and one study "recommends one shader format with a living library after five formats" ([`R1-92`][r192-class]).
+- The files that hold such looks are of doubtful origin.
+  One collection "has no detected licence", another carries "licences per shader",
+  and one filter's header "carries no licence notice in its first lines" ([`R2-04`][r204-screen]).
+- Letting the player bring a filter gives them every look, while the project ships only what it may (inference).
+- A filter is a small program from a stranger, so it must reach nothing but the picture.
+  [`REQ-0088`][req88] notes that "A filter for the picture is code too, and runs on the graphics processor".
+- Source: [`R1-92`][r192-class]; [`R2-04`][r204-screen]; [`REQ-0088`][req88], which hands the question over.
+  No seed holds it, and no research note asks for it by name; that it is offered is the project's judgement.
+
+## Acceptance criteria
+
+- Given a made-up filter that turns every colour into its opposite, in a form that Rustalgia states it loads,
+  when the player hands it over and a test program plays, then each picture handed to the display is the opposite,
+  dot for dot, of the picture without the filter.
+- Given a replay of a test program recorded with no filter, when it is played with that filter loaded,
+  then the emulated result is the same at every frame.
+- Given a filter in a form Rustalgia does not load, or one that is damaged, when the player hands it over,
+  then Rustalgia refuses it, says why, shows the picture without it, and the game goes on.
+- Given a filter made to take a second to draw each picture, when a test program plays with it,
+  then the emulated result is still the same at every frame, and the player can take the filter off again.
+- Given made-up filters that each try one thing more, to read a file of the device, to make a network request,
+  and to read memory other than the picture handed to it, when the player hands each over, then Rustalgia refuses each,
+  says why, shows the picture without it, and no file is read, no request is made,
+  and the filter is given no memory but the picture.
+- Given every file of a release, when each filter among them is looked up in the record
+  that [`REQ-0057`][req57] asks for, then it has a recorded origin and the licence or right under
+  which it is given away.
+- Given a build in which a filter that cannot be loaded stops the game, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0361`][req361]: the looks of old screens, to which a player's own filter adds.
+- Needs [`REQ-0088`][req88]: "Rustalgia must never let a file it opens run code outside the emulated console,
+  reach a file the player has not chosen, or use the network without a feature the player has turned on";
+  that file has a picture filter that the player supplies held by this one instead.
+- Needs [`REQ-0057`][req57]: Rustalgia ships only material that the project has the right to give away,
+  and keeps the record of each file's licence.
+- Needs [`REQ-0167`][req167]: nothing about how a picture is shown changes an emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, above all the form of a filter,
+  which decides what a filter can do at all.
+- The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation to write this file
+  as a `could`, though no seed holds it.
+- Every check runs on the reference computer, which is owned, and its graphics chip,
+  with test programs and filters that the tests make up.
+  A phone's graphics chip is checked with the test phones, which are planned and not yet owned.
+- **Legal risk, recorded:** filters "travel between projects as small files (inference)" ([`R2-04`][r204-screen]),
+  and a collection that others keep holds files under many licences and under none.
+  Rustalgia loads what the player chose and ships only what the sixth check passes.
+  Using the form that such a collection is written in would make the collection usable by players; whether to is design,
+  with this risk before it.
+- The second and fourth checks rest on [`REQ-0167`][req167]: a slow filter may make the picture late,
+  and never changes the game.
+- The one second of the fourth check is the project's own figure.
+- This takes the hand-over of [`REQ-0088`][req88].
+- The owner decided on 2026-12-28, asked by name and shown the words of [`REQ-0088`][req88],
+  that a player's filter is allowed, tightly limited, with an exception in that file.
+  A filter is code that runs outside the emulated console, on the graphics chip, which that file otherwise forbids;
+  the limit in the statement here, and the fifth check, are what stands in its place.
+- The bar on shipping binds every build, whether or not it loads a player's filter; [`REQ-0057`][req57], a `must`,
+  holds it, and the list of licences is in the record that file asks for.
+- The limit on a player's filter binds every build that loads one, whatever this file's priority,
+  since [`REQ-0088`][req88], a `must`, rests on it and says so in its own statement.
+  A build may leave the feature out; it may not load a filter without the limit.
+  That a `must` here leans on a `could` file is read as no breach for that reason;
+  the reading is listed for the review item RQ3-01, and the pull request tells the owner.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req361]: REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx

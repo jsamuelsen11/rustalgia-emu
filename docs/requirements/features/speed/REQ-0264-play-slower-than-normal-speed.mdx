@@ -56,7 +56,7 @@ either while they hold a control or switched on until they switch it off.
 - What the sound does meanwhile is [`REQ-0265`][req265]'s.
 - The control that is held or switched is a shortcut, for RQ2-04, with the controls.
 - An achievements service's strict mode "blocks state loading, rewind, slow motion, frame advance,
-  and cheats" ([`R2-10`][r210-state]); what Rustalgia does under it is for RQ2-21.
+  and cheats" ([`R2-10`][r210-state]); what Rustalgia does under it is [`REQ-0357`][req357]'s.
 - Stepping a game one frame at a time is for RQ2-05.
 - These checks need only a computer and test programs.
 - A frontend that runs Rustalgia as a core sets the speed itself; [`REQ-0033`][req33] holds that,
@@ -64,6 +64,8 @@ either while they hold a control or switched on until they switch it off.
 
 ## Change log
 
+- 2026-12-28: the note on an achievements service's strict mode now names REQ-0357, which holds it, in place of RQ2-21;
+  the statement is unchanged.
 - 2026-12-28: first version.
 
 [r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
@@ -73,3 +75,4 @@ either while they hold a control or switched on until they switch it off.
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
 [req265]: REQ-0265-keep-sound-whole-away-from-normal-speed.mdx
+[req357]: ../achievements/REQ-0357-award-achievements-from-a-games-memory.mdx

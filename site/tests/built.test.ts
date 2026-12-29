@@ -24,6 +24,29 @@ function page(route: string) {
   return load(readFileSync(join(DIST, route, 'index.html'), 'utf8'));
 }
 
+/**
+ * The "Cited by" sections of a built page, parsed alone.
+ * Parsing a whole page costs far more than finding the section in its text,
+ * and a test that reads every page would otherwise grow past its time with the number of documents.
+ */
+function citedBySections(route: string): CheerioAPI {
+  const html = readFileSync(join(DIST, route, 'index.html'), 'utf8');
+  const sections = html.match(/<section\b[^>]*\bclass="[^"]*\bcited-by\b[^"]*"[^>]*>[\s\S]*?<\/section>/g) ?? [];
+  return load(sections.join(''), null, false);
+}
+
+/**
+ * The title of a built page, parsed alone.
+ * A whole page takes longer to parse as the site's navigation grows, and a test that reads many pages
+ * for their titles would otherwise grow past its time with the number of documents.
+ */
+function titleOf(route: string): string {
+  const html = readFileSync(join(DIST, route, 'index.html'), 'utf8');
+  const titles = html.match(/<title\b[^>]*>[\s\S]*?<\/title>/g) ?? [];
+  expect(titles, route).toHaveLength(1);
+  return load(titles.join(''), null, false)('title').text();
+}
+
 function source(route: string): string {
   return readFileSync(`${DOCS}${route}.mdx`, 'utf8');
 }
@@ -307,10 +330,11 @@ describe('the "Cited by" section', async () => {
 
   it('lists on every page the documents whose sources link to it, and has no section where none do', () => {
     // Each source is parsed once, not once for each document it cites.
-    // Every built page is parsed too, so the time grows with the number of documents: 60 s leaves room for it.
+    // Every built page is read too, so the time grows with the number of documents;
+    // only the section is parsed, which keeps that growth small.
     const links = new Map(all.map((record) => [record.route, linkedRoutes(record.source, record.docPath)]));
     for (const record of all) {
-      const $page = page(record.route);
+      const $page = citedBySections(record.route);
       const section = $page('section.cited-by');
       const expected = map.get(record.route) ?? [];
       expect(section, record.route).toHaveLength(expected.length === 0 ? 0 : 1);
@@ -493,7 +517,7 @@ describe('the landing page', async () => {
     const names = CONSOLES.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
     for (const link of $('#consoles li a').get()) {
       const name = $(link).text().trim();
-      const title = page(($(link).attr('href') ?? '').replace(`${BASE}/`, ''))('title').text();
+      const title = titleOf(($(link).attr('href') ?? '').replace(`${BASE}/`, ''));
       // The longest name that fits, so that a tile for the Game Boy cannot lead to the Game Boy Color.
       expect(names.find((candidate) => title.includes(candidate))).toBe(name);
       const maker = $(link).closest('ul').prev('h3').text();

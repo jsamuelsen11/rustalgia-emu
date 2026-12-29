@@ -38,10 +38,14 @@ that console, and must leave the state unchanged.
 ## Notes
 
 - Not proposed as `provisional`: a computer build that leaves a console out can run these checks.
-- The wording of messages is for RQ2-07, their language for RQ2-06, and what a damaged state does for RQ2-03.
+- That a message names what failed and why is [`REQ-0342`][req342]'s rule; the wording of each message is design.
+  The language of messages is for RQ2-06, and what a damaged state does for RQ2-03.
 
 ## Change log
 
+- 2026-12-28: the note left the wording of messages to RQ2-07;
+  that item set the rule on what a message names and left the wording to design, and the note now says so;
+  the statement is unchanged.
 - 2026-12-28: the note named RQ2-11, the item for settings, for the wording of messages by mistake;
   it now names RQ2-07 and RQ2-06.
 - 2026-12-23: first version.
@@ -50,3 +54,4 @@ that console, and must leave the state unchanged.
 [g-state]: ../../../glossary/terms.mdx#save-state
 [req36]: REQ-0036-load-a-state-on-every-host.mdx
 [req39]: REQ-0039-offer-every-console-on-every-host.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx

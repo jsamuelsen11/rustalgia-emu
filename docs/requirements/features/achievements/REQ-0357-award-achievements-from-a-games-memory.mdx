@@ -1,0 +1,132 @@
+---
+id: REQ-0357
+title: Award achievements from a game's memory
+category: features
+subcategory: achievements
+seeds: [F-18]
+level: high
+priority: could
+status: draft
+date: 2026-12-28
+---
+
+# Award achievements from a game's memory
+
+## Statement
+
+For a player who signs in to an achievements service,
+Rustalgia could award what that service defines for the game being played, from conditions on the game's memory,
+keeping progress towards an award in a [save state][g-state],
+showing the service's words and downloading none of its pictures,
+and under the service's strict mode could refuse every aid that the service bars, saying why.
+An achievements service is one that others than the project run,
+which defines goals for games and records which of them a player has met.
+
+## Rationale
+
+- Some players want goals for old games, and a record of them that others can see (inference).
+  Achievements "are stated for eight of 30" of the emulators studied, counted from the note's own table
+  ([`R1-92`][r192-base]).
+- The service asks little of an emulator: a way to read "bytes at an achievement address",
+  a way to send a request "and hands back the reply",
+  and that it "saves and restores the client's progress with states" ([`R2-14`][r214-ach]).
+- It asks much of what the emulator allows.
+  Its page of conditions "fails an emulator that loads states, allows rewind, slow motion, or frame advance,
+  allows gameplay-altering cheats, or enters hardcore without a reset", and another part of it "adds memory editors,
+  debuggers, scripting, and recorded input playback to the prohibited list"
+  ([`R2-14`][r214-hc]; the second is secondary there).
+  Faster play is allowed, as "the only accepted exception" ([`R2-14`][r214-hc]).
+- One studied emulator "scatters its checks",
+  and its own comment admits that turning the mode off in what the note calls "server mode" "doesn't do much
+  as it can be re-enabled" ([`R2-14`][r214-hc]).
+  So the need is stated whole here: every barred aid is refused.
+- The service's pictures for a game are often made from the game's own art (from memory; the research does not say).
+  [`REQ-0065`][req65] has Rustalgia download no artwork of a game, so the words are shown and the pictures are not.
+- Source: seed F-18; [`R1-92`][r192-base]; [`R2-14`][r214-ach]; [`R2-14`][r214-hc]; [`REQ-0065`][req65].
+
+## Acceptance criteria
+
+- Given a stand-in for the service that the test runs,
+  which defines one achievement on a condition of a test program's memory, and a player signed in to it,
+  when the program meets the condition, then Rustalgia tells the stand-in of the award once,
+  and shows the words the stand-in gave for it.
+- Given the stand-in's strict mode on, when the player asks in turn to load a [save state][g-state], to rewind,
+  to play slower, to step one frame, to turn on a cheat, to stop the game with the debugger, to run a script,
+  and to play back a recording, each where the build offers it, then each is refused,
+  and Rustalgia says that strict mode is why; and playing faster is not refused.
+- Given all traffic recorded while the first two checks run, when it is read,
+  then Rustalgia has asked the stand-in for no picture,
+  though the stand-in offers one for the game and one for the achievement.
+- Given an achievement whose condition must hold for 100 frames running,
+  and a state saved at its fiftieth frame with strict mode off, when the state is loaded and play goes on,
+  then the award comes 50 frames after the load, as it would have in the play the state was saved from.
+- Given the stand-in stopped in the middle of play, when the game goes on, then the game plays as before,
+  and Rustalgia says that achievements are not available.
+- Given a build that loads a state under strict mode, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0133`][req133]: a feature reads a machine's memory by area without changing it.
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned the feature on.
+- Needs [`REQ-0092`][req92]: what signs the player in is never kept where it can be read from Rustalgia's files.
+- Needs [`REQ-0095`][req95]: only what the feature cannot work without is sent.
+- Needs [`REQ-0065`][req65]: Rustalgia downloads no artwork of a game.
+- Needs [`REQ-0228`][req228]: the state that carries a player's progress towards an award.
+
+## Notes
+
+- Proposed as `provisional`: two things confirm it.
+  The design of the feature is one, and RQ2-21 writes its detail: the full list of barred aids,
+  the reset that the service asks for when strict mode is turned on during a game,
+  and what is done with an award that is met while the service cannot be reached.
+  The service's own approval is the other.
+- The real service cannot be used for these checks before it approves Rustalgia,
+  and its rules ask for "six months public before approval" ([`R2-14`][r214-hc]).
+  So every check uses a stand-in that the test runs, on the reference computer, which is owned,
+  with the project's own test programs.
+  The first use of the real service waits for that approval.
+- The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`,
+  and to the recommendation that Rustalgia shows the service's words and downloads none of its pictures.
+  [`REQ-0065`][req65] stays as approved.
+  The other choices put were to change that file so as to allow those pictures, or to write no file for achievements.
+- Seed F-18 reads "Rustalgia could award achievements from conditions on a game's memory",
+  and its check lists what strict mode refuses; scripts are added to that list from the research.
+- **Legal risks, recorded:** the service is a third party that "approves each emulator and changes its rules",
+  its conditions ask for a privacy policy, "and a stored login token is a credential" ([`R2-14`][r214-legal]).
+  [`REQ-0092`][req92] holds the last.
+  The first means that this feature can be lost by a decision that is not the project's.
+- [`REQ-0199`][req199] covers a service that the project runs, and this service is run by others.
+  The fifth check asks the same of it: only the feature is lost.
+- Saying beside an aid that strict mode has turned it off follows `REQ-0342`, the general rule on saying what failed,
+  which RQ2-07 writes; the second check asks only that the refusal gives its reason.
+- The words the service sends may name a game.
+  Rustalgia shows them as the service gave them and ships none, so [`REQ-0204`][req204] is not touched.
+- The layout of memory that the service expects of each console is for RQ2-21, as [`REQ-0133`][req133] notes.
+  A firmware replacement that lays out memory differently can break a game's achievements ([`R2-14`][r214-ach]).
+- The 100 frames are the project's own figure.
+- How the work is done, such as writing this part from the service's documents alone, is not a requirement;
+  ADR 0006 holds what may be read.
+- ADR 0011 makes room in a state for "the active cheats and achievement progress".
+- A frontend that runs Rustalgia as a core has its own achievements; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- That no request is made before the player signs in is [`REQ-0080`][req80]'s, with its own check.
+- That a state keeps a player's progress answers the hand-over in the guide of the states folder.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r192-base]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#the-baseline-what-nearly-every-popular-emulator-has
+[r214-ach]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#achievements-rcheevos-and-what-a-host-supplies
+[r214-hc]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#hardcore-mode-and-its-enforcement
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req65]: ../../legal-privacy-and-security/legal-limits/REQ-0065-use-no-game-artwork.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req92]: ../../legal-privacy-and-security/security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
