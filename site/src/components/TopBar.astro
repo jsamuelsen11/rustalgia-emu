@@ -313,8 +313,16 @@ const entries = SECTIONS.map((section) => ({
   const entries = document.querySelectorAll<HTMLElement>('[data-entry]');
   const caretOf = (entry: Element): HTMLButtonElement | null => entry.querySelector<HTMLButtonElement>('[data-more]');
   const isOpen = (button: HTMLButtonElement): boolean => button.getAttribute('aria-expanded') === 'true';
+  /**
+   * The button whose menu was opened on purpose, by a click or a key. That menu stays until it is closed on purpose,
+   * or the focus leaves it: the pointer neither closes it nor opens another over it.
+   */
+  let pinned: HTMLButtonElement | null = null;
   const setOpen = (button: HTMLButtonElement, open: boolean): void => {
     button.setAttribute('aria-expanded', String(open));
+    if (!open && pinned === button) {
+      pinned = null;
+    }
   };
   const closeAll = (except?: Element): void => {
     for (const entry of entries) {
@@ -330,10 +338,27 @@ const entries = SECTIONS.map((section) => ({
     if (!button) {
       continue;
     }
-    // A click or a key opens and closes a menu. The pointer alone does nothing.
     button.addEventListener('click', () => {
       closeAll(entry);
-      setOpen(button, !isOpen(button));
+      // A menu the pointer opened by hovering is kept by a click; it is closed by the next one.
+      if (pinned === button) {
+        setOpen(button, false);
+      } else {
+        setOpen(button, true);
+        pinned = button;
+      }
+    });
+    // The pointer opens and closes a menu through the same attribute, so what shows is what is announced.
+    entry.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && pinned === null) {
+        closeAll(entry);
+        setOpen(button, true);
+      }
+    });
+    entry.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && pinned !== button) {
+        setOpen(button, false);
+      }
     });
     // Focus moving out of the entry, by Tab or by a click elsewhere, closes it.
     entry.addEventListener('focusout', (event) => {

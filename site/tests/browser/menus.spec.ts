@@ -65,8 +65,10 @@ test('keeps what was expanded when a menu is closed and opened again', async ({ 
   await caret(page, 'Emulators').click();
   // One branch does not close another.
   await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
+  await expect(menuOf(page, 'Research').locator(':focus')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(menuOf(page, 'Research')).toBeHidden();
+  await expect(research).toBeFocused();
   await research.click();
   await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
   await expect(caret(page, 'Emulators')).toHaveAttribute('aria-expanded', 'true');
@@ -98,13 +100,67 @@ test('marks the folder of a single document as holding the page', async ({ page 
   await expect(marked).toHaveAttribute('aria-current', 'true');
 });
 
-test('opens nothing when the pointer only hovers', async ({ page }) => {
+/** Puts the pointer in the lower left corner of the window, outside the bar and every menu. */
+async function moveAway(page: Page): Promise<void> {
+  await page.mouse.move(2, (page.viewportSize()?.height ?? 0) - 2);
+}
+
+const sectionLink = (page: Page, section: string): Locator => page.locator('.entry > a', { hasText: section });
+
+test('opens a menu under the pointer, and closes it when the pointer leaves', async ({ page }) => {
   await page.goto('guide/');
-  const link = page.locator('.entry > a', { hasText: 'Research' });
-  await link.hover();
-  await caret(page, 'Research').hover();
+  await sectionLink(page, 'Research').hover();
+  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'true');
+  await expect(menuOf(page, 'Research')).toBeVisible();
+  await moveAway(page);
   await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'false');
+  await expect(menuOf(page, 'Research')).toBeHidden();
+});
+
+test('keeps what was expanded in a menu the pointer opened', async ({ page }) => {
+  await page.goto('guide/');
+  await sectionLink(page, 'Research').hover();
+  await caret(page, 'Topics').click();
+  await moveAway(page);
+  await expect(menuOf(page, 'Research')).toBeHidden();
+  await sectionLink(page, 'Research').hover();
+  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
+  await expect(caret(page, 'Systems')).toBeVisible();
+});
+
+for (const way of ['a click', 'a key'] as const) {
+  test(`keeps a menu opened by ${way} open when the pointer leaves it or passes another`, async ({ page }) => {
+    await page.goto('guide/');
+    const research = caret(page, 'Research');
+    if (way === 'a click') {
+      await research.click();
+    } else {
+      await research.press('Enter');
+      await sectionLink(page, 'Research').hover();
+    }
+    await moveAway(page);
+    await expect(research).toHaveAttribute('aria-expanded', 'true');
+    await sectionLink(page, 'Overview').hover();
+    await sectionLink(page, 'Glossary').hover();
+    await moveAway(page);
+    await expect(menuOf(page, 'Research')).toBeVisible();
+    await expect(page.locator('.menu:visible')).toHaveCount(1);
+  });
+}
+
+test('lets the pointer open no second menu beside one opened by a click', async ({ page }, info) => {
+  test.skip(info.project.name.endsWith('phone'), 'an open menu moves the other sections on a phone');
+  await page.goto('guide/');
+  await caret(page, 'Research').click();
+  await sectionLink(page, 'Requirements').hover();
+  await expect(caret(page, 'Requirements')).toHaveAttribute('aria-expanded', 'false');
+  await expect(caret(page, 'Research')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.menu:visible')).toHaveCount(1);
+  await page.locator('main h1').click();
   await expect(page.locator('.menu:visible')).toHaveCount(0);
+  // Once it is closed, the pointer opens menus again.
+  await sectionLink(page, 'Requirements').hover();
+  await expect(menuOf(page, 'Requirements')).toBeVisible();
 });
 
 test('keeps a long menu inside a small window, where it scrolls inside itself', async ({ page }, info) => {

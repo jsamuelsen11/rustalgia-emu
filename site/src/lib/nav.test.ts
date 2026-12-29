@@ -138,6 +138,14 @@ describe('menuFor', () => {
     expect(all(menu)).not.toContain('research/topics/systems/nintendo/');
   });
 
+  it('cuts off, by default, a folder one level deeper than the menu reaches', () => {
+    const deeper = 'research/topics/systems/nintendo/handhelds/';
+    const routes = [...DEEP, ...[deeper, `${deeper}r2-02/`].map(ref)];
+    expect(all(menuFor(section('Research'), routes))).toContain('research/topics/systems/nintendo/');
+    expect(all(menuFor(section('Research'), routes))).not.toContain(deeper);
+    expect(all(menuFor(section('Research'), routes, 4))).toContain(deeper);
+  });
+
   it('puts a folder under the nearest folder that has a page', () => {
     const routes = [...SAMPLE, ...['research/topics/a/b/', 'research/topics/a/b/c/'].map(ref)];
     const topics = under(menuFor(section('Research'), routes), 'research/topics/');
