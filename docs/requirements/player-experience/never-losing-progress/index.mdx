@@ -1,0 +1,28 @@
+# Never losing progress requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: never-losing-progress`:
+what the player keeps when Rustalgia ends without being asked to, through a fault of its own or with no warning at all,
+and what the next start does with it.
+[RQ2-07](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0338](REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx) | Lose no more than two minutes of play, however Rustalgia ends |
+| [REQ-0339](REQ-0339-keep-the-save-and-a-moment-from-before-the-fault-when-rustalgia-fails.mdx) | Keep the save and a moment from before the fault when Rustalgia fails |
+| [REQ-0340](REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx) | Offer the kept moment at the next start, and go to it only if the player accepts |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+This folder holds the promise; the cases of each area live with that area.
+Storing a game's save, and the states a player makes,
+live under [states and saves](../../features/states-and-saves/index.mdx); files that are missing, damaged,
+or cannot be written under [missing and damaged files](../../data-and-storage/missing-and-damaged-files/index.mdx);
+an end by the system while Rustalgia is not visible under [life cycle](../../platforms/life-cycle/index.mdx);
+and a warning that memory is short under [heat and low memory](../../platforms/heat-and-low-memory/index.mdx).
+That Rustalgia does not go on after a fault lives under [errors and recovery](../errors-and-recovery/index.mdx).

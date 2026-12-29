@@ -1,0 +1,94 @@
+---
+id: REQ-0344
+title: Keep a log on the device
+category: player-experience
+subcategory: diagnostics-and-support
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Keep a log on the device
+
+## Statement
+
+Rustalgia should keep on the device a log of what it did and what went wrong,
+at a level of detail the player chooses and never larger than 5 MiB in all, which the player can read, copy out,
+and delete, and which Rustalgia never sends anywhere by itself.
+
+## Rationale
+
+- When a game does not start, or its picture is wrong, the first question anyone asks is what Rustalgia did.
+  Without a log the player can only describe what they saw.
+- Emulators report to their developers this way: in the shared interface most of them use,
+  errors reach "developers through a log" ([`R2-10`][r210-err]).
+- A system's own log does not serve the player.
+  On a phone, in the project's own trial, "Standard error does not reach logcat" ([`R5-01`][s501-imp]),
+  and what does reach a phone's system log is read with a developer's tools (from memory).
+  So the log has to be a file of Rustalgia's own that the player can reach.
+- A log that grows without limit fills a phone,
+  and one that is sent by itself breaks the promise that nothing about a player is collected.
+- Source: [`R2-10`][r210-err]; [`R5-01`][s501-imp]; the owner's addition of the log to this item on 2026-12-27.
+  No research note gives a size; 5 MiB is the project's first figure.
+
+## Acceptance criteria
+
+- Given a session with a test program in which a test forces a fallback to another way of drawing,
+  a fault of the graphics chip, a built-in service that is not provided, and an error shown to the player,
+  when the log is read, then it holds the way of drawing in use at the start, and a line for each of the four.
+- Given the greatest detail, when a test makes Rustalgia write ten million lines, then the log is never above 5 MiB,
+  and it holds the newest lines.
+- Given a log, when the player reads it inside Rustalgia, copies it to a place they choose, and deletes it,
+  then each succeeds, and after the delete no line written before it is left on the device.
+- Given the least detail and then the greatest, when the same session is played twice,
+  then every line of the first log has its like in the second, and the second holds more.
+- Given a whole session with no network feature turned on, when the device's network is watched,
+  then Rustalgia makes no request.
+- Given a build whose log grows past 5 MiB, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0345`][req345]: what the log must leave out.
+- Needs [`REQ-0080`][req80]: no request is made until the player has turned on a feature that needs one.
+- Needs [`REQ-0101`][req101]: the player is shown where Rustalgia keeps its files.
+
+## Notes
+
+- Proposed as `provisional`: 5 MiB is a first figure.
+  The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
+  that this file is a `should` with a figure; the owner did not choose the figure, which is the project's,
+  and the pull request lists it.
+  The log of the first build that plays a game, at the greatest detail for an hour, confirms it or replaces it.
+  The checks run on the reference computer, which is owned.
+- The first check holds what four finished files left to this item:
+  which way of drawing served a session ([`REQ-0227`][req227]), which was fallen back to ([`REQ-0220`][req220]),
+  a fault of the graphics chip ([`REQ-0221`][req221]),
+  and a built-in service that a game called and Rustalgia does not provide ([`REQ-0152`][req152]).
+  The error shown to the player is [`REQ-0342`][req342]'s.
+- The log is not the crash record: [`REQ-0084`][req84] holds that, and it is kept whether or not a log is.
+- How many levels of detail there are, and what each holds, is design.
+  A level that traces what a game's program does is a tool for developers, and is outside this file.
+- The log is among what can be made again in the sense that losing it loses no progress;
+  whether the device's own backup takes it is design.
+- The ten million lines are the project's own figure.
+- A frontend that runs Rustalgia as a core has its own log, which Rustalgia writes to; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r210-err]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#errors-threads-and-versioning
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req101]: ../../data-and-storage/where-things-live/REQ-0101-show-where-the-files-are.mdx
+[req152]: ../../emulation/game-files-and-firmware/REQ-0152-say-when-a-built-in-service-is-not-provided.mdx
+[req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
+[req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
+[req227]: ../../platforms/graphics-by-device/REQ-0227-say-which-way-of-drawing-is-in-use.mdx
+[req342]: ../errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req345]: REQ-0345-leave-game-content-and-the-players-details-out-of-the-log-and-the-report.mdx
+[s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia

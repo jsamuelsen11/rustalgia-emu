@@ -1,0 +1,78 @@
+---
+id: REQ-0343
+title: Offer a plain start after a start that failed
+category: player-experience
+subcategory: errors-and-recovery
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Offer a plain start after a start that failed
+
+## Statement
+
+When Rustalgia has ended through a fault of its own twice running before a game's first frame was shown,
+its next start should offer to run with every setting at its default and no cache used, changing nothing that is stored.
+
+## Rationale
+
+- A setting or a cache that makes Rustalgia fail at every start locks the player out:
+  the screen on which they could undo it is never reached.
+  Their only way back is to delete files by hand, and they may delete their saves with them.
+- One studied emulator has such a switch: a "safe mode" that "turns every enhancement off at once",
+  which "gives a known baseline for judging a fault" (inference, in [`R1-40`][r140-time]).
+  The note counts it among what works well: it "gives every report a baseline" (inference, in [`R1-40`][r140-well]).
+- A start at the defaults also tells the player, and whoever reads their report, whether a setting is the cause.
+- Source: [`R1-40`][r140-time]; [`R1-40`][r140-well].
+  One emulator's study is thin support; beyond it, the project's judgement.
+  Two failed starts is the project's first figure.
+
+## Acceptance criteria
+
+- Given a build in which a test can force a fault before a game's first frame,
+  when two starts running end that way and Rustalgia is started a third time,
+  then it offers a plain start before it does anything that failed.
+- Given that offer, when the test accepts, then Rustalgia runs with every setting at its default and reads no cache,
+  and the stored settings and caches are the same, byte for byte, as before.
+- Given a plain start that the player then closes, when Rustalgia is next started,
+  then the player's own settings are in force again.
+- Given one start that ends in a fault and a second that shows a game's first frame, when Rustalgia is started again,
+  then it offers no plain start.
+- Given that offer, when the test declines, then Rustalgia starts as usual.
+- Given a build that offers nothing after two such ends, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0084`][req84]: the record on the device from which a start knows how the last one ended.
+- Needs [`REQ-0247`][req247]: at the defaults nothing departs from the real console's behaviour.
+- Needs [`REQ-0114`][req114]: what can be made again is kept apart, so that it can be left unused.
+
+## Notes
+
+- The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
+  that this file is written as a `should`.
+  The owner did not choose the two failed starts; the figure is the project's, and the pull request lists it.
+- "Before a game's first frame" covers a fault at Rustalgia's own start and a fault while a game is starting.
+  A fault later in play is not counted: the player can reach the settings then.
+- In a plain start the player can return a setting to its default for good, as [`REQ-0248`][req248] offers,
+  or clear the caches, as [`REQ-0115`][req115] offers; the plain start itself changes neither.
+- An end that the system forces, such as for want of memory, is not a fault of Rustalgia's own and is not counted,
+  as [`REQ-0084`][req84] defines it.
+- A core loaded by another project's frontend has no start of its own; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r140-time]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-time-advances
+[r140-well]: ../../../research/emulators/sony/R1-40-duckstation.mdx#what-works-well
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req115]: ../../data-and-storage/lasting-data-and-caches/REQ-0115-let-the-player-clear-the-caches.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx

@@ -45,7 +45,7 @@ so that the next start can return to that moment if the system then ends Rustalg
 
 ## Dependencies
 
-- Serves seed A-32: progress that outlives an end which Rustalgia cannot answer.
+- Serves [`REQ-0338`][req338]: progress that outlives an end which Rustalgia cannot answer.
 - Needs [`REQ-0228`][req228]: the state that is kept, and continuing from it exactly.
 - Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
 - Needs [`REQ-0112`][req112]: a state that Rustalgia keeps by itself and cannot write does not pause the game.
@@ -69,13 +69,15 @@ so that the next start can return to that moment if the system then ends Rustalg
 - That a tool can send the warning on Android and on an iPhone is from memory.
 - The state kept from time to time, and what follows a fault in Rustalgia, are seed A-32's, for RQ2-07.
   ADR 0017 also has the host write "a recovery save from time to time".
-  The item that writes A-32's file replaces the seed in "Serves" with its link.
+  That item wrote the seed's need as [`REQ-0338`][req338], which "Serves" now links.
 - Giving memory back at the same warning is [`REQ-0286`][req286]'s.
 - A frontend that runs Rustalgia as a core is sent its own warnings; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 
 ## Change log
 
+- 2026-12-28: "Serves" named seed A-32 while its file was unwritten; it now links [`REQ-0338`][req338],
+  which RQ2-07 wrote, and the note that promised the link says so; the statement is unchanged.
 - 2026-12-28: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -89,3 +91,4 @@ so that the next start can return to that moment if the system then ends Rustalg
 [req237]: ../../features/states-and-saves/REQ-0237-never-replace-a-players-state-unasked.mdx
 [req283]: ../life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
 [req286]: REQ-0286-give-memory-back-when-the-system-runs-short.mdx
+[req338]: ../../player-experience/never-losing-progress/REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx
