@@ -5,6 +5,8 @@ import { diagramsDrawn, expectAccessible } from './axe';
 const ADR = 'adr/0009-put-every-core-behind-one-trait-contract-with-host-services/';
 /** It has the widest diagrams of the decisions, and one that fits only when the panels are closed. */
 const WIDE_DIAGRAMS = 'adr/0008-divide-rustalgia-into-eleven-modules-with-listed-dependencies/';
+/** Its title breaks in two very unequal lines when filled, and in two near equal ones when balanced. */
+const LONG_TITLE = 'adr/0004-take-contributions-on-the-outbound-licence/';
 const PANELS = [
   { name: 'sidebar', hide: 'Hide the list of pages', show: 'Show the list of pages' },
   { name: 'outline', hide: 'Hide the outline', show: 'Show the outline' },
@@ -194,7 +196,7 @@ test.describe('beside the document', () => {
     expect(Math.abs(paragraph.x + paragraph.width / 2 - (doc.x + doc.width / 2))).toBeLessThanOrEqual(4);
   });
 
-  test('the document takes the freed room, and its text and title grow with it up to a limit', async ({ page }) => {
+  test('the document takes the freed room, and its text and title keep to the column of text', async ({ page }) => {
     for (const width of [961, 1280, 1600]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(ADR);
@@ -203,6 +205,7 @@ test.describe('beside the document', () => {
       });
       await page.reload();
       const widths = [(await boxOf(page, '.doc')).width];
+      // The design has about 100 characters to a line: 120 is a ceiling over that, not the target.
       expect(await longestLine(page)).toBeLessThan(120);
       for (const { name } of PANELS) {
         await button(page, name).click();
@@ -215,6 +218,7 @@ test.describe('beside the document', () => {
         for (const selector of ['.prose > p', '.prose > h1', '.prose > h2']) {
           expect(Math.abs((await boxOf(page, selector)).width - text), selector).toBeLessThanOrEqual(1);
         }
+        // The same ceiling as beside the panels, since the text keeps its width.
         expect(await longestLine(page)).toBeLessThan(120);
         const beyond = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(beyond).toBeLessThanOrEqual(0);
@@ -229,7 +233,7 @@ test.describe('beside the document', () => {
   });
 
   for (const { name } of PANELS) {
-    test(`the text and the title grow with only the ${name} closed`, async ({ page }) => {
+    test(`the text and the title take the column of text with only the ${name} closed`, async ({ page }) => {
       await stored(page, { [name]: 'closed' });
       await page.goto(ADR);
       const { width } = await boxOf(page, '.doc');
@@ -250,11 +254,13 @@ test.describe('beside the document', () => {
         const top = Math.min(...boxes.map((box) => box.top));
         return Math.max(...boxes.filter((box) => box.top < top + 5).map((box) => box.right)) - (boxes[0]?.left ?? 0);
       });
-    await page.goto(ADR);
-    expect(await firstLine()).toBeLessThan(704);
+    await page.goto(LONG_TITLE);
+    // Balanced beside the panels, and filled with one closed, in a column of the same width.
+    const balanced = await firstLine();
     for (const { name } of PANELS) {
       await button(page, name).click();
     }
+    expect(await firstLine()).toBeGreaterThan(balanced + 150);
     expect(await firstLine()).toBeGreaterThan(0.75 * TEXT);
   });
 
