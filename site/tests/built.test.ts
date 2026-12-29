@@ -35,6 +35,18 @@ function citedBySections(route: string): CheerioAPI {
   return load(sections.join(''), null, false);
 }
 
+/**
+ * The title of a built page, parsed alone.
+ * A whole page takes longer to parse as the site's navigation grows, and a test that reads many pages
+ * for their titles would otherwise grow past its time with the number of documents.
+ */
+function titleOf(route: string): string {
+  const html = readFileSync(join(DIST, route, 'index.html'), 'utf8');
+  const titles = html.match(/<title\b[^>]*>[\s\S]*?<\/title>/g) ?? [];
+  expect(titles, route).toHaveLength(1);
+  return load(titles.join(''), null, false)('title').text();
+}
+
 function source(route: string): string {
   return readFileSync(`${DOCS}${route}.mdx`, 'utf8');
 }
@@ -505,7 +517,7 @@ describe('the landing page', async () => {
     const names = CONSOLES.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
     for (const link of $('#consoles li a').get()) {
       const name = $(link).text().trim();
-      const title = page(($(link).attr('href') ?? '').replace(`${BASE}/`, ''))('title').text();
+      const title = titleOf(($(link).attr('href') ?? '').replace(`${BASE}/`, ''));
       // The longest name that fits, so that a tile for the Game Boy cannot lead to the Game Boy Color.
       expect(names.find((candidate) => title.includes(candidate))).toBe(name);
       const maker = $(link).closest('ul').prev('h3').text();
