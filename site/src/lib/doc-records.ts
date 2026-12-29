@@ -1,5 +1,6 @@
 /** What the site knows of a document beyond its navigation entry: its kind, its identifier, its fields, its text. */
 import type { DocRef } from './nav';
+import type { RequirementKind } from './requirement-kinds';
 
 export type DocKind =
   | 'guide'
@@ -24,6 +25,8 @@ export interface DocRecord extends DocRef {
   /** `YYYY-MM-DD`. */
   date?: string;
   category?: string;
+  /** A requirement's `kind` field; `kind` above is the sort of document. */
+  requirementKind?: RequirementKind;
   priority?: string;
 }
 

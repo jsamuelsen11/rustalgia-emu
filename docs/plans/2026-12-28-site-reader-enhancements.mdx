@@ -1,0 +1,524 @@
+# Site Reader Enhancements Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL:
+> use superpowers:subagent-driven-development (recommended)
+> or superpowers:executing-plans to implement this plan task-by-task.
+> Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Give the documentation site sortable index tables, reader settings, text that fills the pane,
+a diagram viewer, coloured diagrams, a windowed list of recent documents, and menus that reach every folder.
+
+**Architecture:** Each feature is a small pure module in `site/src/lib/` with unit tests,
+a component or script that uses it, and a browser test.
+Pages are built complete; scripts only add to them, as the filter and the theme toggle do today.
+A reader's choices are attributes on `<html>`, set before the first paint,
+that the style sheet maps to custom properties.
+
+**Tech Stack:** Astro 7 with its Fonts feature, `astro-mermaid`, Mermaid, `@panzoom/panzoom`, two Fontsource packages,
+one Iconify icon package, Vitest, and Playwright with axe.
+
+**Spec:** `docs/designs/2026-12-28-site-reader-enhancements-design.mdx`
+
+All work is done in the worktree `~/rustalgia-wt/site-enhancements`, on the branch `feat/site-reader-enhancements`.
+Another session is writing requirements in the main checkout;
+this plan changes nothing under `docs/requirements/` or `docs/roadmap/`.
+
+## Global Constraints
+
+- Every page still reads, links, and navigates with scripts off.
+- No page asks another host for a typeface, an icon, or a script.
+- Every colour is a token in `site/src/styles/tokens.css`, and `tokens.test.ts` computes every promised contrast:
+  4.5 for words on a fill, 3 for an edge against the page.
+- No check is loosened, and no git hook is skipped.
+- Nothing under `.github/` changes.
+  Under `.config/`, only `typos.toml` may change, and only to add a correctly spelled word.
+- No line in a tracked text file is longer than 120 characters, and a commit subject is at most 72.
+- Never run `pnpm install` where `site/node_modules` is a symbolic link.
+- Run one unit test file with `cd site && pnpm exec vitest run <path>`,
+  and one browser test file with `mise run site:browser -- <path under site/>`.
+- Names fixed for every task:
+
+| Thing                | Name                                                                           |
+| -------------------- | ------------------------------------------------------------------------------ |
+| Attributes on `html` | `data-text-size`, `data-text-width`, `data-line-spacing`, `data-typeface`      |
+| Storage keys         | `text-size`, `text-width`, `line-spacing`, `typeface`, `recent-days`           |
+| Query parameters     | `sort`, `dir`, `q`, `status`                                                   |
+| Diagram classes      | `actor`, `store`, `external`, `core`, `risk`, `muted`                          |
+| Diagram tokens       | `--diagram-<tone>-fill` and `-edge`; tones `rust gold violet leaf sky neutral` |
+
+## Review Focus
+
+1. **A stored value the site no longer knows.**
+   `localStorage` holding `text-size=huge` or `recent-days=3` must give the default, with no error.
+   Checked in Task 2 and Task 5.
+2. **A page address with a wrong sort.**
+   `?sort=nope&dir=sideways` must show the built order and a working table.
+   Checked in Task 4.
+3. **Empty cells when sorting.**
+   A row with no date or no priority must come last in both directions.
+   Checked in Task 4.
+4. **The largest text on a phone.**
+   At "Larger", 360 pixels wide, no page may scroll sideways, and the settings panel must fit the screen.
+   Checked in Task 2.
+5. **A site built long ago.**
+   When every document is older than the widest window, the recent list must still show the eight newest,
+   and the empty window must offer a wider one.
+   Checked in Task 5.
+
+## File Structure
+
+| Path                                          | Responsibility                                                    |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| `site/src/styles/tokens.css`                  | Width, size, and spacing tokens; the diagram tones                |
+| `site/src/styles/base.css`                    | Maps the four attributes to tokens; text width rules              |
+| `site/src/lib/reader-settings.ts`             | The settings, their choices and defaults; `settingOf`             |
+| `site/src/components/ReaderSettings.astro`    | The "Aa" button and its panel                                     |
+| `site/src/layouts/Base.astro`                 | Head script sets the four attributes; declares the new typefaces  |
+| `site/src/pages/third-party-notices.txt.ts`   | Replaces `font-licences.txt.ts`                                   |
+| `site/src/lib/row-sort.ts`                    | Comparing cells, sorting rows, reading and writing the address    |
+| `site/src/lib/doc-index.ts`                   | Adds `SORT_KINDS`, the kind of each column                        |
+| `site/src/components/IndexTable.astro`        | Heading buttons, "Sort by" list, address state                    |
+| `site/src/lib/landing.ts`                     | Adds `recentWindow`                                               |
+| `site/src/lib/recent-window.ts`               | Day arithmetic for the browser                                    |
+| `site/src/components/landing/Recent.astro`    | Day groups, the window list, the scrolling box                    |
+| `site/src/lib/nav.ts`                         | `menuFor` replaces `dropdownFor`                                  |
+| `site/src/components/MenuNode.astro`          | One folder of a menu, with its expander                           |
+| `site/src/components/TopBar.astro`            | Prints the menu trees; holds the settings button                  |
+| `site/src/lib/diagram-css.ts`                 | `DIAGRAM_CSS` and `DIAGRAM_CLASSES`, moved out of the config      |
+| `site/src/scripts/diagram-viewer.ts`          | The "Expand" button, the dialog, panning and zooming              |
+| `site/tests/browser/*.spec.ts`                | New: `settings`, `sort`, `recent`, `menus`, `diagrams`, `viewer`  |
+| `docs/index.mdx`                              | "MDX" section: the classes, the icon pack, one example diagram    |
+| `docs/designs/2026-12-23-docs-site-design.mdx`| Kept current                                                      |
+
+## Tasks
+
+### Task 1: Text size and width defaults
+
+**Files:**
+
+- Modify: `site/src/styles/tokens.css`, `site/src/styles/base.css`
+- Modify: `site/src/components/landing/Hero.astro`, `site/src/components/landing/Consoles.astro`
+- Modify: `site/tests/browser/panels.spec.ts`, `site/tests/browser/look.spec.ts` where they assert the old widths
+
+**Interfaces:**
+
+- Produces: the tokens `--text-size` (1rem), `--line-spacing` (1.55), `--measure` (44rem), and `--measure-wide`
+  (the text width with a panel closed, 44rem).
+  `.prose`, `.prose table`, and `.index` take `font-size: var(--text-size)`; `.prose` takes the line spacing.
+- [ ] **Step 1: Write the failing browser checks** in `panels.spec.ts`.
+      At 1440 pixels wide with both panels open,
+      the first `.prose > p` has a right edge within 4 pixels of the right edge of `.prose`,
+      and its computed font size equals that of a `.prose td`.
+      With the sidebar closed, the paragraph is 44rem wide and its centre is within 4 pixels of the centre of `.doc`.
+- [ ] **Step 2: Run them.**
+      `mise run site:browser -- tests/browser/panels.spec.ts`.
+      Expected: the new checks fail on width and on font size.
+- [ ] **Step 3: Change the tokens and rules.**
+      `--measure` becomes 44rem; the closed-panel rule in `base.css` uses `--measure-wide` in place of 66rem.
+      `.prose` font size becomes `var(--text-size)`.
+- [ ] **Step 4: Remove the landing caps.**
+      The 34rem cap in `Hero.astro` and the `--measure` cap in `Consoles.astro` go.
+- [ ] **Step 5: Update the old assertions** in `panels.spec.ts` and `look.spec.ts` that name 66rem or the old size.
+      Change numbers only; no check is removed.
+- [ ] **Step 6: Run** `mise run site:browser`.
+      Expected: all pass.
+- [ ] **Step 7: Commit.**
+      `feat(site): size text as tables and fill the pane`
+
+### Task 2: Reader settings
+
+**Files:**
+
+- Create: `site/src/lib/reader-settings.ts`, `site/src/lib/reader-settings.test.ts`
+- Create: `site/src/components/ReaderSettings.astro`, `site/tests/browser/settings.spec.ts`
+- Modify: `site/src/layouts/Base.astro`, `site/src/components/TopBar.astro`, `site/src/styles/base.css`
+- Modify: `site/astro.config.ts`, `site/package.json`, `site/pnpm-lock.yaml`
+
+**Interfaces:**
+
+- Consumes: the tokens of Task 1.
+- Produces:
+
+```ts
+export const SETTINGS = {
+  'text-size': ['small', 'standard', 'large', 'larger'],
+  'text-width': ['narrow', 'standard', 'full'],
+  'line-spacing': ['compact', 'standard', 'roomy'],
+  typeface: ['sans', 'serif', 'legible', 'system'],
+} as const;
+export type SettingName = keyof typeof SETTINGS;
+export const DEFAULTS: Record<SettingName, string>; // standard, standard, standard, sans
+/** The stored value when the setting has it as a choice, otherwise the default. */
+export function settingOf(name: SettingName, stored: string | null): string;
+```
+
+| Attribute value            | Effect                                                             |
+| -------------------------- | ------------------------------------------------------------------ |
+| `data-text-size`           | `--text-size`: 0.9375rem, 1rem, 1.125rem, 1.25rem                  |
+| `data-line-spacing`        | `--line-spacing`: 1.4, 1.55, 1.75                                  |
+| `data-text-width=narrow`   | `--measure` and `--measure-wide`: 30rem                            |
+| `data-text-width=full`     | `--measure-wide`: 66rem                                            |
+| `data-typeface`            | `--font-body`: unchanged, `--font-serif`, `--font-legible`, system |
+
+- [ ] **Step 1: Confirm the typeface packages.**
+      Look up `@fontsource-variable/source-serif-4` and `@fontsource-variable/atkinson-hyperlegible-next` on npm.
+      Each must exist, carry a `LICENSE` file, and be under the SIL Open Font License 1.1.
+      If either fails, stop and report; the design names them from memory.
+- [ ] **Step 2: Write the failing unit tests** in `reader-settings.test.ts`:
+      `settingOf('text-size', 'large')` is `'large'`;
+      `settingOf('text-size', 'huge')` and `settingOf('text-size', null)` are `'standard'`;
+      every default is one of its setting's choices.
+- [ ] **Step 3: Run them**, expect failure for a missing module; then write `reader-settings.ts`; run again,
+      expect pass.
+- [ ] **Step 4: Write the failing browser tests** in `settings.spec.ts`:
+  - For each setting and choice: choose it in the panel, reload,
+    and find the attribute on `html` and the computed value of the table above on a `.prose > p`.
+  - The attribute is present when the first `.prose > p` is first attached:
+    read it from a script added with `page.addInitScript`
+    that records `document.documentElement.dataset` at `DOMContentLoaded`.
+  - "Reset" returns all four attributes to the defaults and clears the four storage keys.
+  - With `localStorage` set to `text-size=huge` before load, the attribute is `standard` and the console has no error.
+  - At 360 pixels wide with "Larger", `document.documentElement.scrollWidth` equals `clientWidth` on a document page
+    and on the landing page, and the open panel's box lies inside the viewport.
+  - With "Narrow", a `.prose > p` is 30rem wide: its left edge is that of `.prose` with both panels open,
+    and its centre is that of `.doc` with the sidebar closed.
+  - The landing page ignores `data-text-width`: its lead keeps the same width for `narrow` and `standard`.
+  - axe finds nothing with the panel open, in both modes, for each text size and typeface.
+- [ ] **Step 5: Run them.**
+      Expected: fail, as there is no "Reading settings" button.
+- [ ] **Step 6: Install the two packages**
+      and add them to `fonts` in `astro.config.ts` with `cssVariable` `--font-serif` and `--font-legible`,
+      `remote: false`, upright and italic, with no preload.
+      Add `<Font>` for both in `Base.astro`.
+- [ ] **Step 7: Extend the head script** in `Base.astro`.
+      Pass `SETTINGS` and `DEFAULTS` to it with `define:vars`, and set the four attributes from storage,
+      applying the rule of `settingOf`.
+- [ ] **Step 8: Write `ReaderSettings.astro`.**
+      A button with the text "Aa" and the accessible name "Reading settings", hidden until its script runs,
+      with `popovertarget` on a `popover` panel.
+      One `fieldset` of radio buttons a setting, with the legends "Text size", "Text width", "Line spacing",
+      and "Typeface", and a "Reset" button.
+      A change sets the attribute and the storage key at once.
+      Place it in `TopBar.astro` before `ThemeToggle`.
+- [ ] **Step 9: Map the attributes** in `base.css` as the table above says.
+      Inside `@media print` the four tokens take their defaults.
+- [ ] **Step 10: Run** `mise run site:browser -- tests/browser/settings.spec.ts`, then `mise run site:browser`.
+      Expected: all pass.
+- [ ] **Step 11: Commit.**
+      `feat(site): add reading settings to the top bar`
+
+### Task 3: Third-party notices
+
+**Files:**
+
+- Create: `site/src/pages/third-party-notices.txt.ts`
+- Delete: `site/src/pages/font-licences.txt.ts`
+- Modify: `site/src/components/landing/SiteFooter.astro`, `site/tests/built.test.ts`,
+  `REUSE.toml` if it names the old page
+
+**Interfaces:**
+
+- Produces: the route `third-party-notices.txt`, with one titled part for each package whose files a page carries.
+  Tasks 7 and 8 add their package to its list.
+- [ ] **Step 1: Change the built-page test** to expect `third-party-notices.txt`, holding a part titled for each of:
+      Jersey 25, Source Sans 3, Source Serif 4, Atkinson Hyperlegible Next, Mermaid, and Pagefind.
+      It also expects no `font-licences.txt` and no link to it.
+- [ ] **Step 2: Run** `mise run site:test`.
+      Expected: fail, the file is missing.
+- [ ] **Step 3: Write the page**, importing each package's own licence file with `?raw`, as the old page did.
+      The footer's link text becomes "Third-party notices".
+- [ ] **Step 4: Run** `mise run site:test`.
+      Expected: pass.
+- [ ] **Step 5: Commit.**
+      `feat(site): list third-party notices on one page`
+
+### Task 4: Sortable index tables
+
+**Files:**
+
+- Create: `site/src/lib/row-sort.ts`, `site/src/lib/row-sort.test.ts`, `site/tests/browser/sort.spec.ts`
+- Modify: `site/src/lib/doc-index.ts`, `site/src/lib/doc-index.test.ts`, `site/src/components/IndexTable.astro`
+
+**Interfaces:**
+
+- Produces, in `doc-index.ts`: `export const SORT_KINDS: Record<ColumnKey, SortKind>`,
+  with `id` and `progress` as `natural`, `date` as `date`, `status` as `status`, `priority` as `priority`,
+  and the rest as `text`.
+- Produces, in `row-sort.ts`, which imports nothing from build code:
+
+```ts
+export type SortKind = 'text' | 'natural' | 'date' | 'status' | 'priority';
+export type Direction = 'asc' | 'desc';
+export interface SortRow { cells: Record<string, string>; position: number }
+/** Ascending order of two cells that both have text. `statuses` is the order for the `status` kind. */
+export function compareCells(kind: SortKind, a: string, b: string, statuses: readonly string[]): number;
+/** A new array. An empty cell comes last in both directions; a tie keeps `position` order. */
+export function sortRows<T extends SortRow>(
+  rows: readonly T[], key: string, kind: SortKind, direction: Direction, statuses: readonly string[],
+): T[];
+export interface TableState { sort?: string; dir: Direction; q: string; status: string }
+/** Reads the four parameters. A `sort` not in `columns`, or a `dir` that is neither word, is dropped. */
+export function readState(search: string, columns: readonly string[]): TableState;
+/** The query string for a state, with defaults left out; `''` for the built order with no filter. */
+export function writeState(state: TableState): string;
+```
+
+- [ ] **Step 1: Write the failing unit tests** in `row-sort.test.ts`:
+  - `natural`: `R2-01` before `R10-01`; `3 of 12` before `11 of 12`.
+  - `priority`: `must`, `should`, `could`.
+    `status`: the order given in `statuses`.
+  - `date`: `2026-11-30` before `2026-12-01`.
+  - `sortRows` by a column where one row's cell is `''`: that row is last for `asc` and for `desc`.
+  - Two equal cells keep `position` order in both directions.
+  - `readState('?sort=nope&dir=sideways&q=a+b', ['id'])` is `{ dir: 'asc', q: 'a b', status: '' }`.
+  - `writeState(readState(s, cols))` gives `s` back for `?sort=date&dir=desc&q=bus&status=draft`.
+- [ ] **Step 2: Run them**, expect failure; write `row-sort.ts` and `SORT_KINDS`; run again, expect pass.
+- [ ] **Step 3: Write the failing browser tests** in `sort.spec.ts`, for each of the four index pages:
+  - Pressing a heading's button sorts ascending and sets `aria-sort="ascending"` on that `th` alone;
+    a second press gives `descending`.
+    Check the first and last visible rows against the same sort done in the test.
+  - On `requirements/`: priority ascending starts with `must`; id ascending puts `REQ-0002` before `REQ-0010`.
+  - After a sort and a filter, the address holds `sort`, `dir`, `q`, and `status`;
+    loading that address again gives the same first row and the same count line.
+  - The count line names the order, such as "42 of 271, by date, newest first".
+  - "Reset" restores the built order and clears the address.
+  - `?sort=nope&dir=sideways` loads with the built order and no console error.
+  - At 360 pixels wide, a "Sort by" list holds every column, hidden ones too, and choosing "Date" sorts by date.
+  - With scripts off, no `th` holds a button and the rows are in the built order.
+- [ ] **Step 4: Run them.** Expected: fail.
+- [ ] **Step 5: Change `IndexTable.astro`.**
+      Each `th` carries `data-key` and `data-sort-kind`;
+      each `td` carries the plain value in `data-value` when its text differs from it.
+      The script wraps each heading's text in a button, adds "Sort by", a direction button,
+      and "Reset" to the filter row, and moves the `tr` elements.
+      "Sort by" and the direction button show only where the container hides columns.
+      The address is written with `history.replaceState`, and read on load and on `pageshow`.
+- [ ] **Step 6: Run** `mise run site:browser -- tests/browser/sort.spec.ts tests/browser/index-table.spec.ts`.
+      Expected: all pass.
+- [ ] **Step 7: Commit.**
+      `feat(site): sort the index tables by any column`
+
+### Task 5: Recently changed
+
+**Files:**
+
+- Create: `site/src/lib/recent-window.ts`, `site/src/lib/recent-window.test.ts`, `site/tests/browser/recent.spec.ts`
+- Modify: `site/src/lib/landing.ts`, `site/src/lib/landing.test.ts`, `site/src/components/landing/Recent.astro`
+- Modify: `site/tests/built.test.ts`
+
+**Interfaces:**
+
+- Produces, in `landing.ts`:
+
+```ts
+/** Documents with a status, dated within `days` before `today`, newest first; never fewer than `floor`. */
+export function recentWindow(records: DocRecord[], today: string, days?: number, floor?: number): DocRecord[];
+```
+
+- Produces, in `recent-window.ts`:
+
+```ts
+export const WINDOWS = [7, 14, 30, 90] as const;
+export const DEFAULT_WINDOW = 7;
+/** Whole days from `day` to `today`, both `YYYY-MM-DD`; negative when `day` is later. */
+export function daysBefore(today: string, day: string): number;
+/** True when `day` is at most `days` days before `today`. A later day counts as inside. */
+export function inWindow(day: string, today: string, days: number): boolean;
+/** The stored window when it is one of `WINDOWS`, otherwise the default. */
+export function windowOf(stored: string | null): number;
+/** The next wider window, or undefined for the widest. */
+export function nextWindow(days: number): number | undefined;
+```
+
+- [ ] **Step 1: Write the failing unit tests.**
+  - `recentWindow` with `today` `2026-12-28`: a record of `2026-09-29` is in for 90 days and one of `2026-09-28` is out.
+  - With 3 records in the window and 20 older ones, it returns the 8 newest.
+  - Records with no status are left out; order is newest first, then by route.
+  - `daysBefore('2026-03-01', '2026-02-28')` is 1;
+    `inWindow('2026-12-21', '2026-12-28', 7)` is true and `'2026-12-20'` is false; a day after `today` is inside.
+  - `windowOf('3')` and `windowOf(null)` are 7; `nextWindow(7)` is 14 and `nextWindow(90)` is undefined.
+- [ ] **Step 2: Run them**, expect failure; write both modules; `recentDocs` is removed with its tests; run,
+      expect pass.
+- [ ] **Step 3: Write the failing browser tests** in `recent.spec.ts`,
+      with the browser's clock fixed by `page.clock.setFixedTime`:
+  - With the clock on the newest document's day, the default shows only days within 7,
+    and the count line equals the number of entries in those days.
+  - The newest day's `details` is open and the others are closed; each summary gives its day and its count.
+  - Choosing "30 days" shows more days, and after a reload "30 days" is still chosen.
+  - With the clock set 200 days after the newest document,
+    the line says nothing changed in the last 7 days and offers a button, "Show 14 days";
+    at 90 days no button is offered.
+  - With `recent-days=3` stored, the list loads at 7 days with no console error.
+  - The box scrolls: its `scrollHeight` is greater than its `clientHeight`, and it can take focus.
+- [ ] **Step 4: Add to `built.test.ts`:** the landing page's HTML holds every entry of `recentWindow` for the build day,
+      inside `details` elements, and holds no `select` that is not `hidden`.
+- [ ] **Step 5: Run both.** Expected: fail.
+- [ ] **Step 6: Rewrite `Recent.astro`.**
+      One `details` for each day with `data-day`, its summary the day and "N documents", holding a `DocList`.
+      A hidden row with a `select` labelled "Show the last", and a count line with `role="status"`.
+      The script shows the row, hides days outside the window, opens the newest shown day, and stores the choice.
+      The box has a fixed height, `overflow-y: auto`, and `tabindex="0"` with the label "Recently changed documents".
+- [ ] **Step 7: Run** `mise run site:test` and `mise run site:browser -- tests/browser/recent.spec.ts`.
+      Expected: all pass.
+- [ ] **Step 8: Commit.**
+      `feat(site): show a week of changes in a scrolling list`
+
+### Task 6: Deeper menus
+
+**Files:**
+
+- Create: `site/src/components/MenuNode.astro`, `site/tests/browser/menus.spec.ts`
+- Modify: `site/src/lib/nav.ts`, `site/src/lib/nav.test.ts`, `site/src/components/TopBar.astro`
+- Modify: `site/tests/browser/top-bar.spec.ts`, `site/tests/built.test.ts`
+
+**Interfaces:**
+
+- Produces, in `nav.ts`, replacing `dropdownFor`:
+
+```ts
+export interface MenuNode extends Link { children: MenuNode[] }
+/**
+ * The menu of a section. The first level is what `dropdownFor` gave, in its order.
+ * Below it come folders only: routes with other routes under them, each under the nearest folder above it,
+ * sorted by route, to `depth` levels in all.
+ */
+export function menuFor(section: Section, routes: readonly DocRef[], depth?: number): MenuNode[]; // depth 3
+```
+
+- [ ] **Step 1: Write the failing unit tests** in `nav.test.ts`, moving those of `dropdownFor`:
+  - The first level of every section equals the old `dropdownFor` result for the same routes.
+  - For routes holding `research/topics/systems/nintendo/` and a document under it, the Research menu holds Topics,
+    then Systems, then Nintendo, and no node for the document.
+  - With `depth` 2, Nintendo is absent.
+  - A folder's label is its page's title when the route has one, otherwise the humanized segment.
+- [ ] **Step 2: Run them**, expect failure; write `menuFor`; remove `dropdownFor`; run, expect pass.
+- [ ] **Step 3: Write the failing browser tests** in `menus.spec.ts`:
+  - By keyboard alone from the top of a page: open "Research pages", expand Topics, expand Systems,
+    press Enter on Nintendo, and land on `research/topics/systems/nintendo/`.
+  - Each expander is a `button` with `aria-expanded` and `aria-controls`; no element has `role="menu"`.
+  - On `research/topics/systems/nintendo/`, opening the Research menu shows that branch expanded,
+    with `aria-current="page"` on the Nintendo link.
+  - Hovering alone opens nothing.
+  - At 360 by 640 pixels, an open and fully expanded Requirements menu lies inside the viewport
+    and scrolls inside itself.
+  - axe finds nothing with a menu open and expanded, in both modes.
+- [ ] **Step 4: Add to `built.test.ts`:** the HTML of any page holds a link to every folder route.
+- [ ] **Step 5: Run.** Expected: fail.
+- [ ] **Step 6: Write `MenuNode.astro` and use it in `TopBar.astro`.**
+      A node with children prints its link, a button named "`<label>` pages",
+      and a nested list that is `hidden` until expanded; `MenuNode` prints its children with itself.
+      The branch that holds `current` is printed expanded.
+      The menu takes `max-height` from the viewport below the bar and `overflow-y: auto`.
+- [ ] **Step 7: Run** `mise run site:test`,
+      then `mise run site:browser -- tests/browser/menus.spec.ts tests/browser/top-bar.spec.ts`.
+      Expected: all pass.
+- [ ] **Step 8: Commit.**
+      `feat(site): reach every folder from the top bar`
+
+### Task 7: Diagram colour
+
+**Files:**
+
+- Create: `site/src/lib/diagram-css.ts`, `site/tests/browser/diagrams.spec.ts`
+- Modify: `site/astro.config.ts`, `site/src/styles/tokens.css`, `site/src/styles/tokens.test.ts`
+- Modify: `site/src/pages/third-party-notices.txt.ts`, `site/package.json`, `site/pnpm-lock.yaml`
+- Modify: `docs/index.mdx`
+
+**Interfaces:**
+
+- Produces: `export const DIAGRAM_CLASSES = ['actor', 'store', 'external', 'core', 'risk', 'muted'] as const`
+  and `export const DIAGRAM_CSS: string`, which `astro.config.ts` imports.
+- Class to tone: `actor` violet, `store` gold, `external` sky, `core` leaf, `risk` rust with a dashed edge,
+  `muted` neutral.
+- [ ] **Step 1: Run the trial the design asks for.**
+      In a scratch `.mdx` file outside `docs/`, write a flowchart with `A:::store`, no `classDef`,
+      and a node `B@{ icon: "<pack>:<name>", label: "B" }`.
+      Run `merman-cli lint --markdown` on it,
+      and draw it in `astro dev` to see that the node `g` carries the class `store` and the icon shows.
+      If the lint rejects either form, or the class is absent, stop and report before any other step.
+- [ ] **Step 2: Add the failing contrast tests** to `tokens.test.ts`, for each tone and each mode:
+      `--color-text` on `--diagram-<tone>-fill` is at least 4.5,
+      and `--diagram-<tone>-edge` on `--color-page` is at least 3.
+- [ ] **Step 3: Run them**, expect failure for missing tokens; add the twelve tokens for each mode; run, expect pass.
+      Then change one fill to `#000` in light mode, see the test fail, and put it back.
+- [ ] **Step 4: Add the example diagram** to the "MDX" section of `docs/index.mdx`: one flowchart with two groups,
+      a cylinder, a diamond, a stadium, one node of each class, and one icon node.
+      Beside it, a table of the six classes and their meanings from the design, and the name of the icon pack.
+- [ ] **Step 5: Write the failing browser tests** in `diagrams.spec.ts`, in both modes:
+  - On `guide/`, the example's node of each class has the computed fill of its tone's token,
+    and the `risk` node's edge is dashed.
+  - The two groups have different fills; the cylinder, the diamond, and the stadium each differ from a plain box.
+  - A plain box's fill is not `--color-raised`, and its edge is not `--color-edge`.
+  - On `architecture/overview/`, in a sequence diagram, two participants have different fills.
+  - On the page of `docs/research/topics/hosts/R3-02-ios-platform.mdx`,
+    a state of the state diagram has the plain box's fill.
+  - Under `forcedColors: 'active'`, no node has a token fill.
+  - axe finds nothing on `guide/`.
+- [ ] **Step 6: Run.** Expected: fail.
+- [ ] **Step 7: Move `DIAGRAM_CSS` to `diagram-css.ts` and extend it** by the design's rules;
+      install one Iconify icon package and register it with `iconPacks` using `icons`, from an import.
+      State the built size the pack adds in the commit body.
+      Add the pack to the notices page and its test.
+- [ ] **Step 8: Run** `mise run lint:merman docs/index.mdx`, `mise run site:test`,
+      and `mise run site:browser -- tests/browser/diagrams.spec.ts tests/browser/a11y.spec.ts`.
+      Expected: all pass.
+- [ ] **Step 9: Commit.**
+      `feat(site): colour diagrams by structure and by class`
+
+### Task 8: Diagram viewer
+
+**Files:**
+
+- Create: `site/src/scripts/diagram-viewer.ts`, `site/tests/browser/viewer.spec.ts`
+- Modify: `site/src/layouts/Base.astro`, `site/src/styles/base.css`
+- Modify: `site/src/pages/third-party-notices.txt.ts`, `site/tests/built.test.ts`, `site/package.json`,
+  `site/pnpm-lock.yaml`
+
+**Interfaces:**
+
+- Consumes: the example diagram of Task 7 on `guide/`.
+- Produces: a `button[data-diagram-expand]` named "Expand diagram" in each `pre.mermaid` that holds an `svg`,
+  and one `dialog[data-diagram-viewer]` a page, labelled "Diagram viewer".
+- [ ] **Step 1: Write the failing browser tests** in `viewer.spec.ts`, on `guide/`:
+  - The button appears once the diagram is drawn; pressing it opens the dialog,
+    which holds a copy of the `svg` and buttons named "Zoom in", "Zoom out", "Fit", "Actual size", and "Close".
+  - "Zoom in" and the `+` key each enlarge the drawing's bounding box; `-` shrinks it;
+    `0` and "Fit" restore the first box.
+    Zooming out at the fitted size changes nothing, and the scale never passes 8.
+  - An arrow key moves the box; dragging with the mouse moves it; a wheel turn changes its size.
+  - Escape closes the dialog, and focus is on the diagram's button.
+  - Switching the colour mode while the dialog is open closes it, and the redrawn diagram has a button again.
+  - No request for the pan and zoom script is made until the first press of a button.
+  - With `reducedMotion: 'reduce'`, a zoom applies with no transition.
+  - axe finds nothing with the dialog open, in both modes.
+- [ ] **Step 2: Run.** Expected: fail.
+- [ ] **Step 3: Install `@panzoom/panzoom`** and write `diagram-viewer.ts`.
+      It watches each `pre.mermaid` with a `MutationObserver`, as `diagram-size.ts` does, and adds the button.
+      The dialog is made once, opened with `showModal()`, and the package is loaded with a dynamic `import()`.
+      Import the script in `Base.astro`.
+      Add the package to the notices page and its test.
+- [ ] **Step 4: Run** `mise run site:browser -- tests/browser/viewer.spec.ts tests/browser/scrollable.spec.ts`.
+      Expected: all pass.
+- [ ] **Step 5: Commit.**
+      `feat(site): open a diagram to pan and zoom it`
+
+### Task 9: Records, the whole check, and the pull request
+
+**Files:**
+
+- Modify: `docs/designs/2026-12-23-docs-site-design.mdx`
+- Modify: `docs/designs/2026-12-28-site-reader-enhancements-design.mdx` only where the build differed from it
+- [ ] **Step 1: Bring the site design of 2026-12-23 up to date**: its parts on text width, diagrams, the landing page,
+      the top bar, and the font licences page.
+- [ ] **Step 2: Run** `git add -A && mise run check`.
+      Expected: exit 0.
+- [ ] **Step 3: Look at the built site** with `mise run site:preview`, in Chromium and Firefox, in both modes,
+      at 1440 and 360 pixels: a requirement, an architecture page with diagrams, each index page, and the landing page.
+      Note anything seen and not fixed.
+- [ ] **Step 4: Commit.**
+      `docs: bring the site design up to date`
+- [ ] **Step 5: Merge `origin/main` into the branch** if it has moved, and run `mise run check` again.
+- [ ] **Step 6: Open the pull request**, following `.github/PULL_REQUEST_TEMPLATE.md`.
+      Title: `feat(site): reader settings, sorting, diagrams, and deeper menus`.
+      Put the owner's decisions and every **(call)** of the design first.
+      Call out any change under `.config/`, the new packages with their licences, and what was not verified.

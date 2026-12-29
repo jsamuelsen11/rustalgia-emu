@@ -8,13 +8,21 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/mdx": "^8.2.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
     "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^6.0.1",
     "@fontsource/jersey-25": "^5.3.1",
+    "@iconify-json/pixelarticons": "^1.2.10",
+    "@panzoom/panzoom": "^4.6.2",
     "astro": "7.5.3",
     "astro-mermaid": "^2.2.2",
     "astro-pagefind": "^2.0.1",
     "mermaid": "^12.4.1",
-    "tinyglobby": "^0.2.17"
+    "pagefind": "^1.6.0",
+    "pixelarticons": "^2.4.2",
+    "rolldown": "~1.5.1",
+    "tinyglobby": "^0.2.17",
+    "vite": "^8.4.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

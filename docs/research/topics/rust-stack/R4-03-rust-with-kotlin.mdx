@@ -567,6 +567,7 @@ flowchart LR
   core -- "events drained once a frame" --> vm
   core --> ring
   ring --> audio
+  class audio external
 ```
 
 Why: Google ranks little marshalling first and few threads third, which a narrow hand layer meets directly;

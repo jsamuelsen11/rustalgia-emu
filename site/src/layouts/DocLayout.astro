@@ -3,12 +3,14 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CitedBy from '../components/CitedBy.astro';
 import Outline from '../components/Outline.astro';
 import PrevNext from '../components/PrevNext.astro';
+import ProgressBar from '../components/ProgressBar.astro';
 import Sidebar from '../components/Sidebar.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import TermCard from '../components/TermCard.astro';
 import TopBar from '../components/TopBar.astro';
-import { getCitedBy, getDocRefs } from '../lib/doc-refs';
+import { getCitedBy, getDocRefs, getRoadmapCounts } from '../lib/doc-refs';
 import { breadcrumbs, neighbours } from '../lib/nav';
+import type { RequirementKind } from '../lib/requirement-kinds';
 import type { Status } from '../lib/status';
 import { sourceUrl } from '../lib/urls';
 import Base from './Base.astro';
@@ -21,12 +23,16 @@ interface Props {
   headings: { depth: number; slug: string; text: string }[];
   status?: Status | undefined;
   date?: Date | undefined;
+  /** A requirement's. */
+  kind?: RequirementKind | undefined;
+  priority?: string | undefined;
 }
 
-const { title, route, filePath, headings, status, date } = Astro.props;
+const { title, route, filePath, headings, status, date, kind, priority } = Astro.props;
 const routes = await getDocRefs();
 const { prev, next } = neighbours(route, routes);
 const citing = (await getCitedBy()).get(route) ?? [];
+const counts = (await getRoadmapCounts()).get(route);
 ---
 
 <Base title={`${title} | Rustalgia`}>
@@ -39,9 +45,16 @@ const citing = (await getCitedBy()).get(route) ?? [];
       <Breadcrumbs trail={breadcrumbs(route, title)} />
       <p class="meta">
         {status && <StatusBadge status={status} />}
+        {kind && <span>Kind: {kind}</span>}
+        {priority && <span>Priority: {priority}</span>}
         {date && <time datetime={date.toISOString().slice(0, 10)}>{date.toISOString().slice(0, 10)}</time>}
         <a href={sourceUrl(filePath)}>View the file on GitHub</a>
       </p>
+      {counts && (
+        <div class="progress">
+          <ProgressBar title={title} counts={counts} />
+        </div>
+      )}
       <div class="prose" data-pagefind-body>
         <slot />
       </div>
@@ -56,3 +69,14 @@ const citing = (await getCitedBy()).get(route) ?? [];
     </aside>
   </div>
 </Base>
+
+<style>
+  /* As wide as the text below it, and in the reader's text size. */
+  .progress {
+    display: grid;
+    gap: 0.5rem;
+    max-width: var(--measure);
+    margin-top: 1.25rem;
+    font-size: var(--text-size);
+  }
+</style>

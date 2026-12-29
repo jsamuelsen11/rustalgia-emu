@@ -144,7 +144,10 @@ The root README gains a link to the site.
 The owner approved a wireframe of three layouts on 2026-12-23: the landing page, a document page, and an index page.
 
 **Navigation** follows a learner's path, not the folder tree.
-The top bar has six entries, and each opens a dropdown that stops at its second level.
+The top bar has six entries, and each opens a menu.
+Since the design of 2026-12-28, "Reader enhancements for the documentation site",
+a menu holds the folders below its section as a tree, to four levels counting the bar.
+That design also changed the text width, the diagrams, the recent list, and the index tables described here.
 The owner prefers the dropdown but does not require it; drop it if it cannot be made to work well on a phone.
 
 | Top bar | Holds |
@@ -170,7 +173,10 @@ The wireframe was a throwaway and is not kept; this section is the whole specifi
    and "How the work is run" to Project.
 3. A count of documents of each type, each linking to that type's index page.
 4. Progress, drawn from the checkboxes in the roadmaps.
-5. Recently changed documents, with their status.
+   Since the design of 2026-12-29, "Item states, requirement kinds, and the diagram pass",
+   each bar shows the items done, started, and deferred, with every state counted in words below it.
+5. Recently changed documents, with their status: the last week by default, grouped by day in a scrolling box,
+   with a choice of 7, 14, 30, or 90 days.
 6. The consoles in scope, as tiles grouped by maker, each linking to its requirement.
    **(call)** The site's code holds the list of requirement ids, with a display name and a maker for each.
    The build fails if a listed id does not exist,
@@ -179,7 +185,10 @@ The wireframe was a throwaway and is not kept; this section is the whole specifi
 
 **Document page:**
 
-- A top bar with the six entries, search, the light and dark toggle, and a link to the repository.
+- A top bar with the six entries, search, the reading settings, the light and dark toggle, and a link to the repository.
+  The reading settings are text size, text width, line spacing, and typeface, kept in the browser.
+- Text is the size of table text and fills the document column;
+  a diagram is coloured by its structure and opens in a viewer that pans and zooms.
 - A left sidebar listing the current top-bar section only.
 - Breadcrumbs, the status badge, the date, and a link to the file on GitHub.
   A folder guide, a design, or a plan has no status field and shows no badge.
@@ -190,7 +199,8 @@ The wireframe was a throwaway and is not kept; this section is the whole specifi
 - A glossary term shows its definition when the pointer rests on it.
 
 **Index pages** exist for requirements, decisions, research notes, and roadmaps.
-Each is a table built from frontmatter that can be filtered by status and by text.
+Each is a table built from frontmatter that can be filtered by status and by text, and sorted by any column.
+The requirements table also shows and filters by each requirement's kind.
 
 **Search** opens from the top bar and from a key press.
 An identifier such as `REQ-0042` or `0009` must find its document as the first result.

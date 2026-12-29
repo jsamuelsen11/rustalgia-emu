@@ -69,8 +69,52 @@ They are read on the site, because GitHub shows their source.
   The layout can hand components to every document, and that list is empty today.
 - A link names the file, with `.mdx`; the site turns it into the page's address.
 - No list of contents is written: the site draws the outline from the headings.
+- A diagram is a Mermaid block, and the site gives it its colours: write no `classDef`, `style`, or colour in one.
 
 `mise run lint:mdx` checks the syntax, and `mise run site:preview` shows the page.
+
+The site colours a diagram's groups, shapes, and participants by itself.
+In a flowchart a cylinder is something kept, a diamond is a choice, and a rounded or stadium shape is a start or an end.
+Add a class with `:::name` when what a node is matters to the reader and its shape does not show it.
+Classes work in flowcharts and state diagrams only.
+Some readers do not see the colour, so the node's shape, icon, or words must show what `actor`, `store`, `external`,
+or `risk` says; `core` and `muted` only set emphasis.
+
+| Class | Meaning |
+|---|---|
+| `actor` | A person: the player, the owner, a contributor |
+| `store` | Something kept: a file, a cache, a database |
+| `external` | Outside Rustalgia: a host system, a service, a tool |
+| `core` | The part the diagram is about |
+| `risk` | Something that can fail or is not allowed |
+| `muted` | Context that is not the point |
+
+The icons are those of [Pixelarticons](https://icon-sets.iconify.design/pixelarticons/).
+A node with one is written `id@{ icon: "pixelarticons:folder", form: "square", label: "Words" }`.
+The site build fails on a name that the set does not have.
+
+```mermaid
+flowchart TB
+  player["The player"]:::actor --> pick
+  subgraph app["The application"]
+    pick([Pick a game]) --> check{Can it be read?}
+    check -- yes --> run["Run the game"]:::core
+    check -- no --> error["Show the error"]:::risk
+    run --> settings["Read the settings"]
+  end
+  subgraph machine["The player's machine"]
+    games@{ icon: "pixelarticons:folder", form: "square", label: "Games" }
+    saves[(Saves)]
+    covers["Cover cache"]:::store
+    screen["Screen and sound"]:::external
+    log["Log"]:::muted
+  end
+  games --> pick
+  run --> saves
+  run --> screen
+  settings --> covers
+  error --> log
+```
 
 ### Status
 

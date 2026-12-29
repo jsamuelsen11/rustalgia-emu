@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import crab from '../assets/crab.svg';
+import { DEFAULTS, SETTINGS } from '../lib/reader-settings';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
@@ -21,11 +22,14 @@ const { title } = Astro.props;
     <!-- Most pages need only the upright text typeface at once; the other files load when a page uses them. -->
     <Font cssVariable="--font-body" preload={[{ subset: 'latin', style: 'normal' }]} />
     <Font cssVariable="--font-display" />
+    <!-- The typefaces a reader can choose; the browser fetches their files only when a page is set in one. -->
+    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-legible" />
     <!--
       Marks that scripts run. Before the first paint it sets the colour mode, from the stored choice or the system,
-      and which side panels of a document the reader has closed.
+      which side panels of a document the reader has closed, and the reading settings.
     -->
-    <script is:inline>
+    <script is:inline define:vars={{ SETTINGS, DEFAULTS }}>
       (() => {
         const root = document.documentElement;
         const stored = (name) => {
@@ -43,6 +47,11 @@ const { title } = Astro.props;
         for (const panel of ['sidebar', 'outline']) {
           root.dataset[panel] = stored(panel) === 'closed' ? 'closed' : 'open';
         }
+        // `settingOf` of lib/reader-settings.ts has the same rule.
+        for (const [name, choices] of Object.entries(SETTINGS)) {
+          const value = stored(name);
+          root.setAttribute(`data-${name}`, choices.includes(value) ? value : DEFAULTS[name]);
+        }
       })();
     </script>
   </head>
@@ -53,6 +62,9 @@ const { title } = Astro.props;
     <slot />
     <script>
       import '../scripts/diagram-size';
+      import '../scripts/diagram-tones';
+      import '../scripts/diagram-typeface';
+      import '../scripts/diagram-viewer';
       import '../scripts/scrollable';
     </script>
   </body>

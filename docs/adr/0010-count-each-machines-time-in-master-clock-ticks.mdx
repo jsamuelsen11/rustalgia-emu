@@ -92,7 +92,7 @@ This is [`R2-03`][r203-rec]'s recommendation, as [`R6-03`][r603-c3] carries it.
 
 ```mermaid
 flowchart LR
-  crystal[Master clock: one tick] -->|divided by 12| cpu[One processor cycle]
+  crystal[Master clock: one tick]:::core -->|divided by 12| cpu[One processor cycle]
   crystal -->|divided by 4| dot[One video dot]
 ```
 

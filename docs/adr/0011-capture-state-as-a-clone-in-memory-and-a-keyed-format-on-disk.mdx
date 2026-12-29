@@ -91,10 +91,10 @@ This is [`R2-08`][r208-rec]'s recommendation, as [`R6-03`][r603-c4] carries it.
 ```mermaid
 flowchart LR
   core[A running core: a value that owns all its state]
-  core -->|clone| snap[Snapshot in memory]
+  core -->|clone| snap[Snapshot in memory]:::store
   snap --> fast[Rewind, run-ahead, rollback]
   core -->|write each field under its key| keyed[The core's keyed state]
-  keyed --> file[State file: header, keyed state, and the host's own blocks]
+  keyed --> file[State file: header, keyed state, and the host's own blocks]:::store
   file --> slow[Save states and replays]
 ```
 
@@ -134,7 +134,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   open[Open a state file and read its header] --> newer{Written by a newer format?}
-  newer -->|yes| refuse[Refuse, naming the field that differs]
+  newer -->|yes| refuse[Refuse, naming the field that differs]:::risk
   newer -->|no| same{Same game, system, model, and firmware path?}
   same -->|no| refuse
   same -->|yes| old{Older format, or older core state?}

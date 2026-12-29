@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { DOCS_URL, DOC_PATTERN } from './lib/docs-source';
+import { REQUIREMENT_KINDS } from './lib/requirement-kinds';
 import { routeFor } from './lib/routes';
 import { STATUSES } from './lib/status';
 
@@ -21,6 +22,7 @@ const docs = defineCollection({
     status: status.optional(),
     date: z.coerce.date().optional(),
     category: z.string().optional(),
+    kind: z.enum(REQUIREMENT_KINDS).optional(),
     priority: z.string().optional(),
   }),
 });

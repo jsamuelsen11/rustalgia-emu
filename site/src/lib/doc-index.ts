@@ -1,12 +1,15 @@
 /** The index tables of four folder guides: which page has one, its columns, and its rows. */
 import type { DocKind, DocRecord } from './doc-records';
-import { progressOf } from './progress';
+import { summaryOf, talliesOf, type Tally } from './progress';
+import { REQUIREMENT_KINDS, type RequirementKind } from './requirement-kinds';
+import type { SortKind } from './row-sort';
 import { STATUSES, type Status } from './status';
 
 const LABELS = {
   id: 'Id',
   title: 'Title',
   category: 'Category',
+  kind: 'Kind',
   priority: 'Priority',
   folder: 'Folder',
   progress: 'Progress',
@@ -16,9 +19,25 @@ const LABELS = {
 
 export type ColumnKey = keyof typeof LABELS;
 
+/** How the values of each column compare. */
+export const SORT_KINDS: Record<ColumnKey, SortKind> = {
+  id: 'natural',
+  title: 'text',
+  category: 'text',
+  kind: 'requirement-kind',
+  priority: 'priority',
+  folder: 'text',
+  progress: 'natural',
+  status: 'status',
+  date: 'date',
+};
+
 export interface IndexRow extends Partial<Record<ColumnKey, string>> {
   route: string;
   title: string;
+  /** The share of a roadmap's items that are closed, in parts of 10000, by which its progress sorts. */
+  share?: string;
+  kind?: RequirementKind;
   status?: Status;
 }
 
@@ -28,6 +47,8 @@ export interface DocIndex {
   rows: IndexRow[];
   /** The statuses the rows have, in the order of `STATUSES`. */
   statuses: { status: Status; count: number }[];
+  /** The kinds the rows have, in the order of `REQUIREMENT_KINDS`; none where no row has a kind. */
+  kinds: { kind: RequirementKind; count: number }[];
 }
 
 interface Table {
@@ -43,7 +64,7 @@ const TABLES = new Map<string, Table>([
     {
       kind: 'requirement',
       name: 'All requirements',
-      columns: ['id', 'title', 'category', 'priority', 'status', 'date'],
+      columns: ['id', 'title', 'category', 'kind', 'priority', 'status', 'date'],
     },
   ],
   ['adr/', { kind: 'decision', name: 'All decisions', columns: ['id', 'title', 'status', 'date'], newestFirst: true }],
@@ -64,17 +85,20 @@ function folderOf(docPath: string): string {
   return docPath.split('/').slice(1, -1).join('/');
 }
 
-function rowOf(record: DocRecord): IndexRow {
-  const { route, title, id, category, priority, status, date } = record;
-  const { done, total } = record.kind === 'roadmap' ? progressOf(record.source) : { done: 0, total: 0 };
+/** `counts` is a roadmap's. */
+function rowOf(record: DocRecord, counts: Tally | undefined): IndexRow {
+  const { route, title, id, category, requirementKind, priority, status, date } = record;
   return {
     route,
     title,
     folder: folderOf(record.docPath),
     ...(id === undefined ? {} : { id }),
     ...(category === undefined ? {} : { category }),
+    ...(requirementKind === undefined ? {} : { kind: requirementKind }),
     ...(priority === undefined ? {} : { priority }),
-    ...(total === 0 ? {} : { progress: `${String(done)} of ${String(total)}` }),
+    ...(counts === undefined
+      ? {}
+      : { progress: summaryOf(counts), share: String(Math.round((10_000 * counts.closed) / counts.total)) }),
     ...(status === undefined ? {} : { status }),
     ...(date === undefined ? {} : { date }),
   };
@@ -87,10 +111,11 @@ export function indexFor(route: string, records: DocRecord[]): DocIndex | undefi
     return undefined;
   }
   const direction = table.newestFirst === true ? -1 : 1;
-  const rows = records
-    .filter((record) => record.kind === table.kind)
+  const own = records.filter((record) => record.kind === table.kind);
+  const counts = table.kind === 'roadmap' ? talliesOf(own) : new Map<string, Tally>();
+  const rows = own
     .toSorted((a, b) => direction * NUMERIC.compare(sortKey(a), sortKey(b)))
-    .map(rowOf);
+    .map((record) => rowOf(record, counts.get(record.route)));
   return {
     name: table.name,
     columns: table.columns.map((key) => ({ key, label: LABELS[key] })),
@@ -98,6 +123,10 @@ export function indexFor(route: string, records: DocRecord[]): DocIndex | undefi
     statuses: STATUSES.map((status) => ({
       status,
       count: rows.filter((row) => row.status === status).length,
+    })).filter(({ count }) => count > 0),
+    kinds: REQUIREMENT_KINDS.map((kind) => ({
+      kind,
+      count: rows.filter((row) => row.kind === kind).length,
     })).filter(({ count }) => count > 0),
   };
 }

@@ -1,31 +1,33 @@
 ---
 import type { DocRecord } from '../../lib/doc-records';
-import { progressOf } from '../../lib/progress';
+import { getRoadmapCounts } from '../../lib/doc-refs';
 import { pageUrl } from '../../lib/urls';
+import ProgressBar from '../ProgressBar.astro';
 import StatusBadge from '../StatusBadge.astro';
 
 interface Props {
   records: DocRecord[];
 }
 
+const counts = await getRoadmapCounts();
 const roadmaps = Astro.props.records
-  .filter(({ kind }) => kind === 'roadmap')
-  .map((roadmap) => ({ ...roadmap, ...progressOf(roadmap.source) }))
-  .filter(({ total }) => total > 0)
+  .flatMap((record) => {
+    const own = counts.get(record.route);
+    return own === undefined ? [] : [{ ...record, counts: own }];
+  })
   .toSorted((a, b) => (a.route < b.route ? -1 : 1));
 ---
 
 <section aria-labelledby="progress" data-part="progress">
   <h2 id="progress">Progress</h2>
   <ul>
-    {roadmaps.map(({ route, title, status, done, total }) => (
+    {roadmaps.map(({ route, title, status, counts: own }) => (
       <li>
         <div class="name">
           <a href={pageUrl(route)}>{title}</a>
           {status && <StatusBadge status={status} />}
         </div>
-        <progress value={done} max={total} aria-label={title} />
-        <span>{`${String(done)} of ${String(total)} items done`}</span>
+        <ProgressBar title={title} counts={own} />
       </li>
     ))}
   </ul>
@@ -61,44 +63,5 @@ const roadmaps = Astro.props.records
 
   .name a:hover {
     text-decoration: underline;
-  }
-
-  span {
-    color: var(--color-muted);
-  }
-
-  /* An energy bar of a game, in cells. */
-  progress {
-    --cells: repeating-linear-gradient(90deg, var(--color-action) 0 8px, transparent 8px 10px);
-
-    width: calc(100% - 4px);
-    height: 1rem;
-    margin: 2px;
-    border: 0;
-    appearance: none;
-    background: var(--color-sunken);
-    box-shadow: var(--frame);
-
-    /* The cells are a background, which print leaves out otherwise. */
-    print-color-adjust: exact;
-  }
-
-  progress::-webkit-progress-bar {
-    background: transparent;
-  }
-
-  progress::-webkit-progress-value {
-    background: var(--cells);
-  }
-
-  progress::-moz-progress-bar {
-    background: var(--cells);
-  }
-
-  /* With the reader's own colours, the browser's own bar. */
-  @media (forced-colors: active) {
-    progress {
-      appearance: auto;
-    }
   }
 </style>

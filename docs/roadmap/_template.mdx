@@ -86,10 +86,29 @@ An ID is the roadmap's letter or letters, the phase number, a hyphen, and two di
 IDs are never reused or renumbered.
 A dropped item is struck through, not deleted.
 
-**Leave out:** dates and estimates, unless the owner asks for them.
+The site reads the state of each item from its marks, and shows the counts in the roadmap's progress bar.
+An item has the first state in this table that fits:
+
+| State | Mark | Meaning |
+|---|---|---|
+| Dropped | The item is struck through, from its ID on | It will not be done, and is left out of the total |
+| Done | The box is ticked | Its output is delivered |
+| Deferred | A line that starts "Deferred by the owner on" and the day, with the reason | It is closed, and may return |
+| Started | A line that starts "Started on" and the day, as `YYYY-MM-DD` | Someone is working on it |
+| Waiting | None: an ID after "Depends on" is of an item that is still open | It cannot start yet |
+| Ready | None | It can start now |
+
+A dropped or deferred item holds back no item that depends on it.
+The "Started on" line is optional, and whoever starts the item adds it.
+
+After "Depends on", the site reads IDs, a range such as "D1-01 to D1-03", and "every item of phases 1 and 2",
+up to the end of the sentence.
+It reads "Depends on" only inside an item; a line outside an item is not read.
+
+**Leave out:** other dates and estimates, unless the owner asks for them.
 Order and dependencies carry the plan.
 
-**Length:** one line for each item.
+**Length:** one line for each item, and one for each mark.
 An item that needs a paragraph is too big; split it.
 
 **Example:**
@@ -102,6 +121,10 @@ Done when every item that has not been dropped is done.
 - [ ] **D1-02** Requirements for rewind.
       Depends on D1-01.
 - [ ] ~~**D1-03** Requirements for a feature that was dropped.~~
+- [ ] **D1-04** Requirements for controllers.
+      Started on 2026-11-20.
+- [ ] **D1-05** Requirements for a console's link cable.
+      Deferred by the owner on 2026-11-18: no two consoles are at hand to check it.
 
 ## Out of scope
 

@@ -61,7 +61,8 @@ test('shows the rows that match its fields after going back to it', async ({ pag
   await rows(page).first().getByRole('link').click();
   await expect(page).toHaveURL(/\/adr\/\d{4}-/);
   await page.goBack();
-  await expect(page).toHaveURL(/\/adr\/$/);
+  // The address holds what was chosen.
+  await expect(page).toHaveURL(`adr/?${new URLSearchParams({ q: id, status: chosen }).toString()}`);
   await expect(text(page)).toHaveValue(id);
   await expect(status(page)).toHaveValue(chosen);
   await expect(count(page)).toHaveText(message);
@@ -98,15 +99,17 @@ test('fits its box sideways at any width, with whole words in its cells', async 
   }
   await page.goto('requirements/');
   // A value of one word is one line high: "emulation" is not cut in two.
-  const { found, cut } = await page.locator('[data-index] :is(td.category, td.priority)').evaluateAll((cells) => {
-    const single = cells.filter((element) => /^\w+$/.test(element.textContent.trim()));
-    const broken = single.filter((element) => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return new Set([...range.getClientRects()].map((box) => box.top)).size > 1;
+  const { found, cut } = await page
+    .locator('[data-index] :is(td.category, td.kind, td.priority)')
+    .evaluateAll((cells) => {
+      const single = cells.filter((element) => /^\w+$/.test(element.textContent.trim()));
+      const broken = single.filter((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return new Set([...range.getClientRects()].map((box) => box.top)).size > 1;
+      });
+      return { found: single.length, cut: broken.map((element) => element.textContent.trim()) };
     });
-    return { found: single.length, cut: broken.map((element) => element.textContent.trim()) };
-  });
   expect(found).toBeGreaterThan(0);
   expect(cut).toEqual([]);
 });
@@ -168,7 +171,7 @@ test('shows how far each roadmap is in the rows of a phone', async ({ page }, in
     // Read out in this order: the title, the progress in full, the status.
     await expect(row.getByRole('cell')).toHaveCount(3);
     await expect(row.getByRole('cell').nth(0).getByRole('link')).toBeVisible();
-    await expect(row.getByRole('cell').nth(1)).toHaveAccessibleName(/^\d+ of \d+ items done$/);
+    await expect(row.getByRole('cell').nth(1)).toHaveAccessibleName(/^\d+ of \d+ done( · \d+ [a-z]+)*$/);
     await expect(row.getByRole('cell').nth(2).locator('.badge')).toBeVisible();
     const [title, progress, badge] = await Promise.all(
       [0, 1, 2].map((position) => row.getByRole('cell').nth(position).boundingBox()),
@@ -176,20 +179,27 @@ test('shows how far each roadmap is in the rows of a phone', async ({ page }, in
     if (!title || !progress || !badge) {
       throw new Error('The row is not on the screen');
     }
-    // The progress is on one line, beside the status and above the title.
-    expect(progress.height).toBeLessThan(30);
+    // The progress is beside the status and above the title.
     expect(progress.x + progress.width).toBeLessThanOrEqual(badge.x);
     expect(title.y).toBeGreaterThanOrEqual(progress.y + progress.height - 1);
   }
+  // The progress takes at most two lines on the narrowest of the phones.
+  await page.setViewportSize({ width: 360, height: 740 });
+  const lines = await page
+    .locator('[data-index] td.progress')
+    .evaluateAll((cells) =>
+      cells.map((element) => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)),
+    );
+  expect(Math.max(...lines)).toBeLessThanOrEqual(2.1);
   expect(await excess(page)).toBe(0);
   await expectAccessible(page);
 });
 
 test('finds a roadmap by the words of its progress', async ({ page }) => {
   await page.goto('roadmap/');
-  const progress = (await rows(page).first().locator('td.progress').innerText()).replace(/ items done$/, '');
-  await text(page).fill(`${progress} items done`);
-  // The digits may stand in another row too, so the test asks only for this one.
+  const progress = (await rows(page).first().locator('td.progress').innerText()).trim();
+  await text(page).fill(progress);
+  // The words may stand in another row too, so the test asks only for this one.
   await expect(count(page)).toHaveText(/^\d+ of \d+$/);
   await expect(rows(page).filter({ hasText: progress })).not.toHaveCount(0);
 });

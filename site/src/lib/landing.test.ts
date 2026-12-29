@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { docIdOf } from './doc-ids';
 import { kindOf, type DocRecord } from './doc-records';
-import { countsByKind, recentDocs, statusMeanings } from './landing';
+import { countsByKind, recentWindow, statusMeanings } from './landing';
 import { routeFor } from './routes';
 import { STATUSES } from './status';
 
@@ -41,21 +41,47 @@ describe('countsByKind', () => {
   });
 });
 
-describe('recentDocs', () => {
-  const records = [
-    record('adr/0001-a.mdx', { status: 'approved', date: '2026-12-01' }),
-    record('adr/0003-c.mdx', { status: 'draft', date: '2026-12-20' }),
-    record('adr/0002-b.mdx', { status: 'approved', date: '2026-12-20' }),
-    record('adr/0004-d.mdx', { date: '2026-12-24' }),
-    record('adr/0005-e.mdx', { status: 'draft' }),
-  ];
+describe('recentWindow', () => {
+  const dated = (number: number, date: string, more: Partial<DocRecord> = {}): DocRecord =>
+    record(`adr/${String(number).padStart(4, '0')}-a.mdx`, { status: 'approved', date, ...more });
+  const ids = (records: DocRecord[]): (string | undefined)[] => records.map(({ id }) => id);
+  const today = '2026-12-28';
 
-  it('gives the documents with a status, newest first, then by route, and one without a date last', () => {
-    expect(recentDocs(records, 9).map(({ id }) => id)).toEqual(['0002', '0003', '0001', '0005']);
+  it('takes a document 90 days old, and not one a day older', () => {
+    const records = [dated(1, '2026-09-29'), dated(2, '2026-09-28')];
+    expect(ids(recentWindow(records, today, 90, 0))).toEqual(['0001']);
+    expect(ids(recentWindow(records, today, undefined, 0))).toEqual(['0001']);
   });
 
-  it('gives no more than the limit', () => {
-    expect(recentDocs(records, 1).map(({ id }) => id)).toEqual(['0002']);
+  it('gives the eight newest when fewer are in the window', () => {
+    const inside = [1, 2, 3].map((number) => dated(number, `2026-12-0${String(number)}`));
+    const older = Array.from({ length: 20 }, (_, at) => dated(at + 10, `2026-01-${String(at + 1).padStart(2, '0')}`));
+    expect(ids(recentWindow([...older, ...inside], today))).toEqual([
+      '0003',
+      '0002',
+      '0001',
+      '0029',
+      '0028',
+      '0027',
+      '0026',
+      '0025',
+    ]);
+  });
+
+  it('gives every document in the window, however many, and no older one', () => {
+    const inside = Array.from({ length: 12 }, (_, at) => dated(at + 1, '2026-12-20'));
+    expect(recentWindow([...inside, dated(99, '2026-01-01')], today)).toHaveLength(12);
+  });
+
+  it('gives only documents with a status and a date, newest first, then by route', () => {
+    const records = [
+      dated(1, '2026-12-01'),
+      dated(3, '2026-12-20', { status: 'draft' }),
+      dated(2, '2026-12-20'),
+      record('adr/0004-d.mdx', { date: '2026-12-24' }),
+      record('adr/0005-e.mdx', { status: 'draft' }),
+    ];
+    expect(ids(recentWindow(records, today))).toEqual(['0002', '0003', '0001']);
   });
 });
 
