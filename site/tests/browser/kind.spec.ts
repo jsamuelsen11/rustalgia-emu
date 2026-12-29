@@ -100,18 +100,31 @@ test('shows the kinds and no list without scripts', async ({ browser, baseURL, v
   await expect(page.locator('[data-index-kind]')).toHaveCount(1);
   await expect(page.locator('[data-index-kind]')).toBeHidden();
   await expect(rows(page)).toHaveCount(await total(page));
-  // A narrow table hides the column, as it hides the priority. Beside both panels every column shows, since the list
-  // that would sort by a hidden one needs the script.
+  // A narrow table hides the column, as it hides the priority.
   if ((viewport?.width ?? 0) >= 1280) {
-    for (const width of [1280, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
-      for (const column of ['kind', 'category', 'date']) {
-        await expect(page.locator(`[data-index] th.${column}`)).toBeVisible();
-      }
-      const scroller = page.locator('[data-index-scroller]');
-      expect(await scroller.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
-    }
+    await expect(rows(page).first().locator('td.kind')).toBeVisible();
   }
+  await context.close();
+});
+
+test('leaves a title room beside both panels without scripts', async ({ browser, baseURL }, info) => {
+  test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL: baseURL ?? '',
+    viewport: { width: 1440, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto('requirements/');
+  for (const panel of ['sidebar', 'outline']) {
+    await expect(page.locator(`details.${panel} > nav`)).toBeVisible();
+  }
+  await expect(page.locator('[data-index] th.category')).toBeHidden();
+  await expect(page.locator('[data-index] th.date')).toBeHidden();
+  // 14rem, about 30 characters.
+  expect((await page.locator('[data-index] th.title').boundingBox())?.width).toBeGreaterThanOrEqual(224);
+  const scroller = page.locator('[data-index-scroller]');
+  expect(await scroller.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
   await context.close();
 });
 

@@ -385,11 +385,11 @@ const { name, columns, rows, statuses, kinds } = Astro.props.index;
 
   /*
    * A table with a Kind column has seven, which leave a title under 14rem in a table narrower than this. The category
-   * and the date go, and the list sorts by them. The text filter still reads them. Without scripts there is no list,
-   * so they stay: the filter shows once the script runs.
+   * and the date go, and the list sorts by them. The text filter still reads them. They go without
+   * scripts too, though there is no list then: with them a title beside two side panels would be under 8rem.
    */
   @container (40rem <= width < 53rem) {
-    .filter:not([hidden]) ~ .scroller:has(th.kind) :is(.category, .date) {
+    .scroller:has(th.kind) :is(.category, .date) {
       display: none;
     }
 
