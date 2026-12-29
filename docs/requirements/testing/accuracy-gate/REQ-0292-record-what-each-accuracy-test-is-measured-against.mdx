@@ -43,9 +43,10 @@ how the test gives its verdict, its expected result, and the reason for each fai
 ## Acceptance criteria
 
 - Given the record of accuracy tests, when the entry of each test is read,
-  then it holds each of the eight facts the statement names.
-- Given an entry that lacks one of the facts, when the record is checked,
-  then the check fails and names the test and the fact.
+  then it holds each of the eight facts the statement names; for a test of the project's own,
+  "the project's own" stands in place of a licence and a recorded judgement.
+- Given an entry that lacks one of the facts, or that says neither "the project's own" nor a licence and a judgement,
+  when the record is checked, then the check fails and names the test and the fact.
 - Given a test that is expected to fail and whose entry gives no reason, when the record is checked,
   then the check fails.
 - Given a test that a build runs as an accuracy test and that has no entry, when the record is checked,

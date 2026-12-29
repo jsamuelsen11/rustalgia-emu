@@ -14,10 +14,11 @@ date: 2026-12-28
 
 ## Statement
 
-Every console that Rustalgia emulates must pass, on a recording of play of a test program of its own,
+Every console that Rustalgia emulates must pass, on a recording of play of a test program of that console,
 each of the four comparisons that [`REQ-0124`][req124], [`REQ-0134`][req134], [`REQ-0228`][req228],
-and [`REQ-0125`][req125] define: two separate runs, a run in which every frame is put back and run again,
-a run that is saved and loaded part-way, and runs with and without each thing that must not change a result.
+and [`REQ-0125`][req125] with [`REQ-0127`][req127] define: two separate runs,
+a run in which every frame is put back and run again, a run that is saved and loaded part-way,
+and runs with and without each thing that must not change a result.
 
 ## Rationale
 
@@ -39,11 +40,14 @@ a run that is saved and loaded part-way, and runs with and without each thing th
 ## Acceptance criteria
 
 - Given each console and a recording of play of a test program of that console,
-  when the first criterion of [`REQ-0124`][req124] is run on it, then it passes.
-- Given the same recording, when the first criterion of [`REQ-0134`][req134] is run at every frame of it,
+  when the check of [`REQ-0124`][req124] that plays one replay in two separate runs on one host is run on it,
   then it passes.
-- Given the same recording, when the first criterion of [`REQ-0228`][req228] is run on it, then it passes.
-- Given the same recording, when the fourth and fifth criteria of [`REQ-0125`][req125] are run on it,
+- Given the same recording, when the check of [`REQ-0134`][req134] that runs the next frame with no output
+  and puts the machine back is run at every frame of it, then it passes.
+- Given the same recording, when the check of [`REQ-0228`][req228] that saves a state at one frame, restores it,
+  and compares with a run never interrupted is run on it, then it passes.
+- Given the same recording, when the checks of [`REQ-0125`][req125] on the speed of play, pacing, and pauses,
+  and on the work Rustalgia does beside the machine, are run on it,
   and it is played with each setting that [`REQ-0127`][req127] has stated cannot change a result at each of its choices,
   then the results are the same at every frame.
 - Given a build changed so that the host's clock reaches the emulated machine, when the four comparisons run,

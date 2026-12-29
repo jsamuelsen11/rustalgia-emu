@@ -13,12 +13,11 @@ date: 2026-12-28
 
 ## Statement
 
-A measurement of speed must count toward a speed floor only when it was made on the machine that the floor names
-and it repeats, and a floor given in [core time][g-core] must then be judged by the slowest of its runs.
-A measurement repeats when, for a floor given in core time,
-it is three runs whose mean core times of a frame lie within 2 percent of one another, and,
-for a floor of [full speed][g-full], it is one whole record of frame times,
-in which a single late frame fails the floor.
+A measurement of speed must count toward a speed floor only when it was made on the machine that the floor names and,
+for a floor given in [core time][g-core], it repeats, and such a floor must then be judged by the slowest of its runs.
+A measurement repeats when it is three runs whose mean core times of a frame lie within 2 percent of one another;
+toward a floor of [full speed][g-full] a measurement is one whole record of frame times in
+which no frame passes the floor's limit.
 
 ## Rationale
 
@@ -45,10 +44,10 @@ in which a single late frame fails the floor.
 - Given three such runs whose slowest and fastest means differ by 3 percent, when the floor is judged,
   then the measurement does not count, and the floor is neither met nor failed by it.
 - Given a floor in core time and one run, or two, when the floor is judged, then the measurement does not count.
-- Given a floor of full speed and one whole record of frame times with no late frame, made on the machine it names,
-  when the floor is judged, then the measurement counts and the floor is met.
-- Given such a record with one late frame, when the floor is judged, then the floor is failed,
-  and no further run changes that for the build measured.
+- Given a floor of full speed and one whole record of frame times in which no frame passes the floor's limit,
+  made on the machine it names, when the floor is judged, then the measurement counts.
+- Given such a record in which one frame passes the limit, when the floor is judged,
+  then the record does not count toward the floor.
 - Given runs made on a machine other than the one the floor names, when the floor is judged,
   then the measurement does not count.
 - Given a release for which a floor has no measurement that counts, when the release is checked,
@@ -66,10 +65,10 @@ in which a single late frame fails the floor.
 - Proposed as `provisional`: three runs and 2 percent are first figures.
   The research's rule is about the spread inside one run;
   three whole runs within 2 percent is this file's figure from it, which the owner accepted on 2026-12-28.
-  The first measurements on the [reference board][g-board] confirm it for the floors measured there,
-  and the first on the test phones for the floors measured on a phone.
-  Both are planned and not yet owned; the [reference computer][g-comp] is owned.
-  A phone heats as it runs, so the figure may have to differ there (from memory; no measurement).
+  The figure binds the floors in core time alone: on the [reference board][g-board], which is planned and not yet owned,
+  and for the third criterion of [`REQ-0046`][req46] on the [reference computer][g-comp], which is owned.
+  The first measurements on each confirm it there, or replace it.
+  It never binds a phone, since both floors measured on a phone are of full speed.
 - No seed holds this.
   The speed floors left to this item "how a measurement is run and when it counts".
 - The floors in core time are [`REQ-0042`][req42], [`REQ-0043`][req43], and the third criterion of [`REQ-0046`][req46];
@@ -79,7 +78,9 @@ in which a single late frame fails the floor.
   Such a floor gives no one figure to compare: its result is a record with no late frame.
   And three runs of 15 minutes for each of 20 consoles would take about 15 hours on the reference computer
   for [`REQ-0046`][req46] alone, at each release (calculated).
-  A record that passes once and would fail on another day is a risk this reading accepts.
+  The limit is the console's frame time, or four fifths of it for [`REQ-0045`][req45].
+  A record that passes once and would fail on another day is a risk this reading accepts;
+  a later record of the same build with a frame past the limit fails the floor for that build.
   The reading is the project's, and the pull request lists it.
 - That the floor is judged by the slowest of the three, and that "within 2 percent" is the slowest against the fastest,
   are this file's; the owner accepted "three runs within 2 percent", and the pull request lists the rest.
