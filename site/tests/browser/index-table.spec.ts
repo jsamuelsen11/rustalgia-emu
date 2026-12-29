@@ -61,7 +61,8 @@ test('shows the rows that match its fields after going back to it', async ({ pag
   await rows(page).first().getByRole('link').click();
   await expect(page).toHaveURL(/\/adr\/\d{4}-/);
   await page.goBack();
-  await expect(page).toHaveURL(/\/adr\/$/);
+  // The address holds what was chosen.
+  await expect(page).toHaveURL(`adr/?${new URLSearchParams({ q: id, status: chosen }).toString()}`);
   await expect(text(page)).toHaveValue(id);
   await expect(status(page)).toHaveValue(chosen);
   await expect(count(page)).toHaveText(message);
