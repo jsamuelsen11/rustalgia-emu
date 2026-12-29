@@ -14,9 +14,9 @@ date: 2026-12-28
 
 ## Statement
 
-After Rustalgia has ended during play in view without the player asking, its next start must say what happened,
-offer the moment that was kept, shown as kept at a failure,
-say when an earlier copy of the game's [save data][g-save] was kept,
+After Rustalgia has ended during play in view without the player asking,
+its next start must offer the moment that was kept, shown as kept at a failure,
+say so whenever an earlier copy of the game's [save data][g-save] was kept,
 and continue from the kept moment only when the player accepts.
 
 ## Rationale
@@ -37,22 +37,25 @@ and continue from the kept moment only when the player accepts.
 ## Acceptance criteria
 
 - Given a build as players get it and a test program that counts frames,
-  when a test forces a fault during play and starts Rustalgia again, then Rustalgia says that a fault ended the game,
-  and offers the kept moment with the game's name, the time it was kept, and a mark that it was kept at a failure.
+  when a test forces a fault during play and starts Rustalgia again,
+  then Rustalgia offers the kept moment with the game's name, the time it was kept,
+  and a mark that it was kept at a failure.
 - Given that offer, when the test accepts, then the program continues from the kept moment's count.
 - Given that offer, when the test declines, then nothing is loaded, the kept moment is still on the device,
   and the program can be started from its file.
 - Given a fault at which the stored save data replaced an earlier copy, when Rustalgia is started again,
   then it says that an earlier copy of that game's save data was kept, and where.
-- Given Rustalgia ended by a tool with no warning during play in view, when it is started again,
-  then it says that it ended without warning, and offers the moment kept from time to time in the same way.
-- Given Rustalgia closed by the player, when it is started again, then it says nothing of a failure and offers nothing.
+- Given Rustalgia ended by a tool with no warning during play in view, and again 2 seconds after it has left the screen,
+  when it is started again each time, then it offers the moment it kept in the same way,
+  and goes to it only when the test accepts.
+- Given Rustalgia closed by the player, when it is started again, then it offers nothing.
 - Given a build that continues from the kept moment unasked, when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Serves [`REQ-0338`][req338]: the moment that file promises reaches the player.
 - Needs [`REQ-0339`][req339]: what is kept at a fault.
+- Needs [`REQ-0341`][req341]: the next start tells the player that a fault ended the game.
 - Needs [`REQ-0084`][req84]: the record on the device from which the next start knows that a fault ended the last one.
 - Needs [`REQ-0237`][req237]: a state that Rustalgia keeps by itself never takes the place of the player's.
 - Needs [`REQ-0232`][req232]: a kept moment that can no longer be continued is refused with its reason.
@@ -60,8 +63,9 @@ and continue from the kept moment only when the player accepts.
 
 ## Notes
 
-- Proposed as `provisional`, as [`REQ-0339`][req339] is: the first pass of the checks on an Android phone, an iPhone,
-  and a web build confirms the file.
+- Proposed as `provisional`, as [`REQ-0339`][req339] is:
+  the first pass of the checks on an Android phone and an iPhone confirms the file; a web build, where one is made,
+  is checked the same way and does not hold the confirmation up.
   The phones and the Mac are planned and not yet owned; the checks run on the reference computer, which is owned, now.
 - The owner decided on 2026-12-28 that a return is unasked only where the system ended Rustalgia
   while it was not visible, which [`REQ-0283`][req283] holds;
@@ -70,6 +74,12 @@ and continue from the kept moment only when the player accepts.
   ADR 0017 holds the same: "The next launch reports the panic and offers the recovery state.
   It is loaded only when the user accepts it".
   That ADR stands.
+- An end within 3 seconds of Rustalgia leaving the screen is treated as an end in view: the moment is offered,
+  and not gone to unasked.
+  [`REQ-0283`][req283] begins at 3 seconds, and before that the exact moment may not yet be stored.
+  This is the project's reading, and the pull request lists it; the 2 seconds of the fifth check stand for it.
+- That the next start tells the player of a fault is [`REQ-0341`][req341]'s, and is said there once.
+  After an end with no fault, the offer itself is what tells the player.
 - Telling the player of the earlier copy of the save is new: the seed and ADR 0017 are silent on it.
   The owner agreed on 2026-12-28 to that recommendation.
 - [`REQ-0287`][req287] leaves to this item whether the moment kept at a warning that memory is short is offered
@@ -95,3 +105,4 @@ and continue from the kept moment only when the player accepts.
 [req338]: REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx
 [req339]: REQ-0339-keep-the-save-and-a-moment-from-before-the-fault-when-rustalgia-fails.mdx
 [s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia
+[req341]: ../errors-and-recovery/REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx

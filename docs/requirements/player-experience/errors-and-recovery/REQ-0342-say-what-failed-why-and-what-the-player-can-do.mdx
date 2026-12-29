@@ -37,17 +37,15 @@ in a message that stays until the player dismisses it or that can be read again 
   when a test forces each one in turn, then each shows a message at that time that names what failed and gives a reason.
 - Given the same list, when the messages are read, then each one either says what the player can do,
   or is recorded in the list as a failure about which nothing can be done.
-- Given a message that goes away by itself, when it has gone, then the player can read it again,
-  with a controller alone, until Rustalgia is closed.
+- Given a message that goes away by itself, when it has gone,
+  then the player can read it again until Rustalgia is closed.
 - Given two failures with different reasons, when both are forced, then their messages differ.
-- Given a failure during play that does not stop the game, when its message is shown, then the game goes on.
 - Given a build in which one kind of failure shows only that something went wrong, when the first check runs,
   then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0319`][req319]: every text Rustalgia shows can be translated, a message included.
-- Needs [`REQ-0334`][req334]: a message is reached and dismissed with a controller alone.
 
 ## Notes
 
@@ -55,8 +53,14 @@ in a message that stays until the player dismisses it or that can be read again 
   [`REQ-0145`][req145] for a file that is not played, [`REQ-0038`][req38] for a state that cannot be opened,
   [`REQ-0152`][req152] for a built-in service that is not provided,
   [`REQ-0112`][req112] for a save that cannot be written, and [`REQ-0199`][req199] for a service that has ended.
-  Each left the general rule, and the form of the message, to this item; this file is that rule.
-- The wording of each message is not set here.
+  The first two and the last left the general rule on errors to this item, and this file is that rule;
+  the other two hold their own cases whole.
+- This file governs that a reason is named.
+  How exact the reason is for a file that is not played is [`REQ-0145`][req145]'s, a `should`:
+  where a build does not tell that file's three reasons apart,
+  "this file is not played" with the one reason it has still meets this file,
+  and the fourth check counts those reasons as one.
+- The wording of each message is design, and is not set here.
   That a message can be understood is judged by a person, so no check asks for it.
 - A fault of Rustalgia's own is told as [`REQ-0341`][req341] says, at the latest at the next start.
 - As a core, Rustalgia passes the reason to the frontend that loaded it, which shows it its own way;
@@ -78,5 +82,4 @@ in a message that stays until the player dismisses it or that can be read again 
 [req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
 [req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
 [req319]: ../language/REQ-0319-make-every-text-translatable.mdx
-[req334]: ../operating-it/REQ-0334-reach-and-work-everything-with-a-controller-alone.mdx
 [req341]: REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx

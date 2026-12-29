@@ -14,7 +14,8 @@ date: 2026-12-28
 ## Statement
 
 Wherever Rustalgia tells the player which control to use, it should name the control of the device the player last used,
-as that device marks it and as the player's own mapping stands.
+as that device marks it, or in plain words where Rustalgia does not know its marks,
+and as the player's own mapping stands.
 
 ## Rationale
 
@@ -49,9 +50,11 @@ as that device marks it and as the player's own mapping stands.
 
 ## Notes
 
-- A letter or a simple shape that names a button is how a device marks it;
-  [`REQ-0074`][req74] notes that these "follow from the console", and bars a maker's logo and a picture of a controller.
-  The marks here stay within that limit.
+- [`REQ-0074`][req74] bars a maker's logo and a picture of a controller.
+  A letter or a simple shape by which a device marks a button is taken to be neither; that is the project's reading,
+  and the pull request lists it.
+  That file's own note is about the buttons of the emulated console, and leaves how they are shown to this item:
+  they are named the same way, in plain words or by their letter or shape.
 - Legal risk: "Console face-button symbols are recognisable maker marks;
   drawing them to label the player's own connected controller is a nominative use"
   (inference, in [`R4-07`][r407-legal], which adds that "no source on glyph fonts' trade-mark status was read").

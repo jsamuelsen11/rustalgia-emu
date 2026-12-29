@@ -16,6 +16,8 @@ date: 2026-12-28
 Outside play, the player must be able to work everything Rustalgia offers by touch alone on a phone or tablet,
 with a keyboard and pointer alone on a computer, and with the four directions, select,
 and back of the remote control alone on a television.
+"Outside play" is every screen of Rustalgia's own, those it shows for a running game included;
+only what is sent to the game is play.
 
 ## Rationale
 
@@ -23,12 +25,14 @@ and back of the remote control alone on a television.
   A phone has no controller until one is bought, and a television has its remote.
 - The makers ask for it.
   One asks a game "to support each platform's default input, with a controller as an addition: touch on iOS and iPadOS,
-  keyboard and pointer on macOS, the remote on tvOS", because "Outside of gameplay,
-  players expect to navigate your game's UI in a way
-  that matches the familiar behavior of the platform they're playing on." ([`R3-10`][r310-makers]).
+  keyboard and pointer on macOS, the remote on tvOS" ([`R3-10`][r310-makers]).
 - A television store decides by it whether an app is shown at all:
   "The app functionality is navigable using five-way D-pad controls", with "no dependence on a Menu button"
   ([`R3-10`][r310-makers]), and "TV apps must always support a D-pad remote control." ([`R3-12`][r312-tv]).
+  That store allows another way, "for an app
+  that requires a controller, every function by standard controller keys" ([`R3-10`][r310-makers]).
+  This file takes the first way, so that a player who has only the remote can work what they are shown
+  (the project's judgement).
 - Source: [`R3-10`][r310-makers]; [`R3-12`][r312-tv].
   No seed holds this; the owner agreed on 2026-12-28 to the list of files and to the recommendation put to them.
 
@@ -40,8 +44,8 @@ and back of the remote control alone on a television.
   then it can work every control.
 - Given a television build on the system's own television emulator, with only the remote's four directions, select,
   and back, when the same is done, then it can work every control, and no step needs another key.
-- Given each of the three, when the test starts a game and then leaves it again,
-  then both steps succeed with that means of input alone.
+- Given each of the three and a running game, when the test opens the screens for that game,
+  works every control on them, and leaves the game, then each step succeeds with that means of input alone.
 - Given a build with a setting that only a controller's button opens, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -53,6 +57,8 @@ and back of the remote control alone on a television.
 - Proposed as `provisional`: the first check needs the test phones, and the third a television build.
   The phones are planned and not yet owned; the television check runs on an emulator, which needs no television.
   The first pass on a phone and on the television emulator confirms the file.
+- [`REQ-0261`][req261] left to this item that everything for a running game is reached with a television's remote;
+  the statement's second sentence holds it.
 - Play itself is outside this file.
   A game is played by touch through [`REQ-0273`][req273], and with a keyboard through [`REQ-0270`][req270].
   A remote control has too few keys for most games, as [`REQ-0031`][req31] says;

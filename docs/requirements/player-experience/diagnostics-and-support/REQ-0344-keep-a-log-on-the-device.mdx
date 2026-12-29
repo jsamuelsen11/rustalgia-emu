@@ -23,13 +23,11 @@ and delete, and which Rustalgia never sends anywhere by itself.
   Without a log the player can only describe what they saw.
 - Emulators report to their developers this way: in the shared interface most of them use,
   errors reach "developers through a log" ([`R2-10`][r210-err]).
-- A system's own log does not serve the player.
-  On a phone, in the project's own trial, "Standard error does not reach logcat" ([`R5-01`][s501-imp]),
-  and what does reach a phone's system log is read with a developer's tools (from memory).
-  So the log has to be a file of Rustalgia's own that the player can reach.
+- A system's own log does not serve the player: on a phone it is read with a developer's tools (from memory).
+  So the log has to be a file of Rustalgia's own that the player can reach (the project's judgement).
 - A log that grows without limit fills a phone,
   and one that is sent by itself breaks the promise that nothing about a player is collected.
-- Source: [`R2-10`][r210-err]; [`R5-01`][s501-imp]; the owner's addition of the log to this item on 2026-12-27.
+- Source: [`R2-10`][r210-err]; the owner's addition of the log to this item on 2026-12-27.
   No research note gives a size; 5 MiB is the project's first figure.
 
 ## Acceptance criteria
@@ -42,7 +40,7 @@ and delete, and which Rustalgia never sends anywhere by itself.
 - Given a log, when the player reads it inside Rustalgia, copies it to a place they choose, and deletes it,
   then each succeeds, and after the delete no line written before it is left on the device.
 - Given the least detail and then the greatest, when the same session is played twice,
-  then every line of the first log has its like in the second, and the second holds more.
+  then every line of the first log is in the second, its time of day apart, and the second holds more lines.
 - Given a whole session with no network feature turned on, when the device's network is watched,
   then Rustalgia makes no request.
 - Given a build whose log grows past 5 MiB, when the second check runs, then the check fails.
@@ -66,6 +64,9 @@ and delete, and which Rustalgia never sends anywhere by itself.
   a fault of the graphics chip ([`REQ-0221`][req221]),
   and a built-in service that a game called and Rustalgia does not provide ([`REQ-0152`][req152]).
   The error shown to the player is [`REQ-0342`][req342]'s.
+  Three of those files are a `must` and this one is a `should`.
+  Each of their records is kept whether or not a build offers a log, as the crash record is;
+  where it is kept then is design, and this log is one place in which a player reads them.
 - The log is not the crash record: [`REQ-0084`][req84] holds that, and it is kept whether or not a log is.
 - How many levels of detail there are, and what each holds, is design.
   A level that traces what a game's program does is a tool for developers, and is outside this file.
@@ -91,4 +92,3 @@ and delete, and which Rustalgia never sends anywhere by itself.
 [req227]: ../../platforms/graphics-by-device/REQ-0227-say-which-way-of-drawing-is-in-use.mdx
 [req342]: ../errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
 [req345]: REQ-0345-leave-game-content-and-the-players-details-out-of-the-log-and-the-report.mdx
-[s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia

@@ -26,7 +26,8 @@ and the gaps in the sound.
   and total frame time, skipped frames, and instructions per second",
   one "reports speed and the maximum speed its working time allows", and one "shows frame rate, last frame time,
   and largest gap" ([`R4-09`][r409-inst]).
-- The research recommends the same for Rustalgia: "an in-app view shows frame time by stage" ([`R4-09`][r409-sum]).
+- The research recommends a larger view for Rustalgia: "an in-app view shows frame time by stage" ([`R4-09`][r409-sum]).
+  This file takes the part of it that a player reads.
 - Source: [`R4-09`][r409-inst]; [`R4-09`][r409-sum];
   the owner's addition of the live figures to this item on 2026-12-27.
 
@@ -40,8 +41,8 @@ and the gaps in the sound.
 - Given the same program, when a tool starves the sound output once, then the view's count of gaps rises by one.
 - Given the program played at twice normal speed, when the view is read,
   then it shows a speed between 198 and 202 percent.
-- Given a first start of Rustalgia, when a game is played, then the view is not shown,
-  and when the player turns it on and off with a controller alone, then the game does not pause.
+- Given a game being played with the view off, when the player turns the view on and then off again,
+  then the four figures are shown, and then are gone.
 - Given a build whose view shows no dropped frame at the hold, when the second check runs, then the check fails.
 
 ## Dependencies
@@ -55,9 +56,12 @@ and the gaps in the sound.
   the view holds these four figures, and neither the memory Rustalgia holds nor the frame time split by stage.
   Those two serve a developer, and [`REQ-0195`][req195] holds where a build spends its time.
   [`REQ-0286`][req286] left open what a player is shown of memory: nothing, by this file.
-- [`REQ-0195`][req195] and `REQ-0303` leave the figures a player sees to this item; this file is those figures.
+- [`REQ-0195`][req195] and [`REQ-0303`][req303] leave the figures a player sees to this item;
+  this file is those figures.
 - The research's own recommendation is frame time "by stage"; the view here is the smaller one,
   and a later change may widen it.
+- The view is off until the player turns it on, and turning it on does not pause the game; neither is checked here,
+  since the statement holds only that the player can turn it on.
 - The view is drawn over the game, so its cost is within the limit of [`REQ-0331`][req331].
 - That a screen reader can read the view is [`REQ-0305`][req305]'s.
 - The play at twice normal speed is [`REQ-0263`][req263]'s.
@@ -81,3 +85,4 @@ and the gaps in the sound.
 [req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx
 [req329]: ../responsiveness/REQ-0329-measure-every-frame-of-play.mdx
 [req331]: ../responsiveness/REQ-0331-draw-everything-over-a-game-within-2-ms-a-frame.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx

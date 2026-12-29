@@ -6,7 +6,7 @@ subcategory: game-files-and-firmware
 level: low
 priority: should
 status: provisional
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 # Say why a recognised file is not played
@@ -53,10 +53,14 @@ a console it does not emulate, or a game it may not play.
   The design of the Nintendo 64 confirms it; if no such way exists, that check is never run.
 - An encrypted file is [`REQ-0144`][req144]'s, a file cut short is [`REQ-0003`][req3]'s,
   and a RAR archive is [`REQ-0141`][req141]'s.
-- The general rule on errors and how they are worded is for RQ2-07; this file holds the reasons that files bring.
+- The general rule on errors is [`REQ-0342`][req342]'s: a message names what failed and why.
+  How each message is worded is design; this file holds the reasons that files bring.
 - The checks use files the project makes.
 
 ## Change log
+
+- 2026-12-28: the note left the general rule on errors and their wording to RQ2-07; that item wrote the rule,
+  and left the wording to design, and the note now says so; the statement is unchanged.
 
 - 2026-12-27: first version.
 
@@ -72,3 +76,4 @@ a console it does not emulate, or a game it may not play.
 [req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx
 [req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx

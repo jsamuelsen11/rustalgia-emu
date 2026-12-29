@@ -74,7 +74,9 @@ before the end.
   since a failed allocation runs no hook", and leaves how often to the design.
 - Risk: one store's rules bar "excessive write cycles to the solid state drive" ([`R3-02`][r302-law]).
   A moment written every 2 minutes is 30 writes for an hour of play; it is recorded as a risk.
-- An end while Rustalgia is not visible is held more closely by [`REQ-0283`][req283], which loses nothing.
+- An end after Rustalgia has been not visible for 3 seconds or more is held more closely by [`REQ-0283`][req283],
+  which loses nothing.
+  An end sooner than that after it left the screen is bound by this file, as an end in view is.
   A warning that memory is short is [`REQ-0287`][req287]'s, which keeps a newer moment than the clock would.
 - A driver's fault that ends the whole program, which [`REQ-0221`][req221] leaves to this item, is such an end:
   nothing runs, and the moment kept from time to time is what the player has.

@@ -14,9 +14,11 @@ date: 2026-12-28
 
 ## Statement
 
-At normal speed, on a display whose refresh rate is within 0.5 percent of a whole multiple of the console's frame rate
-or that changes its rate to follow the game, Rustalgia must play for 15 minutes with every frame shown once, in order,
-and with no gap in the sound.
+At normal speed, with its caches for the game filled,
+on a display whose refresh rate is a whole multiple of the console's frame rate to within the range
+that the pitch limit of [`REQ-0174`][req174] allows, or that changes its rate to follow the game,
+Rustalgia must play for 15 minutes with every frame shown once, in order, and with no gap in the sound.
+The range that the limit allows is what is left of it once the drift of the device's sound clock is taken away.
 
 ## Rationale
 
@@ -29,7 +31,8 @@ and with no gap in the sound.
   "a 60 Hz display runs 0.456 % fast for the Game Boy and 0.164 % slow for the NES,
   and rate control within about 0.5 % keeps every frame; the Neo Geo MVS at 59.19 Hz falls outside it"
   ([`R6-02`][r602-lat]).
-  So the floor binds where the two rates are that near, and where the display follows the game.
+  So the floor binds where the two rates are near enough for the sound to follow,
+  and where the display follows the game.
 - The device's sound clock runs apart from its display, and how far is not known:
   "How large is crystal drift between the audio and display clocks on the target phones and desktops?
   No fetched source gives a figure" ([`R2-07`][r207-open]).
@@ -40,16 +43,20 @@ and with no gap in the sound.
 
 - Given the [reference computer][g-comp],
   a test program for each console that numbers its frames in the picture and plays a steady tone,
+  Rustalgia's caches for the program filled, a made-up sound clock with no drift,
   and a made-up display clock 0.5 percent faster than the console's rate,
   when the program plays for 15 minutes at normal speed, then the record of every frame shows each one shown once,
   in order, and no gap in the sound.
 - Given the same with a display clock 0.5 percent slower, and with one at twice the console's rate,
   when the program plays for 15 minutes, then the same holds.
+- Given a made-up sound clock that drifts by 0.2 percent
+  and a made-up display clock 0.3 percent off the console's rate the other way,
+  so that the two together use the whole of the limit, when the program plays for 15 minutes, then the same holds.
 - Given a made-up display that changes its rate to follow the game, when the program plays for 15 minutes,
   then the same holds.
 - Given each of the test phones and its own display,
-  for each console whose rate is within 0.5 percent of a whole multiple of it, when the program plays for 15 minutes,
-  then the same holds.
+  for each console whose rate is in that range of it by the drift measured on that phone,
+  when the program plays for 15 minutes, then the same holds.
 - Given the first check, when a tool holds Rustalgia still for 50 ms once in the run, then the check fails.
 
 ## Dependencies
@@ -66,17 +73,24 @@ and with no gap in the sound.
   and the fourth check needs the test phones, which are planned and not yet owned.
   The first measurement of that drift on the reference computer and on the test phones confirms the file.
   The first three checks run on the reference computer now; no variable-refresh display is needed for them.
-- The seed's aim is "the same with the display 0.5 percent off the console's rate".
+- The seed's aim is "the same with the display 0.5 percent off the console's rate"; it is not part of the statement.
   [`REQ-0174`][req174] notes that with the display a full 0.5 percent off,
   the aim leaves the sound no room for drift in the device's sound clock.
-  The floor here is met with the pitch limit kept; the aim is reached in full only where the two clocks do not drift.
+  So the statement binds the range that the pitch limit allows once that drift is taken from it,
+  and gives no figure for the range, since no note gives one for the drift.
+  The aim is reached in full only where the two clocks do not drift.
   This is the project's reading, and the pull request lists it.
-- A display further than 0.5 percent from a multiple of the console's rate is outside this file.
+- The 15 minutes are counted with the caches for the game filled.
+  What may happen before they are filled is bounded by [`REQ-0330`][req330], from the second minute of play on.
+- A display outside that range of a multiple of the console's rate is outside this file.
   [`REQ-0216`][req216] holds speed and order there, and frames are then dropped or shown again by need.
 - It binds a device that runs the console at full speed, as the speed floors say; a slower device is outside it.
 - A game's own missed frames, which the console would have shown the same way, are not Rustalgia's and do not count.
 - Play faster or slower than normal speed is outside it; [`REQ-0265`][req265] holds the sound there.
-- The 50 ms of the last check is the project's own figure.
+- The 50 ms of the last check, and the 0.2 and 0.3 percent of the third, are the project's own figures.
+- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
+  and what is recorded with it [`REQ-0303`][req303]'s.
+  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
 - A frontend that runs Rustalgia as a core paces the picture and the sound itself; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 
@@ -95,3 +109,7 @@ and with no gap in the sound.
 [req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
 [req265]: ../../features/speed/REQ-0265-keep-sound-whole-away-from-normal-speed.mdx
 [req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req330]: REQ-0330-never-hold-a-frame-back-for-a-tenth-of-a-second.mdx

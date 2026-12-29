@@ -27,8 +27,8 @@ console itself takes between a press and its result on the screen.
 - That tester is the only source: "No studied emulator publishes a repeatable latency measurement with raw data;
   the only figures are one forum tester's", and the note calls them a lead ([`R6-02`][r602-lat]).
 - The largest share is in Rustalgia's hands: a queue of frames waiting to be shown can hold "about three frames,
-  50 ms at 60 Hz" by one graphics library's default,
-  where a system's shortest path "reaches one frame" ([`R6-02`][r602-lat]).
+  50 ms at 60 Hz" by one graphics library's default
+  (calculated, in [`R6-02`][r602-lat]), where a system's shortest path "reaches one frame" ([`R6-02`][r602-lat]).
 - Source: seed Q-08; [`R6-02`][r602-rec]; [`R6-02`][r602-lat]; [`R2-07`][r207-imp];
   the owner's adoption of the floors on 2026-12-14.
 
@@ -41,7 +41,6 @@ console itself takes between a press and its result on the screen.
   that shows it to the display, with the queue the system reports added,
   is no more than two frame times longer than the console's own, which is the wait for that read and one frame.
 - Given the same program on each of the test phones, when the same check runs, then it passes.
-- Given the same check, when it has run, then its output holds the time of every press, not only the largest.
 - Given a build that keeps three frames waiting to be shown, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -59,8 +58,9 @@ console itself takes between a press and its result on the screen.
   One run of such a rig with the first phone build, set beside this check's own count for the same presses,
   confirms the file or replaces its figure.
   A rig is a camera of 240 pictures a second or a light sensor, with a lamp wired to a button.
-  It is not owned and is not confirmed as planned, so it implies a purchase;
-  a test phone's own slow-motion camera may serve (that phones record 240 pictures a second is from memory).
+  It is planned with the first phone build, by the owner's decision of 2026-12-14, and not yet owned;
+  it implies a purchase, and a test phone's own slow-motion camera may serve
+  (that phones record 240 pictures a second is from memory).
   The first check runs on the reference computer, which is owned; the second waits for the test phones,
   which are planned.
 - The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them:
@@ -70,7 +70,10 @@ console itself takes between a press and its result on the screen.
 - A feature that shows a press sooner than the console would, by running the game ahead, is for RQ2-05.
   It is off at the defaults, so it does not count here.
 - The 1,000 presses are the project's own figure.
-  The third check is there because the research asks for raw data.
+- How a measurement of speed counts toward a floor is [`REQ-0301`][req301]'s and [`REQ-0302`][req302]'s,
+  and what is recorded with it [`REQ-0303`][req303]'s.
+  The checks here are run the same way, on a build made as a release is made; this file does not repeat them.
+  The time of every press is kept with the result, since the research asks for raw data.
 - A frontend that runs Rustalgia as a core shows the picture itself; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 
@@ -86,3 +89,6 @@ console itself takes between a press and its result on the screen.
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
 [req329]: REQ-0329-measure-every-frame-of-play.mdx
+[req301]: ../../testing/performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx

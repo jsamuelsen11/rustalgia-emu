@@ -42,10 +42,10 @@ not an error in a file or on the device.
 - Given the same program, when the fault is forced in the code that plays the sound,
   and again in the code that draws the picture, then the same holds each time.
 - Given either run, when Rustalgia is next started, or sooner, then it tells the player that a fault ended the game.
-- Given Rustalgia loaded as a core by a small frontend of the project's own, when a fault is forced at frame 600,
-  then the frontend's process goes on, every later request to run the machine makes no frame,
-  and the frontend is told that the core has failed.
-- Given each of the test phones and a web build, when the first three checks run, then they pass.
+- Given Rustalgia built as a core, where that build is made, and loaded by a small frontend of the project's own,
+  when a fault is forced at frame 600, then the frontend's process goes on,
+  every later request to run the machine makes no frame, and the frontend is told that the core has failed.
+- Given each of the test phones, and a web build where one is made, when the first three checks run, then they pass.
 - Given a build that catches the fault and runs the machine on, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -55,8 +55,9 @@ not an error in a file or on the device.
 
 ## Notes
 
-- Proposed as `provisional`: no fault has been forced in a build on a phone or in a browser.
-  The first pass of the fifth check confirms the file.
+- Proposed as `provisional`: no fault has been forced in a build on a phone.
+  The first pass of the fifth check on an Android phone and an iPhone confirms the file;
+  a web build does not hold the confirmation up.
   The phones and the Mac are planned and not yet owned; the other checks run on the reference computer, which is owned,
   now.
 - The seed says how: "A shipped build must stop at a panic".

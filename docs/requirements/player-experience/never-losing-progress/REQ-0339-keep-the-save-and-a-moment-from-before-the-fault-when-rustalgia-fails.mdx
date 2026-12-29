@@ -15,7 +15,8 @@ date: 2026-12-28
 ## Statement
 
 When Rustalgia ends through a fault of its own during play,
-it must first store the game's [save data][g-save] as it stood before the fault, keeping the copy that this replaces,
+it must first store the game's [save data][g-save] as it stood when the kept state was made or later,
+and in any case before the fault, keeping the copy that this replaces,
 and keep a [state][g-state] from before the fault,
 and it must let nothing made after the fault reach the player's files.
 
@@ -34,15 +35,17 @@ and it must let nothing made after the fault reach the player's files.
 
 ## Acceptance criteria
 
-- Given a build as players get it and a test program that writes save data at frame 500 and counts its frames,
-  when a test forces a fault at frame 600 and Rustalgia has ended,
-  then the save data in storage is what the program wrote at frame 500.
+- Given a build as players get it and a test program that counts its frames
+  and writes the count into its save data in every frame,
+  when a test forces a fault after ten minutes of play and Rustalgia has ended,
+  then the count in the stored save data is no lower than the kept state's count and is below the count at the fault.
 - Given the same run, when the device's files are read,
   then the copy of the save data that the store replaced is beside the new one, unchanged.
-- Given the same run, when the kept state is continued,
-  then its count is no higher than the count at the last frame that ended before the fault.
+- Given the same run, when the kept state is continued, then its count is below the count at the fault,
+  and no further below it than the 2 minutes that [`REQ-0338`][req338] allows.
 - Given a fault forced while the program is in the middle of writing its save data, when the files are read,
-  then the save data in storage is as it stood at the last frame that ended before the fault.
+  then the save data in storage is whole as it stood at the end of a frame,
+  and holds nothing of the write that the fault cut short.
 - Given the same run, when the states the player made are compared with copies taken before the fault,
   then each is unchanged.
 - Given a build that captures its state after the fault, when the third check runs, then the check fails.
@@ -57,8 +60,9 @@ and it must let nothing made after the fault reach the player's files.
 
 ## Notes
 
-- Proposed as `provisional`: no fault has been forced in a build on a phone or in a browser.
-  The first pass of the checks on an Android phone, an iPhone, and a web build confirms the file.
+- Proposed as `provisional`: no fault has been forced in a build on a phone.
+  The first pass of the checks on an Android phone and an iPhone confirms the file; a web build, where one is made,
+  is checked the same way and does not hold the confirmation up.
   The phones and the Mac are planned and not yet owned; the checks run on the reference computer, which is owned, now.
 - The seed has both the save and the kept state "marked as from a failed session".
   Here only the kept state is shown as kept at a failure, which [`REQ-0340`][req340] holds,
@@ -69,6 +73,10 @@ and it must let nothing made after the fault reach the player's files.
   "and the copy it replaces is kept beside it", and "The recovery state is a file of its own,
   marked as from a failed session."
   That ADR stands.
+- Which save is stored is as ADR 0017 has it: "the last snapshot the host kept,
+  and the battery save as it stood at the same return of the run call".
+  The statement allows that or a later one from before the fault, and asks for no more than the ADR.
+  How old the kept state may be is bounded only through [`REQ-0338`][req338], which the third check reads.
 - A fault at which nothing can run, such as a failed allocation, is outside this file;
   [`REQ-0338`][req338] holds what the player has then.
 - Risk: on some host the code that runs at a fault may be unable to write to storage.
@@ -79,7 +87,7 @@ and it must let nothing made after the fault reach the player's files.
 - How long the earlier copy of the save is kept is design; it is not removed before the player has been told of it.
 - A core loaded by another project's frontend does not end, and that frontend keeps the save;
   [`REQ-0033`][req33] holds that, and this does not bind it.
-- The frames 500 and 600 are the project's own figures.
+- The ten minutes are the project's own figure.
 
 ## Change log
 
