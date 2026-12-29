@@ -1,0 +1,105 @@
+---
+id: REQ-0282
+title: Bring a game back as it was when Rustalgia is visible again
+category: platforms
+subcategory: life-cycle
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Bring a game back as it was when Rustalgia is visible again
+
+## Statement
+
+When Rustalgia is visible again, or the call or alarm that took its sound has ended,
+Rustalgia must show a game that was paused for it on the frame it stopped at within 1 second,
+must keep it paused until the player acts, and must then play it on from that frame,
+with its sound heard within 1 second and with no restart.
+
+## Rationale
+
+- Coming back is where a program breaks.
+  The research has Rustalgia treat what it draws on "as lost on every suspend" ([`R3-09`][r309-impl]),
+  and the project's own trial saw it "dropped and reattached" at each turn of the phone,
+  with a wait of "85 to 226 ms" for it on Android's emulator ([`R5-01`][s501-res]).
+- The sound has to be taken back too.
+  A call "fades out and pauses the session" ([`R3-02`][r302-audio]),
+  and since iOS 10 the system deactivates a suspended app's sound session ([`R3-09`][r309-req]).
+  Whether one sound library's older way of resuming still works on the newest iPhone system is an open question of the
+  research ([`R3-02`][r302-open]).
+- A call that ends, or a notice that is dismissed, puts the player back in front of the game with no warning.
+  A game that started by itself would cost them the moment it had kept (the project's judgement).
+  In a browser it could not start whole in any case: sound "starts only after a user gesture" ([`R3-12`][r312-web]).
+- Source: [`R3-09`][r309-impl]; [`R3-09`][r309-req]; [`R5-01`][s501-res]; [`R3-02`][r302-audio]; [`R3-02`][r302-open];
+  [`R3-12`][r312-web]; the owner's decision of 2026-12-28.
+  No research note says whether a game starts again by itself, and none gives a time; both are the project's judgement,
+  and 1 second is a first figure.
+
+## Acceptance criteria
+
+- Given a computer and a test program that counts frames and plays a steady tone,
+  when Rustalgia's window is minimised for ten seconds and then shown again,
+  then within 1 second the picture of the frame it stopped at is shown, and the count has not risen.
+- Given that program shown again and still paused, when a minute passes with no action of the player,
+  then the count has not risen.
+- Given that program shown again, when the player resumes it, at once or after any wait,
+  then the next frame shown is the one after the frame it stopped at,
+  the tone is recorded at the sound output within 1 second of the resume, and nothing was restarted.
+- Given a phone and the same program,
+  when a tool brings another app in front for a minute and then brings Rustalgia back,
+  and when a tool locks and unlocks the phone, then the first three checks pass each time.
+- Given a phone on which a call or an alarm took the sound, when it ends, then the game is still paused,
+  and the third check passes.
+- Given a program that leaves the screen and returns 100 times, when it is resumed after the last return,
+  then the third check passes and no error is shown.
+- Given a build in which a game starts again by itself when its window is shown, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0281`][req281]: the pause that this file ends, and what "visible" means.
+- Needs [`REQ-0259`][req259]: resuming from exactly where the game stopped.
+- Needs [`REQ-0210`][req210]: the picture that is shown again.
+
+## Notes
+
+- Proposed as `provisional`: 1 second is a first figure, which the owner accepted on 2026-12-28,
+  and the fourth and fifth checks need the test phones and, for the iPhone, the Mac,
+  all planned with the first phone build and not yet owned.
+  The first pass of those checks on an Android phone and an iPhone confirms the file and the figure,
+  or replaces the figure.
+  The other checks run on a computer now.
+- The owner decided on 2026-12-28 that the game stays paused until the player acts.
+- The figure the owner accepted was that picture and sound are ready within 1 second of the return.
+  A paused game makes no sound, so "ready" is checked for sound as heard within 1 second of a resume made at any time
+  after the return, the earliest being at once.
+- A game that the player had paused before Rustalgia left the screen is paused when it returns, by the same rule.
+- How the player is shown that the game is paused, and which action resumes it, is design.
+- The player's choice of how game sound shares a phone is in force again when Rustalgia is visible again,
+  whether or not the game has been resumed: a game is open "paused or not", as [`REQ-0225`][req225] says.
+  [`REQ-0226`][req226] holds that choice.
+- The ten seconds, the minute, and the 100 returns are the project's own figures.
+- A return after the system has ended Rustalgia is [`REQ-0283`][req283]'s.
+- A frontend that runs Rustalgia as a core owns its own life cycle; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r302-audio]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#the-audio-session-and-the-output-path
+[r302-open]: ../../../research/topics/hosts/R3-02-ios-platform.mdx#open-questions
+[r309-impl]: ../../../research/topics/hosts/R3-09-cross-platform-layers.mdx#implications-for-rustalgia
+[r309-req]: ../../../research/topics/hosts/R3-09-cross-platform-layers.mdx#what-the-platforms-require-now
+[r312-web]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#the-web-graphics-audio-files-and-generated-code
+[req33]: ../supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req210]: ../showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req225]: ../sound-devices/REQ-0225-leave-other-programs-sound-alone.mdx
+[req226]: ../sound-devices/REQ-0226-let-the-player-choose-how-game-sound-shares-a-phone.mdx
+[req259]: ../../features/starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req281]: REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
+[req283]: REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
+[s501-res]: ../../../research/spikes/R5-01-mobile-shells.mdx#results
