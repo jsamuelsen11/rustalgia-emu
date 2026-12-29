@@ -314,8 +314,9 @@ const entries = SECTIONS.map((section) => ({
   const caretOf = (entry: Element): HTMLButtonElement | null => entry.querySelector<HTMLButtonElement>('[data-more]');
   const isOpen = (button: HTMLButtonElement): boolean => button.getAttribute('aria-expanded') === 'true';
   /**
-   * The button whose menu was opened on purpose, by a click or a key. That menu stays until it is closed on purpose,
-   * or the focus leaves it: the pointer neither closes it nor opens another over it.
+   * The button whose menu the reader took hold of: opened by a click or a key, or had a folder expanded in it. That
+   * menu stays until it is closed on purpose, or the focus leaves it: the pointer neither closes it nor opens another
+   * over it.
    */
   let pinned: HTMLButtonElement | null = null;
   const setOpen = (button: HTMLButtonElement, open: boolean): void => {
@@ -371,10 +372,14 @@ const entries = SECTIONS.map((section) => ({
   // A folder in a menu expands in place, and stays as it was left while the menu is closed and opened again.
   for (const expander of document.querySelectorAll<HTMLButtonElement>('[data-expand]')) {
     const list = document.getElementById(expander.getAttribute('aria-controls') ?? '');
-    if (list) {
+    const entry = expander.closest('[data-entry]');
+    const button = entry && caretOf(entry);
+    if (list && button) {
       expander.addEventListener('click', () => {
         list.hidden = isOpen(expander);
         setOpen(expander, !isOpen(expander));
+        // A menu the pointer opened is kept from here on, so that the reader does not lose their place in it.
+        pinned = button;
       });
     }
   }

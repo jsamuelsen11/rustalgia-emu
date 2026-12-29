@@ -117,16 +117,26 @@ test('opens a menu under the pointer, and closes it when the pointer leaves', as
   await expect(menuOf(page, 'Research')).toBeHidden();
 });
 
-test('keeps what was expanded in a menu the pointer opened', async ({ page }) => {
-  await page.goto('guide/');
-  await sectionLink(page, 'Research').hover();
-  await caret(page, 'Topics').click();
-  await moveAway(page);
-  await expect(menuOf(page, 'Research')).toBeHidden();
-  await sectionLink(page, 'Research').hover();
-  await expect(caret(page, 'Topics')).toHaveAttribute('aria-expanded', 'true');
-  await expect(caret(page, 'Systems')).toBeVisible();
-});
+for (const way of ['a click', 'a key'] as const) {
+  test(`keeps a menu the pointer opened once ${way} expands a folder in it`, async ({ page }) => {
+    await page.goto('guide/');
+    await sectionLink(page, 'Research').hover();
+    const topics = caret(page, 'Topics');
+    await (way === 'a click' ? topics.click() : topics.press('Enter'));
+    await moveAway(page);
+    await expect(menuOf(page, 'Research')).toBeVisible();
+    await expect(topics).toHaveAttribute('aria-expanded', 'true');
+    await expect(caret(page, 'Systems')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menuOf(page, 'Research')).toBeHidden();
+    await expect(caret(page, 'Research')).toBeFocused();
+    // Closed, it is a menu like any other: the pointer opens it, with the folder still expanded, and closes it.
+    await sectionLink(page, 'Research').hover();
+    await expect(topics).toHaveAttribute('aria-expanded', 'true');
+    await moveAway(page);
+    await expect(menuOf(page, 'Research')).toBeHidden();
+  });
+}
 
 for (const way of ['a click', 'a key'] as const) {
   test(`keeps a menu opened by ${way} open when the pointer leaves it or passes another`, async ({ page }) => {
