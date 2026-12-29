@@ -2,7 +2,7 @@
 import { mdxToMdast } from 'satteri';
 import type { DocKind, DocRecord } from './doc-records';
 import { childrenOf, textOf } from './glossary';
-import { inWindow } from './recent-window';
+import { FLOOR, inWindow } from './recent-window';
 import { STATUSES, type Status } from './status';
 
 interface KindCount {
@@ -46,7 +46,7 @@ export function countsByKind(records: DocRecord[]): KindCount[] {
 }
 
 /** Documents with a status, dated within `days` before `today`, newest first; never fewer than `floor`. */
-export function recentWindow(records: DocRecord[], today: string, days = 90, floor = 8): DocRecord[] {
+export function recentWindow(records: DocRecord[], today: string, days = 90, floor = FLOOR): DocRecord[] {
   const dated = records
     .filter(
       (record): record is DocRecord & { date: string } => record.status !== undefined && record.date !== undefined,

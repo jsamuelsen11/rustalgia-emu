@@ -1,7 +1,7 @@
 ---
 import type { DocRecord } from '../../lib/doc-records';
 import { recentWindow } from '../../lib/landing';
-import { DEFAULT_WINDOW, WINDOWS } from '../../lib/recent-window';
+import { DEFAULT_WINDOW, documentsOf, WINDOWS } from '../../lib/recent-window';
 import DocList from '../DocList.astro';
 
 interface Props {
@@ -34,10 +34,7 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
       <details data-day={day} open={position === 0}>
         <summary class="caret">
           <span>
-            <time datetime={day}>{day}</time>{' '}
-            <span
-              data-recent-day-count
-            >{`· ${String(docs.length)} ${docs.length === 1 ? 'document' : 'documents'}`}</span>
+            <time datetime={day}>{day}</time> <span data-recent-day-count>{`· ${documentsOf(docs.length)}`}</span>
           </span>
         </summary>
         <DocList docs={docs} dated />
@@ -47,10 +44,8 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
 </section>
 
 <script>
-  import { inWindow, nextWindow, windowOf } from '../../lib/recent-window';
+  import { documentsOf, FLOOR, inWindow, nextWindow, windowOf } from '../../lib/recent-window';
 
-  /** How many documents are listed when the window holds nothing, so that the box is never empty. */
-  const FLOOR = 8;
   const KEY = 'recent-days';
 
   const part = document.querySelector<HTMLElement>('[data-part="recent"]');
@@ -58,10 +53,21 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
   const select = row?.querySelector('select');
   const line = part?.querySelector<HTMLElement>('[data-recent-count]');
 
-  // The box scrolls, so a keyboard must reach it. Without scripts the links in it take the focus and scroll it.
+  // A keyboard must reach the box while it scrolls, as scripts/scrollable.ts does for a wide table. One with nothing
+  // to scroll takes no focus. Without scripts the links in it take the focus and scroll it.
   const box = part?.querySelector<HTMLElement>('[data-recent-box]');
   if (box) {
-    box.tabIndex = 0;
+    // Opening a day or choosing a window changes the height of the days, not always that of the box.
+    const sizes = new ResizeObserver(() => {
+      if (box.scrollHeight > box.clientHeight) {
+        box.tabIndex = 0;
+      } else {
+        box.removeAttribute('tabindex');
+      }
+    });
+    for (const element of [box, ...box.children]) {
+      sizes.observe(element);
+    }
   }
 
   if (part && row && select && line) {
@@ -69,8 +75,6 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'button';
-
-    const documents = (count: number): string => `${String(count)} ${count === 1 ? 'document' : 'documents'}`;
 
     /** The reader's own day, as `YYYY-MM-DD`. */
     const localDay = (): string => {
@@ -96,7 +100,7 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
         }
         const said = day.querySelector('[data-recent-day-count]');
         if (said && count > 0) {
-          said.textContent = `· ${documents(count)}`;
+          said.textContent = `· ${documentsOf(count)}`;
         }
       }
       const newest = days.find((day) => !day.hidden);
@@ -105,7 +109,7 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
       }
 
       const last = `in the last ${String(window)} days`;
-      line.textContent = inside.size > 0 ? `${documents(listed)} ${last}` : `Nothing changed ${last}.`;
+      line.textContent = inside.size > 0 ? `${documentsOf(listed)} ${last}` : `Nothing changed ${last}.`;
       const next = inside.size > 0 ? undefined : nextWindow(window);
       if (next === undefined) {
         button.remove();
@@ -173,7 +177,9 @@ const days = [...Map.groupBy(recentWindow(Astro.props.records, today), ({ date =
   .box {
     max-height: 15rem;
     overflow-y: auto;
-    padding-inline: 0.75rem;
+
+    /* Room for the focus ring of the first and last lines, which the box would otherwise cut. */
+    padding: 0.4rem 0.75rem;
     scrollbar-width: thin;
     box-shadow: var(--frame);
     margin: 2px;

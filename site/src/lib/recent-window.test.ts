@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_WINDOW, daysBefore, inWindow, nextWindow, windowOf, WINDOWS } from './recent-window';
+import {
+  DEFAULT_WINDOW,
+  daysBefore,
+  documentsOf,
+  FLOOR,
+  inWindow,
+  nextWindow,
+  windowOf,
+  WINDOWS,
+} from './recent-window';
+
+describe('documentsOf', () => {
+  it('counts one document and several', () => {
+    expect([0, 1, 2].map(documentsOf)).toEqual(['0 documents', '1 document', '2 documents']);
+    expect(FLOOR).toBe(8);
+  });
+});
 
 describe('daysBefore', () => {
   it('counts whole days, across months and years, and is negative for a later day', () => {

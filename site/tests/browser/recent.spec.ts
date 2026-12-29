@@ -16,6 +16,13 @@ const count = (page: Page) => part(page).getByRole('status');
 const select = (page: Page) => page.getByRole('combobox', { name: 'Show the last' });
 const wider = (page: Page) => part(page).getByRole('button');
 
+const openAll = (page: Page) =>
+  days(page).evaluateAll((all) => {
+    for (const day of all) {
+      day.setAttribute('open', '');
+    }
+  });
+
 /** Every written day and the number of its entries, newest first. */
 const written = (page: Page) =>
   days(page).evaluateAll((all) =>
@@ -93,6 +100,12 @@ test('shows a wider window when one is chosen, and holds the choice after a relo
 
 test('offers the next wider window when a window holds nothing, and lists the eight newest', async ({ page }) => {
   await visit(page, 200);
+  const eight = (
+    await part(page)
+      .locator('li a')
+      .evaluateAll((all) => all.map((link) => link.getAttribute('href')))
+  ).slice(0, 8);
+  expect(eight).toHaveLength(8);
   for (const [window, next] of [
     [7, 14],
     [14, 30],
@@ -102,16 +115,15 @@ test('offers the next wider window when a window holds nothing, and lists the ei
     await expect(select(page)).toHaveValue(String(window));
     await expect(count(page)).toHaveText(`Nothing changed in the last ${String(window)} days.`);
     await expect(shownDays(page).first()).toHaveAttribute('open', '');
-    // The counts of the summaries are those of the entries listed under them.
-    const listed = await shownDays(page).evaluateAll((all) =>
-      all.map((day) => ({
-        said: Number(/· (\d+)/.exec(day.querySelector('summary')?.textContent ?? '')?.[1]),
-        entries: day.querySelectorAll('li:not([hidden])').length,
-      })),
-    );
-    expect(listed.reduce((sum, { entries }) => sum + entries, 0)).toBe(8);
-    for (const { said, entries } of listed) {
-      expect(said).toBe(entries);
+    // A closed day hides its entries, so each is opened to see what the reader can see of it.
+    await openAll(page);
+    const links = part(page).locator('li:visible a');
+    await expect(links).toHaveCount(8);
+    expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))).toEqual(eight);
+    // The counts of the summaries are those of the entries seen under them.
+    for (const day of await shownDays(page).all()) {
+      const seen = await day.locator('li:visible').count();
+      await expect(day.locator('summary')).toContainText(`· ${String(seen)} document`);
     }
     if (next === undefined) {
       await expect(wider(page)).toHaveCount(0);
@@ -172,18 +184,29 @@ test('works without an error when storage is blocked', async ({ page }) => {
 test('scrolls in a box that a keyboard can reach, and is accessible', async ({ page }) => {
   await visit(page);
   await select(page).selectOption({ label: '90 days' });
-  await days(page).evaluateAll((all) => {
-    for (const day of all) {
-      day.setAttribute('open', '');
-    }
-  });
+  await openAll(page);
   const [scroll, client] = await box(page).evaluate((element) => [element.scrollHeight, element.clientHeight]);
   expect(scroll).toBeGreaterThan(client);
+  await expect(box(page)).toHaveAttribute('tabindex', '0');
   await box(page).focus();
   await expect(box(page)).toBeFocused();
   await page.keyboard.press('PageDown');
   await expect.poll(() => box(page).evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   await expectAccessible(page);
+});
+
+test('takes the focus only while there is something to scroll', async ({ page }) => {
+  // Long after the newest document only the eight are listed, so closing their days leaves a line or two.
+  await visit(page, 200);
+  await expect(box(page)).toHaveAttribute('tabindex', '0');
+  await days(page).evaluateAll((all) => {
+    for (const day of all) {
+      day.removeAttribute('open');
+    }
+  });
+  await expect(box(page)).not.toHaveAttribute('tabindex');
+  await openAll(page);
+  await expect(box(page)).toHaveAttribute('tabindex', '0');
 });
 
 test.describe('without scripts', () => {

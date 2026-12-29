@@ -4,6 +4,13 @@
  */
 export const WINDOWS = [7, 14, 30, 90] as const;
 export const DEFAULT_WINDOW = 7;
+/** The fewest documents the list holds, however old they are, so that its box is never empty. */
+export const FLOOR = 8;
+
+/** A count of documents in words. */
+export function documentsOf(count: number): string {
+  return `${String(count)} ${count === 1 ? 'document' : 'documents'}`;
+}
 
 /** Whole days from `day` to `today`, both `YYYY-MM-DD`; negative when `day` is later. */
 export function daysBefore(today: string, day: string): number {
