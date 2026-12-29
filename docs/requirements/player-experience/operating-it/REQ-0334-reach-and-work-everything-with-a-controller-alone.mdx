@@ -1,0 +1,89 @@
+---
+id: REQ-0334
+title: Reach and work everything with a controller alone
+category: player-experience
+subcategory: operating-it
+seeds: [I-07]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Reach and work everything with a controller alone
+
+## Statement
+
+On every [host][g-host] that takes a controller,
+the player must be able to reach and work everything Rustalgia offers with a controller's direction pad
+and two buttons alone, starting from a control that is marked when a screen opens,
+and with the control that will act always marked.
+
+## Rationale
+
+- A player on a handheld, or on a sofa before a television, has a controller and nothing else.
+  One control that needs a mouse sends them to fetch one, or leaves a setting out of reach.
+- The makers ask for it.
+  One television system's guide says "The D-pad transfers focus from one object to the nearest object in the direction
+  of the button pressed", and asks that every control be reachable, with a clear focus indicator and an item in focus at
+  start ([`R4-07`][r407-full]).
+  One handheld's review requires that "The default controller configuration must provide users with the ability to
+  access all content." ([`R3-10`][r310-makers]).
+- "Across the four makers, every television or handheld target asks that a controller
+  or remote reach the whole interface" (inference, in [`R3-10`][r310-makers]).
+- Moving by directions can strand a control:
+  one maker "notes that up-down-left-right navigation can leave elements unreachable without overrides"
+  ([`R4-07`][r407-full]).
+  So the reach is checked, not assumed.
+- Source: seed I-07; [`R4-07`][r407-full]; [`R4-07`][r407-imp]; [`R3-10`][r310-makers].
+
+## Acceptance criteria
+
+- Given a made-up controller and no other means of input, when a test opens each screen of Rustalgia,
+  the screens for a running game included, then one control is marked before any press.
+- Given each such screen, when the test moves from the marked control by presses of the direction pad,
+  then it reaches every control on the screen.
+- Given each control reached, when the test presses the first button, then the control acts,
+  and when it presses the second, then the test is taken back out of the control or the screen it is in.
+- Given every step of that walk, when the picture is read, then exactly one control is marked,
+  and the picture of a marked control differs from that of the same control unmarked.
+- Given Rustalgia with a game in its list, when the test, with the controller alone, starts the game,
+  changes a setting of it, leaves the game, and closes Rustalgia, then each step succeeds.
+- Given a build with a screen on which one control is reached by no direction, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0261`][req261]: everything for a running game is reached without closing the game.
+- Needs [`REQ-0271`][req271]: a controller that comes or goes during play is carried on with.
+
+## Notes
+
+- The two buttons are one that acts and one that goes back.
+  One maker fixes that pair for every controller on its systems: "A activates, B goes back" ([`R3-10`][r310-makers]).
+  That two buttons and the direction pad are enough is the project's reading of the seed, and the pull request lists it;
+  other buttons may be shortcuts, and none may be the only way.
+- A stick may move the mark as the direction pad does; this file does not ask for it.
+- Where the player has to give text, [`REQ-0280`][req280] holds entering it with a controller,
+  and that file is a `should`: this one asks that the place for the text is reached, not that it is filled.
+- That no step needs a hold, or two presses together, is [`REQ-0314`][req314]'s.
+- A dialogue of the system's own, such as its picker of folders, is worked as the system allows;
+  this file binds what Rustalgia draws.
+- That a test can make up a controller on each host is from memory.
+  The checks need no handheld, no television, and no controller; they run on the reference computer, which is owned.
+- A frontend that runs Rustalgia as a core has its own screens; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
+[r407-full]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#the-overlay-and-fullscreen-mode
+[r407-imp]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#implications-for-rustalgia
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req261]: ../../features/starting-and-controlling/REQ-0261-reach-everything-for-a-running-game-without-closing-it.mdx
+[req271]: ../../features/controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx
+[req280]: ../../features/controls/REQ-0280-enter-text-with-a-controller-alone.mdx
+[req314]: ../accessibility/REQ-0314-work-everything-outside-play-with-one-press-at-a-time.mdx

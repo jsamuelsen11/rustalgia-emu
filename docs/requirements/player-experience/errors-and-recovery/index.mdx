@@ -1,0 +1,27 @@
+# Errors and recovery requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: errors-and-recovery`: what Rustalgia does at a fault of its own,
+what it tells the player when it cannot do what was asked, and how the player gets back in after a start that failed.
+[RQ2-07](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0341](REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx) | Never go on with a game after a fault of Rustalgia's own |
+| [REQ-0342](REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx) | Say what failed, why, and what the player can do |
+| [REQ-0343](REQ-0343-offer-a-plain-start-after-a-start-that-failed.mdx) | Offer a plain start after a start that failed |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
+This folder holds the general rule on errors; the reasons that one kind of file or service brings live with it,
+such as a file that is not played under [game files and firmware](../../emulation/game-files-and-firmware/index.mdx)
+and a state that cannot be opened under [same on every host](../../platforms/same-on-every-host/index.mdx).
+What the player keeps at a fault lives under [never losing progress](../never-losing-progress/index.mdx),
+and the record of a fault under [privacy](../../legal-privacy-and-security/privacy/index.mdx).
+The language of a message lives under [language](../language/index.mdx).
+No file here says how a build is made to end or to carry on at a fault: that is design, and ADR 0017 holds it.

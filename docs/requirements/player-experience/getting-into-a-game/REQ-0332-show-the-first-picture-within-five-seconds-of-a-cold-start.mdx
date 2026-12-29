@@ -1,0 +1,82 @@
+---
+id: REQ-0332
+title: Show the first picture within five seconds of a cold start
+category: player-experience
+subcategory: getting-into-a-game
+seeds: [Q-17]
+level: high
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Show the first picture within five seconds of a cold start
+
+## Statement
+
+Rustalgia must show its first picture within 5 seconds of a cold start, 2 seconds of a warm start,
+and 1.5 seconds of a hot start.
+A cold start is one with nothing of Rustalgia in memory,
+a warm start one with the program in memory but its screen to be made again,
+and a hot start a return to a program that is still running.
+
+## Rationale
+
+- A program that shows nothing looks broken, and a player who waits at every start stops starting it.
+- The figures are those at which a phone's system counts a start as too slow:
+  "Android vitals counts a cold start as excessive at 5 s or more, a warm start at 2 s, and a hot start at 1.5 s,
+  measured to the first frame" ([`R6-02`][r602-start]).
+- Emulation itself costs almost nothing of that time:
+  the project's first runner "reached a verdict on its shortest ROM in under 0.01 s from process start",
+  so "the core's own start is negligible beside the app's" ([`R6-02`][r602-start]).
+- Source: seed Q-17; [`R6-02`][r602-start]; [`R6-02`][r602-rec]; the owner's adoption of the floors on 2026-12-14.
+  The note's figures are a phone's; that they bind every [host][g-host] is the recommendation the owner agreed to on
+  2026-12-28.
+
+## Acceptance criteria
+
+- Given each of the test phones that runs Android, when Rustalgia is started cold ten times,
+  then the time to the first frame, as the system itself reports it, is under 5 seconds each time.
+- Given the same phones, when Rustalgia is started warm ten times and hot ten times,
+  then the time to the first frame is under 2 seconds and under 1.5 seconds each time.
+- Given the [reference computer][g-comp] with nothing of Rustalgia in memory or in the system's file cache,
+  when Rustalgia is started ten times,
+  then the time from the start of its process to its first picture on the screen is under 5 seconds each time.
+- Given an iPhone, when the developer's tool measures ten cold starts, then each is under 5 seconds.
+- Given a web build and a television build, where each is made, when each is started cold ten times,
+  the web build counted from the moment its page has arrived, then each start is under 5 seconds.
+- Given a list of 10,000 games and the caches of Rustalgia empty, when the first and third checks run, then they pass.
+- Given a build that waits 6 seconds before its first picture, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0266`][req266]: the player never waits for the list of games before the screen is shown.
+- Needs [`REQ-0114`][req114]: what can be made again is kept apart, so an empty cache delays no start beyond this.
+
+## Notes
+
+- Proposed as `provisional`: the first, second, and sixth checks need the test phones, and the fourth the Mac as well,
+  all planned with the first phone build and not yet owned.
+  The first pass on an Android phone and an iPhone confirms the file.
+  The third check runs on the reference computer now, and the television half of the fifth on an emulator.
+- The aim is the first picture within 400 ms ([`R6-02`][r602-rec]); it is not part of the statement.
+- A computer has no warm or hot start as a phone has; there only the cold figure binds.
+  A web build's cold start is counted from the moment the page has arrived, since the network is not Rustalgia's.
+  Both are the project's readings, and the pull request lists them.
+- "First picture" is the first screen of Rustalgia's own that the player can read, not an empty window.
+- A start that goes straight back into a game, as [`REQ-0283`][req283] asks, is bound by the same figures.
+- The ten starts and the 10,000 games are the project's own figures.
+- A frontend that runs Rustalgia as a core starts by itself; [`REQ-0033`][req33] holds that, and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[g-comp]: ../../../glossary/terms.mdx#reference-computer
+[g-host]: ../../../glossary/terms.mdx#host
+[r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
+[r602-start]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#startup-time
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
+[req266]: ../../features/library/REQ-0266-list-the-games-in-the-folders-the-player-picks.mdx
+[req283]: ../../platforms/life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx

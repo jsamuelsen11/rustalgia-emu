@@ -1,0 +1,78 @@
+---
+id: REQ-0346
+title: Make one file to send with a report of a fault
+category: player-experience
+subcategory: diagnostics-and-support
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Make one file to send with a report of a fault
+
+## Statement
+
+By one action, Rustalgia should make for the player a single file to send with a report of a fault,
+which holds the crash record if there is one, the log, Rustalgia's version,
+the model of the device and its system's version, the console, the settings in force, and the way of drawing in use,
+which Rustalgia shows before it is made, and which Rustalgia never sends.
+
+## Rationale
+
+- A report that says only "it crashed" cannot be acted on,
+  and asking the player for six things one by one loses most reports along the way (the project's judgement).
+- Rustalgia collects nothing about its players,
+  so what it knows of a fault reaches the project only when a player hands it over.
+  The research puts it so: "crash data from the store channels
+  and a local file the user may send" ([`R3-11`][r311-rec]),
+  and notes that "sideloaded and desktop builds get no automatic crash data" (inference, in [`R3-11`][r311-none]).
+- The player must see what they send before they send it, or they cannot trust it.
+- Source: [`R3-11`][r311-rec]; [`R3-11`][r311-none]; [`REQ-0084`][req84],
+  which leaves to this item what a player can hand over.
+  No seed holds this; the owner agreed on 2026-12-28 to the list of files and to the recommendation put to them.
+
+## Acceptance criteria
+
+- Given a session of a test program that ended in a forced fault,
+  when Rustalgia is started again and a test asks for the file by one action,
+  then one file is made that holds the crash record, the log, Rustalgia's version,
+  the model of the device and its system's version, the console, the settings in force, and the way of drawing in use.
+- Given that action, when the file is about to be made, then Rustalgia shows what it will hold,
+  and when the test declines, then no file is made.
+- Given a session with no fault, when the file is asked for, then it is made without a crash record and says so.
+- Given the whole of the first check with no network feature turned on, when the device's network is watched,
+  then Rustalgia makes no request.
+- Given a build whose file leaves out the settings in force, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0084`][req84]: the crash record that is kept on the device.
+- Needs [`REQ-0344`][req344]: the log.
+- Needs [`REQ-0345`][req345]: what the file must leave out.
+- Needs [`REQ-0245`][req245]: the value in force of each setting.
+- Needs [`REQ-0227`][req227]: the way of drawing in use.
+
+## Notes
+
+- "Never sends" means that Rustalgia makes no request with it.
+  Handing the file to the system's own sheet for sharing, when the player asks, is the player's act.
+- Where the file is put is the player's choice, as with any file they copy out.
+- The settings in force are those that [`REQ-0245`][req245] shows, with where each comes from.
+- Where a fault is reported, and who reads it, is how the project works and is not a requirement.
+- The figures of how the game ran, which [`REQ-0347`][req347] shows,
+  reach the file through the log where the log's detail holds them; this file does not ask for them.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-none]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#5-no-data-collection-at-all
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req227]: ../../platforms/graphics-by-device/REQ-0227-say-which-way-of-drawing-is-in-use.mdx
+[req245]: ../../data-and-storage/settings-layers/REQ-0245-show-where-a-value-in-force-comes-from.mdx
+[req344]: REQ-0344-keep-a-log-on-the-device.mdx
+[req345]: REQ-0345-leave-game-content-and-the-players-details-out-of-the-log-and-the-report.mdx
+[req347]: REQ-0347-show-the-player-how-a-game-is-running.mdx

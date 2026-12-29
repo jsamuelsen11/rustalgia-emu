@@ -74,12 +74,17 @@ or another sample rate or number of channels on the same output.
 - A call or an alarm that takes the sound pauses the game; [`REQ-0281`][req281] holds that.
   The owner decided on 2026-12-28 that a game does not pause when headphones are pulled out:
   its sound moves to the other output, as this file says.
-- How late the sound is on a phone or on a wireless output is for RQ2-07.
+- How late the sound is on a phone or on a wireless output has no requirement.
+  RQ2-07 limited what Rustalgia itself holds back on a computer, in [`REQ-0328`][req328],
+  and wrote nothing for a delay that the device adds, by the recommendation the owner agreed to on 2026-12-28.
 - An output that goes away with none to replace it is [`REQ-0223`][req223]'s.
 - Which sound library is used is design; no ADR decides it yet.
 
 ## Change log
 
+- 2026-12-28: the note said that late sound on a phone or a wireless output was for RQ2-07;
+  that item wrote no file for it, and the note now says so and links the limit for a computer;
+  the statement is unchanged.
 - 2026-12-28: the note on calls and headphones now gives the owner's decision that a game does not pause
   when headphones are pulled out, and links the file on pausing; the statement is unchanged.
 - 2026-12-28: first version.
@@ -91,5 +96,6 @@ or another sample rate or number of channels on the same output.
 [r406-sdl]: ../../../research/topics/rust-stack/R4-06-audio-windowing-input.mdx#audio-sdl-3-and-the-native-paths
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req328]: ../../player-experience/responsiveness/REQ-0328-hold-back-no-more-than-21-3-ms-of-sound-on-a-computer.mdx
 [req281]: ../life-cycle/REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
 [req223]: REQ-0223-play-at-normal-speed-with-no-sound-output.mdx
