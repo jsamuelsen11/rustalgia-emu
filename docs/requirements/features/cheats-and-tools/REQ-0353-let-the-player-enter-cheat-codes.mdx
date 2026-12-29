@@ -16,17 +16,19 @@ date: 2026-12-28
 
 Rustalgia must let the player enter codes that change a running game's memory,
 in the forms of the console's cheat devices that can be read with no key and no secret table,
-turn each code on and off during play, and find the codes again whenever that game is played.
+turn each code on and off during play, find the codes again whenever that game is played,
+and have the codes that are on kept in a [save state][g-state] and every switch of a code kept in a recording of play.
 A cheat device is an accessory that was sold for a console and changed what a game read from its cartridge
 or held in its memory.
 
 ## Rationale
 
 - Players expect it: of the twelve popular emulators studied, cheats are in "11
-  (one partial)"
-  ([`R1-92`][r192-base]), and the research recommends "Cheats entered by the user" on that basis ([`R1-92`][r192-imp]).
+  (one partial)",
+  a count that is an inference of the note ([`R1-92`][r192-base]),
+  and the research recommends "Cheats entered by the user" on that basis ([`R1-92`][r192-imp]).
 - The codes players have are in the devices' forms.
-  The research finds two kinds of device, "a read substitution on the cartridge bus,
+  The research infers two kinds of device, "a read substitution on the cartridge bus,
   and a RAM writer run once a frame inside the game" ([`R2-14`][r214-dev]).
 - Some later forms are enciphered, and "Encrypted formats need decoders that the register closes
   as possible seed tables" ([`R2-14`][r214-dev]).
@@ -44,19 +46,18 @@ or held in its memory.
 ## Acceptance criteria
 
 - Given a test program that changes a place in its memory in every frame, and a code that holds a value at that place,
-  when the code is entered and turned on, then the program reads that value there in every frame.
-- Given a test program and a code that replaces what is read at a place in the game's file only
-  where the place holds a stated value, when the code is on, then the program reads the replacement there;
-  with a code whose stated value does not match, it reads the file's own; and the game's file in storage is unchanged.
+  in each form that Rustalgia states it reads for the program's console, when the code is entered and turned on,
+  then the program reads that value there in every frame, and the game's file in storage is unchanged.
 - Given a code that is on, when the player turns it off during play,
   then from the next frame the program reads its own values, and when the player turns it on again,
   the value is held again.
 - Given codes entered for one game, some on and some off, when Rustalgia is closed and that game is started again,
   then the same codes are listed for it, each on or off as it was left, and none is listed for another game.
-- Given a [save state][g-state] made while a code was on,
-  and a replay in which a code was turned on at one frame and off at a later one,
-  when the state is loaded and the replay is played, then the code is on after the load,
-  and the replay gives the same result at every frame as the play it recorded.
+- Given a [save state][g-state] made while one code was on and another off,
+  when both are switched and the state is then loaded, then the first is on and the second off,
+  as when the state was made.
+- Given a replay in which a code was turned on at one frame and off at a later one, when it is played back,
+  then it gives the same result at every frame as the play it recorded.
 - Given a line that is in no form Rustalgia reads, or is in a form that needs a key or a secret table,
   when the player enters it, then Rustalgia refuses it, says why, and the game goes on unchanged.
 - Given a build that writes a code's value once and not in every frame, when the first check runs, then the check fails.
@@ -79,8 +80,10 @@ or held in its memory.
   The devices' forms, the bar on forms that need a key or a secret table, turning a code on and off,
   and finding it again are added here, from the research and from the hand-overs of [`REQ-0064`][req64],
   [`REQ-0069`][req69], and [`REQ-0142`][req142].
-- Which forms each console's devices had, and which of them can be read with no key, is stated for each console;
-  that list is detail, for RQ2-21.
+- Every check runs now, with a test program, for the plainest form: a code that holds a value at a place in memory.
+  That is enough to pass or fail this file for any console.
+  What waits is the list of the other forms that each console's devices had, and which of them can be read with no key:
+  each is stated with its console, joins the first check when it is, and is detail that the roadmap gives RQ2-21.
   That later forms are enciphered is from memory in the research itself ([`R2-14`][r214-dev]).
 - **Legal risk:** a list of codes is another matter than a code.
   Such lists "are compilations of codes by device makers and hobbyists"
@@ -98,6 +101,8 @@ or held in its memory.
   and ADR 0015 says "A patch or a cheat the user supplies is the user's".
 - A frontend that runs Rustalgia as a core has its own cheats; [`REQ-0033`][req33] holds that,
   and this does not bind it.
+- The count of 11 of 12 is "Counted over the twelve starred rows (inference, from the matrix)" ([`R1-92`][r192-base]).
+- That a state keeps which codes are on answers the hand-over in the guide of the states folder.
 
 ## Change log
 

@@ -14,10 +14,10 @@ date: 2026-12-28
 
 ## Statement
 
-While the player holds a control, Rustalgia should take a game back through at least the last 60 seconds of play,
-and go on from the moment they let go exactly as from a [save state][g-state] made at that moment,
-with rewind on until the player turns it off,
-and with a shorter reach only where 60 seconds does not fit a memory floor.
+Rustalgia should let the player take a game back through earlier play,
+at the defaults through at least the last 60 seconds, or less where 60 seconds does not fit a memory floor,
+and go on from the moment they choose exactly as from a [save state][g-state] made at that moment,
+with rewind on until the player turns it off.
 
 ## Rationale
 
@@ -38,22 +38,23 @@ and with a shorter reach only where 60 seconds does not fit a memory floor.
 - Source: seed F-07; [`R1-92`][r192-class]; [`R1-92`][r192-imp]; [`R2-08`][r208-rw]; [`R1-67`][r167-state];
   [`R6-04`][r604-nonum].
   No research note gives a length, or says whether rewind is on at the start;
-  the 60 seconds and the default are the project's own.
+  the 60 seconds and the default rest on the owner's decision of 2026-12-28, made on the project's recommendation.
 
 ## Acceptance criteria
 
 - Given a test program that counts frames, played for 90 seconds with every setting at its default,
-  when the rewind control is held until the game goes back no further,
-  then the count shown is lower than the count at the first press by at least 60 seconds of the console's frames.
-- Given the same program, when the control is held, then every count shown is lower than the one shown before it.
-- Given a run of that program with recorded input, when it is rewound by 300 frames, the control is let go,
-  and the input of the first run from that moment is given again,
+  when the player rewinds until the game goes back no further,
+  then the count shown is lower than the count at the start of the rewind by at least 60 seconds of the console's
+  frames.
+- Given the same program, when the player rewinds, then every count shown is lower than the one shown before it.
+- Given a run of that program with recorded input,
+  when it is rewound by 300 frames and play goes on from there with the input of the first run from that moment,
   then the result is the same at every frame as in the first run.
-- Given a game that has rewound as far as its history reaches, when the control is still held,
-  then the game stands at the oldest moment kept, no error is shown, and it goes on when the control is let go.
-- Given Android's television emulator set to 1 GB, and the console whose [state][g-state] is the largest offered there,
-  when a game plays for 90 seconds with rewind at its default and memory is read,
-  then the limits of [`REQ-0047`][req47] hold, whether or not the first check reaches 60 seconds there.
+- Given a game that has rewound as far as its history reaches, when the player asks to go back further,
+  then the game stands at the oldest moment kept, no error is shown, and it goes on when the player stops rewinding.
+- Given Android's television emulator set to 1 GB,
+  and a test program of the console whose [state][g-state] is the smallest offered there,
+  when the first check is run there, then it passes.
 - Given a build whose rewind reaches 30 seconds on the reference computer, when the first check runs,
   then the check fails.
 
@@ -76,11 +77,14 @@ and with a shorter reach only where 60 seconds does not fit a memory floor.
   The reason given for the default was that a feature that is off is one most players never find,
   and that the memory floors are already checked with rewind on.
 - Seed F-07 reads "Rustalgia should rewind play within the memory floors of Q-12 and Q-14".
-  The control that is held, the 60 seconds, and the default are added here.
-- The 90 seconds and the 300 frames of the checks are the project's own figures.
+  The 60 seconds and the default are added here.
+  How the player goes back, by a control that is held or in another way, is design.
+- The 90 seconds, the 300 frames, and the 30 seconds of the checks are the project's own figures.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
-  The fifth uses Android's television emulator on that computer;
-  a real television with 1 GB is [`REQ-0047`][req47]'s own check, not this file's.
+  The fifth uses Android's television emulator on that computer,
+  and shows that the floor shortens no reach that fits it;
+  that the floor itself holds with rewind on is the fourth check of [`REQ-0047`][req47].
+  A real television with 1 GB is that file's own check too.
 - Turning rewind off, and choosing how much history is kept, is [`REQ-0349`][req349].
 - Where a console's history for 60 seconds does not fit a floor, the reach there is what fits.
   Rustalgia's record of its measurements holds the reach for each console and floor;
@@ -91,10 +95,14 @@ and with a shorter reach only where 60 seconds does not fit a memory floor.
   [`REQ-0238`][req238] holds the case of a state that the player loads; the case of rewind is detail, for RQ2-21.
 - An achievements service's strict mode bars rewind, and [`REQ-0357`][req357] holds that.
   Whether rewind works in an online session is the design of [`REQ-0358`][req358].
-- The control is a shortcut, under [`REQ-0272`][req272].
+- A control for it is a shortcut, under [`REQ-0272`][req272].
 - ADR 0011 also holds the fast copy of a machine that rewind is built on.
 - A frontend that runs Rustalgia as a core has its own rewind; [`REQ-0033`][req33] holds that,
   and this does not bind it.
+- The reach of the statement is the reach at the defaults.
+  It is shorter when the player chooses less history ([`REQ-0349`][req349]), when a device heats ([`REQ-0285`][req285]),
+  and when the system runs short of memory ([`REQ-0286`][req286]).
+- What a rewind does to save data, named above, is among the detail that the roadmap gives RQ2-21.
 
 ## Change log
 

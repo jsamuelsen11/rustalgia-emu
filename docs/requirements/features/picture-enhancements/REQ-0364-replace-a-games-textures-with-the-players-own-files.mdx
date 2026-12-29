@@ -54,7 +54,8 @@ A texture is a picture that a game hands to its console to be drawn on a shape.
 ## Dependencies
 
 - Needs [`REQ-0167`][req167]: nothing about how a picture is drawn changes an emulated result.
-- Needs [`REQ-0088`][req88]: a file that Rustalgia opens reaches nothing beyond the console and its picture.
+- Needs [`REQ-0088`][req88]: "Rustalgia must never let a file it opens run code outside the emulated console,
+  reach a file the player has not chosen, or use the network without a feature the player has turned on".
 - Needs [`REQ-0065`][req65]: Rustalgia ships, downloads, and points to no artwork of a game.
 - Needs [`REQ-0080`][req80]: no network request is made until the player has turned on a feature that needs one.
 
@@ -80,6 +81,13 @@ A texture is a picture that a game hands to its console to be drawn on a shape.
   A change of that rule in a later release would leave a player's pictures unmatched;
   the design says how long a rule is kept.
 - This takes the hand-over of [`REQ-0167`][req167], whose notes record both risks.
+- A picture that the player supplies is data, not code: it is read and drawn, and nothing in it runs.
+  So [`REQ-0088`][req88] binds it unchanged, with no exception such as a filter has.
+- The bars in the statement bind every build, whether or not it draws a player's pictures.
+  [`REQ-0065`][req65], a `must`, holds that no artwork of a game is shipped, downloaded, or pointed to,
+  and a picture made from a game's texture is such artwork.
+  The bar on a shared store of a game's drawing programs is held by this file alone, at this file's priority;
+  the pull request tells the owner so.
 
 ## Change log
 

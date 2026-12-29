@@ -20,7 +20,7 @@ so that the games trade and play together as they did over the console's own lin
 ## Rationale
 
 - Some games can only be finished, or only be played by two, over a link (from memory).
-  For handhelds "Local link play is the expected multiplayer form" ([`R1-92`][r192-class]).
+  For handhelds "Local link play is the expected multiplayer form" (an inference of the note, [`R1-92`][r192-class]).
 - A link is too quick for a network: a byte between two of the oldest handhelds "takes 0.98 ms" ([`R2-09`][r209-hw]),
   and the research concludes that "link timing cannot survive a network" ([`R2-09`][r209-rec]).
   So both consoles run on one device, and a session over a network runs both on every player's device.
@@ -57,7 +57,7 @@ so that the games trade and play together as they did over the console's own lin
 ## Notes
 
 - Proposed as `provisional`: the design of the feature confirms it, and RQ2-21 writes its detail,
-  such as more than two consoles, an adapter for four, wireless links,
+  such as more than two consoles, an adapter for four, which consoles had a wireless link,
   and how two pictures are shown and two sets of controls given.
 - The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation that this stays a `could`,
   as in its seed, though the research calls local link play the expected form for handhelds.
@@ -72,6 +72,8 @@ so that the games trade and play together as they did over the console's own lin
   so [`REQ-0098`][req98] asks that a player have both before it is sent to them.
 - This takes the hand-overs of [`REQ-0002`][req2], [`REQ-0135`][req135], and [`REQ-0175`][req175].
 - ADR 0009 has link data pass between a core and its host, and ADR 0010 has linked machines stop between frames.
+- Wireless play between two emulated consoles on one device, as on the DS and the PSP, is this file's kind of link;
+  [`REQ-0012`][req12] and [`REQ-0022`][req22] handed it over.
 
 ## Change log
 
@@ -88,3 +90,5 @@ so that the games trade and play together as they did over the console's own lin
 [req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
 [req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req12]: ../../emulation/consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req22]: ../../emulation/consoles-and-models/REQ-0022-emulate-the-psp.mdx

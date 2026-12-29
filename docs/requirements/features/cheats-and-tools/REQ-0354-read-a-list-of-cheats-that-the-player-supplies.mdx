@@ -49,7 +49,8 @@ if the player had entered it, while it ships, fetches, and points to no such fil
 
 - Serves [`REQ-0353`][req353]: the codes that the player enters, which a file hands over many at a time.
 - Needs [`REQ-0064`][req64]: Rustalgia ships no list of codes.
-- Needs [`REQ-0088`][req88]: a file that Rustalgia opens reaches nothing beyond the console.
+- Needs [`REQ-0088`][req88]: "Rustalgia must never let a file it opens run code outside the emulated console,
+  reach a file the player has not chosen, or use the network without a feature the player has turned on".
 - Needs [`REQ-0080`][req80]: no network request is made until the player has turned on a feature that needs one.
 
 ## Notes
@@ -68,6 +69,11 @@ if the player had entered it, while it ships, fetches, and points to no such fil
 - Whether a file with a line that cannot be read is taken without that line or refused whole is design;
   the third check asks only that the line is named.
 - No seed holds this.
+- The three codes and the one line of four in the checks are the project's own figures.
+- The bars in the statement bind every build, whether or not it reads such a file.
+  [`REQ-0064`][req64], a `must`, holds that no list is shipped.
+  That none is fetched and none is pointed to is held by this file alone, at this file's priority;
+  the pull request tells the owner so.
 
 ## Change log
 

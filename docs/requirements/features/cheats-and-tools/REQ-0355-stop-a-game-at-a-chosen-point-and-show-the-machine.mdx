@@ -23,8 +23,9 @@ and go on, with nothing in the machine changed by the looking.
 - People who write programs for the old consoles, and people who find faults in Rustalgia,
   need to see inside the emulated machine (inference).
   Of the twelve popular emulators studied, a debugger or developer tools are in "8
-  (three partial)"
-  ([`R1-92`][r192-base]); the research calls it "for developers, not players (inference)" ([`R1-92`][r192-imp]).
+  (three partial)",
+  a count that is an inference of the note ([`R1-92`][r192-base]); the research calls it "for developers, not players
+  (inference)" ([`R1-92`][r192-imp]).
 - The stops the studied tools offer are of these kinds.
   One emulator's "watchpoints are write, read, read-write, change, and write-that-changes" ([`R2-14`][r214-bp]).
 - Looking must not disturb: one project's notes ask that memory reads "should not affect the game" ([`R2-14`][r214-bp]).
@@ -70,13 +71,14 @@ and go on, with nothing in the machine changed by the looking.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
 - This file looks into the emulated machine, not into Rustalgia itself.
 - Rustalgia may take commands for this from a debugger in another program on the same device.
-  That is off until the player turns it on, and [`REQ-0093`][req93] binds it; the sixth check guards the default.
+  That is off until the player turns it on; [`REQ-0093`][req93] binds it and holds the check of the default.
 - **Legal risk:** what such a tool writes to a file can copy part of a game.
   The research names "a trace that prints instruction bytes" and "a graphics dump of a commercial game" among things
   that "each copy part of the game" (an inference of [`R2-14`][r214-legal]).
   This file asks for nothing to be written to a file; what the detail allows is for RQ2-21, with this risk before it.
 - An achievements service's strict mode bars the tool, and [`REQ-0357`][req357] holds that.
 - ADR 0009 holds how a machine is stopped and looked at.
+- The ten looks and the twenty stops of the checks are the project's own figures.
 
 ## Change log
 

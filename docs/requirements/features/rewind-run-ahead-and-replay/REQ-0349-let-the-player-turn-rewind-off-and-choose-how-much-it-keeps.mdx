@@ -16,8 +16,7 @@ date: 2026-12-28
 Rustalgia should let the player turn rewind off, for every game, for the games of one console, or for one game,
 and choose how much history it keeps, and with rewind off should hold no history for rewind.
 The history for rewind is the earlier moments of play that are kept so that the player can go back through them;
-the one recent copy of a game that Rustalgia keeps so as to recover from a failure of its own is not part of it,
-and is kept whether rewind is on or off.
+the one recent copy of a game that Rustalgia keeps so as to recover from a failure of its own is not part of it.
 
 ## Rationale
 
@@ -38,7 +37,7 @@ and is kept whether rewind is on or off.
 
 - Given rewind turned off for every game, and a test program that counts frames played for two minutes,
   when Rustalgia's own report of its memory is read, then it shows nothing held for rewind,
-  and holding the rewind control takes the game back by no frame.
+  and asking to rewind takes the game back by no frame.
 - Given rewind turned off for the games of one console only,
   when a test program of that console and one of another console are each played for two minutes,
   then the report shows nothing held for rewind for the first, and the second can be rewound.
@@ -48,20 +47,17 @@ and is kept whether rewind is on or off.
   then within 1 second the report shows nothing held for rewind.
 - Given the player's choice of half the history that Rustalgia keeps by default, and a game played for two minutes,
   when the report is read, then it shows no more held for rewind than half of what it shows at the default.
-- Given Android's television emulator set to 1 GB and the player's choice of the most history Rustalgia offers,
-  when a game plays for two minutes, then the limits of [`REQ-0047`][req47] hold.
 - Given a build that goes on keeping history with rewind turned off, when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Serves [`REQ-0348`][req348]: rewind, which this file lets the player limit or do without.
 - Needs [`REQ-0244`][req244]: a choice made for every game, for one console, or for one game.
-- Needs [`REQ-0047`][req47]: the memory floor that the largest choice must still keep.
 
 ## Notes
 
 - Not proposed as `provisional`: the checks need only the reference computer, which is owned,
-  the project's own test programs, and, for the sixth, Android's television emulator on that computer.
+  and the project's own test programs.
 - The checks read Rustalgia's own report of its memory, which a developer's build gives, as [`REQ-0286`][req286] does.
 - **What turning rewind off does not stop.**
   With rewind off, Rustalgia still keeps one recent copy of the running game,
@@ -69,19 +65,21 @@ and is kept whether rewind is on or off.
   ADR 0017 holds that: "The host keeps a snapshot for this even when rewind is off,
   and writes a recovery save from time to time", and it records the cost as a risk:
   "keeping a snapshot when rewind is off costs time each frame, and no source measures a clone's cost".
-  `REQ-0338`, which RQ2-07 writes, depends on that copy.
+  `REQ-0338`, the file on losing no more than two minutes of play, which RQ2-07 writes, depends on that copy.
   So the owner's aim is met in part: turning rewind off frees the whole history, and one copy is still made.
 - The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation put to them:
   that this file says nothing against the recovery copy, and that there is no second switch to stop it.
-  A second switch would let a player turn off what `REQ-0338` promises, and would depart from the ADR's sentence above.
+  A second switch would let a player turn off what that file promises, and would depart from the ADR's sentence above.
 - Whether the player chooses the amount as a length of play or as an amount of memory is design.
   The fifth check compares memory because the report gives it either way.
-- The 1 second of the fourth check, and the two minutes and the one minute, are the project's own figures.
+- The 1 second of the fourth check, the half of the fifth, and the two minutes and the one minute,
+  are the project's own figures.
 - That rewind is on when the player has changed nothing is [`REQ-0348`][req348]'s.
 - This takes the hand-overs of [`REQ-0286`][req286], whose notes record the owner's earlier request,
   and of [`REQ-0229`][req229], which left to this item how much memory the history takes.
 - History that Rustalgia gives up by itself when the system runs short of memory is [`REQ-0286`][req286]'s.
 - No seed holds this.
+- The largest choice of history still keeps the memory floors; [`REQ-0047`][req47] holds that, with rewind on.
 
 ## Change log
 

@@ -23,8 +23,9 @@ off by default and with no emulated result changed.
 - A picture drawn in three dimensions for a small screen shows coarse edges on a large one,
   and can be drawn finer from the same shapes (inference).
 - Players of such consoles expect it: of the twelve popular emulators studied, upscaling or replacement art is in "8
-  (three partial)"
-  ([`R1-92`][r192-base]), and it "is recorded in seven of the nine surveys of 3D-capable families"
+  (three partial)",
+  a count that is an inference of the note, ([`R1-92`][r192-base]),
+  and it "is recorded in seven of the nine surveys of 3D-capable families", also an inference there
   ([`R1-92`][r192-class]).
 - The emulators that have it start without it: three studied "all start at native resolution" ([`R2-05`][r205-acc]).
 - It breaks some games, which "were made to run at exactly 480x272 and only tested at
@@ -52,7 +53,6 @@ off by default and with no emulated result changed.
 
 - Needs [`REQ-0167`][req167]: a higher resolution inside changes no emulated result.
 - Needs [`REQ-0168`][req168]: the picture at the console's own resolution, which this departs from only by choice.
-- Needs [`REQ-0247`][req247]: at the defaults a game is given the console as it was.
 
 ## Notes
 
@@ -60,8 +60,9 @@ off by default and with no emulated result changed.
   with the first console that draws in three dimensions, and RQ2-21 writes its detail, such as the multiples offered.
 - The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
 - Seed F-20 reads "Rustalgia could render 3D systems at a multiple of their native resolution".
-  That it is off by default is added here; three studied emulators start so,
-  and [`REQ-0247`][req247] asks it of every choice that departs from the console.
+  That it is off by default is added here, since three studied emulators start so.
+  [`REQ-0247`][req247] does not bind it:
+  that file says "A picture enhancement changes no result" and "is not bound here".
 - Every check runs on the reference computer, which is owned, and its graphics chip,
   with the project's own test programs.
   A phone's graphics chip is checked with the test phones, which are planned and not yet owned.
@@ -69,13 +70,15 @@ off by default and with no emulated result changed.
   Rustalgia ships no entry that changes how one game is emulated ([`REQ-0204`][req204]), so such a fault stays,
   and the player can go back to the console's own resolution.
 - A device that heats may have the multiple lowered, as [`REQ-0285`][req285] allows, and the player is told.
-- This takes the hand-overs of [`REQ-0167`][req167], [`REQ-0168`][req168], and [`REQ-0247`][req247].
+- This takes the hand-overs of [`REQ-0167`][req167] and [`REQ-0168`][req168],
+  and answers [`REQ-0247`][req247]'s note on what an enhancement does.
 - Two enhancements are asked by no file:
   a picture made brighter or wider in colour than the console's own on an HDR display,
   which [`REQ-0218`][req218] handed over, and showing more than a console's picture hardware could,
   such as more sprites on a line.
   The owner agreed on 2026-12-28 to the recommendation to write no file for either;
   [`REQ-0167`][req167] binds either if it is ever made.
+- The multiples of two and three in the checks are the project's own figures.
 
 ## Change log
 

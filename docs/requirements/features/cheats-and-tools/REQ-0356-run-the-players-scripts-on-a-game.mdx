@@ -14,7 +14,9 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia could run a script that the player supplies and let it read a running game's memory at each frame.
+Rustalgia could run a script that the player supplies, only when the player asks for it,
+let it read a running game's memory at each frame, and stop a script that fails or does not hand back,
+with the game going on.
 
 ## Rationale
 
@@ -35,12 +37,12 @@ Rustalgia could run a script that the player supplies and let it read a running 
   when the program plays for 600 frames, then the script reports, for each frame, the value the program wrote.
 - Given a replay of a test program recorded with no script, when it is played with that script running,
   then the emulated result is the same at every frame.
-- Given a script that tries to open a file of the device, to make a network request, and to start another program,
-  with none of these allowed to it, when it runs, then each is refused, and the game goes on.
-- Given a script that never hands back, or that fails, when it runs, then Rustalgia stops the script within 1 second,
-  says why, and the game goes on.
-- Given every setting at its default, when a game is started from a file, a state, or a recording, then no script runs.
-- Given a build in which a script reads a file of the device unasked, when the third check runs, then the check fails.
+- Given a script that never hands back, and one that fails, when each runs,
+  then Rustalgia stops the script within 1 second, says why, and the game goes on.
+- Given every setting at its default, and a script beside a game's file, when the game is started from its file,
+  from a state, or from a recording, then no script runs.
+- Given a build in which a file that is opened starts a script by itself, when the fourth check runs,
+  then the check fails.
 
 ## Dependencies
 
@@ -62,7 +64,7 @@ Rustalgia could run a script that the player supplies and let it read a running 
 - A tool in another program that drives Rustalgia by commands is under [`REQ-0093`][req93],
   off until the player turns it on.
 - **Risk:** a script from a stranger is a program from a stranger.
-  [`REQ-0094`][req94] keeps it inside the game unless the player allows more, and the third check guards that.
+  [`REQ-0094`][req94] keeps it inside the game unless the player allows more, and holds the checks of that.
 - An achievements service's strict mode bars scripts, and [`REQ-0357`][req357] holds that.
 
 ## Change log

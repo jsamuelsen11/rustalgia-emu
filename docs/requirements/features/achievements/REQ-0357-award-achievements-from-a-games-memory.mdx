@@ -16,6 +16,7 @@ date: 2026-12-28
 
 For a player who signs in to an achievements service,
 Rustalgia could award what that service defines for the game being played, from conditions on the game's memory,
+keeping progress towards an award in a [save state][g-state],
 showing the service's words and downloading none of its pictures,
 and under the service's strict mode could refuse every aid that the service bars, saying why.
 An achievements service is one that others than the project run,
@@ -24,7 +25,8 @@ which defines goals for games and records which of them a player has met.
 ## Rationale
 
 - Some players want goals for old games, and a record of them that others can see (inference).
-  Achievements "are stated for eight of 30" of the emulators studied ([`R1-92`][r192-base]).
+  Achievements "are stated for eight of 30" of the emulators studied, counted from the note's own table
+  ([`R1-92`][r192-base]).
 - The service asks little of an emulator: a way to read "bytes at an achievement address",
   a way to send a request "and hands back the reply",
   and that it "saves and restores the client's progress with states" ([`R2-14`][r214-ach]).
@@ -35,7 +37,7 @@ which defines goals for games and records which of them a player has met.
   ([`R2-14`][r214-hc]; the second is secondary there).
   Faster play is allowed, as "the only accepted exception" ([`R2-14`][r214-hc]).
 - One studied emulator "scatters its checks",
-  and its own comment admits that turning the mode off in one place "doesn't do much
+  and its own comment admits that turning the mode off in what the note calls "server mode" "doesn't do much
   as it can be re-enabled" ([`R2-14`][r214-hc]).
   So the need is stated whole here: every barred aid is refused.
 - The service's pictures for a game are often made from the game's own art (from memory; the research does not say).
@@ -52,8 +54,6 @@ which defines goals for games and records which of them a player has met.
   to play slower, to step one frame, to turn on a cheat, to stop the game with the debugger, to run a script,
   and to play back a recording, each where the build offers it, then each is refused,
   and Rustalgia says that strict mode is why; and playing faster is not refused.
-- Given every setting at its default and no player signed in, when a game is played and all traffic is recorded,
-  then Rustalgia has made no network request.
 - Given all traffic recorded while the first two checks run, when it is read,
   then Rustalgia has asked the stand-in for no picture,
   though the stand-in offers one for the game and one for the achievement.
@@ -96,9 +96,9 @@ which defines goals for games and records which of them a player has met.
   [`REQ-0092`][req92] holds the last.
   The first means that this feature can be lost by a decision that is not the project's.
 - [`REQ-0199`][req199] covers a service that the project runs, and this service is run by others.
-  The sixth check asks the same of it: only the feature is lost.
-- Saying beside an aid that strict mode has turned it off follows the general rule of `REQ-0342`, which RQ2-07 writes;
-  the second check asks only that the refusal gives its reason.
+  The fifth check asks the same of it: only the feature is lost.
+- Saying beside an aid that strict mode has turned it off follows `REQ-0342`, the general rule on saying what failed,
+  which RQ2-07 writes; the second check asks only that the refusal gives its reason.
 - The words the service sends may name a game.
   Rustalgia shows them as the service gave them and ships none, so [`REQ-0204`][req204] is not touched.
 - The layout of memory that the service expects of each console is for RQ2-21, as [`REQ-0133`][req133] notes.
@@ -109,6 +109,8 @@ which defines goals for games and records which of them a player has met.
 - ADR 0011 makes room in a state for "the active cheats and achievement progress".
 - A frontend that runs Rustalgia as a core has its own achievements; [`REQ-0033`][req33] holds that,
   and this does not bind it.
+- That no request is made before the player signs in is [`REQ-0080`][req80]'s, with its own check.
+- That a state keeps a player's progress answers the hand-over in the guide of the states folder.
 
 ## Change log
 

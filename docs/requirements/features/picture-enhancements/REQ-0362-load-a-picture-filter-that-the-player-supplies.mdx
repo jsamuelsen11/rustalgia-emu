@@ -13,8 +13,10 @@ date: 2026-12-28
 
 ## Statement
 
-Rustalgia could load a filter for the picture that the player supplies, which can change only the picture that is shown,
-while it ships no filter whose licence does not let it be given away with Rustalgia.
+Rustalgia could load a filter for the picture that the player supplies,
+giving it only the game's picture and taking from it only a picture, so that it reaches no file, no network,
+and no other memory, and refusing a filter that tries to,
+while it ships no filter that the project has no right to give away.
 A filter is a file that says how the picture of a game is changed on its way to the display.
 
 ## Rationale
@@ -26,7 +28,8 @@ A filter is a file that says how the picture of a game is changed on its way to 
   One collection "has no detected licence", another carries "licences per shader",
   and one filter's header "carries no licence notice in its first lines" ([`R2-04`][r204-screen]).
 - Letting the player bring a filter gives them every look, while the project ships only what it may (inference).
-- A filter is a small program from a stranger, so it must reach nothing but the picture ([`REQ-0088`][req88]).
+- A filter is a small program from a stranger, so it must reach nothing but the picture.
+  [`REQ-0088`][req88] notes that "A filter for the picture is code too, and runs on the graphics processor".
 - Source: [`R1-92`][r192-class]; [`R2-04`][r204-screen]; [`REQ-0088`][req88], which hands the question over.
   No seed holds it, and no research note asks for it by name; that it is offered is the project's judgement.
 
@@ -41,14 +44,22 @@ A filter is a file that says how the picture of a game is changed on its way to 
   then Rustalgia refuses it, says why, shows the picture without it, and the game goes on.
 - Given a filter made to take a second to draw each picture, when a test program plays with it,
   then the emulated result is still the same at every frame, and the player can take the filter off again.
-- Given every file of a release, when each filter among them is read, then it names a licence,
-  and the licence is one on the project's list of those that let a file be given away with Rustalgia.
+- Given made-up filters that each try one thing more, to read a file of the device, to make a network request,
+  and to read memory other than the picture handed to it, when the player hands each over, then Rustalgia refuses each,
+  says why, shows the picture without it, and the file, the request, and the memory are untouched.
+- Given every file of a release, when each filter among them is looked up in the record
+  that [`REQ-0057`][req57] asks for, then it has a recorded origin and the licence or right under
+  which it is given away.
 - Given a build in which a filter that cannot be loaded stops the game, when the third check runs, then the check fails.
 
 ## Dependencies
 
 - Serves [`REQ-0361`][req361]: the looks of old screens, to which a player's own filter adds.
-- Needs [`REQ-0088`][req88]: a file that Rustalgia opens reaches nothing beyond the console and its picture.
+- Needs [`REQ-0088`][req88]: "Rustalgia must never let a file it opens run code outside the emulated console,
+  reach a file the player has not chosen, or use the network without a feature the player has turned on";
+  that file has a picture filter that the player supplies held by this one instead.
+- Needs [`REQ-0057`][req57]: Rustalgia ships only material that the project has the right to give away,
+  and keeps the record of each file's licence.
 - Needs [`REQ-0167`][req167]: nothing about how a picture is shown changes an emulated result.
 
 ## Notes
@@ -62,13 +73,19 @@ A filter is a file that says how the picture of a game is changed on its way to 
   A phone's graphics chip is checked with the test phones, which are planned and not yet owned.
 - **Legal risk, recorded:** filters "travel between projects as small files (inference)" ([`R2-04`][r204-screen]),
   and a collection that others keep holds files under many licences and under none.
-  Rustalgia loads what the player chose and ships only what the fifth check passes.
+  Rustalgia loads what the player chose and ships only what the sixth check passes.
   Using the form that such a collection is written in would make the collection usable by players; whether to is design,
   with this risk before it.
 - The second and fourth checks rest on [`REQ-0167`][req167]: a slow filter may make the picture late,
   and never changes the game.
 - The one second of the fourth check is the project's own figure.
 - This takes the hand-over of [`REQ-0088`][req88].
+- The owner decided on 2026-12-28, asked by name and shown the words of [`REQ-0088`][req88],
+  that a player's filter is allowed, tightly limited, with an exception in that file.
+  A filter is code that runs outside the emulated console, on the graphics chip, which that file otherwise forbids;
+  the limit in the statement here, and the fifth check, are what stands in its place.
+- The bar on shipping binds every build, whether or not it loads a player's filter; [`REQ-0057`][req57], a `must`,
+  holds it, and the list of licences is in the record that file asks for.
 
 ## Change log
 
