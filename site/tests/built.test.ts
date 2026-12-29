@@ -729,6 +729,7 @@ describe('the look of every page', async () => {
       ['astro-mermaid', 'astro-mermaid/LICENSE'],
       ['Mermaid', 'mermaid/LICENSE'],
       ['Pagefind', 'pagefind/LICENSE/LICENSE'],
+      ['Panzoom', '@panzoom/panzoom/MIT-License.txt'],
       ['Pixelarticons', 'pixelarticons/LICENSE'],
       ['Rolldown', 'rolldown/LICENSE'],
       ['Vite', 'vite/LICENSE.md'],
