@@ -1,6 +1,7 @@
 /** The index tables of four folder guides: which page has one, its columns, and its rows. */
 import type { DocKind, DocRecord } from './doc-records';
 import { progressOf } from './progress';
+import type { SortKind } from './row-sort';
 import { STATUSES, type Status } from './status';
 
 const LABELS = {
@@ -15,6 +16,18 @@ const LABELS = {
 } as const;
 
 export type ColumnKey = keyof typeof LABELS;
+
+/** How the values of each column compare. */
+export const SORT_KINDS: Record<ColumnKey, SortKind> = {
+  id: 'natural',
+  title: 'text',
+  category: 'text',
+  priority: 'priority',
+  folder: 'text',
+  progress: 'natural',
+  status: 'status',
+  date: 'date',
+};
 
 export interface IndexRow extends Partial<Record<ColumnKey, string>> {
   route: string;

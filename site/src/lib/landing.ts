@@ -2,6 +2,7 @@
 import { mdxToMdast } from 'satteri';
 import type { DocKind, DocRecord } from './doc-records';
 import { childrenOf, textOf } from './glossary';
+import { FLOOR, inWindow } from './recent-window';
 import { STATUSES, type Status } from './status';
 
 interface KindCount {
@@ -44,12 +45,16 @@ export function countsByKind(records: DocRecord[]): KindCount[] {
   });
 }
 
-/** The latest documents that have a status: newest `date` first, then by route. One without a date comes last. */
-export function recentDocs(records: DocRecord[], limit: number): DocRecord[] {
-  return records
-    .filter(({ status }) => status !== undefined)
-    .toSorted((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || byRoute(a, b))
-    .slice(0, limit);
+/** Documents with a status, dated within `days` before `today`, newest first; never fewer than `floor`. */
+export function recentWindow(records: DocRecord[], today: string, days = 90, floor = FLOOR): DocRecord[] {
+  const dated = records
+    .filter(
+      (record): record is DocRecord & { date: string } => record.status !== undefined && record.date !== undefined,
+    )
+    .toSorted((a, b) => b.date.localeCompare(a.date) || byRoute(a, b));
+  const inside = dated.filter(({ date }) => inWindow(date, today, days));
+  // The newest come first, so those inside the window are the first of the list.
+  return dated.slice(0, Math.max(inside.length, floor));
 }
 
 /** What each status means, from the first table in the "Status" section of `docs/index.mdx`. */

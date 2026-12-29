@@ -1,7 +1,8 @@
 /*
  * The site's tokens. Warm paper is the default; Cozy night applies when <html> has data-theme="dark".
  * Every colour of the site is named here, and no component names one: Stylelint checks that.
- * `--font-display` and `--font-body` come from the Fonts feature, set up in astro.config.ts.
+ * The `--font-*` of the typefaces come from the Fonts feature, set up in astro.config.ts. base.css gives the sizes,
+ * widths, and text typeface of a reader's choice.
  */
 :root {
   color-scheme: light;
@@ -48,6 +49,34 @@
   --tone-leaf: #7dbb5e;
   --tone-sky: #6aa5ec;
 
+  /*
+   * The tones of the boxes of a diagram: a tinted fill for words in the text colour, at 4.5 or more, and an edge at 3
+   * or more on the page, the panel, every group, and its own fill, where an icon has the colour of the edge. A group
+   * is paler than a box of its tone. diagram-css.ts says which box takes which.
+   *
+   * A group inside a group has the last two drawn over its parent's fill, which makes it a step lighter. The words
+   * keep 4.5 to three groups inside an outer one; more would need a lower opacity, and the test to count them.
+   */
+  --diagram-rust-fill: #fbd8c3;
+  --diagram-rust-edge: #b8440c;
+  --diagram-rust-group: #feece1;
+  --diagram-gold-fill: #f7e1a1;
+  --diagram-gold-edge: #8a5f06;
+  --diagram-gold-group: #fbefc6;
+  --diagram-violet-fill: #e1d5f8;
+  --diagram-violet-edge: #7350c4;
+  --diagram-violet-group: #f1eafc;
+  --diagram-leaf-fill: #d2e7c2;
+  --diagram-leaf-edge: #3d7529;
+  --diagram-leaf-group: #e8f3de;
+  --diagram-sky-fill: #cde1f9;
+  --diagram-sky-edge: #2a66b0;
+  --diagram-sky-group: #e6f0fc;
+  --diagram-neutral-fill: #e9e0ee;
+  --diagram-neutral-edge: #6b5d84;
+  --diagram-inner: var(--color-raised);
+  --diagram-inner-opacity: 55%;
+
   /* Three stripes, 6 pixels high in all, along the top bar and the footer. */
   --stripes: linear-gradient(var(--tone-gold) 0 2px, var(--tone-rust) 2px 4px, var(--tone-violet) 4px);
 
@@ -84,9 +113,11 @@
 
   /*
    * The pixel frame: four hard shadows, one to a side, so the corners are missing as on a sprite.
-   * It takes no room in the layout. `--frame-tall` has a side below it, as something that stands up from the page.
+   * It takes no room in the layout. `--frame-faint` is for what cannot be used now. `--frame-tall` has a side below it,
+   * as something that stands up from the page.
    */
   --frame: 0 -2px var(--color-edge), 0 2px var(--color-edge), -2px 0 var(--color-edge), 2px 0 var(--color-edge);
+  --frame-faint: 0 -2px var(--color-line), 0 2px var(--color-line), -2px 0 var(--color-line), 2px 0 var(--color-line);
   --frame-tall: var(--frame), 0 6px var(--color-shade);
   --frame-action:
     0 -2px var(--color-action), 0 2px var(--color-action), -2px 0 var(--color-action), 2px 0 var(--color-action);
@@ -130,8 +161,16 @@
     80% 30%
   );
 
-  /* The width of a column of text: about 70 characters to a line, and under 80, by measurement. */
-  --measure: 35.25rem;
+  /* The size of the words of a document and of its tables, and the height of their lines. */
+  --text-size: 1rem;
+  --line-spacing: 1.55;
+
+  /*
+   * The width of a column of text, which is the document's beside both panels: about 100 characters to a line.
+   * `--measure-wide` is its width with a panel closed.
+   */
+  --measure: 44rem;
+  --measure-wide: 44rem;
 }
 
 /* Paper is light: a dark page is printed in the light colours, as its dark surfaces are left out in print. */
@@ -157,6 +196,25 @@
     --color-mark: #6b4a1a;
     --color-plank: #7d4a30;
     --color-plank-side: #4d2a1c;
+    --diagram-rust-fill: #5a2a26;
+    --diagram-rust-edge: #ff8f57;
+    --diagram-rust-group: #3b2034;
+    --diagram-gold-fill: #4c3a14;
+    --diagram-gold-edge: #eeb035;
+    --diagram-gold-group: #33291f;
+    --diagram-violet-fill: #43307a;
+    --diagram-violet-edge: #b79cf0;
+    --diagram-violet-group: #322562;
+    --diagram-leaf-fill: #24452f;
+    --diagram-leaf-edge: #7dbb5e;
+    --diagram-leaf-group: #1b322b;
+    --diagram-sky-fill: #1f3d6b;
+    --diagram-sky-edge: #6aa5ec;
+    --diagram-sky-group: #1c2c55;
+    --diagram-neutral-fill: #362c5a;
+    --diagram-neutral-edge: #9d8fca;
+    --diagram-inner: var(--color-text);
+    --diagram-inner-opacity: 8%;
     --astro-code-token-comment: #a79dc2;
     --astro-code-token-keyword: #e29bf0;
     --astro-code-token-string: #a4d68a;

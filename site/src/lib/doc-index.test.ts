@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { docIdOf } from './doc-ids';
-import { indexFor } from './doc-index';
+import { indexFor, SORT_KINDS } from './doc-index';
 import { kindOf, type DocRecord } from './doc-records';
 import { routeFor } from './routes';
 
@@ -92,5 +92,20 @@ describe('indexFor', () => {
       { status: 'draft', count: 1 },
       { status: 'approved', count: 2 },
     ]);
+  });
+});
+
+describe('SORT_KINDS', () => {
+  it('says how each column compares', () => {
+    expect(SORT_KINDS).toEqual({
+      id: 'natural',
+      title: 'text',
+      category: 'text',
+      priority: 'priority',
+      folder: 'text',
+      progress: 'natural',
+      status: 'status',
+      date: 'date',
+    });
   });
 });

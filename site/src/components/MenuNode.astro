@@ -1,0 +1,114 @@
+---
+import type { MenuNode as Folder } from '../lib/nav';
+import { pageUrl } from '../lib/urls';
+import MenuNode from './MenuNode.astro';
+
+interface Props {
+  node: Folder;
+  /** The route of the page being shown. */
+  current?: string | undefined;
+}
+
+const { node, current } = Astro.props;
+/** True when the page is this folder or lies below it. */
+const holds = current?.startsWith(node.href) ?? false;
+/** The page's own link is marked as the page. Failing that, the link of the nearest folder here that holds it. */
+const nearest = holds && !node.children.some((child) => current?.startsWith(child.href));
+const mark = current === node.href ? 'page' : nearest ? 'true' : undefined;
+const list = `below-${node.href.split('/').filter(Boolean).join('-')}`;
+---
+
+<li>
+  <a href={pageUrl(node.href)} aria-current={mark}>
+    {node.label}
+  </a>
+  {node.children.length > 0 && (
+    <>
+      <button
+        type="button"
+        class="expand caret"
+        aria-expanded={holds ? 'true' : 'false'}
+        aria-controls={list}
+        aria-label={`${node.label} pages`}
+        data-expand
+      />
+      <ul id={list} hidden={!holds}>
+        {node.children.map((child) => (
+          <MenuNode node={child} current={current} />
+        ))}
+      </ul>
+    </>
+  )}
+</li>
+
+<style>
+  /* The link and its button share a line, and the folders below take the lines after it. */
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+  }
+
+  a {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.75rem;
+    border-left: 4px solid transparent;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-left-color: var(--color-action);
+    background: var(--color-panel);
+  }
+
+  a[aria-current] {
+    border-left-color: var(--color-action);
+    background: var(--color-panel);
+    color: var(--color-action-text);
+    font-weight: 600;
+  }
+
+  .expand {
+    display: grid;
+    place-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .expand:hover {
+    color: var(--color-action);
+  }
+
+  /* The caret points to the side while the folder is closed, as the sidebar's does. */
+  .expand[aria-expanded='false']::before {
+    rotate: -90deg;
+  }
+
+  /* The outline stays inside, because the menu cuts off what is outside it. */
+  a:focus-visible,
+  .expand:focus-visible {
+    outline-offset: -3px;
+  }
+
+  ul {
+    flex-basis: 100%;
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+
+  /* Forced colours paint every border, so the mark of the current page needs a line of its own. */
+  @media (forced-colors: active) {
+    a[aria-current] {
+      text-decoration: underline;
+    }
+  }
+</style>

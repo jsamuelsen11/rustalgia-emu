@@ -1,7 +1,7 @@
 ---
-// Every document of one kind, in a table that can be filtered. The filter is hidden until the script runs: without
-// scripts the table shows every row.
-import type { DocIndex } from '../lib/doc-index';
+// Every document of one kind, in a table that can be filtered and sorted. The filter is hidden until the script runs,
+// and the script makes the headings into buttons: without scripts the table shows every row, in the order it is built.
+import { SORT_KINDS, type DocIndex } from '../lib/doc-index';
 import { pageUrl } from '../lib/urls';
 import StatusBadge from './StatusBadge.astro';
 
@@ -27,6 +27,24 @@ const { name, columns, rows, statuses } = Astro.props.index;
         ))}
       </select>
     </label>
+    <!-- For a narrow table, which hides some headings and their buttons with them. -->
+    <div class="sorting">
+      <label>
+        Sort by
+        <select class="input" name="index-sort" data-index-sort>
+          <option value="">default order</option>
+          {columns.map(({ key, label }) => (
+            <option value={key}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <button type="button" class="button" data-index-direction>
+        Ascending
+      </button>
+    </div>
+    <button type="button" class="button" data-index-reset>
+      Reset
+    </button>
     <p class="count" role="status" data-index-count>{`${String(rows.length)} of ${String(rows.length)}`}</p>
   </div>
   <div class="scroller" data-index-scroller>
@@ -34,7 +52,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
       <thead>
         <tr>
           {columns.map(({ key, label }) => (
-            <th scope="col" class={key}>
+            <th scope="col" class={key} data-key={key} data-sort-kind={SORT_KINDS[key]}>
               {label}
             </th>
           ))}
@@ -44,7 +62,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
         {rows.map((row) => (
           <tr data-status={row.status ?? ''}>
             {columns.map(({ key }) => (
-              <td class={key}>
+              <td class={key} data-value={key === 'progress' ? row.progress : undefined}>
                 {key === 'title' ? (
                   <a href={pageUrl(row.route)}>{row.title}</a>
                 ) : key === 'status' ? (
@@ -69,38 +87,149 @@ const { name, columns, rows, statuses } = Astro.props.index;
   <!-- Inside the section, so that everything the table adds to a guide is in one element. -->
   <script>
     import { matches } from '../lib/row-filter';
+    import { readState, sortRows, writeState, type Direction, type SortKind } from '../lib/row-sort';
+    import { STATUSES } from '../lib/status';
 
     const index = document.querySelector<HTMLElement>('[data-index]');
     const filter = index?.querySelector<HTMLElement>('[data-index-filter]');
     const text = index?.querySelector<HTMLInputElement>('[data-index-text]');
     const status = index?.querySelector<HTMLSelectElement>('[data-index-status]');
+    const sortBy = index?.querySelector<HTMLSelectElement>('[data-index-sort]');
+    const turn = index?.querySelector<HTMLButtonElement>('[data-index-direction]');
+    const reset = index?.querySelector<HTMLButtonElement>('[data-index-reset]');
     const count = index?.querySelector<HTMLElement>('[data-index-count]');
+    const body = index?.querySelector('tbody');
 
-    if (index && filter && text && status && count) {
-      const rows = [...index.querySelectorAll<HTMLTableRowElement>('tbody tr')].map((element) => ({
-        element,
-        // The cells apart, so that no word runs from the end of one into the next.
-        text: [...element.cells].map((cell) => cell.textContent.trim()).join(' '),
-        status: element.dataset['status'] ?? '',
-      }));
-      const apply = (): void => {
+    if (index && filter && text && status && sortBy && turn && reset && count && body) {
+      const headings = [...index.querySelectorAll('th')].map((element) => {
+        const key = element.dataset['key'] ?? '';
+        const label = element.textContent.trim();
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        element.replaceChildren(button);
+        return { element, button, key, label, kind: element.dataset['sortKind'] as SortKind };
+      });
+      const keys = headings.map(({ key }) => key);
+      // In the order of the built table, which each row keeps as its position.
+      const rows = [...body.rows].map((element, position) => {
+        const cells = [...element.cells];
+        return {
+          element,
+          position,
+          cells: Object.fromEntries(
+            cells.map((cell, column) => [keys[column] ?? '', cell.dataset['value'] ?? cell.textContent.trim()]),
+          ),
+          // The cells apart, so that no word runs from the end of one into the next.
+          text: cells.map((cell) => cell.textContent.trim()).join(' '),
+          status: element.dataset['status'] ?? '',
+        };
+      });
+
+      // The column the table is sorted by, or undefined for the built order.
+      let sort: string | undefined;
+      let direction: Direction = 'asc';
+
+      /** Shows the rows that match, and says how many, with the order when that is what was set. */
+      const filterRows = (orderSet = false): void => {
         let shown = 0;
         for (const row of rows) {
           const visible = matches(row, text.value, status.value);
           row.element.hidden = !visible;
           shown += visible ? 1 : 0;
         }
-        const message = shown === 0 ? 'No documents match.' : `${String(shown)} of ${String(rows.length)}`;
+        const sorted = headings.find(({ key }) => key === sort);
+        let message = shown === 0 ? 'No documents match.' : `${String(shown)} of ${String(rows.length)}`;
+        if (orderSet && sorted && shown > 0) {
+          message += `, by ${sorted.label.toLowerCase()}, ${turn.textContent.toLowerCase()}`;
+        }
         // A screen reader reads the line out when it is written, so it is written only when it changes.
         if (count.textContent !== message) {
           count.textContent = message;
         }
       };
+
+      /** Puts the rows, the headings and the controls in the order that `sort` and `direction` say. */
+      const order = (): void => {
+        const sorted = headings.find(({ key }) => key === sort);
+        const next = sorted ? sortRows(rows, sorted.key, sorted.kind, direction, STATUSES) : rows;
+        // Only when the order changes: moving a row loses the focus inside it.
+        if (next.some((row, place) => body.rows[place] !== row.element)) {
+          body.append(...next.map((row) => row.element));
+        }
+        for (const heading of headings) {
+          if (heading === sorted) {
+            heading.element.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
+          } else {
+            heading.element.removeAttribute('aria-sort');
+          }
+        }
+        sortBy.value = sort ?? '';
+        turn.disabled = sorted === undefined;
+        const dates = direction === 'asc' ? 'Oldest first' : 'Newest first';
+        const others = direction === 'asc' ? 'Ascending' : 'Descending';
+        turn.textContent = sorted?.kind === 'date' ? dates : others;
+        filterRows(true);
+      };
+
+      const write = (): void => {
+        const state = { ...(sort === undefined ? {} : { sort }), dir: direction, q: text.value, status: status.value };
+        try {
+          history.replaceState(history.state, '', `${location.pathname}${writeState(state)}${location.hash}`);
+        } catch {
+          // A browser can refuse many writes in a short time, as keys are typed. The address is then behind the
+          // fields until a later write.
+        }
+      };
+
+      /** Sets the fields and the order as the address says. */
+      const read = (): void => {
+        const state = readState(location.search, keys);
+        sort = state.sort;
+        direction = state.dir;
+        text.value = state.q;
+        status.value = state.status;
+        // A status that the list does not have is no filter.
+        if (status.selectedIndex === -1) {
+          status.value = '';
+        }
+        order();
+      };
+
+      const sortAndWrite = (key: string | undefined, way: Direction): void => {
+        sort = key;
+        direction = way;
+        order();
+        write();
+      };
+      const turned = (): Direction => (direction === 'asc' ? 'desc' : 'asc');
+
+      for (const { button, key } of headings) {
+        button.addEventListener('click', () => {
+          sortAndWrite(key, sort === key ? turned() : 'asc');
+        });
+      }
+      turn.addEventListener('click', () => {
+        sortAndWrite(sort, turned());
+      });
+      reset.addEventListener('click', () => {
+        text.value = '';
+        status.value = '';
+        sortAndWrite(undefined, 'asc');
+      });
+      filter.addEventListener('input', (event) => {
+        if (event.target === sortBy) {
+          sortAndWrite(sortBy.value || undefined, 'asc');
+        } else {
+          filterRows();
+          write();
+        }
+      });
       filter.hidden = false;
-      filter.addEventListener('input', apply);
       // On "Back" the browser fills the fields in again after this script has run, and says so with no other event.
-      window.addEventListener('pageshow', apply);
-      apply();
+      // The address holds what was chosen, so it has the last word.
+      window.addEventListener('pageshow', read);
+      read();
     }
   </script>
 </section>
@@ -110,7 +239,7 @@ const { name, columns, rows, statuses } = Astro.props.index;
     /* The table adapts to its own width: beside the sidebar and the outline it can be narrow on a wide screen. */
     container-type: inline-size;
     margin-block: 1rem 3rem;
-    font-size: 1rem;
+    font-size: var(--text-size);
   }
 
   .filter:not([hidden]) {
@@ -128,13 +257,23 @@ const { name, columns, rows, statuses } = Astro.props.index;
   }
 
   /* The text field takes the room there is; on a phone that is the first row. */
-  .filter label:first-child {
+  .filter > label:first-child {
     flex: 1 1 16rem;
     max-width: 24rem;
   }
 
   .filter .input {
     font-weight: 400;
+  }
+
+  /* As high as the fields it stands beside. */
+  .filter .button {
+    min-height: 2.25rem;
+  }
+
+  /* Only a table that hides columns needs another way to sort by them. */
+  .sorting {
+    display: none;
   }
 
   .count {
@@ -234,6 +373,13 @@ const { name, columns, rows, statuses } = Astro.props.index;
    * takes that place.
    */
   @container (width < 40rem) {
+    .sorting {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 0.5rem 1rem;
+    }
+
     .scroller {
       --header-height: 4rem;
     }
@@ -300,6 +446,55 @@ const { name, columns, rows, statuses } = Astro.props.index;
   @media (forced-colors: active) {
     .scroller {
       border: 1px solid;
+    }
+  }
+</style>
+
+<!-- Global, because the script makes these buttons, and scoped styles do not reach what a script makes. -->
+<style is:global>
+  /* Each heading is a button that looks like the heading it was. */
+  [data-index] th button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  [data-index] th button:hover {
+    color: var(--color-action-text);
+  }
+
+  /* The arrow keeps its room in every heading, so that no column changes width when the table is sorted. */
+  [data-index] th button::after {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 6px;
+    background: var(--color-action-text);
+    clip-path: var(--pixel-caret);
+    visibility: hidden;
+  }
+
+  [data-index] th[aria-sort] button::after {
+    visibility: visible;
+  }
+
+  /* The caret points down; ascending points up. */
+  [data-index] th[aria-sort='ascending'] button::after {
+    rotate: 180deg;
+  }
+
+  @media (forced-colors: active) {
+    [data-index] th button::after {
+      background: CanvasText;
+      forced-color-adjust: none;
     }
   }
 </style>

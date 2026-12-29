@@ -120,6 +120,14 @@ time {
   color: var(--color-action-text);
 }
 
+/* One that cannot be pressed now: quieter, and the same under the pointer. */
+.button:disabled {
+  background: transparent;
+  box-shadow: var(--frame-faint);
+  color: var(--color-muted);
+  cursor: default;
+}
+
 .button-main,
 .button-large {
   position: relative;
@@ -446,9 +454,59 @@ details:not([open]) > summary::before {
   }
 }
 
+/*
+ * The reader's settings, `data-*` on <html>, set tokens. `standard` is the default of tokens.css, and `sans` the text
+ * typeface of the Fonts feature. Paper takes the defaults. The width is set on a document's page, so the landing page
+ * keeps its own.
+ */
+@media screen {
+  [data-text-size='small'] {
+    --text-size: 0.9375rem;
+  }
+
+  [data-text-size='large'] {
+    --text-size: 1.125rem;
+  }
+
+  [data-text-size='larger'] {
+    --text-size: 1.25rem;
+  }
+
+  [data-line-spacing='compact'] {
+    --line-spacing: 1.4;
+  }
+
+  [data-line-spacing='roomy'] {
+    --line-spacing: 1.75;
+  }
+
+  [data-text-width='narrow'] .page {
+    --measure: 30rem;
+    --measure-wide: 30rem;
+  }
+
+  [data-text-width='full'] .page {
+    --measure-wide: 66rem;
+  }
+
+  /* `html` outweighs the `:root` rule that names the text typeface. */
+  html[data-typeface='serif'] {
+    --font-body: var(--font-serif);
+  }
+
+  html[data-typeface='legible'] {
+    --font-body: var(--font-legible);
+  }
+
+  html[data-typeface='system'] {
+    --font-body: system-ui, sans-serif;
+  }
+}
+
 /* The document body. */
 .prose {
-  font-size: 1.1875rem;
+  font-size: var(--text-size);
+  line-height: var(--line-spacing);
   overflow-wrap: anywhere;
 }
 
@@ -480,6 +538,11 @@ details:not([open]) > summary::before {
 
 .prose h3 {
   margin: 2.25rem 0 0.5rem;
+}
+
+/* In step with the reader's text size, so that none is smaller than the text below it. */
+.prose :is(h4, h5, h6) {
+  font-size: 1.125em;
 }
 
 .prose h4 {
@@ -621,7 +684,7 @@ details:not([open]) > summary::before {
   border-collapse: collapse;
   background: var(--color-raised);
   box-shadow: var(--frame);
-  font-size: 1rem;
+  font-size: var(--text-size);
   font-variant-numeric: tabular-nums;
   scrollbar-width: thin;
 }
@@ -671,6 +734,70 @@ details:not([open]) > summary::before {
 }
 
 /*
+ * A diagram with its "Expand" button, which diagram-viewer.ts adds. The button has a row of its own above the drawing,
+ * and the row stays in view while a wide drawing scrolls under it.
+ */
+.prose pre.mermaid.mermaid.mermaid.mermaid:has(> .diagram-actions) {
+  flex-direction: column;
+  align-items: safe center;
+  padding-top: 0.5rem;
+}
+
+.diagram-actions {
+  position: sticky;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-self: stretch;
+  margin-bottom: 0.5rem;
+
+  /* The shape of the button's picture. */
+  --icon: url('../assets/expand.svg');
+}
+
+/* The viewer of a diagram covers the window. */
+dialog[data-diagram-viewer] {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+dialog[data-diagram-viewer][open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+
+/* The drawing is larger than this at most scales. The words on its lines have the colour behind them. */
+.viewer-stage {
+  --color-panel: var(--color-page);
+
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewer-stage > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/*
  * It shrinks to fit only as far as its words stay readable, and scrolls when that is too wide. diagram-size.ts gives
  * the widths at which its smallest words are 13 and 11 pixels high.
  */
@@ -696,6 +823,10 @@ details:not([open]) > summary::before {
     break-inside: avoid;
   }
 
+  .diagram-actions {
+    display: none;
+  }
+
   .prose pre.mermaid > svg {
     min-width: 0;
     max-height: 90vh;
@@ -703,14 +834,14 @@ details:not([open]) > summary::before {
 }
 
 /*
- * With a side panel closed the text grows with the document, up to 66rem, which is about 140 characters on a line.
- * Where the document is wider still, the text stays in a column in the middle of it: tables and code reach out to both
- * sides as far as they need, and diagrams and index tables take the whole width. A percentage here is of the
- * document's width, so the gutter is 0 where there is no more than the text takes.
+ * With a side panel closed the document grows, and the text takes `--measure-wide` of it. Where the document is wider,
+ * the text stays in a column in the middle of it: tables and code reach out to both sides as far as they need, and
+ * diagrams and index tables take the whole width. A percentage here is of the document's width, so the gutter is 0
+ * where there is no more than the text takes.
  */
 @media screen and (width > 60rem) {
   :is([data-sidebar='closed'], [data-outline='closed']) .page {
-    --measure: 66rem;
+    --measure: var(--measure-wide);
     --gutter: max(0px, (100% - var(--measure)) / 2);
 
     /* A long title fills its line, where it is broken into even lines beside the panels. */
