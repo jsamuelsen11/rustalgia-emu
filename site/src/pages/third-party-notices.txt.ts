@@ -1,7 +1,8 @@
 /**
- * `third-party-notices.txt`: the licence of each package whose files the pages carry, as the package gives it. The
- * typefaces come first, then the script packages, each group by name. Vite and Rolldown are here for the small
- * loading helpers their build writes into the site's scripts.
+ * `third-party-notices.txt`: the licence of each package the site depends on for the files its pages carry, as the
+ * package gives it. The typefaces come first, then the script packages, each group by name. Vite and Rolldown are here
+ * for the small loading helpers their build writes into the site's scripts. Not covered yet: the packages whose code
+ * is bundled inside Mermaid's scripts, such as D3 and KaTeX, have no part.
  */
 import type { APIRoute } from 'astro';
 import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/LICENSE?raw';

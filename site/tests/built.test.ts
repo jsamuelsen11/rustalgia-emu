@@ -1,5 +1,5 @@
 /** Checks on the built site in dist/, read as the static HTML a browser receives, with scripts not run. */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, type CheerioAPI } from 'cheerio';
@@ -659,7 +659,7 @@ describe('the look of every page', async () => {
     }
   });
 
-  it('publishes the notices of the packages whose files the pages carry, which the footer links to', () => {
+  it('publishes the notices of the packages the site depends on for its pages, linked from the footer', () => {
     const published = readFileSync(join(DIST, 'third-party-notices.txt'), 'utf8');
     const licenceOf = (file: string): string =>
       readFileSync(fileURLToPath(new URL(`../node_modules/${file}`, import.meta.url)), 'utf8').trim();
@@ -677,16 +677,19 @@ describe('the look of every page', async () => {
       ['Rolldown', 'rolldown/LICENSE'],
       ['Vite', 'vite/LICENSE.md'],
     ] as const;
+    const starts = new Map<string, number>();
     let before = -1;
     for (const [title, file] of [...typefaces, ...scripts]) {
       const at = published.indexOf(`${title}\n${'='.repeat(title.length)}\n\n${licenceOf(file)}\n`);
       expect(at, title).toBeGreaterThan(before);
       before = at;
+      starts.set(title, at);
     }
     for (const [title, file] of typefaces) {
       expect(licenceOf(file), title).toContain('SIL Open Font License');
     }
-    expect(published).toContain(licenceOf('mermaid/THIRD_PARTY_NOTICES'));
+    const mermaidPart = published.slice(starts.get('Mermaid'), starts.get('Pagefind'));
+    expect(mermaidPart).toContain(licenceOf('mermaid/THIRD_PARTY_NOTICES'));
 
     expect(existsSync(join(DIST, 'font-licences.txt'))).toBe(false);
     for (const { path, $ } of read) {
@@ -694,6 +697,22 @@ describe('the look of every page', async () => {
     }
     const link = page('')('footer a').filter((_, element) => page('')(element).text() === 'Third-party notices');
     expect(link.attr('href')).toBe(`${BASE}/third-party-notices.txt`);
+  });
+
+  // Other packages choose the copy of these three that ships. The page reads the site's own direct one, so the two
+  // must be the same folder, or an upgrade of one of them would leave the page with another version's licence.
+  it('reads each licence from the copy of the package whose files ship', () => {
+    const installed = fileURLToPath(new URL('../node_modules/', import.meta.url));
+    for (const [consumer, name] of [
+      ['astro', 'vite'],
+      ['astro', 'rolldown'],
+      ['vite', 'rolldown'],
+      ['astro-pagefind', 'pagefind'],
+    ] as const) {
+      // pnpm puts a package's dependencies beside the package's own real folder.
+      const theirs = realpathSync(join(realpathSync(join(installed, consumer)), '..', name));
+      expect(realpathSync(join(installed, name)), `${name}, as ${consumer} has it`).toBe(theirs);
+    }
   });
 
   it("colours code with the site's own properties, so that it follows the mode", () => {
