@@ -1,0 +1,68 @@
+---
+id: REQ-0325
+title: Take text through the system's own way of typing
+category: player-experience
+subcategory: language
+level: low
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Take text through the system's own way of typing
+
+## Statement
+
+Wherever Rustalgia asks the player for text,
+it should accept text entered through the system's own means of typing the player's language,
+a character put together from several presses included.
+
+## Rationale
+
+- Chinese, Japanese, and Korean are typed by putting a character together from several presses,
+  through a part of the system made for it; a phone's keyboard does the same for every language (from memory).
+  A program that reads single keys only cannot be given a name or a search in those languages.
+- It is not given to an interface that draws itself.
+  In one trial on Android, one toolkit's field "opened Gboard with a text input type",
+  but typed letters "stayed in Gboard's suggestion strip", "and the field and the logged state stayed empty";
+  the other's field took each letter "as Gboard composed and committed them" ([`R5-09`][r509-res]).
+- The research counts "bidirectional text and input methods" among what a toolkit must give ([`R4-07`][r407-settle]).
+- [`REQ-0280`][req280] left it here: "Writing systems that need more than a set of keys".
+- Source: [`R5-09`][r509-res]; [`R4-07`][r407-settle]; [`REQ-0280`][req280]; the owner's decision of 2026-12-28.
+
+## Acceptance criteria
+
+- Given every place where Rustalgia takes text, listed by the test, on Android with the system's own keyboard,
+  when a set word and a space are typed on it, then the place holds exactly that word and the space.
+- Given the same places on a computer with a test means of typing that puts one character together from three presses,
+  when the three are pressed and the character is accepted, then the place holds that one character, once.
+- Given the same, when the three are pressed and the character is given up before it is accepted,
+  then the place holds nothing new.
+- Given a build in which one place reads single keys only, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0280`][req280]: text can be entered wherever Rustalgia asks for it, in the player's writing system too.
+
+## Notes
+
+- The owner agreed to this file by name on 2026-12-28, as a `should`; no seed holds it.
+- Proposed as `provisional` for the phones' half: the first phone build confirms it, on Android's emulator,
+  where the trial above ran the first check, and, for an iPhone, on a Mac, which is already planned.
+  That a test can stand in for a computer's means of typing is from memory.
+- Entering such text with a controller alone depends on what the system's own keyboard on the screen offers,
+  and is not asked for here.
+- Text that a game itself asks for is entered with the game's own controls, and is not this file's.
+- The three languages named above are examples of the need.
+  A requirement names no language as one Rustalgia is offered in (the owner's decision of 2026-12-28).
+- This answers what [`REQ-0280`][req280] left to RQ2-06; a screen reader's part, which it also named,
+  is held by [`REQ-0305`][req305].
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r407-settle]: ../../../research/topics/rust-stack/R4-07-ui-toolkits.mdx#what-the-approved-notes-already-settle
+[r509-res]: ../../../research/spikes/R5-09-settings-screen-toolkits.mdx#results
+[req280]: ../../features/controls/REQ-0280-enter-text-with-a-controller-alone.mdx
+[req305]: ../accessibility/REQ-0305-let-a-screen-reader-work-everything-rustalgia-shows.mdx

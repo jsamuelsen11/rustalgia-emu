@@ -1,0 +1,60 @@
+---
+id: REQ-0310
+title: Never say a thing by colour alone
+category: player-experience
+subcategory: accessibility
+level: high
+priority: should
+status: draft
+date: 2026-12-28
+---
+
+# Never say a thing by colour alone
+
+## Statement
+
+Rustalgia should never show a state, a choice, or an error, other than in a game's picture, by colour alone:
+each should also differ in a shape, a mark, or words.
+
+## Rationale
+
+- A player who does not see some colours apart cannot tell a red mark from a green one,
+  and so cannot tell which control is chosen, or that something failed, if colour is all that says it (inference).
+- One maker asks for "information not carried by colour alone" ([`R3-11`][r311-plat]).
+  The research lists "use of colour (1.4.1)" among the criteria of WCAG 2.2
+  that "map onto an emulator" ([`R3-11`][r311-guide]).
+- A store's label for accessibility has "colour independence" as one of its entries ([`R3-11`][r311-guide]).
+- Source: [`R3-11`][r311-plat]; [`R3-11`][r311-guide].
+
+## Acceptance criteria
+
+- Given each control of Rustalgia that has two or more states, listed by the test,
+  when a picture of each state is reduced to black and white,
+  each dot by whether it is brighter than the middle between that picture's darkest and brightest dot,
+  then the pictures of any two states still differ.
+- Given the control that is chosen on each screen and the same control not chosen,
+  when both are reduced in the same way, then their pictures still differ.
+- Given each error Rustalgia can show, listed by the test, when it is shown, then it carries words that say so.
+- Given a build in which the chosen control differs from the rest only by the colour or the brightness of its ground,
+  when the second check runs, then the check fails.
+
+## Notes
+
+- The checks are a machine's stand-in for a person's judgement.
+  Reduced to black and white, a ground that only changes colour or brightness looks the same, while an edge, a mark,
+  or a word that is on one picture alone still shows.
+  They do not prove that such a difference is easy to see.
+  That a test can reduce a picture so and compare two is from memory.
+- These checks need only a computer.
+- A game's own picture is not this file's; an aid for a game's colours is [`REQ-0317`][req317].
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[r311-plat]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-each-platform-gives-an-interface
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req317]: REQ-0317-let-a-player-tell-a-games-colours-apart.mdx

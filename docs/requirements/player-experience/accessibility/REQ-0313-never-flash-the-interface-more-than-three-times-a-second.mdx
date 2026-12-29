@@ -1,0 +1,79 @@
+---
+id: REQ-0313
+title: Never flash the interface more than three times a second
+category: player-experience
+subcategory: accessibility
+level: low
+priority: must
+status: draft
+date: 2026-12-28
+---
+
+# Never flash the interface more than three times a second
+
+## Statement
+
+Rustalgia must flash nothing that it draws, other than a game's picture, more than three times in any one second.
+A flash is one connected area, a fortieth or more of the screen's area, whose mean brightness rises and falls again,
+or falls and rises again, by a tenth or more of the brightest white, other than once for each press of the player.
+
+## Rationale
+
+- Fast flashes can bring on a seizure in a player with photosensitive epilepsy (from memory).
+  It is the one harm in this folder that is done to the body, and done before the player can look away.
+- The research lists "three flashes (2.3.1)" among the criteria of WCAG 2.2
+  that "map onto an emulator" ([`R3-11`][r311-guide]); it says no more of it.
+- Rustalgia decides what its own menus, messages, and marks do.
+  It does not decide what a game's picture does.
+- Source: [`R3-11`][r311-guide], which has that one line and no more; the owner's decision of 2026-12-28.
+  The harm, and what counts as a flash: no research note; the project's judgement, from memory.
+
+## Acceptance criteria
+
+- Given the pictures drawn while every test of Rustalgia's interface runs, with only the dots a game drew left out,
+  when each second of them is searched for flashes, then no second holds more than three.
+- Given a message of Rustalgia that appears and goes, when messages follow one another as fast as a test can cause them,
+  then the first check holds.
+- Given a mark that blinks once a second, such as one that shows where text is entered, when the first check runs,
+  then it passes.
+- Given a control that fills a fortieth of the screen and changes its look at each press,
+  when a test presses it ten times in a second, then the first check counts no flash;
+  and given a build that goes on changing it five times a second after one press, then the check fails.
+- Given a build in which a warning that fills a fortieth of the screen blinks five times a second,
+  when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0312`][req312]: Rustalgia's own movement on the screen does a player no harm.
+
+## Notes
+
+- The owner decided on 2026-12-28 that this binds Rustalgia's own interface only, as a `must`.
+- A game's own picture is not bound: Rustalgia shows what the game made.
+  Playing faster than normal speed makes a game's own flashing faster, and black frames between frames add flashing.
+  Whether Rustalgia warns of that is for RQ2-05, with black frames; playing faster is [`REQ-0263`][req263].
+- The measure of a flash in the statement is the project's own, from memory of WCAG 2.2's definition; no note gives it.
+  It counts one connected area whose brightness, taken as the mean over the area, changes as a whole;
+  single dots that each change, as in text that scrolls, are not added up.
+  The fortieth of the screen's area is the project's first figure,
+  chosen to be no laxer than the guideline's as remembered:
+  a quarter of a region of 341 by 256 CSS pixels at its reference viewing distance
+  (from memory),
+  which is 21,824 pixels, about 2.8 percent of a screen of 1024 by 768 (calculated); a fortieth is 2.5 percent.
+- A change the player causes press by press is not a flash of Rustalgia's own, unless Rustalgia repeats it.
+  So a touch control that shows each press, as [`REQ-0316`][req316] asks,
+  does not break this file however fast it is pressed.
+- It is not proposed as `provisional`: the check needs only a computer and the pictures the other tests draw.
+  That a test can keep those pictures and compare them is from memory.
+- A frontend that runs Rustalgia as a core shows its own interface; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+
+## Change log
+
+- 2026-12-28: first version.
+
+[r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req263]: ../../features/speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req312]: REQ-0312-stop-animation-when-the-system-asks-for-less-motion.mdx
+[req316]: REQ-0316-show-whatever-is-signalled-by-sound-or-a-pulse.mdx
