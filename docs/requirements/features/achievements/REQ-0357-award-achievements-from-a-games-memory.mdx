@@ -6,7 +6,7 @@ subcategory: achievements
 seeds: [F-18]
 level: high
 priority: could
-status: draft
+status: provisional
 date: 2026-12-28
 ---
 
@@ -97,8 +97,9 @@ which defines goals for games and records which of them a player has met.
   The first means that this feature can be lost by a decision that is not the project's.
 - [`REQ-0199`][req199] covers a service that the project runs, and this service is run by others.
   The fifth check asks the same of it: only the feature is lost.
-- Saying beside an aid that strict mode has turned it off follows `REQ-0342`, the general rule on saying what failed,
-  which RQ2-07 writes; the second check asks only that the refusal gives its reason.
+- Saying beside an aid that strict mode has turned it off follows [`REQ-0342`][req342],
+  the general rule on saying what failed, which RQ2-07 writes;
+  the second check asks only that the refusal gives its reason.
 - The words the service sends may name a game.
   Rustalgia shows them as the service gave them and ships none, so [`REQ-0204`][req204] is not touched.
 - The layout of memory that the service expects of each console is for RQ2-21, as [`REQ-0133`][req133] notes.
@@ -130,3 +131,4 @@ which defines goals for games and records which of them a player has met.
 [req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx

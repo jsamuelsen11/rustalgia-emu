@@ -5,7 +5,7 @@ category: features
 subcategory: rewind-run-ahead-and-replay
 level: low
 priority: should
-status: draft
+status: approved
 date: 2026-12-28
 ---
 
@@ -65,7 +65,7 @@ the one recent copy of a game that Rustalgia keeps so as to recover from a failu
   ADR 0017 holds that: "The host keeps a snapshot for this even when rewind is off,
   and writes a recovery save from time to time", and it records the cost as a risk:
   "keeping a snapshot when rewind is off costs time each frame, and no source measures a clone's cost".
-  `REQ-0338`, the file on losing no more than two minutes of play, which RQ2-07 writes, depends on that copy.
+  [`REQ-0338`][req338], the file on losing no more than two minutes of play, which RQ2-07 writes, depends on that copy.
   So the owner's aim is met in part: turning rewind off frees the whole history, and one copy is still made.
 - The owner agreed on 2026-12-28 to the list of files for this item and to the recommendation put to them:
   that this file says nothing against the recovery copy, and that there is no second switch to stop it.
@@ -91,3 +91,4 @@ the one recent copy of a game that Rustalgia keeps so as to recover from a failu
 [req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req286]: ../../platforms/heat-and-low-memory/REQ-0286-give-memory-back-when-the-system-runs-short.mdx
 [req348]: REQ-0348-rewind-play.mdx
+[req338]: ../../player-experience/never-losing-progress/REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx
