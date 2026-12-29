@@ -233,11 +233,31 @@ test('sorts by a hidden column from the "Sort by" list of a phone', async ({ pag
 
 test('needs no "Sort by" list where every heading shows', async ({ page }, info) => {
   test.skip(!info.project.name.endsWith('wide'), 'only a wide table shows every column');
-  await page.goto('requirements/?sort=date&dir=desc');
+  await page.goto('adr/?sort=date&dir=desc');
   await expect(sortBy(page)).toBeHidden();
   await expect(direction(page)).toBeHidden();
   await expectAccessible(page);
 });
+
+for (const panel of ['sidebar', 'outline']) {
+  test(`offers "Date" under "Sort by" while the panels hide it, until the ${panel} closes`, async ({ page }, info) => {
+    test.skip(!info.project.name.endsWith('wide'), 'only a wide screen has side panels beside the table');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('requirements/');
+    const date = page.locator('[data-index] th.date');
+    await expect(date).toBeHidden();
+    await expect(sortBy(page).locator('option', { hasText: 'Date' })).toHaveCount(1);
+    await sortBy(page).selectOption({ label: 'Date' });
+    await expect(count(page)).toHaveText(/, by date, oldest first$/);
+
+    await page.evaluate((name) => {
+      localStorage.setItem(name, 'closed');
+    }, panel);
+    await page.reload();
+    await expect(date).toBeVisible();
+    await expect(sortBy(page)).toBeHidden();
+  });
+}
 
 test('has plain headings and the built order without scripts', async ({ page, browser, baseURL }) => {
   await page.goto('adr/');

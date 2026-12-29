@@ -115,8 +115,8 @@ describe('indexFor', () => {
     ]);
   });
 
-  it('offers the kinds only where rows have one', () => {
-    expect(indexFor('requirements/', records)?.kinds).toEqual(['functional', 'quality', 'constraint']);
+  it('counts the kinds present, and only where rows have one', () => {
+    expect(indexFor('requirements/', records)?.kinds).toEqual([{ kind: 'quality', count: 1 }]);
     expect(indexFor('adr/', records)?.kinds).toEqual([]);
   });
 

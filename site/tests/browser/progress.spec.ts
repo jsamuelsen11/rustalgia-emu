@@ -42,17 +42,17 @@ const widthsOf = (bar: Locator) =>
     ),
   }));
 
-/** Gives a bar one segment of each state, whatever its roadmap holds today, and says how each is drawn. */
-const drawEach = (bar: Locator) =>
-  bar.evaluate((element) => {
+/** Puts segments of these states and shares into a bar, whatever its roadmap holds today. */
+const drawSegments = (bar: Locator, shares: Record<string, string>) =>
+  bar.evaluate((element, wanted) => {
     const [first] = element.querySelectorAll<HTMLElement>('[data-state]');
     if (first === undefined) {
       throw new Error('The bar has no segment');
     }
-    const segments = ['done', 'started', 'deferred'].map((state) => {
+    const segments = Object.entries(wanted).map(([state, share]) => {
       const segment = first.cloneNode() as HTMLElement;
       segment.dataset['state'] = state;
-      segment.style.setProperty('--share', '33%');
+      segment.style.setProperty('--share', share);
       return segment;
     });
     first.parentElement?.replaceChildren(...segments);
@@ -60,7 +60,10 @@ const drawEach = (bar: Locator) =>
       const { backgroundImage, borderTopStyle, borderTopWidth } = getComputedStyle(segment);
       return { backgroundImage, borderTopStyle, borderTopWidth };
     });
-  });
+  }, shares);
+
+/** One segment of each state, and how each is drawn. */
+const drawEach = (bar: Locator) => drawSegments(bar, { done: '33%', started: '33%', deferred: '33%' });
 
 for (const where of ['the landing page', 'its own page'] as const) {
   test(`each roadmap has a bar on ${where}, with its counts in words`, async ({ page }) => {
@@ -136,21 +139,17 @@ test('in the colours of the reader the bar and its segments have borders', async
 test('a small segment shows a whole cell of its pattern, inside the bar', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('');
-  const bar = page.locator(`[data-part="progress"] li:has(a[href$="/roadmap/research/"]) ${DRAWN}`);
-  // As the roadmap has it, then as one item of a thousand would.
-  for (const share of ['', '0.1%']) {
-    const deferred = await bar.locator('[data-state="deferred"]').evaluate((segment, value) => {
-      if (value !== '') {
-        segment.style.setProperty('--share', value);
-      }
-      const { paddingLeft } = getComputedStyle(segment);
-      const { right } = segment.getBoundingClientRect();
-      return { cell: segment.clientWidth - parseFloat(paddingLeft), right };
-    }, share);
-    expect(deferred.cell).toBeGreaterThanOrEqual(8);
-    const edge = await bar.evaluate((element) => element.getBoundingClientRect().right);
-    expect(deferred.right).toBeLessThanOrEqual(edge + 0.01);
-  }
+  const bar = page.locator(`[data-part="progress"] ${DRAWN}`).first();
+  // As one item of a thousand would be, beside all the others done.
+  await drawSegments(bar, { done: '99.9%', deferred: '0.1%' });
+  const deferred = await bar.locator('[data-state="deferred"]').evaluate((segment) => {
+    const { paddingLeft } = getComputedStyle(segment);
+    const { right } = segment.getBoundingClientRect();
+    return { cell: segment.clientWidth - parseFloat(paddingLeft), right };
+  });
+  expect(deferred.cell).toBeGreaterThanOrEqual(8);
+  const edge = await bar.evaluate((element) => element.getBoundingClientRect().right);
+  expect(deferred.right).toBeLessThanOrEqual(edge + 0.01);
 });
 
 test('the bar and its words fit at every text size', async ({ page }) => {

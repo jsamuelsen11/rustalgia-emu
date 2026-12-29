@@ -21,6 +21,11 @@ describe('matches', () => {
     expect(matches(row, 'game', 'approved', 'constraint')).toBe(false);
   });
 
+  it('lets a row through that has both the status and the kind', () => {
+    expect(matches(row, 'game', 'approved', 'quality')).toBe(true);
+    expect(matches(row, 'game', 'draft', 'quality')).toBe(false);
+  });
+
   it('lets every row through when nothing is asked', () => {
     expect(matches(row, ' ', '', '')).toBe(true);
   });

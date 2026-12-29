@@ -22,11 +22,15 @@ test('has a "Kind" column between the category and the priority', async ({ page 
 test('narrows the requirements by kind, and "Reset" clears it', async ({ page }) => {
   await page.goto('requirements/');
   const all = await total(page);
-  await expect(kindList(page).locator('option')).toHaveText(['Any kind', ...KINDS]);
   const built = await page.locator('[data-index] td.kind').allTextContents();
+  const counted = (kind: string) => built.filter((value) => value.trim() === kind).length;
+  await expect(kindList(page).locator('option')).toHaveText([
+    `Any kind (${String(all)})`,
+    ...KINDS.map((kind) => `${kind} (${String(counted(kind))})`),
+  ]);
   for (const kind of KINDS) {
     await kindList(page).selectOption(kind);
-    const wanted = built.filter((value) => value.trim() === kind).length;
+    const wanted = counted(kind);
     await expect(rows(page)).toHaveCount(wanted);
     await expect(count(page)).toHaveText(`${String(wanted)} of ${String(all)}`);
     expect([...new URL(page.url()).searchParams]).toEqual([['kind', kind]]);
@@ -38,10 +42,32 @@ test('narrows the requirements by kind, and "Reset" clears it', async ({ page })
   expect(new URL(page.url()).search).toBe('');
 });
 
+test('narrows by the kind together with the status and the text', async ({ page }) => {
+  await page.goto('requirements/?kind=constraint');
+  const links = page.locator('[data-index] tbody tr:visible a');
+  const ofKind = await links.count();
+  const status = (await rows(page).first().getAttribute('data-status')) ?? '';
+  const wanted = await page.locator(`[data-index] tbody tr[data-kind="constraint"][data-status="${status}"]`).count();
+  await page.getByRole('combobox', { name: 'Status' }).selectOption(status);
+  await expect(rows(page)).toHaveCount(wanted);
+  await expect(page.locator(`[data-index] tbody tr:visible:not([data-status="${status}"])`)).toHaveCount(0);
+  await expect(page.locator('[data-index] tbody tr:visible:not([data-kind="constraint"])')).toHaveCount(0);
+
+  await page.getByRole('combobox', { name: 'Status' }).selectOption('');
+  const id = (await rows(page).first().locator('td.id').textContent())?.trim() ?? '';
+  await page.getByRole('searchbox', { name: 'Filter by text' }).fill(id);
+  await expect(rows(page).locator('td.id')).toHaveText([id]);
+  expect(ofKind).toBeGreaterThan(1);
+  // The same text finds nothing under another kind.
+  await kindList(page).selectOption('functional');
+  await expect(rows(page).filter({ has: page.locator('td.id', { hasText: id }) })).toHaveCount(0);
+});
+
 test('keeps the kind in the address, and after "Back"', async ({ page }) => {
   await page.goto('requirements/?kind=constraint');
   await expect(kindList(page)).toHaveValue('constraint');
   const shown = await rows(page).count();
+  expect(shown).toBeLessThan(await total(page));
   await expect(count(page)).toHaveText(`${String(shown)} of ${String(await total(page))}`);
   await rows(page).first().getByRole('link').click();
   await expect(page).toHaveURL(/\/req-\d+-/);
@@ -56,6 +82,7 @@ test('takes no notice of a kind it does not know', async ({ page }) => {
   const all = await total(page);
   await expect(count(page)).toHaveText(`${String(all)} of ${String(all)}`);
   await expect(kindList(page)).toHaveValue('');
+  await expect(kindList(page).locator('option:checked')).toHaveText(/^Any kind/);
 });
 
 test('offers no kind on an index whose rows have none', async ({ page }) => {
@@ -70,6 +97,7 @@ test('shows the kinds and no list without scripts', async ({ browser, baseURL, v
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: baseURL ?? '', viewport });
   const page = await context.newPage();
   await page.goto('requirements/');
+  await expect(page.locator('[data-index-kind]')).toHaveCount(1);
   await expect(page.locator('[data-index-kind]')).toBeHidden();
   await expect(rows(page)).toHaveCount(await total(page));
   // A narrow table hides the column, as it hides the priority.

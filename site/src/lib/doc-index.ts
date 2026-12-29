@@ -47,8 +47,8 @@ export interface DocIndex {
   rows: IndexRow[];
   /** The statuses the rows have, in the order of `STATUSES`. */
   statuses: { status: Status; count: number }[];
-  /** The kinds a reader can narrow the rows to; none where no row has a kind. */
-  kinds: readonly RequirementKind[];
+  /** The kinds the rows have, in the order of `REQUIREMENT_KINDS`; none where no row has a kind. */
+  kinds: { kind: RequirementKind; count: number }[];
 }
 
 interface Table {
@@ -124,6 +124,9 @@ export function indexFor(route: string, records: DocRecord[]): DocIndex | undefi
       status,
       count: rows.filter((row) => row.status === status).length,
     })).filter(({ count }) => count > 0),
-    kinds: rows.some((row) => row.kind !== undefined) ? REQUIREMENT_KINDS : [],
+    kinds: REQUIREMENT_KINDS.map((kind) => ({
+      kind,
+      count: rows.filter((row) => row.kind === kind).length,
+    })).filter(({ count }) => count > 0),
   };
 }

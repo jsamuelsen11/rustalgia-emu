@@ -183,6 +183,14 @@ test('shows how far each roadmap is in the rows of a phone', async ({ page }, in
     expect(progress.x + progress.width).toBeLessThanOrEqual(badge.x);
     expect(title.y).toBeGreaterThanOrEqual(progress.y + progress.height - 1);
   }
+  // The progress takes at most two lines on the narrowest of the phones.
+  await page.setViewportSize({ width: 360, height: 740 });
+  const lines = await page
+    .locator('[data-index] td.progress')
+    .evaluateAll((cells) =>
+      cells.map((element) => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)),
+    );
+  expect(Math.max(...lines)).toBeLessThanOrEqual(2.1);
   expect(await excess(page)).toBe(0);
   await expectAccessible(page);
 });
