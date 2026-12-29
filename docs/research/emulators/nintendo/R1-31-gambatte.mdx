@@ -128,12 +128,12 @@ The [survey][survey-front] lists the mobile, web, and desktop frontends that emb
 flowchart LR
   core[Core library: the emulated console]
   tests[Hardware tests and test runner]
-  boot[User's boot ROM files]
+  boot@{ icon: "pixelarticons:file", form: "square", label: "User's boot ROM files" }
   qt[Qt desktop frontend]
   sdl[SDL command-line frontend]
   lr[libretro core wrapper]
-  bh[BizHawk]
-  gse[GSE]
+  bh[BizHawk]:::external
+  gse[GSE]:::external
   lib[Scripts through the shared library]
   tests --- core
   boot --- core
@@ -143,6 +143,7 @@ flowchart LR
   core --- bh
   core --- gse
   core --- lib
+  class boot store
 ```
 
 ### What the core offers a host

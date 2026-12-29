@@ -188,7 +188,7 @@ flowchart TB
         st["Save states, snapshot slot, rewind ring"]
         srv["GDB server and web server"]
     end
-    bios["BIOS: the user's image, or OpenBIOS (closed)"]
+    bios@{ icon: "pixelarticons:file", form: "square", label: "BIOS: the user's image, or OpenBIOS (closed)" }
     guest["Guest program: emulator-only interface for print, break, exit"]
     client["GDB clients, HTTP clients, test harnesses"]
     ui --> cpu
@@ -202,6 +202,8 @@ flowchart TB
     client --> srv
     srv --> dbg
     srv --> st
+    class st,bios store
+    class client external
 ```
 
 Hosts are 64-bit only: Windows on x86-64, Linux on x86-64 and 64-bit ARM, macOS on ARM,

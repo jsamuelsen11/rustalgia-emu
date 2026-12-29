@@ -108,7 +108,7 @@ This is [`R2-12`][r212-rec]'s recommendation, as [`R6-03`][r603-c8] carries it.
 ```mermaid
 flowchart TB
   core[A core boots through the firmware interface]
-  core --> dump[The user's dump, run in emulation]
+  core --> dump[The user's dump, run in emulation]:::external
   core --> direct[Direct boot: start from the documented state]
   core --> own[Rustalgia's own high-level services]
   host[The host] -->|the image, as bytes, when the core asks for it by kind| dump

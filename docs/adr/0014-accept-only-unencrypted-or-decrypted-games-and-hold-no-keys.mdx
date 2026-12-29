@@ -110,7 +110,7 @@ flowchart TB
   enc -->|the DS in DS mode| ds[Decided here: a dump whose protected area is plain]
   enc -->|any other| own[A decision of its own, before it is built]
   own --> take{Taken up?}
-  take -->|no| out[Not built]
+  take -->|no| out[Not built]:::risk
   take -->|yes| dec[Built to accept decrypted input only]
 ```
 
@@ -144,7 +144,7 @@ flowchart TB
 flowchart LR
   image[The user opens a game image] --> plain{Is it plain?}
   plain -->|yes| run[It loads]
-  plain -->|no| refuse[It is refused, with a message that says it is encrypted]
+  plain -->|no| refuse[It is refused, with a message that says it is encrypted]:::risk
 ```
 
 - **An encrypted image is refused with a message saying why, and nothing of it runs** (P-07).

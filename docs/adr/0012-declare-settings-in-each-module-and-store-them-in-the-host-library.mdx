@@ -109,7 +109,8 @@ flowchart TB
   end
   store[Host library: the one settings store]
   shell[Shells, through Adapters: draw the settings screens]
-  file[Settings file]
+  file@{ icon: "pixelarticons:file", form: "square", label: "Settings file" }
+  class file store
   core -->|declarations| store
   session -->|declarations| store
   tools -->|declarations| store

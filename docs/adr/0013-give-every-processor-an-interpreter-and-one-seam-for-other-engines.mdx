@@ -183,7 +183,7 @@ flowchart TB
   has -->|yes| jit[Run the recompiler]
   has -->|no| interp
   has2 -->|yes| jit
-  has2 -->|no| out[The system is not offered]
+  has2 -->|no| out[The system is not offered]:::risk
 ```
 
 - **A build without recompilers leaves out every core that declares "needs"** (A-22),

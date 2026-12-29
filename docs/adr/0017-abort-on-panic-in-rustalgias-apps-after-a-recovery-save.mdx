@@ -92,7 +92,7 @@ The rules of the recovery save are this ADR's where no source is given, since no
 
 ```mermaid
 flowchart TD
-  p[A panic, on any thread] --> b{Which build?}
+  p[A panic, on any thread]:::risk --> b{Which build?}
   b -->|A release build of one of Rustalgia's apps| h[The panic hook runs]
   h --> r[Record the message and write the recovery save]
   r --> a[The process ends]
@@ -100,7 +100,7 @@ flowchart TD
   b -->|Libretro| g[The export's guard catches it]
   g --> f[The core is marked faulted and never run again]
   b -->|Tests and fuzzing| t[The harness reports the panic]
-  x[A failure that runs no hook] --> a
+  x[A failure that runs no hook]:::risk --> a
 ```
 
 ### The panic rule

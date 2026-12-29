@@ -135,8 +135,8 @@ as the owner decided them on 2026-12-21.
 flowchart LR
   file[The player opens a 3DS or PSP title] --> plain{Is every part it runs plain?}
   plain -->|yes| run[It runs on Rustalgia's own system]
-  plain -->|no| refuse[Refused: the message says it is encrypted and names no tool]
-  sys[The player's own plain system files] -.->|optional, by module| run
+  plain -->|no| refuse[Refused: the message says it is encrypted and names no tool]:::risk
+  sys[The player's own plain system files]:::store -.->|optional, by module| run
 ```
 
 - **3DS, accepted:** a card image, an installable title, an update,

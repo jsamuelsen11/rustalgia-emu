@@ -115,14 +115,14 @@ There is no docs folder.
 flowchart TD
   UI["desktop-ui: generic frontend, one object per system"]
   GUI["hiro: GUI toolkit"]
-  HOST["ruby: host video, audio, and input drivers"]
+  HOST["ruby: host video, audio, and input drivers"]:::external
   MIA["mia: loader, game databases, bundled firmware"]
   TREE["Node tree and eleven frontend callbacks"]
   SCHED["Shared scheduler on libco coroutines"]
   CORES["The other cores, on the shared scheduler"]
   N64["Nintendo 64 core: CPU-driven loop and event queue"]
   COMP["Shared components: 19 processors and other chips"]
-  RDP["paraLLEl-RDP, bundled, on Vulkan"]
+  RDP["paraLLEl-RDP, bundled, on Vulkan"]:::external
   UI --- GUI
   UI --- HOST
   UI --- MIA
