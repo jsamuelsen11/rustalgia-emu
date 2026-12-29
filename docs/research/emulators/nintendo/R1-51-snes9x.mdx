@@ -190,8 +190,8 @@ flowchart TB
         state["Save states, movies, cheats, netplay"]
     end
     subgraph host["Owned by each front end"]
-        vid["Video output: OpenGL, Vulkan, Direct3D, Xv, with filters and shaders"]:::external
-        aud["Audio drivers: sync and rate control"]:::external
+        vid["Video output: OpenGL, Vulkan, Direct3D, Xv, with filters and shaders"]
+        aud["Audio drivers: sync and rate control"]
     end
     shells --> core
     core --> vid

@@ -303,7 +303,7 @@ and the video and audio driver layers are each over 400 kB, and the menu setting
 
 ```mermaid
 flowchart TD
-  HOST["Host main loop and platform driver"]:::external
+  HOST["Host main loop and platform driver"]
   LOOP["Run loop: state check, then one outcome"]
   CORE["Core: loaded library, or linked in"]:::external
   VID["Video driver, shader chain, optional video thread"]

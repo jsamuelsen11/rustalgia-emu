@@ -110,7 +110,7 @@ flowchart TB
   enc -->|the DS in DS mode| ds[Decided here: a dump whose protected area is plain]
   enc -->|any other| own[A decision of its own, before it is built]
   own --> take{Taken up?}
-  take -->|no| out[Not built]:::risk
+  take -->|no| out[Not built]
   take -->|yes| dec[Built to accept decrypted input only]
 ```
 
