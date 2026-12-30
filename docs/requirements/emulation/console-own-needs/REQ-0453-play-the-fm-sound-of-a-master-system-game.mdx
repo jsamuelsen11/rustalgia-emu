@@ -26,16 +26,22 @@ with that chip present by default.
   so whether a game finds the chip does not follow from that file (inference; this file's).
 - A game made for the chip plays fuller music with it and its plain music without it (from memory).
   It plays either way, so a release can ship without the chip (inference; this file's).
-- [`REQ-0002`][req2] is a `must` for an add-on that games were made for and cannot run without,
-  and has each console's own requirement say what it joins to; [`REQ-0010`][req10] names none.
-  No game needs this unit, so that `must` does not reach it (this file's reading).
+- [`REQ-0002`][req2] is a `must` to let a console use "another emulated console's game, or an add-on,
+  wherever the original hardware joined the two".
+  Those words could reach the FM Sound Unit, which the research calls "an add-on
+  for the Mark III" ([`R1-01`][r101-audio]).
+  The owner decided on 2026-12-29 that they do not:
+  an add-on there is one that games are made for and cannot run without, like the Sega CD,
+  and the FM unit only changes how music sounds.
+  So this file stays a `should`, as agreed.
 - Emulators of the family have it: one studied "covers the SVP, both Overdrive demos, the Master System's FM unit"
   ([`R1-22`][r122-acc]), and another covers "the YM2413, many mappers, link cables, the Light Phaser and Paddle"
   ([`R1-22`][r122-sms]).
 - A player should not have to know of a chip to hear a game's better music,
   as [`REQ-0001`][req1] asks no set-up of them; so the chip is present by default (the project's judgement).
 - Source: [`R1-01`][r101-audio]; [`R1-22`][r122-acc]; [`R1-22`][r122-sms]; [`REQ-0010`][req10]; [`REQ-0002`][req2];
-  [`REQ-0001`][req1]; no research note for the chip being present by default; the project's judgement.
+  [`REQ-0001`][req1]; the owner's decision of 2026-12-29 on what an add-on is in [`REQ-0002`][req2];
+  no research note for the chip being present by default; the project's judgement.
 
 ## Acceptance criteria
 
@@ -56,8 +62,7 @@ with that chip present by default.
 - Proposed as `provisional`: the design of the Master System confirms it,
   by fixing how the chip is present and how exact its sound is.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
-- The reading of [`REQ-0002`][req2] in the Rationale is listed for the owner:
-  if the unit counts as an add-on that its `must` reaches, this file is a `must` too.
+- [`REQ-0002`][req2] is unchanged by the owner's decision of 2026-12-29 on its add-ons.
 - **Legal risk:** the chip's "fixed instruments are chip ROM content, not recorded here" ([`R1-01`][r101-audio]).
   One emulator uses "the real YM2413 instrument ROM patches",
   and the source register closes the code that holds them "as a precaution

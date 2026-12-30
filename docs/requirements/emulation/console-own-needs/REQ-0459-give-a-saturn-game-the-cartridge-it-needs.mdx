@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia must by default put in the Saturn's cartridge slot what a game needs there:
-a memory cartridge of the size it needs, the player's copy of a cartridge that the game was sold with,
+a memory cartridge of the size it needs, the player's copy of a cartridge made for that game,
 or nothing where a game needs the slot empty.
 
 ## Rationale
@@ -29,7 +29,7 @@ or nothing where a game needs the slot empty.
   (inference; this file's).
 - One emulator "chooses the cartridge for each game from a list" ([`R1-02`][r102-save]);
   it "picks cartridges by database" ([`R1-23`][r123-med]).
-- A cartridge sold with one game holds that game's own data, which the player supplies: "Two games' ROM cartridges,
+- A cartridge made for one game holds that game's own data, which the player supplies: "Two games' ROM cartridges,
   The King of Fighters '95 and Ultraman, must also be dumped by the user" ([`R1-23`][r123-med]).
 - [`REQ-0204`][req204] lets Rustalgia ship, about a game, "an add-on the game needs", and no more of it.
 - [`REQ-0177`][req177] and [`REQ-0020`][req20] left the cartridges for the slot to this item.
@@ -48,7 +48,7 @@ or nothing where a game needs the slot empty.
 - Given a test program that the data names as needing the slot empty, when it runs, then it finds the slot empty.
 - Given a test program that the data does not name, when it runs,
   then it finds in the slot what the published description states for a game that is not named.
-- Given a test program that the data names as needing a cartridge sold with it,
+- Given a test program that the data names as needing a cartridge made for it,
   and a test file that stands for that cartridge, supplied by the player, when the program runs,
   then it reads that file's contents from the slot; with no such file, no game starts,
   and the message names the cartridge that is needed.
@@ -69,14 +69,14 @@ or nothing where a game needs the slot empty.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
   The list also had the player change what is in the slot; that is [`REQ-0175`][req175]'s, as written,
   and is not repeated here.
-- The file of a cartridge that a game was sold with is one of that game's files, as the discs of one game are.
+- The file of a cartridge made for a game is one of that game's files, as the discs of one game are.
   So the sixth check stands with "from the game's file alone" in [`REQ-0001`][req1]:
   a game that lacks one of its files is not whole.
   This is this file's reading; it is listed for the owner.
 - A game that needs the slot empty is read as a case of "an add-on the game needs" in [`REQ-0204`][req204]:
   the fact shipped is what the slot must hold, which may be nothing.
   This too is this file's reading, listed for the owner.
-- **Legal risk:** a cartridge sold with a game holds a maker's data.
+- **Legal risk:** a cartridge made for a game holds a maker's data.
   Rustalgia ships none of it, and never fetches it; the fact that a game needs one is all its data holds,
   as [`REQ-0204`][req204] allows.
   The two games that the research names are named in no file that Rustalgia ships.
