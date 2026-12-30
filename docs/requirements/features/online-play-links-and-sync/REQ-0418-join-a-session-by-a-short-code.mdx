@@ -28,7 +28,7 @@ which they join it, with no setting changed on any player's network equipment.
   and a relay carries the play "when no direct path exists" ([`R2-09`][r209-net]).
 - The research counts this as the ordinary case on phones: "carrier NAT,
   and local-network permissions make a relay and a vanished peer normal cases, not errors" ([`R2-09`][r209-sum]).
-- The programs studied each have some meeting place: a lobby and hosted relays in one, an index of sessions in another,
+- Three of the programs studied have a meeting place: a lobby and hosted relays in one, an index of sessions in another,
   and rooms in a third ([`R2-09`][r209-net]).
 - Source: [`REQ-0358`][req358], whose notes left how players find one another to this file; [`R2-09`][r209-net];
   [`R2-09`][r209-sum].
@@ -41,13 +41,9 @@ which they join it, with no setting changed on any player's network equipment.
   when the first starts a session, shows its code, and the second enters that code,
   then the two are in one session and report the same result at every frame for ten minutes,
   and the test changed no setting of either made-up network.
-- Given that session's code, when it is read, then it is at most eight characters long, each a letter or a digit.
+- Given that session's code, when it is read, then it is at most eight characters long.
 - Given a code that belongs to no session, or to a session that has ended, when a copy enters it, then it joins nothing,
   is told that no such session is open, and learns nothing of any other session.
-- Given the first check, when the second copy has entered the code,
-  then the first copy's player is asked to accept the second before it joins, as [`REQ-0097`][req97] asks.
-- Given all traffic recorded while these checks run, when it is read,
-  then every request went to the stand-in or to the other copy, and none was made before the feature was turned on.
 - Given a build that joins a copy which entered a code of an ended session, when the third check runs,
   then the check fails.
 
@@ -76,7 +72,9 @@ which they join it, with no setting changed on any player's network equipment.
   and [`REQ-0419`][req419] holds what a session does then.
 - Play that passes through the project's server is still sent only as the feature needs, as [`REQ-0095`][req95] asks;
   whether it is hidden from the server is design.
-- A code is guessable in the end, which is why the fourth check keeps the starter's acceptance.
+- A code is guessable in the end, so a code only lets a player ask: [`REQ-0097`][req97] keeps the starter's acceptance,
+  and [`REQ-0080`][req80] has no request made before the feature is turned on.
+  Neither is checked again here.
   How long a code lives and how many guesses are let through are design.
 - Every check runs on the reference computer, which is owned, with a stand-in service that the tests start.
   That one computer can stand in for two home networks and a carrier's, by networks made up in software, is from memory.

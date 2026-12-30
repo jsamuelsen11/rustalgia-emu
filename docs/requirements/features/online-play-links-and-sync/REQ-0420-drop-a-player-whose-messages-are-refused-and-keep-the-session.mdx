@@ -14,8 +14,7 @@ date: 2026-12-29
 
 ## Statement
 
-In an online session Rustalgia could let a refused message change nothing in the game,
-and could drop a player or a watcher from whom it has refused 10 messages within one minute,
+In an online session Rustalgia could drop a player or a watcher from whom it has refused 10 messages within one minute,
 showing the reason to everyone and going on for the rest.
 
 ## Rationale
@@ -36,7 +35,7 @@ showing the reason to everyone and going on for the rest.
 
 - Given three copies of Rustalgia in a session,
   when the test has the third send one message that carries input for a controller it does not own,
-  then the message is refused, and all three report the same result at every frame as in a session without it.
+  then the third is not dropped, and the session goes on for all three.
 - Given that session, when the third sends 10 such messages within one minute,
   then within 5 seconds the third is out of the session, each of the three says that it was dropped and why,
   and the other two report the same result at every frame for the minute that follows.
@@ -59,6 +58,7 @@ showing the reason to everyone and going on for the rest.
 - Proposed as `provisional`: the 10 messages and the minute are first figures, which the design confirms or replaces.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
 - This takes the hand-over of [`REQ-0096`][req96]: "Whether a session goes on after a refused message is for RQ2-21".
+- That a refused message changes nothing in the game is [`REQ-0096`][req96]'s, and is not said again here.
 - A message that is only late or lost is not a refused message;
   the first check of [`REQ-0358`][req358] has a session play on through loss.
 - Whether a dropped player may ask to join again is design; [`REQ-0097`][req97] has the starter accept them again.

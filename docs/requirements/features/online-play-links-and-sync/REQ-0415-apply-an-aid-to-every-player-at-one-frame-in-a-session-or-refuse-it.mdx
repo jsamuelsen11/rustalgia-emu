@@ -15,8 +15,8 @@ date: 2026-12-29
 ## Statement
 
 In an online session Rustalgia could give a reset, a change of speed, a loaded [save state][g-state],
-or a switch of a cheat code to every player at the same frame or refuse it with its reason,
-and could refuse rewind and a step of one frame.
+a switch of a cheat code, a rewind, or a step of one frame to every player at the same frame,
+or refuse it with its reason.
 
 ## Rationale
 
@@ -28,12 +28,13 @@ and could refuse rewind and a step of one frame.
 - Others turn the aids off: one studied interface "disables pausing, slow motion, fast forward, rewind,
   and state loading while two players are linked" ([`R2-10`][r210-modes]).
   The two ways are both in use, so this file lets each aid be given to all or refused, and never given to one.
-- Rewind and a step of one frame take the game back or hold it still for whoever asks.
-  The research on online play records no program that gives either to every player of a session
+- Rewind and a step of one frame are aids of the same kind: each changes the machine for whoever asks.
+  The research on online play records neither in a session
   (searched that note for "rewind" and "frame advance": neither is in its findings),
-  and the one interface quoted above turns rewind off; so this file refuses both (the project's judgement).
-- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0260`][req260], [`REQ-0263`][req263], [`REQ-0348`][req348],
-  and [`REQ-0353`][req353]; [`R2-09`][r209-lock]; [`R2-10`][r210-modes].
+  and the one interface quoted above turns rewind off; this file treats them as it treats the others
+  (the project's judgement).
+- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0260`][req260] and [`REQ-0263`][req263]; [`R2-09`][r209-lock];
+  [`R2-10`][r210-modes].
 
 ## Acceptance criteria
 
@@ -47,7 +48,7 @@ and could refuse rewind and a step of one frame.
 - Given that session, when the player of the first turns a cheat code on, then the same holds of the code,
   and where it is given the code is on in both copies from the same frame.
 - Given that session, when the player of the first asks for rewind, and then for a step of one frame,
-  then Rustalgia refuses each and says why, and both copies report the same result at every frame.
+  then the same holds of each.
 - Given a build in which a cheat code turned on in a session is on in one copy only, when the fourth check runs,
   then the check fails.
 
@@ -62,9 +63,11 @@ and could refuse rewind and a step of one frame.
 
 - Proposed as `provisional`: the design of the feature confirms it, and says which aids are given and which refused.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
-- This takes four hand-overs: a reset during online play ([`REQ-0260`][req260]), the limits on faster play
-  ([`REQ-0263`][req263]), whether rewind works in a session ([`REQ-0348`][req348]), and what a session does with cheat
-  codes ([`REQ-0353`][req353]).
+- This takes two hand-overs: a reset during online play ([`REQ-0260`][req260]),
+  and the limits on faster play ([`REQ-0263`][req263]).
+- Which aids a session gives and which it refuses stays the design of [`REQ-0358`][req358], as the notes of that file,
+  of [`REQ-0348`][req348] for rewind, and of [`REQ-0353`][req353] for cheat codes say.
+  This file asks only that an aid is never given to one player alone.
 - Pressing a button over and over while a control is held, which [`REQ-0276`][req276] also handed over,
   needs no limit here: what it presses is a player's input and travels as input.
 - A player's own pause is held by [`REQ-0414`][req414], and a request to make a state by [`REQ-0358`][req358].

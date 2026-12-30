@@ -1,6 +1,6 @@
 ---
 id: REQ-0424
-title: Offer each whole multiple the device can draw
+title: Offer the whole multiples from two to at least four that the device can draw
 category: features
 subcategory: picture-enhancements
 level: low
@@ -10,7 +10,7 @@ status: draft
 date: 2026-12-29
 ---
 
-# Offer each whole multiple the device can draw
+# Offer the whole multiples from two to at least four that the device can draw
 
 ## Statement
 
@@ -22,17 +22,22 @@ and offer none that the chip cannot.
 
 - A larger display wants a larger multiple, and a multiple of two is too coarse for the largest
   (inference; this file's).
-- What a chip can draw has a limit, and emulators meet it:
-  in one studied emulator a scaled picture "once exceeded" the "default maximum texture size" of its graphics library
+- What a chip can draw has a limit, and emulators size their choices by it:
+  in one studied emulator "Upscaling multiplies the size of hardware render targets,
+  up to the host's largest texture divided by 1280" ([`R1-42`][r142-video]).
+  A graphics library has a limit of its own too:
+  in another emulator a scaled picture "once exceeded" its library's "default maximum texture size"
   ([`R2-04`][r204-screen]).
-  A choice that the chip cannot draw is better not offered than offered and broken (the project's judgement).
+  A choice that cannot be drawn is better not offered than offered and broken (the project's judgement).
 - The limit differs between devices, so the list is made on the device and not fixed in a release
   (inference; this file's).
 - The emulators studied start at the console's own resolution, and one keeps "ten upscaling fixes"
   for single games ([`R2-05`][r205-acc]); so each step up is the player's choice.
-- Source: [`REQ-0363`][req363], whose notes left the multiples offered to this file; [`R2-04`][r204-screen];
-  [`R2-05`][r205-acc].
-  No research note says which multiples to offer; the four is the project's first figure.
+- Source: [`REQ-0363`][req363], whose notes left the multiples offered to this file; [`R1-42`][r142-video];
+  [`R2-04`][r204-screen]; [`R2-05`][r205-acc].
+  No research note recommends which multiples to offer; the studied emulators offer from 4 to 18 times
+  ([`R1-60`][r160-video]; [`R1-19`][r119-other]; [`R1-18`][r118-new]; [`R1-13`][r113-citra]).
+  The four is the project's first figure.
 
 ## Acceptance criteria
 
@@ -43,10 +48,6 @@ and offer none that the chip cannot.
   then its width and height are that multiple of the console's own, and all four marks are in it.
 - Given a test that makes the graphics chip report a largest picture too small for a multiple of four and large enough
   for three, when the multiples offered are listed, then two and three are offered and four is not.
-- Given that limit, and a stored choice of four brought from another device, when the game is started,
-  then Rustalgia draws at three, says so, and the game goes on, as the fifth check of [`REQ-0363`][req363] has it.
-- Given a replay of a test program recorded at the console's own resolution, when it is played at each multiple offered,
-  then the emulated result is the same at every frame.
 - Given a build that offers a multiple at which a corner mark is missing from the picture, when the second check runs,
   then the check fails.
 
@@ -62,9 +63,10 @@ and offer none that the chip cannot.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
 - This takes the hand-over of [`REQ-0363`][req363], whose notes name "the multiples offered" as detail.
 - The list the owner agreed to had a larger multiple refused with its reason.
-  It is written here as a multiple that is not offered,
-  with a stored choice lowered as [`REQ-0363`][req363] already asks, so that the two files give one answer;
+  It is written here as a multiple that is not offered, so that this file and [`REQ-0363`][req363] give one answer;
   the pull request lists the change.
+  A stored choice that a device cannot draw is held by the fifth check of [`REQ-0363`][req363],
+  and that no multiple changes an emulated result by its third; neither is checked again here.
 - A multiple that a chip can draw but cannot draw at full speed is still offered;
   [`REQ-0285`][req285] lets it be lowered on a device that heats, and what a slow device does is design.
 - Faults that single games show when drawn larger stay, as the known limit of [`REQ-0363`][req363] records.
@@ -76,6 +78,11 @@ and offer none that the chip cannot.
 
 - 2026-12-29: first version.
 
+[r113-citra]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#citra-and-the-projects-that-continue-it
+[r118-new]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#newer-and-rust-emulators
+[r119-other]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#other-pcsx2-lineages
+[r142-video]: ../../../research/emulators/sony/R1-42-pcsx2.mdx#video
+[r160-video]: ../../../research/emulators/multi-system/R1-60-ares.mdx#video
 [r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
 [r205-acc]: ../../../research/topics/techniques/R2-05-video-3d.mdx#accuracy-against-enhancement
 [req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx

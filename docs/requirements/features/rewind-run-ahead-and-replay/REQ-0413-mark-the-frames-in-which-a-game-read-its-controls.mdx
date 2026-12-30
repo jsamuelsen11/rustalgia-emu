@@ -18,8 +18,9 @@ Rustalgia could mark, for every frame of a recording, whether the game read its 
 
 ## Rationale
 
-- In a frame in which a game does not read its controls, no press can change anything,
-  and the makers of recordings need to know which frames those are (inference; this file's).
+- In a frame in which a game does not read its controls, no press can change anything (inference; this file's).
+  The makers of recordings ask to be told: the site that judges their runs asks of an emulator, among other things,
+  "a lag counter" ([`R2-13`][r213-poll]).
 - The studied emulator made for recordings tells them.
   Its scripting reference "exposes whether the current frame is a lag frame, a running count",
   and such a frame is one "in which the core did not poll input, reported by the core"
@@ -29,7 +30,8 @@ Rustalgia could mark, for every frame of a recording, whether the game read its 
 - What counts as a read differs between consoles: there "the definition varies by core"
   (an inference of the note, [`R1-64`][r164-time]).
   So the mark rests on the read that [`REQ-0176`][req176] already defines, one rule for every console.
-- Source: [`REQ-0352`][req352] and [`REQ-0176`][req176], whose notes left this to this file; [`R1-64`][r164-time].
+- Source: [`REQ-0352`][req352] and [`REQ-0176`][req176], whose notes left this to this file; [`R1-64`][r164-time];
+  [`R2-13`][r213-poll].
 
 ## Acceptance criteria
 
@@ -39,11 +41,6 @@ Rustalgia could mark, for every frame of a recording, whether the game read its 
 - Given a test program that never reads its controls, when a recording is made of it, then no frame is marked as read.
 - Given the first recording played back, when the marks made during the playback are compared with the recording's,
   then they are the same at every frame.
-- Given a replay of the first program recorded by a build without marks, when it is played by a build with them,
-  then the emulated result is the same at every frame.
-- Given the first program and a [save state][g-state] made at its frame 100 while recording,
-  when the state is restored and the recording goes on,
-  then the marks from frame 100 on are the same as in a recording that was never interrupted.
 - Given a build that marks a frame as read in which the program read nothing, when the first check runs,
   then the check fails.
 
@@ -68,7 +65,7 @@ Rustalgia could mark, for every frame of a recording, whether the game read its 
 
 - 2026-12-29: first version.
 
-[g-state]: ../../../glossary/terms.mdx#save-state
 [r164-time]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#how-time-advances
+[r213-poll]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#recording-the-polling-point-and-lag
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req352]: REQ-0352-record-play-and-play-it-back.mdx

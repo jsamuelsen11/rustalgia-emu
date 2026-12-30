@@ -26,29 +26,27 @@ within a tolerance stated for the look where the host's graphics chip applies it
   Of one early console the research says "an RGB palette is one decoding of that signal,
   and decodings vary by television" ([`R2-04`][r204-screen]).
   So each look names the rule it took.
-- The facts a rule needs are known for each console and differ between them: four consoles "share one NTSC pixel rate,
+- The facts a rule needs are known for some consoles and differ between them: four consoles "share one NTSC pixel rate,
   whose aspect is 8:7", and one console's signal "repeats its phase every three lines" ([`R2-04`][r204-screen]).
 - The studied emulators put a look in different places, some in the core and some in a shader on the graphics chip
   (the note's table of stages, an inference there, [`R2-04`][r204-screen]).
-  A look worked out by a graphics chip can differ between chips:
-  one studied emulator met "wrong colours with Vulkan on AMD" ([`R2-04`][r204-screen]).
+  A picture drawn through a graphics chip can differ between chips
+  (inference; this file's):
+  one studied emulator met "wrong colours with Vulkan on AMD" in its own picture ([`R2-04`][r204-screen]).
 - Source: [`REQ-0361`][req361], whose notes left this to this file; [`R2-04`][r204-screen].
 
 ## Acceptance criteria
 
 - Given Rustalgia's statement of looks, when it is read by the test,
   then every console that Rustalgia emulates has an entry, and each look in an entry names its rule.
-- Given each look of each entry, and a test program for its console that shows a chart of known colours
-  and a fine pattern, when the player chooses the look and the picture handed to the display is read,
-  then it is the picture that a second program, written from the stated rule alone, works out for the same input,
-  within the look's stated tolerance.
-- Given that check run on every host that a release is offered for, when the pictures are compared,
-  then each is within the look's tolerance of the second program's picture.
-- Given a look that Rustalgia works out without the graphics chip, when the second check runs on two hosts,
-  then the two pictures are the same in every dot.
+- Given each look that Rustalgia works out without the graphics chip,
+  when the first three checks of [`REQ-0361`][req361] are run for it on two hosts
+  and the pictures read back are compared, then the two are the same in every dot.
+- Given each look that a graphics chip applies, when those checks are run on every host that a release is offered for,
+  then each picture read back is within the look's stated tolerance of the picture read back on the reference computer.
 - Given a console whose entry offers no look, when the player opens the choices for that console's picture,
   then no look is offered, and none is in force.
-- Given a build whose look on one host differs from the second program's picture by more than its tolerance,
+- Given a build whose look on one host differs from the reference computer's picture by more than its tolerance,
   when the third check runs, then the check fails.
 
 ## Dependencies
@@ -56,9 +54,7 @@ within a tolerance stated for the look where the host's graphics chip applies it
 - Serves [`REQ-0361`][req361]: the look of a console's kind of screen, here for each console and by a stated rule.
 - Needs [`REQ-0170`][req170]: the default rule for a console's colours, which each look stands beside.
 - Needs [`REQ-0167`][req167]: a look changes no emulated result.
-- Needs [`REQ-0370`][req366]:
-  ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx [req370]: on which
-  machines a check counts for a host.
+- Needs [`REQ-0370`][req370]: on which machines a check counts for a host.
 
 ## Notes
 
@@ -73,11 +69,12 @@ within a tolerance stated for the look where the host's graphics chip applies it
   They run on the reference computer, which is owned, and on each other host as [`REQ-0370`][req370] counts it.
   For a host with no real device at hand, a look that a graphics chip applies is recorded as not run, with that reason,
   as [`REQ-0366`][req366] has it; no check here asks for a purchase.
-- The second program is part of the tests and is written from the stated rule,
-  not from Rustalgia's own code for the look.
+- That a look gives the picture of its stated rule is checked on the reference computer by [`REQ-0361`][req361],
+  with no tolerance; this file does not say that again and does not loosen it.
+  The tolerance here is between hosts, as [`REQ-0168`][req168] has one where a graphics chip draws.
 - **Legal risk, recorded:** looks "travel between projects as small files (inference)",
   and the research found some whose licence is unstated or missing ([`R2-04`][r204-screen]).
-  A rule stated in the project's own words, with a check written from it, is a look whose origin can be shown.
+  A rule stated in the project's own words is a look whose origin can be shown.
   ADR 0006 holds what may be read in making one.
 - A look that the player supplies is [`REQ-0362`][req362]'s, and no rule is stated for it.
 - A console's entry may offer no look; this file asks for the statement, not for any count of looks.
@@ -89,6 +86,7 @@ within a tolerance stated for the look where the host's graphics chip applies it
 [g-host]: ../../../glossary/terms.mdx#host
 [r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
 [req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx
 [req170]: ../../emulation/picture/REQ-0170-turn-a-picture-into-colour-by-one-stated-rule.mdx
 [req361]: REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx
 [req362]: REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

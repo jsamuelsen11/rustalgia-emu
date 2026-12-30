@@ -14,8 +14,8 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia must play a recording from the starting contents that the recording carries or names,
-and must leave the player's own [save data][g-save] for that game as it was before the playback.
+Rustalgia must leave the player's own [save data][g-save] for a game as it was before a recording of
+that game was played back.
 
 ## Rationale
 
@@ -33,11 +33,7 @@ and must leave the player's own [save data][g-save] for that game as it was befo
 
 - Given a test program for which the player has save data P,
   and a recording made from empty save memory in which the program saves Q,
-  when the recording is played back to its end,
-  then the result is the same at every frame as in the play that was recorded,
-  and the player's save data in storage is P, byte for byte.
-- Given a recording that carries starting save memory S, when it is played back while the player's save data is P,
-  then the program finds S at its start, and the player's save data in storage is P afterwards.
+  when the recording is played back to its end, then the player's save data in storage is P, byte for byte.
 - Given the first playback stopped by the player half-way, when the game is next started from its file,
   then the program finds P.
 - Given Rustalgia ended without warning in the middle of the first playback,
@@ -54,6 +50,11 @@ and must leave the player's own [save data][g-save] for that game as it was befo
 
 ## Notes
 
+- That a playback starts from the contents its recording carries or names, and gives the recorded result,
+  is asked by [`REQ-0128`][req128] with [`REQ-0352`][req352]; this file adds only what happens to the player's own save.
+- [`REQ-0239`][req239] has a game's save data in storage within five seconds of the game writing it.
+  This file reads that as binding the player's save data in play of their own,
+  and not what a game writes while a recording of it is played back, which is given up.
 - Not proposed as `provisional`: every check runs on the reference computer, which is owned,
   with the project's own test programs.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `must`.
@@ -69,6 +70,9 @@ and must leave the player's own [save data][g-save] for that game as it was befo
 - A [save state][g-state] that the player loads and an online session are other cases;
   [`REQ-0238`][req238] holds the first.
 - ADR 0011 keeps a game's save data out of a state's file.
+- ADR 0017 has the battery save flushed to its own file when Rustalgia ends at a failure.
+  The third check of this file holds only if that flush does not write a playback's save over the player's;
+  the ADR names no such exception, and the point is listed for the review of the ADRs.
 
 ## Change log
 
@@ -78,6 +82,7 @@ and must leave the player's own [save data][g-save] for that game as it was befo
 [g-state]: ../../../glossary/terms.mdx#save-state
 [r164-movie]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#input-movies-and-determinism
 [req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
 [req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req352]: REQ-0352-record-play-and-play-it-back.mdx
 [req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

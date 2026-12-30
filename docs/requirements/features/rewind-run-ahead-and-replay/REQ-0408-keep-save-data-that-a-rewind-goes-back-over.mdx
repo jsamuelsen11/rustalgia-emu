@@ -14,18 +14,18 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia must never lose [save data][g-save] that a game wrote in a stretch of play the player then rewinds over:
-it must set that save data aside as it stood before the rewind, tell the player, and let them bring it back.
+Rustalgia must treat [save data][g-save] that a game wrote in a stretch of play the player then rewinds over
+as [`REQ-0238`][req238] has it treat save data that is newer than a [save state][g-state] being loaded.
 
 ## Rationale
 
 - A rewind puts the machine back to an earlier moment, and at that moment the game held its older save.
   The game then goes on and writes over what it saved in the stretch gone back over (inference; this file's).
-- It is the loss that [`REQ-0238`][req238] guards against for a [save state][g-state] that the player loads.
+- It is the loss that [`REQ-0238`][req238] guards against for a state that the player loads.
   The research asks that saves are "kept apart and guarded against an older state's load" ([`R2-11`][r211-imp]);
   a rewind is such a load, made without the player choosing a state (inference; this file's).
 - A rewind is easier to make than a load.
-  It is on when the player has changed nothing, as [`REQ-0348`][req348] has it, and one held control makes it;
+  It is on when the player has changed nothing, as [`REQ-0348`][req348] has it, and it is made with one control;
   so a player can pass back over a save without having meant to (inference; this file's).
 - Source: [`REQ-0348`][req348], whose notes left this case open; [`REQ-0238`][req238]; [`R2-11`][r211-imp].
   No research note treats rewind and save data together;
@@ -34,11 +34,8 @@ it must set that save data aside as it stood before the rewind, tell the player,
 ## Acceptance criteria
 
 - Given a test program that saves A and ten seconds later saves B,
-  when the player rewinds to a moment between the two and lets play go on, then the program finds A,
-  Rustalgia tells the player that newer save data was set aside, and B is on the device, whole.
-- Given that rewind, when the player brings B back and the game is started from its file, then the program finds B.
-- Given the same case on a console that saved to a memory card, and on one that kept saves in storage of its own,
-  when the player rewinds, then the same holds for the card and for the storage.
+  when the player rewinds to a moment between the two and lets play go on,
+  then the first two checks of [`REQ-0238`][req238] hold, with the rewind in the place of the load.
 - Given a rewind over a stretch in which the program wrote no save data, when play goes on,
   then nothing is set aside and no message is shown.
 - Given a player who rewinds over B, plays on until the program saves C, and rewinds over C, when both rewinds are done,
@@ -48,8 +45,7 @@ it must set that save data aside as it stood before the rewind, tell the player,
 ## Dependencies
 
 - Serves [`REQ-0348`][req348]: rewind, whose effect on save data this file settles.
-- Needs [`REQ-0238`][req238]: the same rule for a state that the player loads, and the setting aside it asks for.
-- Needs [`REQ-0228`][req228]: play goes on from the moment chosen exactly as from a state made there.
+- Needs [`REQ-0238`][req238]: the rule for a state that the player loads, which this file applies to a rewind.
 
 ## Notes
 
@@ -61,6 +57,8 @@ it must set that save data aside as it stood before the rewind, tell the player,
   The pairing is listed for the review item RQ3-01.
 - This takes the hand-over of [`REQ-0348`][req348],
   whose notes say that what a rewind does to save data "is not settled here".
+- The rule, its words, and its cases of a memory card and of a console's own storage are [`REQ-0238`][req238]'s;
+  this file holds only what a rewind adds, which is the second and third checks.
 - How often the player is told during one long rewind, and where what was set aside is kept and for how long,
   are design; [`REQ-0238`][req238] leaves the same to design for a loaded state.
 - The ten seconds of the checks are the project's own figure.
@@ -74,7 +72,6 @@ it must set that save data aside as it stood before the rewind, tell the player,
 [g-save]: ../../../glossary/terms.mdx#save-data
 [g-state]: ../../../glossary/terms.mdx#save-state
 [r211-imp]: ../../../research/topics/techniques/R2-11-media-formats.mdx#implications-for-rustalgia
-[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
 [req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req348]: REQ-0348-rewind-play.mdx
 [req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

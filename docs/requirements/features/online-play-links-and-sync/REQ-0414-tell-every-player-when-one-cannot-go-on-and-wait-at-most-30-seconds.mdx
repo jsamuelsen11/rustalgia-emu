@@ -32,9 +32,8 @@ hold the session for at most 30 seconds, and then go on without that player or e
 - One studied emulator sets a time: in a session "the app stays connected
   for up to 30 seconds in the background" ([`R1-65`][r165-mp]).
   A wait with no end would leave the other players held by someone who has gone (inference; this file's).
-- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0112`][req112], [`REQ-0113`][req113], [`REQ-0259`][req259],
-  [`REQ-0271`][req271], and [`REQ-0281`][req281]; [`R2-10`][r210-modes]; [`R2-09`][r209-sum]; [`R2-09`][r209-mobile];
-  [`R1-65`][r165-mp].
+- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0112`][req112], [`REQ-0259`][req259], [`REQ-0271`][req271],
+  and [`REQ-0281`][req281]; [`R2-10`][r210-modes]; [`R2-09`][r209-sum]; [`R2-09`][r209-mobile]; [`R1-65`][r165-mp].
   The 30 seconds are the project's first figure, taken from the one emulator.
 
 ## Acceptance criteria
@@ -67,13 +66,14 @@ hold the session for at most 30 seconds, and then go on without that player or e
 - Proposed as `provisional`: the 30 seconds are a first figure, which the design of the feature confirms or replaces,
   and the phone half of the check waits for the test phones.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
-- This takes five hand-overs.
+- This takes four hand-overs, and names a fifth that it leaves open.
   [`REQ-0112`][req112] and [`REQ-0113`][req113] each say "An online session cannot pause for one player alone";
   [`REQ-0259`][req259] left a pause during online play, [`REQ-0271`][req271] a controller that goes away,
   and [`REQ-0281`][req281] what happens when Rustalgia is not visible.
   [`REQ-0271`][req271] and [`REQ-0281`][req281] bind only outside online play.
-- A game or a save that can no longer be reached, the case of [`REQ-0113`][req113],
-  is treated as the save that cannot be written: the others are told, and the 30 seconds run.
+- This file does not settle the case of [`REQ-0113`][req113],
+  a game or a save that can no longer be reached during a session;
+  that file's hand-over stays open for the design of [`REQ-0358`][req358].
 - Going on without a player leaves that player's emulated controller plugged in and untouched,
   as [`REQ-0271`][req271] has it outside a session.
   Whether the session goes on or ends after the wait, and whether the player may come back, are design.

@@ -15,7 +15,8 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia could let the player start a recording from a [save state][g-state] they choose,
-the recording carrying that state and saying that it began from one, and play it back to the same result at every frame.
+the recording carrying that state with the save memory it began with and saying that it began from a state,
+and play it back to the same result at every frame.
 
 ## Rationale
 
@@ -37,13 +38,12 @@ the recording carrying that state and saying that it began from one, and play it
 - Given a test program and a state made at its frame 300, when a recording is started from that state,
   made over 600 frames of input, and played back,
   then the result is the same at every frame as in the play that was recorded.
-- Given that recording's file alone, copied to a second copy of Rustalgia that has the game and not the state's file,
-  when it is played back there, then the same holds.
+- Given that recording's file alone, copied to a second copy of Rustalgia that has the game and neither the state's file
+  nor the game's save data, when it is played back there, then the same holds.
 - Given that recording, when Rustalgia shows what it holds, then it says that the recording began from a state.
 - Given a recording whose carried state is damaged, or is a state of another game,
   when the player asks for it to be played, then Rustalgia refuses it whole, names the reason,
   and leaves the recording's file and any running game unchanged.
-- Given all traffic recorded while these checks run, when it is read, then Rustalgia has made no network request.
 - Given a build whose recording names the state's file and does not carry the state, when the second check runs,
   then the check fails.
 
@@ -60,8 +60,8 @@ the recording carrying that state and saying that it began from one, and play it
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
 - This takes the hand-over of [`REQ-0352`][req352],
   which named "a recording that starts from a save state and not from the game's start".
-- **Legal risk, recorded:** such a recording holds the game's memory,
-  and a game's memory "may hold game code" ([`R2-09`][r209-peer]).
+- **Legal risk, recorded:** such a recording holds the game's memory, and a game's memory "may hold game code"
+  (an inference of [`R2-09`][r209-peer], made there about states sent between players).
   A recording from the game's start holds none of a game, as [`REQ-0352`][req352] notes; this one does.
   Rustalgia sends a recording nowhere, and a player who shares one does so by their own act.
   [`REQ-0401`][req401] does not bar it: a recording is not one of the tools that file lists,
@@ -71,7 +71,12 @@ the recording carrying that state and saying that it began from one, and play it
 - The settings that the state brings are in force only for that play, as [`REQ-0246`][req246] says.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
 - The 300 and the 600 frames are the project's own figures.
-- ADR 0011 holds the form in which a state is kept in a file.
+- ADR 0011 holds the form in which a state is kept in a file, and says of that file that battery saves are not in it.
+  The notes of [`REQ-0238`][req238] read that line as being about the save file kept beside a state,
+  with the machine's save memory still in the state.
+  This file stands under either reading: the recording carries the state and the save memory the play began with,
+  whether or not the one holds the other.
+  The two readings are listed for the review of the ADRs.
 
 ## Change log
 
@@ -82,6 +87,7 @@ the recording carrying that state and saying that it began from one, and play it
 [r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
 [req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
 [req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req246]: ../../data-and-storage/settings-layers/REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx
 [req352]: REQ-0352-record-play-and-play-it-back.mdx
 [req401]: ../../legal-privacy-and-security/legal-limits/REQ-0401-write-out-no-part-of-a-game.mdx

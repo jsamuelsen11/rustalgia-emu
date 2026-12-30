@@ -34,14 +34,12 @@ seeing the same result at every frame as the players and sending no input.
 - Given two copies of Rustalgia in a session and a third that its starter has accepted as a watcher,
   each with the same test program, when the two play for ten minutes,
   then the third reports the same result at every frame as the two.
-- Given that session, when the test has the third copy send a message that carries input, then the two refuse it,
-  and both report the same result at every frame as in a session with no watcher.
-- Given a third copy that the starter has not accepted, when it asks to watch, then it receives nothing of the session.
+- Given the same two copies given the same recorded input in a session with no watcher, when the runs are compared,
+  then the two report the same result at every frame with the watcher as without.
 - Given the third copy ended without warning, when ten seconds have passed, then the two have not stood still for it,
   and both report the same result at every frame.
-- Given a third copy that does not have the game, when it asks to watch, then it is refused,
-  both it and the starter are told that the game is missing, and no state is sent to it.
-- Given a build in which a watcher's input reaches the game, when the second check runs, then the check fails.
+- Given a build in which the third copy's result differs from the two's at any frame, when the first check runs,
+  then the check fails.
 
 ## Dependencies
 
@@ -55,10 +53,12 @@ seeing the same result at every frame as the players and sending no input.
 - Proposed as `provisional`: the design of the feature confirms it.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
 - This takes the hand-over of [`REQ-0358`][req358], whose notes name "watching a session" as detail.
-- A watcher runs the game on their own device from the players' input, so a watcher needs the game;
-  nothing of the game's picture or sound is sent.
-  That is this file's reading of the research's summary, which favours "sending only inputs" ([`R2-09`][r209-sum]),
-  and [`REQ-0095`][req95] asks that no more is sent than the feature needs.
+- Whether a watcher runs the game on their own device from the players' input, or is sent a picture and sound,
+  is design; the research's summary favours "sending only inputs" ([`R2-09`][r209-sum]).
+  [`REQ-0095`][req95] and [`REQ-0098`][req98] bind either choice.
+- That a watcher's input is refused, that only an accepted person watches,
+  and that no state goes to a watcher without the game, are checked by [`REQ-0096`][req96], [`REQ-0097`][req97],
+  and [`REQ-0098`][req98]; they are not checked again here.
 - How far behind the players a watcher may be, and how many may watch, are design.
 - A watcher whose messages are refused again and again is dropped as [`REQ-0420`][req420] has it.
 - The checks run as three processes on the reference computer, which is owned, with the project's own test programs.

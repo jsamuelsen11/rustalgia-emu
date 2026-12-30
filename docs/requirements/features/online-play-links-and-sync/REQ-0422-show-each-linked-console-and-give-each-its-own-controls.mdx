@@ -29,8 +29,7 @@ and give each console the controls of a controller of its own.
   as "Fix hanging on starting a second multiplayer window" ([`R2-09`][r209-links]);
   that it gives each console a window is this file's reading of that title.
 - Two sounds played over each other cannot be told apart, so one is heard at a time (the project's judgement).
-- Two people at one device each need a controller, and one person alone needs to move between the consoles
-  (inference; this file's).
+- Two people at one device each need a controller (inference; this file's).
 - Source: [`REQ-0359`][req359], whose notes left these to this file; [`R2-10`][r210-links]; [`R2-09`][r209-links].
   No research note says how linked consoles are shown, heard, or controlled; the rest is the project's judgement.
 
@@ -47,8 +46,6 @@ and give each console the controls of a controller of its own.
   and after the player chooses the second it holds the second and not the first.
 - Given two virtual controllers, one set to each console, when a button is pressed on the first,
   then the first console's program reads the press and the second's reads none.
-- Given one controller only, when the player moves it from the first console to the second by a shortcut
-  and presses a button, then the second console's program reads the press and the first's reads none.
 - Given a build in which a press on the first controller reaches both consoles, when the fourth check runs,
   then the check fails.
 
@@ -57,7 +54,6 @@ and give each console the controls of a controller of its own.
 - Serves [`REQ-0359`][req359]: a link between emulated consoles, here with how the player sees, hears, and plays them.
 - Needs [`REQ-0135`][req135]: several machines run at once, each giving the results it gives alone.
 - Needs [`REQ-0210`][req210]: a game's picture is shown whole and in its shape, here for each of several.
-- Needs [`REQ-0272`][req272]: the shortcut by which a player moves between consoles.
 
 ## Notes
 
@@ -67,7 +63,7 @@ and give each console the controls of a controller of its own.
   which named "how two pictures are shown and two sets of controls given".
 - More than two linked consoles, where [`REQ-0421`][req421] joins them, are shown and controlled by the same rule;
   how many pictures fit a small screen at once is design.
-- A console with two screens of its own keeps its arrangement inside its part of the picture.
+- How one player alone plays two consoles with one controller is design.
 - Nothing here changes an emulated result: the second check holds that a console which is not shown runs on.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   The checks read the picture and the sound that Rustalgia hands to the device; none needs a second screen.
@@ -81,7 +77,6 @@ and give each console the controls of a controller of its own.
 [r210-links]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#devices-media-links-and-debuggers
 [req135]: ../../emulation/processors-memory-and-timing/REQ-0135-run-several-machines-at-once.mdx
 [req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
-[req272]: ../controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
 [req276]: ../controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
 [req359]: REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
 [req421]: REQ-0421-join-as-many-consoles-by-each-link-as-the-real-link-did.mdx

@@ -26,8 +26,7 @@ and could still let a player join another by that player's address.
 - A session needs the service only to begin, where its players can then reach each other.
   One studied emulator moved to that shape and said
   that inputs "no longer go through the server" ([`R2-09`][r209-desync]).
-- Play without any service is the oldest form in the programs studied: one finds a session by "LAN broadcast",
-  and another has "traversal, no relay" ([`R2-09`][r209-net]).
+- Play without any service is in the programs studied: one finds a session by "LAN broadcast" ([`R2-09`][r209-net]).
   A player who knows the other's address needs no meeting place (inference; this file's).
 - Source: [`REQ-0199`][req199], whose notes left this to this file; [`REQ-0358`][req358]; [`R2-09`][r209-desync];
   [`R2-09`][r209-net].
@@ -43,8 +42,6 @@ and could still let a player join another by that player's address.
   then Rustalgia says that joining by a code is unavailable and that joining by address still works.
 - Given two copies whose session passes through the stand-in because they cannot reach each other directly,
   when the stand-in is ended, then within 10 seconds each has ended the session and said why, and each goes on working.
-- Given the stand-in ended and the feature turned on, when Rustalgia runs for ten minutes with no session asked for,
-  then it has made at most one request to the service's address.
 - Given a build whose directly joined session ends when the stand-in does, when the first check runs,
   then the check fails.
 

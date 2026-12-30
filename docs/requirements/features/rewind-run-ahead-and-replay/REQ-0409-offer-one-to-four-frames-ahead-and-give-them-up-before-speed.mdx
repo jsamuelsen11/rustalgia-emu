@@ -15,7 +15,8 @@ date: 2026-12-29
 ## Statement
 
 Where Rustalgia runs a game ahead of the shown frame, it could offer the player from one to four frames,
-run ahead only while the game plays at normal speed, and lower the number by itself, saying so,
+run ahead only while the game plays at normal speed, and lower the number by itself,
+saying so and leaving the player's stored choice as it was,
 whenever the device cannot hold the game's full speed with the number chosen.
 
 ## Rationale
@@ -26,32 +27,31 @@ whenever the device cannot hold the game's full speed with the number chosen.
   One studied emulator "says values above about four are rarely useful" ([`R2-08`][r208-ra]).
 - The same emulator "applies run-ahead only at normal speed" ([`R2-08`][r208-ra]).
   Faster play already takes all the work a device has, and its delay matters to no one (inference; this file's).
-- A device can fail to hold a choice.
-  The only speed figures the research found are one tester's, on a small computer:
+- A device can fail to hold a choice (inference; this file's).
+  The only speed figures the research found are one tester's, on a small computer, with no method stated:
   five frames ahead in one core "ran at 68 frames a second with one instance and 140 with two" ([`R2-08`][r208-ra]).
+  That is little above the console's own rate, so five frames left that computer almost no margin.
 - A game that runs slow is worse than a game that answers late, so the frames ahead are given up before the speed is
   (the project's judgement).
   [`REQ-0285`][req285] sets the same order for a device that heats.
 - Source: [`REQ-0351`][req351], whose notes left these to this file; [`R2-07`][r207-ra]; [`R2-08`][r208-ra];
   [`REQ-0285`][req285].
-  No research note gives a largest number; the four is the project's first figure, taken from the one emulator's remark.
+  No research note recommends a largest number, and one studied emulator fixes it at one frame ([`R1-60`][r160-state]);
+  the four is the project's first figure, taken from the other emulator's remark.
 
 ## Acceptance criteria
 
 - Given a test program whose picture answers a press five frames after the press is read, when the player chooses one,
   two, three, and four frames ahead in turn and the pictures handed to the display are read,
   then each choice is offered, and with each the answer appears that many frames sooner than with running ahead off.
-- Given two frames ahead and that program, when the player plays faster than normal speed and a press is sent,
-  then the answer appears no sooner than with running ahead off,
+- Given two frames ahead and that program, when the player plays at each other speed that the build offers,
+  faster or slower, and a press is sent, then the answer appears no sooner than with running ahead off,
   and it appears two frames sooner again once play is back at normal speed.
 - Given four frames ahead, and a test that limits the processor time Rustalgia gets so
   that the game holds full speed with one frame ahead and not with four, when the game plays for ten seconds,
   then Rustalgia has lowered the number, has said so,
   and shows every frame of the console's rate over the ten seconds that follow.
 - Given that run, when the game is next started from its file, then the number the player chose is still four.
-- Given a replay of a test program recorded with running ahead off,
-  when it is played under the limit of the third check with four frames chosen,
-  then the emulated result is the same at every frame.
 - Given a build that keeps four frames ahead while the game runs below full speed, when the third check runs,
   then the check fails.
 
@@ -59,7 +59,8 @@ whenever the device cannot hold the game's full speed with the number chosen.
 
 - Serves [`REQ-0351`][req351]: running ahead, whose range and limits this file gives.
 - Needs [`REQ-0134`][req134]: play that is run ahead and thrown away leaves no trace, in sound as in picture.
-- Needs [`REQ-0263`][req263]: faster play, during which nothing is run ahead.
+- Needs [`REQ-0263`][req263]: faster play, during which nothing is run ahead;
+  slower play is treated the same where a build offers it.
 
 ## Notes
 
@@ -70,7 +71,8 @@ whenever the device cannot hold the game's full speed with the number chosen.
   and what happens on a device too slow for the choice".
   The sound needs no file of its own: [`REQ-0134`][req134] has nothing from play that was thrown away reach the player.
 - Whether the number comes back by itself when the device can hold it again is design.
-  The player's stored choice is never changed, as the fourth check has it.
+  The player's stored choice is never changed, as the statement and the fourth check have it.
+  That no number offered changes an emulated result is the second check of [`REQ-0351`][req351], and is not said again.
 - A game whose own delay is shorter than the number chosen shows a picture that jumps,
   as the notes of [`REQ-0351`][req351] record; this file does not ask Rustalgia to find a game's own delay.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
@@ -83,6 +85,7 @@ whenever the device cannot hold the game's full speed with the number chosen.
 
 - 2026-12-29: first version.
 
+[r160-state]: ../../../research/emulators/multi-system/R1-60-ares.mdx#save-states-rewind-and-run-ahead
 [r207-ra]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#run-ahead-as-a-latency-layer
 [r208-ra]: ../../../research/topics/techniques/R2-08-save-states.mdx#run-ahead
 [req134]: ../../emulation/processors-memory-and-timing/REQ-0134-leave-no-trace-of-discarded-play.mdx
