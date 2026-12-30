@@ -1,0 +1,69 @@
+---
+id: REQ-0403
+title: Refuse a script written for another version of the script interface
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Refuse a script written for another version of the script interface
+
+## Statement
+
+Rustalgia could state the version of what it offers a script, and refuse, with its reason,
+a script that says it needs a version that this build does not offer.
+What Rustalgia offers a script is the set of things a script can ask of it, with the meaning of each.
+
+## Rationale
+
+- Scripts are written by players and passed between them, and they outlive the release they were written for
+  (inference; this file's).
+- What a script is offered is a promise: "a scripting surface is a published interface with its own versioning cost
+  (inference)" ([`R2-14`][r214-script]).
+  One studied emulator "says its Lua interface may change without notice" ([`R2-14`][r214-script]).
+- A script run against something other than what it was written for fails part of the way through,
+  or does something its writer did not mean.
+  Refusing it at the start, with the reason, is the failure a player can act on (the project's judgement).
+- Source: [`REQ-0356`][req356]; [`R2-14`][r214-script]; [`R2-14`][r214-o4].
+
+## Acceptance criteria
+
+- Given a build that runs scripts, when its published description is read,
+  then it states one version of what it offers a script, and what a script can ask at that version.
+- Given a script that says it needs the version the build offers, when the player runs it, then it runs.
+- Given a script that says it needs a version the build does not offer, when the player runs it,
+  then Rustalgia runs none of it, names the version asked for and the version offered, and the game goes on.
+- Given two builds whose published descriptions of what a script is offered differ in the meaning of anything,
+  when their versions are compared, then they differ.
+- Given a build that runs a script written for a version it does not offer until the script first fails,
+  when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0356`][req356]: the player's scripts go on working, or fail with a reason, across releases.
+
+## Notes
+
+- Proposed as `provisional`: the design of scripts confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- [`REQ-0356`][req356] left "the language of a script" to this item.
+  The language is design and gets no requirement; this file holds the need behind the question,
+  that a script and a build can tell whether they fit.
+- How a script says which version it needs, what is done with a script that says nothing,
+  and whether a build offers more than one version, are design.
+- No promise is made here of how long a version is offered.
+  The research counts "a published interface to keep stable" as a cost
+  that one studied project "declines to promise" ([`R2-14`][r214-o4]).
+- Every check runs on the reference computer, which is owned, with scripts that the tests make up.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-o4]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#4-scripting
+[r214-script]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#scripting
+[req356]: REQ-0356-run-the-players-scripts-on-a-game.mdx

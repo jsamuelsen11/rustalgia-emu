@@ -1,0 +1,80 @@
+---
+id: REQ-0398
+title: Show the instructions that ran before a stop
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Show the instructions that ran before a stop
+
+## Statement
+
+Rustalgia could show, at a stop, at least the last 1,000 instructions that the emulated processor ran,
+each with the registers as they stood when it ran, keeping that record within an amount of memory that it states.
+
+## Rationale
+
+- At a stop a person asks how the program came there, and the registers of one moment do not say
+  (inference; this file's).
+- A whole record of a run cannot be kept.
+  One tool's documentation warns that its files can reach "several GBs worth of data in a few seconds",
+  and the research reckons "an unfiltered text trace runs at about 51 MB a second" for an 8-bit console
+  ([`R2-14`][r214-trace]; the second is calculated there from assumed figures).
+- So the studied tools keep the recent past only: one "keeps a ring of 30,000 rows per processor of raw state,
+  formats text only when shown or written" ([`R2-14`][r214-trace]).
+- Source: [`REQ-0355`][req355]; [`R2-14`][r214-trace].
+
+## Acceptance criteria
+
+- Given a test program whose every instruction and register value the project has written down,
+  and a stop set after more than 1,000 instructions, when the program stops,
+  then Rustalgia shows the last 1,000 instructions in the order they ran, each with the registers written down for it.
+- Given a stop set after ten instructions, when the program stops, then exactly those ten are shown.
+- Given a replay of the test program, when it is played with the record kept and with it not kept,
+  then the result is the same at every frame in both.
+- Given the record kept through ten minutes of emulated time, when the memory it uses is measured,
+  then it is no more than the amount that Rustalgia states for it.
+- Given every file in the device's storage listed before and after the first check, when the lists are compared,
+  then the record has made no file.
+- Given a build that shows the registers of the stop beside every instruction, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0355`][req355]: what the player sees of the machine at a stop.
+- Needs [`REQ-0401`][req401]: the record is shown and is not written to a file.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it,
+  and so does the first measurement of what the record costs.
+  The 1,000 instructions are a first figure that no research note gives; one studied tool keeps 30,000 rows.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0355`][req355], "a record of every instruction run",
+  and that of [`REQ-0196`][req196], "A trace that a player sees in a debugger".
+  [`REQ-0196`][req196] holds the developer's record, which is compared with a reference; this one is only shown.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- The ten minutes are the project's own figure.
+- **Legal risk:** "a trace that prints instruction bytes" copies part of the game
+  (an inference of [`R2-14`][r214-legal]).
+  This record is shown on the screen and kept in memory; [`REQ-0401`][req401] bars writing it out.
+- What the keeping costs in speed is not measured: the research found "No published figure" ([`R2-14`][r214-open]).
+  No floor of speed is set here for a game played with the record kept.
+- Leaving out the passes of a tight loop, and showing only instructions run for the first time,
+  are filters that three studied tools share ([`R2-14`][r214-trace]); they are design.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[r214-open]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#open-questions
+[r214-trace]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#trace-logs-event-views-code-data-logs-and-profilers
+[req196]: ../../project-and-engineering/tracing-and-profiling/REQ-0196-record-a-processors-run-and-find-where-it-differs.mdx
+[req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req401]: REQ-0401-write-out-no-part-of-a-game.mdx

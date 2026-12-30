@@ -1,0 +1,80 @@
+---
+id: REQ-0406
+title: Keep an award met while the service cannot be reached
+category: features
+subcategory: achievements
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Keep an award met while the service cannot be reached
+
+## Statement
+
+Rustalgia could keep an award whose condition the player met while the achievements service could not be reached,
+hand it to the service when the service can next be reached, and show until then that it has not been handed over.
+
+## Rationale
+
+- A phone loses its connection in a tunnel or on a flight, and a service has its own bad hours.
+  An award earned then and never recorded is progress lost, though no save is (the project's judgement).
+- The player has to know where an award stands.
+  The like rule for a save under sync is that Rustalgia "must show which saves have not
+  yet left the device" ([`REQ-0122`][req122]).
+- The service's library sends nothing itself:
+  the emulator supplies what "sends an HTTP request and hands back the reply" ([`R2-14`][r214-ach]).
+  So what happens when a request fails is the emulator's to settle (inference; this file's).
+- Source: no research note says what is done with an award while the service cannot be reached; the project's judgement;
+  [`REQ-0357`][req357]; [`REQ-0122`][req122]; [`R2-14`][r214-ach].
+
+## Acceptance criteria
+
+- Given a stand-in for the service that the test runs, a player signed in, and the stand-in then stopped,
+  when a test program meets an achievement's condition, then Rustalgia shows the award,
+  and shows that it has not been handed to the service.
+- Given that, when the stand-in is started again, then Rustalgia tells it of the award once, within one minute,
+  and no longer shows the award as waiting.
+- Given an award that waits, when Rustalgia is closed and opened again with the stand-in still stopped,
+  then the award is still shown as waiting, and it is handed over once the stand-in is started.
+- Given an award that waits, when the stand-in is started and answers that it will not take the award,
+  then Rustalgia says so, with the stand-in's reason, and does not offer it again.
+- Given an award that was met under strict mode and waits, when it is handed over,
+  then it is told as one earned under strict mode.
+- Given a build that drops an award when its first request fails, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0357`][req357]: an award the player has met reaches the service.
+- Needs [`REQ-0095`][req95]: only what the feature cannot work without is sent, late as well as at once.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and so does the service's own approval,
+  as for [`REQ-0357`][req357].
+  The one minute is a first figure, taken from [`REQ-0122`][req122]'s for a save.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0357`][req357],
+  "what is done with an award that is met while the service cannot be reached".
+- **Risk:** whether the service takes an award that is handed over late, and what it asks of one,
+  is in no research note.
+  That its library keeps such awards for later by itself is from memory.
+  The fourth check holds the case of a service that will not take one; the design reads the service's rules.
+- **Risk:** an award that waits is kept in a file on the device, where a player could alter it.
+  What the service does about that is the service's; the file holds no sign-in, which [`REQ-0092`][req92] keeps apart.
+- [`REQ-0357`][req357]'s fifth check has the game go on, with a message, when the service stops.
+  This file adds what becomes of an award met in that time.
+- Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
+  with the project's own test programs.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-ach]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#achievements-rcheevos-and-what-a-host-supplies
+[req92]: ../../legal-privacy-and-security/security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req122]: ../../data-and-storage/backup-and-moving-data/REQ-0122-send-a-save-within-a-minute.mdx
+[req357]: REQ-0357-award-achievements-from-a-games-memory.mdx

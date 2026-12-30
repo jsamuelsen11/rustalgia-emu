@@ -1,0 +1,75 @@
+---
+id: REQ-0399
+title: Go one instruction back
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Go one instruction back
+
+## Statement
+
+Rustalgia could take a stopped game back by exactly one instruction,
+to the emulated machine as it stood before that instruction ran.
+
+## Rationale
+
+- A fault is most often noticed after the instruction that caused it,
+  and going back is quicker than starting again with an earlier stop (inference; this file's).
+- The common debugger protocol has it: it "defines backward continue and backward single-step packets,
+  one instruction in reverse", and its manual says "Some remote targets, typically full system emulators,
+  support reverse execution directly" ([`R2-14`][r214-gdb]).
+- An emulator that keeps earlier moments of play can offer it:
+  "a rewind-based step-back can reach GDB through standard packets (inference)" ([`R2-14`][r214-gdb]).
+- Source: [`REQ-0355`][req355]; [`R2-14`][r214-gdb]; [`R2-14`][r214-open].
+
+## Acceptance criteria
+
+- Given a test program whose every instruction and register value the project has written down, stopped at one point,
+  when the player goes one instruction back,
+  then the registers and memory shown are those written down for the point before.
+- Given that program stopped, when the player goes back ten instructions one at a time and then runs ten forward,
+  then the registers and memory are as they were at the stop.
+- Given a replay of the program, when it is played with twenty stops and a step back and a step forward at each,
+  then the result is the same at every frame as in the replay played straight through.
+- Given a program stopped at its first instruction, or at a point from which Rustalgia keeps no earlier moment,
+  when the player asks to go back, then Rustalgia refuses, says why, and the machine is unchanged.
+- Given a build whose step back restores the registers and not the memory, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0355`][req355]: running one instruction at a stop, here in the other direction.
+- Needs [`REQ-0228`][req228]: an earlier moment of the machine can be restored exactly.
+- Needs [`REQ-0124`][req124]: a run repeated from an earlier moment comes to the same point.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0355`][req355], which named "going one instruction back" as detail.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No limit of time is set for a step back.
+  Whether one is "fast enough for interactive use" is an open question of the research,
+  which "only a phase 5 spike can time" ([`R2-14`][r214-open]); a figure can be added once it is measured.
+- How far back a player can go is not fixed here; the fourth check asks only that the limit is said.
+- Going back is within the tool.
+  Save data that a game wrote in the instructions gone back over is treated as it is for a rewind,
+  which is detail of [`REQ-0348`][req348].
+- The ten instructions and the twenty stops are the project's own figures.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-gdb]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#gdb-stubs-and-debugger-threads
+[r214-open]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#open-questions
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req348]: ../rewind-run-ahead-and-replay/REQ-0348-rewind-play.mdx
+[req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx

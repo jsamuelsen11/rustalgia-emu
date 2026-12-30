@@ -1,0 +1,95 @@
+---
+id: REQ-0407
+title: Give the service each console's memory in the layout it expects
+category: features
+subcategory: achievements
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give the service each console's memory in the layout it expects
+
+## Statement
+
+For every console that an achievements service covers,
+Rustalgia could present the console's memory to the service's conditions in the layout that the service publishes for
+that console, and could say which awards cannot work where its own [system software][g-sys] lays memory out differently.
+
+## Rationale
+
+- A condition names a place in memory by a number, and the number means something only in one layout.
+  The service's library holds the layouts as data: "61 region tables, referenced by 63 console descriptors
+  (one empty),
+  give a flat achievement address, the real address, and a type",
+  "so every host must present the same flat layout per console, banked RAM included (inference)" ([`R2-14`][r214-ach]).
+- An emulator that lays memory out otherwise is shut out.
+  "Some regions are owned by system software,
+  so replacement firmware that lays them out differently breaks achievements":
+  one emulator "is listed as unusable because its built-in BIOS zeroes that RAM" ([`R2-14`][r214-ach]).
+- Rustalgia runs some consoles on system software of its own.
+  For those, "a replacement firmware image has to keep the memory layout that achievement maps read in system-owned RAM,
+  or those achievements break" ([`R2-14`][r214-imp]).
+  A player is owed the knowledge of which awards cannot be earned, before they try (the project's judgement).
+- Source: [`REQ-0357`][req357]; [`R2-14`][r214-ach]; [`R2-14`][r214-imp]; [`R2-10`][r210-modes].
+
+## Acceptance criteria
+
+- Given each console that Rustalgia emulates, when its published description is read,
+  then it says whether the service's layout is presented for that console.
+- Given each such console, and a test program that writes a known value to the first
+  and the last place of every area of its memory, among them an area the console reaches by switching banks,
+  when a condition of a stand-in for the service reads each place by the number the service's layout gives it,
+  then it reads the value the program wrote.
+- Given a condition that names a number beyond the end of the layout, when it is checked in every frame,
+  then it is never met, and the game goes on.
+- Given a console on Rustalgia's own system software,
+  and an area that the service's layout gives to the system software and that Rustalgia lays out differently,
+  when the stand-in defines an achievement on that area,
+  then Rustalgia shows that achievement as one that cannot be earned, and never awards it.
+- Given a replay of a test program, when it is played with the stand-in's conditions read in every frame,
+  then the result is the same at every frame as in the replay played with none.
+- Given a build that presents one area of a console at the wrong number, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0357`][req357]: awards come from conditions on a game's memory.
+- Needs [`REQ-0133`][req133]: a feature reads a machine's memory by area without changing the machine.
+- Needs [`REQ-0152`][req152]: what Rustalgia's own system software provides is published for each console.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the design of each console,
+  and so does the service's own approval, as for [`REQ-0357`][req357].
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-overs of [`REQ-0357`][req357] and of [`REQ-0133`][req133]:
+  "The layout of memory that achievements expect of each console".
+- Which consoles the service covers is the service's to say, and changes.
+  Its library says some consoles are not yet fully supported because they "may require a memory map
+  or some way to uniquely identify games" ([`R2-10`][r210-modes]).
+- The layouts are data in the service's library, which "is MIT-licensed" ([`R2-14`][r214-ach]).
+  Whether Rustalgia takes them with the library or writes them from the service's documents is design,
+  and what may be read for it is held elsewhere.
+- **Risk:** how Rustalgia can tell which of the service's awards read an area
+  that its own system software lays out differently is not in the research.
+  The fourth check needs it; if the design finds that it cannot be told for each award,
+  this file is changed to say what Rustalgia shows for the console as a whole.
+- Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
+  with the project's own test programs.
+  No check needs a maker's firmware: the fourth uses Rustalgia's own system software.
+- ADR 0015 holds which consoles run on Rustalgia's own system software.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-sys]: ../../../glossary/terms.mdx#system-software
+[r210-modes]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r214-ach]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#achievements-rcheevos-and-what-a-host-supplies
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req152]: ../../emulation/game-files-and-firmware/REQ-0152-say-when-a-built-in-service-is-not-provided.mdx
+[req357]: REQ-0357-award-achievements-from-a-games-memory.mdx

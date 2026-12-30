@@ -1,0 +1,73 @@
+---
+id: REQ-0395
+title: Search a game's memory for a place worth a code
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Search a game's memory for a place worth a code
+
+## Statement
+
+Rustalgia could let the player search a running game's memory for the places whose value equals a number, or has risen,
+fallen, changed, or stayed the same since the last search, narrowing the places found with each search,
+and make a cheat code from a place found.
+
+## Rationale
+
+- A player with no code for a game finds one by watching which place in memory follows a number on the screen,
+  such as a count of lives (inference; this file's).
+- The studied emulators offer it in this shape.
+  One "filters RAM with the debugger's expression engine against old and new values while paused",
+  and another "searches the memory map with nine comparisons" ([`R2-14`][r214-eng]).
+- The research recommends one view of memory "for cheats, search, achievements, and debuggers" ([`R2-14`][r214-rec]),
+  so a search needs nothing of a console that the other tools do not need.
+- Source: [`REQ-0353`][req353]; [`R2-14`][r214-eng]; [`R2-14`][r214-rec].
+
+## Acceptance criteria
+
+- Given a test program that keeps a counter at one known place and changes many other places in every frame,
+  when the player searches for the counter's value, then the places found include the counter's.
+- Given that search, when the program raises the counter and the player searches for places that have risen,
+  and this is done five times with a search for places that stayed the same in between,
+  then the counter's place is among those found each time, and fewer than ten places are left at the end.
+- Given a place found, when the player makes a code from it with a value and turns it on,
+  then the program reads that value there in every frame, as a code entered by hand would have it.
+- Given a replay of the test program, when it is played with twenty searches made on the way,
+  then the result is the same at every frame as in the replay played with none.
+- Given a search for a value that no place holds, when it is made, then Rustalgia says that nothing was found,
+  and the game goes on.
+- Given a build whose search changes a place that it reads, when the fourth check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0353`][req353]: a code made from a place found is a code the player entered.
+- Needs [`REQ-0133`][req133]: a feature reads a machine's memory by area without changing the machine.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0353`][req353], which left searching memory as detail.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- The five searches, the twenty searches, and the ten places are the project's own figures.
+- The sizes of value that a search compares, and comparing against a number the player gives for the change, are design.
+- A search writes nothing to a file; [`REQ-0401`][req401] holds what a tool may write.
+- An achievements service's strict mode bars a search with the other tools that look into memory;
+  [`REQ-0404`][req404] holds the list.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-eng]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheat-engines-in-emulators
+[r214-rec]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#recommendation
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req353]: REQ-0353-let-the-player-enter-cheat-codes.mdx
+[req401]: REQ-0401-write-out-no-part-of-a-game.mdx
+[req404]: ../achievements/REQ-0404-refuse-each-barred-aid-under-strict-mode-and-leave-faster-play.mdx
