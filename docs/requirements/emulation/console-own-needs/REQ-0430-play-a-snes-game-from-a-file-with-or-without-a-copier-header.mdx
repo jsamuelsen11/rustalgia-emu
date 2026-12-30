@@ -1,0 +1,84 @@
+---
+id: REQ-0430
+title: Play a SNES game from a file with or without a copier header
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a SNES game from a file with or without a copier header
+
+## Statement
+
+Rustalgia must play a SNES game from a file with or without the 512 bytes that a copier put before the game,
+and must take from the file alone, never from the player, which of the console's three cartridge layouts the game uses.
+
+## Rationale
+
+- SNES files come in two shapes: 'a "headered" file carries 512 bytes of copier data first,
+  detected by file size modulo 1024 being 512
+  or by finding the internal header only at a 512-byte offset' ([`R2-11`][r211-cart]).
+  Both circulate, so both must open (inference).
+- Nothing at a fixed place in the file says how the cartridge laid out its memory.
+  "Cartridges use LoROM, HiROM, or ExHiROM layouts, and the internal header's place varies with the layout";
+  that header "is not needed by the SNES hardware", and emulators find it "by checking each candidate's checksum,
+  with scoring heuristics when no checksum is valid" ([`R1-01`][r101-snes]).
+- A game opened with the wrong layout does not start, and a player cannot be asked which it is,
+  since a game plays with no set-up ([`REQ-0001`][req1]).
+- The note's recommendation of forms to read names "SNES copier headers" ([`R2-11`][r211-rec]).
+- [`REQ-0202`][req202] left this here: "The headers and byte orders of one console's files are for RQ2-20".
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`R1-01`][r101-snes]; [`REQ-0001`][req1]; [`REQ-0202`][req202].
+
+## Acceptance criteria
+
+- Given one test program of the project's own, built for each of the three layouts,
+  and each held with and without 512 bytes before it, when each of the six files is opened,
+  then the program starts and reports the layout it was built for.
+- Given a test program for each layout whose internal header holds a checksum that does not match, when it is opened,
+  then the program starts and reports the layout it was built for.
+- Given the six files of the first check, each with a name that another kind of SNES file uses, when each is opened,
+  then the program starts.
+- Given a file in which no layout's header can be found, when the player opens it, then Rustalgia keeps running,
+  and either starts it with a layout it states or says that it could not tell the layout.
+- Given a build that reads the internal header at one place only, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0013`][req13]: the SNES is emulated.
+- Needs [`REQ-0202`][req202]: the cartridge's hardware and save memory are told without asking the player,
+  and a game Rustalgia cannot tell still plays.
+- Needs [`REQ-0089`][req89]: a file Rustalgia cannot use is refused with a message, and nothing stops or hangs.
+
+## Notes
+
+- Proposed as `provisional`: the design of the SNES confirms it, by fixing how a layout is found.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- A program not made by the maker often has no valid checksum
+  (from memory), which is why the second check is here; [`REQ-0146`][req146] asks that such a program start.
+- Knowing a game by its contents, with the copier's bytes set aside, is [`REQ-0200`][req200]'s;
+  one studied emulator "hashes the ROM after soft patching and after removing any copier header" ([`R2-11`][r211-cart]).
+- Which helper chip a cartridge carried is told by [`REQ-0202`][req202] and emulated by [`REQ-0431`][req431].
+- The player's file is never changed to remove the copier's bytes; [`REQ-0143`][req143] holds that.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-snes]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-memory-and-coprocessors
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req13]: ../consoles-and-models/REQ-0013-emulate-the-snes.mdx
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req146]: ../game-files-and-firmware/REQ-0146-start-a-program-not-made-by-the-maker.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req431]: REQ-0431-emulate-the-helper-chips-of-snes-cartridges.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
