@@ -14,11 +14,9 @@ date: 2026-12-30
 
 ## Statement
 
-Every console that Rustalgia emulates must pass one set of contract tests of the interface
-that every console is used through, the same set for each, run with no firmware file, no graphics chip,
-and stand-ins for the services of the device.
-The set makes every call of that interface: it starts the console, runs it, gives it input,
-takes its picture and its sound, resets it, saves and restores its state, and ends it.
+The emulation of every console must pass the same set of contract tests of the interface
+that every console is used through, run on test content that the project may keep, with no firmware file,
+no graphics chip, and no service of the device.
 
 ## Rationale
 
@@ -37,57 +35,59 @@ takes its picture and its sound, resets it, saves and restores its state, and en
   For that to mean anything, every real console has to pass them too, and they have to be one set.
 - Source: [`R4-10`][r410-settled]; [`R2-10`][r210-imp]; [`REQ-0184`][req184]; [`REQ-0496`][req496];
   [`REQ-0498`][req498]; the owner's agreement of 2026-12-30 to the list of files for this item.
-  No research note studies contract tests; which calls the set makes is the project's judgement.
+  No research note studies contract tests; that every console passes one set is the project's judgement.
 
 ## Acceptance criteria
 
-- Given the calls of the interface that every console is used through, as the build itself lists them,
-  when the set of contract tests is read against that list, then at least one test of the set makes each call.
-- Given each console in a build, a test program of that console that the project may keep, no firmware file,
-  no graphics chip and no display made available to the tests, and a stand-in for each service of the device,
-  when the set runs against the console, then every test of the set passes.
-- Given two consoles in a build, when the tests of the set that ran against each are compared,
-  then they are the same tests, apart from the test program each console was started on.
-- Given a console that answers one call otherwise than the set holds,
-  such as one whose restored state gives another next frame than the state it saved, when the set runs,
-  then the test of that call fails, and the result names the console.
-- Given a console in a build against which the set has not run, when the build's result is read,
-  then the check counts as failed, as [`REQ-0366`][req366] has it.
+- Given each console in a build, test content for it that [`REQ-0376`][req376] lets the project keep, no firmware file,
+  no graphics chip and no display made available to the tests,
+  and nothing of the device reachable but what the tests themselves supply, when the set runs for the console,
+  then every test of the set passes.
+- Given two consoles in a build, when the tests of the set that ran for each are compared, then they are the same tests,
+  apart from the test content each console was run on.
+- Given a test of the set that ran for one console and not for another, when the two are compared, then the check fails,
+  and the result names the test and the console it did not run for.
+- Given a console for which one test of the set fails, when the build's result is read,
+  then the check counts as failed for the build, and the result names the console and the test.
 
 ## Dependencies
 
 - Serves [`REQ-0504`][req504]: this is a check asked of every console.
-- Needs [`REQ-0493`][req493]: what a contract test and a stand-in are.
+- Needs [`REQ-0493`][req493]: what a contract test is.
 - Needs [`REQ-0498`][req498]: the stand-in console passes the same set.
-- Needs [`REQ-0366`][req366]: when a check counts as passed for a build.
+- Needs [`REQ-0376`][req376]: which test content the project may keep.
 
 ## Notes
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
-  The list had "with no game"; a real console has to run something,
-  so the set runs each console on a test program that the project may keep under [`REQ-0376`][req376],
-  and no commercial game is used.
-  The stand-in console of [`REQ-0496`][req496] needs none.
+  The list's line went on to name what the set does, from starting a console to closing it.
+  The statement leaves that out, by the project's ruling, which the pull request lists for the owner:
+  which calls the interface has is a matter of design, and a requirement that listed them would pick it.
+  The list also had "with no game"; a real console has to run something,
+  so the statement says "test content that the project may keep", and no commercial game is used.
+- Which tests the set holds is whatever the interface's contract needs, and this file does not say.
+  ADR 0009 holds the interface; it names the calls of the core as "run, step, snapshot, restore, read memory, settings,
+  identity".
+  The criteria read the set as it is: that it is one set, run whole for every console.
 - [`REQ-0498`][req498] left this to the item: "which tests every console must pass is for RQ4-02".
   The set here is the one it holds the stand-in console to.
-  The third criterion makes it one set, since a set that differed between consoles would hold the stand-in to none.
+  The second and third criteria make it one set,
+  since a set that differed between consoles would hold the stand-in to none.
+- "No service of the device" means that the tests reach no screen, sound device, input device, file,
+  or clock of the machine they run on.
+  Whatever the console asks for through the interface, the tests supply.
+  [`REQ-0185`][req185] has the emulation reach the device only through what the program that runs it hands it,
+  and ADR 0009 holds that "a core runs headless in a test with do-nothing services".
 - The set shows that a console answers the interface as every other does.
   It shows nothing of how exactly the console is emulated: the accuracy tests do that,
   and [`REQ-0298`][req298]'s four comparisons show that a console's results repeat.
-  A test of the set that saves and restores a state asks only what the call promises;
-  it is not the third of those comparisons, which runs over a recording of play.
 - A console whose games are started by its maker's firmware starts here on Rustalgia's own start-up software,
   as [`REQ-0294`][req294] has every accuracy test start "with nothing of the maker's present".
-- "The services of the device" are what a console asks of the program that runs it: the screen, the sound device, input,
-  files, and the clock.
-  [`REQ-0185`][req185] has a console reach the device only through that program.
-- ADR 0009 also holds the interface, and that "a core runs headless in a test with do-nothing services".
-- That the build can list the calls of the interface, as the first criterion needs, is not shown yet.
 - No seed holds this.
 - Proposed as `provisional`: the first console built, passing the set beside the stand-in console,
-  shows that one set can be written for both and that the build can list the calls.
+  shows that one set can be written for both.
 - Every check runs on the reference computer, which the owner has and which has a graphics chip and a display;
-  the second criterion is met there by withholding both from the tests.
+  the first criterion is met there by withholding both from the tests.
   No check needs a commercial game, a firmware file, or a key.
 
 ## Change log
@@ -100,7 +100,6 @@ takes its picture and its sound, resets it, saves and restores its state, and en
 [req185]: ../../project-and-engineering/code-rules/REQ-0185-keep-emulation-code-away-from-the-device.mdx
 [req294]: ../accuracy-gate/REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
 [req298]: ../determinism-checks/REQ-0298-check-every-consoles-determinism-in-four-ways.mdx
-[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req493]: ../kinds-of-test/REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
 [req496]: ../kinds-of-test/REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
