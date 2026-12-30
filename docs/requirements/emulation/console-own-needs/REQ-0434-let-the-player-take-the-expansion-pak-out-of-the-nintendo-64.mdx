@@ -1,0 +1,84 @@
+---
+id: REQ-0434
+title: Let the player take the Expansion Pak out of the Nintendo 64
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Let the player take the Expansion Pak out of the Nintendo 64
+
+## Statement
+
+Rustalgia must let the player take the Expansion Pak out of the emulated Nintendo 64 for a game,
+from that game's next start.
+
+## Rationale
+
+- The console came with 4 MiB of memory, and "the Expansion Pak adds a second 4 MiB" ([`R1-02`][r102-pool]).
+- Some games need it: one studied emulator "offers a switchable Expansion Pak that Donkey Kong 64
+  and Majora's Mask need" ([`R1-16`][r116-apps]).
+  So it is fitted unless the player says otherwise, which the third check of [`REQ-0015`][req15] holds;
+  this file holds the taking out.
+- A game looks for it itself: "Software typically finds the Expansion Pak by writing and reading back at 1 MiB steps",
+  "so emulated memory must stop answering past its configured size"
+  ([`R1-02`][r102-pool]; the second is that note's inference).
+  So a console without the Pak has to look like one to the game, not only hold less.
+- The studied emulators let the player take it out: besides the one above,
+  another's options include dropping the memory "from 8MB to 4MB" ([`R1-16`][r116-alone]).
+  A few games behave differently, and some run worse, with the Pak fitted (from memory), which is why a player would.
+- On the console the Pak was changed with the power off (from memory), so a change takes hold at a start.
+- [`REQ-0015`][req15] left this here: "The Expansion Pak as an accessory a player can remove is for RQ2-20".
+- Source: [`R1-02`][r102-pool]; [`R1-16`][r116-apps]; [`R1-16`][r116-alone]; [`REQ-0015`][req15].
+
+## Acceptance criteria
+
+- Given a test program that looks for memory as the research describes, and the Expansion Pak taken out for it,
+  when it is started, then it reports 4 MiB,
+  and what it reads past 4 MiB is what the console gives with the Expansion Pak out.
+- Given a game for which the player took the Pak out, when Rustalgia is closed and opened and the game is started,
+  then the Pak is still out for that game, and fitted for every other game.
+- Given a running game, when the player takes the Pak out or puts it back,
+  then the running game's memory does not change, and Rustalgia says that the change holds from the next start.
+- Given a build that gives 8 MiB whatever the player chose, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0015`][req15]: the Nintendo 64 is emulated,
+  and its third check has a game find the larger memory with settings at their defaults.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it,
+  by fixing what a game reads where no memory is fitted.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
+  under the title "Give a Nintendo 64 game the Expansion Pak".
+  That the Pak is fitted by default is already the third check of [`REQ-0015`][req15], and a thing is said once,
+  so this file and its title hold only the taking out.
+- The owner decided on 2026-12-29 that the Pak is changed only at a game's start:
+  it counts as memory fitted in the console, not as something plugged into a port,
+  so the "during play" of [`REQ-0175`][req175] does not reach it.
+- What a console with the Pak out gives in its place is from memory:
+  a small part that the console needs where the Pak would sit.
+  The research records that "Reads outside the fitted chips return zero", with one exception it describes
+  ([`R1-16`][r116-hard]).
+- That the choice is kept for one game follows the way Rustalgia keeps a setting of a game;
+  the settings requirements hold how.
+- A recording of play and a save state hold which memory the console had, as part of the machine they keep.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-pool]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#one-pool-or-several
+[r116-alone]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#standalone-emulators
+[r116-apps]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#frontends-libretro-cores-and-apps
+[r116-hard]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#how-hard-the-family-is-to-emulate
+[req15]: ../consoles-and-models/REQ-0015-emulate-the-nintendo-64.mdx
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
