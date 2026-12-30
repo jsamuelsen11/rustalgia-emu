@@ -1,0 +1,97 @@
+---
+id: REQ-0400
+title: Change a register or memory at a stop
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Change a register or memory at a stop
+
+## Statement
+
+Rustalgia could let the player change a register or a place in memory of the emulated machine at a stop,
+ending at that point, and saying so, any recording of play that is being made,
+and refusing the change while a recording is played back.
+
+## Rationale
+
+- A person who mends a program tries a value to see what follows, without building the program again
+  (inference; this file's).
+- The studied tools tell a change from a look.
+  One project's notes ask that memory reads "should not affect the game",
+  "while writes may behave like a processor store" ([`R2-14`][r214-bp]).
+- A change made at a stop falls at an instruction inside a frame,
+  and by the owner's decision of 2026-12-29 a recording does not keep it.
+  A recording that went on past it could not give "the same result at every frame" when played back
+  ([`REQ-0124`][req124]; the inference is this file's).
+  So the recording ends where the change is made, and what was recorded up to there still plays back.
+- A change made while a recording is played back would make the rest of the playback another run, so it is refused
+  (inference; this file's).
+- Source: [`REQ-0355`][req355]; [`R2-14`][r214-bp]; [`REQ-0124`][req124];
+  the owner's decision of 2026-12-29 that a recording being made ends at the change, with the player told,
+  and that a playback refuses the change.
+
+## Acceptance criteria
+
+- Given a test program whose every instruction and register value the project has written down, stopped at one point,
+  when the player changes a register to a stated value and goes on,
+  then the program runs as the project has written down for that value.
+- Given the program stopped, when the player changes a place in memory and looks at it, then the new value is shown,
+  and the program reads the new value when it next reads that place.
+- Given a recording being made, when the player changes a register at a stop,
+  then the recording ends no later than that point, Rustalgia says that it has ended and why,
+  and the recording plays back to the same result at every frame up to its end.
+- Given a recording being played back and stopped, when the player asks to change a register or a place in memory,
+  then Rustalgia refuses, says why, and the playback goes on to the same result at every frame.
+- Given a change made to a place that holds what the game's file holds, when the game's file in storage is read,
+  then it is unchanged.
+- Given a build that goes on recording after a change, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0355`][req355]: looking at the machine at a stop, here with a change to it.
+- Needs [`REQ-0124`][req124]: the same result from the same recorded input,
+  which a change kept in no recording would break.
+- Needs [`REQ-0352`][req352]: the recording that ends, and the playback that refuses, where recordings are made.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- The owner decided on 2026-12-29 what a change does to a recording.
+  The other choice put was to keep the change in the recording as an input.
+  A stop is at an instruction inside a frame, and ADR 0010 holds that input enters "only at load, at reset,
+  or at a frame boundary"; that choice would have asked for a change to the ADR, and the ADR stands.
+- A change at a stop inside a frame is the one write of a tool that a recording does not keep.
+  The notes of [`REQ-0124`][req124] read "recorded input" to take in "any change a feature makes,
+  such as a cheat or a tool's write"; this file departs from that reading for this one write,
+  by the owner's decision of 2026-12-29.
+  The statement of [`REQ-0124`][req124] still holds, because the run after the change is in no recording.
+- A step back, where [`REQ-0399`][req399] offers one, does not go past a change made at a stop.
+  A run repeated from before the change would not hold the change, so the step is refused with its reason,
+  as the fourth check of that file has it.
+- This takes the hand-over of [`REQ-0355`][req355],
+  which named "changing a register or a place in memory from the tool" as detail.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- [`REQ-0355`][req355] asks that looking changes nothing; this file is the one way the tool changes the machine,
+  and only when the player asks.
+- An achievements service's strict mode bars a change to memory; [`REQ-0404`][req404] holds the list.
+- A change made through a debugger in another program is the same change, and [`REQ-0093`][req93] binds that program.
+- ADR 0009 holds how a machine is stopped and looked at.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-bp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#breakpoints-conditions-and-side-effect-free-access
+[req93]: ../../legal-privacy-and-security/security/REQ-0093-take-no-command-unless-let-in.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req352]: ../rewind-run-ahead-and-replay/REQ-0352-record-play-and-play-it-back.mdx
+[req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req399]: REQ-0399-go-one-instruction-back.mdx
+[req404]: ../achievements/REQ-0404-refuse-each-barred-aid-under-strict-mode-and-leave-faster-play.mdx

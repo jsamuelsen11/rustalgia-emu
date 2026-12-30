@@ -1,0 +1,105 @@
+---
+id: REQ-0396
+title: Carry a game's cheat codes with a backup and with sync
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Carry a game's cheat codes with a backup and with sync
+
+## Statement
+
+Rustalgia should carry the cheat codes that the player has kept for a game in its one backup file,
+in a phone's or a tablet's own backup, and in sync, as it carries settings,
+each code coming back from a backup on or off as it was left and arriving by sync turned off.
+
+## Rationale
+
+- A player who entered codes by hand, some of them long,
+  expects to find them after a change of device as they find their settings (the project's judgement).
+- Without this the codes would be the one thing a player set for a game that a backup leaves behind,
+  and the backup would have to say so, since it "must say what the file does not hold" ([`REQ-0117`][req117]).
+- The codes are small, and they are the player's own entries, so they add no file of a game to what is carried
+  (the project's judgement).
+- A code that arrives while a game is in use should not change that game unasked.
+  A code from a file the player supplies acts only "once turned on" ([`REQ-0354`][req354]),
+  and a code that arrives by sync is treated the same way (the project's judgement).
+- Source: no research note; the project's judgement,
+  and the owner's decision of 2026-12-29 that the codes travel with the backup and with sync; [`REQ-0353`][req353];
+  [`REQ-0354`][req354]; [`REQ-0117`][req117].
+
+## Acceptance criteria
+
+- Given codes kept for two test programs, some on and some off,
+  when the player makes the one backup file and brings it back on a fresh install on the same computer,
+  then the same codes are listed for each program, each on or off as it was left.
+- Given that backup file, when it is brought back on a fresh install on another [host][g-host],
+  then the same codes are listed for each program, each on or off as it was left.
+- Given the same codes on a phone, when the phone's own backup is made and restored to an emptied phone,
+  then the same codes are listed for each program, each on or off as it was left.
+- Given two installs in sync, when a code is entered on one and turned on,
+  then once the two have synced it is listed on the other for the same program, turned off;
+  and a code that was already on on the other stays on.
+- Given a backup file in which the part that holds the codes is damaged, when it is brought back,
+  then the save data and settings in it are restored, and Rustalgia says that the codes were not.
+- Given a backup file that holds, among its codes, a line in no form that Rustalgia reads, when it is brought back,
+  then that line is left out, Rustalgia says so, and the other codes are restored.
+- Given a build whose backup file holds no codes, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0353`][req353]: the codes found again whenever a game is played are also found on another device.
+- Needs [`REQ-0117`][req117]: the one backup file, and saying what it does not hold.
+- Needs [`REQ-0116`][req116]: taking part in a phone's or a tablet's own backup.
+- Needs [`REQ-0120`][req120]: sync, where it is made; this file binds sync only then.
+
+## Notes
+
+- Proposed as `provisional`: two things confirm it.
+  The design of the feature is one.
+  The second and third checks are the other.
+  The second needs a second host, and the third needs two Android phones or one that is emptied, an iPhone, and a Mac.
+  The test phones and the Mac are planned and not yet owned.
+  The owner decided on 2026-12-15 that the phone runs come "with the first phone build, with a Mac
+  and test phones" ([`R6-05`][r605-rec]), so these checks add no purchase to what is already planned,
+  and they wait for it.
+- The first check and the fourth to the seventh run on the reference computer alone, which is owned.
+  For the fourth, two installs with storage of their own, on that one computer, stand in for two devices,
+  with a stand-in for the place that sync keeps its data, which the test runs.
+- The owner decided on 2026-12-29 that the codes travel, written as this new file.
+  The other choice put was that codes stay on the device.
+  The statements of [`REQ-0116`][req116], [`REQ-0117`][req117], and [`REQ-0120`][req120] are unchanged:
+  each names save data and settings, and this file adds the codes beside them.
+- That a code arrives by sync turned off is the project's judgement.
+  The other choice was "on or off as it was left" for sync as for a backup.
+  A backup is brought back by the player's own act, on a device they are setting up,
+  so there a code comes back as it was left.
+- This takes the hand-over of [`REQ-0353`][req353], which left open whether codes travel with a backup or with sync.
+- The codes carried are those the player entered
+  and those taken in from a list the player supplied ([`REQ-0354`][req354]);
+  the list's own file is the player's and is not carried.
+- **Legal risk:** a set of codes for a game, once it leaves the device, is a small list of codes.
+  The research reads lists that pass between people as "compilations of codes by device makers and hobbyists"
+  (an inference of [`R2-14`][r214-legal]).
+  Rustalgia carries the codes only between the player's own devices and into the player's own backup;
+  a player who hands a backup to someone else does so by their own act.
+- Codes hold no key and run nothing: each is in a form that [`REQ-0353`][req353] reads.
+- No check uses a code for a game that is sold.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req116]: ../../data-and-storage/backup-and-moving-data/REQ-0116-take-part-in-the-devices-own-backup.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
+[req353]: REQ-0353-let-the-player-enter-cheat-codes.mdx
+[req354]: REQ-0354-read-a-list-of-cheats-that-the-player-supplies.mdx

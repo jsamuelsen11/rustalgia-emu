@@ -1,0 +1,92 @@
+---
+id: REQ-0402
+title: Let a script act on a game only as the player allowed
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Let a script act on a game only as the player allowed
+
+## Statement
+
+Rustalgia could let a script change a running game's memory and press its controls,
+each counted as input that a recording of play keeps, and draw over the picture with no emulated result changed,
+each only where the player has allowed that script to.
+
+## Rationale
+
+- Players use scripts for more than reading: to practise with a value held, to try input by a program,
+  and to show on the picture what a game hides (inference; this file's).
+  One studied emulator's reference lists libraries "for the client, emulation, events, drawing, input, memory, movies,
+  states, and the editor", and has a tool that "tries input chosen by percentages" ([`R1-64`][r164-tools]).
+- The research counts among a script's gains "user tools, bots for tests,
+  and automation without changes to the core" ([`R2-14`][r214-o4]).
+- A script that acts is a stranger's program with its hands on the game.
+  A change it makes alters the run, so it is an input like any other, and is kept with the run ([`REQ-0124`][req124]).
+  What it draws must alter nothing, or a recording made with it could not be played without it (inference; this file's).
+- Source: [`REQ-0356`][req356]; [`R1-64`][r164-tools]; [`R2-14`][r214-o4]; [`R2-14`][r214-script]; [`REQ-0094`][req94];
+  [`REQ-0124`][req124].
+
+## Acceptance criteria
+
+- Given a script that the player has allowed nothing, when it tries in turn to change a place in memory,
+  to press a control, and to draw, then each is refused, the player is told what it tried, and the game goes on.
+- Given a script allowed to change memory, and a test program that reads one place in every frame,
+  when the script writes a value there, then the program reads that value, and the script still cannot press a control.
+- Given a script allowed to change memory and to press controls, and a recording made while it does both,
+  when the recording is played back with no script running,
+  then the result is the same at every frame as in the play that was recorded.
+- Given a replay of a test program recorded with no script, when it is played with a script that draws in every frame,
+  then the emulated result is the same at every frame, and what the script drew is in the picture shown.
+- Given a script that was allowed to change memory and has changed since, when it runs,
+  then it is allowed nothing until the player allows it again.
+- Given a build in which a script's change to memory is kept in no recording, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0356`][req356]: the player's scripts, which that file lets only read.
+- Needs [`REQ-0094`][req94]: nothing is allowed a script until the player allows that script,
+  and a changed script is asked for again.
+- Needs [`REQ-0124`][req124]: a change that a feature makes to a machine is an input, recorded with the run.
+- Needs [`REQ-0352`][req352]: the recording that keeps what a script did, where recordings are made.
+
+## Notes
+
+- Proposed as `provisional`: the design of scripts confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-overs of [`REQ-0356`][req356], "whether a script may write to memory, press a game's controls,
+  or draw over the picture", and of [`REQ-0094`][req94], whose detail was left to this item.
+- [`REQ-0094`][req94] names the device's files, the network, and other programs as what a script is kept from.
+  This file adds three things within the game that are also off until allowed.
+  Its statement is unchanged; the fifth check here follows its rule for a script that has changed.
+- Every check runs on the reference computer, which is owned, with test programs and scripts that the tests make up.
+- A script's acts on each instruction or each read of memory, which four studied tools offer ([`R2-14`][r214-script]),
+  are not asked here; the research recommends "scripting at frame level first" ([`R2-14`][r214-rec]).
+- **Risk:** a script allowed to press controls and change memory can spoil a game's save data.
+  That is within the game, where the player let it in; it reaches nothing else.
+- An achievements service's strict mode bars scripts; [`REQ-0404`][req404] holds the list.
+- What a script draws is not part of the emulated result, so a state or a recording does not hold it.
+- A script acts between frames, as [`REQ-0356`][req356] has it read "at each frame",
+  so what it changes can be kept as input; ADR 0010 also holds that input enters at a frame boundary.
+  A change made at a stop inside a frame is another matter, and [`REQ-0400`][req400] holds it.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r164-tools]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#tools-and-scripting
+[r214-o4]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#4-scripting
+[r214-rec]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#recommendation
+[r214-script]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#scripting
+[req94]: ../../legal-privacy-and-security/security/REQ-0094-keep-a-script-inside-the-game.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req352]: ../rewind-run-ahead-and-replay/REQ-0352-record-play-and-play-it-back.mdx
+[req356]: REQ-0356-run-the-players-scripts-on-a-game.mdx
+[req400]: REQ-0400-change-a-register-or-memory-at-a-stop.mdx
+[req404]: ../achievements/REQ-0404-refuse-each-barred-aid-under-strict-mode-and-leave-faster-play.mdx
