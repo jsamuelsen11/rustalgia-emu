@@ -34,7 +34,7 @@ or of heat must count only when it ran on a physical device and not on a simulat
 - Sound devices, sensors, and heat are properties of a real device that a stand-in on a computer does not have
   (the project's judgement; no note measures them on a simulator).
 - Source: [`R3-05`][r305-test]; [`R3-05`][r305-impl]; [`R4-11`][r411-can];
-  the owner's decision of 2026-12-29 on [`REQ-0371`][req371].
+  the owner's decisions of 2026-12-29 on [`REQ-0371`][req371] and on Windows.
 
 ## Acceptance criteria
 
@@ -71,6 +71,9 @@ or of heat must count only when it ran on a physical device and not on a simulat
   is not a check of what a sound device plays, and an emulator's run of it counts.
 - A graphics driver that uses no chip, on a computer, counts for that computer as the driver it is;
   it stands for no phone's chip.
+- A rented computer in a data centre that runs a host's system on its kind of processor is neither a simulator
+  nor an emulator, and its runs count for the host, except for the four kinds named: the owner decided on 2026-12-29,
+  for Windows, that checks of the picture and of sound run on a real computer.
 - Speed is not among the four kinds because the speed floors name their own machines:
   [`REQ-0042`][req42] and its neighbours measure on the reference board, the reference computer, and named phones.
 - "Kind of processor" is the family a build is made for, such as arm64; one model within a family stands for it.

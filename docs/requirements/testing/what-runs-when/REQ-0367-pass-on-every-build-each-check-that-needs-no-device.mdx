@@ -42,21 +42,18 @@ or more than a stated length of machine time.
 
 - Given the checks that requirements name, when the record is read,
   then each check is recorded as binding every build or as binding only a release,
-  and each of the second kind has one of the three reasons with it.
+  and each of the second kind has one of the three reasons with it;
+  a check recorded as binding only a release with no reason, or with another, fails the check of the record.
 - Given a build, when its result is read,
   then every check of a `must` requirement that binds every build counts as passed for it.
 - Given a build for which such a check counts as failed, when its result is read, then the build counts as failing.
 - Given a check recorded as binding only a release for its length, when the record is read,
   then the record states the length of machine time above which a check may be so recorded,
   and the time the check takes, which is above it.
-- Given a check recorded as binding only a release with no reason, or with a reason that is not one of the three,
-  when the record is checked, then the check of the record fails.
 - Given a release and each host it is offered for, when its result is read,
   then every check of a `must` requirement that binds that host, of both kinds, counts as passed for the build released,
   or is recorded as not run with its reason, and none is recorded as not run for which the device,
   and whatever else the check needs, is at hand.
-- Given a release for which a check of a `must` requirement that needs a device of one host counts as failed,
-  when its result is read, then the release fails for that host and for no other.
 - Given a release for which a check of a `should` or a `could` requirement counts as failed, when its result is read,
   then the release is not failed for it, and the release states the failure.
 
@@ -73,7 +70,7 @@ or more than a stated length of machine time.
   That is the project's ruling, which [`REQ-0366`][req366] holds and the pull request lists for the owner.
   The failed check of a `should` or a `could` requirement is stated and fails no release either:
   the template says of a `should` that "a release can ship without it".
-  The last three criteria state these for a release; the statement speaks of every build, and a release is a build.
+  The last two criteria state these for a release; the statement speaks of every build, and a release is a build.
   [`REQ-0372`][req372] has the release state both.
 - A failed check that needs a device of one host withholds that host only, as [`REQ-0369`][req369] says.
   A failed check that needs no device fails the release for every host.

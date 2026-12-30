@@ -49,7 +49,7 @@ have taken at least one hour of machine time of newly generated input with no fa
 - Serves [`REQ-0088`][req88]: a file must not harm the program that opens it.
 - Needs [`REQ-0374`][req374]: the tests, and what counts as a failure.
 - Needs [`REQ-0367`][req367]: this check binds only a release, for its length.
-- Needs [`REQ-0366`][req366]: a check made on another build counts where its own requirement allows it.
+- Needs [`REQ-0366`][req366]: when a run on another build counts.
 
 ## Notes
 
@@ -62,9 +62,9 @@ have taken at least one hour of machine time of newly generated input with no fa
 - With a dozen kinds of reader this is a dozen hours of machine time for each release.
   It runs on the reference computer, which the owner has, with no person at it; nothing is bought.
 - A run is made on a build made for testing, not on the build a player receives.
-  [`REQ-0366`][req366] counts a check made on another build where the check's own requirement lets that build stand in;
-  this file does, on the terms of its fourth and fifth criteria: the same code in the part and in all it uses.
-  So a run may also stand for a later release in which none of that code has changed.
+  [`REQ-0366`][req366] counts a run on another build of the same version of the source.
+  This file allows more, on the terms of its fourth and fifth criteria: the same code in the part and in all it uses,
+  so a run may also stand for a later release in which none of that code has changed.
   That is this file's choice, and the pull request lists it.
 - No check needs a game, a firmware file, or a key.
 

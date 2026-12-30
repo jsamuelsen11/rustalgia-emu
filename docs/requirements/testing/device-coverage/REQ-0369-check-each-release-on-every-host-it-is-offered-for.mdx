@@ -34,7 +34,8 @@ and none of them that binds the release has failed there.
   Nothing else is bought, so the rule has to say what follows where no device is at hand:
   the release is not offered there.
 - Source: [`R4-11`][r411-sum]; [`R4-11`][r411-how]; [`R6-05`][r605-rec];
-  the owner's instruction of 2026-12-29 that no check is made by hand.
+  the owner's instruction of 2026-12-29 that no check is made by hand,
+  and the owner's decision of the same day on Windows.
 
 ## Acceptance criteria
 
@@ -93,12 +94,21 @@ and none of them that binds the release has failed there.
     of what a sound device plays, of sensors, and of heat ([`REQ-0370`][req370]).
     Those are recorded as not run for want of a device,
     so by this file no release is offered for Android on x86-64 until one is at hand.
-- So, until a device is at hand, owned or borrowed, a release is not offered for handhelds, for Windows, for an iPad,
-  or for tvOS.
-  A hosted computer that runs a host's system on its kind of processor is a device of that host for every check
-  that [`REQ-0370`][req370] lets it count for; [`REQ-0027`][req27] records such machines for Windows on Arm,
-  "with no graphics hardware stated".
+- So, until a device is at hand, owned or borrowed, a release is not offered for handhelds, for an iPad, for tvOS,
+  or for Android on x86-64.
+  That is the project's ruling, and the pull request lists it for the owner.
+- For Windows the owner decided it on 2026-12-29, asked whether a rented computer in a data centre is enough.
+  A release is offered for Windows only after its checks of the picture
+  and of sound have run on a real Windows computer; rented computers may run every other Windows check.
+  This file requires no purchase, and a real Windows computer has to be found, owned or borrowed,
+  before the first release for Windows.
+- A rented computer that runs a host's system on its kind of processor is thus a device of that host for every check
+  but those that [`REQ-0370`][req370] keeps to a physical device.
+  [`REQ-0027`][req27] records such machines for Windows on Arm, "with no graphics hardware stated".
   Whether Windows can be built for, or checked, from the reference computer is in no note.
+- A host that is supported and not yet offered stays in the published list of what Rustalgia supports,
+  which [`REQ-0041`][req41] holds, and the criteria of the files on supported devices that read that list are untouched.
+  What a release is offered for, and what it was checked on, is the statement that [`REQ-0372`][req372] asks for.
 - One device of a host and kind of processor is enough for this file.
   [`REQ-0371`][req371] asks for more among Android phones.
 - A release may be offered for some hosts and not others; this file never holds one host back for another.
@@ -124,3 +134,5 @@ and none of them that binds the release has failed there.
 [req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx
 [req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx
 [req26]: ../../platforms/supported-devices/REQ-0026-run-on-android-phones-and-tablets.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx

@@ -14,10 +14,11 @@ date: 2026-12-29
 
 ## Statement
 
-A check that a requirement names must count as passed for a build of Rustalgia only when it ran on that build,
-or on another build that the check's own requirement lets stand for it, and gave a pass; a check that did not run,
-gave no result, or gave two results on one build must count as failed,
-unless the device or machine it needs is awaited or not at hand, when it must be recorded as not run, with that reason.
+A check that a requirement names must count as passed for a build of Rustalgia only when it gave a pass on that build,
+or on another build of the same version of the source
+where the check's own requirement does not name the build it must run on; a check that did not run, gave no result,
+or gave two results on one build must count as failed, unless the device or machine it needs is awaited or not at hand,
+when it must be recorded as not run, with that reason.
 
 ## Rationale
 
@@ -34,9 +35,10 @@ unless the device or machine it needs is awaited or not at hand, when it must be
   "the project has none, and the owner does not plan to buy one" ([`REQ-0030`][req30]).
   Such a check cannot fail every build for ever, and must not be passed off as run either, so it gets a third outcome
   (the project's ruling, from those files).
-- Some checks cannot run on the build a player receives.
-  Each requirement says for its own check whether another build may stand in, and on what terms,
-  since what makes two builds alike differs from check to check (the project's judgement).
+- Most checks cannot run on the build a player receives: a test that makes a part fail,
+  or that runs under a tool that watches memory, needs a build made for it.
+  So a run on another build of the same version counts, unless the check's own requirement names the build,
+  as a measurement of speed must (the project's judgement).
 - Source: [`R4-10`][r410-gate]; [`R4-10`][r410-rec]; [`REQ-0293`][req293]; [`REQ-0214`][req214]; [`REQ-0030`][req30];
   the owner's decision of 2026-12-29 that this file is written, with the rule on two results.
   No research note holds the third outcome; the project's judgement.
@@ -45,9 +47,11 @@ unless the device or machine it needs is awaited or not at hand, when it must be
 
 - Given a build and a check that ran on it and gave a pass, when the build's result is read,
   then the check counts as passed.
-- Given a check whose requirement lets another build stand for the build in question, on stated terms,
-  and a run that passed on a build that meets those terms, when the result is read, then the check counts as passed.
-- Given a check whose requirement names no other build that may stand in, and a run that passed on another build,
+- Given a check whose requirement does not name the build it must run on,
+  and a run that passed on a build made for testing from the same version of the source, when the result is read,
+  then the check counts as passed.
+- Given a run that passed on a build other than the one its check's requirement names,
+  or on a build of another version of the source with no terms in that requirement that allow it,
   when the result is read, then that run does not count.
 - Given a check that was skipped though the device or machine it needs was at hand,
   or that was started and ended with no result, when the build's result is read, then the check counts as failed,
@@ -74,11 +78,12 @@ unless the device or machine it needs is awaited or not at hand, when it must be
   A check is "not run" where its requirement says its device or machine is awaited,
   as a `provisional` file does when it names the run that confirms it, or is not at hand.
 - The statement is one need: what a check's outcome is, of three.
-- Two requirements let another build stand for the one checked today.
-  [`REQ-0295`][req295] lets an accuracy test's result come from a build shown to give the same emulated result,
-  and [`REQ-0375`][req375] lets a run of generated input count where the code fed is the same.
-  A check of speed or of delay has no such allowance:
-  [`REQ-0302`][req302] counts a measurement only of a build made as a release is made.
+- Some requirements name the build their check must run on, and a run on another build does not count for them.
+  [`REQ-0302`][req302] counts a measurement of speed only of "a build made as a release is made",
+  and [`REQ-0295`][req295] counts an accuracy test's result from such a build
+  or from one shown to give the same emulated result.
+  One requirement allows more than this file:
+  [`REQ-0375`][req375] lets a run stand for a later version in which the code fed has not changed.
 - What a check that was not run means for a release is [`REQ-0367`][req367]'s,
   what it means for a host is [`REQ-0369`][req369]'s, and [`REQ-0372`][req372] has each release state it.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.

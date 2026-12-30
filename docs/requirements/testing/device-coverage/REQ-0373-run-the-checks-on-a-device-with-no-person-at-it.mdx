@@ -63,7 +63,11 @@ from one start and with no person working the device, and give each check's resu
 - The measurements of speed are left out.
   [`REQ-0302`][req302] counts one only "with the machine in no mode that is reached only through a developer's tool
   or setting", and starting a run on a phone from a computer may need such a mode (an inference; no note says so).
-  How a speed measurement is started on a phone is therefore that file's matter, and design.
+- **Open:** how a measurement of speed on a phone is started with no person at the phone.
+  The first phone build's run of [`REQ-0044`][req44]'s check answers it:
+  it shows whether a run can be started in a way [`REQ-0302`][req302] counts,
+  and this file then takes the measurements in or keeps them out for good.
+  The pull request lists the question for the owner.
 - Test content is brought to the device before a run.
   Fetching it is not part of the run, so the fourth criterion asks for no network during one;
   a rented device may still be used, and the checks do not depend on one.
@@ -89,3 +93,4 @@ from one start and with no person working the device, and give each check's resu
 [req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
