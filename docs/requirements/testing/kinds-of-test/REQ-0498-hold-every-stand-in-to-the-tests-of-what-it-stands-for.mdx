@@ -64,7 +64,7 @@ must pass the same contract tests of the interface between them as the real one 
 - For the stand-in console, the real ones are the consoles Rustalgia emulates,
   and the interface is the one every console is used through.
   It is held to the contract tests of that interface that need no game, no firmware, and no graphics chip.
-  This file names none of them; which tests every console must pass is for RQ4-02.
+  This file names none of them; [`REQ-0505`][req505] holds the set every console must pass.
 - A service the project runs is one such as the service through which [`REQ-0418`][req418] has players join a session;
   the checks of that file use a stand-in for it.
   Its contract tests run against the service's own code where that can run beside the tests.
@@ -79,6 +79,7 @@ must pass the same contract tests of the interface between them as the real one 
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0505 for the set every console must pass.
 - 2026-12-30: first version.
 
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
@@ -87,3 +88,4 @@ must pass the same contract tests of the interface between them as the real one 
 [req494]: REQ-0494-give-every-test-the-same-verdict-wherever-it-runs.mdx
 [req496]: REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
 [req499]: REQ-0499-show-each-stand-in-for-another-service-against-the-service-itself.mdx
+[req505]: ../console-tests/REQ-0505-pass-the-same-contract-tests-through-the-interface-every-console-is-used-through.mdx

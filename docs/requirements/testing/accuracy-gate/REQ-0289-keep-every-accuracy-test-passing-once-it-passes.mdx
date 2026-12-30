@@ -63,7 +63,7 @@ unless the test has been withdrawn with a stated reason.
 - The seed's aim, full passes where a real console is the measure, is [`REQ-0290`][req290];
   a console with no such test is [`REQ-0291`][req291]'s.
 - What is recorded of each test is [`REQ-0292`][req292]'s.
-  Which tests bind which console is for RQ4-02.
+  Which tests bind which console is [`REQ-0504`][req504]'s, [`REQ-0506`][req506]'s, and [`REQ-0507`][req507]'s.
   Whether a test that did not run counts as failed is for RQ2-15.
 - A test is withdrawn when it is found wrong for the model emulated, or when the project may no longer run it.
   The reason stands in the record, where a reader of two releases can find it.
@@ -71,6 +71,7 @@ unless the test has been withdrawn with a stated reason.
 
 ## Change log
 
+- 2026-12-30: the notes name the files that say which tests bind which console.
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
@@ -82,3 +83,6 @@ unless the test has been withdrawn with a stated reason.
 [req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
 [req294]: REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
 [s505-res]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#results
+[req504]: ../console-tests/REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
+[req506]: ../console-tests/REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
+[req507]: ../console-tests/REQ-0507-run-every-collection-of-tests-the-project-may-run-for-a-console.mdx
