@@ -1,0 +1,100 @@
+---
+id: REQ-0501
+title: Count a comparison with Rustalgia's own earlier output only as a sign of change
+category: testing
+subcategory: kinds-of-test
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-30
+---
+
+# Count a comparison with Rustalgia's own earlier output only as a sign of change
+
+## Statement
+
+Rustalgia's test results must show a pass against Rustalgia's own earlier output only as a sign
+that a result has not changed, from a record, kept with every expected result,
+of where it was taken from and of the reason for each change to it.
+
+## Rationale
+
+- A test that compares today's output with yesterday's shows that something changed, not that either was right.
+  The research found six studied emulators that "compare with the emulator's own earlier output,
+  which catches change and not error"
+  ([`R1-91`][r191-tests]; for two of the six an inference of the note),
+  and one that calls such a test of its sound "a change detector, not a correctness oracle" ([`R4-10`][r410-frame]).
+- The danger is in renewing the expected result.
+  That emulator has a switch that "rewrites hashes and profiles in place",
+  and keeps the verdicts of test programs out of its reach: "a wrong result here is a bug to fix,
+  not a snapshot to bless." ([`R4-10`][r410-how]).
+- The research recommends kept pictures and sounds as expectations "updated only by a switch
+  and a person's review" ([`R4-10`][r410-opt3]).
+  A recorded reason is what a machine can check of that.
+- Source: [`R1-91`][r191-tests]; [`R4-10`][r410-frame]; [`R4-10`][r410-how]; [`R4-10`][r410-opt3]; [`REQ-0292`][req292];
+  the owner's agreement of 2026-12-30 to the list of files.
+
+## Acceptance criteria
+
+- Given the expected results kept for the tests of a build, when their records are read,
+  then each says one of two things: that it was taken from a reference outside Rustalgia, which it names,
+  or that it was taken from Rustalgia's own earlier output.
+- Given a kept expected result with no such record, or one that says "outside" and names no reference,
+  when the record is checked, then the check fails, and the result names the test.
+- Given the results of a build's tests, when they are read,
+  then each passed test whose expected result was taken from Rustalgia's own earlier output is reported apart from the
+  others, as showing no change, and is counted in no total of tests passed against a reference.
+- Given a change that alters a kept expected result, when the change is checked,
+  then a reason is recorded with it that names the test and says why the result changed;
+  a change of an expected result with no such reason fails the check.
+
+## Dependencies
+
+- Serves [`REQ-0366`][req366]: a check counts as passed only when it ran and passed, and this file says for what.
+- Needs [`REQ-0292`][req292]: the same record, for accuracy tests.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+- The statement is one need: such a comparison is evidence of change and of nothing else.
+  The record is the means, named in the statement so that the criteria can read it:
+  it lets a machine tell the two sorts apart,
+  and its reasons keep the need from being emptied by renewing an expected result whenever a test fails.
+  A reason is asked for a change to any expected result,
+  since one taken from outside can be replaced by one that is not.
+- "Earlier output" is output kept from an earlier run.
+  A test that compares two runs made within itself, as the checks of determinism do ([`REQ-0299`][req299]),
+  keeps no expected result and is not bound.
+- [`REQ-0292`][req292] already has every accuracy test record "what its expected result was taken from".
+  This file asks the same of every test, and says what follows from the answer.
+- Some finished files ask that a result not change, such as [`REQ-0289`][req289],
+  which keeps each accuracy test at its recorded outcome, and [`REQ-0300`][req300],
+  which keeps a count of instructions within a bound of the one recorded.
+  [`REQ-0291`][req291] has a console with no test checked against hardware state the result it must reach,
+  "set from a measurement of Rustalgia's own build".
+  A comparison with earlier output is the right check for those, and this file leaves them as they are.
+  Which requirement a given check may count toward is a judgement made when that requirement is written;
+  this file gives the record that judgement reads.
+- Whether a named outside reference is a true one is not something a machine decides;
+  [`REQ-0292`][req292] and [`REQ-0376`][req376] hold what a reference and kept content must be.
+- How a changed expected result is approved, and by whom, is a development decision; this file asks for the reason.
+- No seed holds this.
+- Every check reads records and the history of the repository on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r191-tests]: ../../../research/topics/synthesis/R1-91-development-patterns.mdx#tests-rarely-gate-merges-and-oracles-are-often-other-emulators
+[r410-frame]: ../../../research/topics/rust-stack/R4-10-testing.mdx#frame-and-audio-comparison
+[r410-how]: ../../../research/topics/rust-stack/R4-10-testing.mdx#how-the-rust-emulators-run-their-tests
+[r410-opt3]: ../../../research/topics/rust-stack/R4-10-testing.mdx#3-frame-and-audio-snapshots-against-hand-checked-goldens
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req291]: ../accuracy-gate/REQ-0291-state-the-accuracy-of-a-console-no-test-checks-against-hardware.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req299]: ../determinism-checks/REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
+[req300]: ../performance-measurement/REQ-0300-keep-each-benchmarks-instruction-count-within-2-percent.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx

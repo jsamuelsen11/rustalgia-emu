@@ -1,0 +1,89 @@
+---
+id: REQ-0498
+title: Hold every stand-in to the tests of what it stands for
+category: testing
+subcategory: kinds-of-test
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Hold every stand-in to the tests of what it stands for
+
+## Statement
+
+A stand-in that tests use in place of a named part of Rustalgia, or of a service the project runs,
+must pass the same contract tests of the interface between them as the real one passes.
+
+## Rationale
+
+- A test that uses a stand-in shows only that Rustalgia works with the stand-in.
+  If the stand-in answers differently from the real thing, the test passes and the build is wrong,
+  and nothing reports it.
+- The fault is silent by its nature: the stand-in was right when it was written, and the real part changed afterwards.
+  One set of tests, run against both, fails on the day they part.
+- The stand-in console of [`REQ-0496`][req496] is the largest case:
+  every test of the interface and of the shared features rests on its behaving as a console does.
+- Source: no research note studies stand-ins or contract tests; the project's judgement.
+  The owner's decision of 2026-12-30 that contract tests are among the kinds Rustalgia requires; [`REQ-0496`][req496].
+
+## Acceptance criteria
+
+- Given the stand-ins that the tests of a build use, when the record of tests is read,
+  then each is recorded with what it stands for, and each that stands for a named part of Rustalgia,
+  or for a service the project runs, names the interface it stands behind and the contract tests of that interface.
+- Given such a stand-in and the real part or service, when the contract tests of their interface run against each,
+  then both pass every one, and the tests that ran against the two are the same.
+- Given a stand-in that gives an answer the real one does not give to the same call, in a case the contract tests hold,
+  when they run, then the test of the stand-in fails, and the build counts as failing.
+- Given such a stand-in with no contract test, or one whose contract tests have not run against the real one,
+  when the record is checked, then the check fails, and the result names the stand-in.
+
+## Dependencies
+
+- Serves [`REQ-0493`][req493]: every part has the kinds of test that apply to it, the contract kind among them.
+- Needs [`REQ-0496`][req496]: the stand-in console.
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+
+## Notes
+
+- The owner decided on 2026-12-30 that contract tests are among the kinds of test Rustalgia requires,
+  and agreed that day to the list of files, which named this one.
+  That list had this file serve the stand-in console's; it serves [`REQ-0493`][req493] here,
+  since that file now holds the kinds, and defines a stand-in and a contract test.
+- The roadmap asked this item to settle whether contract tests apply,
+  "since they check an interface to something outside Rustalgia".
+  They do, and inside Rustalgia too: this file, for a stand-in of something the project makes, and [`REQ-0499`][req499],
+  for a stand-in of a service that others run.
+- A stand-in recorded as standing for no named part and no service,
+  such as a block of plain memory given to a processor under a unit test, is outside the statement:
+  there is no real one to compare it with.
+  No check here catches a record that says so falsely; the first stand-ins built show whether one is needed.
+- For the stand-in console, the real ones are the consoles Rustalgia emulates,
+  and the interface is the one every console is used through.
+  It is held to the contract tests of that interface that need no game, no firmware, and no graphics chip.
+  This file names none of them; which tests every console must pass is for RQ4-02.
+- A service the project runs is one such as the service through which [`REQ-0418`][req418] has players join a session;
+  the checks of that file use a stand-in for it.
+  Its contract tests run against the service's own code where that can run beside the tests.
+  A contract test that can run only against the service where it is in use is recorded as needing a live service,
+  as [`REQ-0494`][req494] has it; it then binds every build like any other check of a `must`,
+  and counts as failed on a build for which the service could not be reached, as [`REQ-0366`][req366] has it.
+- ADR 0009 also holds the interface that a console is used through.
+- No seed holds this.
+- Proposed as `provisional`: the first stand-in built shows that one set of tests can run against it and the real one.
+- Every check runs on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req418]: ../../features/online-play-links-and-sync/REQ-0418-join-a-session-by-a-short-code.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req494]: REQ-0494-give-every-test-the-same-verdict-wherever-it-runs.mdx
+[req496]: REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
+[req499]: REQ-0499-show-each-stand-in-for-another-service-against-the-service-itself.mdx

@@ -1,0 +1,33 @@
+# Kinds of test requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: kinds-of-test`: which kinds of test Rustalgia has, unit,
+component, dependency, contract, and performance, what each must cover, what a test may reach,
+what a comparison with Rustalgia's own output counts for, and the least that the tests together must run.
+When a test runs and on which devices is in [what runs when](../what-runs-when/index.mdx)
+and [device coverage](../device-coverage/index.mdx);
+how a measurement of speed is made is in [performance measurement](../performance-measurement/index.mdx);
+which tests a console must pass is for RQ4-02.
+[RQ4-01](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0493](REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx) | Test every part by each kind of test that applies to it |
+| [REQ-0494](REQ-0494-give-every-test-the-same-verdict-wherever-it-runs.mdx) | Give every test the same verdict wherever it runs |
+| [REQ-0495](REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx) | Run each emulated processor, chip, and file reader alone under a test |
+| [REQ-0496](REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx) | Test the interface and every shared feature on a stand-in console |
+| [REQ-0497](REQ-0497-let-a-test-work-everything-a-player-can-work.mdx) | Let a test work everything a player can work |
+| [REQ-0498](REQ-0498-hold-every-stand-in-to-the-tests-of-what-it-stands-for.mdx) | Hold every stand-in to the tests of what it stands for |
+| [REQ-0499](REQ-0499-show-each-stand-in-for-another-service-against-the-service-itself.mdx) | Show each stand-in for another's service against the service itself |
+| [REQ-0500](REQ-0500-measure-every-consoles-speed-start-up-and-memory-at-the-start-and-the-end-of-a-long-session.mdx) | Measure every console's speed, start-up, and memory at the start and the end of a long session |
+| [REQ-0501](REQ-0501-count-a-comparison-with-rustalgias-own-earlier-output-only-as-a-sign-of-change.mdx) | Count a comparison with Rustalgia's own earlier output only as a sign of change |
+| [REQ-0502](REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx) | Run at least 90 percent of the lines of Rustalgia's own code under test |
+| [REQ-0503](REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx) | Have a passing test of every instruction of every emulated processor |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
