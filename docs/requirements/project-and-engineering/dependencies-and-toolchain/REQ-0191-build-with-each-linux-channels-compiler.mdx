@@ -52,8 +52,8 @@ A Linux channel is a store or a distribution that builds Rustalgia itself, from 
 
 ## Notes
 
-- Proposed as `provisional`: which Linux channels Rustalgia is offered through is for RQ2-14,
-  and no build at the oldest compiler has been made yet.
+- Proposed as `provisional`: which Linux channels Rustalgia is offered through is a development decision,
+  owed to an ADR on distribution, and no build at the oldest compiler has been made yet.
   The choice of channels, and the first such build of the real code, confirm it.
 - This is the second half of seed A-29, which said the workspace must "declare one minimum Rust version".
   The seed and ADR 0016 make it a `must`.
@@ -67,12 +67,14 @@ A Linux channel is a store or a distribution that builds Rustalgia itself, from 
 - **Risk:** the stable releases of distributions lag far behind.
   When the research looked, one's stable release was 15 releases behind the newest compiler,
   and another's long-term release 7 ([`R4-13`][r413-build]).
-  Which channels count therefore decides whether this file can be met, and that list is RQ2-14's.
+  Which channels count therefore decides whether this file can be met, and that list is a development decision,
+  owed to an ADR on distribution; [`REQ-0491`][req491] asks for two forms of a release and names no channel.
 - [`REQ-0078`][req78] asks that a person can build Rustalgia from its source with the tools its instructions name;
   this file is about the tools a channel already has.
 
 ## Change log
 
+- 2026-12-30: the notes say that the choice of Linux channels is a development decision, since RQ2-14 wrote no list.
 - 2026-12-27: first version.
 
 [r307-rec]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#recommendation
@@ -82,3 +84,4 @@ A Linux channel is a store or a distribution that builds Rustalgia itself, from 
 [req28]: ../../platforms/supported-devices/REQ-0028-run-on-linux.mdx
 [req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
 [req189]: REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req491]: ../../release-and-distribution/installing-and-updating/REQ-0491-offer-each-computer-release-in-a-form-that-installs-and-one-that-does-not.mdx
