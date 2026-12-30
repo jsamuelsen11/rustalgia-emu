@@ -1,0 +1,101 @@
+---
+id: REQ-0487
+title: Install a new version only when it is proved to come from the project
+category: release-and-distribution
+subcategory: installing-and-updating
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Install a new version only when it is proved to come from the project
+
+## Statement
+
+Where Rustalgia fetches or installs a new version itself,
+it must first check the proof of origin that the [release][g-release] publishes for that file,
+against what the running copy already holds, and must refuse a file that fails the check and stay as it was.
+
+## Rationale
+
+- A new version is the one thing that arrives over a network and is then run as Rustalgia.
+  [`REQ-0096`][req96] sets aside only "A new version of Rustalgia that is proved to come from the project",
+  and left the proving to this item.
+- The studied emulators differ.
+  One "checks the signatures of the current and new manifests" and "checks each file's hash"; of another,
+  "no check of a signature or checksum on the download was found in its dialog",
+  and its separate updater for Windows was not read ([`R4-12`][r412-upd]).
+- The research recommends "updates checked against a manifest signed with the project's own key" ([`R3-08`][r308-rec]),
+  and records why the secret matters: "a stolen key lets an attacker ship updates" ([`R4-12`][r412-legal]).
+- Source: [`R4-12`][r412-upd]; [`R4-12`][r412-legal]; [`R3-08`][r308-rec]; [`REQ-0096`][req96]; [`REQ-0444`][req444];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a build for which the list that [`REQ-0083`][req83] publishes names no address for new versions,
+  when it is checked, then this requirement counts as met for that build.
+- Given a build for which that list names one, and a newer release served by a local server with its published proof,
+  when Rustalgia fetches the new version,
+  then it checks the proof before any file of the new version is run or handed to the system to install.
+- Given a new version in which one byte was changed, when Rustalgia fetches it, then it refuses the file,
+  runs none of it, and stays at its own version.
+- Given a new version with a proof that is valid and names another source than the project's, when Rustalgia fetches it,
+  then it refuses the file in the same way.
+- Given a build that installs a fetched file with no check of its proof, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: a fetched version is a file that is meant to run with all of Rustalgia's reach.
+- Needs [`REQ-0444`][req444]: the proof that each file of a release carries.
+- Needs [`REQ-0083`][req83]: the list that shows whether a build asks for new versions at all.
+
+## Notes
+
+- Proposed as `provisional`: the first release that Rustalgia fetches from an earlier one confirms it.
+- The list the owner agreed on 2026-12-29 held this as a `constraint` that serves [`REQ-0096`][req96].
+  This file is a `quality`, a property of every version that arrives, checked across cases, as [`REQ-0096`][req96]'s is;
+  and [`REQ-0096`][req96] is `low`, so this file serves the requirement that one serves.
+  The pull request lists both changes.
+- No seed holds this.
+- The statement binds only a build that fetches or installs a version itself.
+  Whether Rustalgia has such a part is [`REQ-0488`][req488]'s, a `should`.
+  With none built, this file is met by there being none, and the first criterion shows it;
+  the others run once a build has the part.
+- "What the running copy already holds" is the point of the fourth criterion:
+  a proof checked only against what arrives with the file proves nothing.
+  What the copy holds, and the form of the proof, are design.
+- A true release of the project that is older than the running copy passes this check.
+  Whether Rustalgia refuses to go back to it is design.
+- Where the system installs the file, as Android does, the system makes a check of its own ([`REQ-0447`][req447]);
+  this file asks Rustalgia's check as well, before the file is handed over.
+- **Recorded risk:** the secret behind the proof cannot be lost or stolen without harm.
+  Under one updater the research read,
+  losing it means "you will NOT be able to publish new updates to the users
+  that have the app already installed" ([`R4-12`][r412-upd]).
+  Who holds it is a development decision; [`REQ-0448`][req448] keeps it out of what is published.
+- The first criterion reads a published list, on any computer.
+  The others run there for Linux, on a rented computer for Windows, and on Android's emulator for the x86-64 package.
+  A Mac and an Android phone are agreed and not yet owned ([`R6-05`][r605-rec]),
+  and until each is at hand its part is recorded as not run.
+  The key that signs the wrong proof of the fourth criterion is made for the test.
+- No game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r308-rec]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#recommendation
+[r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks
+[r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req444]: ../release-process/REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
+[req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
+[req448]: ../release-process/REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx
+[req488]: REQ-0488-tell-the-player-of-a-newer-release-where-no-store-does.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx

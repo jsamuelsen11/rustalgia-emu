@@ -1,0 +1,93 @@
+---
+id: REQ-0491
+title: Offer each computer release in a form that installs and one that does not
+category: release-and-distribution
+subcategory: installing-and-updating
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Offer each computer release in a form that installs and one that does not
+
+## Statement
+
+Each [release][g-release] of Rustalgia for Windows and for Linux should be offered both in a form
+that the system installs and removes, and in a form that runs from where the player put it with nothing installed.
+
+## Rationale
+
+- Players differ.
+  One wants the program in the system's list, with a way to remove it;
+  another runs it from a folder or a removable drive, on a computer where they may install nothing
+  (the project's judgement).
+- The studied emulators offer both.
+  On Windows the research recommends "an installer and a ZIP per architecture" ([`R3-08`][r308-rec]),
+  and finds that three of them "offer both forms" ([`R3-08`][r308-d2]).
+  On Linux it recommends a package that the system installs "as the main channel",
+  and a single file "beside it for development builds" ([`R3-07`][r307-rec]), a file
+  that "runs on any distribution" ([`R3-07`][r307-o2]).
+  That a release, too, comes as that single file is the project's judgement.
+- Source: [`R3-08`][r308-rec]; [`R3-08`][r308-d2]; [`R3-07`][r307-rec]; [`R3-07`][r307-o2];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release for Windows or for Linux, when its files are read,
+  then for each kind of processor it is offered for there are both forms, each stating the same version.
+- Given the form that installs, when a script installs it by the system's ordinary means with no question answered,
+  starts it, and removes it, then each step ends well, and after the removal no program file of Rustalgia's remains.
+- Given the form that does not install, when it is put in a folder and started, then it runs,
+  and the only places it writes to outside that folder are those where Rustalgia keeps the player's files.
+- Given both forms on one computer, when a test program plays in each, then both play it,
+  and each shows the same version.
+- Given a release for Windows or for Linux with one form only, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0442`][req442]: the version that both forms state.
+- Needs [`REQ-0100`][req100]: where the player's files are kept, whichever form writes them.
+
+## Notes
+
+- Proposed as `provisional`: the first release for each of the two systems confirms it.
+- The list the owner agreed on 2026-12-29 held this file as also settling the list of Linux channels
+  that [`REQ-0191`][req191] asks about.
+  This file names no package format and no store, and settles no such list; the pull request lists that for the owner.
+- No seed holds this; [`REQ-0027`][req27] and [`REQ-0028`][req28] left to this item how Rustalgia is installed
+  and packaged.
+- Which package formats and stores are used is a development decision,
+  which the research leaves to an ADR on distribution that does not exist yet.
+- A Mac is left out: a Mac build comes as a notarised build ([`REQ-0445`][req445]),
+  and this item read no note that gives a second form for it.
+  The research's note on the Mac was read for its lines on signing only.
+- The research records limits of each Linux form that the first build has to meet:
+  a single file of one kind "needs FUSE on the host",
+  and a form that runs shut off from the computer is handed files one by one ([`R3-07`][r307-app]; [`R3-07`][r307-o1]).
+- Whether the two forms share the player's files on one computer is design; [`REQ-0486`][req486] notes it.
+- The checks need no picture, sound, sensor, or heat, so by [`REQ-0370`][req370] a rented computer counts:
+  Linux on the reference computer, which the owner has, and Windows on a rented computer.
+  The Arm kind of processor of each needs a rented computer of that kind.
+- No game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r307-app]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#appimage-snap-and-distribution-packages
+[r307-o1]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#1-flatpak-on-flathub-first
+[r307-o2]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#2-appimage
+[r307-rec]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#recommendation
+[r308-d2]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#distribution-2-direct-download-and-package-managers
+[r308-rec]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#recommendation
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req191]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0191-build-with-each-linux-channels-compiler.mdx
+[req27]: ../../platforms/supported-devices/REQ-0027-run-on-windows.mdx
+[req28]: ../../platforms/supported-devices/REQ-0028-run-on-linux.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req442]: ../release-process/REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
+[req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
+[req486]: REQ-0486-install-every-release-over-any-earlier-one-and-keep-the-players-files.mdx

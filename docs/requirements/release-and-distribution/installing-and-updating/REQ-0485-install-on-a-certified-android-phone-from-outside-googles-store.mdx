@@ -1,0 +1,109 @@
+---
+id: REQ-0485
+title: Install on a certified Android phone from outside Google's store
+category: release-and-distribution
+subcategory: installing-and-updating
+seeds: [Q-19]
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-30
+---
+
+# Install on a certified Android phone from outside Google's store
+
+## Statement
+
+An Android package of a [release][g-release] of Rustalgia
+that a player fetches from the project must install on a certified Android phone and stay installed,
+with Google's protection of the phone neither blocking nor removing it,
+and with no step asked of the player that Google asks only for a developer it has not verified.
+A certified phone is one that Google has certified to carry its store and its services.
+
+## Rationale
+
+- The direct download is the route that no store controls ([`REQ-0478`][req478]), and Google stands on it twice.
+- First, Google is bringing in a check of who made a package.
+  It says that Android "requires apps on certified devices to be registered by verified developers",
+  and "It applies whatever the download source" ([`R3-06`][r306-dv]).
+  The check is coming in by stages: "direct installs are not checked in the first phase",
+  and the research's table of dates has, for "During 2027", "Expansion to all installation sources, with no date given"
+  (same place).
+  Once it reaches a direct download, the player of an unregistered package must take a path that includes a restart
+  and "a one-time 24 hours" of waiting, or install over a cable (same place).
+- Second, Google's scan of the phone "may prevent an application from being installed that is unverified
+  and uses sensitive device permissions", those that fraud targets ([`R3-06`][r306-dv]).
+  Whether it flags an emulator is not known: "Only an install shows it" ([`R3-06`][r306-open]).
+- A package that most players cannot install is not offered in any useful sense (the project's judgement).
+- Source: [`R3-06`][r306-dv]; [`R3-06`][r306-rec]; [`R3-06`][r306-open]; the owner's call of 2026-12-15,
+  which made this a seed; the owner's decisions of 2026-12-29 on registering and of 2026-12-30 on the check.
+
+## Acceptance criteria
+
+- Given the Android package of a release, at the place the project offers it, and a certified test phone,
+  when a script drives the phone's own screen through its cable to download the package on the phone and install it
+  as a player would, with no person acting, then the install ends with no refusal, Rustalgia starts,
+  and no step was met that Google asks only for a developer it has not verified.
+- Given that phone afterwards, left on and connected to a network for one day, when the script reads what is installed,
+  then Rustalgia is still installed and still starts.
+- Given a run in which the install was refused, such a step was met, or Rustalgia was removed or disabled,
+  when the release is checked, then the check fails.
+- Given a release for which no certified test phone is at hand, when the release is checked,
+  then the first two checks are recorded as not run, with that reason.
+
+## Dependencies
+
+- Needs [`REQ-0445`][req445]: the signature that the package carries.
+- Needs [`REQ-0366`][req366]: what a check that was not run counts as.
+
+## Notes
+
+- Proposed as `provisional`: the first run on a certified test phone confirms it.
+  That a script can drive a certified phone's screen through its cable, to download and install as a player would,
+  is from memory; no note holds it.
+  If the first test phone shows that it cannot, the question returns to the owner.
+- This takes seed Q-19, "A Rustalgia APK installed from outside Google Play must install on a Play-certified phone
+  without a Play Protect block", and adds Google's check of who made a package, which the seed's source describes.
+- The owner decided on 2026-12-29 that this is a `must`, and that the project registers with Google: US$25 once,
+  with the owner's government photo ID and proof of address, when the first Android package is made and not before.
+  Once Google's check reaches direct downloads, an unregistered package meets the steps that the statement forbids.
+- The owner decided on 2026-12-30 how this is checked: a script drives the test phone's own screen through the cable,
+  downloads the release package on the phone, and installs it as a player would, with no person acting,
+  then reads whether Rustalgia is installed and still there afterwards.
+  That replaces the check agreed the day before, an install over the cable,
+  because the research says "Installs by ADB need no verification and no waiting period" ([`R3-06`][r306-dv]):
+  an install over the cable would not have met Google's check of who made the package.
+  Once Google's check reaches direct downloads, which the research dates only as "During 2027",
+  a downloaded install that ends well shows that the registration worked.
+  Until then it ends well for an unregistered package too, and shows only that Google's scan let the package through.
+- The seed's own check had a person install the package before each release; no person acts here.
+- The length of one day in the second criterion is the project's judgement.
+  The seed says only that Google's protection "neither blocks nor removes it",
+  and no note says how long a removal may take.
+- The test phones are agreed and not yet owned ([`R6-05`][r605-rec]); one of them has to be a certified phone.
+  Until one is at hand the checks are not run, and [`REQ-0369`][req369] already keeps a release from Android.
+- **Recorded risk:** registering ties "the owner's identity" to the package ([`R3-06`][r306-o3]),
+  and Google's terms let it end the account for distributing "malware or other harmful applications",
+  a word the research found no definition of ([`R3-06`][r306-dv]).
+- **Recorded risk:** Google's dates and rules for this are still moving.
+  The research could confirm the dates of 2027 from Google's own pages only,
+  and asks that they be read again before a release ([`R3-06`][r306-open]).
+- A package for the x86-64 kind of processor installs on Android's emulator, which is not a certified phone;
+  this file's checks are of the package for the phones the project has.
+- No game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r306-dv]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#developer-verification
+[r306-o3]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#3-direct-downloads-with-developer-verification
+[r306-open]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#open-questions
+[r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req369]: ../../testing/device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
+[req478]: ../store-builds/REQ-0478-offer-every-release-by-a-route-that-no-store-controls.mdx

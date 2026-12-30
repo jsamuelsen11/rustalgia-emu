@@ -1,0 +1,98 @@
+---
+id: REQ-0478
+title: Offer every release by a route that no store controls
+category: release-and-distribution
+subcategory: store-builds
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Offer every release by a route that no store controls
+
+## Statement
+
+Each [release][g-release] of Rustalgia must be offered, for each [host][g-host] it is offered for,
+by at least one route on which no store decides whether it may be offered,
+wherever that host's system installs a program from such a route.
+A store is a service that lists programs and may refuse or remove one; a route is a place a player gets Rustalgia from,
+with the way it is installed from there.
+
+## Rationale
+
+- A store can end Rustalgia on its own word.
+  Of Google's store the research says "relying on it alone lets one store end distribution at its discretion"
+  ([`R3-06`][r306-rec]), and that after a removal there for a legal takedown "users lose the ability to reinstall"
+  ([`R3-06`][r306-bar]).
+- Of Apple's store it lists the grounds of removal that it found: "copycat names, spam, trade marks,
+  third-party content, offered software, conduct, missing EU trader status,
+  and a lapsed membership" ([`R3-03`][r303-review]).
+- One store is closed to Rustalgia already: Microsoft's "Store Policies 7.20 bar emulators" ([`R3-08`][r308-store]).
+- A player who got Rustalgia from a store that later drops it should still be able to get the next release
+  (the project's judgement).
+- Source: [`R3-06`][r306-rec]; [`R3-06`][r306-bar]; [`R3-03`][r303-review]; [`R3-08`][r308-store];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and the hosts it is offered for, when the places that offer it are read,
+  then each host has at least one place where the file is fetched with no store account, no store's program,
+  and no listing in a store, or the release names the host as having no such route.
+- Given a host that the release names as having no such route, when what the release says of it is read,
+  then it gives the rule of that host's system that prevents one.
+- Given a release offered for a host through a store only, which does not name that host as having no such route,
+  when the release is checked, then the check fails.
+- Given a route whose file can be fetched only by a player who has signed in to a store, when the routes are counted,
+  then it does not count as one that no store controls.
+
+## Notes
+
+- Not proposed as `provisional`: every check reads what a release publishes, on any computer.
+  No device, game, firmware file, or key is needed.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The exceptions known today are the iPhone, the iPad, and the Apple television.
+  Apple's agreement "limits iOS, iPadOS, tvOS, visionOS, and watchOS apps to the App Store, TestFlight,
+  and Ad Hoc distribution, with Custom App Distribution for iOS, iPadOS, macOS, and tvOS"
+  (observed, in [`R3-01`][r301-rules]).
+  On an iPhone a program may also come, in the European Union, Japan, and Brazil,
+  from a marketplace whose programs Apple has checked ([`R3-01`][r301-alt]).
+  None of these is a route that no store controls: each passes through Apple,
+  and an Ad Hoc install reaches only "100 registered devices per product family" ([`R3-03`][r303-side]).
+- The research records a third way onto an iPhone: "a build users sign with their own certificate",
+  at the cost of "a refresh every seven days, three apps per device, a computer or an on-device VPN tunnel,
+  methods that change with iOS releases, and no help from Apple" ([`R3-03`][r303-o3]).
+  By the project's judgement, which the pull request lists for the owner,
+  that is not a route from which the host's system "installs a program" in this file's sense:
+  the player must sign the program themselves and renew it every seven days.
+  So these stay exceptions.
+  Nothing here forbids offering such a file.
+- **Recorded risk:** a route that no store controls is still under the hand of the system's maker.
+  On Android the research says of the direct download that "Google can still end the ADC account",
+  and that Google's protection of the phone "can block installs" ([`R3-06`][r306-o3]);
+  a Mac opens a build that Apple has not checked only
+  after the player overrides the system's check ([`REQ-0445`][req445]).
+  No requirement can remove that, and this file does not claim to.
+- Which stores Rustalgia is offered through, in what order, and under which account are development decisions,
+  and have no requirement; the research leaves them to "the ADR on distribution" ([`R3-06`][r306-rec]),
+  which does not exist yet.
+- `constraint`: the statement binds how the project gives Rustalgia out, and is kept by a rule the project follows.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[r301-alt]: ../../../research/topics/hosts/R3-01-ios-execution.mdx#alternative-distribution-in-the-eu-and-japan
+[r301-rules]: ../../../research/topics/hosts/R3-01-ios-execution.mdx#apples-rules-on-code-guidelines-and-agreement
+[r303-o3]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#3-sideloaded-builds-for-advanced-users
+[r303-side]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#sideloading-testflight-and-enterprise-certificates
+[r303-review]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#review-updates-and-removal
+[r306-bar]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[r306-o3]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#3-direct-downloads-with-developer-verification
+[r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
+[r308-store]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#store-package-managers-and-what-the-emulators-ship
+[req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx

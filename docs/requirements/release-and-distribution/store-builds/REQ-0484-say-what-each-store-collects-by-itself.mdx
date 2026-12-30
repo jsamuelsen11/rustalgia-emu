@@ -1,0 +1,79 @@
+---
+id: REQ-0484
+title: Say what each store collects by itself
+category: release-and-distribution
+subcategory: store-builds
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Say what each store collects by itself
+
+## Statement
+
+The list that [`REQ-0083`][req83] has each [release][g-release] publish should also name,
+for each store the release is offered through,
+what that store collects from a player's device without Rustalgia sending it, crash reports included.
+
+## Rationale
+
+- Rustalgia sends nothing by itself, but a store's own program on the device can.
+  "The App Store collects crash reports from users who share diagnostics,
+  and TestFlight from every tester regardless of that setting",
+  and Google's console gives "crash data from users who agreed to share it, kept 90 days in the console"
+  ([`R3-11`][r311-store]).
+- [`REQ-0081`][req81] already lets the project read "the crash reports that a store collects and passes on".
+  A player who reads Rustalgia's list of what is sent should find that there too,
+  or the list says less than the truth for a copy from a store (the project's judgement).
+- Source: [`R3-11`][r311-store]; [`REQ-0081`][req81]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and the stores it names as offering it, when the published list is read,
+  then it has an entry for each store,
+  which says what that store collects from a device and names the store's own published page that says so.
+- Given a route of the release that no store controls, when the list is read, then it names no store for that route.
+- Given a release that names a store for which the list has no entry, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0081`][req81]: a player can see everything that leaves their device, whoever takes it.
+- Needs [`REQ-0083`][req83]: the list this file adds to.
+
+## Notes
+
+- Proposed as `provisional`: the first release offered through a store confirms it,
+  and shows what that store states of itself.
+- The list the owner agreed on 2026-12-29 held this as a `constraint` that serves [`REQ-0083`][req83].
+  This file is `functional`, since its statement names an output, a list, as [`REQ-0083`][req83]'s does;
+  and [`REQ-0083`][req83] is `low`, so this file serves the requirement that one serves.
+  The pull request lists both changes.
+- No seed holds this; [`REQ-0452`][req452] left "a crash report that a store makes" to this item.
+- The list repeats what the store states; the project cannot see what a store's program does on a device,
+  and the list says that it rests on the store's word.
+  No check here needs an account in a store: each reads the release's own list.
+- A store's label for Rustalgia is not compared with this list.
+  The label is about what Rustalgia and the code built into it send, which is nothing ([`REQ-0081`][req81]);
+  this list is about what the store's own program takes.
+- The list is a page that the release publishes, and not text inside a copy.
+- The system's maker may collect on a route that no store controls as well:
+  Google's protection of the phone "scans apps from any source, may ask to upload unknown apps" ([`R3-06`][r306-dv]).
+  This file asks the list to name stores; that scan is recorded here as a risk and is not asked of the list.
+- Handing a store the data that turns a crash report into places in the source is a development decision
+  ([`R4-12`][r412-store] records that a store's interface can take it); [`REQ-0452`][req452] holds the need.
+- Every check reads published pages and lists, on any computer.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r306-dv]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#developer-verification
+[r311-store]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#store-rules-on-data-beyond-r3-03
+[r412-store]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#store-uploads-and-release-tools
+[req452]: ../release-process/REQ-0452-publish-what-turns-a-releases-crash-record-into-places-in-the-source.mdx
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx

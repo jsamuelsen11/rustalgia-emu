@@ -1,0 +1,97 @@
+---
+id: REQ-0482
+title: Give every Android route the same signing identity
+category: release-and-distribution
+subcategory: store-builds
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Give every Android route the same signing identity
+
+## Statement
+
+Rustalgia must be offered for Android only by routes
+that hand a player a package signed by the project's own signing identity, the same one on every route,
+and each [release][g-release] must state, for each route it names for Android,
+the identity that route's package carries.
+A signing identity is what [`REQ-0447`][req447] defines.
+
+## Rationale
+
+- Android ties a player's files to the signer.
+  It "accepts an update only with the same application ID, the same certificate or a proof of rotation,
+  and an equal or higher version code; otherwise the user must uninstall, "which erases all app data""
+  ([`R3-06`][r306-keys]).
+- A route that signs its own copy therefore traps its players.
+  Each of four studied emulators is offered by one collection as a build that the collection signed,
+  "so none of the four can update a Play or website copy in place, or the reverse" (inference, in [`R3-06`][r306-fd]).
+- With one identity, "users move between routes without losing data",
+  and "a removal from one store leaves the others" ([`R3-06`][r306-o4]).
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-fd]; [`R3-06`][r306-o4];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and each route that it names for Android, when what the release states is read, then it gives,
+  for each route, the signing identity of the package that a player receives by that route.
+- Given those statements and the package that the project itself publishes for that release,
+  when the identity is read from that package and compared with each statement, then all are the same.
+- Given a route for which a release states another identity, or states none, when the release is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0486`][req486]: a release installs over an earlier one from another route only if both have one signer.
+- Needs [`REQ-0447`][req447]: the identity stays the same from one release to the next.
+
+## Notes
+
+- Proposed as `provisional`: the first Android release offered by two routes confirms it.
+- The list the owner agreed on 2026-12-29 held this as serving [`REQ-0447`][req447].
+  That file is `low`, so this one serves the `high` requirement beside it that it exists for;
+  the pull request lists the change.
+- No seed holds this; [`REQ-0447`][req447] left to this item "whether one key serves every place
+  that a package is offered" and "a store's own signing".
+- No check here reads a store's own copy, which only an account in that store could fetch,
+  and none reads the file that the project hands a store:
+  in Google's store "Google holds the app signing key and the developer an upload key
+  that Google can reset" ([`R3-06`][r306-keys]),
+  so the file handed over does not carry the identity that a player's package does.
+  The release's statement is the project's word,
+  published where anyone who holds a copy from a route can read that copy's signer and compare.
+- The statement has the release name the identities because nothing else a release publishes does;
+  [`REQ-0447`][req447] reads the identity from a package and has none stated.
+- A route that signs its own copy is one that Rustalgia is not offered by, and that is all this file asks.
+  One collection of free software "can publish the developer-signed APK, alone or beside its own,
+  once its rebuild matches the developer's byte for byte apart from the signature" ([`R3-06`][r306-fd]).
+  Beside its own, it still hands out a copy that it signed, so only "alone" meets this file.
+  Whether Rustalgia's build can be made again so is [`REQ-0450`][req450]'s, a `should`; until it can,
+  this file is met by not being offered there, and it does not lean on that file.
+- **Recorded risk:** Google's store signs for the developer.
+  There "Google holds the app signing key", though "A developer may supply its own key" ([`R3-06`][r306-keys]).
+  To be offered there with the project's identity, the project hands Google a copy of its key.
+  Whether to do so, and who keeps the key otherwise, is a development decision and has no file.
+- **Legal risk:** Google's store offers to "create modified APKs and sign them on your behalf".
+  Turned on for Rustalgia it "would add code with no Corresponding Source and stop modified copies running,
+  a further restriction under section 10" of the licence (inference, in [`R3-06`][r306-keys]).
+  Turning it on would be the project's own act; [`REQ-0077`][req77] holds the limit, and no criterion here tests it.
+- The checks run on the reference computer, which the owner has; no phone is needed.
+- `constraint`: the statement binds where the project offers Rustalgia, and is kept by a rule the project follows.
+- No game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r306-fd]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#f-droid-izzyondroid-and-obtainium
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r306-o4]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#4-several-routes-at-once-with-one-signing-key
+[req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
+[req450]: ../release-process/REQ-0450-make-the-same-files-again-from-the-same-source.mdx
+[req486]: ../installing-and-updating/REQ-0486-install-every-release-over-any-earlier-one-and-keep-the-players-files.mdx
+[req77]: ../../legal-privacy-and-security/legal-limits/REQ-0077-leave-everyone-free-to-change-and-share.mdx

@@ -1,0 +1,94 @@
+---
+id: REQ-0492
+title: Keep a development build apart from a release
+category: release-and-distribution
+subcategory: installing-and-updating
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Keep a development build apart from a release
+
+## Statement
+
+A build of Rustalgia made during development
+that is offered to the public should be a separate installation from a [release][g-release] on the same device,
+with files of its own, wherever the system lets two copies be installed.
+
+## Rationale
+
+- A build made during development may write a file that the release cannot read, or carry a fault that spoils a save.
+  A player who tries one should not be staking the saves of the copy they rely on (the project's judgement).
+- The studied emulators keep the two apart.
+  One "suffixes debug builds so they install beside a release" ([`R3-06`][r306-keys]),
+  and the research asks release engineering for "a debug application ID suffix" ([`R3-06`][r306-imp]).
+  One updater "offers dev, beta, and stable tracks",
+  and "a build made without a track never checks" ([`R4-12`][r412-upd]).
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-imp]; [`R4-12`][r412-upd];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a device with a release installed and a save made in it, when a development build is installed,
+  then both are installed, and each starts.
+- Given that development build at its first start, when its saves, states, settings, and list of games are read,
+  then it shows none of the release's,
+  and after a game is played and saved in it the release's files are unchanged byte for byte.
+- Given both installed, when a newer release is installed, then the development build is as it was.
+- Given both installed, when a newer development build is installed, then the release is as it was.
+- Given a development build that shows or changes a file of the release's, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0100`][req100]: the places whose files are kept apart.
+
+## Notes
+
+- Proposed as `provisional`: the first development build offered beside a release confirms it,
+  and shows which systems let two copies be installed.
+- The list the owner agreed on 2026-12-29 held this as three things: installing beside a release,
+  sharing none of its files unless the player says so, and neither replacing the other unasked.
+  This file states them as one need, a separate installation with files of its own,
+  and no longer says that the player may have the files shared; the pull request lists that for the owner.
+- No seed holds this.
+- The glossary's "release" does not take in a build made during development, so the statement names it:
+  this file binds such a build, where it is offered to the public, and no other.
+- On Android the two are separate lines of packages:
+  [`REQ-0447`][req447] notes that a build made during development may be offered "under another application ID".
+  That is why neither installs over the other, and why [`REQ-0486`][req486] does not count one as an earlier release.
+- Some systems or stores do not let the two sit side by side.
+  The research records that Apple treats "several bundle identifiers of one app as spam" ([`R3-03`][r303-guide]),
+  and that one Linux store may not "carry nightly or development builds" ([`R3-07`][r307-flat]).
+  Where the system allows no second copy, this file does not bind.
+- A player can still carry files from one to the other with the backup of [`REQ-0117`][req117].
+- Whether the project offers development builds at all, and how often, is a development decision.
+  Where it does, [`REQ-0443`][req443] and [`REQ-0449`][req449] already bind them.
+- The checks need no picture, sound, sensor, or heat,
+  so by [`REQ-0370`][req370] an emulator or a rented computer counts: Linux on the reference computer,
+  which the owner has; Windows on a rented computer; Android on x86-64 on the emulator there.
+  Android on Arm and macOS wait for the test phones and the Mac, agreed and not yet owned ([`R6-05`][r605-rec]),
+  and are recorded as not run until each is at hand.
+- No game, firmware file, or key is needed; the saves are made with test programs.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r303-guide]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req443]: ../release-process/REQ-0443-never-change-a-release-once-it-is-published.mdx
+[req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
+[req449]: ../release-process/REQ-0449-attach-to-each-release-the-complete-source-it-was-built-from.mdx
+[req486]: REQ-0486-install-every-release-over-any-earlier-one-and-keep-the-players-files.mdx

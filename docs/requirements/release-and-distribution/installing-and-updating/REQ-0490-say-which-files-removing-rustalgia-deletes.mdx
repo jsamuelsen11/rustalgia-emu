@@ -1,0 +1,87 @@
+---
+id: REQ-0490
+title: Say which files removing Rustalgia deletes
+category: release-and-distribution
+subcategory: installing-and-updating
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Say which files removing Rustalgia deletes
+
+## Statement
+
+Rustalgia must tell the player, where it shows them where their files are kept,
+which of those places the device empties when Rustalgia is removed.
+
+## Rationale
+
+- On a phone, removing a program removes what it kept.
+  Android's "App-specific directories need no permission and are removed on uninstall" ([`R3-04`][r304-files]).
+  One studied emulator keeps saves in such a folder, "where uninstall deletes them"
+  (inference, in [`R3-04`][r304-ports]).
+- A player who removes Rustalgia to mend a fault, or to move to another route, may not know that their saves go with it
+  (the project's judgement).
+- [`REQ-0100`][req100] keeps lasting files out of places that the system empties by itself,
+  and left "What an uninstall leaves behind" to this item.
+- Source: [`R3-04`][r304-files]; [`R3-04`][r304-ports]; [`REQ-0100`][req100];
+  the owner's agreement of 2026-12-29 to the list of files; no research note for the computers,
+  where it is the project's judgement.
+
+## Acceptance criteria
+
+- Given Rustalgia on each [host][g-host], when the player opens the place that shows where their files are kept,
+  then each place is marked as kept or as deleted when Rustalgia is removed.
+- Given Rustalgia on each host with a save, a [save state][g-state], a changed setting, and a game copied in,
+  when it is removed by the system's ordinary means and the device's files are listed,
+  then what remains and what is gone are what Rustalgia said.
+- Given a build that marks a place as kept which removal empties, when the second check runs,
+  then the check fails and names the place.
+
+## Dependencies
+
+- Serves [`REQ-0100`][req100]: a place that removal empties is one more way a lasting file is lost.
+- Needs [`REQ-0101`][req101]: the place where Rustalgia shows the player where their files are.
+
+## Notes
+
+- Proposed as `provisional`: the first removal on each host, checked as above, confirms it,
+  and shows what each system in fact deletes.
+- The list the owner agreed on 2026-12-29 held this with a second half,
+  that removing Rustalgia delete no file kept in a place the player chose.
+  This file drops it as a second need; the second criterion still shows what a removal does to every place.
+  The pull request lists that for the owner.
+- No seed holds this.
+- The statement does not say that removal must keep the files, because Rustalgia does not decide that:
+  on a phone the system deletes them, and on a computer a player may want them gone.
+  It asks that the player is told the truth.
+- The backup of [`REQ-0117`][req117] is the way to carry files past a removal.
+- What Windows, macOS, and each Linux form delete on removal is in no research note; the second criterion finds it.
+- A web build and a television have no such place to show; [`REQ-0054`][req54] and [`REQ-0055`][req55] hold them.
+- The checks need a device of each host and no picture, sound, sensor, or heat,
+  so by [`REQ-0370`][req370] an emulator or a rented computer counts for the system and processor it runs:
+  Linux on the reference computer, which the owner has; Windows on a rented computer;
+  Android on x86-64 on the emulator there.
+  Android on Arm, macOS, and the iPhone wait for the test phones and the Mac, agreed and not
+  yet owned ([`R6-05`][r605-rec]), and are recorded as not run until each is at hand.
+- No game, firmware file, or key is needed; the saves are made with test programs,
+  and the game copied in is one of them.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r304-files]: ../../../research/topics/hosts/R3-04-android-platform.mdx#all-files-access-app-storage-backup-and-sync
+[r304-ports]: ../../../research/topics/hosts/R3-04-android-platform.mdx#how-the-studied-android-ports-reach-files
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req101]: ../../data-and-storage/where-things-live/REQ-0101-show-where-the-files-are.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req54]: ../../platforms/optional-hosts/REQ-0054-let-a-player-copy-saves-out-of-a-web-build.mdx
+[req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx
