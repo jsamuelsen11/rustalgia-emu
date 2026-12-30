@@ -37,8 +37,9 @@ to the emulated machine as it stood before that instruction ran.
   then the registers and memory are as they were at the stop.
 - Given a replay of the program, when it is played with twenty stops and a step back and a step forward at each,
   then the result is the same at every frame as in the replay played straight through.
-- Given a program stopped at its first instruction, or at a point from which Rustalgia keeps no earlier moment,
-  when the player asks to go back, then Rustalgia refuses, says why, and the machine is unchanged.
+- Given a program stopped at its first instruction, at a point from which Rustalgia keeps no earlier moment,
+  or straight after a change that the player made at a stop, when the player asks to go back, then Rustalgia refuses,
+  says why, and the machine is unchanged.
 - Given a build whose step back restores the registers and not the memory, when the first check runs,
   then the check fails.
 

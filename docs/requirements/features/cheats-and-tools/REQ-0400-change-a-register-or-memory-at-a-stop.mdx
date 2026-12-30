@@ -50,8 +50,6 @@ and refusing the change while a recording is played back.
   then Rustalgia refuses, says why, and the playback goes on to the same result at every frame.
 - Given a change made to a place that holds what the game's file holds, when the game's file in storage is read,
   then it is unchanged.
-- Given a change made at a stop, when the player asks to go one instruction back past it, where the build offers that,
-  then Rustalgia refuses, says why, and the machine is unchanged.
 - Given a build that goes on recording after a change, when the third check runs, then the check fails.
 
 ## Dependencies
@@ -75,8 +73,8 @@ and refusing the change while a recording is played back.
   by the owner's decision of 2026-12-29.
   The statement of [`REQ-0124`][req124] still holds, because the run after the change is in no recording.
 - A step back, where [`REQ-0399`][req399] offers one, does not go past a change made at a stop.
-  The run before the change cannot be repeated across it, so the step is refused with its reason,
-  as the sixth check has it.
+  A run repeated from before the change would not hold the change, so the step is refused with its reason,
+  as the fourth check of that file has it.
 - This takes the hand-over of [`REQ-0355`][req355],
   which named "changing a register or a place in memory from the tool" as detail.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.

@@ -18,7 +18,7 @@ A build of Rustalgia that a player receives must offer, among its tools that loo
 no function that writes a file holding a part of a game's code or pictures: no record of the bytes of instructions,
 no dump of a game's pictures or textures, and no copy of a game cut down to the bytes it used.
 The tools that look into the emulated machine are the debugger, any recorder of a processor's run, the search of memory,
-and the replacing of textures.
+what Rustalgia offers a script, and the replacing of textures.
 
 ## Rationale
 
@@ -51,7 +51,7 @@ and the replacing of textures.
 ## Dependencies
 
 - Needs [`REQ-0094`][req94]: a script reaches no file unless the player allowed that script to,
-  which the fourth check here leans on.
+  which the fourth check here leans on for a script that was allowed nothing.
 
 ## Notes
 
@@ -77,6 +77,8 @@ and the replacing of textures.
 - **Legal risk, a gap that stays:** a script that the player has allowed to reach files can read a game's memory
   and write it out.
   [`REQ-0094`][req94] lets the player allow that, script by script, and nothing is allowed until they do.
+  A general write to a file, offered to a script that the player allowed to reach files, is not such a function,
+  and what the script joins it with is the player's act.
   What such a script writes is the act of the player who allowed it; this file does not stop it,
   and the risk is recorded here.
 - The recorder of a processor's run that [`REQ-0196`][req196] asks for is one of the tools.
