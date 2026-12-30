@@ -55,8 +55,9 @@ after at least one hour of play.
 - Given a session that ended before its hour, when the results are read, then its second record does not count,
   and the test counts as failed.
 - Given a host for which the project has no device, when the release's results are read,
-  then the performance tests of that host are recorded as not run, with that reason;
-  and given a host whose device is at hand, a test that did not run there counts as failed.
+  then the performance tests of that host are recorded as not run, with that reason.
+- Given a host whose device is at hand, when the release's results are read,
+  then a performance test that did not run there counts as failed.
 
 ## Dependencies
 
@@ -103,8 +104,8 @@ after at least one hour of play.
   So the tests run there for three hosts, an hour for each console on each, before a release;
   for those three a test that did not run counts as failed, since the device is at hand.
   For every other host the tests are recorded as not run until a device of that host is at hand: the test phones,
-  an iPhone, a Mac, and the Arm board are agreed and not yet owned; a Windows computer, a handheld, an iPad,
-  and an Apple television are not owned, and no purchase is planned.
+  an iPhone, a Mac, the Arm board, and a television device are agreed and not yet owned; a Windows computer, a handheld,
+  an iPad, and an Apple television are not owned, and no purchase is planned.
   By [`REQ-0370`][req370] no rented computer and no emulator of a phone counts for heat.
 - No seed holds this.
 - Proposed as `provisional`: the first measured session fixes the length,

@@ -77,8 +77,9 @@ and a case generated from a seed that is not recorded.
   a measurement of speed, a test of the interface on a phone, and a test against a service all do.
 - A measurement of speed reads a clock, and counts only on the machine a floor names, as [`REQ-0301`][req301] has it;
   such a test is recorded as needing that machine.
-- A test's own limit is counted in emulated time, as [`REQ-0293`][req293] has it for an accuracy test.
-  A limit of host time may still end a test that never finishes; a test ended by it has given no result,
+- [`REQ-0293`][req293] has an accuracy test end at a limit of emulated time.
+  This file asks no such limit of other tests; it asks that no verdict turn on the device's clock.
+  A limit of host time may end a test that never finishes; a test ended by it has given no result,
   and [`REQ-0366`][req366] counts that as failed.
 - This file does not say again that a failing generated input is kept; [`REQ-0374`][req374] holds that.
 - That a tool can report each reach of a test to the network, the clock, and a file is from memory;

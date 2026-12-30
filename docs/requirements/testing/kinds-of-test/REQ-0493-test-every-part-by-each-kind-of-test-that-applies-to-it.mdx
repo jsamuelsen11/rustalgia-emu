@@ -15,8 +15,8 @@ date: 2026-12-30
 ## Statement
 
 Every part of Rustalgia's own code must have, for each of five kinds of test, unit, component, dependency, contract,
-and performance, at least one test of that kind,
-or one of the reasons this statement lists why the kind does not apply to the part.
+and performance, at least one test of that kind, or a reason why that kind cannot apply to the part.
+The terms are these.
 Rustalgia's own code is the code the project wrote that is built into a build offered to players,
 and a part is each unit of it that is built apart from the others, as the build itself lists them.
 A stand-in is code that exists only for tests and that a test puts in the place of something else.
@@ -28,7 +28,7 @@ the system of a device, its graphics chip, its sound device, its input devices, 
 or a service reached over a network, and makes each use of that thing that the part makes.
 A contract test runs one set of checks against a stand-in and against what it stands for.
 A performance test measures the time, the memory, or the work of the device's processor that a part takes.
-The reasons are, for a dependency test, that the part uses no such real thing,
+A reason is one of four: for a dependency test, that the part uses no such real thing,
 or that the only one it uses is a service the project does not run; for a contract test,
 that no test puts a stand-in in the part's place; and for a performance test,
 that no code of the part runs while a game starts or plays.
@@ -56,30 +56,25 @@ that no code of the part runs while a game starts or plays.
 - Given the parts that a build lists and the record of its tests, when the two are compared, then every part has,
   for each of the five kinds, one of these: a test of that kind that counts as passed for the build;
   a test of that kind recorded as binding only a release, as [`REQ-0367`][req367] allows;
-  a test of that kind recorded as not run, as [`REQ-0366`][req366] allows; or one of the statement's reasons.
+  a test of that kind recorded as not run, as [`REQ-0366`][req366] allows; or one of the statement's four reasons.
 - Given a part that has, for one kind, none of those four, when the build's result is read,
   then the build counts as failing, and the result names the part and the kind.
-- Given a part recorded with a reason that is not in the statement,
+- Given a part recorded with a reason that is not one of the statement's four,
   or with any reason for a unit test or a component test, when the record is checked, then the check fails.
 - Given a part recorded as using no real thing the project did not make,
-  when it is built as the first check of [`REQ-0185`][req185] builds the code that emulates a machine, then it builds;
-  and given a part recorded as having no stand-in put in its place,
-  when the list of stand-ins that [`REQ-0498`][req498] has the tests record is read, then none names the part.
-- Given a part recorded as having no code that runs while a game starts or plays,
-  when the record that [`REQ-0502`][req502] has kept of the lines each test reached is read for the tests that start
-  and play a game, then it holds no line of that part.
-- Given a part that uses a device's own system, and its dependency tests, when their record is read,
-  then for each sort of thing the part uses there, a file, a clock, a screen, a sound device, an input device,
-  or the network, at least one of those tests makes that use on the real system and checks what comes back.
-- Given the record of tests, when it is read,
-  then every test is recorded with one of the five kinds and with the parts it is a test of.
+  when it is built as the first check of [`REQ-0185`][req185] builds the code that emulates a machine, then it builds.
+- Given a part recorded as having no stand-in put in its place, when the record of tests is read,
+  then no test records a stand-in as standing for that part.
+- Given a part whose record names the real things it uses, and its dependency tests, when their records are read,
+  then each real thing the part's record names is one that at least one of those tests records that it ran against.
+- Given the record of tests, when it is read, then every test is recorded with one of the five kinds,
+  with the parts it is a test of, and with each stand-in it uses and what that stands for.
 
 ## Dependencies
 
 - Needs [`REQ-0366`][req366]: when a test counts as passed for a build, and when it is recorded as not run.
 - Needs [`REQ-0367`][req367]: which checks may bind only a release.
-- Needs [`REQ-0498`][req498]: the record of stand-ins.
-- Needs [`REQ-0502`][req502]: the record of the lines each test reached.
+- Needs [`REQ-0185`][req185]: the build that shows a part reaches no device.
 
 ## Notes
 
@@ -87,16 +82,24 @@ that no code of the part runs while a game starts or plays.
   for "the types of tests we'll require (unit/component/dependency/contract/performance)".
   That one file asks all five of every part, with reasons where a kind does not apply, is the project's shaping,
   as are the words that say what each kind, a part, and a stand-in are; the pull request lists them for the owner.
-- The statement is one need: no part is left without a kind of test that applies to it.
-  Its other sentences define its terms and give the reasons, so that every criterion tests the statement.
+- The statement is one need, in its first sentence: no part is left without a kind of test that applies to it.
+  Every sentence after it defines a term of that one, the reasons among them, and asks nothing more.
+  They stand in the statement and not here because the files of this folder share them,
+  and a criterion can only test what the statement says.
+- Two of the reasons have a check of their truth, the fourth and fifth criteria.
+  The reason that the only real thing a part uses is another's service,
+  and the reason that no code of the part runs while a game starts or plays, rest on the record alone;
+  nothing kept says which lines belong to which part, so no check reads one.
+- The sixth criterion compares two records, the part's and its tests'.
+  That a dependency test "makes each use of that thing that the part makes" is held only as far
+  as those records name the things; the first parts built show whether the records can name the uses as well.
 - **This file defines the terms that the files of this folder share:** Rustalgia's own code, a part, a stand-in,
   and the five kinds of test.
   The requirements guide has a term used by several files go in the glossary; these are owed to it.
 - What a part is follows the build, so that a machine can list the parts and no design is fixed here.
   ADR 0021's modules and their crates are the design that gives the parts today.
   A crate there may be built from others,
-  which is why a unit test runs a part "with what that one is itself built from";
-  [`REQ-0495`][req495] uses the same words.
+  which is why a unit test runs a part "with what that one is itself built from".
   Code that exists only for tests, such as a stand-in or the program that runs the tests,
   is not Rustalgia's own code and is no part.
 - Outside code that is built into Rustalgia, as [`REQ-0189`][req189] defines it,
@@ -105,14 +108,13 @@ that no code of the part runs while a game starts or plays.
   the contract test is owed for the thing a stand-in stands for.
 - A test that binds only a release meets this file on every other build by being recorded as such.
   It must then count as passed for the release, or be recorded as not run, as [`REQ-0367`][req367] has it.
-  A dependency test needs a device, and the performance tests of [`REQ-0500`][req500] take an hour, so both bind so.
-- The other files of this folder say more of what each kind must cover: [`REQ-0495`][req495] of the unit kind;
-  [`REQ-0496`][req496] and [`REQ-0497`][req497] of the component kind; [`REQ-0498`][req498] of the contract kind;
-  [`REQ-0500`][req500] of the performance kind.
-  For the dependency kind this file says it: each use the part makes of the real thing is made and checked.
+  A dependency test needs a device, and a performance test of a long session needs long machine time, so both bind so.
+- The other files of this folder say more of what the unit, component, contract, and performance kinds must cover;
+  the folder's guide lists them.
+  For the dependency kind this file says it.
   Where the checks that need a device run, on what devices, and with no person at them, is in [`REQ-0369`][req369],
   [`REQ-0370`][req370], and [`REQ-0373`][req373].
-- [`REQ-0499`][req499], a dependency test against a service the project does not run, is a `should`.
+- A dependency test against a service the project does not run is asked by a `should` of this folder.
   The second reason for a dependency test is there so that this `must` rests on no `should`.
 - An accuracy test, a check of determinism, and a test with generated input are each of one of the five kinds,
   by what they run: a processor against its vectors alone is a unit test,
@@ -143,11 +145,4 @@ that no code of the part runs while a game starts or plays.
 [req370]: ../device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
 [req373]: ../device-coverage/REQ-0373-run-the-checks-on-a-device-with-no-person-at-it.mdx
 [req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
-[req495]: REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
-[req496]: REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
-[req497]: REQ-0497-let-a-test-work-everything-a-player-can-work.mdx
-[req498]: REQ-0498-hold-every-stand-in-to-the-tests-of-what-it-stands-for.mdx
-[req499]: REQ-0499-show-each-stand-in-for-another-service-against-the-service-itself.mdx
-[req500]: REQ-0500-measure-every-consoles-speed-start-up-and-memory-at-the-start-and-the-end-of-a-long-session.mdx
-[req502]: REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx
 [roadmap]: ../../../roadmap/requirements.mdx

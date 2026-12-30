@@ -14,40 +14,34 @@ date: 2026-12-30
 
 ## Statement
 
-On every [host][g-host], Rustalgia's interface must give a component test the list of its screens
-and of the controls on each, and must let the test work each control by the means a player's input reaches it
-and read what the control did, with no person acting.
+On every [host][g-host] on which Rustalgia shows an interface of its own,
+a component test must be able to work every control that a player can work, by the means a player's input reaches it,
+and to read what the control did, with no person acting.
 
 ## Rationale
 
 - The owner's instruction of 2026-12-29 is that no check is made by hand,
   so whatever a player can press must be pressed by a test, or it is never checked at all.
-- A test that only walks the screens it can find cannot report a control it never found.
-  A list that the interface itself gives is what the test's findings are held against.
-- An approved file already has a test read Rustalgia's screens:
-  [`REQ-0305`][req305] has every control given to the screen reader "with a name, a role, and its state",
-  and its checks read that.
-  Its notes record that a trial "listed an app's nodes with the system's own tool" on Android,
-  and that for a computer it is "inference that it can run there".
-  That gives a second, independent account of each screen to compare the list with.
+- A test can only work the controls it can find, and it cannot report one it never found.
+  An approved file already has the interface give its controls in a form a test reads:
+  [`REQ-0305`][req305] has Rustalgia give the screen reader "every control
+  and every message it shows other than a game's picture", each "with a name, a role, and its state",
+  and its first check reads that for "each screen of Rustalgia, listed by the test".
+  So this file asks for no list of its own; its checks work what that file has given.
 - The services that run tests on phones take tests of this form: one "runs Android instrumentation tests,
   Android executables, and iOS XCTest bundles on physical devices" ([`R4-11`][r411-farm]).
 - Source: [`REQ-0305`][req305]; [`REQ-0335`][req335]; [`R4-11`][r411-farm]; [`REQ-0373`][req373];
   the owner's agreement of 2026-12-30 to the list of files.
-  No research note names how a test works an interface on a computer, and none has the interface give a list;
-  the project's judgement.
+  No research note names how a test works an interface on a computer; the project's judgement.
 
 ## Acceptance criteria
 
-- Given a build for a host, when a test asks the interface for its screens and the controls on each, then it is given,
-  in a form a program can read, every screen, and for each control its name and its state.
-- Given that list and what Rustalgia gives the screen reader on the same screen,
-  as the first check of [`REQ-0305`][req305] reads it, when the two are compared on a host that has a screen reader,
-  then every control in the one is in the other.
-- Given each control in the list, when the test works it by the host's own means of input for a player,
-  as [`REQ-0335`][req335] names them for that host, then the state the interface gives for that control,
+- Given each control that Rustalgia gives the screen reader on each screen,
+  as the first check of [`REQ-0305`][req305] reads them, on a host that has a screen reader,
+  when the test works the control by the host's own means of input for a player,
+  as [`REQ-0335`][req335] names them for that host, then the state Rustalgia gives for that control,
   or the screen it shows, becomes the one the test's record names for that control.
-- Given a control in the list that the test cannot work by those means, or whose result the test cannot read,
+- Given such a control that the test cannot work by those means, or whose result the test cannot read,
   when the tests run, then the build counts as failing for that host, and the result names the screen and the control.
 - Given the stand-in console of [`REQ-0496`][req496], when a test uses only the interface,
   then it can start the console's program, pause it, save and load a state, and end it.
@@ -58,6 +52,8 @@ and read what the control did, with no person acting.
 
 - Serves [`REQ-0373`][req373]: the checks on a device run with no person at it.
 - Needs [`REQ-0493`][req493]: what a component test is.
+- Needs [`REQ-0305`][req305]: the controls Rustalgia gives the screen reader, which the checks work.
+- Needs [`REQ-0335`][req335]: the means of input a player has on each host.
 - Needs [`REQ-0496`][req496]: the stand-in console the interface is worked on.
 - Needs [`REQ-0370`][req370]: on what a run counts for a host.
 
@@ -65,12 +61,17 @@ and read what the control did, with no person acting.
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
   This is the component kind of [`REQ-0493`][req493], seen from the interface.
-  The list did not have the interface give its own list of screens and controls;
-  that is added here as the project's judgement, since no check can find a missing control without one.
-- The statement asks what the interface gives a test and lets it do, and not which tool does it.
-- [`REQ-0305`][req305] and [`REQ-0335`][req335] are `provisional`, and this file reads them only in its criteria:
-  the second criterion applies where a host has a screen reader,
-  and the third names means of input that [`REQ-0335`][req335] lists.
+- The statement asks what a test can do, and not which tool does it.
+- **What the checks cannot see.**
+  The controls the checks work are those Rustalgia gives the screen reader.
+  A control given to neither the screen reader nor the test is seen by no check here; [`REQ-0305`][req305]'s own check,
+  that every control is given, is what stands against that.
+  On a host with no screen reader the first two criteria do not run,
+  and only the third and fourth show that a test can work the interface there.
+- [`REQ-0305`][req305] and [`REQ-0335`][req335] are both a `must`, and both `provisional`.
+  [`REQ-0335`][req335] marks as from memory that "a test can make up touches, keys, and a remote's keys on each host";
+  the first criterion rests on the same, and the first interface on each host confirms it.
+- A frontend that runs Rustalgia as a core shows its own interface, so that host is outside the statement.
 - A check that reads the interface judges no picture and no sound,
   so by [`REQ-0370`][req370] a run on an emulator of a phone or a rented computer counts for it.
 - Hardware, by host.
@@ -82,10 +83,8 @@ and read what the control did, with no person acting.
   and whether that board can serve for Linux on Arm is in no note; a handheld, an iPad,
   and an Apple television are not owned, and no purchase is planned.
   For each of these the checks are recorded as not run, as [`REQ-0366`][req366] allows, until a device is at hand.
-  A libretro frontend shows its own interface, so this file does not bind that host.
 - No seed holds this.
-- Proposed as `provisional`: the first interface on each host shows that it can give its list there,
-  and that a test can work and read it.
+- Proposed as `provisional`: the first interface on each host shows that a test can work and read it there.
 - No check needs a game, a firmware file, or a key.
 
 ## Change log

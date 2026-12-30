@@ -39,26 +39,26 @@ An emulated chip is each device that the emulation of a console names among what
 - Given the emulated processors, the chips that each console's emulation names,
   and the readers of file formats that a build holds, when the record of tests is read,
   then each has at least one unit test, recorded as a test of it, that counts as passed for the build.
-- Given such a test and the record of the lines of Rustalgia's own code that it reached,
-  as [`REQ-0502`][req502] has that record kept, when the record is read, then it holds no line of any other processor,
-  chip, or reader, save what the one under test is itself built from.
+- Given such a test, when its record is read, then it names the one processor, chip, or reader that it runs alone,
+  and each stand-in it uses with what that stands for.
 - Given a build that holds a processor, a chip, or a reader with no such test, when the build's result is read,
   then the build counts as failing, and the result names what has none.
-- Given a test recorded as a unit test of one chip that reached lines of another chip, when the record is checked,
-  then the test does not count as a unit test of the first.
+- Given a test whose record names more than one processor, chip, or reader as run, when the record is checked,
+  then the test does not count as a unit test of any of them.
 
 ## Dependencies
 
 - Needs [`REQ-0493`][req493]: what a unit test and a stand-in are.
 - Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
-- Needs [`REQ-0502`][req502]: the record of the lines each test reached.
 
 ## Notes
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
   This is the unit kind of [`REQ-0493`][req493], in that file's words, asked at a finer grain than a part.
   It binds each processor, chip, and reader whatever unit of the build holds it: several chips may be built together,
-  and each still has a test in which no line of the others runs.
+  and each still has a test that runs it alone.
+  The checks read what each test records of itself; nothing kept says which lines belong to which chip,
+  so no check reads the lines a test reached.
 - Which devices a console is made of is for its emulation to name: a sound chip, a picture chip,
   a controller for a disc drive, the hardware in a cartridge.
   The first console built shows whether that naming gives a list a check can read.
@@ -69,7 +69,8 @@ An emulated chip is each device that the emulation of a console names among what
   such as the type that counts emulated time.
 - No seed holds this.
 - Proposed as `provisional`: the first console built shows that the processors, chips,
-  and readers of a build can be listed by a check, and that a test's reached lines can be read for each.
+  and readers of a build can be listed by a check,
+  and that a test's own record is enough to show that it runs one of them alone.
 - Every check runs on the reference computer, which the owner has.
   The test content is what [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game, a firmware file,
   or a key.
@@ -85,5 +86,4 @@ An emulated chip is each device that the emulation of a console names among what
 [req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
-[req502]: REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx
 [req503]: REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx

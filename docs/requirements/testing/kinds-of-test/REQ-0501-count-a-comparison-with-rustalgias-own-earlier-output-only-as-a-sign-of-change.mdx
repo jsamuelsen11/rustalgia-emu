@@ -14,10 +14,9 @@ date: 2026-12-30
 
 ## Statement
 
-Every expected result kept for a test must record whether it was taken from a reference outside Rustalgia
-or from Rustalgia's own earlier output,
-and one taken from Rustalgia's own earlier output must be reported as showing only that a result has not changed,
-and must change only together with a recorded reason.
+Rustalgia's test results must show a pass against Rustalgia's own earlier output only as a sign
+that a result has not changed, from a record, kept with every expected result,
+of where it was taken from and of the reason for each change to it.
 
 ## Rationale
 
@@ -59,8 +58,11 @@ and must change only together with a recorded reason.
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
 - The statement is one need: such a comparison is evidence of change and of nothing else.
-  The record is what lets a machine tell the two sorts apart,
-  and the recorded reason keeps the need from being emptied by renewing the expected result whenever a test fails.
+  The record is the means, named in the statement so that the criteria can read it:
+  it lets a machine tell the two sorts apart,
+  and its reasons keep the need from being emptied by renewing an expected result whenever a test fails.
+  A reason is asked for a change to any expected result,
+  since one taken from outside can be replaced by one that is not.
 - "Earlier output" is output kept from an earlier run.
   A test that compares two runs made within itself, as the checks of determinism do ([`REQ-0299`][req299]),
   keeps no expected result and is not bound.
