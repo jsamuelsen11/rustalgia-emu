@@ -1,0 +1,81 @@
+---
+id: REQ-0432
+title: Emulate the accessories of the SNES
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the accessories of the SNES
+
+## Statement
+
+Rustalgia should emulate the SNES's mouse, its five-player adapter, and the Super Scope light gun.
+
+## Rationale
+
+- The studied emulators model more than the pad: one has, for this console, "pad, Justifier, mouse, keypad, rumble pad,
+  multitap, Super Scope, and Twin Tap", and another "a pad, mouse, multitap, Super Scope,
+  and rumble pad" ([`R2-13`][r213-range]).
+  The three named here are those both lists share beside the pad and the rumble pad.
+- The adapter is how a game takes more than two players, and software looks for it in a set way: with the latch held on,
+  "eight reads of data line 1 return all ones from an adaptor", and one port "carries four players:
+  two at a time on two data lines" ([`R1-01`][r101-in]).
+- The order of reading matters to real games: "the pair of players 2 and 3 comes first,
+  since some adaptors are slow to follow that bit" ([`R1-01`][r101-in]).
+- "the Super Scope latches the beam counters, which games calibrate for" ([`R1-01`][r101-in]),
+  so the gun works only when the aim and the emulated picture are joined.
+- A game made for one of these plays poorly or not at all without it, but every other game plays,
+  so a release can ship without them (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0180`][req180] its guns.
+- Source: [`R2-13`][r213-range]; [`R1-01`][r101-in]; [`REQ-0175`][req175]; [`REQ-0180`][req180].
+
+## Acceptance criteria
+
+- Given a test program that reads the mouse,
+  when the recorded input moves it a stated amount each way and presses each button,
+  then the program reports that movement and each button.
+- Given a test program that looks for the adapter as the research describes, with the adapter plugged in, when it runs,
+  then it reports an adapter; with a pad in its place, it reports none.
+- Given the adapter with four pads on it and a pad in the other port,
+  when a different button is held on each of the five pads, then the program reports each pad's button.
+- Given a test program that draws a mark and reads the Super Scope aimed at it, when the trigger is pulled,
+  then the place the program reads is within the stated distance of the mark; aimed off the picture,
+  it reports that the gun sees no picture.
+- Given nothing but one standard pad plugged in, when the programs of the first and fourth checks run,
+  then each reports that its device is absent.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0180`][req180]: how the player aims a gun at the picture.
+- Needs [`REQ-0176`][req176]: a game is given what the real accessory would answer at each read.
+
+## Notes
+
+- Proposed as `provisional`: the design of the SNES confirms it,
+  by fixing the list of accessories and the distance of the fourth check.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- The Justifier, the keypad, the rumble pad, and the Twin Tap that the same lists name are left out,
+  as the project's judgement; the design of the SNES may add any of them.
+- The description of the adapter rests on a source whose "section does not state its origin" ([`R1-01`][r101-in]),
+  so the second and third checks are confirmed against a test program that runs on a console before they are relied on.
+- The Super Game Boy is [`REQ-0002`][req2]'s.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The aim and the mouse's movement are given as recorded input, so no check needs a pointing device.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-in]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-2
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req180]: ../accessories/REQ-0180-aim-a-light-gun-at-the-picture.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx

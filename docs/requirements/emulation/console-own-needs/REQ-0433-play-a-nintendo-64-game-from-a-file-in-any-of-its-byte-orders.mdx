@@ -1,0 +1,82 @@
+---
+id: REQ-0433
+title: Play a Nintendo 64 game from a file in any of its byte orders
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a Nintendo 64 game from a file in any of its byte orders
+
+## Statement
+
+Rustalgia must play a Nintendo 64 game from a file in the plain byte order, whatever its first four bytes hold,
+and from a file in either of the two swapped byte orders.
+
+## Rationale
+
+- Copies of Nintendo 64 games exist with their bytes in three orders, because early copying devices swapped them;
+  the research names "the three orders" and their file names ([`R2-11`][r211-cart]; the names are from memory).
+  A player may hold any of the three, so all must open (inference).
+- The plain order is the one to trust.
+  The public description of the header asks emulators to "make sure
+  that your emulator can load a ROM with arbitrary values in these first 4 bytes,
+  and assume the ROM is in plain 'big-endian' format" ([`R2-11`][r211-cart]),
+  "because many emulators use those bytes to detect a byte-swapped dump", and it "calls the other orders obsolete".
+- So a file is never taken to be swapped on its first four bytes alone.
+  The research recommends: "An N64 image is read as big-endian",
+  and "another order is converted only
+  where something other than a fixed value in the first four bytes identifies it" ([`R2-11`][r211-rec]).
+- The research's first set of forms to read names "N64 orders" ([`R2-11`][r211-rec]).
+- [`REQ-0202`][req202] left this here: "The headers and byte orders of one console's files are for RQ2-20".
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`REQ-0202`][req202].
+
+## Acceptance criteria
+
+- Given one test program of the project's own, held in each of the three byte orders, when each file is opened,
+  then the program starts and reports the same result from all three.
+- Given the program in the plain order with its first four bytes set to values no maker's game has, when it is opened,
+  then it starts and reports the same result.
+- Given the program in the plain order with its first four bytes set to those a swapped file usually begins with,
+  when it is opened, then it starts and reports the same result.
+- Given each of the three files with the name of another order, when it is opened, then it starts.
+- Given the file in a swapped order, when it has been played and closed,
+  then the player's file is the same in every byte as before.
+- Given a build that plays only the plain order, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0015`][req15]: the Nintendo 64 is emulated.
+- Needs [`REQ-0143`][req143]: a file in a swapped order is read as it is, and never rewritten.
+- Needs [`REQ-0089`][req89]: a file Rustalgia cannot use is refused with a message, and nothing stops or hangs.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it, by fixing how a swapped file is told.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  The list had the swapped orders as a `should` inside a `must`.
+  A statement has one priority, and the research puts all three orders in the first set of forms to read,
+  so the whole file is a `must`; it is listed for the owner.
+- How a swapped file is told is design, within the third check.
+- A file that states its save memory and controllers in the header's spare fields, as programs not made by the maker do,
+  is [`REQ-0202`][req202]'s; the research records that six emulators read that save type ([`R2-11`][r211-cart]).
+- Knowing a game by its contents, whatever order its file is in, is [`REQ-0200`][req200]'s.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req15]: ../consoles-and-models/REQ-0015-emulate-the-nintendo-64.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx

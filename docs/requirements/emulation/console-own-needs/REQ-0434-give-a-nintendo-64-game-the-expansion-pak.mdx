@@ -1,0 +1,79 @@
+---
+id: REQ-0434
+title: Give a Nintendo 64 game the Expansion Pak
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give a Nintendo 64 game the Expansion Pak
+
+## Statement
+
+Rustalgia must by default give a Nintendo 64 game the console with the Expansion Pak fitted,
+and must let the player take the Expansion Pak out for a game, from that game's next start.
+
+## Rationale
+
+- The console came with 4 MiB of memory, and "the Expansion Pak adds a second 4 MiB" ([`R1-02`][r102-pool]).
+- Some games need it: one studied emulator "offers a switchable Expansion Pak that Donkey Kong 64
+  and Majora's Mask need" ([`R1-16`][r116-apps]).
+  A player should not have to know which, so it is fitted unless they say otherwise;
+  [`REQ-0015`][req15] already checks that a game finds the memory with settings at their defaults.
+- A game looks for it itself: "Software typically finds the Expansion Pak by writing and reading back at 1 MiB steps",
+  "so emulated memory must stop answering past its configured size" ([`R1-02`][r102-pool]).
+  So a console without the Pak has to look like one to the game, not only hold less.
+- The studied emulators let the player take it out: besides the one above,
+  another's options include dropping the memory "from 8MB to 4MB" ([`R1-16`][r116-alone]).
+  A few games behave differently, and some run worse, with the Pak fitted (from memory), which is why a player would.
+- On the console the Pak was changed with the power off (from memory), so a change takes hold at a start.
+- [`REQ-0015`][req15] left this here: "The Expansion Pak as an accessory a player can remove is for RQ2-20".
+- Source: [`R1-02`][r102-pool]; [`R1-16`][r116-apps]; [`R1-16`][r116-alone]; [`REQ-0015`][req15].
+
+## Acceptance criteria
+
+- Given a test program that looks for memory as the research describes, and settings at their defaults, when it runs,
+  then it reports 8 MiB.
+- Given the same program, and the Expansion Pak taken out for it, when it is started, then it reports 4 MiB,
+  and what it reads past 4 MiB is what the console gives with nothing fitted there.
+- Given a game for which the player took the Pak out, when Rustalgia is closed and opened and the game is started,
+  then the Pak is still out for that game, and fitted for every other game.
+- Given a running game, when the player takes the Pak out or puts it back,
+  then the running game's memory does not change, and Rustalgia says that the change holds from the next start.
+- Given a build that gives 8 MiB whatever the player chose, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0015`][req15]: the Nintendo 64 is emulated,
+  and its third check has a game find the larger memory by default.
+- Needs [`REQ-0001`][req1]: a game plays with no set-up, which is why the Pak is fitted by default.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it,
+  by fixing what a game reads where no memory is fitted.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- What a console with the Pak out gives in its place is from memory:
+  a small part that the console needs where the Pak would sit.
+  The research records that "Reads outside the fitted chips return zero", with one exception it describes
+  ([`R1-16`][r116-hard]).
+- That the choice is kept for one game follows the way Rustalgia keeps a setting of a game;
+  the settings requirements hold how.
+- A recording of play and a save state hold which memory the console had, as part of the machine they keep.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-pool]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#one-pool-or-several
+[r116-alone]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#standalone-emulators
+[r116-apps]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#frontends-libretro-cores-and-apps
+[r116-hard]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#how-hard-the-family-is-to-emulate
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req15]: ../consoles-and-models/REQ-0015-emulate-the-nintendo-64.mdx

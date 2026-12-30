@@ -1,0 +1,108 @@
+---
+id: REQ-0431
+title: Emulate the helper chips of SNES cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the helper chips of SNES cartridges
+
+## Statement
+
+For the SNES, Rustalgia must emulate each helper chip that the console's cartridges carried
+(the SA-1, the Super FX, the Cx4, the DSP and ST chips, the decompressing chips, and the clocks),
+with no chip file from the player, except a chip left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- "Cartridges add processors: the SA-1, Super FX, Cx4, DSP-n chips,
+  and decompressors, each with its own map" ([`R1-01`][r101-snes]).
+  A game written for one does not run without it,
+  and the table of the family's firmware counts "about two dozen games" for the chips
+  that hold a program of their own ([`R1-15`][r115-fw]).
+- Those chips hold a maker's program, and a player has no way to supply it:
+  the programs were read by decapping and "an electron microscope",
+  so "An owner cannot read the decapped program ROMs with cartridge tools" ([`R1-15`][r115-fw]).
+  A game plays with no set-up ([`REQ-0001`][req1]),
+  and [`REQ-0013`][req13] records the owner's decision that no file may be needed.
+- So Rustalgia's own version of each chip is the way, as the research recommends: "Rustalgia's own HLE as the default,
+  with LLE from user images as an option" ([`R1-15`][r115-rec]).
+- For some chips the behaviour is not yet known well enough to write one: the research leaves "the ST011 and ST018",
+  "until their behaviour is measured (the DSP-3 may join them)" ([`R1-15`][r115-rec]).
+  That is the second reason [`REQ-0177`][req177] allows, and such a chip is named as not emulated until it is measured.
+- Several chips keep time of their own: the research lists crystals "for the DSP-n chips", "the ST010, ST011, and ST018,
+  the Cx4, the Super FX chips", and "real-time clocks" ([`R1-01`][r101-time]),
+  so a chip is checked for what it does in a stated emulated time as well as for its answers.
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here.
+- Source: [`R1-01`][r101-snes]; [`R1-01`][r101-time]; [`R1-15`][r115-fw]; [`R1-15`][r115-rec]; [`REQ-0001`][req1];
+  [`REQ-0013`][req13]; [`REQ-0177`][req177].
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the SNES is read,
+  then every helper chip that the console's cartridges carried is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given each chip named as emulated, a test program for it, and no file but the program, when the program runs,
+  then it reports the results recorded for the real cartridge.
+- Given a test program for each chip named as emulated that has a clock of its own,
+  when it counts how much the chip does in a stated emulated time, then it reports the count recorded for the cartridge.
+- Given a test program for a cartridge's clock, when it reads the clock twice with a stated emulated time between,
+  then the two readings differ by that time.
+- Given a chip named as not emulated for want of a measurement, when its reason is read,
+  then it names what about the chip is not publicly known.
+- Given a build that asks the player for a chip file before a game with an emulated chip starts,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the SNES's list.
+  Its seventh check holds the message for a game whose chip is not emulated.
+- Needs [`REQ-0060`][req60]: no maker's chip program is shipped.
+- Needs [`REQ-0183`][req183]: what a cartridge's clock shows when a game starts.
+- Needs [`REQ-0430`][req430]: the game's file is read, whatever its layout.
+
+## Notes
+
+- Proposed as `provisional`: the design of the SNES confirms it, by fixing the list of chips,
+  and a measurement of each unmeasured chip moves it from not emulated to emulated.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- **Legal risk:** a chip's program is a maker's code.
+  Rustalgia's version is written from public descriptions of what the chip does and from tests,
+  and nobody else's version may be read: "Another project's HLE of a coprocessor ROM is closed" ([`R1-15`][r115-fw]).
+- **Risk to exactness:** the same note records that a version written this way "ignores timing",
+  and that of the chips emulated so "only the DSP-1 and DSP-2 gave exact results" ([`R1-15`][r115-fw]; a lead).
+  The second and third checks hold Rustalgia's versions to the cartridge,
+  and a chip that cannot meet them is named as not emulated.
+- Running a chip from the player's own chip file, as an option, is [`REQ-0147`][req147]'s;
+  this file asks only that none be needed.
+- Which numbers the DSP and ST chips have, and that the decompressing chips are the S-DD1 and the SPC7110,
+  rest on the notes' lists; that these two decompress is from memory.
+- The Super Game Boy is [`REQ-0002`][req2]'s; the Satellaview and the SuFami Turbo wait (W-01).
+- These chips set how fast a device must be for the SNES; the performance requirements hold that.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The results recorded for a real cartridge come from published tests and measurements;
+  the project measures no cartridge it does not have.
+- No seed holds this.
+  ADR 0015's classes of firmware say nothing of a chip in a cartridge, and nothing here departs from it.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-snes]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-memory-and-coprocessors
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-2
+[r115-fw]: ../../../research/topics/systems/nintendo/R1-15-nes-and-snes-family.mdx#firmware
+[r115-rec]: ../../../research/topics/systems/nintendo/R1-15-nes-and-snes-family.mdx#recommendation
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req13]: ../consoles-and-models/REQ-0013-emulate-the-snes.mdx
+[req147]: ../game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req430]: REQ-0430-play-a-snes-game-from-a-file-with-or-without-a-copier-header.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx

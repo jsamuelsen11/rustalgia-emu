@@ -1,0 +1,92 @@
+---
+id: REQ-0427
+title: Emulate the hardware of NES cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the hardware of NES cartridges
+
+## Statement
+
+For the NES, Rustalgia must emulate every cartridge board used by a game that the console's maker sold or licensed,
+with the save memory, the line counter, and the sound chip that such a board carried,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- On the NES the cartridge is part of the machine: it "owns `0x4020`–`0xFFFF`, sees nearly every CPU access,
+  and routes the PPU's pattern and nametable fetches" ([`R1-01`][r101-cart]).
+- What a board adds differs from board to board: a mapper "maps memory into both spaces and may add save RAM,
+  scanline interrupts, sound, or arithmetic" ([`R1-01`][r101-cart]).
+  A game does not run without its board, so the list of boards decides which games play (inference).
+- Boards reach into timing, so a board is more than a table of banks:
+  one "ignores the data bit of a write on the cycle after another",
+  and another "counts scanlines from a PPU address line, with revisions differing" ([`R1-01`][r101-cart]).
+- Whether a board has save memory matters by itself: "a few games misbehave if RAM appears
+  where they expect open bus" ([`R1-01`][r101-cart]).
+- "Famicom cartridges add sound chips" ([`R1-01`][r101-audio]), and a game with one is not heard whole without it.
+- The whole catalogue is far wider than the maker's games:
+  it "documents 526 of 768 numbers in the first three NES 2.0 planes, many of them bootleg boards"
+  ([`R1-15`][r115-tests]).
+  A list bounded by the maker's and its licensees' games can be counted and checked; the whole catalogue cannot
+  (inference; this file's).
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here.
+- Source: [`R1-01`][r101-cart]; [`R1-01`][r101-audio]; [`R1-15`][r115-tests]; [`REQ-0177`][req177].
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the NES is read,
+  then every board that its stated public catalogue gives as used by a game the maker sold or licensed is there,
+  as emulated, or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given each board named as emulated, and a test program whose header names that board,
+  when the program switches through every bank of its memory and reads a mark in each,
+  then it reports the marks recorded for the real board.
+- Given a test program for a board with a line counter, when it counts the lines between two interrupts,
+  then it reports the count recorded for the real board.
+- Given a test program for a board with save memory, when it writes a value, the game is closed and opened again,
+  and it reads the value, then it reads what it wrote;
+  and a program for a board with none reads there what the console gives with nothing fitted.
+- Given a test program for each sound chip a board carried, when it plays one tone on each of the chip's channels,
+  then the sound Rustalgia gives holds each tone.
+- Given a build that answers a program for one board as another board would, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the NES's list.
+  Its seventh check holds the message for a board that is not emulated.
+- Needs [`REQ-0172`][req172]: a cartridge's sound is played with the console's own, at its stated level.
+- Needs [`REQ-0426`][req426]: the board is named by the file's header.
+
+## Notes
+
+- Proposed as `provisional`: the design of the NES confirms it, by fixing the list of boards and its catalogue.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- A board found only in cartridges that no maker licensed is not asked for here;
+  the published description may name one as emulated.
+- That a public catalogue says which boards the licensed games used is from memory; the design names the catalogue,
+  and the first check reads it.
+- Which revision of a board is emulated, where revisions differ, is design;
+  [`REQ-0126`][req126] has Rustalgia state one behaviour.
+- The Famicom Disk System's own sound is part of the console that [`REQ-0008`][req8] asks for (from memory).
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-audio]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#nes-1
+[r101-cart]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#nes-cartridges
+[r115-tests]: ../../../research/topics/systems/nintendo/R1-15-nes-and-snes-family.mdx#difficulty-and-tests
+[req126]: ../processors-memory-and-timing/REQ-0126-give-one-stated-behaviour-where-hardware-varies.mdx
+[req172]: ../sound/REQ-0172-play-all-sound-sources-as-one-sound.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req426]: REQ-0426-play-an-nes-game-from-each-form-its-files-come-in.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

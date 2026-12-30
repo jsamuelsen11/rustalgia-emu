@@ -1,0 +1,76 @@
+---
+id: REQ-0428
+title: Keep what a Famicom Disk System game writes to its disk
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Keep what a Famicom Disk System game writes to its disk
+
+## Statement
+
+Rustalgia must keep what a Famicom Disk System game writes to its disk as that game's save,
+apart from the player's disk file, and give the game the disk as it left it at every later start.
+
+## Rationale
+
+- A disk game reaches its disk through the drive's built-in program,
+  which "offers an API for accessing the data on disk" ([`R1-15`][r115-fw]),
+  and a game that saves writes to that same disk; it has no other save memory (from memory).
+- So a disk that forgets what was written loses the player's progress, and for some games the game itself,
+  which rewrite parts of the disk as play goes on (from memory).
+- The player's file may not be the place it is kept:
+  [`REQ-0143`][req143] has Rustalgia never change a file the player supplied.
+  What was written is therefore kept beside it, as a save (inference; this file's).
+- The disk file leaves out parts of the real disk: "The common disk file omits the gaps and checksums of real disks",
+  "which an emulator then synthesises" ([`R1-01`][r101-fw]).
+  So what is kept is the data a game wrote, not a picture of a surface.
+- [`REQ-0008`][req8] left this here: "the rest of how disks behave is for RQ2-20".
+- Source: [`R1-15`][r115-fw]; [`R1-01`][r101-fw]; [`REQ-0143`][req143]; [`REQ-0008`][req8].
+
+## Acceptance criteria
+
+- Given a disk file that holds a test program, when the program writes a value to the disk,
+  the game is closed and opened again, and the program reads the value, then it reads what it wrote.
+- Given the same run, when the player's disk file is compared with a copy made before it,
+  then the two are the same in every byte.
+- Given a test program on a two-sided disk, when it writes to the second side and reads it after a new start,
+  then it reads what it wrote.
+- Given a game with kept writes, when the player removes that game's save,
+  then at the next start the program finds the disk as the player's file holds it.
+- Given a build that drops what was written when a game is closed, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0008`][req8]: the Famicom Disk System is emulated, and a disk changes sides with no action.
+- Needs [`REQ-0143`][req143]: the player's file is never changed.
+- Needs [`REQ-0426`][req426]: the forms a disk file comes in.
+
+## Notes
+
+- Proposed as `provisional`: the design of the NES confirms it, by fixing how a disk's writes are stored.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
+  under the title "Write to a Famicom Disk System disk as the drive did".
+  The title now says what the statement asks.
+- What is kept is a save, so the requirements on saves bind it.
+- Writing a changed disk out as a new disk file is not asked for.
+- How long the drive took, and the sound it made, are not asked for; the accuracy tests bind what a game can see.
+- Every check runs on the reference computer, which is owned, with disk files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+  ADR 0015's classes of firmware say nothing of a drive's own behaviour, and nothing here departs from it.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-fw]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#boot-roms-and-firmware
+[r115-fw]: ../../../research/topics/systems/nintendo/R1-15-nes-and-snes-family.mdx#firmware
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req426]: REQ-0426-play-an-nes-game-from-each-form-its-files-come-in.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

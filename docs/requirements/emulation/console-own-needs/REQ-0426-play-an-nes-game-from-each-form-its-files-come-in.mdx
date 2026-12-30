@@ -1,0 +1,87 @@
+---
+id: REQ-0426
+title: Play an NES game from each form its files come in
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play an NES game from each form its files come in
+
+## Statement
+
+Rustalgia must play an NES game from a file in the iNES form and in the NES 2.0 form, with or without a trainer,
+and a Famicom Disk System game from a disk file with or without the header some tools put before it,
+and must never take a cartridge's board from header bytes that an old tool wrote over.
+
+## Rationale
+
+- An NES cartridge has no header of its own, so a file needs one to say what the cartridge held:
+  "iNES is the de facto `.nes` format: a 16-byte header, an optional 512-byte trainer, then program
+  and character ROM" ([`R2-11`][r211-cart]).
+- The later form says more, and both are in use: NES 2.0 "stays loadable by iNES-only emulators",
+  and it was made to remove "the need to use ROM checksums,
+  or other information outside the header" ([`R2-11`][r211-cart]).
+- Files with a spoiled header circulate: "Old tools wrote signatures into unused header bytes,
+  corrupting the mapper number", and the source says "to mask the upper mapper bits or refuse the file
+  when those bytes are not zero and the header is not NES 2.0" ([`R2-11`][r211-cart]).
+  Either way the game is never run as the board that the spoiled bytes would name.
+- A disk game's file is not a copy of the disk's surface:
+  "The common disk file omits the gaps and checksums of real disks" ([`R1-01`][r101-fw]).
+  That some disk files carry a header before the disk's data and some do not is from memory.
+- The research's first set of forms to read names "iNES, NES 2.0" ([`R2-11`][r211-rec]).
+- [`REQ-0202`][req202] left this here: "The headers and byte orders of one console's files are for RQ2-20".
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`R1-01`][r101-fw]; [`REQ-0202`][req202].
+
+## Acceptance criteria
+
+- Given one test program of the project's own, held in the iNES form and in the NES 2.0 form, when each file is opened,
+  then the program starts and reports the same result from both.
+- Given a file in either form with a trainer of 512 bytes before the program, when it is opened,
+  then the program starts, and it finds the trainer's bytes where the console's cartridges put them.
+- Given a disk file that holds a test program, with the header before the disk's data and without it,
+  when each file is opened, then the program starts and reports the same result from both.
+- Given a file in the iNES form whose unused header bytes are not zero, when the player opens it,
+  then the program starts on the board that the lower bits of its number name,
+  or no game starts and the message says the header is damaged;
+  in neither case does it run on the board that the upper bits would name.
+- Given a file in each form that is cut short, when the player opens it,
+  then no game starts and the message says the file is incomplete.
+- Given a build that reads only one of the two cartridge forms, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0008`][req8]: the NES is emulated, with the Famicom Disk System.
+- Needs [`REQ-0202`][req202]: the cartridge's hardware and save memory are told from what the header states.
+- Needs [`REQ-0089`][req89]: a file Rustalgia cannot use is refused with a message, and nothing stops or hangs.
+
+## Notes
+
+- Proposed as `provisional`: the design of the NES confirms it, by fixing how each form is read.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The list had Rustalgia refuse a file with a spoiled header.
+  The research allows masking as well, and a game that plays serves the player better than one refused,
+  so the statement forbids only the wrong board; it is listed for the owner.
+- Where the trainer's bytes go is from memory.
+- A game in a zip archive is [`REQ-0141`][req141]'s; this file holds only the NES's own forms.
+- What a Famicom Disk System game writes to its disk is [`REQ-0428`][req428]'s.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-fw]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#boot-roms-and-firmware
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req141]: ../game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req428]: REQ-0428-keep-what-a-famicom-disk-system-game-writes-to-its-disk.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
