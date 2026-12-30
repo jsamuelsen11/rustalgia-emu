@@ -1,0 +1,142 @@
+---
+id: REQ-0509
+title: Run a console's tests at each timing it runs at
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run a console's tests at each timing it runs at
+
+## Statement
+
+Every check that [`REQ-0504`][req504] has run for a console that Rustalgia runs at more than one timing must be run for
+that console at each of its timings, a test whose record names a timing being run and counted at that timing only.
+A timing is one of the sets of frame rate, lines in a frame, and clock rates that the console was sold with.
+
+## Rationale
+
+- A console of another region is another machine in time.
+  On the NES the master clock "is about 24% higher on PAL than on NTSC",
+  "so region is a machine parameter (inference)" ([`R1-01`][r101-time]),
+  and [`REQ-0380`][req380] has a game run at the timing of its region.
+- Tests written on one such machine say nothing sure of the other.
+  The research says of consoles that differ by revision: "So a pass is a pass on a named model (inference)"
+  ([`R2-15`][r215-oracle]), and of one collection whose file names carry the models a test should pass on, "so a
+  manifest entry needs a model field (inference)" ([`R4-10`][r410-content]).
+  The same holds between timings: a test that counts the cycles in a frame expects another count at each
+  (the project's inference; no note says it of timings).
+- Without this, every check could run at one timing, and a fault that shows only at the other,
+  such as a wrong count of lines in a frame, would be found by players.
+  And a test made for one timing, run at the other, would fail for no fault of the emulation, or pass by chance.
+- Source: [`R1-01`][r101-time]; [`R2-15`][r215-oracle]; [`R4-10`][r410-content]; [`REQ-0380`][req380];
+  the owner's agreement of 2026-12-30 to the list of files for this item,
+  and the owner's decision of that day that a test's record may fix the timing of its console.
+  No research note says that a console's tests are run at each timing; that is the project's judgement.
+
+## Acceptance criteria
+
+- Given a console that the published description of what Rustalgia emulates names as having several timings,
+  as [`REQ-0380`][req380] has it name them,
+  and a check that [`REQ-0504`][req504] has run for the console and whose record names no timing,
+  when the build's result is read, then the check has, for the console at each of its timings,
+  one of the three that [`REQ-0504`][req504] allows for a check that applies to a console: an outcome on that build,
+  a record as binding only a release, or a record as not run.
+- Given a test of such a console whose record names a timing, when the build's result is read,
+  then the test was run at that timing, and it has one outcome and none at another timing.
+- Given an accuracy test of such a console whose record names no timing, when the build's result is read,
+  then it holds one run of the test for each timing of the console, each with its timing recorded with it,
+  and each counted as a test of its own, with its own outcome.
+- Given a build whose result holds, for such a console and a check whose record names no timing,
+  one of those three at one of its timings only, when the result is read, then the build counts as failing,
+  and the result names the console, the check, and the timing left out.
+- Given an accuracy test of such a console whose record names no timing,
+  and a build's result that holds no run of it at one of the console's timings, when the result is read,
+  then the build counts as failing, and the result names the test and the timing left out.
+
+## Dependencies
+
+- Serves [`REQ-0504`][req504]: the checks run for a console, here at each of its timings.
+- Needs [`REQ-0380`][req380]: every console is named as having one timing or several.
+- Needs [`REQ-0292`][req292]: the record of each accuracy test, to which this file adds the timing a test is for.
+- Needs [`REQ-0295`][req295]: a test's record may fix the timing of its console.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list said "runs from more than one clock"; the statement says "timing", as [`REQ-0380`][req380] does,
+  and the list's "pass the tests" became "run",
+  since [`REQ-0504`][req504] asks that a check is run and the check's own requirement asks that it passes.
+- **The region is a setting, and a test's record fixes it.**
+  [`REQ-0247`][req247]'s notes list "the region
+  and the console a game runs on" among the settings whose every choice was a real console's,
+  and by default a game runs at the timing of the region it is taken to be for ([`REQ-0380`][req380]).
+  [`REQ-0295`][req295] counts for an accuracy test only the result given "with every setting
+  that can change an emulated result at its default", and as first written it let no test leave that default.
+  The owner decided on 2026-12-30 to widen its exception:
+  its statement now fixes "the timing of the test's console at the value recorded with the test or with the run",
+  and the same change that brings this file makes that change to it.
+- **A test's record names a timing, or names none, and the two are told apart by that alone.**
+  A record names a timing when it says the test is made for that one timing;
+  the test is then run and counted there only.
+  A record that names none says the test is for every timing of its console: the test is run at each,
+  the timing is recorded with each run, and each run is counted as a test of its own.
+  So a missing run is seen: a test whose record names no timing and that has no run at one timing fails the build.
+  [`REQ-0380`][req380] has every console "named as having one timing, or several with the regions of each",
+  which is where the timings of a console are read from.
+- **Each such run is a test of its own in the three files that count tests:** [`REQ-0295`][req295] counts its result at
+  the timing recorded with the run, [`REQ-0289`][req289] keeps its one recorded outcome, and [`REQ-0293`][req293] counts
+  as failed one of them that gives two verdicts, not two of them that differ.
+  [`REQ-0292`][req292] has a test's record hold one expected result.
+  A test whose expected result differs between timings is therefore entered once for each timing, naming it;
+  one entered with no timing has the same expected result at each.
+  That a test with no named timing is run and counted at each is the project's reading of the owner's decision,
+  and the pull request lists it for the owner.
+- [`REQ-0292`][req292] has each test record "the console model that result holds for".
+  A timing is not a model in the console files:
+  the Genesis is emulated "as one model" and plays a game "in any region" ([`REQ-0014`][req14]).
+  So the timing is a second thing a test's record names, and this file asks for it.
+- [`REQ-0290`][req290] leaves a test for another model of a console uncounted; this file does the like for a timing.
+  It does not lean on that file, which is a `should`.
+- Which consoles have several timings is [`REQ-0380`][req380]'s to name, and the statement names none.
+  That file gives the research's figures for five consoles and takes the rest from memory.
+- A test made for one timing whose record names none is run at each, and fails at one.
+  Its record is then corrected to name its timing, or the failure is a real one; no check here tells the two apart.
+- **A limit:** this does not ask that every chip is measured at every timing.
+  [`REQ-0506`][req506] asks for one accuracy test of each chip, at any timing.
+- No seed holds this.
+- **Where the checks run, and what they cost.**
+  This file's own checks read results and records, on the reference computer, which the owner has.
+  The checks it has run again are every check [`REQ-0504`][req504] has run for the console,
+  and each runs where its own requirement says.
+  Among them is [`REQ-0500`][req500]'s, an hour of play for every console on every host:
+  a console with two timings takes two hours on each host,
+  and on a host whose device is not at hand both are recorded as not run, as [`REQ-0366`][req366] allows.
+  No check needs a game, a firmware file, or a key; test content is what [`REQ-0376`][req376] allows.
+- Proposed as `provisional`: the first console built that has more than one timing shows
+  that a check can be run at each, and what the added time comes to, [`REQ-0500`][req500]'s hour among it.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
+[r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[req14]: ../../emulation/consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req290]: ../accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req293]: ../accuracy-gate/REQ-0293-end-every-accuracy-test-within-a-limit-of-emulated-time.mdx
+[req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req380]: ../../emulation/console-own-needs/REQ-0380-run-a-game-at-the-timing-of-its-region.mdx
+[req500]: ../kinds-of-test/REQ-0500-measure-every-consoles-speed-start-up-and-memory-at-the-start-and-the-end-of-a-long-session.mdx
+[req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
+[req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx

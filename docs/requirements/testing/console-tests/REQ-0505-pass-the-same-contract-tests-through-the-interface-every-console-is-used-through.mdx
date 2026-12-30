@@ -1,0 +1,110 @@
+---
+id: REQ-0505
+title: Pass the same contract tests through the interface every console is used through
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Pass the same contract tests through the interface every console is used through
+
+## Statement
+
+The emulation of every console must pass the same set of contract tests of the interface
+that every console is used through, run on test content that the project may keep, with no firmware file,
+no graphics chip, and no service of the device.
+
+## Rationale
+
+- Every shared feature reaches a console through one interface,
+  and adding a console must not change those features ([`REQ-0184`][req184]).
+  That holds only if each console answers the interface as the features expect.
+  A console that restores a state a little differently breaks rewind for that console alone.
+- The research describes the interface as one a test can drive with nothing else present:
+  it "recommends the headless contract a harness drives", in which "a core is a plain value with no process-wide state,
+  advanced by a call that runs until an emulated time, writing into buffers the host owns"
+  ([`R4-10`][r410-settled], of [`R2-10`][r210-imp]).
+- The interface and the shared features are tested on a stand-in console ([`REQ-0496`][req496]),
+  and a stand-in is worth only what the real ones share with it:
+  [`REQ-0498`][req498] holds a stand-in to "the same contract tests of the interface between them
+  as the real one passes".
+  For that to mean anything, every real console has to pass them too, and they have to be one set.
+- Source: [`R4-10`][r410-settled]; [`R2-10`][r210-imp]; [`REQ-0184`][req184]; [`REQ-0496`][req496];
+  [`REQ-0498`][req498]; the owner's agreement of 2026-12-30 to the list of files for this item.
+  No research note studies contract tests; that every console passes one set is the project's judgement.
+
+## Acceptance criteria
+
+- Given each console in a build, test content for it that [`REQ-0376`][req376] lets the project keep, no firmware file,
+  no graphics chip and no display made available to the tests,
+  and nothing of the device reachable but what the tests themselves supply, when the set runs for the console,
+  then every test of the set passes.
+- Given two consoles in a build, when the tests of the set that ran for each are compared, then they are the same tests,
+  apart from the test content each console was run on.
+- Given a test of the set that ran for one console and not for another, when the two are compared, then the check fails,
+  and the result names the test and the console it did not run for.
+- Given a console for which one test of the set fails, when the build's result is read,
+  then the check counts as failed for the build, and the result names the console and the test.
+
+## Dependencies
+
+- Serves [`REQ-0504`][req504]: this is a check asked of every console.
+- Needs [`REQ-0493`][req493]: what a contract test is.
+- Needs [`REQ-0498`][req498]: the stand-in console passes the same set.
+- Needs [`REQ-0376`][req376]: which test content the project may keep.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list's line went on to name what the set does, from starting a console to closing it.
+  The statement leaves that out, by the project's ruling, which the pull request lists for the owner:
+  which calls the interface has is a matter of design, and a requirement that listed them would pick it.
+  The list also had "with no game"; a real console has to run something,
+  so the statement says "test content that the project may keep", and no commercial game is used.
+- Which tests the set holds is whatever the interface's contract needs, and this file does not say.
+  ADR 0009 holds the interface; it names the calls of the core as "run, step, snapshot, restore, read memory, settings,
+  identity".
+  The criteria read the set as it is: that it is one set, run whole for every console.
+- [`REQ-0498`][req498] left this to the item: "which tests every console must pass is for RQ4-02".
+  The set here is the one it holds the stand-in console to.
+  The second and third criteria make it one set,
+  since a set that differed between consoles would hold the stand-in to none.
+- **An empty set is failed by [`REQ-0498`][req498], not here.**
+  One of its criteria has "such a stand-in with no contract test" fail the check,
+  and the stand-in console is such a stand-in, so the one set that both files speak of cannot be empty.
+- "No service of the device" means that the tests reach no screen, sound device, input device, file,
+  or clock of the machine they run on.
+  Whatever the console asks for through the interface, the tests supply.
+  [`REQ-0185`][req185] has the emulation reach the device only through what the program that runs it hands it,
+  and ADR 0009 holds that "a core runs headless in a test with do-nothing services".
+- The set shows that a console answers the interface as every other does.
+  It shows nothing of how exactly the console is emulated: the accuracy tests do that,
+  and [`REQ-0298`][req298]'s four comparisons show that a console's results repeat.
+- A console whose games are started by its maker's firmware starts here on Rustalgia's own start-up software,
+  as [`REQ-0294`][req294] has every accuracy test start "with nothing of the maker's present".
+- No seed holds this.
+- Proposed as `provisional`: the first console built, passing the set beside the stand-in console,
+  shows that one set can be written for both.
+- Every check runs on the reference computer, which the owner has and which has a graphics chip and a display;
+  the first criterion is met there by withholding both from the tests.
+  No check needs a commercial game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia
+[r410-settled]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-approved-notes-already-settle
+[req184]: ../../project-and-engineering/code-rules/REQ-0184-add-a-console-without-changing-shared-features.mdx
+[req185]: ../../project-and-engineering/code-rules/REQ-0185-keep-emulation-code-away-from-the-device.mdx
+[req294]: ../accuracy-gate/REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[req298]: ../determinism-checks/REQ-0298-check-every-consoles-determinism-in-four-ways.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req493]: ../kinds-of-test/REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req496]: ../kinds-of-test/REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
+[req498]: ../kinds-of-test/REQ-0498-hold-every-stand-in-to-the-tests-of-what-it-stands-for.mdx
+[req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx

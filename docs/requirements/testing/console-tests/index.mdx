@@ -1,0 +1,29 @@
+# Console tests requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: console-tests`: which tests a console must be held to.
+Some bind every console, and some bind only a console with a stated property,
+such as a processor that has a published set of test vectors, or more than one timing.
+The files give rules: their statements bind no named console and name no collection of tests.
+What an accuracy test is, and how its outcome is kept, is in [the accuracy gate](../accuracy-gate/index.mdx);
+the kinds of test are in [kinds of test](../kinds-of-test/index.mdx);
+when a test runs is in [what runs when](../what-runs-when/index.mdx);
+and which test content may be used is in [test content](../test-content/index.mdx).
+[RQ4-02](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0504](REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx) | Hold every console to every test that applies to it |
+| [REQ-0505](REQ-0505-pass-the-same-contract-tests-through-the-interface-every-console-is-used-through.mdx) | Pass the same contract tests through the interface every console is used through |
+| [REQ-0506](REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx) | Measure every processor and chip of every console by an accuracy test |
+| [REQ-0507](REQ-0507-run-every-collection-of-tests-the-project-may-run-for-a-console.mdx) | Run every collection of tests the project may run for a console |
+| [REQ-0508](REQ-0508-run-the-whole-set-of-vectors-for-a-processor-that-has-one.mdx) | Run the whole set of vectors for a processor that has one |
+| [REQ-0509](REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx) | Run a console's tests at each timing it runs at |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
