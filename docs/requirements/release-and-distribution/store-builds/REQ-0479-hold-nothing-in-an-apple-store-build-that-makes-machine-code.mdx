@@ -39,7 +39,7 @@ and must ask the system for no memory that it can run code from.
 
 - Given a build for Apple's store, when the permissions that it asks of the system are read from its file,
   then none lets it run memory that it wrote.
-- Given the list of that build's settings, when it is read,
+- Given the list of that build's settings, as [`REQ-0127`][req127] has every setting stated, when it is read,
   then no setting chooses a way of running a game's code that makes machine code.
 - Given a build for Apple's store that asks such a permission or has such a setting, when it is checked,
   then the check fails and names which.
@@ -54,6 +54,8 @@ and must ask the system for no memory that it can run code from.
   They do not show that code which makes machine code, built in and never reached, is absent.
   No finished requirement has a build carry or publish a list of the project's own parts that would show it,
   and what would is left to design; the pull request lists this for the owner.
+  The untested half is the one the rationale rests on, and the check that seed A-20 itself gives,
+  that the build's "feature list and binary contain no recompiler or executable-memory crate", is not met by these.
 - This rewrites seed A-20, "Rustalgia's iPhone store builds must contain no recompiler", as what the build may hold,
   and names no module.
 - The list the owner agreed on 2026-12-29 held this as a need of an iPhone store build;
@@ -96,3 +98,4 @@ and must ask the system for no memory that it can run code from.
 [req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
 [req451]: ../release-process/REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx
 [req480]: REQ-0480-offer-in-an-apple-store-build-every-console-that-plays-without-making-machine-code.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx

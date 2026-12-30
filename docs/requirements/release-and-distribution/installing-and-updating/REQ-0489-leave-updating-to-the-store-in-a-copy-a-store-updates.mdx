@@ -31,7 +31,8 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
 
 - Given a copy installed as each store installs it, with every network feature turned on, when the player starts it,
   plays, and closes it under a capture of the network, then the capture shows no request about versions of Rustalgia.
-- Given the list of that copy's settings, when it is read, then none turns on a look for new versions.
+- Given the list of that copy's settings, as [`REQ-0127`][req127] has every setting stated, when it is read,
+  then none turns on a look for new versions.
 - Given the list that [`REQ-0083`][req83] publishes for that copy, when it is read,
   then it names no address for new versions.
 - Given a copy for a store that makes a request about versions, when the first check runs, then the check fails.
@@ -46,7 +47,8 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
 - Proposed as `provisional`: the first copy installed as a store installs it, and captured, confirms it.
   That a test can install a file on a device the way a store does, with no account in the store, is from memory;
   no note holds it.
-  If it cannot, the first criterion has no run, and the second and third, which read lists, carry the file.
+  If it cannot, the first criterion is written again or the question returns to the owner;
+  until then it counts as failed, as any check with no run does.
   They bind a copy only for a store that the release is offered through.
   A capture on a host for which the project has no device yet is recorded as not run until it has one,
   as [`REQ-0080`][req80] already records for its own captures; an iPhone, and the Mac that makes its build,
@@ -81,3 +83,4 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
 [req488]: REQ-0488-tell-the-player-of-a-newer-release-where-no-store-does.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
 [req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
