@@ -1,0 +1,95 @@
+---
+id: REQ-0452
+title: Publish what turns a release's crash record into places in the source
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Publish what turns a release's crash record into places in the source
+
+## Statement
+
+Each [release][g-release] of Rustalgia should publish, for each of its builds whose crash record,
+or whose crash report made by the device's system, gives addresses in Rustalgia's code,
+the data that turns those addresses into the names of files and lines of its source.
+
+## Rationale
+
+- The project collects nothing about players.
+  It learns of a crash when a player sends the record that [`REQ-0084`][req84] leaves on the device,
+  or from "the crash reports that a store collects and passes on" ([`REQ-0081`][req81]).
+  A report of bare addresses tells a reader nothing without the data that belongs to that one build
+  (the project's judgement).
+- That data is tied to one build and is lost unless it is kept when the build is made:
+  on Apple's systems a release build puts it in a file "tied to the binary by a build UUID,
+  so the dSYM and archive of every shipped build are kept",
+  and "the App Store adds symbol names to crash reports only if symbols go with the upload" ([`R4-12`][r412-ios]).
+- Publishing it, and not only keeping it, lets anyone who has the source read such a report,
+  which suits a project whose builds others may change and share (the project's judgement).
+  The research's own choice is to "attach a source archive, symbols,
+  and digests" to what is published ([`R4-12`][r412-rec]), and one studied emulator "ships symbol archives"
+  (observed, in [`R4-12`][r412-art]).
+- Source: [`R4-12`][r412-ios]; [`R4-12`][r412-rec]; [`R4-12`][r412-art]; [`REQ-0081`][req81]; [`REQ-0084`][req84];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and each of its builds whose crash record, or whose crash report made by the device's system,
+  gives addresses, when the release's files are listed, then that build has this data published beside it,
+  with a digest, and the data names the build it belongs to.
+- Given such a build, a crash record or such a report made after a fault was forced in it, and that build's data,
+  when a published tool reads them, then each address in Rustalgia's own code becomes the name of a file and a line
+  that exist in the source of that version.
+- Given a build whose crash record names files and lines itself,
+  and for which the device's system makes no report with addresses, when the release is checked,
+  then the check passes for that build with no data.
+- Given a release in which a build of the first kind has no such data, when the release is checked,
+  then the check of this file fails and names the build.
+
+## Dependencies
+
+- Serves [`REQ-0081`][req81]: since nothing is collected,
+  a record that a player sends and a report that a store passes on are all the project gets.
+- Needs [`REQ-0084`][req84]: the crash record.
+- Needs [`REQ-0442`][req442]: the version that ties a report to its build and its source.
+
+## Notes
+
+- Proposed as `provisional`: the first forced fault in a release build on each [host][g-host] confirms it,
+  and shows whether that host's record or report gives addresses.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- [`REQ-0084`][req84] is `low`, so this file serves the requirement that one serves.
+- No requirement puts addresses in a crash record: [`REQ-0084`][req84] asks that it name "what went wrong".
+  Whether the record holds addresses or names, and whether a build carries the data inside it, is design;
+  the statement asks for the data only where addresses are what a reader gets.
+- [`REQ-0085`][req85] and [`REQ-0086`][req86] bind what a crash record may hold.
+  This data describes Rustalgia's own code and holds nothing of a player or a game.
+- Handing the data to a store with a build is for RQ2-14, and so is a crash report that a store makes:
+  whether it gives addresses can be learned only from a build in a store.
+- The first, third, and fourth criteria, and the second for Linux, run on the reference computer, which the owner has.
+  The second on another host needs a fault forced on a device of that host, as [`REQ-0084`][req84]'s own check does:
+  the test phones and a Mac are agreed and not yet owned ([`R6-05`][r605-rec]),
+  and until a device is at hand that host's part is recorded as not run.
+  No game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
+[r412-ios]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#ios-builds-xcframework-symbols-and-size
+[r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx
+[req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx

@@ -1,0 +1,110 @@
+---
+id: REQ-0445
+title: Sign the Mac build and the Android package so that each system accepts it
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Sign the Mac build and the Android package so that each system accepts it
+
+## Statement
+
+A Mac build of Rustalgia that is offered to players must be signed and notarised,
+so that it opens with no step by the player to override the system's check of where it comes from,
+and an Android package that is offered to players must carry a signature that Android's own verifying tool finds valid.
+A notarised build is one that Apple has checked and recorded as checked.
+
+## Rationale
+
+- A Mac will not open other software without a change to its settings.
+  "Beginning in macOS 10.15, all software built after June 1, 2019,
+  and distributed with Developer ID must be notarized." ([`R3-12`][r312-mac]).
+  Since macOS 15, users "will no longer be able to Control-click to override Gatekeeper" for software
+  that is not notarised, "so unsigned nightlies send users to System Settings"
+  (the last part is an inference of [`R3-12`][r312-mac]).
+- A player who must change a security setting to open Rustalgia is taught to do so for any program,
+  and many will not manage it (the project's judgement).
+- Notarising has a price.
+  It "needs the Hardened Runtime, a Developer ID certificate, and a secure timestamp",
+  and "The Apple Developer Program costs 99 USD a year, with fee waivers only for legal entities such
+  as nonprofits" ([`R3-12`][r312-mac]).
+  That the certificate comes only with that paid membership is from memory.
+- On Android the signature is also what later versions are held to:
+  an update is accepted "only with the same application ID, the same certificate
+  or a proof of rotation" ([`R3-06`][r306-keys]).
+- Source: [`R3-12`][r312-mac]; [`R3-06`][r306-keys]; the owner's decision of 2026-12-29, for the Mac.
+
+## Acceptance criteria
+
+- Given the Mac build of a [release][g-release],
+  when the system's own tool for this check is run on it on a Mac
+  that runs the newest macOS released on the day the release is checked,
+  then the tool reports the build as notarised and accepted.
+- Given the Mac build fetched through a browser on that Mac,
+  when a script opens it with the system's settings at their defaults, then it opens.
+- Given a Mac build that is not notarised, when the release is checked, then the check fails,
+  the check is not recorded as not run, and no release is offered for macOS.
+- Given the Android package of a release,
+  when Android's published tool for verifying a package's signature is run on it, then the signature is valid.
+- Given an Android package with no signature, or with one that the tool finds invalid, when the release is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0444`][req444]: the system's own check is the proof of origin that a player meets first.
+- Needs [`REQ-0369`][req369]: a release is offered for a host only when its checks ran on a device of that host.
+
+## Notes
+
+- Proposed as `provisional`: the first signed and notarised Mac build, and the first signed Android package,
+  each checked as above, confirm it.
+- The owner decided on 2026-12-29 that the Mac half is a `must`:
+  a release is offered for macOS only as a build that Apple has checked.
+  That implies paying for Apple's developer membership when the first Mac or iPhone build is made, and not before.
+  The same membership serves any iPhone build.
+- The statement holds two systems because the need is one, a build that its system accepts as signed,
+  and the owner's agreement of 2026-12-29 to the list named one file for it.
+- **Recorded risk:** the membership is in a person's name.
+  For an individual the research records "the owner's legal name as seller unless an organisation is formed",
+  of Apple's store ([`R3-03`][r303-opt]).
+  That a notarised Mac build shows that name to whoever inspects its signature is from memory; no note says it.
+- A missing membership, or a build that Apple refused, is not a device that is awaited: the check fails,
+  as the third criterion says, and is never recorded as not run.
+  The Mac that the first two criteria need is another matter.
+  The owner has agreed to obtain one with the first phone build ([`R6-05`][r605-rec]),
+  and until one is at hand [`REQ-0369`][req369] already keeps a release from macOS.
+- The fourth and fifth criteria run on the reference computer, which the owner has.
+  The tool runs there: a spike on that computer built a package
+  and "signs it with `apksigner`" ([`R5-08`][s508-method]); that the same tool verifies there is from memory.
+- Installing the package is for RQ2-14; the Android criteria read the package alone, so no phone is needed.
+- The statement binds every build offered to players, one made during development included.
+- Windows also checks where a download comes from.
+  It is left out of this file by the owner's decision of the same day, and [`REQ-0446`][req446] holds it as a `should`.
+- [`REQ-0029`][req29] left to this item "How a Mac build is signed and checked by Apple".
+  That file is a `should`; this one binds only a Mac build that is in fact offered.
+- Apple advises "Limit notarizations to 75 per day" ([`R4-11`][r411-keys]).
+- Android's registration of developers, and what a phone says of a package from outside a store, are for RQ2-14,
+  with the iPhone build and every store's own signing.
+- Who holds the Apple account and the Android key, and where, is a development decision and has no file.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r303-opt]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#1-the-app-store-with-interpreters-only
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r312-mac]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#macos-graphics-executable-memory-signing-and-stores
+[r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req29]: ../../platforms/supported-devices/REQ-0029-run-on-macos.mdx
+[req369]: ../../testing/device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+
+[req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
+[req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx
+[s508-method]: ../../../research/spikes/R5-08-graphics-stack-size.mdx#method

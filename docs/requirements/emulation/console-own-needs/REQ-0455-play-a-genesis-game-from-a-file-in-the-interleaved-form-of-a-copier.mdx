@@ -1,0 +1,75 @@
+---
+id: REQ-0455
+title: Play a Genesis game from a file in the interleaved form of a copier
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a Genesis game from a file in the interleaved form of a copier
+
+## Statement
+
+Rustalgia should play a Genesis game from a file in the interleaved form that a cartridge copier wrote,
+telling that form from a plain copy of the cartridge by the file's contents and not by its name.
+
+## Rationale
+
+- Files of both forms exist: "Raw `.bin` and `.md` images and the interleaved `.smd` copier format both circulate"
+  ([`R2-11`][r211-cart]; from memory in that note, which adds "no page read today confirms the `.smd` layout").
+- A player who holds only the copier's form cannot otherwise play the game: Rustalgia converts no file,
+  by [`REQ-0143`][req143], and asks no set-up of the player (inference; this file's).
+- A name is a poor guide to the form (inference; this file's; no note says it).
+  The nearest the research comes is of headers, not names: where "a header was written for the console or a copier,
+  emulators fall back on heuristics and databases" ([`R2-11`][r211-cart]; that note's inference).
+- A plain copy already plays, so every game stays playable without this form, and a release can ship without it
+  (inference; this file's).
+- [`REQ-0202`][req202] leaves the headers and byte orders of one console's files here.
+- Source: [`R2-11`][r211-cart]; [`REQ-0143`][req143]; [`REQ-0202`][req202].
+
+## Acceptance criteria
+
+- Given a test program as a plain copy, and the same program in the interleaved form,
+  made by a tool of the project's own from the stated layout, when each file is opened,
+  then each starts and reports the same result.
+- Given the interleaved file under a name that ends as a plain copy's does, when it is opened,
+  then the program starts and reports the same result.
+- Given the plain copy under a name that ends as the copier's form does, when it is opened,
+  then the program starts and reports the same result.
+- Given an interleaved file that is cut short, when the player opens it, then it is refused with a message,
+  and Rustalgia goes on running.
+- Given a build that reads only plain copies, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0014`][req14]: a Genesis game plays; this is one form its file comes in.
+- Needs [`REQ-0143`][req143]: the player's file is read and never converted or changed.
+- Needs [`REQ-0089`][req89]: a file that cannot be used is refused with a message.
+
+## Notes
+
+- Proposed as `provisional`: a description of the layout, read in a source that the source register opens, confirms it,
+  since the research has the layout from memory alone; the design of the Genesis fixes how the form is told.
+- The owner agreed on 2026-12-29 to the list of files for this item,
+  which named this one as a `must` for a plain copy with the copier's form as a `should` inside it.
+  A statement has one priority, and a plain copy already plays by the first check of [`REQ-0014`][req14],
+  so this file holds the copier's form alone, as a `should`; it is listed for the owner.
+- Knowing a game by its contents, whichever form its file is in, is [`REQ-0200`][req200]'s.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[req14]: ../consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
