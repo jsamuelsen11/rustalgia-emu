@@ -1,0 +1,97 @@
+---
+id: REQ-0451
+title: Carry in every build the list of what it was built from
+category: release-and-distribution
+subcategory: release-process
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Carry in every build the list of what it was built from
+
+## Statement
+
+Every build of Rustalgia must hold, where a tool can read it from the build alone,
+the name and exact version of every piece of outside code built into it,
+and each [release][g-release] must publish that list for each of its files, with the licence of each item.
+Outside code is what [`REQ-0189`][req189] defines.
+
+## Rationale
+
+- A fault found in outside code after a release raises one question: which released files hold it.
+  [`REQ-0190`][req190] leaves that to this item, "which holds the list of what a build contains".
+  A list kept only beside the source answers for the source;
+  a list inside the build answers for the file that a player has, whoever built it (the project's judgement).
+- Four finished files read such a list and do not hold it: [`REQ-0197`][req197] reads "the list of what it contains",
+  [`REQ-0194`][req194] "the list of everything built into it",
+  and [`REQ-0192`][req192] and [`REQ-0189`][req189] name this item for it.
+- The means exist for the language Rustalgia is written in.
+  One tool "embeds the dependency list in the executable",
+  in under 4 kB "even on large dependency trees with 400+ entries", and four other tools read it ([`R4-13`][r413-lock]).
+  Two published forms hold such a list beside a file ([`R4-13`][r413-lock]),
+  and one studied emulator "generates an SBOM on tag builds" (observed, in [`R4-11`][r411-keys]).
+- Source: [`R4-13`][r413-lock]; [`R4-11`][r411-keys]; [`REQ-0189`][req189]; [`REQ-0190`][req190]; [`REQ-0192`][req192];
+  [`REQ-0194`][req194]; [`REQ-0197`][req197]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a build and no other file, when a tool reads the list from it, then the list is the outside code built into it,
+  as the repository records it for that version and that kind of build, item for item, by name and exact version,
+  whatever language an item is written in.
+- Given a release, when its files are listed, then each file offered to players has a published list beside it,
+  in a publicly documented form, that gives the name, the exact version, and the licence of each item.
+- Given a file of a release, when the list read from the file is set beside the list published for it,
+  then they name the same items at the same versions.
+- Given a published advisory that names a version of an item, and every release still offered,
+  when a tool reads only the published lists, then it names each released file that holds that version.
+- Given a build with an item of outside code that is not written in Rust, when the list is read from the build,
+  then the item is on it.
+- Given a build whose own list lacks an item that was built into it, when the build is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0189`][req189]: the recorded outside code that the list is checked against.
+- Needs [`REQ-0192`][req192]: the licence of each item.
+- Needs [`REQ-0443`][req443]: a published list stays true only of files that do not change.
+
+## Notes
+
+- Proposed as `provisional`: the first build for each [host][g-host] confirms that the list can be read from it.
+  The tool the research found names "Linux, Windows, macOS, and WebAssembly" ([`R4-13`][r413-lock]), and no phone,
+  and it may not list code in another language that a package brings with it
+  (that it lists packages of the language only is from memory).
+  If a build cannot hold the whole list, the question returns to the owner.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The statement is one need, a list that goes wherever the build goes, in two places:
+  inside the build for whoever holds only the file, and beside the release for a tool that reads many releases.
+- Code that is only run while Rustalgia is built, and is not built into it,
+  is outside code by [`REQ-0189`][req189]'s definition and is not asked of this list.
+- **Legal risk:** neither published form "can carry the store permission, since both rely on SPDX expressions"
+  (an inference of [`R4-13`][r413-lock] from another note).
+  The published list therefore gives each item's licence as its package declares it,
+  and the permission that the project adds for stores is recorded elsewhere, which ADR 0003 holds.
+- **Legal risk:** a declared licence is the package author's own statement, as [`REQ-0192`][req192] records.
+  The list repeats it and proves nothing more.
+- The form of each list and the tool that writes it are design.
+- Every check runs on the reference computer, which the owner has, by reading each host's build there.
+  No device, game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+
+[r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
+[r413-lock]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#lock-files-update-bots-vendoring-and-sboms
+[req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
+[req192]: ../../project-and-engineering/licences-and-copied-code/REQ-0192-build-in-only-code-whose-licence-allows-it.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req197]: ../../project-and-engineering/tracing-and-profiling/REQ-0197-leave-networked-tracing-out-of-a-players-build.mdx
+[req443]: REQ-0443-never-change-a-release-once-it-is-published.mdx

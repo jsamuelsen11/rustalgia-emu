@@ -1,0 +1,97 @@
+---
+id: REQ-0449
+title: Attach to each release the complete source it was built from
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Attach to each release the complete source it was built from
+
+## Statement
+
+A [release][g-release] of Rustalgia, and a build made during development that is offered to the public,
+must hold among its files, with a digest of its own, an archive of the complete source of the version it names,
+the source of the outside code built into it included.
+Outside code is what [`REQ-0189`][req189] defines.
+
+## Rationale
+
+- [`REQ-0078`][req78] has the complete source offered beside every build,
+  and leaves to this item "How a release shows that the source matches".
+- A link is not enough, and neither is an archive made on request.
+  "A release page with the binaries and a source archive of the same commit meets this,
+  while a link to the default branch does not name the exact source" (inference, in [`R0-03`][r003-asks]).
+  The archives that the publishing service makes by itself "cannot be verified,
+  because they are made only when requested", so the source archive "is best attached as an asset with its own digest"
+  (the second part is an inference of [`R4-12`][r412-art]).
+  One studied emulator "attaches its own source archive" (observed, in [`R4-12`][r412-art]).
+- The source of outside code is part of the duty, and it lives elsewhere: if the place it came from goes away,
+  a release whose archive lacks it can no longer be built (the project's judgement).
+- Source: [`REQ-0078`][req78]; [`R0-03`][r003-asks]; [`R4-12`][r412-art];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release, when its files are listed, then one is a source archive,
+  and the digest published for it matches the archive.
+- Given the archive, when its files are set beside the repository's files at the version that the release names,
+  then every file of the repository at that version is in the archive, unchanged.
+- Given the list of what each build of the release was built from, when it is set beside the archive,
+  then the source of every item of outside code on the list is in the archive, at the version listed.
+- Given the archive unpacked on a computer that holds only the tools its instructions name, with the network cut,
+  when its instructions for a build are followed, then the build is made.
+- Given a release with no source archive among its files, or with one that its published digest does not match,
+  when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0077`][req77]: nobody can change a release whose exact source they cannot get.
+- Needs [`REQ-0078`][req78]: what the complete source is, and that it is offered beside every build.
+- Needs [`REQ-0442`][req442]: the version that the release and the archive name.
+- Needs [`REQ-0451`][req451]: the list of what a build was built from.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- [`REQ-0078`][req78] is `low`, so this file serves the requirement that one serves.
+- **Legal risk:** the licence's FAQ asks for the source of "the exact object code"
+  that a person downloaded ([`R0-03`][r003-asks]).
+  A generated archive or a link to the newest source does not show it, and "Each binary, development builds included,
+  needs matching source" (an inference of another note, relayed by [`R4-12`][r412-legal]).
+  That is why the statement binds a build made during development that is offered to the public,
+  with an archive of its own.
+- The fourth criterion is a test that the archive is complete,
+  with the network cut so that nothing can be fetched unseen;
+  that a person then gets a build that runs is [`REQ-0078`][req78]'s own third check,
+  and an archive of another version fails its fourth.
+  The tools that the instructions name, such as a compiler, are not part of the source, as [`REQ-0078`][req78] says.
+- The fourth criterion is run for Linux on the reference computer, which the owner has.
+  For another [host][g-host] it needs the machine that host's build is made on, as [`REQ-0368`][req368] records: a Mac,
+  which the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]), for the Apple hosts;
+  a Windows machine, which may be rented, for Windows.
+  Where that machine is not at hand the criterion is recorded as not run for that host.
+- How the archive is packed, and whether outside code sits in it as files or as packed packages, is design.
+- No game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
+[r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req77]: ../../legal-privacy-and-security/legal-limits/REQ-0077-leave-everyone-free-to-change-and-share.mdx
+[req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
+[req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req368]: ../../testing/what-runs-when/REQ-0368-build-for-every-host-a-release-is-offered-for-from-each-version-of-the-source.mdx
+[req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
+[req451]: REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx

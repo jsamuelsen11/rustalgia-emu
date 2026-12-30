@@ -1,0 +1,81 @@
+---
+id: REQ-0444
+title: Prove that each released file comes from the project
+category: release-and-distribution
+subcategory: release-process
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Prove that each released file comes from the project
+
+## Statement
+
+Each file that a release of Rustalgia offers must carry, or have published beside it,
+a proof that anyone can check with a publicly available tool and only what the release publishes,
+that the project made that file from the version of the source the release names.
+
+## Rationale
+
+- Rustalgia is given out as files that pass through other hands: mirrors, package collections, and other people's sites.
+  A player who cannot tell the project's file from a changed one has no reason to trust either
+  (the project's judgement).
+- The means exist.
+  "Artifact attestations bind a file to its workflow, commit, and trigger, logged publicly
+  for public repositories" ([`R4-11`][r411-keys]), and an immutable release adds "an attestation of tag, commit,
+  and assets" ([`R4-12`][r412-art]).
+  One studied emulator "attests each release file with an SBOM"
+  (relayed by [`R4-11`][r411-keys] from that emulator's study).
+- Such a proof has a limit that the file must not hide: another note "records that attestations prove origin,
+  not authorship" (relayed by [`R4-11`][r411-keys]).
+- [`REQ-0096`][req96] sets aside "A new version of Rustalgia that is proved to come from the project",
+  and leaves the proof to this item.
+- Source: [`R4-11`][r411-keys]; [`R4-12`][r412-art]; [`REQ-0096`][req96];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a file of a [release][g-release] and only what the release publishes,
+  when a publicly available tool checks the proof on a computer that holds no secret of the project,
+  then the check passes, and names the project's repository and the version of the source that the release states.
+- Given a file of a release in which one byte was changed, when the proof is checked, then the check fails.
+- Given a release that offers a file with no proof, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0442`][req442]: the version of the source that the proof names.
+- Needs [`REQ-0443`][req443]: a proof is about files that do not change.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- Which form the proof takes, a signature, an attestation, or both, is design,
+  as is any level of a published scheme for build origin that the project aims at.
+- The proof shows where a file was made and from which source.
+  It does not show who wrote the code, nor that the code is free of faults.
+- **Recorded risk:** whoever holds a secret that publishes or signs for the project can publish as the project.
+  "The App Store Connect key and the Play service account act for every app with the roles
+  or permissions they are granted; a leak in CI lets anyone publish within those rights"
+  (inference, in [`R4-12`][r412-legal]).
+  [`REQ-0448`][req448] keeps such secrets out of what is published; who holds them is a development decision.
+- The check that Rustalgia itself makes of a new version before installing it is for RQ2-14;
+  this file gives it the proof to rest on.
+- Every check runs on the reference computer, which the owner has.
+  No device, game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
+[r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
+[r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
+[req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
+[req443]: REQ-0443-never-change-a-release-once-it-is-published.mdx
+[req448]: REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx
