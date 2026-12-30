@@ -16,8 +16,8 @@ date: 2026-12-29
 
 A run of a check must count for a [host][g-host] only when it ran that host's build on that host's system
 and kind of processor, and a check of what a graphics chip draws, of what a sound device plays, of sensors,
-or of heat must count only when it ran on a physical device at hand, and not on a rented computer in a data centre,
-a simulator, or an emulator.
+or of heat must count only when it ran on a real device of the host, owned, borrowed, or rented,
+and not on a virtual or shared computer rented in a data centre, a simulator, or an emulator.
 
 ## Rationale
 
@@ -46,7 +46,10 @@ a simulator, or an emulator.
   then it does not count.
 - Given a run of a check of the picture a graphics chip draws, made on an emulator or a simulator,
   when it is judged for the host, then it does not count.
-- Given a run of the same check on a physical device of the host, when it is judged, then it counts.
+- Given a run of the same check on a real device of the host, owned, borrowed, or rented, when it is judged,
+  then it counts.
+- Given a run of a check of the picture on a virtual or shared computer rented in a data centre,
+  when it is judged for the host, then it does not count.
 - Given a run whose record does not say what it ran on, when it is judged, then it does not count.
 - Given the checks that requirements name, when the record is read,
   then each check is recorded as one of the four kinds or as none of them.
@@ -72,11 +75,13 @@ a simulator, or an emulator.
   is not a check of what a sound device plays, and an emulator's run of it counts.
 - A graphics driver that uses no chip, on a computer, counts for that computer as the driver it is;
   it stands for no phone's chip.
-- A rented computer in a data centre that runs a host's system on its kind of processor is neither a simulator
-  nor an emulator, and its runs count for the host, except for the four kinds named.
+- A virtual or shared computer rented in a data centre
+  that runs a host's system on its kind of processor is neither a simulator nor an emulator,
+  and its runs count for the host, except for the four kinds named.
+  A real device that is rented, such as a phone in a device farm, is a real device and counts for all of them.
   The owner decided on 2026-12-29, for Windows, that checks of the picture and of sound run on a real computer.
   That decision covers the picture and sound; the project extends it to sensors and heat,
-  which such a computer has no more of than a simulator, and to every host,
+  which such a rented computer has no more of than a simulator, and to every host,
   and the pull request lists that for the owner.
 - Speed is not among the four kinds because the speed floors name their own machines:
   [`REQ-0042`][req42] and its neighbours measure on the reference board, the reference computer, and named phones.
