@@ -15,8 +15,9 @@ date: 2026-12-29
 ## Statement
 
 A check that a requirement names must count as passed for a build of Rustalgia only when it gave a pass on that build,
-or on another build of the same version of the source
-where the check's own requirement does not name the build it must run on; a check that did not run, gave no result,
+on another build of the same version of the source
+where the check's own requirement does not name the build it must run on,
+or on a build of another version where that requirement gives the terms; a check that did not run, gave no result,
 or gave two results on one build must count as failed, unless the device or machine it needs is awaited or not at hand,
 when it must be recorded as not run, with that reason.
 

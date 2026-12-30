@@ -1,6 +1,6 @@
 ---
 id: REQ-0368
-title: Build for every supported host from each version of the source
+title: Build for every host a release is offered for from each version of the source
 category: testing
 subcategory: what-runs-when
 level: low
@@ -10,12 +10,12 @@ status: draft
 date: 2026-12-29
 ---
 
-# Build for every supported host from each version of the source
+# Build for every host a release is offered for from each version of the source
 
 ## Statement
 
 Every version of Rustalgia's source from which a build is made must build for every [host][g-host] for
-which a release of Rustalgia is offered.
+which the next release of Rustalgia is to be offered.
 
 ## Rationale
 
@@ -29,7 +29,7 @@ which a release of Rustalgia is offered.
 
 ## Acceptance criteria
 
-- Given a version of the source and the hosts for which the latest release is offered,
+- Given a version of the source and the hosts recorded as those the next release is to be offered for,
   when a build is made for each host, then every build is made with no error.
 - Given a version of the source in which a part used only on one host no longer compiles, when the check runs,
   then it fails and names the host.
@@ -53,12 +53,12 @@ which a release of Rustalgia is offered.
   Until a host has its first build there is nothing for the check to build.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
-- The hosts are those a release is offered for, which [`REQ-0369`][req369] decides and the release states.
+- The hosts are those the next release is to be offered for, which the project records;
+  [`REQ-0369`][req369] decides whether the release is then offered for each, and the release states it.
+  So a host is bound from the day it is meant for a release, before any release is offered for it.
   They are not the hosts Rustalgia supports:
-  the published list of supported devices goes on naming a host that is supported and not yet offered,
+  the published list of supported devices goes on naming a host that is supported and not yet meant for a release,
   as Windows is while its checks have run on no Windows computer.
-  Between two releases the hosts of the latest release bind each version,
-  and a host joins them with the first release offered for it.
 - A host whose build is recorded as not run, the fourth criterion, cannot be among those a release is offered for,
   so the fourth and fifth criteria do not meet.
 - **Legal risk:** a build for an Apple host is made only on an Apple computer.
