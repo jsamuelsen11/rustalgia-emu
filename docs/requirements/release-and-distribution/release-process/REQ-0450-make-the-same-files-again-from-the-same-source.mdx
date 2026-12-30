@@ -43,13 +43,10 @@ should give files that are the same bit for bit once any signature is set aside.
 - Given the same on one machine, with the copy of the source in two different folders
   and the builds made on two different days, when the files are compared, then they are the same.
 - Given two such builds that differ, when the check runs, then it fails and names each file that differs.
-- Given a release, when the record of [`REQ-0440`][req440] is read,
-  then it says for each host whether a second build was made and whether it matched.
 
 ## Dependencies
 
 - Needs [`REQ-0189`][req189]: both builds use the same recorded outside code and build tools.
-- Needs [`REQ-0440`][req440]: the record that states the result.
 
 ## Notes
 
@@ -68,6 +65,8 @@ should give files that are the same bit for bit once any signature is set aside.
   For an Apple host the two are the Mac
   that the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]) and a rented one;
   until a machine is at hand that host's check is recorded as not run.
+  For Windows both machines may be rented, since the project has no Windows computer.
+  The Android package is built on a Linux computer, so the reference computer and one rented machine serve it too.
   Nothing is bought.
 - No device, game, firmware file, or key is needed.
 
@@ -82,4 +81,3 @@ should give files that are the same bit for bit once any signature is set aside.
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
 [req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
-[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-that-binds-it.mdx

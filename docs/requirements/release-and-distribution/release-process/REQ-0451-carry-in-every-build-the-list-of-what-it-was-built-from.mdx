@@ -38,16 +38,16 @@ Outside code is what [`REQ-0189`][req189] defines.
 
 ## Acceptance criteria
 
-- Given a build and no other file, when a tool reads the list from it,
-  then the list is the outside code that the repository records for that version and that kind of build, item for item,
-  by name and exact version.
+- Given a build and no other file, when a tool reads the list from it, then the list is the outside code built into it,
+  as the repository records it for that version and that kind of build, item for item, by name and exact version,
+  whatever language an item is written in.
 - Given a release, when its files are listed, then each file offered to players has a published list beside it,
   in a publicly documented form, that gives the name, the exact version, and the licence of each item.
 - Given a file of a release, when the list read from the file is set beside the list published for it,
   then they name the same items at the same versions.
 - Given a published advisory that names a version of an item, and every release still offered,
   when a tool reads only the published lists, then it names each released file that holds that version.
-- Given a build with an item of outside code that is not written in Rust, when the published list is read,
+- Given a build with an item of outside code that is not written in Rust, when the list is read from the build,
   then the item is on it.
 - Given a build whose own list lacks an item that was built into it, when the build is checked, then the check fails.
 
@@ -60,16 +60,16 @@ Outside code is what [`REQ-0189`][req189] defines.
 ## Notes
 
 - Proposed as `provisional`: the first build for each [host][g-host] confirms that the list can be read from it.
-  The tool the research found names "Linux, Windows, macOS, and WebAssembly" ([`R4-13`][r413-lock]), and no phone;
-  if a phone's build cannot hold the list, the question returns to the owner.
-  The agreed list had this file as approved; the pull request lists the change.
+  The tool the research found names "Linux, Windows, macOS, and WebAssembly" ([`R4-13`][r413-lock]), and no phone,
+  and it may not list code in another language that a package brings with it
+  (that it lists packages of the language only is from memory).
+  If a build cannot hold the whole list, the question returns to the owner.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
 - The statement is one need, a list that goes wherever the build goes, in two places:
   inside the build for whoever holds only the file, and beside the release for a tool that reads many releases.
-- That the list a build carries covers only packages of the language,
-  and not a library in another language built in with one, is from memory;
-  the fifth criterion asks the published list for those.
+- Code that is only run while Rustalgia is built, and is not built into it,
+  is outside code by [`REQ-0189`][req189]'s definition and is not asked of this list.
 - **Legal risk:** neither published form "can carry the store permission, since both rely on SPDX expressions"
   (an inference of [`R4-13`][r413-lock] from another note).
   The published list therefore gives each item's licence as its package declares it,

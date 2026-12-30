@@ -44,8 +44,8 @@ Outside code is what [`REQ-0189`][req189] defines.
   then the source of every item of outside code on the list is in the archive, at the version listed.
 - Given the archive unpacked on a computer that holds only the tools its instructions name, with the network cut,
   when its instructions for a build are followed, then the build is made.
-- Given a release with no source archive, or with the archive of another version, when the release is checked,
-  then the check fails.
+- Given a release with no source archive among its files, or with one that its published digest does not match,
+  when the release is checked, then the check fails.
 
 ## Dependencies
 
@@ -59,14 +59,15 @@ Outside code is what [`REQ-0189`][req189] defines.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
 - [`REQ-0078`][req78] is `low`, so this file serves the requirement that one serves.
-- **Legal risk:** the licence asks for the source of "the exact object code"
+- **Legal risk:** the licence's FAQ asks for the source of "the exact object code"
   that a person downloaded ([`R0-03`][r003-asks]).
   A generated archive or a link to the newest source does not show it, and "Each binary, development builds included,
-  needs matching source" (inference, in [`R4-12`][r412-legal]).
-  So a build made during development that is offered to the public is a release here, with an archive of its own.
+  needs matching source" (an inference of another note, relayed by [`R4-12`][r412-legal]).
+  A build made during development that is offered to the public is a [release][g-release], with an archive of its own.
 - The fourth criterion is a test that the archive is complete,
   with the network cut so that nothing can be fetched unseen;
-  that a person then gets a build that runs is [`REQ-0078`][req78]'s own third check.
+  that a person then gets a build that runs is [`REQ-0078`][req78]'s own third check,
+  and an archive of another version fails its fourth.
   The tools that the instructions name, such as a compiler, are not part of the source, as [`REQ-0078`][req78] says.
 - The fourth criterion is run for Linux on the reference computer, which the owner has.
   For another [host][g-host] it needs the machine that host's build is made on, as [`REQ-0368`][req368] records: a Mac,
@@ -81,6 +82,7 @@ Outside code is what [`REQ-0189`][req189] defines.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
 [r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
 [r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
 [r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks

@@ -37,11 +37,10 @@ that Windows accepts and that names a publisher.
 
 ## Acceptance criteria
 
-- Given each executable file and installer of a release's Windows build,
+- Given each executable file and installer of a [release][g-release]'s Windows build,
   when a published tool verifies its signature on the reference computer, then the signature is valid,
   leads to an authority that Windows trusts, and carries a timestamp.
-- Given such a file, when the publisher named in its signature is read,
-  then it is the publisher that the release states for its Windows build.
+- Given such a file, when the publisher is read from its signature, then the signature names one.
 - Given such a file, when Windows' own tool verifies its signature on a computer that runs Windows 11,
   then the tool reports it as valid.
 - Given a signed file in which one byte was changed, when its signature is verified, then the verification fails.
@@ -56,29 +55,22 @@ that Windows accepts and that names a publisher.
 
 - Proposed as `provisional`: the first signed Windows build confirms it.
 - The owner decided on 2026-12-29 that this is a `should` and that nothing is bought for it:
-  the first Windows releases may be offered unsigned, and the free route is the intended one.
-- The three routes the research found ([`R3-08`][r308-as]; [`R3-08`][r308-ss]):
-  - SignPath Foundation signs open-source projects at no cost.
-    "SignPath Foundation is the publisher of the OSS project", so the name Windows shows is SignPath's.
-    It asks for "a prior release".
-  - Microsoft's service "starts at USD 9.99 a month",
-    and "Individual developers must be located in the United States or Canada";
-    "the subject is the validated legal name".
-  - A bought certificate costs "USD 129 for one year" at one seller, and "goes to a natural person or a legal entity".
-  The last two would put the owner's legal name on every build.
-- **Recorded risk:** SignPath bars software with "features designed to identify or exploit security vulnerabilities
-  or circumvent security measures of their execution environment",
-  may "end service without prior notice and revoke the certificate retroactively",
+  a Windows release may be offered unsigned, and the free route, SignPath Foundation, is the intended one.
+  Routes that are paid for exist, and each would put the owner's legal name on every build.
+- On the free route "SignPath Foundation is the publisher of the OSS project" ([`R3-08`][r308-as]),
+  so the statement says "a publisher" and not "the project".
+- **Recorded risk:** SignPath's terms, which the research read in a form marked draft and undated,
+  bar software with "features designed to identify or exploit security vulnerabilities
+  or circumvent security measures of their execution environment".
+  SignPath may "end service without prior notice and revoke the certificate retroactively",
   and its decision to accept a project has "no independent arbitration mechanism" ([`R3-08`][r308-as]).
   An emulator does not act against the computer it runs on, but acceptance is SignPath's to give.
   The research adds that a feature read as circumventing security, "such as decrypting console media",
   risks one clause of those terms (the example is an inference of [`R3-08`][r308-legal]),
   and that a breach of the terms "could turn shipped builds untrusted" ([`R3-08`][r308-legal]).
-  Its list of projects "includes three console or computer emulators".
+  Its list of projects "includes three console or computer emulators" ([`R3-08`][r308-as]).
 - The research advises "Keep one identity from the first signed release" ([`R3-08`][r308-rec]).
-  This file does not ask for it, since the free route can be withdrawn by another party;
-  [`REQ-0447`][req447] binds only a host whose system refuses a change of signer.
-- The statement says "a publisher" and not "the project": on the free route the publisher is SignPath Foundation.
+  This file does not ask for it, since the free route can be withdrawn by another party.
 - The first, second, fourth, and fifth criteria run on the reference computer, which the owner has;
   that a Windows signature can be verified on a Linux computer is from memory.
   The third needs a computer that runs Windows 11.
@@ -92,6 +84,7 @@ that Windows accepts and that names a publisher.
 
 - 2026-12-29: first version.
 
+[g-release]: ../../../glossary/terms.mdx#release
 [r308-as]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#artifact-signing-and-signpath
 [r308-legal]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#legal-risks
 [r308-rec]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#recommendation
@@ -99,4 +92,3 @@ that Windows accepts and that names a publisher.
 [req27]: ../../platforms/supported-devices/REQ-0027-run-on-windows.mdx
 [req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
 [req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
-[req447]: REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx

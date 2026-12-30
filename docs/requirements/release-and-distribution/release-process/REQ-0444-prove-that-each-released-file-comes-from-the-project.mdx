@@ -27,9 +27,10 @@ that the project made that file from the version of the source the release names
   "Artifact attestations bind a file to its workflow, commit, and trigger, logged publicly
   for public repositories" ([`R4-11`][r411-keys]), and an immutable release adds "an attestation of tag, commit,
   and assets" ([`R4-12`][r412-art]).
-  One studied emulator "attests each release file" ([`R4-11`][r411-keys]).
-- Such a proof has a limit that the file must not hide: the same note records "that attestations prove origin,
-  not authorship" ([`R4-11`][r411-keys]).
+  One studied emulator "attests each release file with an SBOM"
+  (relayed by [`R4-11`][r411-keys] from that emulator's study).
+- Such a proof has a limit that the file must not hide: another note "records that attestations prove origin,
+  not authorship" (relayed by [`R4-11`][r411-keys]).
 - [`REQ-0096`][req96] sets aside "A new version of Rustalgia that is proved to come from the project",
   and leaves the proof to this item.
 - Source: [`R4-11`][r411-keys]; [`R4-12`][r412-art]; [`REQ-0096`][req96];
@@ -37,14 +38,10 @@ that the project made that file from the version of the source the release names
 
 ## Acceptance criteria
 
-- Given a file of a release and only what the release publishes,
-  when the proof is checked on a computer that holds no secret of the project, then the check passes,
-  and names the project's repository and the version of the source that the release states.
-- Given the steps that a release publishes for making that check, when a script follows them on a clean computer,
-  then it reaches the result of the first criterion with tools that anyone can get free of charge.
+- Given a file of a [release][g-release] and only what the release publishes,
+  when a publicly available tool checks the proof on a computer that holds no secret of the project,
+  then the check passes, and names the project's repository and the version of the source that the release states.
 - Given a file of a release in which one byte was changed, when the proof is checked, then the check fails.
-- Given a file with a released file's name that was built outside the project from the same source,
-  when the proof is checked, then the check fails.
 - Given a release that offers a file with no proof, when the release is checked, then the check fails.
 
 ## Dependencies
@@ -74,6 +71,7 @@ that the project made that file from the version of the source the release names
 
 - 2026-12-29: first version.
 
+[g-release]: ../../../glossary/terms.mdx#release
 [r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
 [r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
 [r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks

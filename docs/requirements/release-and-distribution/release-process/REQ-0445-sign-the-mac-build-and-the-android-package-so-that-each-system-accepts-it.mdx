@@ -1,6 +1,6 @@
 ---
 id: REQ-0445
-title: Pass the host's own check of where a build comes from
+title: Sign the Mac build and the Android package so that each system accepts it
 category: release-and-distribution
 subcategory: release-process
 level: low
@@ -10,7 +10,7 @@ status: draft
 date: 2026-12-29
 ---
 
-# Pass the host's own check of where a build comes from
+# Sign the Mac build and the Android package so that each system accepts it
 
 ## Statement
 
@@ -31,16 +31,18 @@ A notarised build is one that Apple has checked and recorded as checked.
   and many will not manage it (the project's judgement).
 - Notarising has a price.
   It "needs the Hardened Runtime, a Developer ID certificate, and a secure timestamp",
-  and "The Apple Developer Program costs 99 USD a year, with fee waivers only for legal entities" ([`R3-12`][r312-mac]).
+  and "The Apple Developer Program costs 99 USD a year, with fee waivers only for legal entities such
+  as nonprofits" ([`R3-12`][r312-mac]).
   That the certificate comes only with that paid membership is from memory.
 - On Android the signature is also what later versions are held to:
   an update is accepted "only with the same application ID, the same certificate
   or a proof of rotation" ([`R3-06`][r306-keys]).
-- Source: [`R3-12`][r312-mac]; [`R3-06`][r306-keys]; the owner's decision of 2026-12-29.
+- Source: [`R3-12`][r312-mac]; [`R3-06`][r306-keys]; the owner's decision of 2026-12-29, for the Mac.
 
 ## Acceptance criteria
 
-- Given the Mac build of a release, when the system's own tool for this check is run on it on a Mac
+- Given the Mac build of a [release][g-release],
+  when the system's own tool for this check is run on it on a Mac
   that runs the newest macOS released on the day the release is checked,
   then the tool reports the build as notarised and accepted.
 - Given the Mac build fetched through a browser on that Mac,
@@ -59,31 +61,40 @@ A notarised build is one that Apple has checked and recorded as checked.
 
 - Serves [`REQ-0444`][req444]: the system's own check is the proof of origin that a player meets first.
 - Needs [`REQ-0369`][req369]: a release is offered for a host only when its checks ran on a device of that host.
+- Needs [`REQ-0370`][req370]: which runs count for a host.
 
 ## Notes
 
 - Proposed as `provisional`: the first signed and notarised Mac build, and the first signed Android package,
   each checked as above, confirm it.
-- The owner decided on 2026-12-29 that this is a `must`:
+- The owner decided on 2026-12-29 that the Mac half is a `must`:
   a release is offered for macOS only as a build that Apple has checked.
   That implies paying for Apple's developer membership when the first Mac or iPhone build is made, and not before.
   The same membership serves any iPhone build.
+- The statement holds two systems because the need is one, a build that its system accepts as signed,
+  and the owner's agreement of 2026-12-29 to the list named one file for it.
+- **Recorded risk:** the membership is in a person's name.
+  For an individual the research records "the owner's legal name as seller unless an organisation is formed",
+  of Apple's store ([`R3-03`][r303-opt]).
+  That a notarised Mac build shows that name to whoever inspects its signature is from memory; no note says it.
 - A missing membership, or a build that Apple refused, is not a device that is awaited: the check fails,
   as the third criterion says, and is never recorded as not run.
   The Mac that the first two criteria need is another matter.
   The owner has agreed to obtain one with the first phone build ([`R6-05`][r605-rec]),
   and until one is at hand [`REQ-0369`][req369] already keeps a release from macOS.
-- The fourth criterion runs on the reference computer, which the owner has;
-  that the tool runs on a Linux computer is from memory.
-  The fifth runs on an Android emulator there, which counts for this check under [`REQ-0370`][req370],
-  so no phone is needed for it.
+- The fourth criterion runs on the reference computer, which the owner has.
+  The tool runs there: a spike on that computer built a package
+  and "signs it with `apksigner`" ([`R5-08`][s508-method]); that the same tool verifies there is from memory.
+- The fifth criterion runs on an Android emulator on the reference computer for the package made for x86-64 only.
+  [`REQ-0370`][req370] counts a run only on the host's "kind of processor",
+  so for the package made for Arm the fifth criterion waits for the test phones, which are agreed and not
+  yet owned ([`R6-05`][r605-rec]), and is recorded as not run until then.
   That Android installs no package without a signature is from memory.
 - Windows also checks where a download comes from.
   It is left out of this file by the owner's decision of the same day, and [`REQ-0446`][req446] holds it as a `should`.
 - [`REQ-0029`][req29] left to this item "How a Mac build is signed and checked by Apple".
   That file is a `should`; this one binds only a Mac build that is in fact offered.
-- A build made during development that is offered to players is bound like any other.
-  Apple advises "Limit notarizations to 75 per day" ([`R4-11`][r411-keys]).
+- Apple advises "Limit notarizations to 75 per day" ([`R4-11`][r411-keys]).
 - Android's registration of developers, and what a phone says of a package from outside a store, are for RQ2-14,
   with the iPhone build and every store's own signing.
 - Who holds the Apple account and the Android key, and where, is a development decision and has no file.
@@ -92,6 +103,8 @@ A notarised build is one that Apple has checked and recorded as checked.
 
 - 2026-12-29: first version.
 
+[g-release]: ../../../glossary/terms.mdx#release
+[r303-opt]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#1-the-app-store-with-interpreters-only
 [r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
 [r312-mac]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#macos-graphics-executable-memory-signing-and-stores
 [r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
@@ -101,3 +114,4 @@ A notarised build is one that Apple has checked and recorded as checked.
 [req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
 [req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
 [req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx
+[s508-method]: ../../../research/spikes/R5-08-graphics-stack-size.mdx#method

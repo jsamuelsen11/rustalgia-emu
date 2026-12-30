@@ -28,7 +28,7 @@ and must say so when it was made from source that the repository does not hold.
 - Finished files already lean on such a version.
   [`REQ-0078`][req78] has a build's screen name "its own exact version" and lead to the source of that one,
   and [`REQ-0084`][req84] has a crash record name "the version".
-- The licence asks for the source of "the exact object code" a person downloaded,
+- The licence's FAQ asks for the source of "the exact object code" a person downloaded,
   and "a link to the default branch does not name the exact source" (inference, in [`R0-03`][r003-asks]).
 - The research asks for "product name and version on every binary" on Windows ([`R3-08`][r308-imp]).
 - Source: [`R4-12`][r412-ver]; [`R0-03`][r003-asks]; [`R3-08`][r308-imp]; [`REQ-0078`][req78]; [`REQ-0084`][req84];
@@ -36,7 +36,8 @@ and must say so when it was made from source that the repository does not hold.
 
 ## Acceptance criteria
 
-- Given a build, when its version is read from its screen about Rustalgia, from its file's name,
+- Given a build, when its version is read from its screen about Rustalgia,
+  from its file's name where the name states one,
   from the details the [host][g-host]'s system reads from the file where the host has such details, from its log,
   and from a crash record it wrote, then all are the same version.
 - Given the version a build states, when it is looked up in the repository,
