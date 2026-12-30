@@ -1,0 +1,81 @@
+---
+id: REQ-0442
+title: Give every build a version that names one exact source
+category: release-and-distribution
+subcategory: release-process
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give every build a version that names one exact source
+
+## Statement
+
+Every build of Rustalgia, a build made during development included,
+must state one version that identifies exactly one version of the source, the same wherever the build states it,
+and must say so when it was made from source that the repository does not hold.
+
+## Rationale
+
+- A report of a fault is worth little if nobody can tell which source made the build.
+  One studied emulator "replaces its `nightly` assets in place,
+  so a user cannot name the build they ran unless the version string carries the commit"
+  (the second part is an inference of [`R4-12`][r412-ver]).
+  Another's builds "carry a version string from git, the last tag and the hash" (observed, in [`R4-12`][r412-ver]).
+- Finished files already lean on such a version.
+  [`REQ-0078`][req78] has a build's screen name "its own exact version" and lead to the source of that one,
+  and [`REQ-0084`][req84] has a crash record name "the version".
+- The licence asks for the source of "the exact object code" a person downloaded,
+  and "a link to the default branch does not name the exact source" (inference, in [`R0-03`][r003-asks]).
+- The research asks for "product name and version on every binary" on Windows ([`R3-08`][r308-imp]).
+- Source: [`R4-12`][r412-ver]; [`R0-03`][r003-asks]; [`R3-08`][r308-imp]; [`REQ-0078`][req78]; [`REQ-0084`][req84];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a build, when its version is read from its screen about Rustalgia, from its file's name,
+  from the details the [host][g-host]'s system reads from the file where the host has such details, from its log,
+  and from a crash record it wrote, then all are the same version.
+- Given the version a build states, when it is looked up in the repository,
+  then exactly one version of the source is found.
+- Given two builds made from two different versions of the source, when their versions are read, then they differ.
+- Given a build made from a copy of the source with a change that the repository does not hold,
+  when its version is read, then the version says that the source was changed.
+- Given a build whose stated version names no version of the source, or names different ones in two places,
+  when the build is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0078`][req78]: the screen about Rustalgia that names the build's exact version.
+- Needs [`REQ-0084`][req84]: the crash record that names the version.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The form of a version, and whether its numbers promise anything about states or settings, is design.
+  The research calls for "An ADR on versioning" ([`R4-12`][r412-imp]); none exists yet.
+  This file asks only that a version names one source.
+- How often builds are made, and how a release is cut from them, is a schedule,
+  and is turned down here as a development decision.
+- A build with no screen of its own, such as a core for another project's frontend,
+  states its version where that frontend reads it; the first criterion then reads it there.
+- Every check runs on the reference computer, which the owner has, by reading each build's files.
+  A crash record on a host whose device is not at hand is that host's part of [`REQ-0084`][req84]'s own check,
+  and is recorded as not run with it.
+  No game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r308-imp]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#implications-for-rustalgia
+[r412-imp]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#implications-for-rustalgia
+[r412-ver]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#version-schemes-and-release-cadence
+[req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
+[req84]: ../../legal-privacy-and-security/privacy/REQ-0084-keep-a-crash-record-on-the-device.mdx

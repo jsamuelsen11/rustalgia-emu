@@ -1,0 +1,99 @@
+---
+id: REQ-0441
+title: Check every file of a release as it is offered
+category: release-and-distribution
+subcategory: verifying-a-release
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Check every file of a release as it is offered
+
+## Statement
+
+Every file that a release of Rustalgia offers to players must pass, as offered, after packaging and signing,
+each check that a requirement names of what a build must hold and must not hold.
+
+## Rationale
+
+- What a player receives is the packaged file, and packaging can add to a build or leave something out of it:
+  a notice dropped from an installer, a test file swept into an archive.
+  A check that ran before packaging says nothing of either (the project's judgement).
+- The licence binds the copy that is given out: "Each copy carries the licence and notices" ([`R0-03`][r003-asks]).
+- Five finished files name this item for how a release shows that it holds or lacks something: [`REQ-0057`][req57]
+  ("How a release shows this is for RQ2-10"),
+  [`REQ-0079`][req79], [`REQ-0192`][req192], [`REQ-0194`][req194], and [`REQ-0197`][req197].
+  This file answers for all of them by one rule: the check runs on the file that is offered, and on no other.
+- [`REQ-0366`][req366] lets a pass on another build of the same version count "where the check's own requirement does
+  not name the build it must run on".
+  For these checks the build is named here.
+- Source: [`R0-03`][r003-asks]; [`REQ-0057`][req57]; [`REQ-0079`][req79]; [`REQ-0192`][req192]; [`REQ-0194`][req194];
+  [`REQ-0197`][req197]; [`REQ-0366`][req366]; the owner's agreement of 2026-12-29 to the list of files.
+  No research note holds the rule itself; the project's judgement.
+
+## Acceptance criteria
+
+- Given the checks that requirements name, when the record of them is read,
+  then each check of what a build holds or does not hold is marked as one,
+  and the checks of the requirements listed in the notes below are among those so marked.
+- Given a release and a check so marked, when the record of [`REQ-0440`][req440] is read, then the check has,
+  for each file the release offers to players, a run on a file with that file's digest.
+- Given a run of such a check on a build of the same version before it was packaged or signed,
+  when the release's result is read, then that run does not count for the file offered.
+- Given a file that was packaged or signed again after its checks ran, when the release is checked,
+  then its digest matches no run, and the checks count as not passed for it.
+- Given each form of package that a release offers, when a check so marked runs on it,
+  then the check reads every file inside the package; a package that the check cannot open fails the check.
+- Given an offered file into which one test program was put after its build, when the release is checked,
+  then the check of [`REQ-0378`][req378] fails on that file.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: a check's own requirement may name the build it must run on.
+- Needs [`REQ-0440`][req440]: the record that shows which file each run was made on.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The checks this file binds to the offered file, as the requirements stand today:
+  a recorded origin and right for every file ([`REQ-0057`][req57]); no key of a maker ([`REQ-0059`][req59]);
+  Rustalgia's own notices and the licence text ([`REQ-0079`][req79]); an allowed licence
+  for everything built in ([`REQ-0192`][req192])
+  and its notices ([`REQ-0194`][req194]); no networked instrument ([`REQ-0197`][req197]); no test content
+  ([`REQ-0378`][req378]); no signing secret ([`REQ-0448`][req448]); and the list of what the build was built from
+  ([`REQ-0451`][req451]).
+  A later requirement of the same kind joins by being marked in the record; this file is not edited for it.
+- Two kinds fit: a quality of every offered file, and a rule on which build a check counts on.
+  The criteria test the rule and its record, so this is a `constraint`, as [`REQ-0367`][req367] is.
+- This file names its own checks' build, so [`REQ-0366`][req366]'s rule for other checks is left as it is.
+- A file that is not offered to players, such as the source archive, the record, or a list, is not bound here.
+- A copy that a store signs again and hands to players is for RQ2-14.
+- Each check runs on the reference computer, which the owner has, by opening each host's package there.
+  That an Apple package can be opened on a Linux computer is from memory.
+  If it cannot, the checks of Apple packages need the Mac
+  that the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]),
+  and until then they are recorded as not run for want of it.
+  No device, game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req79]: ../../legal-privacy-and-security/legal-limits/REQ-0079-show-the-licence-in-every-build.mdx
+[req192]: ../../project-and-engineering/licences-and-copied-code/REQ-0192-build-in-only-code-whose-licence-allows-it.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req197]: ../../project-and-engineering/tracing-and-profiling/REQ-0197-leave-networked-tracing-out-of-a-players-build.mdx
+[req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../../testing/what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req378]: ../../testing/test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx
+[req440]: REQ-0440-publish-with-each-release-the-result-of-every-check-that-binds-it.mdx
+[req448]: ../release-process/REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx
+[req451]: ../release-process/REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx

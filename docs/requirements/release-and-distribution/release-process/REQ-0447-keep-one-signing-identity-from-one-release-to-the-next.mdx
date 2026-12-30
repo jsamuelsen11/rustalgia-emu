@@ -1,0 +1,87 @@
+---
+id: REQ-0447
+title: Keep one signing identity from one release to the next
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Keep one signing identity from one release to the next
+
+## Statement
+
+Each build offered to players for a [host][g-host] whose system refuses to install a new version over one signed by
+another identity must be signed by the identity that signed the last release for that host, or carry a proof of the
+change that the earlier identity signed.
+A signing identity is the certificate or key that a host's system reads from a signature to tell who signed.
+
+## Rationale
+
+- On Android a change of signer costs a player everything they kept.
+  "Android accepts an update only with the same application ID, the same certificate or a proof of rotation,
+  and an equal or higher version code; otherwise the user must uninstall, "which erases all app data""
+  ([`R3-06`][r306-keys]).
+- The studied emulators show the cost: each of four is offered by one collection as a build that the collection signed,
+  "so none of the four can update a Play or website copy in place, or the reverse" (inference, in [`R3-06`][r306-fd]).
+- A proof of the change is allowed because Android allows it, and a key may have to be replaced.
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-fd]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given the first release for such a host, when the record of [`REQ-0440`][req440] is read,
+  then it names the identity that signed that host's build, by the digest of its certificate or key.
+- Given a later release for that host, when the identity that signed its build is read from the build,
+  then it is the identity recorded for the release before.
+- Given a release whose build is signed by another identity and carries a proof of the change
+  that the earlier identity signed, when the proof is verified with the host's published tool, then the check passes.
+- Given a release whose build is signed by another identity with no such proof, when the release is checked,
+  then the check fails.
+- Given the Android package of the release before, installed on a device or an emulator,
+  when the package of the release is installed over it, then Android's installer accepts it without an uninstall.
+
+## Dependencies
+
+- Serves [`REQ-0444`][req444]: a proof of origin that changes its signer without a word proves less each time.
+- Needs [`REQ-0445`][req445]: the signature that an Android package carries.
+- Needs [`REQ-0440`][req440]: the record that names each release's identity.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  The list had it bind every host.
+  It is written for the hosts whose system refuses a change of signer, which the notes show for Android alone:
+  on Windows the free signing route can be withdrawn by another party ([`REQ-0446`][req446]),
+  and a `must` could then not be kept.
+  The pull request lists this for the owner.
+- No seed holds this.
+- **Recorded risk:** a lost key cannot be made again.
+  Of a key that the developer keeps, Android's store says "This key cannot be reset if you manage it yourself
+  and lose it" ([`R3-06`][r306-keys]).
+  No requirement can prevent the loss.
+  Who holds each key, where it is made, and how it is backed up is a development decision;
+  the research leaves it to "The ADR on distribution" ([`R3-06`][r306-imp]), which does not exist yet.
+- No note says whether the system of another host refuses a change of signer.
+  The first build for each host shows it, and such a host is then bound by the statement as it stands.
+- Whether one key serves every place that an Android package is offered, and a store's own signing, are for RQ2-14,
+  with what an update keeps.
+- The first four criteria run on the reference computer, which the owner has.
+  The fifth runs on an Android emulator there, which counts for it under [`REQ-0370`][req370].
+  No phone, game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r306-fd]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#f-droid-izzyondroid-and-obtainium
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-that-binds-it.mdx
+[req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
+[req445]: REQ-0445-pass-the-hosts-own-check-of-where-a-build-comes-from.mdx
+[req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx

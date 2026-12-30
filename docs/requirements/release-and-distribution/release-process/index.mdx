@@ -1,0 +1,32 @@
+# Release process requirements
+
+## Purpose
+
+This folder holds the requirements with `subcategory: release-process`: the version a build states,
+that a release does not change, the proof of where its files come from, signing, the source attached to it,
+builds that can be made again, and what each build carries.
+Who holds a signing key, the form of a version, and how often releases are made are development decisions,
+and have no requirement.
+Stores, installing, and updating are for RQ2-14.
+[RQ2-10](../../../roadmap/requirements.mdx) wrote them.
+
+## Layout
+
+| Id | Requirement |
+|---|---|
+| [REQ-0442](REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx) | Give every build a version that names one exact source |
+| [REQ-0443](REQ-0443-never-change-a-release-once-it-is-published.mdx) | Never change a release once it is published |
+| [REQ-0444](REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx) | Prove that each released file comes from the project |
+| [REQ-0445](REQ-0445-pass-the-hosts-own-check-of-where-a-build-comes-from.mdx) | Pass the host's own check of where a build comes from |
+| [REQ-0446](REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx) | Sign each Windows build so that Windows names its publisher |
+| [REQ-0447](REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx) | Keep one signing identity from one release to the next |
+| [REQ-0448](REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx) | Keep every signing secret out of the source and out of every build |
+| [REQ-0449](REQ-0449-attach-to-each-release-the-complete-source-it-was-built-from.mdx) | Attach to each release the complete source it was built from |
+| [REQ-0450](REQ-0450-make-the-same-files-again-from-the-same-source.mdx) | Make the same files again from the same source |
+| [REQ-0451](REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx) | Carry in every build the list of what it was built from |
+| [REQ-0452](REQ-0452-publish-what-turns-a-releases-crash-record-into-places-in-the-source.mdx) | Publish what turns a release's crash record into places in the source |
+
+## Conventions
+
+The [requirements guide](../../index.mdx) holds the rules every requirement follows.
+The pull request that adds a requirement here adds its row.
