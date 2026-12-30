@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Each [release][g-release] of Rustalgia should publish, for each of its builds whose crash record,
-or whose crash report made by the device's system or by a store, gives addresses in Rustalgia's code,
+or whose crash report made by the device's system, gives addresses in Rustalgia's code,
 the data that turns those addresses into the names of files and lines of its source.
 
 ## Rationale
@@ -39,14 +39,14 @@ the data that turns those addresses into the names of files and lines of its sou
 
 ## Acceptance criteria
 
-- Given a release and each of its builds whose crash record,
-  or whose crash report made by the device's system or by a store, gives addresses, when the release's files are listed,
-  then that build has this data published beside it, with a digest, and the data names the build it belongs to.
+- Given a release and each of its builds whose crash record, or whose crash report made by the device's system,
+  gives addresses, when the release's files are listed, then that build has this data published beside it,
+  with a digest, and the data names the build it belongs to.
 - Given such a build, a crash record or such a report made after a fault was forced in it, and that build's data,
   when a published tool reads them, then each address in Rustalgia's own code becomes the name of a file and a line
   that exist in the source of that version.
 - Given a build whose crash record names files and lines itself,
-  and for which neither the device's system nor a store makes a report with addresses, when the release is checked,
+  and for which the device's system makes no report with addresses, when the release is checked,
   then the check passes for that build with no data.
 - Given a release in which a build of the first kind has no such data, when the release is checked,
   then the check of this file fails and names the build.
@@ -70,7 +70,8 @@ the data that turns those addresses into the names of files and lines of its sou
   the statement asks for the data only where addresses are what a reader gets.
 - [`REQ-0085`][req85] and [`REQ-0086`][req86] bind what a crash record may hold.
   This data describes Rustalgia's own code and holds nothing of a player or a game.
-- Handing the data to a store with a build is for RQ2-14.
+- Handing the data to a store with a build is for RQ2-14, and so is a crash report that a store makes:
+  whether it gives addresses can be learned only from a build in a store.
 - The first, third, and fourth criteria, and the second for Linux, run on the reference computer, which the owner has.
   The second on another host needs a fault forced on a device of that host, as [`REQ-0084`][req84]'s own check does:
   the test phones and a Mac are agreed and not yet owned ([`R6-05`][r605-rec]),
