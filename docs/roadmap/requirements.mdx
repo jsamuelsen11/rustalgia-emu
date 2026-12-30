@@ -121,10 +121,11 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | A replay on four hosts, and frame hashes in CI | A-01 | First phone build; the workspace's CI |
 | A television emulator at 1 GB, then a device | Q-12, Q-13 | First television build |
 | A television emulator | No seed: REQ-0280, for its remote control | First television build |
-| A Play-certified phone | Q-19 | Before each Android release |
+| A Play-certified phone | Q-19, written as REQ-0485 | Before each Android release |
 | A device of each host, where the project lacks one | No seed: REQ-0025 to REQ-0032 | First build for each host |
 | The same | No seed: REQ-0368, REQ-0369 | First build for each host |
 | The same | No seed: REQ-0445, REQ-0446, REQ-0450 to REQ-0452 | First build for each host |
+| The same | No seed: REQ-0479, REQ-0486 to REQ-0490, REQ-0492 | First build for each host |
 
 A check also needs its consoles to exist.
 Q-05 is first checked in wave 2, Q-06 and Q-13 in wave 4, and Q-07 in wave 7, on a desktop too.
@@ -555,10 +556,9 @@ Done when every item that has not been dropped is done.
       Depends on RQ1-01, RQ1-03, RQ1-05, RQ2-02, and RQ2-16.
 - [x] **RQ2-13** Platforms: requirements for the app's life cycle, heat, and low memory.
       Depends on RQ1-02 and RQ2-03.
-- [ ] **RQ2-14** Release and distribution: requirements for store builds, installing, and updating.
+- [x] **RQ2-14** Release and distribution: requirements for store builds, installing, and updating.
       Depends on RQ1-02, RQ1-03, RQ1-04, and RQ2-10.
       Settles [issue 264][i264].
-      Started on 2026-12-29.
 - [x] **RQ2-15** Testing: requirements for what runs on each change and before a release, device coverage,
       hostile input, and test content.
       Depends on RQ1-02, RQ1-03, RQ1-04, and RQ2-08.

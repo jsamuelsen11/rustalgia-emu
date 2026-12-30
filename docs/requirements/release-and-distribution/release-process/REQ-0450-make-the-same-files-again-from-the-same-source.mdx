@@ -56,7 +56,8 @@ should give files that are the same bit for bit once any signature is set aside.
   That it is a `should` is the project's ruling, which the pull request lists.
 - No seed holds this.
 - A collection that builds Rustalgia itself and asks for a matching build would make this a need for Android;
-  whether Rustalgia is offered there is for RQ2-14.
+  whether Rustalgia is offered there is a development decision, owed to an ADR on distribution,
+  and [`REQ-0482`][req482] says what must hold before it is.
 - The research names what such a build needs, "a pinned Rust toolchain, trimmed paths, the same NDK path"
   ([`R4-11`][r411-keys]); those are design.
 - A second machine is needed.
@@ -72,6 +73,7 @@ should give files that are the same bit for bit once any signature is set aside.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0482 for what must hold before such a collection offers Rustalgia.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -81,3 +83,4 @@ should give files that are the same bit for bit once any signature is set aside.
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
 [req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req482]: ../store-builds/REQ-0482-give-every-android-route-the-same-signing-identity.mdx

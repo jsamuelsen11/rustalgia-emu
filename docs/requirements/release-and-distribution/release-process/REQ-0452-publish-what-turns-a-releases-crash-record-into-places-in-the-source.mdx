@@ -70,7 +70,8 @@ the data that turns those addresses into the names of files and lines of its sou
   the statement asks for the data only where addresses are what a reader gets.
 - [`REQ-0085`][req85] and [`REQ-0086`][req86] bind what a crash record may hold.
   This data describes Rustalgia's own code and holds nothing of a player or a game.
-- Handing the data to a store with a build is for RQ2-14, and so is a crash report that a store makes:
+- Handing the data to a store with a build is a development decision, owed to an ADR on distribution.
+  A crash report that a store makes is [`REQ-0484`][req484]'s:
   whether it gives addresses can be learned only from a build in a store.
 - The first, third, and fourth criteria, and the second for Linux, run on the reference computer, which the owner has.
   The second on another host needs a fault forced on a device of that host, as [`REQ-0084`][req84]'s own check does:
@@ -80,6 +81,7 @@ the data that turns those addresses into the names of files and lines of its sou
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0484 for a store's crash report.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -93,3 +95,4 @@ the data that turns those addresses into the names of files and lines of its sou
 [req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
 [req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
 [req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
+[req484]: ../store-builds/REQ-0484-say-what-each-store-collects-by-itself.mdx

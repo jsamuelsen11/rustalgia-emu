@@ -56,7 +56,8 @@ and Flatpak is a way of installing programs that most distributions carry.
 - Proposed as `provisional`: the Flatpak version is a first figure, and no note tests it.
   The first Linux build, run on a distribution at that version, confirms it or replaces it.
 - The Flatpak version measures a distribution's age.
-  It does not say how Rustalgia is packaged; that is for RQ2-14.
+  It does not say how Rustalgia is packaged; that is a development decision, owed to an ADR on distribution.
+  [`REQ-0491`][req491] asks for two forms of a release and names no package.
 - The graphics a computer must have is for RQ2-17.
 - A handheld gaming device that runs Linux has a requirement of its own in this folder.
   Linux systems made for small Arm handhelds are not part of this requirement;
@@ -64,6 +65,7 @@ and Flatpak is a way of installing programs that most distributions carry.
 
 ## Change log
 
+- 2026-12-30: the notes say that packaging is a development decision, and name REQ-0491.
 - 2026-12-23: first version.
 
 [r307-flathub]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathub-as-the-studied-emulators-use-it
@@ -74,3 +76,4 @@ and Flatpak is a way of installing programs that most distributions carry.
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req41]: REQ-0041-publish-what-each-host-supports.mdx
 [roadmap-wait]: ../../../roadmap/requirements.mdx#requirements-that-wait-for-a-decision
+[req491]: ../../release-and-distribution/installing-and-updating/REQ-0491-offer-each-computer-release-in-a-form-that-installs-and-one-that-does-not.mdx

@@ -81,19 +81,22 @@ A notarised build is one that Apple has checked and recorded as checked.
 - The fourth and fifth criteria run on the reference computer, which the owner has.
   The tool runs there: a spike on that computer built a package
   and "signs it with `apksigner`" ([`R5-08`][s508-method]); that the same tool verifies there is from memory.
-- Installing the package is for RQ2-14; the Android criteria read the package alone, so no phone is needed.
+- Installing the package is [`REQ-0485`][req485]'s and [`REQ-0486`][req486]'s;
+  the Android criteria read the package alone, so no phone is needed.
 - The statement binds every build offered to players, one made during development included.
 - Windows also checks where a download comes from.
   It is left out of this file by the owner's decision of the same day, and [`REQ-0446`][req446] holds it as a `should`.
 - [`REQ-0029`][req29] left to this item "How a Mac build is signed and checked by Apple".
   That file is a `should`; this one binds only a Mac build that is in fact offered.
 - Apple advises "Limit notarizations to 75 per day" ([`R4-11`][r411-keys]).
-- Android's registration of developers, and what a phone says of a package from outside a store, are for RQ2-14,
-  with the iPhone build and every store's own signing.
+- Android's registration of developers, and what a phone says of a package from outside a store,
+  are [`REQ-0485`][req485]'s, and a store's signing on Android is [`REQ-0482`][req482]'s.
+  How an iPhone build is signed is a development decision, owed to an ADR on distribution.
 - Who holds the Apple account and the Android key, and where, is a development decision and has no file.
 
 ## Change log
 
+- 2026-12-30: the notes name the files of RQ2-14 that hold installing, registration, and a store's signing.
 - 2026-12-29: first version.
 
 [g-release]: ../../../glossary/terms.mdx#release
@@ -108,3 +111,6 @@ A notarised build is one that Apple has checked and recorded as checked.
 [req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
 [req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx
 [s508-method]: ../../../research/spikes/R5-08-graphics-stack-size.mdx#method
+[req482]: ../store-builds/REQ-0482-give-every-android-route-the-same-signing-identity.mdx
+[req485]: ../installing-and-updating/REQ-0485-install-on-a-certified-android-phone-from-outside-googles-store.mdx
+[req486]: ../installing-and-updating/REQ-0486-install-every-release-over-any-earlier-one-and-keep-the-players-files.mdx
