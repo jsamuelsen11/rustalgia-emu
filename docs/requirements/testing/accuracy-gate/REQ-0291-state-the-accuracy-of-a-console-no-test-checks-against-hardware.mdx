@@ -66,12 +66,14 @@ and the result it must reach on each, set from a measurement of Rustalgia's own 
 - The list in the statement is the research's grade of Weak, with the PS2's graphics chip ([`R6-01`][r601-oracle]).
   A console leaves the list when a test taken from a real console of its model exists;
   [`REQ-0290`][req290] then asks for it, and this file is changed.
-- Which tests those are for each console is for RQ4-02; this file holds the rule and, in time, the levels.
+- [`REQ-0506`][req506] asks for a test of each processor and chip of each console; this file holds the rule and,
+  in time, the levels.
 - Risk: a level set from the project's own measurement can be set low.
   The statement says what each test is measured against so that a reader can judge the level.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0506 for the tests of each console.
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
@@ -80,3 +82,4 @@ and the result it must reach on each, set from a measurement of Rustalgia's own 
 [r602-rec]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#recommendation
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
 [req290]: REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req506]: ../console-tests/REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx

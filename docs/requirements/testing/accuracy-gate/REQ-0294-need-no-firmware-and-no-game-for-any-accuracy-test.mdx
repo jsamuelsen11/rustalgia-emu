@@ -73,10 +73,12 @@ no commercial game, and no key present.
   Whether a test built with such material may be fetched and run is not settled by the notes.
   By the glossary's definition it is an [accuracy test][g-acc] only if its stated licence lets the project fetch
   and run it and the register does not close its source.
-- A test of how Rustalgia treats firmware that a player supplies is not an accuracy test, and is for RQ4-02.
+- A test of how Rustalgia treats firmware that a player supplies is not an accuracy test.
+  [`REQ-0147`][req147] to [`REQ-0151`][req151] hold those checks, each with a stand-in file that the project writes.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0147 to REQ-0151 for the checks of firmware a player supplies.
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
@@ -89,3 +91,5 @@ no commercial game, and no key present.
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
 [req292]: REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
 [s505-imp]: ../../../research/spikes/R5-05-headless-test-rom-runner.mdx#implications-for-rustalgia
+[req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req151]: ../../emulation/game-files-and-firmware/REQ-0151-never-copy-firmware-into-a-state.mdx

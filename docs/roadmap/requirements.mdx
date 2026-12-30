@@ -247,7 +247,8 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   No seed says which consoles Rustalgia emulates.
   Each requirement says that Rustalgia emulates a console, and what counts as running it.
   It does not say when the console is built ([folder guide][guide-home]).
-  Each also says that the console meets the test requirements that apply to it; RQ4-02 writes those.
+  Each also says that the console meets the test requirements that apply to it;
+  they are the `must` requirements of the `console-tests` folder, REQ-0504 to REQ-0509.
   The item writes one requirement for each console [R6-01][r601] proposes for its seven waves,
   and one for each thing a later console asks of the shared code, such as playing from a disc or a second screen.
   How the encryption of the 3DS and of the PSP is handled is decided in [ADR 0019][adr19], from RQ0-02.
@@ -600,9 +601,8 @@ ids are never renumbered, so the review keeps its place as phase 3 and waits for
 
 - [x] **RQ4-01** Testing: requirements for the kinds of test, and what each must cover.
       Depends on every item of phases 1 and 2.
-- [ ] **RQ4-02** Testing: requirements for the tests every console must pass, and the tests only some must pass.
+- [x] **RQ4-02** Testing: requirements for the tests every console must pass, and the tests only some must pass.
       Depends on RQ4-01.
-      Started on 2026-12-30.
 
 ### Requirements that wait for a decision
 
