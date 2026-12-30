@@ -3,7 +3,7 @@ id: REQ-0499
 title: Show each stand-in for another's service against the service itself
 category: testing
 subcategory: kinds-of-test
-level: low
+level: high
 priority: should
 kind: quality
 status: draft
@@ -15,8 +15,7 @@ date: 2026-12-30
 ## Statement
 
 Where a test uses a stand-in for a service that the project does not run,
-a dependency test against the service itself should show, for each release,
-that the stand-in still answers as the service does.
+a dependency test against the service itself should show that the stand-in still answers as the service does.
 
 ## Rationale
 
@@ -25,56 +24,61 @@ that the stand-in still answers as the service does.
   The project cannot run that service's code against its stand-in, as [`REQ-0498`][req498] asks for its own,
   so only a test against the service finds that the two have parted.
 - Such a test depends on things the project does not control: the service being up, its terms, and an account at it.
-  A release must not wait on any of them, so this is a `should`.
+  Nothing may wait on any of them, so this is a `should`.
 - Source: no research note studies tests against a live service; the project's judgement.
   [`REQ-0357`][req357]; [`REQ-0498`][req498];
-  the owner's decision of 2026-12-30 that dependency tests and contract tests are among the kinds Rustalgia requires.
+  the owner's decision of 2026-12-30 that dependency tests are among the kinds Rustalgia requires.
 
 ## Acceptance criteria
 
-- Given the stand-ins that the tests of a release use for services the project does not run,
-  when the release's results are read, then each has a dependency test against the service itself,
-  with a result on the code of that release.
+- Given the stand-ins that the tests of a build use for services the project does not run,
+  when the record of tests is read, then each has a dependency test against the service itself,
+  recorded as needing that live service.
 - Given such a test, when it runs, then it puts to the service the calls that the tests put to the stand-in,
-  and it passes when each answer of the service has the form and the meaning of the stand-in's answer.
-- Given a service whose answer to one such call differs from the stand-in's, when the test runs, then the test fails,
-  and its result names the call.
-- Given a service that cannot be reached, or no account at it, when the release's results are read,
+  and it passes when each answer of the service has the fields and the outcome, accepted or refused,
+  of the stand-in's answer to the same call.
+- Given a service whose answer to one such call differs from the stand-in's in a field or in its outcome,
+  when the test runs, then the test fails, and its result names the call.
+- Given a service that cannot be reached, or no account at it, when the build's result is read,
   then the test counts as failed with that reason, and is not recorded as not run.
-- Given such a test, when what it sends is recorded,
-  then it sends nothing of any player and no content but test content that [`REQ-0376`][req376] lets the project keep,
-  under an account made for testing.
 
 ## Dependencies
 
-- Serves [`REQ-0493`][req493]: every part has the kinds of test that apply to it.
+- Needs [`REQ-0493`][req493]: what a dependency test and a stand-in are.
 - Needs [`REQ-0498`][req498]: what a stand-in is held to where the project makes both sides.
-- Needs [`REQ-0366`][req366]: a check that did not run for want of anything but a device or a machine counts as failed.
-- Needs [`REQ-0367`][req367]: the failed check of a `should` requirement fails no release.
+- Needs [`REQ-0366`][req366]: when a check counts as failed, and when as not run.
+- Needs [`REQ-0367`][req367]: the failed check of a `should` requirement fails nothing.
 - Needs [`REQ-0494`][req494]: the test is recorded as needing a live service.
 
 ## Notes
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
-  The list's statement went on "and its failure must be stated and must fail no build".
-  That half is left out here, because finished files already hold it for every `should`:
-  [`REQ-0367`][req367] has it that "the release is not failed for it, and the release states the failure",
-  and [`REQ-0372`][req372] has each release state each failed check of a `should` requirement.
-- This is the dependency kind of [`REQ-0493`][req493] for a service over the network, and a contract test as well:
-  it shows that a real thing and its stand-in answer alike.
-  [`REQ-0493`][req493] asks no part for it, so that no `must` rests on this `should`.
-- The test needs a network and an account at each such service, and the owner is not known to have one.
-  [`REQ-0366`][req366] records a check as not run only for a device or machine that is awaited or not at hand,
-  and counts as failed one "with a reason other than a device or machine that is awaited or not at hand";
-  so without an account this test counts as failed, the release states it, and the release is not held back.
-  That is the fourth criterion, and it is the project's reading of those two files, listed for the owner.
+  The list's statement had the test run "for each release",
+  and went on "and its failure must be stated and must fail no build".
+  Both are left out, as the project's judgement, because finished files already settle them.
+- **How this test stands with the checks every build must pass.**
+  It is a check like any other: recorded as needing a live service, and run wherever that service can be reached.
+  It is not recorded as binding only a release, since [`REQ-0367`][req367] allows that for three reasons only,
+  "a device of a host, the packages of the release itself, or more than a stated length of machine time",
+  and a service is none of them.
+  Where it cannot run, [`REQ-0366`][req366] counts it as failed:
+  that file records a check as not run only where "the device or machine it needs is awaited or not at hand",
+  and counts as failed one "with a reason other than a device or machine that is awaited or not at hand".
+  And because this is a `should`, the failure holds nothing back:
+  [`REQ-0367`][req367] binds every build to the checks of a `must` requirement,
+  and of a release with a failed check of a `should` it says "the release is not failed for it,
+  and the release states the failure".
+- So with no account, which the owner is not known to have, this test counts as failed, each release says so,
+  and nothing waits on it.
+- This is a dependency test, in the words of [`REQ-0493`][req493].
+  That file asks no part for it, so that no `must` rests on this `should`, and so this file is `high` and serves none.
 - **Legal risk:** a service's terms may forbid or limit requests that a program makes without a player
   (from memory; no research note read any service's terms for this).
   Where they do, the test is not run against that service, counts as failed, and is stated with the release.
+- What such a test may send is bound by the files that bind everything Rustalgia sends and everything kept for testing,
+  [`REQ-0376`][req376] among them; this file adds nothing to them.
 - No achievements service is named here; [`REQ-0357`][req357] names none either.
   Any later feature that uses a service others run is bound in the same way.
-- The dependency tests against a device's own system, graphics chip, and sound device are a `must`,
-  and [`REQ-0369`][req369] holds them.
 - No seed holds this.
 - Proposed as `provisional`: the first feature that uses a service others run,
   and that service's terms for such requests, show whether this test can be run at all.
@@ -87,8 +91,6 @@ that the stand-in still answers as the service does.
 [req357]: ../../features/achievements/REQ-0357-award-achievements-from-a-games-memory.mdx
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
-[req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
-[req372]: ../device-coverage/REQ-0372-state-what-each-release-was-checked-on.mdx
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
 [req494]: REQ-0494-give-every-test-the-same-verdict-wherever-it-runs.mdx

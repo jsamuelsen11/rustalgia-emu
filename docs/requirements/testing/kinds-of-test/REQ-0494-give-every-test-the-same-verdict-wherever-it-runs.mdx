@@ -24,22 +24,24 @@ and a case generated from a seed that is not recorded.
 - A test whose verdict changes with the machine, the day, or the network shows nothing about the build.
   The research says of a result that comes and goes: "for a deterministic core a flaky result is itself a bug"
   (an inference of [`R4-10`][r410-run]).
-- The device's clock is one such way in.
-  One studied emulator guards its tests against a hang with "120 seconds of host time",
-  "which varies with runner speed and load, where a budget in emulated time does not"
-  (the second part is an inference of [`R4-10`][r410-how]).
+- The device's clock is one such way in, where a test's own limit is counted on it.
+  One studied emulator ends a test after "120 seconds of host time", "which varies with runner speed and load,
+  where a budget in emulated time does not"
+  (the second part is an inference of [`R4-10`][r410-how]):
+  the same test on the same build then passes on a quick machine and gives no result on a slow one.
 - Generated cases are another: "seeded fuzzing inside ordinary tests makes each find a reproducible test"
   (an inference of [`R4-10`][r410-fuzz]).
   Without the seed, a failure is seen once and cannot be shown again.
 - [`REQ-0366`][req366] counts as failed a check that gives two results on one build.
   This file removes the causes, so that such a failure points at the build and not at the place the test ran.
-- Source: [`R4-10`][r410-run]; [`R4-10`][r410-how]; [`R4-10`][r410-fuzz]; [`REQ-0366`][req366];
+- Source: [`R4-10`][r410-run]; [`R4-10`][r410-how]; [`R4-10`][r410-fuzz]; [`REQ-0366`][req366]; [`REQ-0377`][req377];
   the owner's agreement of 2026-12-30 to the list of files.
 
 ## Acceptance criteria
 
 - Given the tests not recorded as needing a device or a live service,
-  when they run on a computer with no network at all, then each gives the verdict it gives with a network.
+  and the content their records name already on the computer, when they run with no network at all,
+  then each gives the verdict it gives with a network.
 - Given the same tests, when they run with the computer's clock set to another day and another time zone,
   then each gives the same verdict.
 - Given the same tests, when they run from another folder, as another user of the computer,
@@ -47,8 +49,8 @@ and a case generated from a seed that is not recorded.
 - Given a test that makes its cases from a seed, when it runs twice from the seed its record holds,
   then it makes the same cases and gives the same verdict;
   a test whose cases come from a seed that is not recorded fails the check of the record.
-- Given a test that opens a network address, reads the device's clock,
-  or reads a file it did not make and its record does not name,
+- Given a test that opens a network address other than the place its record names for its content,
+  reads the device's clock, or reads a file it did not make and its record does not name,
   and that is not recorded as needing a device or a live service,
   when the tests run under a tool that reports such a reach, then that test counts as failed, and the result names it.
 - Given the record of tests, when it is read,
@@ -64,12 +66,20 @@ and a case generated from a seed that is not recorded.
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
 - The statement is one need: a test's verdict depends on nothing but what is recorded.
   Its second sentence defines "reaching".
+- **Test content that is fetched does not break this file.**
+  [`REQ-0376`][req376] allows "test content that is fetched when a test runs", from a place its record names,
+  and [`REQ-0377`][req377] has "the content it runs" "compared with what the record names before the result is taken".
+  So the content is what the record names, byte for byte, wherever it came from, and the verdict rests on nothing else;
+  fetching it is the one reach of the network that needs no record of a live service.
+  Where it "cannot be fetched", the test "gives no result", by [`REQ-0377`][req377]: a failure of the place,
+  shown as such, and not a second verdict on the build.
+- Needing a device or a live service is something a test of any of the five kinds of [`REQ-0493`][req493] may record:
+  a measurement of speed, a test of the interface on a phone, and a test against a service all do.
 - A measurement of speed reads a clock, and counts only on the machine a floor names, as [`REQ-0301`][req301] has it;
   such a test is recorded as needing that machine.
-  A limit of host time that only ends a test which never finishes is not a reach by the test,
-  but a test ended by it has given no result, and [`REQ-0366`][req366] counts that as failed.
-- A test that is recorded as needing a device or a live service is a dependency test,
-  in the words of [`REQ-0493`][req493].
+- A test's own limit is counted in emulated time, as [`REQ-0293`][req293] has it for an accuracy test.
+  A limit of host time may still end a test that never finishes; a test ended by it has given no result,
+  and [`REQ-0366`][req366] counts that as failed.
 - This file does not say again that a failing generated input is kept; [`REQ-0374`][req374] holds that.
 - That a tool can report each reach of a test to the network, the clock, and a file is from memory;
   no research note names one.
@@ -85,8 +95,10 @@ and a case generated from a seed that is not recorded.
 [r410-fuzz]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-emulators-fuzz-and-with-what-oracle
 [r410-how]: ../../../research/topics/rust-stack/R4-10-testing.mdx#how-the-rust-emulators-run-their-tests
 [r410-run]: ../../../research/topics/rust-stack/R4-10-testing.mdx#running-tests-in-rust-libtest-nextest-and-data-driven-harnesses
+[req293]: ../accuracy-gate/REQ-0293-end-every-accuracy-test-within-a-limit-of-emulated-time.mdx
 [req301]: ../performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req377]: ../test-content/REQ-0377-run-each-test-on-exactly-the-content-its-record-names.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx

@@ -14,8 +14,10 @@ date: 2026-12-30
 
 ## Statement
 
-Every emulated processor, every emulated chip, and every reader of a file format must have unit tests,
-which run it with nothing else of Rustalgia but stand-ins the test supplies.
+Every emulated processor, every emulated chip,
+and every reader of a file format must have a unit test that runs it alone: with what it is itself built from,
+and with stand-ins for everything else of Rustalgia.
+An emulated chip is each device that the emulation of a console names among what that console is made of.
 
 ## Rationale
 
@@ -34,38 +36,40 @@ which run it with nothing else of Rustalgia but stand-ins the test supplies.
 
 ## Acceptance criteria
 
-- Given the emulated processors, the emulated chips, and the readers of file formats that a build holds,
-  when the record of tests is read, then each has at least one unit test that counts as passed for the build.
-- Given such a test, when the program that runs it is built, then it holds, of Rustalgia's own code, only the processor,
-  chip, or reader under test, what that one is itself built from, and stand-ins the test supplies.
-- Given a processor under such a test, when the test runs,
-  then the processor reads and writes memory only through a stand-in the test supplies,
-  and the test reads the processor's state and its emulated time.
-- Given a build that holds a processor, a chip, or a reader with no unit test, when the build's result is read,
+- Given the emulated processors, the chips that each console's emulation names,
+  and the readers of file formats that a build holds, when the record of tests is read,
+  then each has at least one unit test, recorded as a test of it, that counts as passed for the build.
+- Given such a test and the record of the lines of Rustalgia's own code that it reached,
+  as [`REQ-0502`][req502] has that record kept, when the record is read, then it holds no line of any other processor,
+  chip, or reader, save what the one under test is itself built from.
+- Given a build that holds a processor, a chip, or a reader with no such test, when the build's result is read,
   then the build counts as failing, and the result names what has none.
-- Given a test recorded as a unit test of a chip that passes only when another chip of Rustalgia's is present,
-  when the record is checked, then the test does not count as a unit test.
+- Given a test recorded as a unit test of one chip that reached lines of another chip, when the record is checked,
+  then the test does not count as a unit test of the first.
 
 ## Dependencies
 
-- Needs [`REQ-0493`][req493]: what a unit test is.
+- Needs [`REQ-0493`][req493]: what a unit test and a stand-in are.
 - Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+- Needs [`REQ-0502`][req502]: the record of the lines each test reached.
 
 ## Notes
 
 - The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
-  This is the unit kind of [`REQ-0493`][req493], asked at a finer grain than a part: one part may hold several chips,
-  and each is tested alone.
-- A chip is anything the emulation of a console is made of that a real console had as a separate device: a sound chip,
-  a picture chip, a controller for a disc drive, the hardware in a cartridge.
+  This is the unit kind of [`REQ-0493`][req493], in that file's words, asked at a finer grain than a part.
+  It binds each processor, chip, and reader whatever unit of the build holds it: several chips may be built together,
+  and each still has a test in which no line of the others runs.
+- Which devices a console is made of is for its emulation to name: a sound chip, a picture chip,
+  a controller for a disc drive, the hardware in a cartridge.
+  The first console built shows whether that naming gives a list a check can read.
 - Which tests a processor or a console must pass is for RQ4-02, and this file names no set of vectors.
   That every instruction of a processor has a passing test is [`REQ-0503`][req503]'s.
-- The readers of file formats are the parts that [`REQ-0374`][req374] lists; this file adds that each is tested alone.
-- "What that one is itself built from" covers code that the processor, chip, or reader cannot be built without,
+- The readers of file formats are those, among the parts that [`REQ-0374`][req374] lists, that read a file.
+- "What it is itself built from" covers code that the processor, chip, or reader cannot be built without,
   such as the type that counts emulated time.
 - No seed holds this.
 - Proposed as `provisional`: the first console built shows that the processors, chips,
-  and readers of a build can be listed by a check.
+  and readers of a build can be listed by a check, and that a test's reached lines can be read for each.
 - Every check runs on the reference computer, which the owner has.
   The test content is what [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game, a firmware file,
   or a key.
@@ -81,4 +85,5 @@ which run it with nothing else of Rustalgia but stand-ins the test supplies.
 [req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req502]: REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx
 [req503]: REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx

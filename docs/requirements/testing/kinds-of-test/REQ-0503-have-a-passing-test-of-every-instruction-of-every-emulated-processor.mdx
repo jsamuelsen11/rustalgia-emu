@@ -15,8 +15,10 @@ date: 2026-12-30
 ## Statement
 
 Every instruction of every emulated processor must have, on every build of Rustalgia,
-at least one test of that instruction that counts as passed.
-An instruction is each operation that the emulation of a processor can carry out, as the emulation itself lists them.
+at least one test of that instruction that counts as passed,
+with an expected result that was not taken from Rustalgia's own output.
+An instruction is each operation, with each form of its operands,
+that the emulation of a processor decodes apart from the others.
 
 ## Rationale
 
@@ -26,6 +28,7 @@ An instruction is each operation that the emulation of a processor can carry out
   or cycles are wrong; a per-opcode pass table from the vector sets is the instruction coverage that matters"
   (an inference of [`R4-10`][r410-cov]).
   So the floor on lines, in [`REQ-0502`][req502], does not show this, and the owner asked for both.
+  The research has a later spike report such a table: it "reports a per-opcode pass table" ([`R4-10`][r410-impl]).
 - Published sets of test vectors are made for one instruction at a time: one "has one file per opcode,
   1,000 tests each" ([`R4-10`][r410-content]).
   They do not exist for every processor: "Only the Game Boy, NES,
@@ -33,27 +36,28 @@ An instruction is each operation that the emulation of a processor can carry out
   and "PSP has no open suite at all" (an inference of [`R4-10`][r410-content]).
   So this file asks for a passing test, and not for a named set.
 - Source: the owner's decision of 2026-12-30 that Rustalgia has a minimum test coverage, of "90% of lines,
-  plus every instruction"; [`R4-10`][r410-cov]; [`R4-10`][r410-content].
+  plus every instruction"; [`R4-10`][r410-cov]; [`R4-10`][r410-impl]; [`R4-10`][r410-content].
 
 ## Acceptance criteria
 
-- Given an emulated processor and the instructions its emulation lists, when the record of tests is read,
-  then every instruction has at least one test, recorded as a test of that instruction,
-  that counts as passed for the build.
+- Given an emulated processor in a build, when the tests have run,
+  then their own records give a table with one row for each instruction the emulation decodes apart,
+  and each row names at least one test of that instruction that counts as passed for the build.
 - Given an instruction with no test, or with tests none of which counts as passed, when the build's result is read,
   then the build counts as failing, and the result names the processor and the instruction.
-- Given a test recorded as a test of one instruction,
-  when it runs on a build in which that instruction alone is made to do nothing, then the test fails.
-- Given a test that counts here, when its record is read,
-  then its expected result was not taken from Rustalgia's own output, as [`REQ-0501`][req501] marks such tests.
-- Given an operation that the emulation can carry out and that is missing from the list it gives,
-  when the list is compared with what the emulation accepts, then the check fails.
+- Given a test named in the table, when its record is read, then its expected result is recorded,
+  as [`REQ-0501`][req501] has it, as taken from a reference outside Rustalgia.
+- Given a test named in a row of the table and the record of the lines it reached, as [`REQ-0502`][req502] keeps it,
+  when the two are compared, then the test reached the lines that carry out that row's instruction.
+- Given a processor for which the record of test content names a published set of vectors,
+  when the table is compared with that set, then every instruction the set has tests of has a row.
 
 ## Dependencies
 
 - Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
 - Needs [`REQ-0495`][req495]: each processor runs alone under a test.
-- Needs [`REQ-0501`][req501]: a comparison with Rustalgia's own output shows only change.
+- Needs [`REQ-0501`][req501]: the record of where an expected result was taken from.
+- Needs [`REQ-0502`][req502]: the record of the lines each test reached.
 
 ## Notes
 
@@ -64,18 +68,23 @@ An instruction is each operation that the emulation of a processor can carry out
 - **This asks for one passing test of each instruction, and not that every test of it passes.**
   An accuracy test may be recorded as an expected failure, with its reason, as [`REQ-0292`][req292] has it;
   which tests of its processors a console must pass is for RQ4-02.
-- The list of instructions comes from the emulation, so that it holds every operation Rustalgia carries out,
-  an operation the processor's maker never documented among them, where the emulation carries it out.
-- The third criterion shows that a test recorded as a test of an instruction does test it.
-  It needs one build for each instruction, which is long;
-  [`REQ-0367`][req367] lets such a check bind only a release where it needs "more than a stated length of machine time".
-  That a build can be made with one instruction doing nothing is the project's judgement; no research note tries it.
+- An instruction is counted at the grain the emulation decodes:
+  an operation the processor's maker never documented is one, where the emulation carries it out.
+  A coarser table would hide untested forms,
+  so the last criterion holds the table to a published set of vectors where the project uses one,
+  and the fourth holds each row to the code that carries its instruction out.
+  For a processor with no such set, the grain rests on the first criterion alone; that is the project's judgement.
+- The table is what the research names:
+  "a per-opcode pass table from the vector sets is the instruction coverage that matters"
+  (an inference of [`R4-10`][r410-cov]).
+  No criterion changes Rustalgia to see whether a test then fails; that is mutation testing,
+  which this folder does not ask, as [`REQ-0502`][req502] notes.
 - Where no published set of vectors exists for a processor, the tests are the project's own,
-  with expected results taken from a published description of the processor and not from Rustalgia's output.
-- Where Rustalgia can run a processor in more than one way, this file binds the way a player's build uses by default;
-  [`REQ-0299`][req299] holds every other way to the same results.
+  with expected results taken from a published description of the processor, which the third criterion's record names.
+- The tests run the processor the way the build under test runs it.
+  Where Rustalgia can run a processor in more than one way, [`REQ-0299`][req299] holds the ways to the same results.
 - No seed holds this.
-- Proposed as `provisional`: the first processor built shows that its emulation can list its instructions for a check,
+- Proposed as `provisional`: the first processor built shows that the tests' records can give the table,
   and the first processor with no published vectors shows that tests can be written for every one of its instructions.
 - Every check runs on the reference computer, which the owner has.
   The vectors are test content that [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game,
@@ -87,10 +96,10 @@ An instruction is each operation that the emulation of a processor can carry out
 
 [r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
 [r410-cov]: ../../../research/topics/rust-stack/R4-10-testing.mdx#coverage-mutation-testing-miri-and-sanitisers
+[r410-impl]: ../../../research/topics/rust-stack/R4-10-testing.mdx#implications-for-rustalgia
 [req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
 [req299]: ../determinism-checks/REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
-[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req495]: REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
 [req501]: REQ-0501-count-a-comparison-with-rustalgias-own-earlier-output-only-as-a-sign-of-change.mdx
