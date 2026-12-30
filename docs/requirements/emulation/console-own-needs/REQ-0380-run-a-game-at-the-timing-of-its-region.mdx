@@ -1,0 +1,96 @@
+---
+id: REQ-0380
+title: Run a game at the timing of its region
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Run a game at the timing of its region
+
+## Statement
+
+For a console that was sold with different timings in different regions,
+Rustalgia must by default run a game at the frame rate, the count of lines in a frame,
+and the clock rates of the console of the region it took the game to be for.
+
+## Rationale
+
+- Consoles of some regions are different machines in time.
+  On the NES the master clock "is about 24% higher on PAL than on NTSC",
+  "so region is a machine parameter (inference)" ([`R1-01`][r101-time]).
+- The research records the same of other consoles: a Master System processor at "3.58 MHz NTSC; 3.55 PAL"
+  ([`R1-05`][r105-third]), a Genesis with "a 53.693175 MHz NTSC master clock and 53.203424 MHz PAL"
+  ([`R1-01`][r101-68k]; secondary there, from another site's account of a service manual), a PS2 picture of "262 lines
+  per frame for NTSC and 312 for PAL", and GameCube modes of 60 Hz and 50 Hz ([`R1-03`][r103-frame]); that the
+  GameCube's two modes go by region is from memory.
+- A game run at another region's timing plays its music and its action at the wrong speed,
+  and a game that counts lines or cycles can fail (inference; this file's).
+- Nine console files left this to one place: "How a console keeps the timing of a game's region is for RQ2-20"
+  ([`REQ-0008`][req8] and eight others).
+  This file adds the Nintendo 64, the Sega CD, and the 32X, whose files do not say it.
+- Source: [`R1-01`][r101-time]; [`R1-01`][r101-68k]; [`R1-05`][r105-third]; [`R1-03`][r103-frame]; [`R1-06`][r106-home];
+  [`R6-01`][r601-legal]; [`REQ-0008`][req8]; the owner's agreement of 2026-12-29 to the list of files for this item.
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when it is read,
+  then every console is named as having one timing, or several with the regions of each.
+- Given each console named as having several,
+  and for each of its regions a test program made for that region that counts the lines in a frame
+  and the processor's cycles in a frame, when each program is opened with settings left at their defaults,
+  then it reports the counts recorded for the console of its region.
+- Given such a program made for one region, when the player chooses another region for it,
+  as [`REQ-0252`][req252] lets them, then it reports the counts recorded for the console of the region chosen.
+- Given a test program whose file states no region, when it is opened,
+  then it reports the counts of the region that the published description names as taken in that case.
+- Given a replay made of a test program of each region, when it is played,
+  then the result is the same at every frame as when made.
+- Given a build that runs every game of a console at one region's timing, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0252`][req252]: the region a game was taken to be for is shown, and the player can choose another.
+  The third check runs only where that choice is offered.
+
+## Notes
+
+- Proposed as `provisional`: the design of each console confirms it,
+  by fixing which regions' timings that console had and how a game's region is told.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The consoles this binds are the NES, the Master System, the SNES, the Genesis with the Sega CD and the 32X,
+  the Nintendo 64, the Saturn, the Dreamcast, the PS1, the GameCube, and the PS2.
+  The research gives figures for the NES, the Master System, the Genesis, the PS2, and the GameCube.
+  It records that regional consoles existed for two more, without figures of their timing: for the Nintendo 64,
+  "Region is set by cartridge shape and an NTSC or PAL lock-out chip" ([`R1-06`][r106-home]), and for the PS1,
+  "the subchannel data some PAL discs check" ([`R6-01`][r601-legal]).
+  That these two and the others were sold with regional timings is from memory.
+  That the handhelds have one timing each is also from memory.
+- One file holds this for every such console, because the need is the same for each.
+- How close the speed and the pitch must be are [`REQ-0216`][req216]'s and [`REQ-0174`][req174]'s;
+  this file asks only that the right console's timing is the one run.
+- Telling a game's region from its file is [`REQ-0252`][req252]'s and the console files'.
+- A game made for one region that a console of another region would refuse is not refused:
+  the console files have a game of any region play.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-68k]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#the-68000
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
+[r103-frame]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#frame-timing
+[r106-home]: ../../../research/topics/systems/overview/R1-06-catalogue-32-and-64-bit.mdx#home-consoles
+[r601-legal]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#legal-risk
+[r105-third]: ../../../research/topics/systems/overview/R1-05-catalogue-8-and-16-bit.mdx#third-generation-home-consoles
+[req174]: ../sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
+[req216]: ../../platforms/showing-the-picture/REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
+[req252]: ../../data-and-storage/console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

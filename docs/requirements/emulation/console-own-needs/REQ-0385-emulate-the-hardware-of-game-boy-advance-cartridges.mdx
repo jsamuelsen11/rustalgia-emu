@@ -1,0 +1,81 @@
+---
+id: REQ-0385
+title: Emulate the hardware of Game Boy Advance cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the hardware of Game Boy Advance cartridges
+
+## Statement
+
+Rustalgia must emulate the clock, the solar sensor, the gyro, the tilt sensor,
+and the rumble motor that Game Boy Advance cartridges carried, and each kind of save memory they used.
+
+## Rationale
+
+- "Cartridges add hardware: a 4-bit GPIO port in the ROM chip drives a clock, a solar sensor, a gyro, and rumble,
+  and tilt sensors sit in the SRAM area" ([`R1-11`][r111-hard]).
+  A game built around one of these cannot be played without it (inference).
+- "The Game Boy Advance has four save kinds: SRAM or FRAM on an 8-bit bus, serial EEPROM driven by DMA,
+  flash from several makers with different identifiers, or none" ([`R1-02`][r102-save]).
+  A game that finds the wrong kind cannot save (inference), and some then refuse to start (from memory).
+- The studied emulator models the same set: "A pin block carries the real-time clock, rumble, light sensor,
+  and gyro behind shared pin state" ([`R1-32`][r132-cart]).
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here;
+  [`REQ-0007`][req7] left what its cartridges carry, "such as a clock or a tilt sensor".
+- Source: [`R1-11`][r111-hard]; [`R1-02`][r102-save]; [`R1-32`][r132-cart]; [`REQ-0177`][req177]; [`REQ-0007`][req7].
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the Game Boy Advance is read,
+  then each of the five kinds of hardware and each kind of save memory is named as emulated.
+- Given a test program for each of the five kinds of hardware, with each sensor fed a recorded movement or light,
+  when it runs, then it reports the result recorded for the real cartridge.
+- Given a test program for each kind of save memory, when it writes a value, the game is closed and opened again,
+  and it reads the value, then it reads what it wrote.
+- Given a build that answers the program for one kind of save memory as another kind would, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the Game Boy Advance's list.
+  Its fourth, fifth, and sixth checks hold a sensor's substitute, a motor on a device with no rumble,
+  and two kinds of hardware used at once.
+- Needs [`REQ-0183`][req183]: what a cartridge's clock shows when a game starts.
+- Needs [`REQ-0181`][req181]: what feeds a sensor, and its substitute.
+- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Game Boy Advance confirms it, by fixing the list.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The e-Reader is not part of this file: by the owner's decision of 2026-12-29 it waits under W-01,
+  as an add-on with games of its own.
+- Which kind of save memory a game has is not in its header ([`R1-02`][r102-save]);
+  telling it is [`REQ-0202`][req202]'s, within what [`REQ-0204`][req204] lets Rustalgia ship about a game.
+- Other hardware the studied emulator models, such as cartridges no maker licensed ([`R1-32`][r132-cart]),
+  is not asked for here.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The phone half of a live sensor is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r111-hard]: ../../../research/topics/systems/nintendo/R1-11-game-boy-advance-family.mdx#what-makes-the-family-hard
+[r132-cart]: ../../../research/emulators/nintendo/R1-32-mgba.mdx#memory-and-cartridge-hardware
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req7]: ../consoles-and-models/REQ-0007-emulate-the-game-boy-advance.mdx

@@ -1,0 +1,74 @@
+---
+id: REQ-0391
+title: Show each eye's picture of a 3DS game
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Show each eye's picture of a 3DS game
+
+## Statement
+
+Rustalgia could let the player see both of the pictures that a 3DS game draws for the two eyes on its upper screen,
+side by side or combined into one picture, showing one eye's picture unless the player chooses otherwise.
+
+## Rationale
+
+- The 3DS's upper screen shows a picture in depth (from memory), and some games draw a different picture for each eye.
+  One studied emulator's "stereoscopic modes, among them interlaced since 2019 and reverse interlaced,
+  show that some games render differently for each eye" ([`R1-13`][r113-hard]).
+- The project that continues that emulator offers this to its players: "Stereoscopic output has side-by-side, anaglyph,
+  and interlaced modes" ([`R1-36`][r136-video]).
+- Almost no device Rustalgia runs on shows depth, so one eye's picture is what a player wants by default,
+  and both are wanted only by a player with glasses or a display for it (inference; this file's).
+- [`REQ-0016`][req16] and [`REQ-0169`][req169] left the picture in depth here.
+- Source: [`R1-13`][r113-hard]; [`R1-36`][r136-video]; [`REQ-0016`][req16]; [`REQ-0169`][req169].
+
+## Acceptance criteria
+
+- Given a 3DS test program that draws one mark in the picture for the left eye and another in the picture for the right,
+  and settings left at their defaults, when the window is captured in each of three runs,
+  then one eye's mark alone is in it, and the same eye's in every run.
+- Given the same program, when the player chooses the two pictures side by side, then both marks are in the capture,
+  the left eye's on the left, each picture whole and in its own proportions.
+- Given the same program, when the player chooses the two pictures combined,
+  then both marks are within one picture of the upper screen.
+- Given a replay of the program, when it is played in each of the three ways,
+  then the result is the same at every frame as when made.
+- Given the lower screen, when any of the three ways is chosen, then its picture is shown once and unchanged.
+- Given a build that shows the same eye's picture twice, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0016`][req16]: the 3DS is emulated.
+- Needs [`REQ-0167`][req167]: how the picture is drawn changes no emulated result.
+- Needs [`REQ-0381`][req381]: where the 3DS's two screens are shown.
+
+## Notes
+
+- Proposed as `provisional`: the design of the 3DS confirms it, by fixing which ways of combining are offered.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- No display that shows depth is needed for any check: each compares the picture Rustalgia hands to the display.
+  Whether the depth is seen through glasses or on such a display is not checked,
+  since that would be a check by eye on hardware the project does not have.
+- How the two pictures are combined, by colour or by line, is design.
+- Whether a game is told that depth is on, as the console's own slider told it, is for the design of the 3DS
+  (that the console has such a slider is from memory).
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r113-hard]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#what-makes-the-family-hard
+[r136-video]: ../../../research/emulators/nintendo/R1-36-azahar.mdx#video
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req167]: ../picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req169]: ../picture/REQ-0169-follow-a-picture-that-changes-shape.mdx
+[req381]: REQ-0381-start-a-two-screen-console-in-its-own-arrangement.mdx
