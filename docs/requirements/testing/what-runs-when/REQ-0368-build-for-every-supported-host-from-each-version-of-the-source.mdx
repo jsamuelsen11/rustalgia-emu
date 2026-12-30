@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Every version of Rustalgia's source from which a build is made must build for every [host][g-host]
-that Rustalgia supports.
+that [`REQ-0041`][req41]'s published list names for a release.
 
 ## Rationale
 
@@ -33,15 +33,17 @@ that Rustalgia supports.
   then every build is made with no error.
 - Given a version of the source in which a part used only on one host no longer compiles, when the check runs,
   then it fails and names the host.
-- Given a host for which no build was tried, when the result for that version is read,
-  then the version counts as failing.
+- Given a host for which no build was tried though the machine its build needs was at hand,
+  when the result for that version is read, then the version counts as failing.
+- Given a host whose build needs a machine that is not at hand, when the result for that version is read,
+  then the build is recorded as not run, with that reason, and the version is not failed for it.
 - Given the hosts that the release's published list of [`REQ-0041`][req41] names,
   when they are compared with the hosts built for, then no host in the list is missing.
 
 ## Dependencies
 
 - Serves [`REQ-0367`][req367]: a build must exist before any check can pass on it.
-- Needs [`REQ-0366`][req366]: a build that was not tried counts as failed.
+- Needs [`REQ-0366`][req366]: a build that was not tried counts as failed, or is recorded as not run.
 - Needs [`REQ-0041`][req41]: the published list of hosts.
 
 ## Notes
@@ -51,6 +53,10 @@ that Rustalgia supports.
   Until a host has its first build there is nothing for the check to build.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
+- The hosts are those a release is offered for, which [`REQ-0041`][req41] publishes.
+  A host that a requirement supports and for which no release is yet offered,
+  as Windows is while the project has no Windows computer, is not in that list,
+  and this file does not bind it until it is.
 - **Legal risk:** a build for an Apple host is made only on an Apple computer.
   Apple's agreement forbids running its software "on any non-Apple-branded computer or device",
   and a copy of Apple's kit on another machine "breaches it" (an inference of [`R4-11`][r411-rust]).
@@ -80,6 +86,6 @@ that Rustalgia supports.
 [req25]: ../../platforms/supported-devices/REQ-0025-run-on-iphone-and-ipad.mdx
 [req32]: ../../platforms/supported-devices/REQ-0032-run-in-a-web-browser.mdx
 [req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
-[req366]: REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req366]: REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req367]: REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
 [req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx

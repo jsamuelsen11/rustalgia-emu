@@ -15,8 +15,9 @@ date: 2026-12-29
 ## Statement
 
 A release of Rustalgia must be offered for a [host][g-host], and for a kind of processor of that host,
-only when the checks recorded as needing a device of that host have run on a device of that host and
-that kind of processor, and none of them that binds the release has failed there.
+only when each check recorded as needing a device of that host has run on a device of that host and
+that kind of processor, or is recorded as not run for want of something beside the device,
+and none of them that binds the release has failed there.
 
 ## Rationale
 
@@ -32,7 +33,8 @@ that kind of processor, and none of them that binds the release has failed there
   and for televisions "an emulator at 1 GB first, a real device before a television build ships" ([`R6-05`][r605-rec]).
   Nothing else is bought, so the rule has to say what follows where no device is at hand:
   the release is not offered there.
-- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-how]; [`R6-05`][r605-rec]; the owner's decisions of 2026-12-29.
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-how]; [`R6-05`][r605-rec];
+  the owner's instruction of 2026-12-29 that no check is made by hand.
 
 ## Acceptance criteria
 
@@ -58,9 +60,10 @@ that kind of processor, and none of them that binds the release has failed there
 ## Notes
 
 - Proposed as `provisional`: the first build for each host, run on the device the project then has, confirms it.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
-  and decided on the same day that no file may make a release depend on hardware that will not be bought.
-  So a host or a kind of processor with no device at hand is not offered, and nothing is bought to offer it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  That a host or a kind of processor with no device at hand is not offered, and that nothing is bought to offer it,
+  is the project's ruling, from what finished files record of each device below;
+  the pull request lists it for the owner.
 - No seed holds this.
   [`REQ-0214`][req214] and the guides of four sub-categories of `platforms` left to this item
   which devices the checks cover.
@@ -84,6 +87,12 @@ that kind of processor, and none of them that binds the release has failed there
     ("No note records that the project has either computer", [`REQ-0027`][req27]);
     an iPad ("no note records an iPad", [`REQ-0025`][req25]); and an Apple TV
     ("no note records that the project has an Apple TV", [`REQ-0031`][req31]).
+  - **Android on x86-64:** [`REQ-0026`][req26] supports it, and its check accepts "a 64-bit x86 device or emulator".
+    The project has no such device, and none is planned.
+    An emulator on the reference computer counts for every check but those of what a graphics chip draws,
+    of what a sound device plays, of sensors, and of heat ([`REQ-0370`][req370]).
+    Those are recorded as not run for want of a device,
+    so by this file no release is offered for Android on x86-64 until one is at hand.
 - So, until a device is at hand, owned or borrowed, a release is not offered for handhelds, for Windows, for an iPad,
   or for tvOS.
   A hosted computer that runs a host's system on its kind of processor is a device of that host for every check
@@ -109,8 +118,9 @@ that kind of processor, and none of them that binds the release has failed there
 [req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
-[req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
 [req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
 [req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx
 [req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx
+[req26]: ../../platforms/supported-devices/REQ-0026-run-on-android-phones-and-tablets.mdx

@@ -15,8 +15,8 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia must be able to run, on a device of every [host][g-host],
-every check recorded as needing a device of that host, from one start and with no person working the device,
-and give each check's result in a form a program can read.
+every check recorded as needing a device of that host, other than a measurement of speed,
+from one start and with no person working the device, and give each check's result in a form a program can read.
 
 ## Rationale
 
@@ -35,7 +35,8 @@ and give each check's result in a form a program can read.
 ## Acceptance criteria
 
 - Given a build for a host and a device of that host, when the checks are started once,
-  then every check recorded as needing a device of that host runs to its end with nothing touched on the device.
+  then every check recorded as needing a device of that host, other than a measurement of speed,
+  runs to its end with nothing touched on the device.
 - Given the run's end, when a program reads the results, then it finds a pass or a failure for each check,
   by the check's name.
 - Given a check that fails or never ends, when the run goes on, then the remaining checks still run,
@@ -86,5 +87,5 @@ and give each check's result in a form a program can read.
 [req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
 [req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
 [req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
-[req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx

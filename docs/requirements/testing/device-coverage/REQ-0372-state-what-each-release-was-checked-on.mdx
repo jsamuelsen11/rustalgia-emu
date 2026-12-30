@@ -15,8 +15,8 @@ date: 2026-12-29
 ## Statement
 
 Each release of Rustalgia must state, for each [host][g-host], every device its checks ran on, by model, system version,
-processor, and graphics chip with its driver's version, and everything that was not checked:
-each check recorded as not run, with its reason,
+processor, and graphics chip with its driver's version, and everything that was not shown:
+each check recorded as not run, with its reason, each failed check of a `should` or a `could` requirement,
 and each family of graphics chip of [`REQ-0371`][req371] that no check ran on.
 
 ## Rationale
@@ -29,12 +29,11 @@ and each family of graphics chip of [`REQ-0371`][req371] that no check ran on.
 - What served a run is not obvious from the device either;
   the research has the app log "which API and driver served each session,
   since silent fallback is common" ([`R3-05`][r305-rec]).
-- The owner decided on 2026-12-29 that no release waits for hardware that will not be bought:
-  a release need not be checked on every family of phone graphics chip,
-  and a check whose device is not at hand is recorded as not run.
-  In return the release says so.
+- The owner decided on 2026-12-29 that a release need not be checked on every family of phone graphics chip,
+  that nothing is bought for it, and that each release says what it was and was not checked on.
+  The same holds, by the project's ruling in [`REQ-0366`][req366], of a check whose device is not at hand.
   A gap that is published can be weighed; a hidden one cannot.
-- Source: [`R4-11`][r411-farm]; [`R3-05`][r305-rec]; the owner's decisions of 2026-12-29.
+- Source: [`R4-11`][r411-farm]; [`R3-05`][r305-rec]; the owner's decision of 2026-12-29.
 
 ## Acceptance criteria
 
@@ -51,6 +50,8 @@ and each family of graphics chip of [`REQ-0371`][req371] that no check ran on.
   with the computer it ran on, and not as a device.
 - Given the statement, when a program reads it, then it can take each device, each check not run,
   and each missed family from it without a person's help.
+- Given a release whose statement leaves out a device a check ran on, a check recorded as not run,
+  or a failed check of a `should` or a `could` requirement, when the release is checked, then the check fails.
 
 ## Dependencies
 
@@ -80,5 +81,5 @@ and each family of graphics chip of [`REQ-0371`][req371] that no check ran on.
 [r411-farm]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#device-farms-and-their-churn
 [req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
 [req303]: ../performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
-[req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx

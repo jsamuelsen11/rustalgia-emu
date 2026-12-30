@@ -35,7 +35,8 @@ or more than a stated length of machine time.
   and a schedule is a development decision.
 - Without a recorded reason, a slow or troublesome check drifts to "before a release" and is then run rarely.
   A closed list of reasons keeps the exceptions few (the project's judgement).
-- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-rec]; [`R4-10`][r410-impl]; the owner's decisions of 2026-12-29.
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-rec]; [`R4-10`][r410-impl];
+  the owner's agreement of 2026-12-29 to the list of files.
 
 ## Acceptance criteria
 
@@ -50,9 +51,12 @@ or more than a stated length of machine time.
   and the time the check takes, which is above it.
 - Given a check recorded as binding only a release with no reason, or with a reason that is not one of the three,
   when the record is checked, then the check of the record fails.
-- Given a release, when its result is read, then every check of a `must` requirement, of both kinds,
-  counts as passed for the build released or is recorded as not run with its reason,
-  and none is recorded as not run that binds a host the release is offered for and whose device is at hand.
+- Given a release and each host it is offered for, when its result is read,
+  then every check of a `must` requirement that binds that host, of both kinds, counts as passed for the build released,
+  or is recorded as not run with its reason, and none is recorded as not run for which the device,
+  and whatever else the check needs, is at hand.
+- Given a release for which a check of a `must` requirement that needs a device of one host counts as failed,
+  when its result is read, then the release fails for that host and for no other.
 - Given a release for which a check of a `should` or a `could` requirement counts as failed, when its result is read,
   then the release is not failed for it, and the release states the failure.
 
@@ -65,11 +69,14 @@ or more than a stated length of machine time.
 - The owner decided on 2026-12-28 that a rule about the work is written as a quality of a build or of a release.
   "On every pull request", required checks, what blocks a merge, and which checks run at night are how the work is done,
   and are turned down here as development decisions; ADR 0016 holds the gates.
-- The owner decided on 2026-12-29 that no file may make a release depend on hardware that will not be bought.
-  So a check whose device is awaited or not at hand is recorded as not run and does not fail a release,
-  and the failed check of a `should` or a `could` requirement is stated and does not fail one either:
+- A check whose device is awaited or not at hand is recorded as not run and fails no release.
+  That is the project's ruling, which [`REQ-0366`][req366] holds and the pull request lists for the owner.
+  The failed check of a `should` or a `could` requirement is stated and fails no release either:
   the template says of a `should` that "a release can ship without it".
+  The last three criteria state these for a release; the statement speaks of every build, and a release is a build.
   [`REQ-0372`][req372] has the release state both.
+- A failed check that needs a device of one host withholds that host only, as [`REQ-0369`][req369] says.
+  A failed check that needs no device fails the release for every host.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
   [`REQ-0187`][req187], [`REQ-0190`][req190],
@@ -94,6 +101,7 @@ or more than a stated length of machine time.
 [req165]: ../../project-and-engineering/guarding-checks/REQ-0165-refuse-what-an-agent-may-not-read.mdx
 [req187]: ../../project-and-engineering/code-rules/REQ-0187-test-every-named-part-for-memory-faults.mdx
 [req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
-[req366]: REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req366]: REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req372]: ../device-coverage/REQ-0372-state-what-each-release-was-checked-on.mdx
 [req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx
+[req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx

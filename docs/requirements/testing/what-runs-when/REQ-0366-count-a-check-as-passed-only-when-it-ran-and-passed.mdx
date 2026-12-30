@@ -1,6 +1,6 @@
 ---
 id: REQ-0366
-title: Count a check that did not run as failed
+title: Count a check as passed only when it ran and passed
 category: testing
 subcategory: what-runs-when
 level: high
@@ -10,12 +10,12 @@ status: draft
 date: 2026-12-29
 ---
 
-# Count a check that did not run as failed
+# Count a check as passed only when it ran and passed
 
 ## Statement
 
 A check that a requirement names must count as passed for a build of Rustalgia only when it ran on that build,
-or on one that [`REQ-0188`][req188] shows to give the same emulated result, and gave a pass; a check that did not run,
+or on another build that the check's own requirement lets stand for it, and gave a pass; a check that did not run,
 gave no result, or gave two results on one build must count as failed,
 unless the device or machine it needs is awaited or not at hand, when it must be recorded as not run, with that reason.
 
@@ -29,22 +29,26 @@ unless the device or machine it needs is awaited or not at hand, when it must be
   The research has "flaky results failing" ([`R4-10`][r410-rec]),
   and [`REQ-0293`][req293] counts as failed an accuracy test that gives two verdicts on one build;
   this file extends that to every check.
-- Some checks need a machine the project does not have, and the owner buys none for a check.
-  Such a check cannot fail a build for ever, and must not be passed off as run either: it gets a third outcome,
-  which a release then states (the owner's decision of 2026-12-29).
-- Tests cannot always run on the build a player receives,
-  so [`REQ-0295`][req295] already lets a result come from a build
-  that [`REQ-0188`][req188] shows to give the same emulated result; this file does the same.
-- Source: [`R4-10`][r410-gate]; [`R4-10`][r410-rec]; [`REQ-0293`][req293]; [`REQ-0295`][req295];
-  the owner's decisions of 2026-12-29.
+- Some checks need a machine the project does not have, and finished files already record that none is bought for them:
+  a handheld with two screens, "the project has none, and none is to be bought" ([`REQ-0214`][req214]); a handheld,
+  "the project has none, and the owner does not plan to buy one" ([`REQ-0030`][req30]).
+  Such a check cannot fail every build for ever, and must not be passed off as run either, so it gets a third outcome
+  (the project's ruling, from those files).
+- Some checks cannot run on the build a player receives.
+  Each requirement says for its own check whether another build may stand in, and on what terms,
+  since what makes two builds alike differs from check to check (the project's judgement).
+- Source: [`R4-10`][r410-gate]; [`R4-10`][r410-rec]; [`REQ-0293`][req293]; [`REQ-0214`][req214]; [`REQ-0030`][req30];
+  the owner's decision of 2026-12-29 that this file is written, with the rule on two results.
+  No research note holds the third outcome; the project's judgement.
 
 ## Acceptance criteria
 
 - Given a build and a check that ran on it and gave a pass, when the build's result is read,
   then the check counts as passed.
-- Given a check that ran and passed on a build made for testing
-  that [`REQ-0188`][req188] shows to give the same emulated result as the build in question, when the result is read,
-  then the check counts as passed.
+- Given a check whose requirement lets another build stand for the build in question, on stated terms,
+  and a run that passed on a build that meets those terms, when the result is read, then the check counts as passed.
+- Given a check whose requirement names no other build that may stand in, and a run that passed on another build,
+  when the result is read, then that run does not count.
 - Given a check that was skipped though the device or machine it needs was at hand,
   or that was started and ended with no result, when the build's result is read, then the check counts as failed,
   and the result names it.
@@ -57,20 +61,24 @@ unless the device or machine it needs is awaited or not at hand, when it must be
   or with a reason other than a device or machine that is awaited or not at hand, when the record is checked,
   then the check counts as failed.
 
-## Dependencies
-
-- Needs [`REQ-0188`][req188]: when two builds give the same emulated result.
-
 ## Notes
 
 - This file takes up a case of issue 265, a rule that ADR 0016 holds and no seed states:
   "A check that was skipped counts as failed".
   The owner decided on 2026-12-29 that the need is written here, with two results on one build also counting as failed,
   and that how the checks are made to fail stays in the ADR.
-- The owner decided on the same day that no file may make a release depend on hardware that will not be bought.
-  So a check is "not run" where its requirement says its device or machine is awaited,
+- The third outcome, "not run", is the project's ruling and not a decision the owner has made;
+  the pull request lists it for the owner.
+  It follows from what the finished files above record:
+  no file may make a release depend on hardware that will not be bought.
+  A check is "not run" where its requirement says its device or machine is awaited,
   as a `provisional` file does when it names the run that confirms it, or is not at hand.
-  The statement is one need: what a check's outcome is, of three.
+- The statement is one need: what a check's outcome is, of three.
+- Two requirements let another build stand for the one checked today.
+  [`REQ-0295`][req295] lets an accuracy test's result come from a build shown to give the same emulated result,
+  and [`REQ-0375`][req375] lets a run of generated input count where the code fed is the same.
+  A check of speed or of delay has no such allowance:
+  [`REQ-0302`][req302] counts a measurement only of a build made as a release is made.
 - What a check that was not run means for a release is [`REQ-0367`][req367]'s,
   what it means for a host is [`REQ-0369`][req369]'s, and [`REQ-0372`][req372] has each release state it.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
@@ -86,10 +94,13 @@ unless the device or machine it needs is awaited or not at hand, when it must be
 
 [r410-gate]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-gates-a-merge
 [r410-rec]: ../../../research/topics/rust-stack/R4-10-testing.mdx#recommendation
-[req188]: ../../project-and-engineering/code-rules/REQ-0188-give-the-same-result-whatever-a-build-contains.mdx
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
 [req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
 [req293]: ../accuracy-gate/REQ-0293-end-every-accuracy-test-within-a-limit-of-emulated-time.mdx
 [req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
+[req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
 [req367]: REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
 [req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
 [req372]: ../device-coverage/REQ-0372-state-what-each-release-was-checked-on.mdx
+[req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx
