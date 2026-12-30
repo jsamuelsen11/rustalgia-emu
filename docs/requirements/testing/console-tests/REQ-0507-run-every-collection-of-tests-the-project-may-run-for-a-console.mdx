@@ -1,0 +1,124 @@
+---
+id: REQ-0507
+title: Run every collection of tests the project may run for a console
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run every collection of tests the project may run for a console
+
+## Statement
+
+For every collection of tests that Rustalgia's record of collections names as one the project may fetch and run and
+as measuring a console that Rustalgia emulates, or a processor of one,
+each test of the collection must be among that console's [accuracy tests][g-acc] or be left out with a recorded reason.
+A collection is a published set of test programs or test vectors that has one source,
+and the record of collections names each one the project has judged, at a version, with what it measures.
+
+## Rationale
+
+- A floor of kept outcomes can be met by choosing the tests.
+  [`REQ-0289`][req289] holds each accuracy test to its recorded outcome,
+  and a console looks sound if the collections it would fail are never added.
+- The studied emulators show the habit: "in most studied emulators tests do not block a merge" ([`R4-10`][r410-sum]),
+  and console test programs "run in CI in five of 30 projects" (as [`R4-10`][r410-settled] gives another note's count).
+  The research recommends the other course, "public suites as required checks"
+  ([`R4-10`][r410-settled], of [`R2-15`][r215-rec]).
+- Not every test of a usable collection can be run, so the rule needs a way out that leaves a trace.
+  "Open repositories hold mixed content, so a whole-repository copy imports it"
+  (an inference of [`R4-10`][r410-content]):
+  one Game Boy Advance collection is to be fetched "without the closed `bios` folder" ([`R4-10`][r410-impl]),
+  and one collection's file names "carry the console models a test should pass on" ([`R4-10`][r410-content]),
+  so some of its tests are for models Rustalgia may not emulate.
+- A collection the project may not use is out by another rule, and stays out here: "blargg's NES tests,
+  which R2-15 named, carry no licence and stay outside the gate" ([`R4-10`][r410-impl]).
+- Source: [`R4-10`][r410-sum]; [`R4-10`][r410-settled]; [`R4-10`][r410-content]; [`R4-10`][r410-impl];
+  [`R2-15`][r215-rec]; [`REQ-0289`][req289]; the owner's agreement of 2026-12-30 to the list of files for this item.
+
+## Acceptance criteria
+
+- Given the record of collections, when it is read, then each entry names the collection's source and version,
+  the consoles and processors it measures, and whether the project may fetch and run it.
+- Given an entry that the project may fetch and run and that measures a console in the build,
+  and the tests that the collection itself lists at the recorded version, when the console's accuracy tests are read,
+  then each listed test is among them, or the record gives a reason that names it or the group of tests it belongs to.
+- Given such an entry with a listed test that is neither among the console's accuracy tests nor covered by a reason,
+  when the record is checked, then the check fails, and the result names the collection and the test.
+- Given an accuracy test whose own record names a collection as its source, when the record of collections is read,
+  then it holds an entry for that collection at that version; if it holds none, the check fails and names the test.
+- Given an entry that says the project may fetch and run a collection,
+  when the records of [`REQ-0376`][req376] are read,
+  then they hold the collection's licence and the place it is fetched from;
+  an entry with no such record fails the check.
+
+## Dependencies
+
+- Serves [`REQ-0289`][req289]: its floor is of the tests a console has, and this file says which it must have.
+- Needs [`REQ-0292`][req292]: the record of each accuracy test, with its source and version.
+- Needs [`REQ-0376`][req376]: which test content the project may keep, and which it may only fetch.
+- Needs [`REQ-0157`][req157]: the recorded judgement of every source.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list spoke of "the project's record of sources"; that record does not say what a collection measures,
+  so the statement asks for a record of collections that does.
+  That is the project's judgement.
+- [`REQ-0292`][req292] left this to the item: "Which collections are recorded for which console is for RQ4-02."
+  The answer is a rule and a record, and no list in a requirement: a list of collections would age.
+- **A limit of the checks:** a usable collection that nobody has entered in the record is not caught.
+  The fourth criterion catches the other direction, a test whose collection has no entry.
+  The research's survey of test collections, which counts 43 ([`R4-10`][r410-content]), is where the record starts.
+- This file asks that the tests are run and recorded, and not that they pass.
+  A test may be an expected failure with its reason under [`REQ-0292`][req292];
+  [`REQ-0289`][req289] holds its outcome and [`REQ-0290`][req290] asks for the passes.
+- A reason for leaving a test out is recorded, and no check here judges whether it is a good one.
+  The reasons the research gives are a part of a collection that the project may not hold,
+  a test for a console model that Rustalgia does not emulate, a test that needs firmware,
+  which [`REQ-0294`][req294] shuts out, and a test that gives no verdict of its own.
+- Whether a collection is kept in the repository or fetched when a test runs is [`REQ-0376`][req376]'s,
+  and [`REQ-0377`][req377] shows that what was fetched is what the record names.
+- **Legal risk:** a collection's licence decides whether it may be used at all, and the research found many without one:
+  of the 43 collections it counts, "about ten carry no licence", and "A suite with no licence grants no right to copy"
+  (an inference of [`R4-10`][r410-content]).
+  A collection entered here as usable on a misread licence would put content the project may not copy into its tests.
+  The fifth criterion ties each entry to the licence record,
+  and a collection with no stated licence is never entered as usable.
+- **Some consoles have little or nothing that this file reaches.**
+  "Free content covers the Game Boy, NES, and GBA; no candidate was found for a disc system"
+  ([`R2-15`][r215-store]; it searched only the sources that section names),
+  and "PSP has no open suite at all" (an inference of [`R4-10`][r410-content];
+  another note records two open sources for it, as [`R6-01`][r601-oracle] points out).
+  For those consoles the tests are the project's own, as [`REQ-0506`][req506] asks.
+- No seed holds this.
+- Proposed as `provisional`: the first console built shows
+  that a collection's own list of its tests can be read by a program at a recorded version,
+  as the second criterion needs.
+- Every check reads records on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-rec]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#recommendation
+[r215-store]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#test-content-that-may-be-stored-and-run
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-impl]: ../../../research/topics/rust-stack/R4-10-testing.mdx#implications-for-rustalgia
+[r410-settled]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-approved-notes-already-settle
+[r410-sum]: ../../../research/topics/rust-stack/R4-10-testing.mdx#summary
+[r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles
+[req157]: ../../project-and-engineering/what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req290]: ../accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req294]: ../accuracy-gate/REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req377]: ../test-content/REQ-0377-run-each-test-on-exactly-the-content-its-record-names.mdx
+[req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx

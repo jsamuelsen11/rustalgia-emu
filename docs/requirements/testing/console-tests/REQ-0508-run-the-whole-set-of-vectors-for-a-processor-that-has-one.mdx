@@ -1,0 +1,129 @@
+---
+id: REQ-0508
+title: Run the whole set of vectors for a processor that has one
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run the whole set of vectors for a processor that has one
+
+## Statement
+
+For every emulated processor that has a set of [test vectors][g-vec] the project may fetch and run,
+Rustalgia must run the processor on every vector of the set, compare everything the vector records,
+the accesses to the bus among it, and record the outcome of each vector as an [accuracy test][g-acc]'s is recorded.
+A set of vectors is a collection, in the record of collections,
+that gives vectors for each instruction of one processor.
+
+## Rationale
+
+- [`REQ-0503`][req503] asks for one passing test of each instruction.
+  A set of vectors gives far more: one set "has one file per opcode, 1,000 tests each,
+  with initial and final state and a bus sample per M-cycle",
+  and another "has 10,000 tests per opcode" ([`R4-10`][r410-content]).
+  A fault that shows on one operand in a thousand passes a single test.
+- The bus is the part worth having.
+  "A set made by an emulator measures agreement with that emulator"; "its value is the per-cycle bus data,
+  which catches timing faults an end-state check misses" (the second an inference; [`R2-15`][r215-vec]).
+  The research's own plan is that the first processor spike "runs SingleStepTests vectors with per-cycle bus checks"
+  ([`R2-15`][r215-imp]).
+- It has been done once here: the spikes "matched all 500,000 SingleStepTests sm83 states" ([`R6-01`][r601-oracle]).
+- The sets are not a real console's word.
+  "So no console processor has a hardware-made set"
+  (an inference of [`R2-15`][r215-vec]);
+  one set "was generated with MAME's microcoded core and inherits its bugs",
+  and another "calls itself experimental" ([`R4-10`][r410-content]).
+  So a vector that fails may be the set's fault, and what is asked is that every vector is run and its outcome kept,
+  not that every one passes.
+- Only some processors have such a set: "Only the Game Boy, NES,
+  and SNES have both a hardware-oracle ROM suite and a full processor vector set that may be vendored;
+  the Game Boy Advance's vectors are experimental" (an inference of [`R4-10`][r410-content]).
+- Source: [`R4-10`][r410-content]; [`R2-15`][r215-vec]; [`R2-15`][r215-imp]; [`R6-01`][r601-oracle];
+  [`REQ-0503`][req503]; the owner's agreement of 2026-12-30 to the list of files for this item.
+
+## Acceptance criteria
+
+- Given a processor in a build and a set of vectors that the record of collections names for it,
+  when the build's result is read, then it holds one outcome for every vector of the set at the recorded version.
+- Given a vector that records the processor's accesses to the bus cycle by cycle,
+  and an emulated processor that ends the vector in the recorded state but makes one access in another cycle,
+  or to another address, or with another value, when the vector runs, then its outcome is a failure.
+- Given a vector of a set that records the order of the accesses and not their cycles,
+  and an emulated processor that ends in the recorded state but makes two accesses in the other order,
+  when the vector runs, then its outcome is a failure.
+- Given a set of which only some vectors ran on a build, when the build's result is read,
+  then the check counts as failed for that build, as [`REQ-0366`][req366] has it.
+- Given a vector of such a set, when the records of the processor's accuracy tests are read,
+  then the vector is among them, under the record of its set, so that [`REQ-0289`][req289] holds its outcome.
+
+## Dependencies
+
+- Serves [`REQ-0503`][req503]: a test of every instruction, which a whole set gives many times over.
+- Needs [`REQ-0507`][req507]: the record of collections, which names the sets the project may fetch and run.
+- Needs [`REQ-0289`][req289]: the recorded outcome of each test is kept from release to release.
+- Needs [`REQ-0292`][req292]: the record of an expected failure and its reason.
+- Needs [`REQ-0366`][req366]: when a check counts as passed for a build.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+- **Every vector is run and recorded; not every vector must pass.**
+  That is the project's ruling, shown to the owner with the list on 2026-12-30.
+  The outcomes may not get worse: under [`REQ-0289`][req289] "a release must pass every accuracy test
+  that an earlier release passed, unless the test has been withdrawn with a stated reason",
+  and that file "speaks of each test, since a count lets one test be traded for another".
+  So each vector is held one by one.
+- A vector's record need not be written out by hand for each of half a million vectors.
+  What a set's vectors share, such as source, version, and licence, is recorded once for the set;
+  what is kept for each vector is its outcome and, where it is an expected failure, the reason.
+  That reading of [`REQ-0292`][req292] is the project's.
+- This file reaches a processor only where a set exists that the project may use.
+  For a processor with none, [`REQ-0503`][req503]'s one test of each instruction stands alone,
+  and [`REQ-0506`][req506] asks for an accuracy test of the processor in its console.
+- [`REQ-0495`][req495] and [`REQ-0503`][req503] left to this item which sets of vectors a processor must pass.
+  This file names no set: the record of collections does.
+- A set is large: "one CPU's vector set runs to about 1 GB" ([`R4-10`][r410-sum]), so it is fetched and not kept,
+  which is [`REQ-0376`][req376]'s matter, and [`REQ-0377`][req377] shows that what was fetched is what the record names.
+  If a whole run takes more machine time than the length [`REQ-0367`][req367] states,
+  that file lets the check bind a release only, with the reason recorded; this file does not set that.
+- **Legal risk:** a set may be used only under its licence.
+  The research read one set's licence,
+  which lets the files be copied on the condition that "The above copyright notice
+  and this permission notice shall be included in all copies
+  or substantial portions of the Software." ([`R4-10`][r410-content]).
+  The licence of each other set is not recorded in the research and is judged when the set is entered.
+- Comparing two ways of running one processor with each other is [`REQ-0299`][req299]'s.
+- No seed holds this.
+- Proposed as `provisional`: the first processor built
+  that has such a set shows how long a whole run takes on the reference computer and that an outcome can be kept
+  for each vector.
+- Every check runs on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[g-vec]: ../../../glossary/terms.mdx#test-vector
+[r215-imp]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#implications-for-rustalgia
+[r215-vec]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#processor-test-vectors
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-sum]: ../../../research/topics/rust-stack/R4-10-testing.mdx#summary
+[r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req299]: ../determinism-checks/REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req377]: ../test-content/REQ-0377-run-each-test-on-exactly-the-content-its-record-names.mdx
+[req495]: ../kinds-of-test/REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
+[req503]: ../kinds-of-test/REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx
+[req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
+[req507]: REQ-0507-run-every-collection-of-tests-the-project-may-run-for-a-console.mdx

@@ -1,0 +1,97 @@
+---
+id: REQ-0509
+title: Run a console's tests at each timing it runs at
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run a console's tests at each timing it runs at
+
+## Statement
+
+A console that Rustalgia runs at more than one timing must be held, at each of its timings,
+to every check that [`REQ-0504`][req504] holds it to,
+with a test whose expected result holds for one timing run and counted at that timing only.
+A timing is one of the sets of frame rate, lines in a frame, and clock rates that the console was sold with.
+
+## Rationale
+
+- A console of another region is another machine in time.
+  On the NES the master clock "is about 24% higher on PAL than on NTSC",
+  "so region is a machine parameter (inference)" ([`R1-01`][r101-time]),
+  and [`REQ-0380`][req380] has a game run at the timing of its region.
+- Tests written on one such machine say nothing sure of the other.
+  The research says of consoles that differ by revision: "So a pass is a pass on a named model (inference)"
+  ([`R2-15`][r215-oracle]), and of one collection whose file names carry the models a test should pass on, "so a
+  manifest entry needs a model field (inference)" ([`R4-10`][r410-content]).
+  The same holds between timings: a test that counts the cycles in a frame expects another count at each.
+- Without this, every check could run at one timing, and a fault that shows only at the other,
+  such as a wrong count of lines in a frame, would be found by players.
+  And a test made for one timing, run at the other, would fail for no fault of the emulation, or pass by chance.
+- Source: [`R1-01`][r101-time]; [`R2-15`][r215-oracle]; [`R4-10`][r410-content]; [`REQ-0380`][req380];
+  the owner's agreement of 2026-12-30 to the list of files for this item.
+  No research note says that a console's tests are run at each timing; that is the project's judgement.
+
+## Acceptance criteria
+
+- Given a console that the published description of what Rustalgia emulates names as having several timings,
+  as [`REQ-0380`][req380] has it name them,
+  and a check that [`REQ-0504`][req504] holds the console to and whose record names no timing,
+  when the build's result is read, then it holds an outcome of that check for the console at each of its timings.
+- Given a test of such a console whose record names the timing its expected result holds for,
+  when the build's result is read, then the test was run at that timing and its outcome is counted there,
+  and no outcome of it is counted at another timing.
+- Given a build whose result holds outcomes for such a console at one of its timings only, when the result is read,
+  then the check counts as failed, and the result names the console and the timing left out.
+
+## Dependencies
+
+- Serves [`REQ-0504`][req504]: the checks a console is held to, here at each of its timings.
+- Needs [`REQ-0380`][req380]: every console is named as having one timing or several.
+- Needs [`REQ-0292`][req292]: the record of each accuracy test, to which this file adds the timing a result holds for.
+- Needs [`REQ-0366`][req366]: when a check counts as passed for a build.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list said "runs from more than one clock"; the statement says "timing", as [`REQ-0380`][req380] does,
+  and the list's "passes" became "held to", since [`REQ-0504`][req504] is what makes a check binding.
+- [`REQ-0292`][req292] has each test record "the console model that result holds for".
+  A timing is not a model in the console files:
+  the Genesis is emulated "as one model" and plays a game "in any region" ([`REQ-0014`][req14]).
+  So the timing is a second thing a test's record may name, and this file asks for it only where a result depends on it.
+- [`REQ-0290`][req290]'s second check leaves a test for another model uncounted; this file does the like for a timing.
+  It does not lean on that file, which is a `should`.
+- Which consoles have several timings is [`REQ-0380`][req380]'s to name, and this file names none.
+  That file gives the research's figures for five consoles and takes the rest from memory.
+- No check here finds a test whose result depends on the timing while its record names none.
+  Such a test is run at each timing, and fails at one; its record is then corrected, or the failure is a real one.
+- **A limit:** this does not ask that every chip is measured at every timing.
+  [`REQ-0506`][req506] asks for one accuracy test of each chip, at any timing.
+  Test programs made for the second timing of a console are few, as far as the research shows; it counts none.
+- No seed holds this.
+- Proposed as `provisional`: the first console built that has more than one timing shows
+  that a check can be run at each, and how much longer the run takes.
+- Every check runs on the reference computer, which the owner has, with test content that [`REQ-0376`][req376] allows.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
+[r215-oracle]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#oracles-what-a-pass-is-measured-against
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[req14]: ../../emulation/consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req290]: ../accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req380]: ../../emulation/console-own-needs/REQ-0380-run-a-game-at-the-timing-of-its-region.mdx
+[req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
+[req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx

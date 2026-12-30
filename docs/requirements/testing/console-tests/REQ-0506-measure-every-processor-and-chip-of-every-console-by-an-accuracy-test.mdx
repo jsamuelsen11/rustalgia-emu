@@ -1,0 +1,112 @@
+---
+id: REQ-0506
+title: Measure every processor and chip of every console by an accuracy test
+category: testing
+subcategory: console-tests
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Measure every processor and chip of every console by an accuracy test
+
+## Statement
+
+Every processor and every emulated chip of every console
+that Rustalgia emulates must have at least one [accuracy test][g-acc] of that console that is recorded as measuring it
+and whose expected result was not taken from Rustalgia's own earlier output.
+An emulated chip is each device that the emulation of a console names among what that console is made of.
+
+## Rationale
+
+- [`REQ-0289`][req289] keeps each accuracy test at its recorded outcome, and says nothing of how many tests there are:
+  "a console that passes three tests and keeps passing them meets it", as [`REQ-0290`][req290] puts it.
+  A console whose sound chip no test measures can be wrong in its sound in every release, and no check reports it.
+- The published tests are uneven.
+  The research grades five consoles as having "One suite or a test per area; few published results",
+  and six as having "No published hardware-referenced results"
+  ([`R6-01`][r601-oracle]; the grades are that note's own judgement, an inference).
+  For a disc console it found no free content at all: "no candidate was found for a disc system"
+  ([`R2-15`][r215-store]; it searched only the sources that section names).
+- So for many chips the test is one the project writes.
+  The research allows for that: "Behaviours whose ROMs give no verdict are covered by unit tests instead" in one studied
+  emulator ([`R4-10`][r410-frame]), and "Building content from pinned sources in CI avoids storing binaries" (an
+  inference of [`R2-15`][r215-store]).
+- A pass against Rustalgia's own earlier output shows only that nothing changed ([`REQ-0501`][req501]),
+  so such a test does not show that a chip is measured.
+- Source: [`R6-01`][r601-oracle]; [`R2-15`][r215-store]; [`R4-10`][r410-frame]; [`REQ-0289`][req289];
+  [`REQ-0290`][req290]; [`REQ-0501`][req501]; the owner's agreement of 2026-12-30 to the list of files for this item.
+  No research note asks for a test of each chip; that is the project's judgement.
+
+## Acceptance criteria
+
+- Given a console in a build, and the processors and chips that its emulation names,
+  when the record of its accuracy tests is read,
+  then each processor and each chip is named by at least one test as what that test measures.
+- Given a test that is counted here, when its record is read, then its expected result is recorded,
+  as [`REQ-0501`][req501] has it, as taken from a reference outside Rustalgia.
+- Given a console with a processor or a chip that no counted test names, when the build's result is read,
+  then the build counts as failing, and the result names the console and the processor or chip.
+- Given a test recorded for one console that names a chip of another, when a console is judged,
+  then the test is not counted for the second console.
+- Given a counted test that is recorded as an expected failure, when the record is read, then it gives the reason,
+  as [`REQ-0292`][req292] asks, and the test still counts here.
+
+## Dependencies
+
+- Serves [`REQ-0289`][req289]: a floor of kept outcomes says something only where every chip has an outcome to keep.
+- Needs [`REQ-0292`][req292]: the record of each accuracy test, to which this file adds what the test measures.
+- Needs [`REQ-0495`][req495]: the processors and chips that a console's emulation names.
+- Needs [`REQ-0501`][req501]: the record of where an expected result was taken from.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list named "its processors, its picture, its sound, its input, its timers, and each other chip";
+  the statement says "every processor and every emulated chip", in the words of [`REQ-0495`][req495],
+  since which devices a console is made of is for its emulation to name.
+  The list did not shut out a test measured against Rustalgia's own output; the statement does,
+  as [`REQ-0503`][req503] does for an instruction, and that is the project's judgement.
+- **Where no collection the project may use measures a chip, the project writes its own test program.**
+  That is the project's ruling, shown to the owner with the list on 2026-12-30.
+  Such a test is an accuracy test by the glossary's definition, "a test that is the project's own",
+  and its expected result is taken from a published description of the chip, or from another emulator;
+  its record says which, and [`REQ-0291`][req291] has the level of a console with no test taken from a real console
+  stated beside what each test is measured against.
+- This asks that a test exists and is recorded, and not that it passes.
+  A test may be an expected failure with its reason; [`REQ-0289`][req289] holds its outcome,
+  and [`REQ-0290`][req290] asks for the passes where a real console is the measure.
+- A test's record is taken at its word for what it measures.
+  No check here changes a chip to see whether the test notices; the first console built shows whether more is needed.
+- [`REQ-0495`][req495] asks for a unit test of each processor and chip alone.
+  This file asks for a test of it in its console, measured against something outside Rustalgia; one test can be both.
+- [`REQ-0289`][req289], [`REQ-0290`][req290], and [`REQ-0291`][req291] left to this item which tests bind which console.
+  This file, [`REQ-0504`][req504], and [`REQ-0507`][req507] are the answer: no list of tests, and three rules.
+- No seed holds this.
+- Proposed as `provisional`: the first console built shows that its emulation names its chips in a form a check reads,
+  and that a test's record can say what it measures.
+- Every check runs on the reference computer, which the owner has.
+  The test content is what [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game, a firmware file,
+  or a key, as [`REQ-0294`][req294] holds for every accuracy test.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-store]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#test-content-that-may-be-stored-and-run
+[r410-frame]: ../../../research/topics/rust-stack/R4-10-testing.mdx#frame-and-audio-comparison
+[r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req290]: ../accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx
+[req291]: ../accuracy-gate/REQ-0291-state-the-accuracy-of-a-console-no-test-checks-against-hardware.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req294]: ../accuracy-gate/REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req495]: ../kinds-of-test/REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
+[req501]: ../kinds-of-test/REQ-0501-count-a-comparison-with-rustalgias-own-earlier-output-only-as-a-sign-of-change.mdx
+[req503]: ../kinds-of-test/REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx
+[req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
+[req507]: REQ-0507-run-every-collection-of-tests-the-project-may-run-for-a-console.mdx
