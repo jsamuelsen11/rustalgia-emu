@@ -1,0 +1,75 @@
+---
+id: REQ-0388
+title: Turn the DS's screens for a game held sideways
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Turn the DS's screens for a game held sideways
+
+## Statement
+
+Rustalgia should let the player turn both screens of the DS a quarter turn to either side,
+with the screens then side by side as on a console held that way, and with touch following the turn.
+
+## Rationale
+
+- Some DS games are made to be played with the console turned on its side and held like an open book,
+  so their pictures are drawn sideways (from memory).
+  Shown unturned, such a game has to be read with the head tilted, and its touch controls point the wrong way
+  (inference; this file's).
+- A device Rustalgia runs on cannot always be turned: a television and a computer's display stay as they are.
+  So the turning has to be something the player chooses (inference).
+- [`REQ-0213`][req213] sets the arrangements every two-screen console shares,
+  and leaves "one console's own layouts" to this item; [`REQ-0004`][req4] did the same.
+- Source: no research note; the project's judgement.
+  [`REQ-0213`][req213]; [`REQ-0004`][req4].
+
+## Acceptance criteria
+
+- Given a DS test program that draws a different picture on each screen, with an arrow that points up,
+  when the player turns the screens a quarter turn to the left and the window is captured, then both arrows point left,
+  the two pictures are side by side, and each is whole and in its own proportions.
+- Given the same program, when the player turns the screens to the right,
+  then both arrows point right and the two pictures have changed sides.
+- Given a test program that reports the point touched, when the screens are turned either way,
+  then a press on each corner of the touch screen's picture gives the report of that corner of the emulated screen.
+- Given a replay, when it is played with the screens turned, then the result is the same at every frame as when made.
+- Given a choice of turn made for one game, when another DS game is opened, then its screens are not turned.
+- Given a build that turns the pictures and leaves touch unturned, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0213`][req213]: the player arranges two screens; a turn is one more arrangement, for the DS alone.
+- Needs [`REQ-0179`][req179]: a touch lands on the emulated screen wherever its picture is.
+- Needs [`REQ-0167`][req167]: how the picture is drawn changes no emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the DS confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- No research note supports this file, and it is put to the owner by name in its pull request.
+  That such games exist, and which side each is turned to, are from memory.
+- Which game is held which way is not told to the player from a list:
+  [`REQ-0204`][req204] forbids data about a particular game that is not a fact of its hardware.
+  The player chooses.
+- The arrangement a DS game starts in is [`REQ-0381`][req381]'s.
+- Turning the picture when a phone itself is turned is for the life-cycle requirements, not this file.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[req167]: ../picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req179]: ../accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req213]: ../../platforms/showing-the-picture/REQ-0213-let-the-player-arrange-two-screens.mdx
+[req381]: REQ-0381-start-a-two-screen-console-in-its-own-arrangement.mdx
+[req4]: ../consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

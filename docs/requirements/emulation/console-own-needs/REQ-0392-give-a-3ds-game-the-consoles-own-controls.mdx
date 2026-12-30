@@ -1,0 +1,82 @@
+---
+id: REQ-0392
+title: Give a 3DS game the console's own controls
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give a 3DS game the console's own controls
+
+## Statement
+
+Rustalgia must give a 3DS game every control of the console itself: its buttons, the Circle Pad, the touch screen,
+and the second stick and the two further shoulder buttons of the New 3DS.
+
+## Rationale
+
+- The 3DS's controls are built into the console, so there is no standard pad to plug in:
+  what the console has is the whole list.
+  On the console "a system module writes buttons, Circle Pad, touch,
+  and motion into shared-memory ring buffers" ([`R1-03`][r103-input]).
+- The New 3DS added controls that some games need.
+  One studied emulator had a "New 3DS mode" "with the C-Stick and ZL and ZR" ([`R1-13`][r113-hard]),
+  and [`REQ-0016`][req16] has Rustalgia play games made for the New 3DS.
+- A game cannot be played without its controls, so this is a `must`,
+  under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
+- [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
+- Source: [`R1-03`][r103-input]; [`R1-13`][r113-hard]; [`REQ-0016`][req16]; [`REQ-0175`][req175].
+
+## Acceptance criteria
+
+- Given a 3DS test program that reports every control it reads,
+  when each button of the console is pressed and let go in turn, then the program reports each press and each release,
+  and no other.
+- Given the same program, when the Circle Pad is held at rest, fully to each of eight directions, and half way to one,
+  then the program reports the centre, the full value of each direction, and a value between for the half.
+- Given the same program, when the second stick is moved and each of the two further shoulder buttons is pressed,
+  then the program reports each.
+- Given the same program, when each corner of the touch screen's picture is pressed,
+  then the program reports that corner.
+- Given a replay in which every control was used, when it is played,
+  then the result is the same at every frame as when made.
+- Given a build that gives a game no second stick, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0016`][req16]: the 3DS is emulated, with what the New 3DS added.
+- Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
+- Needs [`REQ-0179`][req179]: a touch on an emulated screen.
+
+## Notes
+
+- Proposed as `provisional`: the design of the 3DS confirms it, by fixing the list of controls.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  That list had one file for the 3DS's controls, sensors, and cameras, to be split in two if it held two priorities;
+  this is the `must` half, and [`REQ-0393`][req393] the `should` half.
+- The fourth check of [`REQ-0016`][req16] already asks that a program finds the New 3DS's further controls;
+  this file asks that each works.
+- How a player's controller, keyboard, or touch reaches these controls is for the controls requirements;
+  this file is what the game is given.
+- The console's button for its own menu, and its lid, are not asked for:
+  Rustalgia's own system software has no such menu, and no note records a game that needs the lid.
+- The words "C-Stick", "ZL" and "ZR" are the maker's names for the New 3DS's further controls;
+  they are used here only inside the note's own words.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r103-input]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#input
+[r113-hard]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#what-makes-the-family-hard
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req179]: ../accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req393]: REQ-0393-give-a-3ds-game-its-motion-sensors-microphone-and-cameras.mdx
