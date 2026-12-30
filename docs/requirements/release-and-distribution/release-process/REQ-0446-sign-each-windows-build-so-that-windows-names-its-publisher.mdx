@@ -1,0 +1,97 @@
+---
+id: REQ-0446
+title: Sign each Windows build so that Windows names its publisher
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Sign each Windows build so that Windows names its publisher
+
+## Statement
+
+A Windows build of Rustalgia that is offered to players should carry a signature, with a timestamp,
+that Windows accepts and that names a publisher.
+
+## Rationale
+
+- Windows warns of a download it cannot place.
+  An unsigned download shows "Windows protected your PC" and needs "Run anyway",
+  while a signature of the two ordinary kinds "still shows an "unrecognized" warning
+  but names the publisher" ([`R3-08`][r308-ss]).
+- An unsigned file can be stopped outright: "On Windows 11,
+  Smart App Control blocks unsigned files that lack positive reputation,
+  for every executable, not only downloads" ([`R3-08`][r308-ss]).
+- A signature is also what trust gathers under. "an unsigned file starts at zero with every version,
+  and reputation carries across versions only under one signing identity" ([`R3-08`][r308-ss]).
+- The timestamp is needed because some certificates are short-lived:
+  one service's "are renewed daily and are valid for only 72 hours",
+  so every signature needs a timestamp ([`R3-08`][r308-as]).
+- Each way to sign costs money or depends on another party's goodwill, which is why this is not a `must`.
+  The research's own choice is the free one, "once the first releases have some standing" ([`R3-08`][r308-rec]).
+- Source: [`R3-08`][r308-ss]; [`R3-08`][r308-as]; [`R3-08`][r308-rec]; the owner's decision of 2026-12-29.
+
+## Acceptance criteria
+
+- Given each executable file and installer of a [release][g-release]'s Windows build,
+  when a published tool verifies its signature on the reference computer, then the signature is valid,
+  leads to an authority that Windows trusts, and carries a timestamp.
+- Given such a file, when the publisher is read from its signature, then the signature names one.
+- Given such a file, when Windows' own tool verifies its signature on a computer that runs Windows 11,
+  then the tool reports it as valid.
+- Given a signed file in which one byte was changed, when its signature is verified, then the verification fails.
+- Given a Windows build with a file of these kinds that has no signature, when the release is checked,
+  then the check of this file fails and names the file.
+
+## Dependencies
+
+- Serves [`REQ-0444`][req444]: the signature is the proof of origin that Windows itself reads.
+
+## Notes
+
+- Proposed as `provisional`: the first signed Windows build confirms it.
+- The owner decided on 2026-12-29 that this is a `should` and that nothing is bought for it:
+  a Windows release may be offered unsigned, and the free route, SignPath Foundation, is the intended one.
+  Routes that are paid for exist ([`R3-08`][r308-as]; [`R3-08`][r308-ss]).
+  On one "the subject is the validated legal name";
+  on the other a certificate "goes to a natural person or a legal entity",
+  which for a project with no legal entity means the owner (this file's inference).
+- On the free route "SignPath Foundation is the publisher of the OSS project" ([`R3-08`][r308-as]),
+  so the statement says "a publisher" and not "the project".
+- **Recorded risk:** SignPath's terms, which the research read in a form marked draft and undated,
+  bar software with "features designed to identify or exploit security vulnerabilities
+  or circumvent security measures of their execution environment".
+  SignPath may "end service without prior notice and revoke the certificate retroactively",
+  and its decision to accept a project has "no independent arbitration mechanism" ([`R3-08`][r308-as]).
+  An emulator does not act against the computer it runs on, but acceptance is SignPath's to give.
+  The research adds that a feature read as circumventing security, "such as decrypting console media",
+  risks one clause of those terms (the example is an inference of [`R3-08`][r308-legal]),
+  and that a breach of the terms "could turn shipped builds untrusted" ([`R3-08`][r308-legal]).
+  Its list of projects "includes three console or computer emulators" ([`R3-08`][r308-as]).
+- The research advises "Keep one identity from the first signed release" ([`R3-08`][r308-rec]).
+  This file does not ask for it, since the free route can be withdrawn by another party.
+- The first, second, fourth, and fifth criteria run on the reference computer, which the owner has;
+  that a Windows signature can be verified on a Linux computer is from memory.
+  The third needs a computer that runs Windows 11.
+  It tests no graphics chip, sound device, sensor, or heat, so a rented one counts under [`REQ-0370`][req370];
+  "No note records that the project has either computer" ([`REQ-0027`][req27]), and none is bought for this.
+  What Windows shows a player who opens the download is not checked here: no check that a machine runs was found for it.
+- [`REQ-0027`][req27] left to this item how Rustalgia is signed on Windows.
+  How it is installed there is for RQ2-14.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r308-as]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#artifact-signing-and-signpath
+[r308-legal]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#legal-risks
+[r308-rec]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#recommendation
+[r308-ss]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#smartscreen-and-certificates
+[req27]: ../../platforms/supported-devices/REQ-0027-run-on-windows.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx

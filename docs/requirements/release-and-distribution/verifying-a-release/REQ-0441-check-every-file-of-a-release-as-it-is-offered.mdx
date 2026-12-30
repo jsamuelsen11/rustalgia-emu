@@ -1,0 +1,128 @@
+---
+id: REQ-0441
+title: Check every file of a release as it is offered
+category: release-and-distribution
+subcategory: verifying-a-release
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Check every file of a release as it is offered
+
+## Statement
+
+Every file that a [release][g-release] of Rustalgia offers to players must be shown, as offered,
+after packaging and signing, to hold what a build must hold and nothing that a build must not hold,
+as the requirements named in its criteria ask.
+
+## Rationale
+
+- What a player receives is the packaged file, and packaging can add to a build or leave something out of it:
+  a notice dropped from an installer, a test file swept into an archive.
+  A check that ran before packaging says nothing of either (the project's judgement).
+- The licence binds the copy that is given out: "Each copy carries the licence and notices" ([`R0-03`][r003-asks]).
+- Five finished files name this item for how a release shows that it holds or lacks something: [`REQ-0057`][req57]
+  ("How a release shows this is for RQ2-10"),
+  [`REQ-0079`][req79], [`REQ-0192`][req192], [`REQ-0194`][req194], and [`REQ-0197`][req197].
+  This file answers for all of them with checks of its own, each made on the file that is offered and on no other.
+- [`REQ-0366`][req366] lets a pass on another build of the same version count "where the check's own requirement does
+  not name the build it must run on".
+  The checks below are this file's own, and it names their build: the file as offered.
+- Source: [`R0-03`][r003-asks]; [`REQ-0057`][req57]; [`REQ-0079`][req79]; [`REQ-0192`][req192]; [`REQ-0194`][req194];
+  [`REQ-0197`][req197]; [`REQ-0366`][req366]; the owner's agreement of 2026-12-29 to the list of files.
+  No research note holds the rule itself; the project's judgement.
+
+## Acceptance criteria
+
+- Given each file that a release offers to players, as offered, when it is opened and every file inside it is read,
+  then it holds the notices and the licence text that [`REQ-0079`][req79] asks for,
+  and the notices that [`REQ-0194`][req194] asks for.
+- Given each such file, when every file inside it is listed and set beside the record of origins,
+  then each has the recorded origin and right that [`REQ-0057`][req57] asks for,
+  and none is recorded as a maker's firmware ([`REQ-0060`][req60]), a game ([`REQ-0063`][req63]), a cheat list
+  ([`REQ-0064`][req64]), or the artwork of a game ([`REQ-0065`][req65]).
+- Given each such file, when the list of what it was built from is read from it,
+  then every item on the list is one whose declared licence [`REQ-0192`][req192] allows,
+  and none is a networked instrument ([`REQ-0197`][req197]).
+- Given each such file, when every file inside it is searched,
+  then it holds no test content ([`REQ-0378`][req378]) and no key in a form that the scan of [`REQ-0059`][req59] knows.
+- Given the first four checks of a release, when the record of [`REQ-0440`][req440] is read, then each has,
+  for each file offered to players, a run on a file whose digest is that file's digest.
+- Given a run of one of these checks on a build of the same version before it was packaged or signed,
+  or on a file that was packaged or signed again afterwards, or a package that the check could not open,
+  when the release's result is read, then that run does not count for the file offered.
+- Given an offered file into which one test program was put after its build, when the fourth check runs on it,
+  then the check fails and names the file.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: a check's own requirement may name the build it must run on.
+- Needs [`REQ-0440`][req440]: the record that names, by digest, the file each run was made on.
+- Needs [`REQ-0451`][req451]: the list that a build carries of what it was built from.
+- Needs [`REQ-0079`][req79] and [`REQ-0194`][req194]: the notices a build carries.
+- Needs [`REQ-0057`][req57]: the record of each file's origin and right.
+- Needs [`REQ-0060`][req60], [`REQ-0063`][req63], [`REQ-0064`][req64], and [`REQ-0065`][req65]:
+  the kinds of file that a build may not hold.
+- Needs [`REQ-0192`][req192]: the licences that are allowed.
+- Needs [`REQ-0197`][req197]: what a networked instrument is.
+- Needs [`REQ-0378`][req378]: what test content is, and the record of it.
+- Needs [`REQ-0059`][req59]: what a key is, and the scan for one.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- Each rule that the first four criteria test is held by the requirement linked beside it, and this file adds none.
+  Those requirements keep their own checks, and for them a pass on another build of the same version still counts,
+  as [`REQ-0366`][req366] says.
+- The list in the criteria is closed: a requirement joins it by a change to this file.
+- Two requirements of the release process already make their checks on the offered file, and are not repeated:
+  [`REQ-0448`][req448] reads "each file that a release offers" for signing secrets,
+  and [`REQ-0451`][req451] reads the list "from the file".
+- Left out, because no search of a file settles them:
+  - code that decrypts a game or firmware, which [`REQ-0058`][req58] checks in the code and judges by its use;
+  - a maker's logo, which [`REQ-0062`][req62] has "reviewed";
+  - a player for a patented format, which [`REQ-0066`][req66] checks against a record of formats;
+  - a key in a form no scan knows.
+    [`REQ-0059`][req59] says "A scan finds the form of a known key, and not every value that acts as one,
+    so the review is needed too."
+  The second criterion finds a file of the four named kinds only where the record of origins names it as one;
+  a file recorded wrongly passes, and that is a limit of this file.
+- `constraint`: the statement limits what a release may offer, and most of its criteria are kept by an absence.
+- A file that is not offered to players, such as the source archive, the record, or a list, is not bound here.
+- A copy that a store signs again and hands to players is for RQ2-14.
+- Each check runs on the reference computer, which the owner has, by opening each host's package there.
+  That an Apple package can be opened on a Linux computer is from memory.
+  If it cannot, the checks of Apple packages need the Mac
+  that the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]),
+  and until then they are recorded as not run for want of it.
+  No device, game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r003-asks]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#what-gpl-30-asks-of-a-release
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req62]: ../../legal-privacy-and-security/legal-limits/REQ-0062-hold-and-draw-no-makers-logo.mdx
+[req63]: ../../legal-privacy-and-security/legal-limits/REQ-0063-ship-no-game.mdx
+[req64]: ../../legal-privacy-and-security/legal-limits/REQ-0064-ship-no-cheat-list.mdx
+[req65]: ../../legal-privacy-and-security/legal-limits/REQ-0065-use-no-game-artwork.mdx
+[req66]: ../../legal-privacy-and-security/legal-limits/REQ-0066-ship-no-player-for-a-patented-format.mdx
+[req79]: ../../legal-privacy-and-security/legal-limits/REQ-0079-show-the-licence-in-every-build.mdx
+[req192]: ../../project-and-engineering/licences-and-copied-code/REQ-0192-build-in-only-code-whose-licence-allows-it.mdx
+[req194]: ../../project-and-engineering/licences-and-copied-code/REQ-0194-carry-the-notices-of-everything-built-in.mdx
+[req197]: ../../project-and-engineering/tracing-and-profiling/REQ-0197-leave-networked-tracing-out-of-a-players-build.mdx
+[req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req378]: ../../testing/test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx
+[req440]: REQ-0440-publish-with-each-release-the-result-of-every-check-named-for-it.mdx
+[req448]: ../release-process/REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx
+[req451]: ../release-process/REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx

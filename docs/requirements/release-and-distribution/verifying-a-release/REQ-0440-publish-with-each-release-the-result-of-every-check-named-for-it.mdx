@@ -1,0 +1,101 @@
+---
+id: REQ-0440
+title: Publish with each release the result of every check named for it
+category: release-and-distribution
+subcategory: verifying-a-release
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Publish with each release the result of every check named for it
+
+## Statement
+
+Each [release][g-release] of Rustalgia must publish, beside its files and in a form a program can read,
+one record that names every other file of the release by its digest and gives,
+for every check that a requirement names for the release, the requirement it belongs to, its outcome,
+and the version of the source and the build it ran on, the build named by the digest of its file,
+and must publish in the same place the statement that [`REQ-0372`][req372] asks for.
+
+## Rationale
+
+- A release that says only that its checks passed cannot be weighed by a player, or by the project a year later.
+  [`REQ-0367`][req367] decides which checks bind a release and [`REQ-0366`][req366] what each one's outcome is;
+  the first leaves to this file how a release shows it.
+- The files that state one part of the account ask for the same:
+  [`REQ-0372`][req372] has each release state what it was checked on, and leaves open where "the statement appears,
+  in the release's notes or beside its files"; [`REQ-0369`][req369] says "How a release shows its record is for RQ2-10".
+- A result means something only of a named file.
+  A record that names each file and each build by its digest lets a later reader tell
+  that the files offered are the files that were checked (the project's judgement).
+- Files with digests beside a release are an ordinary form.
+  The research's own choice is to "attach a source archive, symbols,
+  and digests" to what is published ([`R4-12`][r412-rec]).
+- The owner checks nothing by hand, so a record that only a person can read shows nothing.
+- Source: [`REQ-0366`][req366]; [`REQ-0367`][req367]; [`REQ-0369`][req369]; [`REQ-0372`][req372]; [`R4-12`][r412-rec];
+  the owner's agreement of 2026-12-29 to the list of files.
+  No research note holds the form of the record; the project's judgement.
+
+## Acceptance criteria
+
+- Given a release, when a program reads the record published beside its files,
+  then it takes from it the digest of every other file of the release, and for each check the requirement, the outcome
+  (passed, failed, or not run), the version of the source, and the digest of the build the check ran on.
+- Given the files of a release, when the digest of each is worked out and set beside the record,
+  then each file but the record is in the record with that digest, and the record names no file that is absent.
+- Given the checks that requirements name for the release and for each [host][g-host] it is offered for,
+  those of `should` and `could` requirements included, when they are set beside the record, then each is in the record.
+- Given an outcome in the record, when the results of the runs it names are read,
+  then the outcome is the one that [`REQ-0366`][req366] gives for those runs.
+- Given a release, when the place of its record is read,
+  then the statement that [`REQ-0372`][req372] asks for is published there, as part of the record or beside it.
+- Given a release whose record leaves out a check that a requirement names for it, leaves out a file,
+  or gives an outcome that its runs do not bear out, when the release is checked, then the check fails.
+- Given a release with no record beside its files, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: the three outcomes of a check.
+- Needs [`REQ-0367`][req367]: the checks that requirements name for a build and for a release.
+- Needs [`REQ-0372`][req372]: the statement of what was not shown, with the reason for each check not run.
+- Needs [`REQ-0442`][req442]: the version of the source that the record names.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The reason for a check that was not run is [`REQ-0372`][req372]'s to state.
+  This file's statement puts that statement with the record, which settles the place that file left open.
+  The list of addresses that [`REQ-0083`][req83] publishes with every release,
+  and the results that [`REQ-0296`][req296] publishes, may sit there too; this file does not move them.
+- The record is itself a file of the release: it is published with the release and, by [`REQ-0443`][req443],
+  is not changed afterwards.
+  It cannot hold its own digest, which is why the statement says "every other file".
+- [`REQ-0190`][req190] and [`REQ-0197`][req197] say that this item "gathers the checks a release must pass".
+  The record is that gathering; no requirement lists the checks a second time.
+- The form of the record and the names of its files are design.
+- A checklist that a person follows before a release is turned down as a development decision,
+  as are release notes and announcements; ADR 0016 holds the gates.
+- Every check here reads published files and records, on the reference computer, which the owner has.
+  No device, game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
+[req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
+[req197]: ../../project-and-engineering/tracing-and-profiling/REQ-0197-leave-networked-tracing-out-of-a-players-build.mdx
+[req296]: ../../testing/accuracy-gate/REQ-0296-publish-each-releases-result-on-every-accuracy-test.mdx
+[req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../../testing/what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req369]: ../../testing/device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req372]: ../../testing/device-coverage/REQ-0372-state-what-each-release-was-checked-on.mdx
+[req442]: ../release-process/REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
+[req443]: ../release-process/REQ-0443-never-change-a-release-once-it-is-published.mdx

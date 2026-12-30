@@ -1,0 +1,83 @@
+---
+id: REQ-0450
+title: Make the same files again from the same source
+category: release-and-distribution
+subcategory: release-process
+level: high
+priority: should
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Make the same files again from the same source
+
+## Statement
+
+Two builds of one version of Rustalgia for one [host][g-host], each made from a clean copy on a different machine,
+should give files that are the same bit for bit once any signature is set aside.
+
+## Rationale
+
+- A build that anyone can make again is the one way an outsider can show
+  that a released file came from the published source and from nothing else (the project's judgement).
+  [`REQ-0078`][req78] leaves to this item "How a release shows that the source matches",
+  and [`REQ-0189`][req189] "Whether a build can be made again bit for bit".
+- One collection of free Android software publishes a developer's own signed package "once its rebuild matches the
+  developer's byte for byte apart from the signature" ([`R3-06`][r306-fd]).
+  Without that, its copy is signed by the collection, and cannot update a copy from elsewhere
+  (inference, in [`R3-06`][r306-fd]).
+- It is not known to be reachable.
+  "Anything built using the NDK will be much more sensitive" ([`R3-06`][r306-fd]);
+  "path trimming is still unstable in Cargo" ([`R4-11`][r411-keys]);
+  and of Rustalgia's own build the research says "only a build shows whether ours escapes them" ([`R3-06`][r306-open]).
+  That is why this is a `should`.
+- Source: [`R3-06`][r306-fd]; [`R3-06`][r306-open]; [`R4-11`][r411-keys]; [`REQ-0078`][req78]; [`REQ-0189`][req189];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given one version of the source and one host,
+  when a build is made from a clean copy on each of two machines and any signature is set aside,
+  then each file of one build is the same, bit for bit, as that file of the other.
+- Given the same on one machine, with the copy of the source in two different folders
+  and the builds made on two different days, when the files are compared, then they are the same.
+- Given two such builds that differ, when the check runs, then it fails and names each file that differs.
+
+## Dependencies
+
+- Needs [`REQ-0189`][req189]: both builds use the same recorded outside code and build tools.
+
+## Notes
+
+- Proposed as `provisional`: the first two builds of each host, compared, confirm it or show what stands in the way.
+  No build of Rustalgia has yet been made twice and compared.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  That it is a `should` is the project's ruling, which the pull request lists.
+- No seed holds this.
+- A collection that builds Rustalgia itself and asks for a matching build would make this a need for Android;
+  whether Rustalgia is offered there is for RQ2-14.
+- The research names what such a build needs, "a pinned Rust toolchain, trimmed paths, the same NDK path"
+  ([`R4-11`][r411-keys]); those are design.
+- A second machine is needed.
+  The check tests no graphics chip, sound device, sensor, or heat, so a rented machine counts.
+  For Linux the reference computer, which the owner has, and one rented machine are enough.
+  For an Apple host the two are the Mac
+  that the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]) and a rented one;
+  until a machine is at hand that host's check is recorded as not run.
+  For Windows both machines may be rented, since the project has no Windows computer.
+  The Android package is built on a Linux computer, so the reference computer and one rented machine serve it too.
+  Nothing is bought.
+- No device, game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r306-fd]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#f-droid-izzyondroid-and-obtainium
+[r306-open]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#open-questions
+[r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
+[req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
