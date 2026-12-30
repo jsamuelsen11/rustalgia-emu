@@ -1,6 +1,6 @@
 ---
 id: REQ-0440
-title: Publish with each release the result of every check that binds it
+title: Publish with each release the result of every check named for it
 category: release-and-distribution
 subcategory: verifying-a-release
 level: high
@@ -10,14 +10,15 @@ status: draft
 date: 2026-12-29
 ---
 
-# Publish with each release the result of every check that binds it
+# Publish with each release the result of every check named for it
 
 ## Statement
 
 Each [release][g-release] of Rustalgia must publish, beside its files and in a form a program can read,
 one record that names every other file of the release by its digest and gives,
 for every check that a requirement names for the release, the requirement it belongs to, its outcome,
-and the version of the source and the build it ran on, the build named by the digest of its file.
+and the version of the source and the build it ran on, the build named by the digest of its file,
+and must publish in the same place the statement that [`REQ-0372`][req372] asks for.
 
 ## Rationale
 
@@ -58,7 +59,7 @@ and the version of the source and the build it ran on, the build named by the di
 ## Dependencies
 
 - Needs [`REQ-0366`][req366]: the three outcomes of a check.
-- Needs [`REQ-0367`][req367]: which checks bind a release.
+- Needs [`REQ-0367`][req367]: the checks that requirements name for a build and for a release.
 - Needs [`REQ-0372`][req372]: the statement of what was not shown, with the reason for each check not run.
 - Needs [`REQ-0442`][req442]: the version of the source that the record names.
 
@@ -66,8 +67,8 @@ and the version of the source and the build it ran on, the build named by the di
 
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
-- The reason for a check that was not run is [`REQ-0372`][req372]'s to state;
-  the fifth criterion puts that statement with the record, which settles the place that file left open.
+- The reason for a check that was not run is [`REQ-0372`][req372]'s to state.
+  This file's statement puts that statement with the record, which settles the place that file left open.
   The list of addresses that [`REQ-0083`][req83] publishes with every release,
   and the results that [`REQ-0296`][req296] publishes, may sit there too; this file does not move them.
 - The record is itself a file of the release: it is published with the release and, by [`REQ-0443`][req443],

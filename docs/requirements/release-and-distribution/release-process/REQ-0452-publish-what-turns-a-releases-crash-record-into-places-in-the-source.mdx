@@ -39,15 +39,15 @@ the data that turns those addresses into the names of files and lines of its sou
 
 ## Acceptance criteria
 
-- Given a release and each of its builds whose crash record or system's crash report gives addresses,
-  when the release's files are listed, then that build has this data published beside it, with a digest,
-  and the data names the build it belongs to.
-- Given such a build, a crash record or a system's crash report made after a fault was forced in it,
-  and that build's data, when a published tool reads them,
-  then each address in Rustalgia's own code becomes the name of a file and a line that exist in the source of
-  that version.
-- Given a build whose crash record names files and lines itself, and whose system makes no report with addresses,
-  when the release is checked, then no data is asked for that build.
+- Given a release and each of its builds whose crash record,
+  or whose crash report made by the device's system or by a store, gives addresses, when the release's files are listed,
+  then that build has this data published beside it, with a digest, and the data names the build it belongs to.
+- Given such a build, a crash record or such a report made after a fault was forced in it, and that build's data,
+  when a published tool reads them, then each address in Rustalgia's own code becomes the name of a file and a line
+  that exist in the source of that version.
+- Given a build whose crash record names files and lines itself,
+  and for which neither the device's system nor a store makes a report with addresses, when the release is checked,
+  then the check passes for that build with no data.
 - Given a release in which a build of the first kind has no such data, when the release is checked,
   then the check of this file fails and names the build.
 

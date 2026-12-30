@@ -14,8 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-A [release][g-release] of Rustalgia must name one set of files for as long as it is offered: no file of it is replaced,
-none is added or removed, and its version is never given to other files.
+A [release][g-release] of Rustalgia, a build made during development that is offered to the public included,
+must name one set of files for as long as it is offered: no file of it is replaced, none is added or removed,
+and its version is never given to other files.
 
 ## Rationale
 
@@ -51,8 +52,8 @@ none is added or removed, and its version is never given to other files.
 - No seed holds this.
 - This goes further than the research's own choice, which locks only a release cut by hand: "publish a pre-release;
   on a hand-cut tag, publish an immutable stable release" ([`R4-12`][r412-rec]).
-  A build made during development that is offered to the public is a release too, as the glossary has it,
-  and [`REQ-0442`][req442] gives it a version of its own, so this file binds it.
+  The statement binds a build made during development that is offered to the public as well;
+  [`REQ-0442`][req442] gives it a version of its own.
   The pull request lists this for the owner.
 - A fault found in a release is mended by a new version.
   Withdrawing a whole release, for a fault or a legal limit, changes none of its files and is not barred here.
@@ -66,5 +67,5 @@ none is added or removed, and its version is never given to other files.
 [r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
 [r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
 [r412-ver]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#version-schemes-and-release-cadence
-[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-that-binds-it.mdx
+[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-named-for-it.mdx
 [req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx

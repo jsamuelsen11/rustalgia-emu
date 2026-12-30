@@ -16,7 +16,7 @@ date: 2026-12-29
 
 Every build of Rustalgia must hold, where a tool can read it from the build alone,
 the name and exact version of every piece of outside code built into it,
-and each release must publish that list for each of its files, with the licence of each item.
+and each [release][g-release] must publish that list for each of its files, with the licence of each item.
 Outside code is what [`REQ-0189`][req189] defines.
 
 ## Rationale
@@ -85,6 +85,8 @@ Outside code is what [`REQ-0189`][req189] defines.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+
 [r411-keys]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#signing-keys-and-release-provenance
 [r413-lock]: ../../../research/topics/rust-stack/R4-13-supply-chain-msrv-unsafe.mdx#lock-files-update-bots-vendoring-and-sboms
 [req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx

@@ -14,8 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-Each release of Rustalgia must hold among its files, with a digest of its own,
-an archive of the complete source of the version it names, the source of the outside code built into it included.
+Each [release][g-release] of Rustalgia, a build made during development that is offered to the public included,
+must hold among its files, with a digest of its own, an archive of the complete source of the version it names,
+the source of the outside code built into it included.
 Outside code is what [`REQ-0189`][req189] defines.
 
 ## Rationale
@@ -63,7 +64,8 @@ Outside code is what [`REQ-0189`][req189] defines.
   that a person downloaded ([`R0-03`][r003-asks]).
   A generated archive or a link to the newest source does not show it, and "Each binary, development builds included,
   needs matching source" (an inference of another note, relayed by [`R4-12`][r412-legal]).
-  A build made during development that is offered to the public is a [release][g-release], with an archive of its own.
+  That is why the statement binds a build made during development that is offered to the public,
+  with an archive of its own.
 - The fourth criterion is a test that the archive is complete,
   with the network cut so that nothing can be fetched unseen;
   that a person then gets a build that runs is [`REQ-0078`][req78]'s own third check,

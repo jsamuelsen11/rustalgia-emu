@@ -51,9 +51,6 @@ A notarised build is one that Apple has checked and recorded as checked.
   the check is not recorded as not run, and no release is offered for macOS.
 - Given the Android package of a release,
   when Android's published tool for verifying a package's signature is run on it, then the signature is valid.
-- Given the Android package of a release,
-  when it is installed on a device or an emulator
-  that runs the newest Android released on the day the release is checked, then the installer accepts it.
 - Given an Android package with no signature, or with one that the tool finds invalid, when the release is checked,
   then the check fails.
 
@@ -61,7 +58,6 @@ A notarised build is one that Apple has checked and recorded as checked.
 
 - Serves [`REQ-0444`][req444]: the system's own check is the proof of origin that a player meets first.
 - Needs [`REQ-0369`][req369]: a release is offered for a host only when its checks ran on a device of that host.
-- Needs [`REQ-0370`][req370]: which runs count for a host.
 
 ## Notes
 
@@ -82,14 +78,11 @@ A notarised build is one that Apple has checked and recorded as checked.
   The Mac that the first two criteria need is another matter.
   The owner has agreed to obtain one with the first phone build ([`R6-05`][r605-rec]),
   and until one is at hand [`REQ-0369`][req369] already keeps a release from macOS.
-- The fourth criterion runs on the reference computer, which the owner has.
+- The fourth and fifth criteria run on the reference computer, which the owner has.
   The tool runs there: a spike on that computer built a package
   and "signs it with `apksigner`" ([`R5-08`][s508-method]); that the same tool verifies there is from memory.
-- The fifth criterion runs on an Android emulator on the reference computer for the package made for x86-64 only.
-  [`REQ-0370`][req370] counts a run only on the host's "kind of processor",
-  so for the package made for Arm the fifth criterion waits for the test phones, which are agreed and not
-  yet owned ([`R6-05`][r605-rec]), and is recorded as not run until then.
-  That Android installs no package without a signature is from memory.
+- Installing the package is for RQ2-14; the Android criteria read the package alone, so no phone is needed.
+- The statement binds every build offered to players, one made during development included.
 - Windows also checks where a download comes from.
   It is left out of this file by the owner's decision of the same day, and [`REQ-0446`][req446] holds it as a `should`.
 - [`REQ-0029`][req29] left to this item "How a Mac build is signed and checked by Apple".
@@ -111,7 +104,7 @@ A notarised build is one that Apple has checked and recorded as checked.
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req29]: ../../platforms/supported-devices/REQ-0029-run-on-macos.mdx
 [req369]: ../../testing/device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
-[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+
 [req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
 [req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx
 [s508-method]: ../../../research/spikes/R5-08-graphics-stack-size.mdx#method

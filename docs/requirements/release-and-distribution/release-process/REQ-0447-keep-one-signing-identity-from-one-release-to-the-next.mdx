@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Each Android package of Rustalgia that is offered to players must be signed by the identity
-that signed the package of the [release][g-release] before it,
+that signed the last package offered before it under the same application ID,
 or carry a proof of the change that the earlier identity signed.
 A signing identity is the certificate that Android reads from a package's signature to tell who signed it.
 
@@ -32,8 +32,9 @@ A signing identity is the certificate that Android reads from a package's signat
 
 ## Acceptance criteria
 
-- Given the Android package of a release and that of the release before,
-  when the identity that signed each is read from the package itself, then the two are the same.
+- Given the Android package of a [release][g-release] and the last package offered
+  before it under the same application ID, when the identity that signed each is read from the package itself,
+  then the two are the same, or the later package carries the proof of the second criterion.
 - Given a package signed by another identity that carries a proof of the change signed by the earlier identity,
   when the proof is verified with Android's published tool, then the check passes.
 - Given a package signed by another identity with no such proof, when the release is checked, then the check fails.
@@ -57,6 +58,8 @@ A signing identity is the certificate that Android reads from a package's signat
   No requirement can prevent the loss.
   Who holds each key, where it is made, and how it is backed up is a development decision;
   the research leaves it to "The ADR on distribution" ([`R3-06`][r306-imp]), which does not exist yet.
+- A package offered under another application ID, as a build made during development may be,
+  is a separate line of packages, and is held to the packages before it under that ID.
 - Installing a package over an earlier one, whether one key serves every place that a package is offered,
   a store's own signing, and what an update keeps are for RQ2-14.
 - Every check reads the two packages on the reference computer, which the owner has.
