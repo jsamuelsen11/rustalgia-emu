@@ -85,17 +85,22 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 - **A check that binds only a release** is met on an ordinary build by being recorded so.
   [`REQ-0367`][req367] excepts "a check recorded, with its reason, as binding only a release",
   and [`REQ-0366`][req366] says that such a check "has not been skipped on a build it does not bind".
-  The third and fourth criteria take the form of the first criterion of [`REQ-0493`][req493] for that reason.
+  The two criteria that give a check one of three for a console take, for that reason,
+  the form in which [`REQ-0493`][req493] gives each part one of four for each kind of test.
 - **"the test requirements that apply to" a console**, which [`REQ-0001`][req1] and each console's own file name,
   are the `must` requirements of this folder, each read with what it binds: this file, [`REQ-0505`][req505],
   [`REQ-0506`][req506], [`REQ-0507`][req507], [`REQ-0508`][req508], and [`REQ-0509`][req509].
   All six are `must`, so no console file rests on a `should` through that phrase.
   A console meets this file when every check that applies to it has been run for it, as the criteria have it.
 - **Whom a check applies to is stated by the check, and that statement is taken at its word.**
-  [`REQ-0367`][req367]'s first criterion already reads a record of "the checks that requirements name",
+  [`REQ-0367`][req367] already has a record of "the checks that requirements name" read,
   each "recorded as binding every build or as binding only a release".
-  The statement here has each check of a `must` requirement also state whom it applies to,
-  and the second criterion fails one that states nothing, so a check cannot escape by saying nothing.
+  The statement here has each check of a `must` requirement also state whom it applies to.
+  **That reaches every `must` requirement in the project, not only those about a console:** a check
+  that has nothing to do with a console, such as one of a store build or of the documents, has to state "no console",
+  or the check of the record fails.
+  The pull request says this outright for the owner.
+  The second criterion fails a check that states nothing, so a check cannot escape by saying nothing.
   No machine reads a requirement's words to confirm what a check states:
   a check that states fewer consoles than its requirement means, or no console where it means some, is not caught here.
   [`REQ-0495`][req495] has the same limit, where its "checks read what each test records of itself".

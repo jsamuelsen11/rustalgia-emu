@@ -15,7 +15,7 @@ date: 2026-12-30
 ## Statement
 
 Every check that [`REQ-0504`][req504] has run for a console that Rustalgia runs at more than one timing must be run for
-that console at each of its timings, a test whose record names a timing being run at that timing only.
+that console at each of its timings, a test whose record names a timing being run and counted at that timing only.
 A timing is one of the sets of frame rate, lines in a frame, and clock rates that the console was sold with.
 
 ## Rationale
@@ -44,14 +44,19 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   as [`REQ-0380`][req380] has it name them,
   and a check that [`REQ-0504`][req504] has run for the console and whose record names no timing,
   when the build's result is read, then the check has, for the console at each of its timings,
-  one of the three that [`REQ-0504`][req504]'s second criterion allows.
+  one of the three that [`REQ-0504`][req504] allows for a check that applies to a console: an outcome on that build,
+  a record as binding only a release, or a record as not run.
 - Given a test of such a console whose record names a timing, when the build's result is read,
   then the test was run at that timing, and it has one outcome and none at another timing.
-- Given an accuracy test of such a console whose record names no timing, when the record of accuracy tests is read,
-  then it holds the test once for each timing of the console, each with its own expected result and its own outcome.
+- Given an accuracy test of such a console whose record names no timing, when the build's result is read,
+  then it holds one run of the test for each timing of the console, each with its timing recorded with it,
+  and each counted as a test of its own, with its own outcome.
 - Given a build whose result holds, for such a console and a check whose record names no timing,
   one of those three at one of its timings only, when the result is read, then the build counts as failing,
   and the result names the console, the check, and the timing left out.
+- Given an accuracy test of such a console whose record names no timing,
+  and a build's result that holds no run of it at one of the console's timings, when the result is read,
+  then the build counts as failing, and the result names the test and the timing left out.
 
 ## Dependencies
 
@@ -73,23 +78,27 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   [`REQ-0295`][req295] counts for an accuracy test only the result given "with every setting
   that can change an emulated result at its default", and as first written it let no test leave that default.
   The owner decided on 2026-12-30 to widen its exception:
-  its statement now has "the timing of its console
-  where the test's record names one" fixed at the value recorded with the test,
+  its statement now fixes "the timing of the test's console at the value recorded with the test or with the run",
   and the same change that brings this file makes that change to it.
-- **A test with no named timing is counted as one test for each timing.**
-  The record of accuracy tests holds it once for each timing of its console, each entry naming its timing,
-  as the third criterion has it.
-  Each of those has one expected result and one outcome, and the three files hold for each alone:
-  [`REQ-0295`][req295] counts its result at the timing its record names,
-  [`REQ-0289`][req289] keeps its one recorded outcome,
-  and [`REQ-0293`][req293] counts as failed one of them that gives two verdicts, not two of them that differ.
-  That such a test is entered once for each timing is the project's judgement,
+- **A test's record names a timing, or names none, and the two are told apart by that alone.**
+  A record names a timing when it says the test is made for that one timing;
+  the test is then run and counted there only.
+  A record that names none says the test is for every timing of its console: the test is run at each,
+  the timing is recorded with each run, and each run is counted as a test of its own.
+  So a missing run is seen: a test whose record names no timing and that has no run at one timing fails the build.
+  [`REQ-0380`][req380] has every console "named as having one timing, or several with the regions of each",
+  which is where the timings of a console are read from.
+- **Each such run is a test of its own in the three files that count tests:** [`REQ-0295`][req295] counts its result at
+  the timing recorded with the run, [`REQ-0289`][req289] keeps its one recorded outcome, and [`REQ-0293`][req293] counts
+  as failed one of them that gives two verdicts, not two of them that differ.
+  Where the expected result differs between timings, the test's record holds one for each under [`REQ-0292`][req292].
+  That a test with no named timing is run and counted at each is the project's reading of the owner's decision,
   and the pull request lists it for the owner.
 - [`REQ-0292`][req292] has each test record "the console model that result holds for".
   A timing is not a model in the console files:
   the Genesis is emulated "as one model" and plays a game "in any region" ([`REQ-0014`][req14]).
   So the timing is a second thing a test's record names, and this file asks for it.
-- [`REQ-0290`][req290]'s second check leaves a test for another model uncounted; this file does the like for a timing.
+- [`REQ-0290`][req290] leaves a test for another model of a console uncounted; this file does the like for a timing.
   It does not lean on that file, which is a `should`.
 - Which consoles have several timings is [`REQ-0380`][req380]'s to name, and the statement names none.
   That file gives the research's figures for five consoles and takes the rest from memory.

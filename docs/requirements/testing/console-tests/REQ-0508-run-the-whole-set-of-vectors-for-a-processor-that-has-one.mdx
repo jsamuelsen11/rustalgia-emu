@@ -82,16 +82,22 @@ A set of vectors is a collection of test vectors made for one processor.
   the vectors expected to fail are named there, each with its reason.
   The set's outcome is a pass when every vector gives the outcome kept for it, as the last two criteria have it,
   and [`REQ-0289`][req289] then holds that outcome:
-  a vector that passed in an earlier release and fails now fails the set, so no vector is traded for another.
+  a vector that passed in an earlier release and fails now fails the set.
   A vector kept as an expected failure that now passes fails the set too, until its record is brought up to date,
   as [`REQ-0289`][req289] has a test recorded as failing that passes fail the check "until the record says
   that the test passes".
   [`REQ-0293`][req293] sets one limit of emulated time for the set and asks one verdict of it,
-  and [`REQ-0296`][req296] publishes the set's result, not a line for each of half a million vectors.
-  **So a set with vectors kept as expected failures counts as passed, and is published as passed:** [`REQ-0296`][req296]
-  asks that every accuracy test "has an entry with its result", and the set's entry does not itself show how many of its
-  vectors fail.
+  and where a release publishes its results, as [`REQ-0296`][req296] says it should, it publishes the set's result,
+  not a line for each of half a million vectors.
+  **So a set with vectors kept as expected failures counts as passed:** [`REQ-0296`][req296] asks
+  that every accuracy test "has an entry with its result",
+  and the set's entry does not itself show how many of its vectors fail.
   The set's record under [`REQ-0292`][req292] does.
+  **A limit:** between two releases a vector that passed may be entered in the set's record as an expected failure,
+  with its reason, and the set does not fail for it.
+  [`REQ-0289`][req289]'s floor compares whole tests, and the set is the test, so the floor is still met;
+  the lost vector shows only in the set's own record.
+  No criterion here stops that, and the pull request lists it for the owner.
   That reading of the four files is the project's judgement, and the pull request lists it for the owner.
 - **Which processors have a set.**
   The research lists sets for these: "SingleStepTests sm83, 65x02, spc700, z80, r3000" and "SingleStepTests arm7tdmi,

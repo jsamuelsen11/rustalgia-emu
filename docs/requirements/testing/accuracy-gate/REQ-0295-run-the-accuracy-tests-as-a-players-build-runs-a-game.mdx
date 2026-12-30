@@ -7,16 +7,17 @@ level: low
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Run the accuracy tests as a player's build runs a game
 
 ## Statement
 
-The result that Rustalgia counts for an [accuracy test][g-acc] must be the one given,
-with every setting that can change an emulated result at its default, a default that follows the device,
-and the timing of its console where the test's record names one, being fixed at the value recorded with the test,
+The result that Rustalgia counts for an [accuracy test][g-acc] must be the one given with every setting
+that can change an emulated result at its default,
+except that a default that follows the device is fixed at the value recorded with the test,
+and the timing of the test's console at the value recorded with the test or with the run,
 by a build made as a release is made or by a build that [`REQ-0188`][req188] shows to give the same emulated result,
 and Rustalgia must behave no differently because the program it runs is a test.
 
@@ -31,29 +32,32 @@ and Rustalgia must behave no differently because the program it runs is a test.
   and one gives each test an empty save and a fixed clock ([`R2-15`][r215-harn]).
   Those are inputs of a run, recorded with it, and not ways of emulating.
   One also hard-codes the settings its tests run with ([`R2-15`][r215-harn]); Rustalgia's tests run with the defaults,
-  which is this file's choice.
+  apart from the two things the statement fixes, which is this file's choice.
 - An emulator can pass a test by knowing it.
   [`REQ-0204`][req204] lets Rustalgia ship nothing that changes how accurately one game is emulated;
   the same has to hold of a test program, or a pass would measure the exception.
-- Source: [`R2-15`][r215-harn]; the owner's decision of 2026-12-28; the project's judgement.
+- Source: [`R2-15`][r215-harn]; the owner's decisions of 2026-12-28 and 2026-12-30; the project's judgement.
 
 ## Acceptance criteria
 
 - Given a build made as a release is made, with every setting that can change an emulated result at its default,
-  when each accuracy test runs, then its result is the one counted for that version.
+  apart from the timing recorded with a test or with a run of it, when each accuracy test runs,
+  then its result is the one counted for that version.
 - Given an accuracy test whose console has a default that follows the device, such as its language,
   when the test runs on two machines whose systems are set to different languages and regions,
   then both runs use the value recorded with the test, and their results are the same.
-- Given an accuracy test whose record names a timing of its console, as [`REQ-0509`][req509] has it named,
-  when the test runs, then it runs at that timing,
+- Given an accuracy test whose record names a timing of its console, when the test runs, then it runs at that timing,
   whatever timing the console would take by default for the test's program,
-  and its result at that timing is the one counted.
+  and its result at that timing is the only one counted for it.
+- Given an accuracy test whose record names no timing, of a console that runs at more than one, when the test runs,
+  then each run has the timing it ran at recorded with it,
+  and the result of each run is counted as the result of a test of its own.
 - Given an accuracy test and a copy that differs only in its file name and in one byte that the test never reads,
   when both run, then both give the same verdict at the same emulated time,
   apart from a test whose program is told by an entry of [`REQ-0204`][req204]'s data what its cartridge carried.
 - Given a setting switched to a choice that [`REQ-0247`][req247] lists as a departure from the real console,
   when an accuracy test runs, then its result is not counted.
-- Given a build whose result for a test at the defaults, and at the timing its record names where it names one,
+- Given a build whose result for a test, at the defaults and at the timing recorded with the test or with the run,
   differs from the result counted for it, when the check runs, then the check fails.
 
 ## Dependencies
@@ -77,18 +81,25 @@ and Rustalgia must behave no differently because the program it runs is a test.
   as the language Rustalgia is shown in.
   Where it does, the value a test runs with is fixed and recorded with the test, as the statement says.
   That reading is the project's, and the pull request lists it.
-- The owner decided on 2026-12-30 to widen the statement's exception to the timing a console runs at.
+- The owner decided on 2026-12-30 to widen the statement's exception to the timing a console runs at,
+  so that a test run at each timing counts as one test for each timing.
   The region a game runs in is a setting:
   [`REQ-0247`][req247]'s notes list "the region
   and the console a game runs on" among the settings whose every choice was a real console's.
   Its default follows the game's file and not the device, so the first wording let no test fix it.
-  [`REQ-0509`][req509] has a console's tests run at each of its timings, each counted as a test of its own,
-  and a fault that shows at one timing only can then fail a build.
-  A test whose record names no timing is counted at the default, as before.
+  Fixing the timing means choosing that setting: the test runs as a console of the region that has the timing.
+- A test's record may name the one timing the test is made for; the test is then run and counted at that timing only.
+  A test whose record names none is run at each timing its console runs at, as `REQ-0509` asks,
+  and each run is counted as a test of its own, with the timing recorded with that run.
+  A fault that shows at one timing only can then fail a build.
+  For a console with one timing nothing changes: the timing is the default, and the test is counted once.
+  `REQ-0380` has every console "named as having one timing, or several with the regions of each".
+  That a test with no named timing is run and counted at each is the project's reading of the owner's decision.
 - `REQ-0247` left "Running the accuracy tests at the defaults" to this item, and this file takes it.
-- `REQ-0204` left to this item how its fourth check is run and which tests count as tests of accuracy.
+- `REQ-0204` left to this item which tests count as tests of accuracy,
+  and how its check of a build with the data about particular games removed is run.
   The check runs as this file says, and the tests are the [accuracy tests][g-acc] of the glossary.
-  The exception in the second criterion is `REQ-0204`'s own.
+  The exception in the criterion on a copy of a test is `REQ-0204`'s own.
 - The starting contents of memory, the clock, and the recorded input are inputs of a run under [`REQ-0124`][req124],
   not settings; a test may fix them, and its record says so.
 - A test may be run without a window, picture, or sound device;
@@ -98,8 +109,8 @@ and Rustalgia must behave no differently because the program it runs is a test.
 
 ## Change log
 
-- 2026-12-30: the statement lets a test's record fix the timing of its console,
-  with a fourth criterion for it and the last criterion worded to match (the owner's decision of that day).
+- 2026-12-30: the statement fixes the timing of a test's console at the value recorded with the test or with the run,
+  with two criteria added for it and two worded to match (the owner's decision of that day).
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
@@ -113,4 +124,3 @@ and Rustalgia must behave no differently because the program it runs is a test.
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
-[req509]: ../console-tests/REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx
