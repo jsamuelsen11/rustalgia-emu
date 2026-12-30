@@ -1,0 +1,103 @@
+---
+id: REQ-0414
+title: Tell every player when one cannot go on, and wait at most 30 seconds
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Tell every player when one cannot go on, and wait at most 30 seconds
+
+## Statement
+
+When a player in an online session pauses, loses the controller they play with, cannot have a save written,
+or has Rustalgia leave the screen, Rustalgia could tell every player who it is and why,
+hold the session for at most 30 seconds, and then go on without that player or end the session with its reason.
+
+## Rationale
+
+- Outside a session each of these pauses the game for the one player.
+  In a session a game cannot stand still for one player and run for the other, since both must see the same result
+  (inference; this file's).
+- The interfaces studied turn such things off together: one "disables pausing, slow motion, fast forward, rewind,
+  and state loading while two players are linked" ([`R2-10`][r210-modes]).
+- A player who goes away is ordinary, above all on a phone: "on phones suspended hosts, carrier NAT,
+  and local-network permissions make a relay and a vanished peer normal cases, not errors" ([`R2-09`][r209-sum]).
+  A phone's system stops a program that is off the screen, so one such host "cannot keep a session while switched away"
+  (an inference of the note, [`R2-09`][r209-mobile]).
+- One studied emulator sets a time: in a session "the app stays connected
+  for up to 30 seconds in the background" ([`R1-65`][r165-mp]).
+  A wait with no end would leave the other players held by someone who has gone (inference; this file's).
+- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0112`][req112], [`REQ-0113`][req113], [`REQ-0259`][req259],
+  [`REQ-0271`][req271], and [`REQ-0281`][req281]; [`R2-10`][r210-modes]; [`R2-09`][r209-sum]; [`R2-09`][r209-mobile];
+  [`R1-65`][r165-mp].
+  The 30 seconds are the project's first figure, taken from the one emulator.
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia in a session, when the player of the first pauses,
+  then within 1 second the second says which player paused, neither copy's game runs on,
+  and after the first resumes within 30 seconds both report the same result at every frame.
+- Given that pause kept for more than 30 seconds, when 31 seconds have passed,
+  then each copy has either gone on without the first player or ended the session, and each says which and why.
+- Given a session in which the test takes away the controller that the first copy's player plays with,
+  when 1 second has passed, then the second copy says that this player's controller is gone,
+  and the second check holds from then.
+- Given a session in which the test makes the first copy's storage refuse a save, when the game saves,
+  then the second copy is told, the second check holds from then,
+  and the first copy keeps the unwritten progress as [`REQ-0112`][req112] asks.
+- Given a session in which the first copy's window is minimised, when 1 second has passed,
+  then the second copy says that this player's Rustalgia is not on the screen, and the second check holds from then.
+- Given a build in which the second copy stands still for as long as the first is paused, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, whose answer to a player who cannot go on this file gives.
+- Needs [`REQ-0112`][req112]: the unwritten progress is kept until it is written.
+- Needs [`REQ-0271`][req271]: the emulated accessory of a controller that went away stays plugged in.
+- Needs [`REQ-0342`][req342]: saying what stopped, why, and what the player can do.
+
+## Notes
+
+- Proposed as `provisional`: the 30 seconds are a first figure, which the design of the feature confirms or replaces,
+  and the phone half of the check waits for the test phones.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes five hand-overs.
+  [`REQ-0112`][req112] and [`REQ-0113`][req113] each say "An online session cannot pause for one player alone";
+  [`REQ-0259`][req259] left a pause during online play, [`REQ-0271`][req271] a controller that goes away,
+  and [`REQ-0281`][req281] what happens when Rustalgia is not visible.
+  [`REQ-0271`][req271] and [`REQ-0281`][req281] bind only outside online play.
+- A game or a save that can no longer be reached, the case of [`REQ-0113`][req113],
+  is treated as the save that cannot be written: the others are told, and the 30 seconds run.
+- Going on without a player leaves that player's emulated controller plugged in and untouched,
+  as [`REQ-0271`][req271] has it outside a session.
+  Whether the session goes on or ends after the wait, and whether the player may come back, are design.
+- The checks run now as two processes on the reference computer, which is owned, with the project's own test programs.
+  A phone that is put away is checked with the test phones, which are planned and not yet owned;
+  the minimised window of the fifth check stands in for it until then.
+- That a test can make a virtual controller and take it away is from memory, as [`REQ-0276`][req276] notes.
+- The 1 second and the 31 seconds of the checks are the project's own figures.
+- A device's system may end a program sooner than 30 seconds after it leaves the screen;
+  the other copy then meets a player who vanished, which the third check of [`REQ-0358`][req358] holds.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r165-mp]: ../../../research/emulators/multi-system/R1-65-delta.mdx#multiplayer
+[r209-mobile]: ../../../research/topics/techniques/R2-09-netplay.mdx#mobile-hosts
+[r209-sum]: ../../../research/topics/techniques/R2-09-netplay.mdx#summary
+[r210-modes]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req113]: ../../data-and-storage/missing-and-damaged-files/REQ-0113-go-on-when-storage-returns.mdx
+[req259]: ../starting-and-controlling/REQ-0259-pause-and-resume-a-game-at-any-moment.mdx
+[req271]: ../controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx
+[req276]: ../controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
+[req281]: ../../platforms/life-cycle/REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx

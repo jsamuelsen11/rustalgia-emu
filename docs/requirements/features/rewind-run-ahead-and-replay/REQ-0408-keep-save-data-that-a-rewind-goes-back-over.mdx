@@ -1,0 +1,80 @@
+---
+id: REQ-0408
+title: Keep save data that a rewind goes back over
+category: features
+subcategory: rewind-run-ahead-and-replay
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Keep save data that a rewind goes back over
+
+## Statement
+
+Rustalgia must never lose [save data][g-save] that a game wrote in a stretch of play the player then rewinds over:
+it must set that save data aside as it stood before the rewind, tell the player, and let them bring it back.
+
+## Rationale
+
+- A rewind puts the machine back to an earlier moment, and at that moment the game held its older save.
+  The game then goes on and writes over what it saved in the stretch gone back over (inference; this file's).
+- It is the loss that [`REQ-0238`][req238] guards against for a [save state][g-state] that the player loads.
+  The research asks that saves are "kept apart and guarded against an older state's load" ([`R2-11`][r211-imp]);
+  a rewind is such a load, made without the player choosing a state (inference; this file's).
+- A rewind is easier to make than a load.
+  It is on when the player has changed nothing, as [`REQ-0348`][req348] has it, and one held control makes it;
+  so a player can pass back over a save without having meant to (inference; this file's).
+- Source: [`REQ-0348`][req348], whose notes left this case open; [`REQ-0238`][req238]; [`R2-11`][r211-imp].
+  No research note treats rewind and save data together;
+  that the rule of a loaded state holds of a rewind is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that saves A and ten seconds later saves B,
+  when the player rewinds to a moment between the two and lets play go on, then the program finds A,
+  Rustalgia tells the player that newer save data was set aside, and B is on the device, whole.
+- Given that rewind, when the player brings B back and the game is started from its file, then the program finds B.
+- Given the same case on a console that saved to a memory card, and on one that kept saves in storage of its own,
+  when the player rewinds, then the same holds for the card and for the storage.
+- Given a rewind over a stretch in which the program wrote no save data, when play goes on,
+  then nothing is set aside and no message is shown.
+- Given a player who rewinds over B, plays on until the program saves C, and rewinds over C, when both rewinds are done,
+  then B and C are each on the device, whole, and each can be brought back.
+- Given a build in which B is on the device nowhere after the rewind, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0348`][req348]: rewind, whose effect on save data this file settles.
+- Needs [`REQ-0238`][req238]: the same rule for a state that the player loads, and the setting aside it asks for.
+- Needs [`REQ-0228`][req228]: play goes on from the moment chosen exactly as from a state made there.
+
+## Notes
+
+- Not proposed as `provisional`: every check runs on the reference computer, which is owned,
+  with the project's own test programs.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `must`.
+- It is a `must` that serves a `should`: it binds any build that has rewind,
+  as [`REQ-0362`][req362] binds any build that loads a filter.
+  The pairing is listed for the review item RQ3-01.
+- This takes the hand-over of [`REQ-0348`][req348],
+  whose notes say that what a rewind does to save data "is not settled here".
+- How often the player is told during one long rewind, and where what was set aside is kept and for how long,
+  are design; [`REQ-0238`][req238] leaves the same to design for a loaded state.
+- The ten seconds of the checks are the project's own figure.
+- A step back in the debugger is not a rewind of play, and this file does not bind it.
+- ADR 0011 holds how a machine is captured for rewind.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r211-imp]: ../../../research/topics/techniques/R2-11-media-formats.mdx#implications-for-rustalgia
+[req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
+[req348]: REQ-0348-rewind-play.mdx
+[req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

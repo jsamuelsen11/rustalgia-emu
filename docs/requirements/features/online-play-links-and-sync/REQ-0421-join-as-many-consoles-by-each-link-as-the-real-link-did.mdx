@@ -1,0 +1,95 @@
+---
+id: REQ-0421
+title: Join as many consoles by each link as the real link did
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Join as many consoles by each link as the real link did
+
+## Statement
+
+For every console that had a link, Rustalgia could state which of its links it joins, whether a cable,
+an adapter for more consoles, or a wireless link, and could join by each of those as many consoles as the real link did.
+
+## Rationale
+
+- [`REQ-0359`][req359] asks for two consoles, and many links took more.
+  One handheld's link in its mode for several players joins "up to four units" ([`R2-09`][r209-hw]),
+  and one studied emulator had "four-player link" in one of its cores ([`R2-09`][r209-links]).
+- A console often had more than one link, and they differ in kind: the research lists a serial cable,
+  a mode for several units, and a local wireless link with "a tight reply window" ([`R2-09`][r209-hw]).
+- Emulators do not have them all.
+  One handheld's wireless adapter "is unsupported" in the emulator studied for it ([`R2-09`][r209-hw]),
+  and another emulator says that more than two instances "will likely not function correctly" ([`R2-09`][r209-links]).
+  So a player needs to be told which links work (inference; this file's).
+- For handhelds the need is the common one: "Local link play is the expected multiplayer form"
+  (an inference of the note, [`R1-92`][r192-class]).
+- Source: [`REQ-0359`][req359], whose notes left these to this file; [`REQ-0358`][req358]; [`R2-09`][r209-hw];
+  [`R2-09`][r209-links]; [`R1-92`][r192-class].
+
+## Acceptance criteria
+
+- Given Rustalgia's statement of links, when it is read by the test,
+  then every console that the project's record gives a link has an entry for each of its links,
+  and each entry says whether Rustalgia joins that link and how many consoles the real link joined.
+- Given each link stated as joined, and as many emulated consoles on one device as its entry gives,
+  each running the project's link test program for that link, when the programs trade data,
+  then every console reports its passing result.
+- Given that session played twice with the same recorded input for every console, when the runs are compared,
+  then the result of each console is the same at every frame.
+- Given a link stated as joined for four consoles, when the player asks to join a fifth, then Rustalgia refuses,
+  says how many the link takes, and the four go on.
+- Given a link stated as not joined, when the player asks for it, then Rustalgia says that it does not join that link,
+  and no console is changed.
+- Given a build whose statement gives a link as joined for four consoles while the link test passes only with two,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0359`][req359]: a link between emulated consoles, here for each link and its full number.
+- Needs [`REQ-0135`][req135]: several machines run at once in one copy of Rustalgia, each as it runs alone.
+- Needs [`REQ-0175`][req175]: an adapter for more consoles is an accessory that is plugged in.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and each console's entry comes with its console.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-overs of [`REQ-0359`][req359], which named "more than two consoles, an adapter for four,
+  which consoles had a wireless link", and of [`REQ-0358`][req358], [`REQ-0012`][req12], and [`REQ-0022`][req22],
+  which left wireless play between two emulated consoles to this item.
+- The file sits with the link feature though it speaks of each console.
+  The emulating of a console's own port, such as one for infrared light, is held with that console's own needs;
+  what passes between two emulated consoles through it is a link, as [`REQ-0384`][req384] says of that port.
+- A link that joins a handheld to a home console, where one console uses another's game or add-on,
+  is [`REQ-0002`][req2]'s and not this file's.
+- No link ever uses a maker's online service; [`REQ-0070`][req70] holds that,
+  and play over a maker's service is no link in this file's sense.
+- Linked consoles on several devices are a session of [`REQ-0358`][req358], in which every device runs every console.
+- The project's record of which console had which link is made from the research and from public documents;
+  a link whose working is not publicly known is stated as not joined.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No check needs a second device.
+- ADR 0009 has link data pass between a core and its host.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[r209-hw]: ../../../research/topics/techniques/R2-09-netplay.mdx#link-hardware-and-its-timing
+[r209-links]: ../../../research/topics/techniques/R2-09-netplay.mdx#links-between-instances-in-one-process
+[req2]: ../../emulation/consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req12]: ../../emulation/consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req22]: ../../emulation/consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req70]: ../../legal-privacy-and-security/legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
+[req135]: ../../emulation/processors-memory-and-timing/REQ-0135-run-several-machines-at-once.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req384]: ../../emulation/console-own-needs/REQ-0384-emulate-the-game-boys-printer-and-the-game-boy-colors-infrared-port.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req359]: REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx

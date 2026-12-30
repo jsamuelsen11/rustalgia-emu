@@ -1,0 +1,79 @@
+---
+id: REQ-0417
+title: Let as many players join as the console had controllers
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Let as many players join as the console had controllers
+
+## Statement
+
+Rustalgia could let as many players join one online session, each on a device of their own,
+as the game's console had places for controllers, an adapter for more players counted.
+
+## Rationale
+
+- Games were made for as many players as a console took, and [`REQ-0358`][req358] asks for two only
+  (inference; this file's).
+- The programs studied go past two.
+  One runs "a four-player session" with every console of it on each machine,
+  and another takes "up to 16 peers" on a local network ([`R2-09`][r209-links]; [`R2-09`][r209-net]).
+- On one device the count is already the console's: one studied emulator's local play "takes up to four players"
+  ([`R1-65`][r165-mp]).
+  A session gives each of those places to a player elsewhere (inference; this file's).
+- Source: [`REQ-0358`][req358], whose notes left more than two players to this file; [`R2-09`][r209-links];
+  [`R2-09`][r209-net]; [`R1-65`][r165-mp].
+
+## Acceptance criteria
+
+- Given four copies of Rustalgia in one session,
+  each with the same test program for four players and its own recorded input, when they play for ten minutes,
+  then all four report the same result at every frame.
+- Given that session on a console with four places, when a fifth copy asks to join as a player, then it is refused,
+  and it and the starter are told that every place is taken.
+- Given a console with two places and an emulated adapter for four players, when the adapter is plugged in,
+  then four copies can join, and with it left out a third is refused.
+- Given the session of the first check in which one copy is ended without warning, when ten seconds have passed,
+  then each of the other three says that this player is gone,
+  and the three report the same result at every frame or have all ended the session with its reason.
+- Given a build in which the third player's input reaches only two of the four copies, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, here with more than two players.
+- Needs [`REQ-0175`][req175]: the adapter for more players, and what a game sees in each port.
+- Needs [`REQ-0097`][req97]: each player is one that the starter of the session accepted.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0358`][req358]: "More than two players in one session is detail".
+- Two players who share one device in a session with others elsewhere are not asked here; that is design.
+- A game for linked handhelds has one player to a console, and the count there is the link's;
+  [`REQ-0421`][req421] holds it.
+- A player who cannot go on is held by [`REQ-0414`][req414], and one who watches by [`REQ-0416`][req416].
+- The checks run as up to five processes on the reference computer, which is owned,
+  with the project's own test programs.
+- The ten minutes and the ten seconds of the checks are the project's own figures.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r165-mp]: ../../../research/emulators/multi-system/R1-65-delta.mdx#multiplayer
+[r209-links]: ../../../research/topics/techniques/R2-09-netplay.mdx#links-between-instances-in-one-process
+[r209-net]: ../../../research/topics/techniques/R2-09-netplay.mdx#transport-discovery-and-nat
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req414]: REQ-0414-tell-every-player-when-one-cannot-go-on-and-wait-at-most-30-seconds.mdx
+[req416]: REQ-0416-let-others-watch-a-session.mdx
+[req421]: REQ-0421-join-as-many-consoles-by-each-link-as-the-real-link-did.mdx

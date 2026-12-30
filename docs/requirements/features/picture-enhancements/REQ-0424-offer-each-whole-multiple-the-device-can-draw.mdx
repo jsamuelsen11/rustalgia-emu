@@ -1,0 +1,83 @@
+---
+id: REQ-0424
+title: Offer each whole multiple the device can draw
+category: features
+subcategory: picture-enhancements
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Offer each whole multiple the device can draw
+
+## Statement
+
+Where Rustalgia draws a console's picture at a higher resolution, it could offer every whole multiple,
+from two to at least four, of the console's own resolution that the device's graphics chip can draw,
+and offer none that the chip cannot.
+
+## Rationale
+
+- A larger display wants a larger multiple, and a multiple of two is too coarse for the largest
+  (inference; this file's).
+- What a chip can draw has a limit, and emulators meet it:
+  in one studied emulator a scaled picture "once exceeded" the "default maximum texture size" of its graphics library
+  ([`R2-04`][r204-screen]).
+  A choice that the chip cannot draw is better not offered than offered and broken (the project's judgement).
+- The limit differs between devices, so the list is made on the device and not fixed in a release
+  (inference; this file's).
+- The emulators studied start at the console's own resolution, and one keeps "ten upscaling fixes"
+  for single games ([`R2-05`][r205-acc]); so each step up is the player's choice.
+- Source: [`REQ-0363`][req363], whose notes left the multiples offered to this file; [`R2-04`][r204-screen];
+  [`R2-05`][r205-acc].
+  No research note says which multiples to offer; the four is the project's first figure.
+
+## Acceptance criteria
+
+- Given a test program for a console that draws in three dimensions, on the reference computer,
+  when the multiples that Rustalgia offers are listed, then two, three, and four are among them.
+- Given each multiple offered, and a test program that draws a mark in each corner of its picture,
+  when that multiple is chosen and the picture that was drawn is read back,
+  then its width and height are that multiple of the console's own, and all four marks are in it.
+- Given a test that makes the graphics chip report a largest picture too small for a multiple of four and large enough
+  for three, when the multiples offered are listed, then two and three are offered and four is not.
+- Given that limit, and a stored choice of four brought from another device, when the game is started,
+  then Rustalgia draws at three, says so, and the game goes on, as the fifth check of [`REQ-0363`][req363] has it.
+- Given a replay of a test program recorded at the console's own resolution, when it is played at each multiple offered,
+  then the emulated result is the same at every frame.
+- Given a build that offers a multiple at which a corner mark is missing from the picture, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0363`][req363]: a higher resolution, whose range this file gives.
+- Needs [`REQ-0167`][req167]: a higher resolution inside changes no emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the four is a first figure,
+  and the design of the feature confirms it with the first console that draws in three dimensions.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0363`][req363], whose notes name "the multiples offered" as detail.
+- The list the owner agreed to had a larger multiple refused with its reason.
+  It is written here as a multiple that is not offered,
+  with a stored choice lowered as [`REQ-0363`][req363] already asks, so that the two files give one answer;
+  the pull request lists the change.
+- A multiple that a chip can draw but cannot draw at full speed is still offered;
+  [`REQ-0285`][req285] lets it be lowered on a device that heats, and what a slow device does is design.
+- Faults that single games show when drawn larger stay, as the known limit of [`REQ-0363`][req363] records.
+- The checks run on the reference computer, which is owned, and its graphics chip, with the project's own test programs.
+  A phone's graphics chip is checked with the test phones, which are planned and not yet owned.
+  That a test can make a graphics chip report a smaller limit than its own is from memory.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r204-screen]: ../../../research/topics/techniques/R2-04-video-2d.mdx#from-frame-to-screen
+[r205-acc]: ../../../research/topics/techniques/R2-05-video-3d.mdx#accuracy-against-enhancement
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
+[req363]: REQ-0363-draw-a-games-picture-at-a-higher-resolution.mdx

@@ -1,0 +1,96 @@
+---
+id: REQ-0415
+title: Apply an aid to every player at one frame in a session, or refuse it
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Apply an aid to every player at one frame in a session, or refuse it
+
+## Statement
+
+In an online session Rustalgia could give a reset, a change of speed, a loaded [save state][g-state],
+or a switch of a cheat code to every player at the same frame or refuse it with its reason,
+and could refuse rewind and a step of one frame.
+
+## Rationale
+
+- An aid that reached one player's machine and not the other's would put the session out of step at once,
+  since both must see the same result at every frame (inference; this file's).
+- One studied emulator sends such changes to everyone.
+  Its host re-sends its settings and "a full state on join and on any pause, reset, state load, cheat change,
+  or settings change" ([`R2-09`][r209-lock]).
+- Others turn the aids off: one studied interface "disables pausing, slow motion, fast forward, rewind,
+  and state loading while two players are linked" ([`R2-10`][r210-modes]).
+  The two ways are both in use, so this file lets each aid be given to all or refused, and never given to one.
+- Rewind and a step of one frame take the game back or hold it still for whoever asks.
+  The research on online play records no program that gives either to every player of a session
+  (searched that note for "rewind" and "frame advance": neither is in its findings),
+  and the one interface quoted above turns rewind off; so this file refuses both (the project's judgement).
+- Source: [`REQ-0358`][req358]; the hand-overs of [`REQ-0260`][req260], [`REQ-0263`][req263], [`REQ-0348`][req348],
+  and [`REQ-0353`][req353]; [`R2-09`][r209-lock]; [`R2-10`][r210-modes].
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia in a session with a test program for two players,
+  when the player of the first asks for a reset, then either both copies reset at the same frame,
+  or the first says that a reset is refused and why,
+  and in both cases both report the same result at every frame for the minute that follows.
+- Given that session, when the player of the first asks for faster play, then the same holds of the change of speed,
+  and where it is given both copies show the same rate.
+- Given that session, when the player of the first loads a state of that game, then the same holds of the load.
+- Given that session, when the player of the first turns a cheat code on, then the same holds of the code,
+  and where it is given the code is on in both copies from the same frame.
+- Given that session, when the player of the first asks for rewind, and then for a step of one frame,
+  then Rustalgia refuses each and says why, and both copies report the same result at every frame.
+- Given a build in which a cheat code turned on in a session is on in one copy only, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, whose treatment of each aid this file gives.
+- Needs [`REQ-0124`][req124]: the same recorded input gives the same result, a reset and a switch of a code included.
+- Needs [`REQ-0098`][req98]: a state is sent only to a player who has every game it holds.
+- Needs [`REQ-0342`][req342]: saying what was refused and why.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and says which aids are given and which refused.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes four hand-overs: a reset during online play ([`REQ-0260`][req260]), the limits on faster play
+  ([`REQ-0263`][req263]), whether rewind works in a session ([`REQ-0348`][req348]), and what a session does with cheat
+  codes ([`REQ-0353`][req353]).
+- Pressing a button over and over while a control is held, which [`REQ-0276`][req276] also handed over,
+  needs no limit here: what it presses is a player's input and travels as input.
+- A player's own pause is held by [`REQ-0414`][req414], and a request to make a state by [`REQ-0358`][req358].
+- A session is a recording of play, so every aid that is given is kept in it with its frame,
+  as [`REQ-0128`][req128] and [`REQ-0353`][req353] ask.
+- An aid that turns off shows why beside it, as the notes of [`REQ-0358`][req358] say.
+- Which player may ask for an aid, the one who started the session or any, is design.
+- The checks run as two processes on the reference computer, which is owned, with the project's own test programs.
+- The minute of the checks is the project's own figure.
+- ADR 0010 has what comes from outside the machine enter at the boundary between two frames.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r209-lock]: ../../../research/topics/techniques/R2-09-netplay.mdx#lockstep-and-host-authoritative-input
+[r210-modes]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req260]: ../starting-and-controlling/REQ-0260-reset-a-game-as-its-console-did.mdx
+[req263]: ../speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req276]: ../controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req348]: ../rewind-run-ahead-and-replay/REQ-0348-rewind-play.mdx
+[req353]: ../cheats-and-tools/REQ-0353-let-the-player-enter-cheat-codes.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req414]: REQ-0414-tell-every-player-when-one-cannot-go-on-and-wait-at-most-30-seconds.mdx
