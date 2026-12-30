@@ -1,7 +1,7 @@
 ---
 title: Glossary
 status: approved
-date: 2026-12-29
+date: 2026-12-30
 ---
 
 # Glossary
@@ -107,6 +107,20 @@ Nobody reads its code; its [prose](#prose) may be read, and the program may be o
 - **See also:** [tier](#tier).
 - **Basis:** ADR 0006, "Closed tier".
 
+### component test
+
+A test that runs several [parts](#part) together, with a [stand-in](#stand-in) for what lies beyond them.
+
+- **See also:** [unit test](#unit-test); [contract test](#contract-test).
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
+
+### contract test
+
+A test that runs one set of checks against a [stand-in](#stand-in) and against what it stands for.
+
+- **See also:** [component test](#component-test); [dependency test](#dependency-test).
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
+
 ### core
 
 The part of an emulator that models one system, apart from the [frontend](#frontend).
@@ -155,6 +169,14 @@ A decompilation of a game or of firmware is in the [closed tier](#closed-tier).
 - **Elsewhere:** European Union law uses "decompilation" for acts that United States cases call disassembly (`R0-04`).
 - **See also:** [disassembly](#disassembly).
 - **Basis:** the standard vocabulary's entry "decompile", recorded in `R0-04`; ADR 0006, "Closed tier".
+
+### dependency test
+
+A test that runs a [part](#part) against a real thing that Rustalgia uses while it runs and
+that the project did not make, such as a device's system, its graphics chip, or a service reached over a network.
+
+- **See also:** [contract test](#contract-test).
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
 
 ### disassembly
 
@@ -333,6 +355,29 @@ Only what is sent to the game is play.
 
 - **Basis:** `REQ-0314` and `REQ-0335`, which both use the words.
 
+### own code
+
+The code the project wrote that is built into a build offered to players.
+Code of another project, code made by a tool, and code that exists only for tests are not Rustalgia's own code.
+
+- **Also:** Rustalgia's own code.
+- **See also:** [part](#part).
+- **Basis:** REQ-0493 and REQ-0502, which define and apply the term; the wording is the project's own.
+
+### part
+
+A unit of Rustalgia's [own code](#own-code) that is built apart from the others, as the build itself lists them.
+
+- **Elsewhere:** documents written before REQ-0493 use the word in its plain sense, for any piece of a build.
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
+
+### performance test
+
+A test that measures the time, the memory, or the work of the device's processor that a [part](#part) takes.
+
+- **Elsewhere:** the research notes say "benchmark" for a measurement of speed; see [benchmark set](#benchmark-set).
+- **Basis:** REQ-0493, which defines the term; REQ-0500.
+
 ### prose
 
 A README, a licence file, a contributing guide, a wiki, a blog, release notes, and documentation.
@@ -461,6 +506,14 @@ A throwaway experiment that answers what reading cannot.
 
 - **Basis:** the research roadmap, "Phase 5: hands-on spikes".
 
+### stand-in
+
+Code that exists only for tests and that a test puts in the place of something else.
+
+- **Elsewhere:** sources say "mock", "fake", "stub", or "test double"; this glossary does not tell them apart.
+- **See also:** [contract test](#contract-test).
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
+
 ### static recompilation
 
 Translating a guest program into host code, or into source code that is then compiled, before it runs.
@@ -508,6 +561,14 @@ and tainted.
 
 - **Elsewhere:** the source register also marks repositories unrelated to consoles as `other`; they are not restricted.
 - **Basis:** ADR 0006, "Decision" and "Evaluating a new source".
+
+### unit test
+
+A test that runs one [part](#part), or one thing within a part,
+with what that one is itself built from and with [stand-ins](#stand-in) for everything else of Rustalgia.
+
+- **See also:** [component test](#component-test).
+- **Basis:** REQ-0493, which defines the term; the wording is the project's own.
 
 ### walled tier
 
