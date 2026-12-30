@@ -26,49 +26,50 @@ with that chip present by default.
   so whether a game finds the chip does not follow from that file (inference; this file's).
 - A game made for the chip plays fuller music with it and its plain music without it (from memory).
   It plays either way, so a release can ship without the chip (inference; this file's).
-- The studied emulators of the family have it: one "covers the SVP, both Overdrive demos, the Master System's FM unit"
+- [`REQ-0002`][req2] is a `must` for an add-on that games were made for and cannot run without,
+  and has each console's own requirement say what it joins to; [`REQ-0010`][req10] names none.
+  No game needs this unit, so that `must` does not reach it (this file's reading).
+- Emulators of the family have it: one studied "covers the SVP, both Overdrive demos, the Master System's FM unit"
   ([`R1-22`][r122-acc]), and another covers "the YM2413, many mappers, link cables, the Light Phaser and Paddle"
   ([`R1-22`][r122-sms]).
 - A player should not have to know of a chip to hear a game's better music,
   as [`REQ-0001`][req1] asks no set-up of them; so the chip is present by default (the project's judgement).
-- Source: [`R1-01`][r101-audio]; [`R1-22`][r122-acc]; [`R1-22`][r122-sms]; [`REQ-0010`][req10]; [`REQ-0001`][req1];
-  no research note for the chip being present by default; the project's judgement.
+- Source: [`R1-01`][r101-audio]; [`R1-22`][r122-acc]; [`R1-22`][r122-sms]; [`REQ-0010`][req10]; [`REQ-0002`][req2];
+  [`REQ-0001`][req1]; no research note for the chip being present by default; the project's judgement.
 
 ## Acceptance criteria
 
 - Given settings at their defaults, and a test program that plays one tone on each channel of the FM chip, when it runs,
   then the sound Rustalgia gives holds each tone.
-- Given a test program that plays one note with each of the chip's fixed instruments, when it runs,
-  then the sound holds, for each instrument, a tone at the pitch of the note.
-- Given the published description of what Rustalgia emulates, when its part for the Master System is read,
-  then it says that the FM chip is present by default and names the setting that takes it out.
-- Given the chip taken out by that setting, when the program of the first check runs,
-  then the sound holds none of its tones.
+- Given settings at their defaults, and a test program that plays one note with each of the chip's fixed instruments,
+  when it runs, then the sound holds, for each instrument, a tone at the pitch of the note.
 - Given a build in which the chip is absent by default, when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0010`][req10]: the Master System is emulated.
 - Needs [`REQ-0172`][req172]: the chip's sound is played with the console's own, at its stated level.
-- Needs [`REQ-0060`][req60]: nothing of a maker's is shipped, the chip's instruments included.
+- Needs [`REQ-0057`][req57]: only material the project may give away is shipped, the chip's instruments included.
 
 ## Notes
 
 - Proposed as `provisional`: the design of the Master System confirms it,
   by fixing how the chip is present and how exact its sound is.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- The reading of [`REQ-0002`][req2] in the Rationale is listed for the owner:
+  if the unit counts as an add-on that its `must` reaches, this file is a `must` too.
 - **Legal risk:** the chip's "fixed instruments are chip ROM content, not recorded here" ([`R1-01`][r101-audio]).
   One emulator uses "the real YM2413 instrument ROM patches",
   and the source register closes the code that holds them "as a precaution
   for its ROM patch sets" ([`R1-22`][r122-sms]).
-  Rustalgia's instruments are its own, made from published measurements of the chip's sound;
-  they are never copied from the chip or from another project's tables, and [`REQ-0060`][req60] binds them.
+  Rustalgia ships no copy of the chip's instruments, from the chip or from another project's tables;
+  [`REQ-0057`][req57] binds what it ships.
 - **Risk to exactness:** the second check holds only each instrument's pitch.
   How close each instrument sounds to the chip's waits on measurements that others publish;
   the project buys nothing and measures no chip it does not have.
 - [`REQ-0172`][req172] records that no file is written for a console's own sound sources.
   This chip is in one model and in an add-on, so this file holds that it is present, and not how exact it is.
-- How a game tells that the chip is there is in no note; it is part of emulating the console.
+- Whether the player can take the chip out, and how a game tells that it is there, are design; no note holds either.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
 - No seed holds this.
 
@@ -82,4 +83,5 @@ with that chip present by default.
 [req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req10]: ../consoles-and-models/REQ-0010-emulate-the-master-system.mdx
 [req172]: ../sound/REQ-0172-play-all-sound-sources-as-one-sound.mdx
-[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx

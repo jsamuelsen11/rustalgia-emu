@@ -40,14 +40,12 @@ and arcade stick.
 - Given each of the keyboard, the mouse, the fishing controller, and the arcade stick plugged in,
   and a test program for it, when the recorded input uses each control of the device in turn,
   then the program reads a different value for each control, and the resting value with none used.
-- Given a test program that draws a white target for one frame, and the gun aimed at it, when the trigger is pulled,
-  then the program reads the trigger and a position inside the target; aimed away from the picture,
-  it reads the trigger and no position.
+- Given the console's light gun plugged in, and a test program written for it,
+  when the first three checks of [`REQ-0180`][req180] run with that program, then each passes.
 - Given the microphone in a controller's slot, a test program that reads it, and a tone given as its source,
   when it runs, then it reads a level above silence, and with no source it reads the stated substitute.
 - Given the rumble pack in a controller's slot, and a test program that starts and then stops a rumble, when it runs,
-  then each command reaches the place where Rustalgia hands rumble to the device, in order;
-  on a device with no means of rumble the program goes on as on the console.
+  then each command reaches the place where Rustalgia hands rumble to the device, in order.
 - Given a standard pad in the keyboard's place, when the keyboard's recorded input is given,
   then the keyboard's program reads no key.
 
@@ -64,6 +62,9 @@ and arcade stick.
 
 - Proposed as `provisional`: the design of the Dreamcast confirms it, by fixing the list of accessories.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- The list said "arcade controllers"; the statement names the arcade stick, the one such controller known to the project
+  (from memory).
+  No note names the console's light gun.
 - What each device answers at a read is in no note;
   the checks are confirmed against a description that the source register opens before they are relied on.
 - The memory card is [`REQ-0462`][req462]'s.

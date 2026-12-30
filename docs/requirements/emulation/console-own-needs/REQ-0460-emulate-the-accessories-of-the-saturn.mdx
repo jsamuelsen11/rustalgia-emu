@@ -14,14 +14,16 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia should emulate the Saturn's analogue pad, its adapter for six players, its mouse, and its light gun.
+Rustalgia should emulate the Saturn's analogue pad, its adapter for six players, its mouse, and its light gun,
+the Virtua Gun.
 
 ## Rationale
 
 - The console reads its ports through a part of its own, the system manager,
-  which among its tasks "polls the controllers" ([`R1-02`][r102-in]); the research records no device beyond that.
+  which among its tasks "polls the controllers"
+  ([`R1-02`][r102-in]; partly a lead there); the research records no device beyond that.
 - One emulator's port "adds save states, rewind, netplay, achievements, twelve players,
-  and the Virtua Gun and other peripherals" ([`R1-23`][r123-med]).
+  and the Virtua Gun and other peripherals" ([`R1-23`][r123-med]); the Virtua Gun is the console's light gun.
   Twelve players on two ports means an adapter for six on each (inference; this file's).
 - That the console had an analogue pad and a mouse, and games made for each, is from memory; no note names them.
 - A game made for one of these plays poorly or not at all without it, but every other game plays,
@@ -39,9 +41,8 @@ Rustalgia should emulate the Saturn's analogue pad, its adapter for six players,
   then a test program written for the adapter reports each pad's button.
 - Given the mouse plugged in, when the recorded input moves it right, then up, and presses each of its buttons,
   then a test program reads movement each way and each button.
-- Given a test program that draws a white target for one frame, and the gun aimed at it, when the trigger is pulled,
-  then the program reads the trigger and a position inside the target; aimed away from the picture,
-  it reads the trigger and no position.
+- Given the Virtua Gun plugged in, and a test program written for it,
+  when the first three checks of [`REQ-0180`][req180] run with that program, then each passes.
 - Given nothing but one standard pad plugged in, when the program of the second check runs,
   then it reads one pad and no adapter.
 
@@ -55,7 +56,8 @@ Rustalgia should emulate the Saturn's analogue pad, its adapter for six players,
 
 - Proposed as `provisional`: the design of the Saturn confirms it, by fixing the list of accessories.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
-- What each of the four devices answers at a read is in no note;
+- That the analogue pad has a stick and two triggers read as amounts is from memory.
+  What each of the four devices answers at a read is in no note;
   the checks are confirmed against a description that the source register opens before they are relied on.
 - Any other device of the console is left out, as the project's judgement; the design of the Saturn may add one.
 - The cartridge slot is [`REQ-0459`][req459]'s.

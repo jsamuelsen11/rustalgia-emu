@@ -14,49 +14,52 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia must by default put in the Saturn's cartridge slot what a game needs there,
-a memory cartridge of the size it needs, the player's copy of a cartridge made for that game,
-or nothing where a game fails with a cartridge, and must let the player change what is in the slot.
+Rustalgia must by default put in the Saturn's cartridge slot what a game needs there:
+a memory cartridge of the size it needs, the player's copy of a cartridge that the game was sold with,
+or nothing where a game needs the slot empty.
 
 ## Rationale
 
 - The slot holds more than one kind of thing:
-  it "takes backup-RAM cartridges or RAM-expansion cartridges of 1 MiB or 4 MiB" ([`R1-02`][r102-save]).
+  it "takes backup-RAM cartridges or RAM-expansion cartridges of 1 MiB or 4 MiB"
+  ([`R1-02`][r102-save]; partly a lead there).
 - No one choice suits every game: "some games need a RAM or ROM cartridge
   and some crash with a RAM cartridge inserted" ([`R1-02`][r102-save]).
   A player who must find this out for each game is doing set-up, which [`REQ-0001`][req1] rules out
   (inference; this file's).
-- A studied emulator "chooses the cartridge for each game from a list" ([`R1-02`][r102-save]);
+- One emulator "chooses the cartridge for each game from a list" ([`R1-02`][r102-save]);
   it "picks cartridges by database" ([`R1-23`][r123-med]).
-- A cartridge made for one game holds that game's own data, which the player supplies: "Two games' ROM cartridges,
+- A cartridge sold with one game holds that game's own data, which the player supplies: "Two games' ROM cartridges,
   The King of Fighters '95 and Ultraman, must also be dumped by the user" ([`R1-23`][r123-med]).
 - [`REQ-0204`][req204] lets Rustalgia ship, about a game, "an add-on the game needs", and no more of it.
-- [`REQ-0020`][req20] left the cartridges for the slot to this item.
-- Source: [`R1-02`][r102-save]; [`R1-23`][r123-med]; [`REQ-0001`][req1]; [`REQ-0204`][req204]; [`REQ-0020`][req20].
+- [`REQ-0177`][req177] and [`REQ-0020`][req20] left the cartridges for the slot to this item.
+- Source: [`R1-02`][r102-save]; [`R1-23`][r123-med]; [`REQ-0001`][req1]; [`REQ-0204`][req204]; [`REQ-0177`][req177];
+  [`REQ-0020`][req20].
 
 ## Acceptance criteria
 
+- Given the published description of what Rustalgia emulates, when its part for the Saturn's slot is read,
+  then each kind of cartridge that its stated sources give for the slot is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
 - Given settings at their defaults, and a test program that Rustalgia's data names
   as needing the 1 MiB memory cartridge, when it runs, then it finds 1 MiB of memory in the slot.
 - Given a test program that the data names as needing the 4 MiB memory cartridge, when it runs,
   then it finds 4 MiB of memory in the slot.
-- Given a test program that the data names as failing with a cartridge, when it runs, then it finds the slot empty.
+- Given a test program that the data names as needing the slot empty, when it runs, then it finds the slot empty.
 - Given a test program that the data does not name, when it runs,
   then it finds in the slot what the published description states for a game that is not named.
-- Given a test program that the data names as needing a cartridge made for it,
+- Given a test program that the data names as needing a cartridge sold with it,
   and a test file that stands for that cartridge, supplied by the player, when the program runs,
   then it reads that file's contents from the slot; with no such file, no game starts,
   and the message names the cartridge that is needed.
-- Given a game that was given an empty slot, when the player puts the 4 MiB memory cartridge in for it,
-  and the game is closed and opened again, then the test program finds 4 MiB of memory in the slot.
-- Given a build that puts a memory cartridge in the slot for every game, when the third check runs,
+- Given a build that puts a memory cartridge in the slot for every game, when the fourth check runs,
   then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0020`][req20]: the Saturn is emulated.
-- Needs [`REQ-0175`][req175]: what is in the slot is put in or taken out by the player,
-  and the game then sees what it would see on the console.
+- Needs [`REQ-0177`][req177]: what a cartridge carries is emulated, and its published description lists the kinds.
+- Needs [`REQ-0175`][req175]: the player puts a cartridge in the slot or takes it out, before and during play.
 - Needs [`REQ-0204`][req204]: the data that says what a game needs holds that fact and no name of a game.
 
 ## Notes
@@ -64,12 +67,22 @@ or nothing where a game fails with a cartridge, and must let the player change w
 - Proposed as `provisional`: the design of the Saturn confirms it,
   by fixing the kinds of cartridge emulated and what a game that is not named is given.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
-- **Legal risk:** a cartridge made for one game holds a maker's data.
+  The list also had the player change what is in the slot; that is [`REQ-0175`][req175]'s, as written,
+  and is not repeated here.
+- The file of a cartridge that a game was sold with is one of that game's files, as the discs of one game are.
+  So the sixth check stands with "from the game's file alone" in [`REQ-0001`][req1]:
+  a game that lacks one of its files is not whole.
+  This is this file's reading; it is listed for the owner.
+- A game that needs the slot empty is read as a case of "an add-on the game needs" in [`REQ-0204`][req204]:
+  the fact shipped is what the slot must hold, which may be nothing.
+  This too is this file's reading, listed for the owner.
+- **Legal risk:** a cartridge sold with a game holds a maker's data.
   Rustalgia ships none of it, and never fetches it; the fact that a game needs one is all its data holds,
   as [`REQ-0204`][req204] allows.
   The two games that the research names are named in no file that Rustalgia ships.
-- A cartridge of backup memory is one of the things a player may put in the slot.
-  The console's own save memory, "32 KiB of battery-backed RAM" ([`R1-02`][r102-save]), is [`REQ-0207`][req207]'s.
+- A cartridge of backup memory is one of the kinds the published description lists.
+  The console's own save memory, "32 KiB of battery-backed RAM"
+  ([`R1-02`][r102-save]; partly a lead there), is [`REQ-0207`][req207]'s.
 - The arcade board built on the Saturn, and its cartridges, wait (W-01).
 - Every check runs on the reference computer, which is owned, with the project's own test programs and files.
   No commercial game, cartridge, firmware, or key is used.
@@ -83,6 +96,7 @@ or nothing where a game fails with a cartridge, and must let the player change w
 [r123-med]: ../../../research/topics/systems/sega/R1-23-saturn-and-dreamcast-family.mdx#saturn-mednafen-and-its-descendants
 [req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
 [req20]: ../consoles-and-models/REQ-0020-emulate-the-saturn.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx

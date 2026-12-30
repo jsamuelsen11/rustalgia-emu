@@ -39,8 +39,8 @@ with the files that the list names.
   when the player opens the list, then the program starts and reports the same result
   as from the same disc held in a form that [`REQ-0137`][req137] names.
 - Given such a list with a sound track, when the test program plays that track, then the sound Rustalgia gives holds it.
-- Given a test program that reads where each track of its disc begins, when it runs from such a list,
-  then it reports the positions that the list gives.
+- Given a disc image built with a stated number of tracks, and a test program that counts its disc's tracks,
+  when it runs from such a list, then it reports that number.
 - Given a list that names a file which is absent, when the player opens it,
   then no game starts and the message names the absent file.
 - Given a list filled with random text, when it is opened, then it is refused with a message,

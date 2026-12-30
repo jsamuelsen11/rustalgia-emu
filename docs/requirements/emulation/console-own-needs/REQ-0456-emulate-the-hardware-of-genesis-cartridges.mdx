@@ -14,8 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-For the Genesis, Rustalgia must emulate the save memory of its cartridges,
-both the battery-backed kind and the serial kind, the extra processor of the cartridge that had one
+For the Genesis, Rustalgia must emulate every kind of hardware carried by a cartridge that the console's maker sold
+or licensed, among them save memory of the battery-backed and the serial kind, memory switching,
+the extra processor of one cartridge
 (the SVP),
 and a cartridge that takes a second cartridge, except a kind left out for a reason that [`REQ-0177`][req177] allows.
 
@@ -28,18 +29,20 @@ and a cartridge that takes a second cartridge, except a kind left out for a reas
   a list of games that need specific behaviour has "Virtua Racing on the SVP" ([`R1-22`][r122-hard]),
   and one emulator's README says "PicoDrive was the first software to properly emulate Virtua Racing
   and its SVP chip" ([`R1-22`][r122-gpgx]).
-- One emulator lists "lock-on cartridge images" among its optional files ([`R1-22`][r122-gpgx]).
+- By libretro's table, for one emulator, "lock-on cartridge images are optional" ([`R1-22`][r122-gpgx]).
   That such a cartridge has a slot of its own, and plays joined to the cartridge put in it, is from memory.
+- That some larger cartridges switch their memory is from memory; no note records it.
 - A game does not play, or loses its saves, without what its cartridge carried (inference; this file's).
 - [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here,
   and [`REQ-0014`][req14] left the chip inside one cartridge to this item.
 - Source: [`R1-01`][r101-mem]; [`R1-22`][r122-hard]; [`R1-22`][r122-gpgx]; [`REQ-0177`][req177]; [`REQ-0014`][req14];
-  no research note for what a cartridge that takes a second one does; the project's judgement.
+  no research note for what a cartridge that takes a second one does, or for memory switching; the project's judgement.
 
 ## Acceptance criteria
 
 - Given the published description of what Rustalgia emulates, when its list for the Genesis is read,
-  then it states the sources it was drawn from, and each kind of hardware that those sources give is there, as emulated,
+  then it states the sources it was drawn from,
+  and every kind that those sources give as used by a game the maker sold or licensed is there, as emulated,
   or as not emulated with a reason that [`REQ-0177`][req177] allows.
 - Given a test program for a cartridge with battery-backed save memory, when it writes a value,
   the game is closed and opened again, and it reads the value, then it reads what it wrote;
@@ -73,8 +76,7 @@ and a cartridge that takes a second cartridge, except a kind left out for a reas
   Rustalgia's version of it would then be written from public descriptions of what the chip does and from tests,
   and [`REQ-0060`][req60] binds what Rustalgia ships.
   ADR 0006 closes another project's replacement for a coprocessor's program, in every tier.
-- Hardware found only in cartridges that no maker licensed, and memory switching in a Genesis cartridge,
-  which is from memory, stay under [`REQ-0177`][req177] itself.
+- Hardware found only in cartridges that no maker licensed stays under [`REQ-0177`][req177] itself.
   This file adds no third reason to leave hardware out.
 - How the player chooses the second cartridge is design; the second cartridge is a game file of the player's own.
 - The second and third checks are cases of the third check of [`REQ-0177`][req177] for this console's save memory.

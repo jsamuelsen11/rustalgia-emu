@@ -20,9 +20,10 @@ and a game that reads the six-button pad as a three-button pad must find a three
 ## Rationale
 
 - The later pad was made to pass for the earlier one, and it does so by timing:
-  "The six-button pad relies on timing for its compatibility with the three-button protocol" ([`R1-01`][r101-in]).
-  The public advice to programmers is "Do not read the controllers more than once per frame!"
+  "The six-button pad relies on timing for its compatibility with the three-button protocol"
   ([`R1-01`][r101-in]; a lead there).
+  The public advice to programmers is "Do not read the controllers more than once per frame!"
+  ([`R1-01`][r101-in]; the same lead).
 - How it does so is recorded from open code:
   the pad "steps through five report modes on rising edges of the `TH` line and returns to the first
   after 12150 68000 cycles without one, a count matched to a public-domain test program" ([`R2-13`][r213-dev]).
@@ -32,7 +33,8 @@ and a game that reads the six-button pad as a three-button pad must find a three
 - A studied emulator models "Mega Drive three- and six-button pads and mouse" ([`R2-13`][r213-range]).
 - Games made for six buttons cannot be played whole with three (from memory), so both pads are needed.
 - [`REQ-0175`][req175] leaves each console's list of accessories here.
-- Source: [`R1-01`][r101-in]; [`R2-13`][r213-dev]; [`R2-13`][r213-range]; [`REQ-0175`][req175].
+- Source: [`R1-01`][r101-in]; [`R2-13`][r213-dev]; [`R2-13`][r213-range]; [`REQ-0175`][req175];
+  no research note for games that need six buttons; the project's judgement.
 
 ## Acceptance criteria
 
@@ -42,8 +44,6 @@ and a game that reads the six-button pad as a three-button pad must find a three
   when each of its buttons is held in turn, then the program reports each button.
 - Given the six-button pad, and a test program that reads it once a frame by the three-button protocol,
   when each button is held in turn, then the program reports the buttons of a three-button pad and no other.
-- Given the six-button pad, and a public test program that measures after how long the pad returns to its first mode,
-  when it runs, then it reports the result it records for the real pad.
 - Given the three-button pad, when the program of the second check runs, then it finds no six-button pad.
 - Given a build whose six-button pad never returns to its first mode, when the third check runs, then the check fails.
 
@@ -60,8 +60,10 @@ and a game that reads the six-button pad as a three-button pad must find a three
   with the two pads as a `must` and three other devices as a `should`.
   A statement has one priority, so those devices have [`REQ-0465`][req465]; it is listed for the owner.
 - Which of the two pads is plugged in by default is design; the published description names it.
-- Every check runs on the reference computer, which is owned,
-  with the project's own test programs and one public test program; the buttons are given as recorded input.
+- After how long the pad returns to its first mode is the fourth check of [`REQ-0176`][req176],
+  which names this pad's fall-back; it is not repeated here.
+- Every check runs on the reference computer, which is owned, with the project's own test programs;
+  the buttons are given as recorded input.
 - No seed holds this.
 
 ## Change log

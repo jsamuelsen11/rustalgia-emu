@@ -20,24 +20,24 @@ Rustalgia should emulate the Master System's light gun, the Light Phaser, and it
 
 - Each works in a way of its own: "The Master System's light gun latches the horizontal counter",
   and "the Japanese paddle runs on its own clock" ([`R1-01`][r101-in]).
-- A studied emulator of the family covers "the YM2413, many mappers, link cables, the Light Phaser
+- One emulator of the family covers "the YM2413, many mappers, link cables, the Light Phaser
   and Paddle" ([`R1-22`][r122-sms]).
 - A game made for one of these plays poorly or not at all without it, but every other game plays,
   so a release can ship without them (inference; this file's).
 - [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0180`][req180] its guns.
-- Source: [`R1-01`][r101-in]; [`R1-22`][r122-sms]; [`REQ-0175`][req175]; [`REQ-0180`][req180].
+- Source: [`R1-01`][r101-in]; [`R1-22`][r122-sms]; [`REQ-0175`][req175]; [`REQ-0180`][req180];
+  no research note for what the paddle answers at a read; the project's judgement.
 
 ## Acceptance criteria
 
-- Given a test program that draws a white target for one frame, and the gun aimed at it, when the trigger is pulled,
-  then the program reads the trigger and a horizontal count inside the target; aimed away from the picture,
-  it reads the trigger and no new count.
+- Given the Light Phaser plugged in, and a test program written for it,
+  when the first three checks of [`REQ-0180`][req180] run with that program, then each passes.
 - Given the paddle plugged in, when the recorded input turns it to three places in turn,
   then a test program reads three different positions, in that order.
 - Given the paddle, and a test program that only reads the port and never writes to it, when it runs for one frame,
-  then it reads the paddle's own clock in both of its states.
-- Given nothing but one standard pad plugged in, when the programs of the first and second checks run,
-  then the first reads no trigger and no new count, and the second reads no change of position.
+  then it reads a value that changes without any write by the program.
+- Given nothing but one standard pad plugged in, when the program of the second check runs,
+  then it reads no change of position.
 
 ## Dependencies
 
@@ -53,7 +53,9 @@ Rustalgia should emulate the Master System's light gun, the Light Phaser, and it
   A statement has one priority, so they have this file; it is listed for the owner.
 - The research records the Japanese paddle; whether another paddle differed is in no note.
 - Any other device of the console is left out, as the project's judgement; the design may add one.
-- The first check is the case of [`REQ-0180`][req180]'s checks for this console's gun.
+- What the paddle answers at a read is in no note;
+  the second and third checks are confirmed against a description that the source register opens
+  before they are relied on.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   The aim and the turning are given as recorded input, so no check needs a pointing device.
 - No seed holds this.
