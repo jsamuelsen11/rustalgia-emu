@@ -16,7 +16,7 @@ date: 2026-12-29
 
 For the SNES, Rustalgia must emulate every helper chip that the console's cartridges carried
 (such as the SA-1, the Super FX, the Cx4, the OBC1, the DSP and ST chips, the decompressing chips, and the clocks),
-with no chip file from the player.
+needing no chip file from the player.
 
 ## Rationale
 
@@ -37,8 +37,8 @@ with no chip file from the player.
 - For three chips that is work still owed.
   The research has "the ST011 and ST018, for which bsnes-mercury has no HLE,
   left to LLE until their behaviour is measured (the DSP-3 may join them)" ([`R1-15`][r115-rec]).
-  A game with one of them plays only once Rustalgia's version of the chip exists, so each is measured and written
-  (the owner's decisions of 2026-12-22 and 2026-12-29).
+  A game with one of them plays only once Rustalgia's version of the chip exists,
+  so each is written once a measurement of it is published (the owner's decisions of 2026-12-22 and 2026-12-29).
 - Several chips keep time of their own: the research lists crystals "for the DSP-n chips", "the ST010, ST011, and ST018,
   the Cx4, the Super FX chips", and "real-time clocks" ([`R1-01`][r101-time]),
   so a chip is checked for what it does in a stated emulated time as well as for its answers.
@@ -57,7 +57,7 @@ with no chip file from the player.
   when it counts how much the chip does in a stated emulated time, then it reports the count recorded for the cartridge.
 - Given a test program for a cartridge's clock, when it reads the clock twice with a stated emulated time between,
   then the two readings differ by that time.
-- Given a test program whose header names one of the ST011, the ST018, and the DSP-3, and no file but the program,
+- Given a test program for a cartridge with one of the ST011, the ST018, and the DSP-3, and no file but the program,
   when the player opens it, then it starts, and no message says that its chip is not emulated.
 - Given a build that asks the player for a chip file before a game with a helper chip starts,
   when the second check runs, then the check fails.
@@ -72,10 +72,12 @@ with no chip file from the player.
 
 ## Notes
 
-- Proposed as `provisional`: the measurement of the ST011, the ST018, and the DSP-3 confirms it,
+- Proposed as `provisional`: a published measurement of the ST011, the ST018, and the DSP-3 confirms it,
   by showing that Rustalgia's own version of each can be written; the design of the SNES fixes the list of chips.
-  The measuring is work owed before the SNES is finished.
-  If it proves impossible for a chip, the question returns to the owner.
+  The file waits on measurements that others publish:
+  the project buys nothing and measures no cartridge it does not have,
+  as the owner already decided that no console is bought for measurement.
+  If none is ever published for a chip, the question returns to the owner.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - The file departs from the research's recommendation, which leaves the three chips to the player's chip files,
   by two decisions of the owner: on 2026-12-22, that no file may be needed, which [`REQ-0013`][req13] records;
@@ -91,7 +93,7 @@ with no chip file from the player.
 - Which numbers the DSP and ST chips have rests on the notes' lists.
   One studied emulator's list of chips
   that "need no firmware" names "The S-DD1, SPC7110, OBC1, SA-1, Super FX" ([`R1-61`][r161-chips]).
-  The S-DD1 decompresses: it "was first emulated with "graphics packs" of decompressed game data"
+  The S-DD1 decompresses: it "was first emulated with 'graphics packs' of decompressed game data"
   ([`R1-15`][r115-legal]; secondary); that the SPC7110 does too is from memory.
 - The Super Game Boy is [`REQ-0002`][req2]'s; the Satellaview and the SuFami Turbo wait (W-01).
 - These chips set how fast a device must be for the SNES; the performance requirements hold that.
@@ -103,7 +105,7 @@ with no chip file from the player.
   with Rustalgia's own version first and the player's dump as an option.
   Its steps for writing such a version bind Rustalgia's versions of the chips:
   a behaviour is written only after a hardware test confirms it.
-  This file departs from that ADR in one place: it offers no dump from the player as an option.
+  This file asks for no dump as an option; the ADR allows one, and no requirement offers it.
 
 ## Change log
 
