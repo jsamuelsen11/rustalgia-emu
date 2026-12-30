@@ -1,0 +1,93 @@
+---
+id: REQ-0489
+title: Leave updating to the store in a copy a store updates
+category: release-and-distribution
+subcategory: installing-and-updating
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Leave updating to the store in a copy a store updates
+
+## Statement
+
+A copy of Rustalgia that a store installs and updates must never look for, fetch, or install a new version itself,
+and must name no other place to get Rustalgia from.
+
+## Rationale
+
+- The stores forbid it.
+  Google's rule is that "An app distributed via Google Play may not modify, replace,
+  or update itself using any method other than Google Play's update mechanism" ([`R3-06`][r306-bar]),
+  and Apple's guideline 2.5.2 bars apps that "download, install,
+  or execute code which introduces or changes features or functionality of the app" ([`R3-03`][r303-guide]).
+- The stores do the work: "Stores update the app themselves" ([`R4-12`][r412-upd]).
+- Apple also bars names of "other mobile platforms or alternative app marketplaces" in an app,
+  "so a store build that points to an AltStore build or an Android version risks refusal"
+  (the second part is an inference of [`R3-03`][r303-guide]).
+  The research asks for "no mention of other routes in the store build" ([`R3-03`][r303-imp]).
+- That the second half binds a copy from every store, and not Apple's alone, is the project's judgement:
+  one rule is simpler to keep than one for each store, and no store is served by a pointer away from it.
+- Source: [`R3-06`][r306-bar]; [`R3-03`][r303-guide]; [`R3-03`][r303-imp]; [`R4-12`][r412-upd];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a copy installed as each store installs it, with every network feature turned on, when the player starts it,
+  plays, and closes it under a capture of the network, then the capture shows no request about versions of Rustalgia.
+- Given that copy, when every screen and setting is opened, then none offers to look for or fetch a new version.
+- Given the list that [`REQ-0083`][req83] publishes for that copy, when it is read,
+  then it names no address for new versions.
+- Given the text and pictures of that copy and of its page in the store,
+  when they are searched for the names of other stores and for the project's own place of download, then none is found,
+  but for the link to the source of that build which [`REQ-0078`][req78] asks for.
+- Given a copy for a store that makes a request about versions, or names another place to get Rustalgia,
+  when it is checked, then the check fails.
+- Given a copy fetched from the project, which no store updates, when it is checked, then this check passes.
+
+## Dependencies
+
+- Needs [`REQ-0083`][req83]: the list of addresses that the third criterion reads.
+- Needs [`REQ-0078`][req78]: the one link out that a store's copy must still carry.
+
+## Notes
+
+- Not proposed as `provisional`: the checks read a build's text and a capture of it running as a store installs it,
+  and need no store account.
+  A capture on a host for which the project has no device yet is recorded as not run until it has one,
+  as [`REQ-0080`][req80] already records for its own captures.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- A store is what [`REQ-0478`][req478] defines; a collection of free software and a Linux store are stores.
+  This file binds a copy that one of them installs and then brings later versions to, without the copy's doing.
+  A program that only fetches the project's own file for the player is not one; [`REQ-0488`][req488] says so.
+- How a copy knows that a store installed it, where one file serves a store and a direct download, is design.
+  The first criterion installs the file the way the store does and reads what happens.
+- The link to the source stays.
+  The licence asks for "clear directions next to the object code saying
+  where to find the Corresponding Source" ([`R3-06`][r306-keys]), and [`REQ-0078`][req78] holds that.
+  **Legal risk:** a store may read such a link as a pointer to another route.
+  The link leads to the source of that build and to nothing that offers a download of Rustalgia.
+- The research found for one Linux store "No rule on in-app updaters" ([`R3-07`][r307-flat]);
+  this file binds a copy from it all the same, for the reason in the rationale.
+- `constraint`: the statement forbids, and is kept by an absence.
+- No game, firmware file, or key is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r303-guide]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
+[r303-imp]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#implications-for-rustalgia
+[r306-bar]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
+[r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[req478]: ../store-builds/REQ-0478-offer-every-release-by-a-route-that-no-store-controls.mdx
+[req488]: REQ-0488-tell-the-player-of-a-newer-release-where-no-store-does.mdx
+[req78]: ../../legal-privacy-and-security/legal-limits/REQ-0078-offer-the-exact-source-of-every-build.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx

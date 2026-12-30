@@ -1,0 +1,89 @@
+---
+id: REQ-0488
+title: Tell the player of a newer release where no store does
+category: release-and-distribution
+subcategory: installing-and-updating
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Tell the player of a newer release where no store does
+
+## Statement
+
+A copy of Rustalgia that no store updates should be able, once the player has turned this on,
+to find that a newer [release][g-release] exists, show the player its version, and fetch it when the player says so.
+
+## Rationale
+
+- A player who fetched Rustalgia from the project has nobody to tell them of a fix.
+  The research counts "an updater of Rustalgia's own" as the cost of that route ([`R3-08`][r308-d2]),
+  and notes of the other routes that "Stores update the app themselves" ([`R4-12`][r412-upd]).
+- Looking for a version is a network request,
+  and [`REQ-0080`][req80] allows none "until the player has turned on a feature that needs one".
+  So the looking is a feature the player turns on, and never happens by itself.
+- Source: [`R3-08`][r308-d2]; [`R4-12`][r412-upd]; [`REQ-0080`][req80];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a copy that no store updates, with this feature turned on, and a local server that offers a newer release,
+  when Rustalgia next looks, then it shows the player that a newer release exists, and its version,
+  and fetches nothing more until the player says so.
+- Given that offer, when the player says so, then Rustalgia fetches the release,
+  checks it as [`REQ-0487`][req487] has it, and starts its installing or tells the player where the file is.
+- Given a new copy, when it is started for the first time, then Rustalgia does not offer to turn this on.
+- Given that copy at a later start, when Rustalgia offers once and the player says no,
+  then it makes no request and does not offer again, and the player can still turn the feature on in the settings.
+- Given the feature turned off, when the player goes on, then a capture of the network shows no request for versions.
+- Given a server that does not answer, or answers in a form not expected, when Rustalgia looks,
+  then play goes on untouched, and the player is told only if they asked for the look themselves.
+- Given a game that is running, when a newer release is found, then nothing is shown over the game,
+  and nothing is installed until the player has left it.
+
+## Dependencies
+
+- Needs [`REQ-0080`][req80]: no request is made until the player has turned the feature on.
+- Needs [`REQ-0487`][req487]: what is fetched is proved before it is installed.
+- Needs [`REQ-0083`][req83]: the address asked, and what is sent there, are on the published list.
+
+## Notes
+
+- Proposed as `provisional`: the second release, found and fetched by a copy of the first, confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this; [`REQ-0080`][req80] left to this item "How an update is offered and installed",
+  and [`REQ-0258`][req258] left to it when the offer to look is put.
+- When the offer is put is the project's ruling, and the pull request lists it for the owner: never at the first start,
+  which [`REQ-0258`][req258] keeps for a game, and once at a later start.
+  [`REQ-0080`][req80]'s own third criterion already has an answer of no end the matter.
+- A copy that a store updates is [`REQ-0489`][req489]'s, and does none of this.
+  How a copy knows which it is, where one file serves a store and a direct download, is design.
+- A program on the player's computer that fetches the project's own file for them, as a package manager may,
+  does not make the copy a store's: the copy is the project's file, and this file binds it.
+- What a release changes is not shown because no requirement has a release publish it;
+  release notes are a development decision.
+- The look sends no more than it needs; what it sends is on [`REQ-0083`][req83]'s list,
+  and [`REQ-0082`][req82] has the player told before the feature is first turned on.
+- The checks run on the reference computer for Linux, which the owner has, on a rented computer for Windows,
+  and on Android's emulator for the x86-64 package; a local server stands for the project's address.
+  A Mac and an Android phone are agreed and not yet owned ([`R6-05`][r605-rec]),
+  and until each is at hand its part is recorded as not run.
+- No game, firmware file, or key is needed; the last criterion plays a test program.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r308-d2]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#distribution-2-direct-download-and-package-managers
+[r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req258]: ../../features/starting-and-controlling/REQ-0258-ask-only-for-a-game-at-the-first-start.mdx
+[req487]: REQ-0487-install-a-new-version-only-when-it-is-proved-to-come-from-the-project.mdx
+[req489]: REQ-0489-leave-updating-to-the-store-in-a-copy-a-store-updates.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req82]: ../../legal-privacy-and-security/privacy/REQ-0082-say-what-a-network-feature-sends.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx

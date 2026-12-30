@@ -1,0 +1,104 @@
+---
+id: REQ-0480
+title: Offer in an Apple store build every console that plays without making machine code
+category: release-and-distribution
+subcategory: store-builds
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Offer in an Apple store build every console that plays without making machine code
+
+## Statement
+
+A build of Rustalgia that is offered through Apple's store for an iPhone or an iPad must offer every console
+that Rustalgia emulates, except a console
+that cannot reach [full speed][g-full] on a [flagship phone][g-flag] of Apple's without making machine code
+while a game runs, and must hold no part of a console it leaves out.
+
+## Rationale
+
+- [`REQ-0039`][req39] has every console on every host, "except a console that a requirement leaves out of a host",
+  and left the consoles of this build to this item.
+- The line is one of speed.
+  "Every system up to the Dreamcast has at least the budget of the PSP", and "GameCube, Wii, and PS2 fall below"
+  (inference, from a calculated table, in [`R3-01`][r301-budget]);
+  the research leaves a run on a phone "confirming the line" ([`R3-01`][r301-rec]).
+- A console that is left out is left out whole, because Apple bars "hidden, dormant,
+  or undocumented features" ([`R3-03`][r303-guide]), and a console that is built in and switched off is one.
+- The research has each console say what it needs:
+  "a system that needs a recompiler is left out of iPhone store builds by its declaration" ([`R6-03`][r603-c5]).
+- Source: [`REQ-0039`][req39]; [`R3-01`][r301-budget]; [`R3-01`][r301-rec]; [`R3-03`][r303-guide]; [`R6-03`][r603-c5];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a build for Apple's store, when the consoles it offers are compared with the consoles Rustalgia emulates,
+  then each console is offered, or is named with this reason among the exceptions that [`REQ-0041`][req41] publishes.
+- Given a console named as such an exception, when its record is read,
+  then it holds a run on a flagship phone of Apple's in which the slowest program of
+  that console's [benchmark set][g-bench] did not reach full speed with no machine code made, or,
+  until such a phone is at hand, the calculation that the research gives for that console.
+- Given a console that the build leaves out, when the parts built into the build are read from it,
+  then none belongs to that console's emulation, and no screen of the build lists the console as one it plays.
+- Given a game of a console that the build leaves out, when the player opens it,
+  then Rustalgia names the console and says this build does not offer it, as [`REQ-0039`][req39] has it.
+- Given a build for Apple's store that leaves a console out with no such record, when it is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0039`][req39]: this is the requirement that leaves a console out of one host's build.
+- Needs [`REQ-0479`][req479]: the build makes no machine code, which is why a console can fail to reach speed there.
+- Needs [`REQ-0041`][req41]: where each exception is published.
+- Needs [`REQ-0451`][req451]: the list of parts that the third criterion reads.
+
+## Notes
+
+- Proposed as `provisional`: no run on an iPhone has been made, so the line rests on a calculation.
+  The first runs on a flagship phone of Apple's confirm, for each console, on which side of the line it falls.
+  They need an iPhone and a Mac, which the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]);
+  until then the second criterion reads the calculation.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this; it is split from seed A-20, which [`REQ-0479`][req479] holds.
+- This file stands beside [`REQ-0044`][req44], which asks full speed of the 3DS, the PSP,
+  and the Dreamcast "on a flagship phone that offers them".
+  If a run shows that one of the three cannot reach full speed on an iPhone without machine code,
+  this file leaves it out of the build, it is then not offered on that phone,
+  and [`REQ-0044`][req44]'s floor binds the phones that do offer it.
+  Neither statement changes.
+- By the calculation, the consoles left out today would be the GameCube and the PS2,
+  as [`REQ-0039`][req39]'s own rationale records.
+- A stored setting of a console that the build leaves out is kept, as [`REQ-0250`][req250] says;
+  the third criterion is about the console's emulation, not the player's files.
+- A build for an Apple television is bound by [`REQ-0479`][req479] and by [`REQ-0039`][req39] as it stands,
+  with the limits of a television; this file names the phone and the tablet, which share one measure of speed.
+- **Legal risk:** a store may refuse the build for the consoles it names or the files it opens.
+  ADR 0019 records, from the research,
+  a refusal of another emulator on the ground that it could open game files "without the appropriate authorisation".
+  No requirement answers it; [`REQ-0478`][req478] keeps another route open wherever the system has one,
+  and an iPhone has none.
+- No game, firmware file, or key is needed; a benchmark set holds programs the project may use.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[g-flag]: ../../../glossary/terms.mdx#flagship-phone
+[g-full]: ../../../glossary/terms.mdx#full-speed
+[r301-budget]: ../../../research/topics/hosts/R3-01-ios-execution.mdx#which-systems-fit-an-interpreters-budget
+[r301-rec]: ../../../research/topics/hosts/R3-01-ios-execution.mdx#recommendation
+[r303-guide]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
+[r603-c5]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-5-the-execution-engines-seam
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req250]: ../../data-and-storage/settings-defaults/REQ-0250-keep-a-setting-this-build-cannot-use.mdx
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req451]: ../release-process/REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx
+[req478]: REQ-0478-offer-every-release-by-a-route-that-no-store-controls.mdx
+[req479]: REQ-0479-hold-nothing-in-an-apple-store-build-that-makes-machine-code.mdx

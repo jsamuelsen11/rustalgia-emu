@@ -1,0 +1,79 @@
+---
+id: REQ-0483
+title: Publish what lets anyone check a store's copy
+category: release-and-distribution
+subcategory: store-builds
+level: low
+priority: should
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Publish what lets anyone check a store's copy
+
+## Statement
+
+Where a store hands players a file other than the one the project gave it,
+each [release][g-release] of Rustalgia should publish what lets anyone check, with a publicly available tool,
+that the store's copy holds exactly the code that the project built.
+
+## Rationale
+
+- [`REQ-0444`][req444] proves where each file of a release comes from,
+  and [`REQ-0441`][req441] checks each file as offered; both stop at the file the project hands over.
+  A store that packs or signs it again hands players a file that neither covers.
+- A means exists for Google's store: "a signed file listing hashes of DEX
+  and native code under a key only the developer holds,
+  so anyone can check that Play delivered what the developer built" ([`R3-06`][r306-keys]).
+  The research recommends "a code transparency file
+  and its public key published with each release" ([`R3-06`][r306-rec]).
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-rec]; [`REQ-0444`][req444];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and each store that hands players a file other than the project's,
+  when what the release publishes is read, then it holds what the check of that store's copy needs,
+  or says that the store gives no means to make one.
+- Given a copy fetched from such a store, when a publicly available tool checks it against what the release publishes,
+  on a computer that holds no secret of the project, then the check passes.
+- Given such a copy in which one byte of code was changed, when the same check runs, then it fails.
+- Given a store that changes the file and a release that publishes nothing for it and says nothing of it,
+  when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0444`][req444]: the proof of origin reaches the copy a player gets from a store.
+- Needs [`REQ-0443`][req443]: what is published is about files that do not change.
+
+## Notes
+
+- Proposed as `provisional`: the first copy fetched from a store that changes the file confirms it,
+  and shows whether the means the research names works for Rustalgia's package.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this; [`REQ-0441`][req441] left "A copy that a store signs again and hands to players" to this item.
+- A store's changed copy is not a file of the release, as the glossary's entry for "release" says;
+  the file the project hands the store is, and the requirements on a release's files bind that one.
+- Android does not make this check itself when it installs ([`R3-06`][r306-keys]); it is for whoever wants to make it.
+- That Apple's store gives no such means for the copies it hands out is from memory; no note says either way.
+  The first criterion lets the release say so.
+- On Android, [`REQ-0482`][req482] already keeps Rustalgia off a route whose package another party signed;
+  this file is for a store that keeps the project's signature and still hands out a different file,
+  and for the systems where a store always signs.
+- The first, third, and fourth criteria run on the reference computer, which the owner has.
+  The second needs a copy from the store, and so an account and a listing there;
+  until the project has them it is recorded as not run.
+- No game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
+[req441]: ../verifying-a-release/REQ-0441-check-every-file-of-a-release-as-it-is-offered.mdx
+[req443]: ../release-process/REQ-0443-never-change-a-release-once-it-is-published.mdx
+[req444]: ../release-process/REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
+[req482]: REQ-0482-give-every-android-route-the-same-signing-identity.mdx

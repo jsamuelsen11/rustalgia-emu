@@ -1,0 +1,81 @@
+---
+id: REQ-0478
+title: Offer every release by a route that no store controls
+category: release-and-distribution
+subcategory: store-builds
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Offer every release by a route that no store controls
+
+## Statement
+
+Each [release][g-release] of Rustalgia must be offered, for each [host][g-host] it is offered for,
+by at least one route on which no store decides whether it may be offered,
+wherever that host's system installs a program from such a route.
+A store is a service that lists programs and may refuse or remove one; a route is a place a player gets Rustalgia from,
+with the way it is installed from there.
+
+## Rationale
+
+- A store can end Rustalgia on its own word.
+  Of Google's store the research says "relying on it alone lets one store end distribution at its discretion"
+  ([`R3-06`][r306-rec]), and that after a removal there for a legal takedown "users lose the ability to reinstall"
+  ([`R3-06`][r306-bar]).
+- Of Apple's store it lists the grounds of removal that it found: "copycat names, spam, trade marks,
+  third-party content, offered software, conduct, missing EU trader status,
+  and a lapsed membership" ([`R3-03`][r303-review]).
+- One store is closed to Rustalgia already: Microsoft's "Store Policies 7.20 bar emulators" ([`R3-08`][r308-store]).
+- A player who got Rustalgia from a store that later drops it should still be able to get the next release
+  (the project's judgement).
+- Source: [`R3-06`][r306-rec]; [`R3-06`][r306-bar]; [`R3-03`][r303-review]; [`R3-08`][r308-store];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and the hosts it is offered for, when the places that offer it are read,
+  then each host has at least one place where the file is fetched with no store account, no store's program,
+  and no listing in a store, or the host is among the exceptions of the second criterion.
+- Given a host that the release names as having no such route, when the reason is read,
+  then it is a rule of that host's system that is named, and not that the work is unfinished.
+- Given a release offered for a host through a store only, on a host whose system installs from elsewhere,
+  when the release is checked, then the check fails.
+- Given a route whose file can be fetched only by a player who has signed in to a store, when the routes are counted,
+  then it does not count as one that no store controls.
+
+## Notes
+
+- Not proposed as `provisional`: every check reads what a release publishes, on any computer.
+  No device, game, firmware file, or key is needed.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The exceptions known today are the iPhone and the iPad, and with them an Apple television.
+  There a program comes from Apple's store, or, in the European Union, Japan, and Brazil,
+  from a marketplace whose programs Apple has checked ([`R3-01`][r301-alt]); neither is a route that no store controls.
+- **Recorded risk:** a route that no store controls is still under the hand of the system's maker.
+  A direct download on Android needs the project's registration with Google, and "Google can still end the ADC account",
+  while its protection of the phone "can block installs" ([`R3-06`][r306-o3]);
+  a Mac opens only a build that Apple has checked ([`REQ-0445`][req445]).
+  No requirement can remove that, and this file does not claim to.
+- Which stores Rustalgia is offered through, in what order, and under which account are development decisions,
+  and have no requirement; the research leaves them to "the ADR on distribution" ([`R3-06`][r306-rec]),
+  which does not exist yet.
+- `constraint`: the statement binds how the project gives Rustalgia out, and is kept by a rule the project follows.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[r301-alt]: ../../../research/topics/hosts/R3-01-ios-execution.mdx#alternative-distribution-in-the-eu-and-japan
+[r303-review]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#review-updates-and-removal
+[r306-bar]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
+[r306-o3]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#3-direct-downloads-with-developer-verification
+[r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
+[r308-store]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#store-package-managers-and-what-the-emulators-ship
+[req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx

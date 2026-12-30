@@ -1,0 +1,106 @@
+---
+id: REQ-0486
+title: Install every release over any earlier one and keep the player's files
+category: release-and-distribution
+subcategory: installing-and-updating
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Install every release over any earlier one and keep the player's files
+
+## Statement
+
+A [release][g-release] of Rustalgia must install over any earlier release on the same device,
+with nothing removed first, and leave every one of the player's saves, [save states][g-state], settings,
+and listed games as it was.
+
+## Rationale
+
+- An update that loses a save is the worst thing an update can do, and on Android it is one mistake away:
+  an update is accepted "only with the same application ID, the same certificate or a proof of rotation,
+  and an equal or higher version code; otherwise the user must uninstall, "which erases all app data""
+  ([`R3-06`][r306-keys]).
+- The research asks release engineering for "version codes that never collide across routes" ([`R3-06`][r306-imp]).
+- [`REQ-0249`][req249] keeps the meaning of a stored setting across releases,
+  and left to this item "what it keeps on the device";
+  [`REQ-0100`][req100] keeps the files where the system does not empty them.
+  Neither says that the act of installing leaves them alone.
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-imp]; [`REQ-0249`][req249]; [`REQ-0100`][req100];
+  the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given each earlier release, installed on a device of each [host][g-host] with a save, a state, a changed setting,
+  and a game on its list, when the release under test is installed over it in the same form,
+  then it installs with nothing removed first, all four are as they were, and the game goes on from its save.
+- Given an Android package of an earlier release from one route,
+  when the package of the release under test from another route is installed over it, then the same holds.
+- Given the Android packages of a release and of every earlier release, on every route,
+  when their version codes are read, then the release's is higher than every earlier one's.
+- Given a release that has no kept copy of the release before it to install over, when the release is checked,
+  then the check fails.
+- Given an install that loses or changes any of the four, when the first check runs,
+  then the check fails and names what was lost.
+
+## Dependencies
+
+- Needs [`REQ-0100`][req100]: the files are kept where the system does not empty them.
+- Needs [`REQ-0249`][req249]: a kept setting has the same effect in the later release.
+- Needs [`REQ-0443`][req443]: an earlier release's files are still the ones it was published with.
+
+## Notes
+
+- Proposed as `provisional`: the second release for each host, installed over the first, confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- An earlier release is what [`REQ-0249`][req249] says: "any release published to players".
+  A build made during development is not one; [`REQ-0492`][req492] keeps it apart.
+- "Earlier" is by the order of versions.
+  Installing an older release over a newer one is not asked;
+  a setting that a later release wrote is [`REQ-0250`][req250]'s.
+- That one route's package installs over another's on Android rests on [`REQ-0482`][req482],
+  and that the signer does not change between releases on [`REQ-0447`][req447].
+- "The same form" matters on a computer, where a release may come in a form that installs and one
+  that does not ([`REQ-0491`][req491]), or from two sources that the system keeps as two programs.
+  Going from one form to another is not an install over; whether two forms share the player's files is design,
+  and the backup of [`REQ-0117`][req117] carries the files where they do not.
+- A copy that a store updates is covered as far as the project can reach:
+  the file handed to the store is installed over the earlier one as the system installs it.
+  What a store does to its own copy on the way cannot be run without that store.
+- A state made by an earlier release still loading is for another item, as [`REQ-0249`][req249] notes;
+  this file asks that the file is still there and unchanged.
+- The first criterion grows with each release.
+  It needs a device of each host and no picture, sound, sensor, or heat,
+  so by [`REQ-0370`][req370] an emulator or a rented computer counts for the system and processor it runs:
+  - Linux on x86-64: the reference computer, which the owner has.
+  - Windows: a rented computer.
+  - Android on x86-64: the emulator on the reference computer.
+  - Android on Arm, macOS, and the iPhone: the test phones and the Mac, agreed and not yet owned ([`R6-05`][r605-rec]);
+    recorded as not run until each is at hand.
+    That an iPhone build can be installed over an earlier one by a script on a Mac, outside the store, is from memory.
+- No game, firmware file, or key is needed; the saves are made with test programs.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[g-release]: ../../../glossary/terms.mdx#release
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx
+[req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
+[req249]: ../../data-and-storage/settings-defaults/REQ-0249-keep-the-meaning-of-a-stored-setting.mdx
+[req250]: ../../data-and-storage/settings-defaults/REQ-0250-keep-a-setting-this-build-cannot-use.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req443]: ../release-process/REQ-0443-never-change-a-release-once-it-is-published.mdx
+[req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
+[req482]: ../store-builds/REQ-0482-give-every-android-route-the-same-signing-identity.mdx
+[req491]: REQ-0491-offer-each-computer-release-in-a-form-that-installs-and-one-that-does-not.mdx
+[req492]: REQ-0492-keep-a-development-build-apart-from-a-release.mdx

@@ -1,0 +1,74 @@
+---
+id: REQ-0484
+title: Say what each store collects by itself
+category: release-and-distribution
+subcategory: store-builds
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Say what each store collects by itself
+
+## Statement
+
+The list that [`REQ-0083`][req83] has each [release][g-release] publish should also name,
+for each store the release is offered through,
+what that store collects from a player's device without Rustalgia sending it, crash reports included.
+
+## Rationale
+
+- Rustalgia sends nothing by itself, but a store's own program on the device can.
+  "The App Store collects crash reports from users who share diagnostics,
+  and TestFlight from every tester regardless of that setting",
+  and Google's console gives "crash data from users who agreed to share it, kept 90 days in the console"
+  ([`R3-11`][r311-store]).
+- [`REQ-0081`][req81] already lets the project read "the crash reports that a store collects and passes on".
+  A player who reads Rustalgia's list of what is sent should find that there too,
+  or the list says less than the truth for a copy from a store (the project's judgement).
+- Source: [`R3-11`][r311-store]; [`REQ-0081`][req81]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and the stores it is offered through, when the published list is read, then it names each store,
+  what that store's own published statement says it collects from a device,
+  and how a player turns that off where the store lets them.
+- Given the list, the privacy policy, and each store's label for Rustalgia, when the three are compared,
+  then they agree on what a store collects.
+- Given a route that no store controls, when the list is read, then it says that no store collects anything there.
+- Given a release offered through a store that the list does not name, when the release is checked,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0081`][req81]: a player can see everything that leaves their device, whoever takes it.
+- Needs [`REQ-0083`][req83]: the list this file adds to.
+
+## Notes
+
+- Proposed as `provisional`: the first store page confirms it, and shows what that store states of itself.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this; [`REQ-0452`][req452] left "a crash report that a store makes" to this item.
+- [`REQ-0083`][req83] is `low`, so this file serves the requirement that one serves.
+- The list repeats what the store states; the project cannot see what a store's program does on a device,
+  and the list says that it rests on the store's word.
+- Handing a store the data that turns a crash report into places in the source is a development decision
+  ([`R4-12`][r412-store] records that a store's interface can take it); [`REQ-0452`][req452] holds the need.
+- `functional`: the statement names an output, a list, as [`REQ-0083`][req83]'s does.
+  The list of files gave it as a `constraint`; the pull request lists the change.
+- Every check reads published pages and lists, on any computer.
+  A store's label exists only once Rustalgia has a page there,
+  and until then the second criterion is recorded as not run for that store.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r311-store]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#store-rules-on-data-beyond-r3-03
+[r412-store]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#store-uploads-and-release-tools
+[req452]: ../release-process/REQ-0452-publish-what-turns-a-releases-crash-record-into-places-in-the-source.mdx
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
