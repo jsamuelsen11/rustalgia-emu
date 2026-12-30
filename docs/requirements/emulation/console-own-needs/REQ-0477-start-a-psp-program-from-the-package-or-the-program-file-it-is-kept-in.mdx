@@ -1,0 +1,84 @@
+---
+id: REQ-0477
+title: Start a PSP program from the package or the program file it is kept in
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Start a PSP program from the package or the program file it is kept in
+
+## Statement
+
+Rustalgia should start a PSP program that its maker did not make from the package (PBP) or the program file (ELF)
+that such programs are kept in, only where every part it would run is plain.
+
+## Rationale
+
+- Programs written for the PSP by others are kept as a package or as a bare program file, and not as an image of a disc
+  (from memory).
+  The family's main emulator reads both: "PBP, ELF, ISO, CSO, discs in zip or 7z"
+  ([`R2-11`][r211-read]; observed there).
+- [`REQ-0146`][req146] has such programs start and left their forms here:
+  "The forms in which such programs are kept are each one console's".
+- Rustalgia reads them only when plain: the research recommends "decrypted input only, with no keys, no KIRK decryption,
+  no licence-file support, and no dumping links" ([`R1-20`][r120-rec]).
+  A package can hold encrypted content:
+  among what the research skipped in that emulator's code is "decryption of encrypted PBP content"
+  ([`R2-11`][r211-scope]).
+- The same program can be put on an image of a disc, which [`REQ-0022`][req22] already plays,
+  so a release can ship without this (inference; this file's).
+- Source: [`R2-11`][r211-read]; [`R2-11`][r211-scope]; [`R1-20`][r120-rec]; [`REQ-0146`][req146]; [`REQ-0022`][req22].
+
+## Acceptance criteria
+
+- Given one test program of the project's own, held plain as a package, as a program file, and on a disc image,
+  when each is opened, then the program starts and reports the same result from all three.
+- Given a package in which any part that would run is marked as encrypted, when the player opens it,
+  then nothing of it runs and the message says the file is encrypted, as [`REQ-0144`][req144] says.
+- Given a package and a program file that are cut short, when the player opens each,
+  then no program starts and the message says the file is incomplete.
+- Given a build that starts a PSP program only from a disc image, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0022`][req22]: the PSP is emulated, from a copy that is not encrypted.
+- Needs [`REQ-0144`][req144]: a file with any encrypted part it would run is refused whole.
+- Needs [`REQ-0146`][req146]: a program not made by the maker starts.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PSP confirms it, by fixing how each form is read.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  A plain image of a disc is [`REQ-0137`][req137]'s, and the compressed form is [`REQ-0474`][req474]'s.
+- **Provenance risk:** the research records that one emulator reads these two forms, and not how either is laid out.
+  Each reader is written from a description that the source register opens; none has been evaluated for this yet.
+- **Legal risk:** a game sold in a package is encrypted and signed (from memory).
+  Rustalgia reads past what proves a package genuine and proves nothing with it, since proving would need a key,
+  and [`REQ-0059`][req59] forbids one; such a game is refused by the second check.
+- A PS1 game sold in a package for the PSP is not played:
+  one emulator plays such games only with the maker's system software ([`R1-20`][r120-ppsspp]),
+  as [`REQ-0022`][req22] records.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+  ADR 0019 also holds the rule on plain PSP games, and counts homebrew among what is accepted.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r120-ppsspp]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#ppsspp
+[r120-rec]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#recommendation
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[r211-scope]: ../../../research/topics/techniques/R2-11-media-formats.mdx#scope
+[req137]: ../game-files-and-firmware/REQ-0137-play-a-disc-game-from-a-plain-image.mdx
+[req144]: ../game-files-and-firmware/REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req146]: ../game-files-and-firmware/REQ-0146-start-a-program-not-made-by-the-maker.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req474]: REQ-0474-play-a-ps2-or-a-psp-game-from-a-compressed-image-in-the-form-cso.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx

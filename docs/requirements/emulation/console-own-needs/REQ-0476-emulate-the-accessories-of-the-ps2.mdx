@@ -1,0 +1,72 @@
+---
+id: REQ-0476
+title: Emulate the accessories of the PS2
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the accessories of the PS2
+
+## Statement
+
+Rustalgia should emulate the PS2's adapter for more players and its guitar controller.
+
+## Rationale
+
+- The family's main emulator models more than the pad: its list of pads has "DualShock, DualShock 2, guitar, Jogcon,
+  Negcon, Pop'n pad", "and beside them multitap and memory-card folders" ([`R2-13`][r213-range]; a listing there).
+  A second emulator of the console has, by the names of its files alone, "pad
+  and multitap managers" ([`R1-43`][r143-high]).
+- The adapter lets more than two people play, and the guitar is the controller that a kind of music game was made for
+  (both from memory); these are the two of the list that the owner agreed to.
+- A game made for one of these plays poorly or not at all without it, but every other game plays,
+  so a release can ship without them (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here.
+- Source: [`R2-13`][r213-range]; [`R1-43`][r143-high]; [`REQ-0175`][req175].
+
+## Acceptance criteria
+
+- Given the PS2's adapter in a port with four pads, when the third check of [`REQ-0175`][req175] runs for the PS2,
+  then it passes.
+- Given a PS2 test program for the guitar controller, when the recorded input uses each control of it,
+  then the program reads that control.
+- Given a build that offers no adapter for the PS2, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0475`][req475]: the pads that the adapter takes.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PS2 confirms it, by fixing the list of accessories.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The pad is [`REQ-0475`][req475]'s, as a `must`.
+- The other devices in the emulator's list are not asked for.
+  Their names are makers' names, used here only inside the note's own words.
+  No note lists the console's camera, microphone, or the devices it took through its other sockets
+  (that it had them is from memory); none is asked for.
+- What the adapter and the guitar controller answer is in no note:
+  the first two checks are confirmed against a description that the source register opens before they are relied on.
+  **Provenance risk:** of the console's port for pads one open description says
+  that its behaviour "has to be inferred from how programs use it" ([`R1-19`][r119-hard]).
+- The memory card is [`REQ-0178`][req178]'s.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No check here needs a device the owner is not known to own.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r119-hard]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#how-hard-the-family-is-to-emulate
+[r143-high]: ../../../research/emulators/sony/R1-43-play.mdx#the-high-level-layer-from-prose-and-names
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req475]: REQ-0475-emulate-the-analogue-pad-of-the-ps2-with-the-pressure-on-its-buttons.mdx

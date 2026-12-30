@@ -1,0 +1,92 @@
+---
+id: REQ-0471
+title: Emulate the digital pad and the analogue pad of the PS1
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the digital pad and the analogue pad of the PS1
+
+## Statement
+
+Rustalgia must emulate the PS1's digital pad and its analogue pad, with the analogue pad's two sticks,
+its switch between digital and analogue answers, and its two motors.
+
+## Rationale
+
+- The console had two standard pads, and a game is written for what each answers.
+  An open emulator of the PS1 models, by its folders, "PlayStation digital pad, DualShock, and memory card"
+  ([`R2-13`][r213-range]; observed there from listings).
+- The two do not answer alike.
+  The family's later pad keeps "a choice of digital, analogue, or pressure replies",
+  and "in PS1 mode a digital pad stops acknowledging earlier" ([`R2-13`][r213-present]),
+  so a game can tell which pad it has and in which mode (inference; this file's).
+- Games made before the analogue pad expect the digital one, and later games read the sticks
+  (from memory), so a game cannot be played as made without the pad it expects (inference; this file's).
+  It is a `must` under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
+- A game drives the pad's motors by commands of its own.
+  Of the family's later pad the research records that the "small motor is on or off
+  and the large one variable" ([`R2-13`][r213-out]); that the PS1's analogue pad has the same two motors is from memory.
+- [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
+- Source: [`R2-13`][r213-range]; [`R2-13`][r213-present]; [`R2-13`][r213-out]; [`REQ-0175`][req175];
+  the owner's decision of 2026-12-27.
+
+## Acceptance criteria
+
+- Given a PS1 test program that reads the analogue pad in its analogue mode, when each stick is held at rest,
+  fully to each of eight directions, and half way to one, then the program reads the centre,
+  the full value of each direction, and a value between for the half.
+- Given the same program and the analogue pad switched to its digital answers, when a stick is moved,
+  then the program reads no stick, and each button it presses is read as with the digital pad.
+- Given the digital pad in the port, when the recorded input moves a stick, then the program reads no stick.
+- Given a test program that starts and stops each of the analogue pad's two motors, when it runs,
+  then each command reaches the place where Rustalgia hands rumble to the device, as sent and in order;
+  on a device with no means of rumble the program goes on as on the console.
+- Given a build that gives a game only the digital pad, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0017`][req17]: the PS1 is emulated.
+- Needs [`REQ-0175`][req175]: a pad is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
+- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PS1 confirms it, by fixing what each pad answers.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The other accessories of the PS1 are [`REQ-0472`][req472]'s, as a `should`.
+- Which of the two pads is in the first port by default is design;
+  the fourth check of [`REQ-0001`][req1] has each control of that pad reach the game.
+- What the pad answers in each mode, how a game or the player switches it,
+  and what its motors are sent are in no note the project may rely on:
+  the first four checks are confirmed against a description that the source register opens before they are relied on.
+  The pad shares a serial line with the memory card
+  (an older document's account, in [`R1-02`][r102-input]), which is [`REQ-0178`][req178]'s.
+- "DualShock" is the maker's name for its analogue pad with motors; it is used here only inside the note's own words.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  That a motor is felt needs a controller with a motor, which the owner is not known to own;
+  that half is [`REQ-0182`][req182]'s, and no check here needs one:
+  the fourth check reads the commands where Rustalgia hands them to the device.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-input]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#input-and-peripherals
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req17]: ../consoles-and-models/REQ-0017-emulate-the-ps1.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req472]: REQ-0472-emulate-the-accessories-of-the-ps1.mdx
