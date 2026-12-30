@@ -1,0 +1,79 @@
+---
+id: REQ-0438
+title: Play a Nintendo 64 game from a file in a swapped byte order
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a Nintendo 64 game from a file in a swapped byte order
+
+## Statement
+
+Rustalgia should play a Nintendo 64 game from a file in either of the two swapped byte orders,
+without changing the file.
+
+## Rationale
+
+- Copies of Nintendo 64 games exist with their bytes in three orders:
+  the research names "the three orders" and their file names ([`R2-11`][r211-cart]; the names are from memory).
+  A player may hold a copy in a swapped order (inference; this file's).
+  Why the swapped orders exist is in no note; that early copying devices wrote them is from memory.
+- The plain order is the one that matters most:
+  the public description of the header asks emulators to "assume the ROM is in plain 'big-endian' format",
+  and the note adds that the same page calls the other orders obsolete ([`R2-11`][r211-cart]).
+  So a release can ship without the swapped orders, and a player can turn such a file with another tool
+  (inference; this file's).
+- The note recommends reading them with care:
+  "another order is converted only where something other than a fixed value in the first four bytes identifies it"
+  ([`R2-11`][r211-rec]; that note's inference).
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; no research note says why the swapped orders exist.
+
+## Acceptance criteria
+
+- Given one test program of the project's own, held in the plain order and in each of the two swapped orders,
+  when each file is opened, then the program starts and reports the same result from all three.
+- Given the published description of what Rustalgia emulates, when its part on Nintendo 64 files is read,
+  then it says what tells Rustalgia that a file is in a swapped order,
+  and that is more than a fixed value in the file's first four bytes.
+- Given a file in a swapped order that lacks what the description names, when the player opens it,
+  then Rustalgia keeps running, and either plays it or says that it could not tell the file's byte order.
+- Given a build that plays only the plain order, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0015`][req15]: the Nintendo 64 is emulated and plays a game made for it;
+  this is one more form of file from which it does.
+- Needs [`REQ-0433`][req433]: the plain order, whose third check keeps a plain file from being taken as swapped.
+- Needs [`REQ-0143`][req143]: a file in a swapped order is read as it is, and never rewritten.
+- Needs [`REQ-0089`][req89]: a file Rustalgia cannot use is refused with a message, and nothing stops or hangs.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it, by fixing how a swapped file is told.
+- The owner agreed on 2026-12-29 to the list of files for this item,
+  which had the swapped orders as a `should` inside the file that is now [`REQ-0433`][req433].
+  A statement has one priority, so they have this file; it is listed for the owner.
+- No note shows how a swapped file is told once the first four bytes are ruled out; that is design,
+  and the second check has the published description say it.
+- That the player's file is the same in every byte after play is the first check of [`REQ-0143`][req143].
+- Knowing a game by its contents, whatever order its file is in, is [`REQ-0200`][req200]'s.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req15]: ../consoles-and-models/REQ-0015-emulate-the-nintendo-64.mdx
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx
+[req433]: REQ-0433-play-a-nintendo-64-game-from-a-file-in-the-plain-byte-order.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx

@@ -1,0 +1,109 @@
+---
+id: REQ-0435
+title: Emulate the Paks and save memory of the Nintendo 64
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the Paks and save memory of the Nintendo 64
+
+## Statement
+
+Rustalgia must emulate the Controller Pak and the Rumble Pak of the Nintendo 64's controller,
+and each kind of save memory that the console's cartridges carried (EEPROM, SRAM, and FlashRAM).
+
+## Rationale
+
+- A Nintendo 64 game saves in one of four places, and which one is the game's choice, not the player's:
+  "The Nintendo 64 cartridge offers serial EEPROM through the controller chip's channel,
+  or SRAM or FlashRAM on the cartridge bus" ([`R1-02`][r102-save]),
+  and other games save only to a Controller Pak in the controller (from memory).
+  A game whose place is missing cannot keep progress, so all four are needed for games to be played through (inference).
+- The Paks sit on the controller's line: "N64 Paks plug into the pad
+  and share its accessory commands" ([`R2-13`][r213-out]),
+  and "N64 rumble is a Pak written by the accessory command" ([`R2-13`][r213-out]).
+- The studied emulators treat the two as the common ones: "Controller and Rumble Paks are common;
+  the Transfer Pak needs a Game Boy core" ([`R1-16`][r116-tech]).
+- A Controller Pak is plain storage to the console: its "file system is implemented in software by Nintendo's kit"
+  ([`R1-16`][r116-hard]), so a game's own code lays out what it holds (inference).
+- [`REQ-0177`][req177] leaves each console's kinds of cartridge hardware here,
+  and [`REQ-0175`][req175] its list of accessories.
+- Source: [`R1-02`][r102-save]; [`R2-13`][r213-out]; [`R1-16`][r116-tech]; [`R1-16`][r116-hard]; [`REQ-0177`][req177];
+  [`REQ-0175`][req175].
+
+## Acceptance criteria
+
+- Given a test program for each of the three kinds of save memory on a cartridge, when it writes a value,
+  the game is closed and opened again, and it reads the value, then it reads what it wrote.
+- Given a test program that saves to a Controller Pak, and settings at their defaults, when it writes a note,
+  the game is closed and opened again, and it reads the note, then it reads what it wrote.
+- Given a test program that asks what is in the controller's slot, when the player puts in a Controller Pak,
+  then a Rumble Pak, then nothing, during play, then the program reports each in turn.
+- Given a test program that starts the Rumble Pak's motor and then stops it, when it runs,
+  then the command to start and the command to stop are sent, in that order;
+  on a device with no means of rumble the program goes on as on the console.
+- Given a test program that reads a kind of save memory its cartridge does not carry, when it runs,
+  then it reads what the console gives with nothing fitted there.
+- Given a build that answers a program for one kind of save memory as another kind would, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file holds the Nintendo 64's kinds.
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0178`][req178]: a game that saves to a card finds one ready, with no set-up.
+- Needs [`REQ-0202`][req202]: which kind of save memory a game's cartridge carried is told without asking the player.
+- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it, by fixing the sizes of each kind.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
+  under the title "Emulate the accessories and save memory of the Nintendo 64".
+  The list also had the mouse, as a `should`.
+  A statement has one priority, so the mouse is [`REQ-0439`][req439]'s, as a `should`, and the title names what is left;
+  it is listed for the owner.
+- The file is `high` and not a part of [`REQ-0177`][req177] alone,
+  because the Paks are accessories of the controller and the save memory is the cartridge's;
+  a game saves to one or the other, so they are held together.
+- The other devices the research lists on the controller's line, "train and fishing controllers", the "Bio Sensor" Pak,
+  "a voice unit, and a keyboard" ([`R2-13`][r213-range]), are not asked for here.
+- The notes record a clock on a cartridge only as a field of the header that programs not made by the maker use,
+  which declares "save type, real-time clock, and controllers" ([`R2-11`][r211-cart]).
+  A cartridge with a clock stays under [`REQ-0177`][req177] and [`REQ-0183`][req183];
+  the design of the console adds it to this list if a cartridge had one.
+- The fourth check reads the commands where Rustalgia hands them to the device, so it needs no controller with a motor.
+- The Transfer Pak is [`REQ-0002`][req2]'s, and the Expansion Pak [`REQ-0434`][req434]'s.
+- Paks of other makers, which the research records as larger ones that "switch banks" ([`R1-16`][r116-hard]),
+  are not asked for.
+- **Risk to the tie between a game and its save memory:** the console's header "has no save-type field",
+  and "emulators normally work using a game database" ([`R1-02`][r102-save]).
+  [`REQ-0204`][req204] binds what such data may hold and where it may come from.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r116-hard]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#how-hard-the-family-is-to-emulate
+[r116-tech]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#techniques-across-the-family
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req434]: REQ-0434-let-the-player-take-the-expansion-pak-out-of-the-nintendo-64.mdx
+[req439]: REQ-0439-emulate-the-mouse-of-the-nintendo-64.mdx

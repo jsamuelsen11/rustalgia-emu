@@ -1,0 +1,82 @@
+---
+id: REQ-0422
+title: Show each linked console and give each its own controls
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Show each linked console and give each its own controls
+
+## Statement
+
+With consoles linked on one device, Rustalgia could show every console's picture at once or one at a time
+as the player chooses, play the sound of the one console the player chose,
+and give each console the controls of a controller of its own.
+
+## Rationale
+
+- Two linked consoles are two games, each with a picture, a sound, and a set of buttons,
+  and one device has one screen and one pair of speakers (inference; this file's).
+- The research records the machines and not their showing.
+  One studied emulator's adapter "holds two machines
+  and steps whichever is behind in returned time" ([`R2-10`][r210-links]),
+  and another's record of changes has fixes such
+  as "Fix hanging on starting a second multiplayer window" ([`R2-09`][r209-links]);
+  that it gives each console a window is this file's reading of that title.
+- Two sounds played over each other cannot be told apart, so one is heard at a time (the project's judgement).
+- Two people at one device each need a controller (inference; this file's).
+- Source: [`REQ-0359`][req359], whose notes left these to this file; [`R2-10`][r210-links]; [`R2-09`][r209-links].
+  No research note says how linked consoles are shown, heard, or controlled; the rest is the project's judgement.
+
+## Acceptance criteria
+
+- Given two consoles linked on one device, each running a test program that fills its picture with a colour of its own,
+  when the player chooses to see both and the picture handed to the display is read, then both pictures are in it,
+  each whole and in its shape, and neither covers the other.
+- Given that session, when the player chooses to see one console, then only that console's picture is shown,
+  and the other console reports the result at every frame that it reports when both are shown.
+- Given two test programs that each play a tone of its own,
+  when the player chooses the first console's sound and the sound handed to the device is read,
+  then it holds the first tone and not the second,
+  and after the player chooses the second it holds the second and not the first.
+- Given two virtual controllers, one set to each console, when a button is pressed on the first,
+  then the first console's program reads the press and the second's reads none.
+- Given a build in which a press on the first controller reaches both consoles, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0359`][req359]: a link between emulated consoles, here with how the player sees, hears, and plays them.
+- Needs [`REQ-0135`][req135]: several machines run at once, each giving the results it gives alone.
+- Needs [`REQ-0210`][req210]: a game's picture is shown whole and in its shape, here for each of several.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and says how the pictures are laid out.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0359`][req359],
+  which named "how two pictures are shown and two sets of controls given".
+- More than two linked consoles, where [`REQ-0421`][req421] joins them, are shown and controlled by the same rule;
+  how many pictures fit a small screen at once is design.
+- How one player alone plays two consoles with one controller is design.
+- Nothing here changes an emulated result: the second check holds that a console which is not shown runs on.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The checks read the picture and the sound that Rustalgia hands to the device; none needs a second screen.
+  That a test can make a virtual controller is from memory, as [`REQ-0276`][req276] notes.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r209-links]: ../../../research/topics/techniques/R2-09-netplay.mdx#links-between-instances-in-one-process
+[r210-links]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#devices-media-links-and-debuggers
+[req135]: ../../emulation/processors-memory-and-timing/REQ-0135-run-several-machines-at-once.mdx
+[req210]: ../../platforms/showing-the-picture/REQ-0210-show-a-games-picture-whole-in-its-shape.mdx
+[req276]: ../controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
+[req359]: REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
+[req421]: REQ-0421-join-as-many-consoles-by-each-link-as-the-real-link-did.mdx

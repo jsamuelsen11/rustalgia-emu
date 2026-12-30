@@ -1,0 +1,84 @@
+---
+id: REQ-0425
+title: State the rule that matches a supplied picture to a texture, and say when it changes
+category: features
+subcategory: picture-enhancements
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# State the rule that matches a supplied picture to a texture, and say when it changes
+
+## Statement
+
+Rustalgia could state the one rule by which it matches a picture that the player supplies to a game's texture,
+and a release that changes the rule could say so and tell the player which of their pictures it no longer matches.
+
+## Rationale
+
+- A set of replacement pictures is many files, each named for the one texture it stands for.
+  Four studied emulators "key packs by a hash of guest texture data,
+  so a pack is tied to the game's bytes and to the hash rule"
+  ([`R2-05`][r205-acc]; one of the four by a secondary source).
+- Rustalgia writes no texture out, as [`REQ-0401`][req401] has it,
+  so a player cannot learn a picture's name from a file that Rustalgia made;
+  the rule has to be written down for a picture to be named at all (inference; this file's).
+- A weak rule matches the wrong picture.
+  One studied emulator's page warns of its ready rule that "the quick hash especially is not perfect",
+  and the note adds that "power-of-two padding also changes the hash" ([`R2-05`][r205-acc]).
+  So what the rule reads of a texture is part of what is stated.
+- A change of the rule leaves every picture of a set unmatched at once,
+  and a player who is not told sees only that their pictures are gone (inference; this file's).
+- Source: [`REQ-0364`][req364], whose notes call the rule design and name what a change of it does; [`R2-05`][r205-acc].
+
+## Acceptance criteria
+
+- Given the textures of the project's test programs, when a second program, written from the stated rule alone,
+  works out the name of each, then each name is the one under which Rustalgia looks for a picture.
+- Given that check run on every host that a release is offered for, when the names are compared,
+  then they are the same on each.
+- Given a set of made-up pictures named by the rule of an earlier release, kept in the tests,
+  and a build whose rule gives those textures other names, when the test program plays with replacement on,
+  then Rustalgia says that the rule has changed and which pictures of the set it did not match.
+- Given a build that changes the rule and draws the game's own textures in place of such a set with nothing said,
+  when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0364`][req364]: replacing a game's textures, whose matching rule this file has stated.
+- Needs [`REQ-0370`][req370]: on which machines a check counts for a host.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the first console that draws textures.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- The notes of [`REQ-0364`][req364] say: "How a supplied picture is matched to a texture is design.
+  A change of that rule in a later release would leave a player's pictures unmatched;
+  the design says how long a rule is kept."
+  This file departs from none of that: the rule and how long it is kept stay design.
+  It asks only that the rule is stated, and that a change of it is said.
+- The list the owner agreed to had every later release keep the rule or still match the pictures named by it.
+  That would have settled what [`REQ-0364`][req364] leaves to design, so it is not asked;
+  the list also had the game's own texture drawn where a supplied picture cannot be read,
+  which the fourth check of [`REQ-0364`][req364] already asks.
+  The pull request lists both.
+- It is `functional`: stating the rule, and saying that it changed, are each shown once.
+- A set made for another emulator's rule is not matched unless the rules agree; no file asks that they do.
+- **Legal risk, recorded:** a name worked out from a texture's bytes holds none of the texture.
+  Stating the rule writes out no part of a game; [`REQ-0401`][req401] bars the writing out of the texture itself.
+  A player who draws a picture from a texture they wrote out with another tool does so by their own act.
+- Every check compares names, which no graphics chip works out, so none needs a real device of a host;
+  hosts are counted as [`REQ-0370`][req370] has it.
+  Every check uses test programs and pictures that the tests make up; none uses a texture of a game that is sold.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r205-acc]: ../../../research/topics/techniques/R2-05-video-3d.mdx#accuracy-against-enhancement
+[req364]: REQ-0364-replace-a-games-textures-with-the-players-own-files.mdx
+[req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req401]: ../../legal-privacy-and-security/legal-limits/REQ-0401-write-out-no-part-of-a-game.mdx

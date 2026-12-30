@@ -1,0 +1,92 @@
+---
+id: REQ-0437
+title: Emulate the accessories of the GameCube
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the accessories of the GameCube
+
+## Statement
+
+Rustalgia should emulate the rumble of the GameCube's pad, and the console's steering wheel, dance mat, keyboard,
+bongo controller, and microphone.
+
+## Rationale
+
+- The family's main emulator models more than the pad: its "GameCube serial devices include the pad, wheel, dance mat,
+  keyboard, a linked Game Boy Advance, a pass-through for the official USB adapter,
+  and the Triforce baseboard" ([`R2-13`][r213-range]).
+  The wheel, the mat, and the keyboard are the three of these that a player held and that no other file takes up.
+- The bongo controller and the microphone each had games made for them (from memory); no note lists them.
+- The pad's motor is driven with more than on and off: "GameCube rumble has stop, rumble,
+  and hard stop" ([`R2-13`][r213-out]), so a game that brakes the motor must be given all three.
+- A game made for one of these plays poorly or not at all without it, but every other game plays,
+  so a release can ship without them (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0181`][req181] its sensors.
+- Source: [`R2-13`][r213-range]; [`R2-13`][r213-out]; [`REQ-0175`][req175]; [`REQ-0181`][req181];
+  no research note for the bongo controller and the microphone; the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program that sends each of the three rumble commands to the pad, when it runs,
+  then each command reaches the place where Rustalgia hands rumble to the device, as sent and in order;
+  on a device with no means of rumble the program goes on as on the console.
+- Given a test program for each of the wheel, the mat, the keyboard, and the bongo controller,
+  when the recorded input uses each control of the device, then the program reads that control,
+  and for the wheel the amount it was turned.
+- Given a test program that reads the microphone, and a tone given as the microphone's source, when it runs,
+  then it reads a level above silence, and with no source it reads the stated substitute.
+- Given a test program for the bongo controller, and a clap given as the source of its sound sensor, when it runs,
+  then it reports the clap.
+- Given a standard pad in the wheel's place, when the wheel's recorded input is given,
+  then the wheel's program reads no turning.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
+- Needs [`REQ-0181`][req181]: what feeds a microphone, and its substitute.
+- Needs [`REQ-0087`][req87]: the device's microphone is used only while a game uses it.
+
+## Notes
+
+- Proposed as `provisional`: the design of the GameCube confirms it, by fixing the list of accessories.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+  The list also named the pad's analogue triggers.
+  The pad is part of the console: [`REQ-0176`][req176] has a game given what the real pad would answer,
+  and the fourth check of [`REQ-0001`][req1] has each control of the standard controller reach the game,
+  so they are not repeated here.
+  Neither reads an amount between released and fully pressed; the design's tests of the pad hold that.
+- That the bongo controller has a sound sensor, where the microphone plugs in,
+  and what each of the four devices of the second check answers, are from memory or in no note;
+  the second to fifth checks are confirmed against a description that the source register opens
+  before they are relied on.
+- A linked Game Boy Advance is [`REQ-0002`][req2]'s, and the memory card [`REQ-0178`][req178]'s.
+  The arcade board built on the GameCube waits (W-01).
+- A pass-through for a real adapter is a matter of the device's own controllers, not of an emulated accessory.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The phone half of a live microphone is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
+  That a motor is felt needs a controller with a motor, which the owner is not known to own;
+  that half is [`REQ-0182`][req182]'s, and no check here needs one.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx

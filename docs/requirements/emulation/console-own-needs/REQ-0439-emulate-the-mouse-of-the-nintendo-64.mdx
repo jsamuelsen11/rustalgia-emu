@@ -1,0 +1,69 @@
+---
+id: REQ-0439
+title: Emulate the mouse of the Nintendo 64
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the mouse of the Nintendo 64
+
+## Statement
+
+Rustalgia should emulate the mouse of the Nintendo 64.
+
+## Rationale
+
+- The console's controller line took more than pads: it "serves pads, a mouse, train and fishing controllers", Paks,
+  "a voice unit, and a keyboard" ([`R2-13`][r213-range]).
+- Of these, the mouse is the one that a studied emulator models beside the pad: its folders hold, for this console,
+  "N64 pad and mouse" ([`R2-13`][r213-range]).
+- A game made for the mouse plays poorly without it, but every other game plays, so a release can ship without it
+  (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here.
+- Source: [`R2-13`][r213-range]; [`REQ-0175`][req175].
+
+## Acceptance criteria
+
+- Given a test program that reads the mouse, and the mouse plugged into a port,
+  when the recorded input moves it a stated amount each way and presses each button,
+  then the program reads that movement and each button.
+- Given the same program, when the mouse is moved to another port during play,
+  then the program reads it from that port and reads nothing from the first.
+- Given a standard pad in the mouse's place, when the same input is given,
+  then the program reads no movement of a mouse.
+- Given a build that gives the mouse's movement as the place of a pad's stick, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0176`][req176]: a game is given what the real accessory would answer at each read.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Nintendo 64 confirms it, by fixing what the mouse answers.
+- The owner agreed on 2026-12-29 to the list of files for this item,
+  which had the mouse as a `should` inside the file that is now [`REQ-0435`][req435].
+  A statement has one priority, so the mouse has this file; it is listed for the owner.
+- The other devices of the controller's line that the research lists, the train and fishing controllers, the voice unit,
+  and the keyboard, are left out, as the project's judgement; the design of the Nintendo 64 may add any of them.
+- What the mouse answers at each read is in no note;
+  the checks are confirmed against a description that the source register opens before they are relied on.
+- How the player's own mouse or a touch moves the emulated one is for the requirements on controls.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The movement is given as recorded input, so no check needs a pointing device.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req435]: REQ-0435-emulate-the-paks-and-save-memory-of-the-nintendo-64.mdx

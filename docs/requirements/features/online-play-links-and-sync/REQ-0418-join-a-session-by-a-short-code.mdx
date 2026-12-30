@@ -1,0 +1,98 @@
+---
+id: REQ-0418
+title: Join a session by a short code
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Join a session by a short code
+
+## Statement
+
+Rustalgia could let the player who started an online session give the others a code of at most eight characters by
+which they join it, with no setting changed on any player's network equipment.
+
+## Rationale
+
+- Two players at home cannot reach each other by address without work that few can do (inference; this file's).
+  A mapping on a home router does not help everyone:
+  a carrier's own address translation "adds a second translation layer",
+  "which port mapping on a home router cannot open" (the second an inference of the note, [`R2-09`][r209-net]).
+- Finding the other player's address is not enough either.
+  The standard way of finding it "is not a NAT traversal solution by itself",
+  and a relay carries the play "when no direct path exists" ([`R2-09`][r209-net]).
+- The research counts this as the ordinary case on phones: "carrier NAT,
+  and local-network permissions make a relay and a vanished peer normal cases, not errors" ([`R2-09`][r209-sum]).
+- Three of the programs studied have a meeting place: a lobby and hosted relays in one, an index of sessions in another,
+  and rooms in a third ([`R2-09`][r209-net]).
+- Source: [`REQ-0358`][req358], whose notes left how players find one another to this file; [`R2-09`][r209-net];
+  [`R2-09`][r209-sum].
+  No research note gives a length for a code; the eight characters are the project's first figure.
+
+## Acceptance criteria
+
+- Given a stand-in for the project's service,
+  and two copies of Rustalgia each behind a made-up network that translates addresses as a home router and a carrier do,
+  when the first starts a session, shows its code, and the second enters that code,
+  then the two are in one session and report the same result at every frame for ten minutes,
+  and the test changed no setting of either made-up network.
+- Given that session's code, when it is read, then it is at most eight characters long.
+- Given a code that belongs to no session, or to a session that has ended, when a copy enters it, then it joins nothing,
+  is told that no such session is open, and learns nothing of any other session.
+- Given a build that joins a copy which entered a code of an ended session, when the third check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, here with a way for its players to find it.
+- Needs [`REQ-0097`][req97]: a code lets a player ask; only the starter's acceptance lets them in.
+- Needs [`REQ-0080`][req80]: no request is made until the player has turned the feature on.
+- Needs [`REQ-0081`][req81]: what a server of the project may keep.
+- Needs [`REQ-0070`][req70]: no online service of a console's maker is ever used.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the eight characters and with the service,
+  which does not exist yet.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0358`][req358], whose notes name "how players find one another" as detail.
+- **Legal risk, recorded:** the service here speaks only Rustalgia's own protocol.
+  The research draws the line: "a server that emulates a maker's service sits on that line,
+  while a relay or matchmaker for Rustalgia's own protocol emulates no maker's service (inference)"
+  ([`R2-09`][r209-desync]).
+  [`REQ-0070`][req70] holds the first half as a `must`.
+- This file asks for the code only where the project runs such a service.
+  Whether it runs one, and what that costs, is not a requirement;
+  [`REQ-0199`][req199] has Rustalgia lose only this feature when the service is gone,
+  and [`REQ-0419`][req419] holds what a session does then.
+- Play that passes through the project's server is still sent only as the feature needs, as [`REQ-0095`][req95] asks;
+  whether it is hidden from the server is design.
+- A code is guessable in the end, so a code only lets a player ask: [`REQ-0097`][req97] keeps the starter's acceptance,
+  and [`REQ-0080`][req80] has no request made before the feature is turned on.
+  Neither is checked again here.
+  How long a code lives and how many guesses are let through are design.
+- Every check runs on the reference computer, which is owned, with a stand-in service that the tests start.
+  That one computer can stand in for two home networks and a carrier's, by networks made up in software, is from memory.
+  A session between two real homes is not checked by any of these.
+- The ten minutes of the checks are the project's own figure.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-net]: ../../../research/topics/techniques/R2-09-netplay.mdx#transport-discovery-and-nat
+[r209-sum]: ../../../research/topics/techniques/R2-09-netplay.mdx#summary
+[req70]: ../../legal-privacy-and-security/legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req81]: ../../legal-privacy-and-security/privacy/REQ-0081-collect-no-data-about-players.mdx
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req419]: REQ-0419-play-on-and-join-by-address-when-the-projects-service-is-gone.mdx
