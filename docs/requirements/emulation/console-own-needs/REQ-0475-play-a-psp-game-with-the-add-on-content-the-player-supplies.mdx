@@ -1,0 +1,82 @@
+---
+id: REQ-0475
+title: Play a PSP game with the add-on content the player supplies
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a PSP game with the add-on content the player supplies
+
+## Statement
+
+Rustalgia should play a PSP game with add-on content for it that the player supplies as plain files.
+
+## Rationale
+
+- Some PSP games were extended after they were sold, by content bought later and kept on the console's memory card
+  (from memory).
+  A player who owns such content expects the game as they had it on the console (inference; this file's).
+- Rustalgia reads it only when plain: the research recommends "decrypted input only, with no keys, no KIRK decryption,
+  no licence-file support, and no dumping links" ([`R1-20`][r120-rec]).
+- The owner decided on 2026-12-28 that updates and add-on content a player supplies live with the consoles
+  that had them, and [`REQ-0207`][req207] left them here.
+- A game plays without its add-on content, so a release can ship without this (inference; this file's).
+- Source: [`R1-20`][r120-rec]; [`REQ-0207`][req207]; the owner's decision of 2026-12-28;
+  no research note for the PSP's add-on content; the project's judgement.
+
+## Acceptance criteria
+
+- Given a test game of the project's own, and plain add-on content made for it,
+  when the player supplies both and opens the game, then the game finds the content and reports a mark held in it.
+- Given the game alone, when it is opened, then it reports that it has no add-on content.
+- Given add-on content made for another game, when the player supplies it with this game, then it is not used,
+  the game plays as it would alone, and the player is told why.
+- Given add-on content of which any file is marked as encrypted, when the player supplies it, then none of it is used,
+  the game plays as it would alone, and the player is told that the content is encrypted.
+- Given a build that plays the game alone whatever is supplied with it, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0022`][req22]: the PSP is emulated, from a copy that is not encrypted.
+- Needs [`REQ-0144`][req144]: a file with any encrypted part it would run is refused whole.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PSP confirms it, by fixing how add-on content is joined to a game,
+  and a description of its form that the source register opens confirms that it can be read;
+  no research note describes it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- How the player supplies the files, and where Rustalgia keeps what it knows of them, are design;
+  a supplied file stays where the player put it and is never changed, as [`REQ-0143`][req143] says.
+- Rustalgia takes add-on content from nowhere but the player's files.
+  [`REQ-0067`][req67] has it fetch no game, [`REQ-0070`][req70] has it connect to no maker's service,
+  and [`REQ-0080`][req80] has it make no request the player did not turn on; this file adds nothing to them.
+- **Legal risk:** such content is sold encrypted and tied to a console by a licence file
+  (from memory), so most of it that players hold is refused by the fourth check.
+  Rustalgia decrypts nothing ([`REQ-0058`][req58]), reads no licence file, and points to no tool
+  that does either ([`REQ-0068`][req68]); it reads only what the player already holds in plain form.
+- The fourth check refuses content with an encrypted file of data, and not only a part that would run.
+  [`REQ-0144`][req144] holds the second; ADR 0019 also asks that every data file a PSP title reads is plain.
+- An update to a PSP game is not asked for: no note records one that a player holds as a file apart from the game.
+- Every check runs on the reference computer, which is owned, with files that the project builds.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r120-rec]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#recommendation
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req144]: ../game-files-and-firmware/REQ-0144-refuse-an-encrypted-file-whole.mdx
+[req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
+[req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx
+[req70]: ../../legal-privacy-and-security/legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx

@@ -1,0 +1,98 @@
+---
+id: REQ-0467
+title: Read a PS1 disc's subchannel data from a file beside its image
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Read a PS1 disc's subchannel data from a file beside its image
+
+## Statement
+
+Rustalgia should give a PS1 game the subchannel data
+that the player holds in a separate file beside the image of its disc (SBI),
+as it gives a game the data that an image itself holds.
+
+## Rationale
+
+- Some PS1 discs sold in Europe keep a copy check in their subchannel data, and not every image holds that data.
+  "Emulators take that data from an SBI file beside the image or from an image
+  that carries subchannels" ([`R1-18`][r118-legal]); of the emulators the research names, three read such a file
+  ([`R1-18`][r118-sub]).
+- A player whose image lacks the data has it only in this form (inference; this file's).
+  The research counts the cost of reading neither source:
+  it "drops more than a hundred PAL games" ([`R1-18`][r118-sub]).
+- Reading the file is reading the player's own disc: "An SBI file holds data from the user's own disc,
+  as a subchannel image does, and reading either returns what the drive would" (inference, in [`R2-11`][r211-keys]).
+- The research's table of forms lists, for subchannel data, "the user's image,
+  or an SBI file beside it" ([`R2-11`][r211-rec]).
+- Every other game plays without it, and [`REQ-0139`][req139] already reads the data that an image holds,
+  so a release can ship without this (inference; this file's).
+- [`REQ-0139`][req139] left this here: "A separate file of this data beside an image is a form of the PS1 alone".
+- Source: [`R1-18`][r118-legal]; [`R1-18`][r118-sub]; [`R2-11`][r211-keys]; [`R2-11`][r211-rec]; [`REQ-0139`][req139].
+
+## Acceptance criteria
+
+- Given a disc image of the project's own that holds no subchannel data,
+  a file beside it that the project made with subchannel data of its own for stated sectors,
+  and a test program that reads that data, when the program runs,
+  then it reports for those sectors the bytes that the file holds.
+- Given the same image with no file beside it, when the program runs,
+  then it starts and reports none of the file's bytes.
+- Given the same image and a file beside it that is cut short or filled with random bytes,
+  when the player opens the image, then Rustalgia goes on running, uses nothing of the file,
+  starts the game as it does with no file beside it, and tells the player that the file is damaged.
+- Given a build that reads subchannel data only from an image, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: what a disc game is played from, beside the image of its disc.
+- Needs [`REQ-0139`][req139]: a game is given the subchannel data that the player's files hold.
+- Needs [`REQ-0017`][req17]: the PS1 is emulated.
+- Needs [`REQ-0089`][req89]: a file that cannot be used does not stop Rustalgia.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PS1 confirms it, by fixing how the file is joined to its image.
+  A description of the form that the source register opens confirms that the reader can be written;
+  no research note records the file's layout.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- **Legal risk:** "No decision on whether LibCrypt is an access control, or an SBI file a means around it, was found",
+  and "a project that ships or links SBI files could face a trafficking claim if it is"
+  (inference, recorded as a risk, in [`R1-18`][r118-legal]).
+  A separate file "may be argued to be a means around a check" ([`R1-18`][r118-sub]).
+  Rustalgia reads only a file that the player already holds.
+- The fifth check of [`REQ-0139`][req139] already has every release hold no file of subchannel data, point to none,
+  and explain no way to make one; it is not repeated here.
+- The research also recommends that such a file "is described as the disc's own subchannel data,
+  never as a way past a protection" ([`R2-11`][r211-rec]).
+  No requirement holds that wording of Rustalgia's own texts; it is listed for the owner.
+- **Provenance risk:** the page of one emulator's documentation that describes these files says
+  that they serve to "get past the copy protection" ([`R2-11`][r211-keys]),
+  and the page that describes the protection also "points to SBI downloads,
+  which were not followed" ([`R1-18`][r118-legal]).
+  The reader is written from a description that the source register opens, and from no emulator's code.
+- Which of the two wins where an image and a file both hold data for one sector is design.
+  The file is never changed, as [`REQ-0143`][req143] says.
+- Every check runs on the reference computer, which is owned, with an image and a file that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r118-legal]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#legal-exposure
+[r118-sub]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#subchannel-data-on-protected-pal-discs
+[r211-keys]: ../../../research/topics/techniques/R2-11-media-formats.mdx#keys-checks-and-provenance-by-format
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req139]: ../game-files-and-firmware/REQ-0139-give-a-game-its-discs-subchannel-data.mdx
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req17]: ../consoles-and-models/REQ-0017-emulate-the-ps1.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx

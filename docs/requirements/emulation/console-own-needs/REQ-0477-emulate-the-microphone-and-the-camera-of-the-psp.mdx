@@ -1,0 +1,66 @@
+---
+id: REQ-0477
+title: Emulate the microphone and the camera of the PSP
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the microphone and the camera of the PSP
+
+## Statement
+
+Rustalgia could emulate the PSP's microphone and its camera.
+
+## Rationale
+
+- A microphone and a camera were made for the PSP, and few games use either (from memory; no note names them).
+- A game made for one of them cannot be played as made without it, and every other game plays,
+  so little is lost without this (inference; this file's).
+- [`REQ-0181`][req181] says what feeds an emulated microphone or camera and left to each console which ones it has,
+  and [`REQ-0087`][req87] limits when the device's own are used.
+- Source: [`REQ-0181`][req181]; [`REQ-0087`][req87]; no research note names a microphone or a camera of the PSP;
+  the project's judgement.
+
+## Acceptance criteria
+
+- Given a PSP test program that reads the microphone, and a tone given as the microphone's source, when it runs,
+  then it reads a level above silence, and with no source it reads the stated substitute.
+- Given a PSP test program that takes a picture from the camera, and a picture given as the camera's source,
+  when it runs, then it reads that picture, and with no source the stated substitute feeds it and it goes on.
+- Given a replay made while the microphone or the camera fed a test program, when it is played on a device with neither,
+  then the result is the same at every frame as when made.
+- Given a build that gives a PSP game no microphone, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0022`][req22]: the PSP is emulated.
+- Needs [`REQ-0181`][req181]: what feeds a microphone or a camera, and its substitute.
+- Needs [`REQ-0087`][req87]: the device's microphone or camera is used only while a game reads it.
+
+## Notes
+
+- Proposed as `provisional`: a research note that records the two devices confirms it, since none names either yet;
+  the design of the PSP then fixes how a game finds each of the two.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The console's own controls are [`REQ-0476`][req476]'s, as a `must`.
+- Whether each is built into some models or plugged into the console, and what each answers, are in no note:
+  the first two checks are confirmed against a description that the source register opens before they are relied on.
+- The console's other accessories, and its link to a home console, are not asked for; no note lists them.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The phone half of a live microphone or camera is [`REQ-0181`][req181]'s, on the test phones,
+  which are agreed and not yet owned.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req476]: REQ-0476-give-a-psp-game-the-consoles-own-controls.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
