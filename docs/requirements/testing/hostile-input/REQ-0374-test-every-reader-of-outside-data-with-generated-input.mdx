@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Every part of Rustalgia that reads a file or a message that Rustalgia did not itself make must have a test
-that feeds it malformed input generated from valid input of every variant the part accepts,
+that feeds it generated malformed input reaching every variant of input the part accepts,
 and a build must count as failing when any such input makes Rustalgia stop, lets a number overflow unchecked,
 runs past a time recorded for the part, or takes more memory than [`REQ-0090`][req90] allows.
 
@@ -46,11 +46,12 @@ runs past a time recorded for the part, or takes more memory than [`REQ-0090`][r
 - Given the list of parts that read outside data,
   when it is compared with the kinds of file and message that Rustalgia opens, then every kind has a part in the list,
   and every part has a test of this sort: images of cartridges and discs, archives, patches, cheat codes, save states,
-  saves and memory cards, settings, firmware files, recordings of play, picture filters, scripts,
-  and messages from a network.
+  saves and memory cards, settings, firmware files, recordings of play, pictures, textures, touch layouts,
+  picture filters, scripts, and messages from a network.
 - Given a part and the variants it accepts, such as each way a disc image may be compressed,
-  when its test's starting inputs are read, then at least one valid input of every variant is among them,
-  and where the part checks a sum over its input, generated inputs with a correct sum are among those fed to it.
+  when the record of its test is read,
+  then for every variant at least one generated input was taken as that variant
+  and read beyond the part's first checks of it, a check of a sum over the input included.
 - Given a build, when every input that an earlier run found to cause a failure is fed again, then none causes a failure.
 - Given a build with a reader that stops on one generated input, when the tests run, then the build counts as failing,
   and the input is kept so that the failure can be shown again.
@@ -64,7 +65,7 @@ runs past a time recorded for the part, or takes more memory than [`REQ-0090`][r
 
 - Serves [`REQ-0088`][req88]: a file must not harm the program that opens it.
 - Needs [`REQ-0089`][req89]: Rustalgia never stops or hangs because of what a file contains.
-- Needs [`REQ-0090`][req90]: the limit on the memory and time a file can take.
+- Needs [`REQ-0090`][req90]: the limit on the memory a file can take.
 - Needs [`REQ-0096`][req96]: what arrives over a network is treated as a stranger's file.
 - Needs [`REQ-0376`][req376]: generated inputs that are kept are test content the project may keep.
 
@@ -72,7 +73,11 @@ runs past a time recorded for the part, or takes more memory than [`REQ-0090`][r
 
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
   The list first had a separate file for starting from valid input of every variant; it is the second criterion here,
-  since it says how well this test is made and nothing else.
+  worded as what the input must reach and not as how it is made,
+  so that a generator that needs no starting files can meet it too.
+- The statement is one need: every reader is tested with generated input.
+  Its second half says what failing that test is, without which the first half could not be checked.
+- The time recorded for a part is this file's; [`REQ-0090`][req90] limits memory and storage and sets no time.
 - No seed holds this.
   [`REQ-0088`][req88] left testing with malformed files to this item,
   and [`REQ-0089`][req89] how the tests are made and run.
@@ -85,7 +90,7 @@ runs past a time recorded for the part, or takes more memory than [`REQ-0090`][r
   ADR 0017 also holds that every reader of untrusted files is tested so.
 - Every check runs on the reference computer, which the owner has.
   The starting inputs are files the project makes; no check needs a game, a firmware file, or a key.
-- The list of kinds in the first criterion is this file's reading of the requirements on files;
+- The list of kinds in the first criterion follows the kinds that [`REQ-0088`][req88]'s note names;
   a kind that Rustalgia comes to open later is added to it.
 
 ## Change log

@@ -38,37 +38,37 @@ graphics chip: Adreno, Mali, PowerVR, and Xclipse.
 
 - Given a release for Android and the record of its checks, when the record is read,
   then each check of the picture that binds a release has a pass on a physical phone of each of the four families.
-- Given a release whose checks ran on phones of three families, when the record is read,
-  then this requirement is not met, the release is not failed for that alone,
-  and the release names the family that no check ran on, as [`REQ-0372`][req372] asks.
-- Given a check of the picture that fails on a phone of one family, when the release is checked, then the release fails,
-  whatever the other families show.
-- Given a pass recorded on an emulator of a phone, when it is judged for a family, then it does not count.
+- Given a release whose checks of the picture ran, and passed, on phones of three families, when the record is read,
+  then this requirement is not met, and the release is not failed for that alone.
+- Given a release whose checks of the picture ran on phones of all four families and failed on one,
+  when the record is read, then this requirement is not met.
 
 ## Dependencies
 
 - Serves [`REQ-0220`][req220]: no supported device is left out for its graphics chip or driver.
 - Needs [`REQ-0370`][req370]: a check of what a graphics chip draws counts only on a physical device.
-- Needs [`REQ-0372`][req372]: each release states the families that no check ran on.
 
 ## Notes
 
 - Proposed as `provisional`: the test phones of the first phone build confirm it for the families they carry.
-  Which chips those phones carry is recorded nowhere yet; the research speaks only of "low, mid, and high phones".
+  Which chips those phones carry is recorded nowhere yet; the research speaks only of "low, mid,
+  and high phones" ([`R6-05`][r605-impl]).
   Three phones cover at most three of the four families.
 - **This file implies no purchase.**
   The owner decided on 2026-12-29 that it is a `should`:
-  a release is checked on the families the project's phones carry, and [`REQ-0372`][req372], a `must`,
-  has each release name the families that were not checked.
+  a release is checked on the families the project's phones carry,
+  and each release names the families that were not checked, which another file of this folder holds as a `must`.
   The owner does not own a phone of every family, and none is to be bought or rented for this file.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
   [`REQ-0220`][req220] and [`REQ-0221`][req221] left to this item which chips the checks cover.
-- A failure on a family that was checked always fails the release; the third criterion is not softened by the `should`.
+- A check of the picture that fails on a phone at hand is a failure of the requirement the check belongs to,
+  such as [`REQ-0220`][req220], and that file's `must` fails the release; this file adds nothing to that.
 - Adreno on a driver the player supplies, such as Turnip, is left out:
   no requirement asks Rustalgia to load such a driver.
-- Apple's hosts are left out: their devices have one maker's graphics chips, and a device of the host,
-  as [`REQ-0369`][req369] asks, covers the family.
+- Apple's hosts are left out.
+  That their devices all have Apple's own graphics chips is from memory, and no note was found for it; if it holds,
+  a device of the host, as [`REQ-0369`][req369] asks, covers the family.
 - The four names are those of the research, read in December 2026.
   A new family that phones come to use is added by a change to this file.
 - That some of one maker's phones carry Xclipse chips is from memory in the note itself.
@@ -82,8 +82,8 @@ graphics chip: Adreno, Mali, PowerVR, and Xclipse.
 [r305-test]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#what-conformance-and-testing-tools-cover
 [r411-rec]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#recommendation
 [r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[r605-impl]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#implications-for-rustalgia
 [req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
 [req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
 [req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
 [req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
-[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx

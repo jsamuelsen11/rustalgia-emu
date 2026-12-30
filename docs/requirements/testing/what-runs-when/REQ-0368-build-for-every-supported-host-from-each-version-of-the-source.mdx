@@ -35,13 +35,14 @@ that Rustalgia supports.
   then it fails and names the host.
 - Given a host for which no build was tried, when the result for that version is read,
   then the version counts as failing.
-- Given the list of hosts in [`REQ-0041`][req41]'s published table, when it is compared with the hosts built for,
-  then no supported host is missing.
+- Given the hosts that the release's published list of [`REQ-0041`][req41] names,
+  when they are compared with the hosts built for, then no host in the list is missing.
 
 ## Dependencies
 
 - Serves [`REQ-0367`][req367]: a build must exist before any check can pass on it.
 - Needs [`REQ-0366`][req366]: a build that was not tried counts as failed.
+- Needs [`REQ-0041`][req41]: the published list of hosts.
 
 ## Notes
 
@@ -55,7 +56,15 @@ that Rustalgia supports.
   and a copy of Apple's kit on another machine "breaches it" (an inference of [`R4-11`][r411-rust]).
   So this check needs a Mac, or a hosted one; that the hosted machines are Apple's hardware is from memory in the note.
   The owner has agreed to obtain a Mac with the first phone build ([`R6-05`][r605-rec]); nothing more is bought.
-- The other hosts build on the reference computer, which the owner has.
+- A build for Linux on x86-64 is made on the reference computer, which the owner has.
+  The research's plan makes the Android and web builds on a Linux computer too,
+  and the Windows builds on Windows computers ([`R4-11`][r411-rec]).
+  No note records that the project has a Windows computer,
+  and whether a Windows build can be made on the reference computer is in no note.
+  Where the machine a host's build needs is not at hand, the check is recorded as not run, as [`REQ-0366`][req366] says,
+  and [`REQ-0369`][req369] then keeps the release from that host; nothing is bought.
+- This file sits with what runs when, though it speaks of the source:
+  it is the first check that every version must pass, and no other folder holds what a version is checked for.
 - "Builds" means that a build is made; that the build then works is for the other checks.
 - Which targets of the compiler stand for a host is design.
 
@@ -73,3 +82,4 @@ that Rustalgia supports.
 [req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
 [req366]: REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
 [req367]: REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx

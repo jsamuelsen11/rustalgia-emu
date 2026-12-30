@@ -14,8 +14,8 @@ date: 2026-12-29
 
 ## Statement
 
-Every build of Rustalgia must pass every check that a requirement names, except a check recorded, with its reason,
-as binding only a release because it needs a physical device, the packages of the release itself,
+Every build of Rustalgia must pass every check that a `must` requirement names, except a check recorded,
+with its reason, as binding only a release because it needs a device of a host, the packages of the release itself,
 or more than a stated length of machine time.
 
 ## Rationale
@@ -25,36 +25,51 @@ or more than a stated length of machine time.
 - Some checks cannot bind every build.
   A phone's driver is reached only on a phone: "CI proves the core and the glue
   but never a phone's driver" ([`R4-11`][r411-sum]).
-  The research puts devices, and long runs such as an hour of generated input, at a release,
-  and everything else on each change ([`R4-11`][r411-rec]; [`R4-10`][r410-impl]).
+- The research sorts the work into three groups ([`R4-11`][r411-rec]; [`R4-10`][r410-impl]).
+  Builds and tests on each change, which block it.
+  A nightly group that blocks nothing, with "Fuzzing, sanitisers, full mutants, cache warming" in it,
+  whose "findings become tests".
+  And phones, "nightly and before release", where "failures block release".
+- This file states only what holds of a build and of a release.
+  When and how often a check runs between the two, the research's nightly group among it, is a schedule,
+  and a schedule is a development decision.
 - Without a recorded reason, a slow or troublesome check drifts to "before a release" and is then run rarely.
   A closed list of reasons keeps the exceptions few (the project's judgement).
-- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-rec]; [`R4-10`][r410-impl]; the owner's decision of 2026-12-29.
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-rec]; [`R4-10`][r410-impl]; the owner's decisions of 2026-12-29.
 
 ## Acceptance criteria
 
 - Given the checks that requirements name, when the record is read,
   then each check is recorded as binding every build or as binding only a release,
   and each of the second kind has one of the three reasons with it.
-- Given a build, when its result is read, then every check that binds every build ran on it and passed.
-- Given a build on which a check that binds every build fails, when its result is read,
-  then the build counts as failing.
+- Given a build, when its result is read,
+  then every check of a `must` requirement that binds every build counts as passed for it.
+- Given a build for which such a check counts as failed, when its result is read, then the build counts as failing.
 - Given a check recorded as binding only a release for its length, when the record is read,
   then the record states the length of machine time above which a check may be so recorded,
   and the time the check takes, which is above it.
 - Given a check recorded as binding only a release with no reason, or with a reason that is not one of the three,
   when the record is checked, then the check of the record fails.
-- Given a release, when its result is read, then every check, of both kinds, ran on the build released and passed.
+- Given a release, when its result is read, then every check of a `must` requirement, of both kinds,
+  counts as passed for the build released or is recorded as not run with its reason,
+  and none is recorded as not run that binds a host the release is offered for and whose device is at hand.
+- Given a release for which a check of a `should` or a `could` requirement counts as failed, when its result is read,
+  then the release is not failed for it, and the release states the failure.
 
 ## Dependencies
 
-- Needs [`REQ-0366`][req366]: a check that did not run counts as failed.
+- Needs [`REQ-0366`][req366]: when a check counts as passed, as failed, and as not run.
 
 ## Notes
 
 - The owner decided on 2026-12-28 that a rule about the work is written as a quality of a build or of a release.
   "On every pull request", required checks, what blocks a merge, and which checks run at night are how the work is done,
   and are turned down here as development decisions; ADR 0016 holds the gates.
+- The owner decided on 2026-12-29 that no file may make a release depend on hardware that will not be bought.
+  So a check whose device is awaited or not at hand is recorded as not run and does not fail a release,
+  and the failed check of a `should` or a `could` requirement is stated and does not fail one either:
+  the template says of a `should` that "a release can ship without it".
+  [`REQ-0372`][req372] has the release state both.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
   [`REQ-0187`][req187], [`REQ-0190`][req190],
@@ -63,7 +78,9 @@ or more than a stated length of machine time.
 - Two kinds fit: a quality of every build, and a limit on what may be left to a release.
   The criteria test the record and its rule, so this is a `constraint`.
 - The length of machine time is stated once, in the record; this file sets no figure, since none is known yet.
-- A check that needs an instrument, such as the latency rig, needs a physical device, and falls under the first reason.
+  [`REQ-0375`][req375]'s hour of generated input is the one check of this item that binds only a release for its length.
+  The research has such runs on a schedule that blocks nothing;
+  binding an hour of them to a release is this item's choice, in the list the owner agreed to.
 - How a release shows that every check passed is for RQ2-10.
 - Every check here reads records, on any computer; no device, game, firmware file, or key is needed.
 
@@ -78,3 +95,5 @@ or more than a stated length of machine time.
 [req187]: ../../project-and-engineering/code-rules/REQ-0187-test-every-named-part-for-memory-faults.mdx
 [req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
 [req366]: REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req372]: ../device-coverage/REQ-0372-state-what-each-release-was-checked-on.mdx
+[req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx

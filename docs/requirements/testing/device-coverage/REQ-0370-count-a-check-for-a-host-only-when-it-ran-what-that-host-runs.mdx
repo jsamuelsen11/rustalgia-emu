@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 A run of a check must count for a [host][g-host] only when it ran that host's build on that host's system
-and kind of processor, and a check of what a graphics chip draws, of sound, of sensors,
+and kind of processor, and a check of what a graphics chip draws, of what a sound device plays, of sensors,
 or of heat must count only when it ran on a physical device and not on a simulator or an emulator of one.
 
 ## Rationale
@@ -34,12 +34,13 @@ or of heat must count only when it ran on a physical device and not on a simulat
 - Sound devices, sensors, and heat are properties of a real device that a stand-in on a computer does not have
   (the project's judgement; no note measures them on a simulator).
 - Source: [`R3-05`][r305-test]; [`R3-05`][r305-impl]; [`R4-11`][r411-can];
-  the owner's question of 2026-12-29 on whether emulators may be used for testing.
+  the owner's decision of 2026-12-29 on [`REQ-0371`][req371].
 
 ## Acceptance criteria
 
 - Given a run of a check on an Android emulator that runs the arm64 build on an arm64 computer,
-  and a check of something other than the four kinds named, when the run is judged for Android phones, then it counts.
+  and a check of something other than the four kinds named, when the run is judged for Android phones on Arm,
+  then it counts.
 - Given a run on an Android emulator that runs the x86_64 build, when it is judged for phones with an arm64 processor,
   then it does not count.
 - Given a run of a check of the picture a graphics chip draws, made on an emulator or a simulator,
@@ -52,17 +53,22 @@ or of heat must count only when it ran on a physical device and not on a simulat
 ## Dependencies
 
 - Serves [`REQ-0369`][req369]: a release is checked on every host it is offered for.
-- Needs [`REQ-0372`][req372]: the record of what each run was made on.
 
 ## Notes
 
-- The owner asked on 2026-12-29 whether emulators can be used for testing.
-  They can, for every check but the four kinds this file names;
+- An emulator or a simulator of a device may be used for every check but the four kinds this file names;
   those are the checks whose answer depends on the device's own parts.
+  The owner decided [`REQ-0371`][req371] on 2026-12-29 knowing this.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
+- The statement is one need, which runs count for a host;
+  its two halves are the two ways in which a run can fail to be the host's own.
 - A check of what Rustalgia hands to the display, read before any graphics chip draws it,
   is not a check of what a graphics chip draws, and an emulator's run of it counts.
+  So does a check of where Rustalgia puts a picture: the fourth check of [`REQ-0214`][req214],
+  on Android's emulator with a simulated second display, still counts.
+- In the same way, a check of the sound Rustalgia hands to the device, compared before any sound device plays it,
+  is not a check of what a sound device plays, and an emulator's run of it counts.
 - A graphics driver that uses no chip, on a computer, counts for that computer as the driver it is;
   it stands for no phone's chip.
 - Speed is not among the four kinds because the speed floors name their own machines:
@@ -80,5 +86,6 @@ or of heat must count only when it ran on a physical device and not on a simulat
 [r305-test]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#what-conformance-and-testing-tools-cover
 [r411-can]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#what-hosted-runners-can-and-cannot-test
 [req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
 [req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
-[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx
+[req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx

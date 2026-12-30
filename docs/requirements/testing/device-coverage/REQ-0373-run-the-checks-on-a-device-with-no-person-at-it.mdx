@@ -14,9 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia must be able to run, on a device of every [host][g-host], every check that needs no instrument,
-from one start and with no person working the device, give each check's result in a form a program can read,
-and need no service of another party to do so.
+Rustalgia must be able to run, on a device of every [host][g-host],
+every check recorded as needing a device of that host, from one start and with no person working the device,
+and give each check's result in a form a program can read.
 
 ## Rationale
 
@@ -26,21 +26,22 @@ and need no service of another party to do so.
 - The research asks for one way in that runs anywhere:
   the test runner "built as a plain native test executable and as an in-app scenario mode",
   "so the same tests run under QEMU, on Test Lab, on Device Run, or on an owned phone" ([`R4-11`][r411-impl]).
-- A service can end.
-  The one that earlier notes priced answers: "Yes, you won't be able to run any workflows
-  after September 30, 2027." ([`R4-11`][r411-farm]), "so device tests must not be tied to it" ([`R4-11`][r411-sum]).
+- A way in that belongs to one rented service ends with it.
+  The service that earlier notes priced answers: "Yes, you won't be able to run any workflows after September 30,
+  2027." ([`R4-11`][r411-farm]), "so device tests must not be tied to it" ([`R4-11`][r411-sum]).
 - Source: [`R4-11`][r411-how]; [`R4-11`][r411-impl]; [`R4-11`][r411-farm]; [`R4-11`][r411-sum];
   the owner's instruction of 2026-12-29 that no check is made by hand.
 
 ## Acceptance criteria
 
 - Given a build for a host and a device of that host, when the checks are started once,
-  then every check that needs no instrument runs to its end with nothing touched on the device.
+  then every check recorded as needing a device of that host runs to its end with nothing touched on the device.
 - Given the run's end, when a program reads the results, then it finds a pass or a failure for each check,
   by the check's name.
 - Given a check that fails or never ends, when the run goes on, then the remaining checks still run,
   and the failed one is reported as failed.
-- Given a device with no connection to any network beyond the computer that starts the run, when the checks run,
+- Given a device and the computer that starts the run,
+  with the test content the checks need already on them and no connection to anything else, when the checks run,
   then they run as before.
 - Given a check that needs something of the player, such as a press on the screen or a tilt of the device, when it runs,
   then Rustalgia is given that input by the run itself, and no person gives it.
@@ -53,13 +54,21 @@ and need no service of another party to do so.
 
 - Proposed as `provisional`: the first run on an Android phone and on an iPhone with no person at them confirms it.
   The test phones, the Mac, and the iPhone are agreed for the first phone build; nothing more is bought.
-  On the reference computer, which the owner has, the checks for Windows, Linux, and a web browser confirm it now.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - No seed holds this.
-- An instrument is a thing outside the device that measures it, such as the latency rig.
-  A check that needs one, [`REQ-0326`][req326]'s among them, is outside this file.
+- This file binds only the checks recorded as needing a device of the host.
+  A check that runs on the reference computer alone, or that compares with what another party publishes,
+  as [`REQ-0190`][req190]'s does, is not asked to run on every device.
+- The measurements of speed are left out.
+  [`REQ-0302`][req302] counts one only "with the machine in no mode that is reached only through a developer's tool
+  or setting", and starting a run on a phone from a computer may need such a mode (an inference; no note says so).
+  How a speed measurement is started on a phone is therefore that file's matter, and design.
+- Test content is brought to the device before a run.
+  Fetching it is not part of the run, so the fourth criterion asks for no network during one;
+  a rented device may still be used, and the checks do not depend on one.
 - A person still connects the device and starts the run; "from one start" allows that and no more.
-- A rented device may be used; this file asks only that the checks do not depend on one.
+- No requirement's check needs an instrument outside the device today.
+  If one comes to, it cannot be met by this file alone, and that requirement says so.
 - This file is `functional`: it names something a build can do.
   Whether a player's build carries the ability, or only a build made for testing, is design,
   under [`REQ-0295`][req295] and [`REQ-0378`][req378].
@@ -74,7 +83,8 @@ and need no service of another party to do so.
 [r411-how]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#how-the-studied-projects-test-on-devices
 [r411-impl]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#implications-for-rustalgia
 [r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[req190]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0190-ship-nothing-with-an-unanswered-advisory.mdx
 [req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
-[req326]: ../../player-experience/responsiveness/REQ-0326-add-at-most-two-frames-between-a-press-and-the-picture.mdx
+[req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
 [req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
 [req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx

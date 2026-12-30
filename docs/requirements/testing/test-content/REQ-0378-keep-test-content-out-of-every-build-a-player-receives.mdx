@@ -14,8 +14,8 @@ date: 2026-12-29
 
 ## Statement
 
-A build of Rustalgia that is offered to players must hold no test program, no set of test vectors, no recording of play,
-and no generated input.
+A build of Rustalgia that is offered to players must hold no test content: no test program, no set of test vectors,
+no picture kept as an expected result, no recording of play, and no generated input.
 
 ## Rationale
 
@@ -31,9 +31,9 @@ and no generated input.
 
 ## Acceptance criteria
 
-- Given a build offered to players and the record of test content, when every file in the build,
-  and every run of bytes inside its programs as long as the shortest item of test content, is compared with each item,
-  then none matches.
+- Given a build offered to players and the record of test content,
+  when each item of test content of 1 KiB or more is searched for, whole, in every file of the build,
+  then none is found.
 - Given a build into which one test program was put, when the check runs, then it fails and names the program.
 - Given a build offered to players, when the list of what it is made from is read,
   then no part of it comes from where test content is kept.
@@ -52,8 +52,10 @@ and no generated input.
   Such a build is not offered to players, and the last criterion holds that.
 - A program that Rustalgia itself shows a player, such as a pattern for setting up a screen, is not test content;
   it is part of Rustalgia and is the project's own.
-- The first criterion compares bytes, so content that was packed or changed on the way in would escape it;
-  the third criterion covers that case from the other side.
+- The first criterion searches for whole items of 1 KiB or more, a first figure of the project's: a shorter item,
+  such as a generated input of a few bytes, would be found in any build by chance.
+  Shorter items, and content that was packed or changed on the way in, are covered from the other side,
+  by the third criterion.
 - Every check runs on the reference computer, which the owner has; no device is needed.
 
 ## Change log
