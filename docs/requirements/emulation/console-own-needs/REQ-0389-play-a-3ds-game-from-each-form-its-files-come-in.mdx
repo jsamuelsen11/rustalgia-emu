@@ -21,7 +21,8 @@ in each case only where every part it would run is plain.
 ## Rationale
 
 - A player's copy of a 3DS game is one of two kinds of file, an image of a card or a title as it was installed,
-  which the research names "CIA and CCI" among the "encrypted distribution containers" ([`R2-11`][r211-cont]).
+  which the research names "CIA and CCI" among the "encrypted distribution containers" ([`R2-11`][r211-cont]);
+  which name is which kind, and that there are only these two, is from memory.
   A player who decrypted their copy holds it in one of these, so both must open (inference; this file's).
 - Rustalgia reads them only when plain: the research recommends "decrypted input only, with no keys, no decryption code,
   and no eShop or update downloads" ([`R1-13`][r113-rec]).
@@ -42,7 +43,6 @@ in each case only where every part it would run is plain.
   as [`REQ-0144`][req144] says.
 - Given a file in each form that is cut short, when the player opens it,
   then no game starts and the message says the file is incomplete.
-- Given a file in each form, when it has been opened and played, then the file is byte for byte as it was.
 - Given a file in one form with the name of another, when the player opens it, then it starts.
 - Given a build that opens only one of the three forms, when the first check runs, then the check fails.
 
@@ -51,7 +51,6 @@ in each case only where every part it would run is plain.
 - Needs [`REQ-0016`][req16]: the 3DS is emulated, from a copy that is not encrypted.
 - Needs [`REQ-0144`][req144]: a file with any encrypted part it would run is refused whole.
 - Needs [`REQ-0146`][req146]: a program not made by the maker starts.
-- Needs [`REQ-0143`][req143]: a file the player supplied is never changed.
 
 ## Notes
 
@@ -78,7 +77,6 @@ in each case only where every part it would run is plain.
 [r211-cont]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
 [r211-keys]: ../../../research/topics/techniques/R2-11-media-formats.mdx#keys-checks-and-provenance-by-format
 [r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
-[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
 [req144]: ../game-files-and-firmware/REQ-0144-refuse-an-encrypted-file-whole.mdx
 [req146]: ../game-files-and-firmware/REQ-0146-start-a-program-not-made-by-the-maker.mdx
 [req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx

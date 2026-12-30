@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia should play a 3DS game with an update to it, and with add-on content for it,
-that the player supplies as plain files, and should take neither from any other place.
+that the player supplies as plain files.
 
 ## Rationale
 
@@ -27,8 +27,8 @@ that the player supplies as plain files, and should take neither from any other 
   ([`R1-13`][r113-citra]).
 - Rustalgia cannot fetch them.
   The research recommends "no eShop or update downloads" ([`R1-13`][r113-rec]),
-  and infers that "an emulator that talks to the eShop or update servers adds contract exposure"
-  for its users ([`R1-13`][r113-legal]).
+  and infers that "an emulator that talks to the eShop or update servers adds contract exposure
+  for users who accepted" the maker's service agreement ([`R1-13`][r113-legal]).
 - The owner decided on 2026-12-28 that updates and add-on content a player supplies live with the consoles
   that had them, and [`REQ-0207`][req207] left them here.
 - Source: [`R1-13`][r113-citra]; [`R1-13`][r113-rec]; [`R1-13`][r113-legal]; [`REQ-0207`][req207];
@@ -44,17 +44,13 @@ that the player supplies as plain files, and should take neither from any other 
 - Given an update made for another game, when the player supplies it with this game, then it is not used,
   the game plays as it would alone, and the player is told why.
 - Given an update of which any part that would run is marked as encrypted, when the player supplies it,
-  then nothing of the update runs, the message says it is encrypted, and the game plays as it would alone.
-- Given a game opened with no update supplied, when everything Rustalgia sends is recorded,
-  then it has made no network request.
-- Given an update and the game it is for, when the game has been played, then both files are byte for byte as they were.
+  then the update is refused as [`REQ-0144`][req144] says, and the game plays as it would alone.
+- Given a build that plays the game alone whatever is supplied with it, when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0389`][req389]: the forms a 3DS game's files come in.
 - Needs [`REQ-0144`][req144]: a file with any encrypted part it would run is refused whole.
-- Needs [`REQ-0143`][req143]: a file the player supplied is never changed.
-- Needs [`REQ-0080`][req80]: no network request is made that the player did not turn on.
 
 ## Notes
 
@@ -64,10 +60,14 @@ that the player supplies as plain files, and should take neither from any other 
 - It is a `should` because a game plays without its update; a release can ship without this.
 - How the player supplies the files, and where Rustalgia keeps what it knows of them, are design;
   a supplied file stays where the player put it, as the files-and-storage requirements say.
+- Rustalgia takes an update or add-on content from nowhere but the player's files.
+  [`REQ-0067`][req67] has it fetch no game, [`REQ-0070`][req70] has it connect to no maker's service,
+  and [`REQ-0080`][req80] has it make no request the player did not turn on; this file adds nothing to them.
+  A supplied file is never changed, as [`REQ-0143`][req143] says.
 - **Legal risk:** updates and add-on content are sold encrypted, as every 3DS game is.
-  Rustalgia decrypts nothing ([`REQ-0058`][req58]), points to no tool that does ([`REQ-0068`][req68]),
-  and connects to no maker's shop ([`REQ-0070`][req70]); it reads only what the player already holds in plain form.
-- Add-on content for the PSP is its own file, in the Sony part of this item.
+  Rustalgia decrypts nothing ([`REQ-0058`][req58]) and points to no tool that does ([`REQ-0068`][req68]);
+  it reads only what the player already holds in plain form.
+- This file binds the 3DS alone.
 - Every check runs on the reference computer, which is owned, with files that the project builds.
 - No seed holds this.
   ADR 0019 also holds the rule on plain 3DS games.
@@ -84,6 +84,7 @@ that the player supplies as plain files, and should take neither from any other 
 [req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
 [req389]: REQ-0389-play-a-3ds-game-from-each-form-its-files-come-in.mdx
 [req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req67]: ../../legal-privacy-and-security/legal-limits/REQ-0067-never-fetch-or-point-to-a-game.mdx
 [req68]: ../../legal-privacy-and-security/legal-limits/REQ-0068-never-point-to-a-dumping-tool.mdx
 [req70]: ../../legal-privacy-and-security/legal-limits/REQ-0070-connect-to-no-makers-online-service.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx

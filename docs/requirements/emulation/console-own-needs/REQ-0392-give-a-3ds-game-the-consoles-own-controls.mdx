@@ -23,25 +23,24 @@ and the second stick and the two further shoulder buttons of the New 3DS.
   what the console has is the whole list.
   On the console "a system module writes buttons, Circle Pad, touch,
   and motion into shared-memory ring buffers" ([`R1-03`][r103-input]).
-- The New 3DS added controls that some games need.
+- The New 3DS added controls, and some games need them (the second part from memory).
   One studied emulator had a "New 3DS mode" "with the C-Stick and ZL and ZR" ([`R1-13`][r113-hard]),
   and [`REQ-0016`][req16] has Rustalgia play games made for the New 3DS.
 - A game cannot be played without its controls, so this is a `must`,
   under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
 - [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
-- Source: [`R1-03`][r103-input]; [`R1-13`][r113-hard]; [`REQ-0016`][req16]; [`REQ-0175`][req175].
+- Source: [`R1-03`][r103-input]; [`R1-13`][r113-hard]; [`REQ-0016`][req16]; [`REQ-0175`][req175];
+  the owner's decision of 2026-12-27.
 
 ## Acceptance criteria
 
 - Given a 3DS test program that reports every control it reads,
-  when each button of the console is pressed and let go in turn, then the program reports each press and each release,
-  and no other.
+  when each button of the console but the one for its own menu is pressed and let go in turn,
+  then the program reports each press and each release, and no other.
 - Given the same program, when the Circle Pad is held at rest, fully to each of eight directions, and half way to one,
   then the program reports the centre, the full value of each direction, and a value between for the half.
 - Given the same program, when the second stick is moved and each of the two further shoulder buttons is pressed,
   then the program reports each.
-- Given the same program, when each corner of the touch screen's picture is pressed,
-  then the program reports that corner.
 - Given a replay in which every control was used, when it is played,
   then the result is the same at every frame as when made.
 - Given a build that gives a game no second stick, when the third check runs, then the check fails.
@@ -50,7 +49,7 @@ and the second stick and the two further shoulder buttons of the New 3DS.
 
 - Needs [`REQ-0016`][req16]: the 3DS is emulated, with what the New 3DS added.
 - Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
-- Needs [`REQ-0179`][req179]: a touch on an emulated screen.
+- Needs [`REQ-0179`][req179]: a touch on an emulated screen; its first check shows a press on each corner.
 
 ## Notes
 

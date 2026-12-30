@@ -40,7 +40,6 @@ with the screens then side by side as on a console held that way, and with touch
 - Given a test program that reports the point touched, when the screens are turned either way,
   then a press on each corner of the touch screen's picture gives the report of that corner of the emulated screen.
 - Given a replay, when it is played with the screens turned, then the result is the same at every frame as when made.
-- Given a choice of turn made for one game, when another DS game is opened, then its screens are not turned.
 - Given a build that turns the pictures and leaves touch unturned, when the third check runs, then the check fails.
 
 ## Dependencies
@@ -48,6 +47,7 @@ with the screens then side by side as on a console held that way, and with touch
 - Needs [`REQ-0213`][req213]: the player arranges two screens; a turn is one more arrangement, for the DS alone.
 - Needs [`REQ-0179`][req179]: a touch lands on the emulated screen wherever its picture is.
 - Needs [`REQ-0167`][req167]: how the picture is drawn changes no emulated result.
+- Needs [`REQ-0244`][req244]: a turn chosen for one game is not in force for another.
 
 ## Notes
 
@@ -71,5 +71,6 @@ with the screens then side by side as on a console held that way, and with touch
 [req179]: ../accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req213]: ../../platforms/showing-the-picture/REQ-0213-let-the-player-arrange-two-screens.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req381]: REQ-0381-start-a-two-screen-console-in-its-own-arrangement.mdx
 [req4]: ../consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx

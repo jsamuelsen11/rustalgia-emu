@@ -23,10 +23,11 @@ one above the other as on the console, the upper screen on top, each at the size
   and often spreads one scene across both, so any other first arrangement shows the game wrongly
   (inference; this file's).
 - The studied 3DS emulator's core "computes the two-screen layout from the window size the frontend reports"
-  ([`R1-36`][r136-video]): the arrangement is part of what the console is.
+  ([`R1-36`][r136-video]); that the arrangement is part of what the console is follows (inference; this file's).
 - The two consoles differ.
   The research's table of layouts has the DS's screens as two of 256 by 192, stacked as "256 x 384",
-  and the 3DS's upper screen as "400 x 240" ([`R3-12`][r312-dual]);
+  and the 3DS's upper screen as "400 x 240"
+  ([`R3-12`][r312-dual]; secondary there, and the table calculated);
   the 3DS's lower screen is narrower than its upper one (from memory).
 - [`REQ-0213`][req213] lets the player choose among arrangements and leaves the first one to each console:
   "Which arrangement a console starts with is chosen with that console".
@@ -44,7 +45,8 @@ one above the other as on the console, the upper screen on top, each at the size
   and the upper is wider than the lower in the ratio of the console's two screens.
 - Given either program in this first arrangement, and a press on each corner of the lower screen's picture,
   when the program reports the point touched, then it reports that corner.
-- Given a window of any shape, when either program runs with settings left at their defaults,
+- Given a window twice as wide as it is tall, and one twice as tall as it is wide,
+  when either program runs in each with settings left at their defaults,
   then both pictures are whole and neither covers the other.
 - Given a build that starts either console with its screens side by side, when the first two checks run,
   then a check fails.

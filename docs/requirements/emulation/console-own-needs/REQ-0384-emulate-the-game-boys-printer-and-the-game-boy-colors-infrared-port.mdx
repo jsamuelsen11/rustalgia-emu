@@ -1,6 +1,6 @@
 ---
 id: REQ-0384
-title: Emulate the accessories of the Game Boy and Game Boy Color
+title: Emulate the Game Boy's printer and the Game Boy Color's infrared port
 category: emulation
 subcategory: console-own-needs
 level: high
@@ -10,61 +10,58 @@ status: draft
 date: 2026-12-29
 ---
 
-# Emulate the accessories of the Game Boy and Game Boy Color
+# Emulate the Game Boy's printer and the Game Boy Color's infrared port
 
 ## Statement
 
-Rustalgia should emulate the Game Boy's camera cartridge and its printer, and the Game Boy Color's infrared port.
+Rustalgia should emulate the Game Boy's printer and the Game Boy Color's infrared port.
 
 ## Rationale
 
-- These are the accessories that the studied emulators of this family model.
+- These are accessories that the studied emulators of this family model.
   One "emulates the link cable, infrared, camera, printer, and other accessories",
   and another supports "the camera and printer" ([`R1-10`][r110-acc]; [`R1-10`][r110-multi]).
 - The research counts them with the console: "Cartridge sensors and peripherals are a handheld concern: rotation,
   rumble, light, camera, printer, microphone" ([`R1-92`][r192-class]).
-- A game made for the camera or the printer does nothing useful without it, but every other game plays,
+- A game that prints, or that signals by light, loses only that part without them, and every game still plays,
   so a release can ship without these (inference; this file's).
-- [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0181`][req181] its list of sensors.
-- Source: [`R1-10`][r110-acc]; [`R1-10`][r110-multi]; [`R1-92`][r192-class]; [`REQ-0175`][req175]; [`REQ-0181`][req181].
-  No note describes how the three behave; which three are named is the project's judgement.
+- [`REQ-0175`][req175] leaves each console's list of accessories here.
+- Source: [`R1-10`][r110-acc]; [`R1-10`][r110-multi]; [`R1-92`][r192-class]; [`REQ-0175`][req175].
+  No note describes the hardware's behaviour; one gives an emulator's interface for them ([`R1-30`][r130-bound]).
+  Which two are named is the project's judgement.
 
 ## Acceptance criteria
 
-- Given a test program for the camera cartridge, and a picture given as the camera's source,
-  when the program takes a picture twice from that source, then it reads the same recorded bytes both times.
-- Given the same program on a device with no camera, when it takes a picture,
-  then the stated substitute feeds it and the program goes on.
 - Given a test program that prints a picture the project has written down, and the printer plugged in, when it prints,
   then the player is given that picture as an image, dot for dot.
 - Given the same program with no printer plugged in, when it prints, then it reports that no printer answered,
   as on the console, and goes on.
 - Given a Game Boy Color test program that reads the infrared port with nothing facing it, when it runs,
   then it reads no light, and its own light turned on changes no other reading.
-- Given a replay made while the camera fed a test program, when it is played on a device with no camera,
-  then the result is the same at every frame as when made.
+- Given a replay made of the printing program, when it is played,
+  then the result is the same at every frame as when made, and the same picture is given.
+- Given a build in which the printer never answers, when the first check runs, then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
-- Needs [`REQ-0181`][req181]: what feeds a camera, and its substitute.
 - Needs [`REQ-0182`][req182]: an accessory's output, here a printed picture, is passed to the player.
-- Needs [`REQ-0087`][req87]: the device's camera is used only while a game uses it, and the player is told.
 
 ## Notes
 
 - Proposed as `provisional`: the design of the Game Boy and Game Boy Color confirms it,
   by fixing the list of accessories.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+  That list also had the camera's cartridge here; it is a cartridge's hardware, so [`REQ-0383`][req383] holds it,
+  as [`REQ-0177`][req177] requires.
 - Light passing between two emulated consoles by their infrared ports is a link, and [`REQ-0359`][req359] holds links.
   This file asks only that a game finds the port.
+  An infrared light on a cartridge is [`REQ-0383`][req383]'s.
 - The link cable is [`REQ-0359`][req359]'s, and the Super Game Boy and the Transfer Pak are [`REQ-0002`][req2]'s.
 - That the infrared port is the Game Boy Color's alone, and not the Game Boy's, is from memory.
 - **Legal risk:** a printed picture can hold a game's artwork.
   It is given to the player on their own device and sent nowhere.
-- **Privacy:** a picture from the device's camera is the player's; [`REQ-0087`][req87] binds it.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
-  The phone half of a live camera feed is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
 - No seed holds this.
 
 ## Change log
@@ -73,10 +70,11 @@ Rustalgia should emulate the Game Boy's camera cartridge and its printer, and th
 
 [r110-acc]: ../../../research/topics/systems/nintendo/R1-10-game-boy-family.mdx#accuracy-led-emulators
 [r110-multi]: ../../../research/topics/systems/nintendo/R1-10-game-boy-family.mdx#multi-system-emulators
+[r130-bound]: ../../../research/emulators/nintendo/R1-30-sameboy.mdx#the-boundary-between-core-and-host
 [r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
 [req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
-[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
 [req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
 [req359]: ../../features/online-play-links-and-sync/REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
-[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
+[req383]: REQ-0383-emulate-the-hardware-of-game-boy-cartridges.mdx

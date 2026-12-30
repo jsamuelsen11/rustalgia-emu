@@ -18,8 +18,9 @@ Rustalgia should give a 3DS game the console's motion sensors, its microphone, a
 
 ## Rationale
 
-- The 3DS has these built in, and games read them as they read buttons: on the console "a system module writes buttons,
-  Circle Pad, touch, and motion into shared-memory ring buffers" ([`R1-03`][r103-input]).
+- The 3DS has these built in (the microphone and the cameras from memory), and games read them as they read buttons:
+  on the console "a system module writes buttons, Circle Pad, touch,
+  and motion into shared-memory ring buffers" ([`R1-03`][r103-input]).
 - The studied emulators supply them.
   One builds "buttons, sticks, motion, and touch devices" for its core to poll ([`R1-36`][r136-core]),
   and another added "camera and microphone support" ([`R1-13`][r113-other]).
@@ -42,16 +43,12 @@ Rustalgia should give a 3DS game the console's motion sensors, its microphone, a
 - Given a device with no camera, when the same program runs, then the stated substitute feeds it and it goes on.
 - Given a replay made while a sensor, the microphone, or a camera fed a test program,
   when it is played on a device with none of them, then the result is the same at every frame as when made.
-- Given the published description of what Rustalgia emulates, when its list for the 3DS is read,
-  then the reading of figures by radio is named as not emulated, with [`REQ-0059`][req59] as its reason.
-- Given a test program that asks to read such a figure, when it runs, then it is told that none was presented,
-  and goes on.
+- Given a build that gives a game fewer cameras than the console has, when the third check runs, then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0181`][req181]: what feeds each sensor, the microphone, and a camera, and the substitute for each.
 - Needs [`REQ-0087`][req87]: the device's microphone and camera are used only while a game uses them.
-- Needs [`REQ-0392`][req392]: the console's controls, of which these are the rest.
 
 ## Notes
 
@@ -61,7 +58,7 @@ Rustalgia should give a 3DS game the console's motion sensors, its microphone, a
   this is the `should` half, and [`REQ-0392`][req392] the `must` half.
 - A sensor of the console itself that a game cannot be played without stays under this `should`,
   as [`REQ-0181`][req181] records and lists for the owner.
-- The figures that the New 3DS reads by radio are not emulated.
+- The figures that the New 3DS reads by radio are not part of this file, and are not emulated.
   Their data is encrypted with a maker's keys
   (from memory),
   and [`REQ-0059`][req59] forbids any key;

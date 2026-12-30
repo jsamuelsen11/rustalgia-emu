@@ -19,10 +19,10 @@ side by side or combined into one picture, showing one eye's picture unless the 
 
 ## Rationale
 
-- The 3DS's upper screen shows a picture in depth, and a game draws it twice, once for each eye.
-  The studied emulator's "stereoscopic modes, among them interlaced since 2019 and reverse interlaced,
+- The 3DS's upper screen shows a picture in depth (from memory), and some games draw a different picture for each eye.
+  One studied emulator's "stereoscopic modes, among them interlaced since 2019 and reverse interlaced,
   show that some games render differently for each eye" ([`R1-13`][r113-hard]).
-- The same emulator offers this to its players: "Stereoscopic output has side-by-side, anaglyph,
+- The project that continues that emulator offers this to its players: "Stereoscopic output has side-by-side, anaglyph,
   and interlaced modes" ([`R1-36`][r136-video]).
 - Almost no device Rustalgia runs on shows depth, so one eye's picture is what a player wants by default,
   and both are wanted only by a player with glasses or a display for it (inference; this file's).
@@ -32,7 +32,8 @@ side by side or combined into one picture, showing one eye's picture unless the 
 ## Acceptance criteria
 
 - Given a 3DS test program that draws one mark in the picture for the left eye and another in the picture for the right,
-  and settings left at their defaults, when the window is captured, then only the left eye's mark is in it.
+  and settings left at their defaults, when the window is captured in each of three runs,
+  then one eye's mark alone is in it, and the same eye's in every run.
 - Given the same program, when the player chooses the two pictures side by side, then both marks are in the capture,
   the left eye's on the left, each picture whole and in its own proportions.
 - Given the same program, when the player chooses the two pictures combined,

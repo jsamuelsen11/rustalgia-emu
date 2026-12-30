@@ -19,7 +19,8 @@ for all such games or for one.
 
 ## Rationale
 
-- A Game Boy game has four shades and no colours of its own, so what the player sees is a choice somebody makes.
+- A Game Boy game has four shades and no colours of its own
+  (from memory), so what the player sees is a choice somebody makes.
   A real Game Boy Color made it for them: its start-up program "colours monochrome games" from a table,
   "other games get one default palette set, and the player can override it at boot" ([`R1-01`][r101-boot]).
 - Rustalgia cannot hold that table.
@@ -48,6 +49,8 @@ for all such games or for one.
 
 - Needs [`REQ-0005`][req5]: the Game Boy is emulated.
 - Needs [`REQ-0167`][req167]: how the picture is drawn changes no emulated result.
+- Needs [`REQ-0170`][req170]: the shades a Game Boy game is shown in when the player has chosen none.
+- Needs [`REQ-0244`][req244]: a choice is made for every game, or for one.
 
 ## Notes
 
@@ -55,10 +58,10 @@ for all such games or for one.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
 - Rustalgia holds no table of colours for particular games.
   [`REQ-0060`][req60] forbids a part of a maker's firmware,
-  and [`REQ-0204`][req204] forbids data about a particular game that changes how it looks;
+  and [`REQ-0204`][req204] forbids data about a particular game that is not a fact of its hardware;
   the second check here would catch such a table.
-- **Legal risk:** the research's sources for the tables are "the boot ROM's disassembly", a walled page,
-  "and a replacement boot ROM (closed)" ([`R1-01`][r101-boot]), so the tables may not be read either.
+- **Legal risk:** the research records that Pan Docs's only sources for the tables are "the boot ROM's disassembly",
+  a walled page, "and a replacement boot ROM (closed)" ([`R1-01`][r101-boot]), so the tables may not be read either.
 - The colours and borders a Super Game Boy gives are not this file's; [`REQ-0002`][req2] holds that join,
   and the same limits bind it.
 - A filter that makes the picture look like the console's screen is [`REQ-0361`][req361]'s.
@@ -72,9 +75,11 @@ for all such games or for one.
 [r101-boot]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#boot-roms-and-firmware
 [r110-colour]: ../../../research/topics/systems/nintendo/R1-10-game-boy-family.mdx#colouring-monochrome-games-on-the-color
 [req167]: ../picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req170]: ../picture/REQ-0170-turn-a-picture-into-colour-by-one-stated-rule.mdx
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req361]: ../../features/picture-enhancements/REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx
+[req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req5]: ../consoles-and-models/REQ-0005-emulate-the-game-boy.mdx
 [req6]: ../consoles-and-models/REQ-0006-emulate-the-game-boy-color.mdx
 [req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
