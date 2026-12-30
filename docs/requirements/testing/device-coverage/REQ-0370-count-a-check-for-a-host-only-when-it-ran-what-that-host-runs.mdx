@@ -1,0 +1,103 @@
+---
+id: REQ-0370
+title: Count a check for a host only when it ran what that host runs
+category: testing
+subcategory: device-coverage
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Count a check for a host only when it ran what that host runs
+
+## Statement
+
+A run of a check must count for a [host][g-host] only when it ran that host's build on that host's system
+and kind of processor, and a check of what a graphics chip draws, of what a sound device plays, of sensors,
+or of heat must count only when it ran on a real device of the host, owned, borrowed, or rented,
+and not on a virtual or shared computer rented in a data centre, a simulator, or an emulator.
+
+## Rationale
+
+- A simulator or an emulator of a phone, on a computer, runs most checks truly and at no cost,
+  and the research uses one for them: "the Android Emulator runs validation and glue tests on every change,
+  physical devices the vendor bugs" ([`R3-05`][r305-impl]).
+- It does not run the phone's graphics driver.
+  The Android Emulator draws "never through a phone vendor's driver, so it tests glue and API use, not vendor bugs"
+  (an inference of [`R3-05`][r305-test]).
+  Apple says its Simulator "doesn't try to exactly simulate the GPU", and advises:
+  "Don't use Simulator to design your iOS, tvOS, or visionOS rendering engine" ([`R4-11`][r411-can]).
+- It may not run the phone's code either.
+  A computer with an x64 processor "tests Rustalgia's x86_64 Android build, not the arm64 build phones run,
+  recompiler included" (an inference of [`R4-11`][r411-can]).
+- Sound devices, sensors, and heat are properties of a real device that a stand-in on a computer does not have
+  (the project's judgement; no note measures them on a simulator).
+- Source: [`R3-05`][r305-test]; [`R3-05`][r305-impl]; [`R4-11`][r411-can];
+  the owner's decisions of 2026-12-29 on [`REQ-0371`][req371] and on Windows.
+
+## Acceptance criteria
+
+- Given a run of a check on an Android emulator that runs the arm64 build on an arm64 computer,
+  and a check of something other than the four kinds named, when the run is judged for Android phones on Arm,
+  then it counts.
+- Given a run on an Android emulator that runs the x86_64 build, when it is judged for phones with an arm64 processor,
+  then it does not count.
+- Given a run of a check of the picture a graphics chip draws, made on an emulator or a simulator,
+  when it is judged for the host, then it does not count.
+- Given a run of the same check on a real device of the host, owned, borrowed, or rented, when it is judged,
+  then it counts.
+- Given a run of a check of the picture on a virtual or shared computer rented in a data centre,
+  when it is judged for the host, then it does not count.
+- Given a run whose record does not say what it ran on, when it is judged, then it does not count.
+- Given the checks that requirements name, when the record is read,
+  then each check is recorded as one of the four kinds or as none of them.
+
+## Dependencies
+
+- Serves [`REQ-0369`][req369]: a release is checked on every host it is offered for.
+
+## Notes
+
+- An emulator or a simulator of a device may be used for every check but the four kinds this file names;
+  those are the checks whose answer depends on the device's own parts.
+  The owner decided [`REQ-0371`][req371] on 2026-12-29 knowing this.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The statement is one need, which runs count for a host;
+  its two halves are the two ways in which a run can fail to be the host's own.
+- A check of what Rustalgia hands to the display, read before any graphics chip draws it,
+  is not a check of what a graphics chip draws, and an emulator's run of it counts.
+  So does a check of where Rustalgia puts a picture: the fourth check of [`REQ-0214`][req214],
+  on Android's emulator with a simulated second display, still counts.
+- In the same way, a check of the sound Rustalgia hands to the device, compared before any sound device plays it,
+  is not a check of what a sound device plays, and an emulator's run of it counts.
+- A graphics driver that uses no chip, on a computer, counts for that computer as the driver it is;
+  it stands for no phone's chip.
+- A virtual or shared computer rented in a data centre
+  that runs a host's system on its kind of processor is neither a simulator nor an emulator,
+  and its runs count for the host, except for the four kinds named.
+  A real device that is rented, such as a phone in a device farm, is a real device and counts for all of them.
+  The owner decided on 2026-12-29, for Windows, that checks of the picture and of sound run on a real computer.
+  That decision covers the picture and sound; the project extends it to sensors and heat,
+  which such a rented computer has no more of than a simulator, and to every host,
+  and the pull request lists that for the owner.
+- Speed is not among the four kinds because the speed floors name their own machines:
+  [`REQ-0042`][req42] and its neighbours measure on the reference board, the reference computer, and named phones.
+- "Kind of processor" is the family a build is made for, such as arm64; one model within a family stands for it.
+- Every check here reads records, on any computer.
+  The runs it judges need the devices that [`REQ-0369`][req369] lists; this file adds none.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r305-impl]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#implications-for-rustalgia
+[r305-test]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#what-conformance-and-testing-tools-cover
+[r411-can]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#what-hosted-runners-can-and-cannot-test
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
+[req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx

@@ -1,0 +1,88 @@
+---
+id: REQ-0372
+title: State what each release was checked on
+category: testing
+subcategory: device-coverage
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# State what each release was checked on
+
+## Statement
+
+Each release of Rustalgia must state, for each [host][g-host], every device its checks ran on, by model, system version,
+processor, and graphics chip with its driver's version, and everything that was not shown:
+each check recorded as not run, with its reason, each failed check of a `should` or a `could` requirement,
+and each family of graphics chip of [`REQ-0371`][req371] that no check ran on.
+
+## Rationale
+
+- A player whose phone misbehaves, and the project when it reads a report,
+  both need to know whether a phone like it was ever checked.
+- Coverage slips unseen where it is not written down.
+  Rented phones are listed by model only: "No farm page read names GPUs,
+  so a vendor matrix is mapped by model by hand and drifts as models retire" ([`R4-11`][r411-farm]).
+- What served a run is not obvious from the device either;
+  the research has the app log "which API and driver served each session,
+  since silent fallback is common" ([`R3-05`][r305-rec]).
+- The owner decided on 2026-12-29 that a release need not be checked on every family of phone graphics chip,
+  that nothing is bought for it, and that each release says what it was and was not checked on.
+  The same holds, by the project's ruling in [`REQ-0366`][req366], of a check whose device is not at hand.
+  A gap that is published can be weighed; a hidden one cannot.
+- Source: [`R4-11`][r411-farm]; [`R3-05`][r305-rec]; the owner's decision of 2026-12-29.
+
+## Acceptance criteria
+
+- Given a release, when its statement is read, then for each host it is offered for,
+  it lists every device its checks ran on, each with its model, system version, processor, graphics chip,
+  and driver version.
+- Given a release for Android whose checks ran on no phone with an Xclipse chip, when its statement is read,
+  then it names Xclipse as a family that no check ran on.
+- Given a release with a check recorded as not run, when its statement is read, then it names the check,
+  the requirement it belongs to, and the reason.
+- Given a release with a failed check of a `should` or a `could` requirement, when its statement is read,
+  then it names the check and the requirement.
+- Given a run on a simulator or an emulator, when the statement is read, then the run is listed as one,
+  with the computer it ran on, and not as a device.
+- Given the statement, when a program reads it, then it can take each device, each check not run,
+  and each missed family from it without a person's help.
+- Given a release whose statement leaves out a device a check ran on, a check recorded as not run,
+  or a failed check of a `should` or a `could` requirement, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: when a check is recorded as not run.
+- Needs [`REQ-0371`][req371]: the families of graphics chip.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `must`.
+- No seed holds this.
+- The statement is one need: a release says what it was checked on and what it was not.
+  The devices, the checks not run, and the missed families are the parts of that one account.
+- [`REQ-0303`][req303] records the same of a measurement of speed; this file covers every check that binds a release,
+  and what is published with it.
+- [`REQ-0041`][req41] publishes what Rustalgia supports on each host,
+  and goes on naming a host that is supported and not yet offered.
+  This file says what a release is offered for and was checked on, which is less:
+  a device may be supported though no check ran on one like it,
+  and a supported host with no device at hand appears here with its checks recorded as not run.
+- A device's serial number, and anything else that marks one unit, is left out; the model and versions are enough.
+- Where the statement appears, in the release's notes or beside its files, is for RQ2-10.
+- Every check here reads the statement and the records, on any computer; no device is needed to check this file.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r305-rec]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#recommendation
+[r411-farm]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#device-farms-and-their-churn
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req303]: ../performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx

@@ -1,0 +1,141 @@
+---
+id: REQ-0369
+title: Check each release on every host it is offered for
+category: testing
+subcategory: device-coverage
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Check each release on every host it is offered for
+
+## Statement
+
+A release of Rustalgia must be offered for a [host][g-host], and for a kind of processor of that host,
+only when each check recorded as needing a device of that host has run on a device of that host and
+that kind of processor, or is recorded as not run for want of something beside the device,
+and none of them that binds the release has failed there.
+
+## Rationale
+
+- A build that was never run where it is offered is a guess.
+  The research found that "CI proves the core and the glue but never a phone's driver,
+  and on x64 runners not the arm64 Android code" ([`R4-11`][r411-sum]).
+- The studied projects leave this to people.
+  Three of them "build for mobile in CI; none of the four runs automated tests on a phone,
+  and all rely on people for device coverage" (an inference of [`R4-11`][r411-how]).
+  The owner checks nothing by hand, so the checks themselves must reach each host.
+- The owner has decided what hardware the project obtains, and when:
+  "the phone and iPhone runs" return "with the first phone build, with a Mac and test phones",
+  and for televisions "an emulator at 1 GB first, a real device before a television build ships" ([`R6-05`][r605-rec]).
+  Nothing else is bought, so the rule has to say what follows where no device is at hand:
+  the release is not offered there.
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-how]; [`R6-05`][r605-rec];
+  the owner's instruction of 2026-12-29 that no check is made by hand,
+  and the owner's decision of the same day on Windows.
+
+## Acceptance criteria
+
+- Given a release, a host, and a kind of processor it is offered for, when the record of its checks is read,
+  then every check recorded as needing a device of that host has a run that counts for that host and
+  that kind of processor.
+- Given a host, or a kind of processor of a host, for which no device is at hand, when a release is made,
+  then the release is not offered for it.
+- Given a release for which a check of a `must` requirement that needs a device of a host counts as failed on that host,
+  when the release is checked, then the release is not offered for that host.
+- Given a check that needs, beside a device of the host, something that is not at hand, such as a second screen,
+  when the record is read, then the check is recorded as not run, with that reason,
+  and the release is not held back from the host for it.
+- Given a check recorded as not needing a device of a host, such as one that only the reference computer runs,
+  when the release is checked, then this file asks for no run of it on any other host.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: when a check counts as passed, as failed, and as not run.
+- Needs [`REQ-0367`][req367]: which checks bind a release.
+- Needs [`REQ-0370`][req370]: which runs count for a host.
+
+## Notes
+
+- Proposed as `provisional`: the first build for each host, run on the device the project then has, confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  That a host or a kind of processor with no device at hand is not offered, and that nothing is bought to offer it,
+  is the project's ruling, from what finished files record of each device below;
+  the pull request lists it for the owner.
+- No seed holds this.
+  [`REQ-0214`][req214] and the guides of four sub-categories of `platforms` left to this item
+  which devices the checks cover.
+- This file binds only the checks recorded as needing a device of the host.
+  A check that names its own machine, as the speed floors do, or that only the reference computer runs,
+  as [`REQ-0375`][req375]'s does, is not run again on every host.
+- A host is what the glossary says: "a phone, a computer, a handheld, a television, a web browser",
+  or another project's frontend.
+- What the project has, by system and kind of processor:
+  - **Owned:** the reference computer, a laptop with an x86-64 processor that runs Linux.
+    It serves Linux on x86-64, a web browser on a computer for the browsers that run there, and a libretro frontend,
+    whose "checks need only a computer and a libretro frontend" ([`REQ-0033`][req33]).
+  - **Agreed, to be obtained with the first phone build:** the test phones, for Android on Arm; an iPhone; and a Mac,
+    for macOS and for Safari on a computer.
+    A real television device is agreed "before a television build ships".
+  - **Agreed, to be obtained earlier:** the Arm reference board.
+    Whether it can serve as the device for Linux on Arm is in no note.
+  - **Absent, with no purchase planned:** a handheld
+    ("the project has none, and the owner does not plan to buy one", [`REQ-0030`][req30]);
+    a Windows computer of either kind of processor
+    ("No note records that the project has either computer", [`REQ-0027`][req27]);
+    an iPad ("no note records an iPad", [`REQ-0025`][req25]); and an Apple TV
+    ("no note records that the project has an Apple TV", [`REQ-0031`][req31]).
+  - **Android on x86-64:** [`REQ-0026`][req26] supports it, and its check accepts "a 64-bit x86 device or emulator".
+    The project has no such device, and none is planned.
+    An emulator on the reference computer counts for every check but those of what a graphics chip draws,
+    of what a sound device plays, of sensors, and of heat ([`REQ-0370`][req370]).
+    Those are recorded as not run for want of a device,
+    so by this file no release is offered for Android on x86-64 until one is at hand.
+- So, until a device is at hand, owned or borrowed, a release is not offered for handhelds, for an iPad, for tvOS,
+  or for Android on x86-64.
+  That is the project's ruling, and the pull request lists it for the owner.
+- For Windows the owner decided it on 2026-12-29, asked whether a rented computer in a data centre is enough.
+  A release is offered for Windows only after its checks of the picture
+  and of sound have run on a real Windows computer.
+  The project extends that to the other two kinds that [`REQ-0370`][req370] keeps to a real device, sensors and heat,
+  so rented computers may run every Windows check but those four kinds.
+  This file requires no purchase, and a real Windows computer has to be found, owned or borrowed,
+  before the first release for Windows.
+- A virtual or shared computer rented in a data centre
+  that runs a host's system on its kind of processor is thus a device of that host for every check but those
+  that [`REQ-0370`][req370] keeps to a real device.
+  [`REQ-0027`][req27] records such machines for Windows on Arm, "with no graphics hardware stated".
+  Whether Windows can be built for, or checked, from the reference computer is in no note.
+- A host that is supported and not yet offered stays in the published list of what Rustalgia supports,
+  which [`REQ-0041`][req41] holds, and the criteria of the files on supported devices that read that list are untouched.
+  What a release is offered for, and what it was checked on, is the statement that [`REQ-0372`][req372] asks for.
+- One device of a host and kind of processor is enough for this file.
+  [`REQ-0371`][req371] asks for more among Android phones.
+- A release may be offered for some hosts and not others; this file never holds one host back for another.
+- How a release shows its record is for RQ2-10.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r411-how]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#how-the-studied-projects-test-on-devices
+[r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req25]: ../../platforms/supported-devices/REQ-0025-run-on-iphone-and-ipad.mdx
+[req27]: ../../platforms/supported-devices/REQ-0027-run-on-windows.mdx
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx
+[req375]: ../hostile-input/REQ-0375-withstand-an-hour-of-generated-input-on-every-reader-before-a-release.mdx
+[req26]: ../../platforms/supported-devices/REQ-0026-run-on-android-phones-and-tablets.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx

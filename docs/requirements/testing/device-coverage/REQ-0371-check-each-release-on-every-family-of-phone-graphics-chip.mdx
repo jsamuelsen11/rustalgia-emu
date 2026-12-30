@@ -1,0 +1,89 @@
+---
+id: REQ-0371
+title: Check each release on every family of phone graphics chip
+category: testing
+subcategory: device-coverage
+level: low
+priority: should
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Check each release on every family of phone graphics chip
+
+## Statement
+
+Each release of Rustalgia for Android should pass its checks of the picture on a phone of each of these families of
+graphics chip: Adreno, Mali, PowerVR, and Xclipse.
+
+## Rationale
+
+- Each family's driver has faults of its own, and they come back.
+  The research lists them by family, from shaders compiled wrongly on one to shaders that fail to compile on another,
+  and finds that one emulator's "workarounds recur release after release" ([`R3-05`][r305-bugs]).
+- Only a real phone shows them: the Android Emulator draws "never through a phone vendor's driver"
+  (an inference of [`R3-05`][r305-test]).
+- The research's plan for device tests "covers Adreno on Qualcomm's driver, Adreno on Turnip, Mali, PowerVR,
+  and Xclipse" ([`R3-05`][r305-impl]), with "one Adreno, one Mali, one PowerVR,
+  and one Xclipse phone where a farm holds them" ([`R4-11`][r411-rec]).
+- The cost is why this is a `should`.
+  Phones for all four families must be bought, or rented: one such service is free until it "closes on 2027-09-30",
+  and renting then costs "about 76.50 US dollars a month" or 90 ([`R4-11`][r411-sum]; calculated in the note).
+  The owner decided on 2026-12-29 that nothing is bought for this, and that a release says what it missed.
+- Source: [`R3-05`][r305-bugs]; [`R3-05`][r305-test]; [`R3-05`][r305-impl]; [`R4-11`][r411-rec]; [`R4-11`][r411-sum];
+  the owner's decision of 2026-12-29.
+
+## Acceptance criteria
+
+- Given a release for Android and the record of its checks, when the record is read,
+  then each check of the picture that binds a release has a pass on a physical phone of each of the four families.
+- Given a release whose checks of the picture ran, and passed, on phones of three families, when the record is read,
+  then this requirement is not met, and the release is not failed for that alone.
+- Given a release whose checks of the picture ran on phones of all four families and failed on one,
+  when the record is read, then this requirement is not met.
+
+## Dependencies
+
+- Serves [`REQ-0220`][req220]: no supported device is left out for its graphics chip or driver.
+- Needs [`REQ-0370`][req370]: a check of what a graphics chip draws counts only on a physical device.
+
+## Notes
+
+- Proposed as `provisional`: the test phones of the first phone build confirm it for the families they carry.
+  Which chips those phones carry is recorded nowhere yet; the research speaks only of "low, mid,
+  and high phones" ([`R6-05`][r605-impl]).
+  Three phones cover at most three of the four families.
+- **This file implies no purchase.**
+  The owner decided on 2026-12-29 that it is a `should`:
+  a release is checked on the families the project's phones carry,
+  and each release names the families that were not checked, which another file of this folder holds as a `must`.
+  The owner does not own a phone of every family, and none is to be bought or rented for this file.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+  [`REQ-0220`][req220] and [`REQ-0221`][req221] left to this item which chips the checks cover.
+- A check of the picture that fails on a phone at hand is a failure of the requirement the check belongs to,
+  such as [`REQ-0220`][req220], and that file's `must` fails the release; this file adds nothing to that.
+- Adreno on a driver the player supplies, such as Turnip, is left out:
+  no requirement asks Rustalgia to load such a driver.
+- Apple's hosts are left out.
+  That their devices all have Apple's own graphics chips is from memory, and no note was found for it; if it holds,
+  a device of the host, as [`REQ-0369`][req369] asks, covers the family.
+- The four names are those of the research, read in December 2026.
+  A new family that phones come to use is added by a change to this file.
+- That some of one maker's phones carry Xclipse chips is from memory in the note itself.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r305-bugs]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-bugs-emulators-work-around
+[r305-impl]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#implications-for-rustalgia
+[r305-test]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#what-conformance-and-testing-tools-cover
+[r411-rec]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#recommendation
+[r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[r605-impl]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#implications-for-rustalgia
+[req220]: ../../platforms/graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
+[req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
+[req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx

@@ -1,0 +1,74 @@
+---
+id: REQ-0377
+title: Run each test on exactly the content its record names
+category: testing
+subcategory: test-content
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Run each test on exactly the content its record names
+
+## Statement
+
+A result of a test must count only when the content the test ran was shown, in that run, to be the same, byte for byte,
+as the content its record names.
+
+## Rationale
+
+- A recorded result means nothing if the test program behind it has changed.
+  Much test content is fetched and not kept:
+  large sets are "fetched at a pinned commit and checked against a SHA-256 digest" ([`R4-10`][r410-sum]).
+- The place a file is fetched from does not always vouch for it.
+  Newer published files carry a digest, but "older ones show none",
+  "so Rustalgia records its own digest for older assets"
+  ([`R4-10`][r410-store]; the second part is an inference of the note).
+- [`REQ-0292`][req292] records where each accuracy test comes from and at which version.
+  A version named and never compared lets a changed file pass as the old one (the project's judgement).
+- Source: [`R4-10`][r410-sum]; [`R4-10`][r410-store]; [`REQ-0292`][req292].
+
+## Acceptance criteria
+
+- Given a test and its record, when the test runs,
+  then the content it runs is compared with what the record names before the result is taken,
+  and the result records that the two were the same.
+- Given test content of which one byte differs from what the record names, when the test runs,
+  then the test gives no result, and the difference is reported.
+- Given test content that cannot be fetched, when the test runs, then the test gives no result,
+  and [`REQ-0366`][req366] counts it as failed.
+- Given a test whose record names no exact content, when the record is checked, then the check fails.
+- Given test content that the project builds from a source it keeps, when the test runs,
+  then the built content is what is compared with the record.
+
+## Dependencies
+
+- Serves [`REQ-0289`][req289]: a result is kept only where the test behind it is the same test.
+- Needs [`REQ-0292`][req292]: where each test comes from, and at which version.
+- Needs [`REQ-0366`][req366]: a test that gave no result counts as failed.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The owner decided on 2026-12-28, for [`REQ-0292`][req292], that a "hash" in a record is a form and not a need.
+  This file keeps to that: it asks that the content is shown to be the same, and names no way of showing it.
+  A digest kept in the record is the way the research uses; the choice is design.
+  The pull request lists this reading.
+- This file binds every test whose result a requirement counts: accuracy tests, the determinism checks,
+  measurements of speed on a [benchmark set][g-bench], and the tests of [`REQ-0374`][req374]'s starting inputs.
+- Every check runs on the reference computer, which the owner has, with content the project may keep.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[r410-store]: ../../../research/topics/rust-stack/R4-10-testing.mdx#where-test-content-can-be-stored
+[r410-sum]: ../../../research/topics/rust-stack/R4-10-testing.mdx#summary
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
