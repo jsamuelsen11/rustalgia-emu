@@ -1,0 +1,71 @@
+---
+id: REQ-0443
+title: Never change a release once it is published
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Never change a release once it is published
+
+## Statement
+
+A [release][g-release] of Rustalgia, and a build made during development that is offered to the public,
+must name one set of files for as long as it is offered: no file of it is replaced, none is added or removed,
+and its version is never given to other files.
+
+## Rationale
+
+- A version that can come to mean other files names nothing.
+  One studied emulator "replaces its `nightly` assets in place,
+  so a user cannot name the build they ran unless the version string carries the commit"
+  (the second part is an inference of [`R4-12`][r412-ver]).
+  Where the version does carry it, a file replaced under an unchanged name still breaks every digest kept of it
+  (the project's judgement).
+- Every proof made of a release, of its checks, its source, or its origin, is a proof about particular files.
+  A file replaced afterwards carries none of them (the project's judgement).
+- Two of the six studied releases that the research names are locked in this way:
+  "Immutable releases lock the tag and assets once published, block reuse of the tag" ([`R4-12`][r412-art]).
+- Source: [`R4-12`][r412-ver]; [`R4-12`][r412-art]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given a release and the digests that its record names for its files, when the files it offers are read on a later day,
+  then each has its recorded digest, and the set of files is the recorded set.
+- Given every release ever published, those withdrawn included, when their versions are read,
+  then no two carry one version.
+- Given a published release in which a file was replaced, added, or removed, when the release is checked,
+  then the check fails and names the file.
+
+## Dependencies
+
+- Serves [`REQ-0442`][req442]: a version names one source only while it also names one set of files.
+- Needs [`REQ-0440`][req440]: the record that names each file of a release by its digest.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- This goes further than the research's own choice, which locks only a release cut by hand: "publish a pre-release;
+  on a hand-cut tag, publish an immutable stable release" ([`R4-12`][r412-rec]).
+  The statement binds a build made during development that is offered to the public as well;
+  [`REQ-0442`][req442] gives it a version of its own.
+  The pull request lists this for the owner.
+- A fault found in a release is mended by a new version.
+  Withdrawing a whole release, for a fault or a legal limit, changes none of its files and is not barred here.
+- Every check reads published files and records, on the reference computer, which the owner has.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r412-art]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#release-notes-integrity-and-artefacts
+[r412-rec]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#recommendation
+[r412-ver]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#version-schemes-and-release-cadence
+[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-named-for-it.mdx
+[req442]: REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx

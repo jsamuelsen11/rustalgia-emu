@@ -1,0 +1,78 @@
+---
+id: REQ-0447
+title: Keep one signing identity from one release to the next
+category: release-and-distribution
+subcategory: release-process
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Keep one signing identity from one release to the next
+
+## Statement
+
+Each Android package of Rustalgia that is offered to players must be signed by the identity
+that signed the last package offered before it under the same application ID,
+or carry a proof of the change that the earlier identity signed.
+A signing identity is the certificate that Android reads from a package's signature to tell who signed it.
+
+## Rationale
+
+- On Android a change of signer costs a player everything they kept.
+  "Android accepts an update only with the same application ID, the same certificate or a proof of rotation,
+  and an equal or higher version code; otherwise the user must uninstall, "which erases all app data""
+  ([`R3-06`][r306-keys]).
+- The studied emulators show the cost: each of four is offered by one collection as a build that the collection signed,
+  "so none of the four can update a Play or website copy in place, or the reverse" (inference, in [`R3-06`][r306-fd]).
+- A proof of the change is allowed because Android allows it, and a key may have to be replaced.
+- Source: [`R3-06`][r306-keys]; [`R3-06`][r306-fd]; the owner's agreement of 2026-12-29 to the list of files.
+
+## Acceptance criteria
+
+- Given the Android package of a [release][g-release] and the last package offered
+  before it under the same application ID, when the identity that signed each is read from the package itself,
+  then the two are the same, or the later package carries the proof of the second criterion.
+- Given a package signed by another identity that carries a proof of the change signed by the earlier identity,
+  when the proof is verified with Android's published tool, then the check passes.
+- Given a package signed by another identity with no such proof, when the release is checked, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0444`][req444]: a proof of origin that changes its signer without a word proves less each time.
+- Needs [`REQ-0445`][req445]: the signature that an Android package carries.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- The file binds Android because the research shows the rule there and for no other system.
+  Windows is not bound: its free signing route can be withdrawn by another party ([`REQ-0446`][req446]),
+  and a `must` could then not be kept.
+  The pull request lists this for the owner.
+- **Recorded risk:** a lost key cannot be made again.
+  Of a key that the developer keeps, Android's store says "This key cannot be reset if you manage it yourself
+  and lose it" ([`R3-06`][r306-keys]).
+  No requirement can prevent the loss.
+  Who holds each key, where it is made, and how it is backed up is a development decision;
+  the research leaves it to "The ADR on distribution" ([`R3-06`][r306-imp]), which does not exist yet.
+- A package offered under another application ID, as a build made during development may be,
+  is a separate line of packages, and is held to the packages before it under that ID.
+- Installing a package over an earlier one, whether one key serves every place that a package is offered,
+  a store's own signing, and what an update keeps are for RQ2-14.
+- Every check reads the two packages on the reference computer, which the owner has.
+  No phone, game, firmware file, or key of a maker is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-release]: ../../../glossary/terms.mdx#release
+[r306-fd]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#f-droid-izzyondroid-and-obtainium
+[r306-imp]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#implications-for-rustalgia
+[r306-keys]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#signing-keys-and-the-gpl
+[req444]: REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
+[req445]: REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
+[req446]: REQ-0446-sign-each-windows-build-so-that-windows-names-its-publisher.mdx
