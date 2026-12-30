@@ -1,0 +1,115 @@
+---
+id: REQ-0383
+title: Emulate the hardware of Game Boy cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the hardware of Game Boy cartridges
+
+## Statement
+
+For the Game Boy and the Game Boy Color,
+Rustalgia must emulate every kind of memory controller that a cartridge's header can name, with the save memory,
+the clock, the rumble motor, the tilt sensor, and the camera that those controllers carried,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- Almost every Game Boy game is larger than the console can address, and reaches the rest through its cartridge
+  (from memory).
+  "The header names the cartridge's controller; controllers add a real-time clock, rumble, flash, EEPROM,
+  or an accelerometer", "so saves span three memory types
+  and a clock must keep time between sessions (inference)" ([`R1-01`][r101-gb]).
+- A game does not run without its controller, so the list of controllers decides which games play (inference).
+  One studied emulator lists "MBC1 to MBC7, HuC-1 and HuC-3, MMM01, TAMA5" ([`R1-10`][r110-other]).
+- The header is the console's own and says which controller a game has ([`R1-01`][r101-head]),
+  so the set a header can name is a set that can be counted and checked.
+- The camera is a cartridge too, and the studied emulators of the family model it: one "emulates the link cable,
+  infrared, camera, printer, and other accessories" ([`R1-10`][r110-acc]).
+  [`REQ-0177`][req177] counts a sensor on a cartridge among what must be emulated,
+  and lets a `should` be no reason to leave one out.
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here:
+  "Which kinds each console has is that console's own list, for RQ2-20".
+- Source: [`R1-01`][r101-gb]; [`R1-01`][r101-head]; [`R1-10`][r110-other]; [`R1-10`][r110-acc]; [`REQ-0177`][req177].
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates,
+  when its list for the Game Boy and the Game Boy Color is read,
+  then every kind of controller that the header can name is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given each kind named as emulated, and a test program whose header names that kind,
+  when the program switches through every bank of its memory and reads a mark in each,
+  then it reports the marks recorded for the real cartridge.
+- Given a test program for a kind with save memory, when it writes a value, the game is closed and opened again,
+  and it reads the value, then it reads what it wrote.
+- Given a test program for a kind with a clock, when it reads the clock twice with a stated emulated time between,
+  then the two readings differ by that time.
+- Given each kind that carries a sensor, the tilt sensor and the camera,
+  and a test program for it fed a recorded source, when the program reads the sensor twice from that source,
+  then it reads the values recorded for the source both times.
+- Given a test program for the kind with a motor, when it starts the motor and then stops it,
+  then the command to start and the command to stop are sent, in that order.
+- Given a build that answers a program for one kind of controller as another kind would, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the Game Boy's list.
+  Its fourth, fifth, and seventh checks hold a sensor's substitute, a motor on a device with no rumble,
+  and the message for a kind that is not emulated.
+- Needs [`REQ-0183`][req183]: what a cartridge's clock shows when a game starts.
+- Needs [`REQ-0181`][req181]: what feeds a sensor or a camera from the device.
+- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
+- Needs [`REQ-0087`][req87]: the device's camera is used only while a game uses it, and the player is told.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Game Boy and Game Boy Color confirms it,
+  by fixing the list of controllers.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+  The Game Boy is in this item because [`REQ-0177`][req177] left each console's list of cartridge hardware to it.
+- The camera's cartridge is here, and a `must`,
+  because [`REQ-0177`][req177] allows only two reasons to leave a cartridge's hardware out,
+  and a lower priority is neither.
+  The list the owner agreed to had it as a `should` with the printer; it is moved here and listed for the owner.
+  It is fed at least from a substitute picture, as the fourth check of [`REQ-0177`][req177] asks of a sensor;
+  a live feed from the device's camera is [`REQ-0181`][req181]'s.
+- Some controllers carry an infrared light of their own;
+  the research records one emulator "linking with a Color cartridge's infrared" ([`R1-31`][r131-offer]).
+  It is part of its controller here, so a game finds it; light passing between two consoles is a link,
+  for [`REQ-0359`][req359].
+  Which controllers carry one is from memory.
+- A controller found only in cartridges that no maker licensed is not asked for here;
+  the published description may name one as emulated.
+  That such cartridges exist is from the note's "many unlicensed mappers" ([`R1-10`][r110-other]).
+- Telling a controller from a file whose header is wrong is [`REQ-0202`][req202]'s,
+  within what [`REQ-0204`][req204] lets Rustalgia ship about a game.
+- **Privacy:** a picture from the device's camera is the player's; [`REQ-0087`][req87] binds it.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The phone half of a live tilt sensor or camera is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-gb]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#game-boy-memory
+[r101-head]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#headers
+[r110-acc]: ../../../research/topics/systems/nintendo/R1-10-game-boy-family.mdx#accuracy-led-emulators
+[r110-other]: ../../../research/topics/systems/nintendo/R1-10-game-boy-family.mdx#other-dedicated-emulators
+[r131-offer]: ../../../research/emulators/nintendo/R1-31-gambatte.mdx#what-the-core-offers-a-host
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req359]: ../../features/online-play-links-and-sync/REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx

@@ -1,0 +1,74 @@
+---
+id: REQ-0386
+title: Let the player close and open the DS's lid
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Let the player close and open the DS's lid
+
+## Statement
+
+Rustalgia must let the player close and open the lid of the emulated DS at any moment of play,
+and the game must then see what it would see on the console.
+
+## Rationale
+
+- The lid is an input of the console like a button: a game is told when it closes and when it opens.
+  The studied emulator's frontend "pushes the key mask, touch, and lid state in" ([`R1-34`][r134-parts]),
+  and another records "a command field for microphone, reset, and lid" in every frame of a recording
+  ([`R1-35`][r135-state]; secondary there, from another site's account).
+- The research lists it with the console's own controls: "rotation, rumble, light, camera, printer, microphone,
+  and the DS lid" ([`R1-92`][r192-class]).
+- Games use it: they sleep when the lid closes, and a few ask the player to close it as a move of the game
+  (from memory).
+  A device Rustalgia runs on has no such lid, so the player needs another way to do it (inference; this file's).
+- Source: [`R1-34`][r134-parts]; [`R1-35`][r135-state]; [`R1-92`][r192-class].
+  That a game cannot be finished without the lid is from memory.
+
+## Acceptance criteria
+
+- Given a DS test program that reports the state of the lid, when the player closes the lid,
+  then the program reports it closed, and when the player opens it, then the program reports it open.
+- Given a test program that counts the frames between a close and an open,
+  when the lid is closed for a stated emulated time and opened, then the program reports that time's count of frames.
+- Given a test program that stops its sound and its picture while the lid is closed, as a game does,
+  when the lid is opened, then both return.
+- Given each way of operating Rustalgia that a build offers, when its controls for a DS game are read,
+  then closing and opening the lid is among them.
+- Given a replay in which the lid was closed and opened, when it is played,
+  then the result is the same at every frame as when made.
+- Given a build in which the lid is always open, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0012`][req12]: the DS is emulated.
+- Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
+
+## Notes
+
+- Proposed as `provisional`: the design of the DS confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- This is a `must` because a game that waits for the lid cannot go on without it;
+  the owner decided on 2026-12-27 that what games cannot run without is a `must`.
+- Closing the emulated lid does not pause Rustalgia: emulated time goes on, as the second check shows.
+  What Rustalgia does when the device's own lid closes or the app leaves the screen is for the life-cycle requirements.
+- Where the control for the lid sits on a screen or a controller is design.
+- The 3DS is not named: no note records a 3DS game that uses its lid, and its design may add it.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r134-parts]: ../../../research/emulators/nintendo/R1-34-melonds.mdx#parts-and-the-boundary
+[r135-state]: ../../../research/emulators/nintendo/R1-35-desmume.mdx#how-state-is-saved
+[r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
+[req12]: ../consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx

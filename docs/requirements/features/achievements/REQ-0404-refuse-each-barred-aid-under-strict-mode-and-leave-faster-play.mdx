@@ -1,0 +1,115 @@
+---
+id: REQ-0404
+title: Refuse each barred aid under strict mode and leave faster play
+category: features
+subcategory: achievements
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Refuse each barred aid under strict mode and leave faster play
+
+## Statement
+
+Under an achievements service's strict mode Rustalgia could refuse, each with its reason,
+loading a [save state][g-state], rewind, slower play, a step of one frame, cheat codes,
+a search of or a change to memory, the debugger, scripts, playing a recording back, and commands from another program,
+and could also refuse black frames between frames, while playing faster than normal stays allowed.
+
+## Rationale
+
+- The service names what it bars, and [`REQ-0357`][req357] gives its words.
+  A second note records most of the list, without scripts: the mode "blocks state loading, rewind, slow motion,
+  frame advance, and cheats, requires a full reset to enter, and prohibits memory editors, debuggers,
+  and recorded input playback" ([`R2-10`][r210-modes]).
+- The research would have one mode that "gates states, rewind, slow motion, frame advance, cheats, debuggers, scripts,
+  replays, and remote control together, every tool RetroAchievements names" ([`R2-14`][r214-imp]).
+- A list in one place is what keeps it whole.
+  One studied emulator "scatters its checks",
+  and the research finds the cause to be
+  that the mode "is a session policy the library cannot see (inference)" ([`R2-14`][r214-hc]).
+- Black frames are another matter: the research does not record that the service bars them.
+  It records one studied frontend, which "pauses hardcore for any manual frame delay, black-frame insertion,
+  or a core option the library lists as disallowed" ([`R2-14`][r214-hc]).
+  So that frontend does not let the two run together, and this file follows it another way: the black frames give way,
+  as the list of files that the owner agreed to has it.
+- Source: [`REQ-0357`][req357]; [`R2-14`][r214-hc]; [`R2-14`][r214-imp]; [`R2-10`][r210-modes]; for black frames,
+  the owner's agreement of 2026-12-29 to the list of files, which named black frames as refused under strict mode.
+
+## Acceptance criteria
+
+- Given a stand-in for the service that the test runs, with its strict mode on, and a test program running,
+  when the player asks in turn for each aid that the statement names, each where the build offers it,
+  then each is refused, and Rustalgia says that strict mode is why.
+- Given strict mode on, when the player plays faster than normal, then the game plays faster,
+  and an achievement whose condition the program meets meanwhile is awarded.
+- Given a cheat code that is on, rewind that is on, and black frames that are on, when the player turns strict mode on,
+  then from that moment the code is off, no rewind is offered, and no black frame is shown,
+  and Rustalgia has said so for each.
+- Given strict mode on, and a program on the same device that the player had let in to send commands, when it sends one,
+  then the command is refused with strict mode as the reason.
+- Given strict mode on, when the player resets the game, pauses it,
+  and holds a control set to press a button over and over, then none of the three is refused.
+- Given a build that leaves a search of memory open under strict mode, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0357`][req357]: under strict mode every aid that the service bars is refused, with its reason.
+- Needs [`REQ-0342`][req342]: a refusal says what was refused and why.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, and so does the service's own approval,
+  as for [`REQ-0357`][req357].
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-overs of [`REQ-0357`][req357] ("the full list of barred aids"), of [`REQ-0365`][req365]
+  (black frames under strict mode),
+  of [`REQ-0263`][req263] and [`REQ-0276`][req276]
+  (limits on faster play and on a button pressed over and over), and of [`REQ-0260`][req260] (a reset).
+- **Black frames:** that they are refused under strict mode is not a rule of the service that the research records.
+  It rests on the owner's agreement of 2026-12-29 to the list of files,
+  which named black frames as refused under strict mode.
+  The two other choices are to pause strict mode while black frames are on, as the studied frontend does,
+  and to allow both together.
+  If the service's page shows that it allows both, this file is changed in place.
+- **Risk:** the list rests in part on a secondary account.
+  That memory editors, debuggers, scripts, and playback are barred is "secondary: one gatherer's report",
+  and the research "could not re-check" that part of the service's page ([`R2-14`][r214-hc]).
+  If the service's page differs, this list is changed in place.
+- **Risk:** the service "approves each emulator and changes its rules" ([`R2-14`][r214-legal]),
+  so the list can change by a decision that is not the project's.
+- A search of memory is counted with the memory editors,
+  and commands from another program with what the research calls "remote control"; both are this file's reading.
+- A button pressed over and over, and a button held, are not on the service's list as the research gives it,
+  so they stay allowed; that is this file's reading.
+- The refusals begin when the player turns strict mode on, as the third check has it.
+  [`REQ-0405`][req405] holds that nothing is awarded under strict mode until the game has then been reset.
+- A reset is allowed, and pause is allowed.
+  The service's library has "a pause limit" that "lets a host stop pause spam" ([`R2-14`][r214-ach]),
+  and what Rustalgia does with it is design.
+- What an online session does under strict mode is detail of [`REQ-0358`][req358].
+- Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
+  with the project's own test programs.
+  The real service is not used, for the reason [`REQ-0357`][req357] gives.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r210-modes]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
+[r214-ach]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#achievements-rcheevos-and-what-a-host-supplies
+[r214-hc]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#hardcore-mode-and-its-enforcement
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
+[req260]: ../starting-and-controlling/REQ-0260-reset-a-game-as-its-console-did.mdx
+[req263]: ../speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req276]: ../controls/REQ-0276-press-a-button-over-and-over-while-a-control-is-held.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req357]: REQ-0357-award-achievements-from-a-games-memory.mdx
+[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req365]: ../picture-enhancements/REQ-0365-show-a-black-frame-between-frames-on-a-fast-display.mdx
+[req405]: REQ-0405-count-no-award-under-strict-mode-until-the-game-is-reset.mdx

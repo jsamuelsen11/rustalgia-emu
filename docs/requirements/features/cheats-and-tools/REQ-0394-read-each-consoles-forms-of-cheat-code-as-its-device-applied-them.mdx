@@ -1,0 +1,110 @@
+---
+id: REQ-0394
+title: Read each console's forms of cheat code as its device applied them
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Read each console's forms of cheat code as its device applied them
+
+## Statement
+
+For every console, Rustalgia should state which forms of its cheat devices' codes it reads,
+each a form that needs no key and no secret table, and the effect of each,
+and should give each code the effect its device gave, such as an answer swapped on a read,
+with its compare value where the code has one, or a value written once a frame.
+
+## Rationale
+
+- A player's codes are in the forms of the devices that were sold, and each device worked in its own way.
+  One "replaces the cartridge's response",
+  each code with an optional compare value "to only replace the byte
+  if the original byte matches the compare" ([`R2-14`][r214-dev]).
+  Of another, one account, which the research marks as hedged, has it work by "re-writing RAM values each frame",
+  so that it "cannot be used to patch program code in ROM" ([`R2-14`][r214-dev]).
+- The two ways differ in what a game sees.
+  "A read patch wins on every read, where the hardware's frame writer lets a game's own write stand
+  until the next frame (inference)" ([`R2-14`][r214-eng]).
+  A code made for one way can act wrongly when it is applied the other way (inference; this file's).
+- One record can hold them all.
+  One studied emulator "converts eleven code kinds for five processors into one internal record of memory type, address,
+  optional compare, value, and processor" ([`R2-14`][r214-eng]),
+  and the research recommends to "parse each device format per system into one record" ([`R2-14`][r214-imp]).
+- Some forms are barred: "Encrypted formats need decoders that the register closes
+  as possible seed tables" ([`R2-14`][r214-dev]).
+  A player who enters a code needs to know beforehand which forms are read, so they are stated.
+- Source: [`REQ-0353`][req353]; [`R2-14`][r214-dev]; [`R2-14`][r214-eng]; [`R2-14`][r214-imp].
+
+## Acceptance criteria
+
+- Given each console that Rustalgia emulates, when its published description is read,
+  then it lists the forms of cheat code read for that console, and says of each what effect it has.
+- Given each form that is listed, and a code in that form that the test makes up for a test program,
+  when the code is turned on, then the program sees the effect that the list states for that form.
+- Given a code that swaps the answer of a read and carries a compare value,
+  and a test program that holds first the compared value and then another at that place, when the code is on,
+  then the program reads the swapped value only while the place holds the compared value.
+- Given a code in a form listed as writing a value once a frame,
+  and a test program that writes its own value to the same place in the middle of a frame
+  and reads it back in the same frame, when the code is on, then the program reads its own value in that frame,
+  and the code's value at the start of the next.
+- Given a build that applies a code of that form as a swap on every read, when the fourth check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0353`][req353]: the player enters codes in the forms of the console's cheat devices.
+- Needs [`REQ-0059`][req59]: Rustalgia contains no key, so a form that needs one is not read.
+- Needs [`REQ-0124`][req124]: a code applied at a fixed point of emulated time gives the same result on every run.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the design of each console,
+  which settles that console's list.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- This takes the hand-over of [`REQ-0353`][req353]: "the list of the other forms that each console's devices had,
+  and which of them can be read with no key".
+  That file's own check passes with the plainest form; this one asks for the rest.
+- That a form which needs a key or a secret table is refused is [`REQ-0353`][req353]'s sixth check,
+  and is not repeated here.
+- The fourth check departs from one studied emulator, which "models both Game Boy formats, the GameShark included,
+  as substitution on read" ([`R2-14`][r214-eng]).
+  It rests on the hedged account above and on one inference of the research.
+  The design of a console confirms, for each form, which effect its device gave, and the list states that effect.
+- How the checks sit with [`REQ-0353`][req353]'s first check,
+  in which the program "reads that value there in every frame":
+  this file reads that check as run with a test program that reads the place before it writes there itself.
+  The fourth check here uses a program that writes and then reads within one frame.
+  It reads the third check of [`REQ-0395`][req395] the same way.
+- The two effects that the statement names are examples.
+  The research records forms that apply "at boot, on every vertical sync, or both",
+  and forms that are "small languages", with "masked conditions, a loop, registers, arithmetic,
+  and block copies" ([`R2-14`][r214-dev]).
+  A console's list may take such a form, stating its effect, and the second check then binds it.
+- The lists themselves are part of Rustalgia's published description of each console and are not requirement files.
+- Every check runs on the reference computer, which is owned,
+  with the project's own test programs and codes that the tests make up.
+  No check uses a code for a game that is sold.
+- **Legal risk:** a form whose decoder needs a key or a table taken from a device is not read.
+  The source register closes the studied decoders "as possible seed tables" ([`R2-14`][r214-dev]).
+  That later forms are enciphered "is from memory" in the research itself ([`R2-14`][r214-dev]).
+- Some real codes relied on faults of the console's wiring ([`R2-14`][r214-dev]).
+  Whether such a code works follows from how exactly the console is emulated, and is not asked here.
+- ADR 0013 has a recompiler told when a code writes over program code.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-dev]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheat-devices-as-hardware
+[r214-eng]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheat-engines-in-emulators
+[r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
+[req353]: REQ-0353-let-the-player-enter-cheat-codes.mdx
+[req395]: REQ-0395-search-a-games-memory-for-a-place-worth-a-code.mdx

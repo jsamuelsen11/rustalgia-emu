@@ -167,7 +167,7 @@ Each is proposed as `provisional` and names what confirms it; a change is then a
 
 | What is written | Item | Confirmed by |
 |---|---|---|
-| What one console of waves 2 to 7 needs alone | RQ2-20 | The design of its wave, in stage 5 |
+| What one console needs alone | RQ2-20 | The design of its wave, in stage 5 |
 | What one optional host needs alone | RQ1-02 | The first build for a television or the web |
 | Which consoles an iPhone store build carries | RQ2-14 | The phone runs of [R5-07][s507] |
 | Which consoles a 1 GB television build carries, beyond Q-13 | RQ1-02 | A measured build of each core, in its wave |
@@ -416,8 +416,10 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   RQ2-19's other rules are left to ADRs, guides, and the project's instructions, by the owner's decision of 2026-12-27.
   A rule belongs here only if something can be checked against it; a schedule or a plan is not a requirement.
 - **RQ2-20, each console's own needs.** No seed.
-  What one console of waves 2 to 7 needs that no other does: its accessories, its own file formats,
-  its models and regions, and its screen layouts.
+  What one console needs that no other does: its accessories, its own file formats, its models and regions,
+  and its screen layouts.
+  That is every console, the Game Boy and the Game Boy Color included: finished files left their cartridges,
+  accessories, and colouring to this item (the owner's agreement of 2026-12-29).
   It also holds updates and add-on content that a player supplies (the owner's decision of 2026-12-28).
   All are proposed as `provisional`, since the design of a console's wave may change them.
 - **RQ2-21, the later features in detail.** No seed.
@@ -569,10 +571,12 @@ Done when every item that has not been dropped is done.
       as development decisions (2026-12-27).
       Depends on RQ1-03 and RQ2-18.
       Settles [issue 267][i267].
-- [ ] **RQ2-20** Emulation: requirements for what each console of waves 2 to 7 needs alone.
+- [ ] **RQ2-20** Emulation: requirements for what each console needs alone.
       Depends on RQ1-01, RQ2-02, RQ2-11, RQ2-12, RQ2-16, and RQ2-17.
+      Started on 2026-12-29.
 - [ ] **RQ2-21** Features: requirements for the detail of each `could` feature.
       Depends on RQ1-04 and RQ2-05.
+      Started on 2026-12-29.
 
 ### Phase 3: the review
 
@@ -609,6 +613,9 @@ The pull request that writes the requirement marks the entry.
   add-ons with games of their own.
   The console files name what else they leave here: the SC-3000, the PocketStation,
   and the arcade boards built on the Saturn, the Dreamcast, the GameCube, and the PS2.
+  RQ2-20 left one more here on 2026-12-29: the small games of the Dreamcast's memory card,
+  played on the card away from the console (that the card plays games of its own is from memory).
+  The owner left the Game Boy Advance's e-Reader to wait here on 2026-12-29, as an add-on with games of its own.
 - **W-02** (RQ1-01) The encrypted consoles that R6-01 does not take up now, such as DSi mode, the Wii U, and the Vita.
   Waits for the owner's decision on each one; the limits on keys and decryption already bind every console.
   RQ1-01 wrote none; REQ-0012 says the DSi is not a model of the DS and waits here.

@@ -1,0 +1,71 @@
+---
+id: REQ-0397
+title: Stop a game only when a condition holds
+category: features
+subcategory: cheats-and-tools
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Stop a game only when a condition holds
+
+## Statement
+
+Rustalgia could let the player give a stop a condition on the emulated machine's registers and memory,
+so that the game stops there only when the condition holds, with the checking of it changing nothing in the machine.
+
+## Rationale
+
+- An instruction of interest may run thousands of times before the one run that matters;
+  a stop at every one of them is of no use to a person (inference; this file's).
+- Two studied tools carry conditions.
+  One "compiles each condition once when breakpoints are set",
+  and another's "breakpoints and memory checks carry an optional condition" ([`R2-14`][r214-bp]).
+- A condition reads the machine each time the point is reached, so its looking must not disturb.
+  One tool's "expression syntax marks each memory access as side-effect suppressed or not" ([`R2-14`][r214-bp]).
+- Source: [`REQ-0355`][req355]; [`R2-14`][r214-bp].
+
+## Acceptance criteria
+
+- Given a test program whose every instruction and register value the project has written down,
+  and a stop at an instruction in a loop with the condition that one register holds a stated value,
+  when the program runs, then it stops at the first pass of the loop on which the register holds that value,
+  and at no earlier pass.
+- Given a stop on a write to one place in memory, with a condition on the value held at another place,
+  when the program runs, then it stops at the first such write made while the condition holds.
+- Given a stop whose condition never holds, when a replay of the program is played, then the program never stops,
+  and the result is the same at every frame as in the replay played with no stop.
+- Given a condition that reads a place whose value changes when the machine itself reads it,
+  when a replay of the program is played with that stop set,
+  then the result is the same at every frame as in the replay played with no stop.
+- Given a condition that cannot be read, when the player enters it, then Rustalgia refuses it, says why,
+  and sets no stop.
+- Given a build in which a condition reads a place as the game would, when the fourth check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0355`][req355]: a stop at a chosen instruction, read, or write.
+- Needs [`REQ-0133`][req133]: a stopped machine's memory is read without changing the machine.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0355`][req355], which named "a stop under a condition" as detail.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- How a condition is written, and what it may compare, is design.
+- Some studied tools let a stop write a line to a list and go on ([`R2-14`][r214-bp]).
+  That is not asked here; what a tool may write to a file is [`REQ-0401`][req401]'s.
+- ADR 0009 holds how a machine is stopped and looked at.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r214-bp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#breakpoints-conditions-and-side-effect-free-access
+[req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
+[req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req401]: ../../legal-privacy-and-security/legal-limits/REQ-0401-write-out-no-part-of-a-game.mdx

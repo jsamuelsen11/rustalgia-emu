@@ -1,0 +1,85 @@
+---
+id: REQ-0381
+title: Start a two-screen console in its own arrangement
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Start a two-screen console in its own arrangement
+
+## Statement
+
+Until the player chooses another arrangement, Rustalgia must show the two screens of the DS, and of the 3DS,
+one above the other as on the console, the upper screen on top, each at the size it had beside the other on the console.
+
+## Rationale
+
+- A game for these consoles is drawn for two screens that sit one above the other,
+  and often spreads one scene across both, so any other first arrangement shows the game wrongly
+  (inference; this file's).
+- The studied 3DS emulator's core "computes the two-screen layout from the window size the frontend reports"
+  ([`R1-36`][r136-video]); that the arrangement is part of what the console is follows (inference; this file's).
+- The two consoles differ.
+  The research's table of layouts has the DS's screens as two of 256 by 192, stacked as "256 x 384",
+  and the 3DS's upper screen as "400 x 240"
+  ([`R3-12`][r312-dual]; secondary there, and the table calculated);
+  the 3DS's lower screen is narrower than its upper one (from memory).
+- [`REQ-0213`][req213] lets the player choose among arrangements and leaves the first one to each console:
+  "Which arrangement a console starts with is chosen with that console".
+- Source: [`R1-36`][r136-video]; [`R3-12`][r312-dual]; [`REQ-0213`][req213]; otherwise no research note;
+  the project's judgement.
+
+## Acceptance criteria
+
+- Given a DS test program that draws a different picture on each screen, and settings left at their defaults,
+  when it runs and the window is captured, then the upper screen's picture is above the lower screen's,
+  the two are centred on one upright line, and both have the same width.
+- Given a 3DS test program of the same kind, and settings left at their defaults,
+  when it runs and the window is captured, then the upper screen's picture is above the lower screen's,
+  the two are centred on one upright line, both have the same height,
+  and the upper is wider than the lower in the ratio of the console's two screens.
+- Given either program in this first arrangement, and a press on each corner of the lower screen's picture,
+  when the program reports the point touched, then it reports that corner.
+- Given a window twice as wide as it is tall, and one twice as tall as it is wide,
+  when either program runs in each with settings left at their defaults,
+  then both pictures are whole and neither covers the other.
+- Given a build that starts either console with its screens side by side, when the first two checks run,
+  then a check fails.
+
+## Dependencies
+
+- Serves [`REQ-0213`][req213]: the player arranges two screens; this file fixes where each console starts.
+- Needs [`REQ-0004`][req4]: both screens are shown at the same time.
+- Needs [`REQ-0179`][req179]: a touch lands on the emulated screen wherever its picture is.
+
+## Notes
+
+- Proposed as `provisional`: the design of the DS and the design of the 3DS confirm it,
+  each by fixing its console's first arrangement.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The ratio in the second check is that of the 3DS's own screens, 400 dots wide over 320; the 320 is from memory,
+  and the design of the 3DS confirms it.
+- An arrangement the player chose is kept as the settings requirements say; this file binds only the default.
+- On a device with two displays, which screen goes to which display is [`REQ-0214`][req214]'s.
+- Turning the DS's screens for a game held sideways is [`REQ-0388`][req388]'s.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No handheld with two screens is needed.
+- No seed holds this.
+  [`REQ-0004`][req4] and [`REQ-0213`][req213] left one console's own layouts to RQ2-20.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r136-video]: ../../../research/emulators/nintendo/R1-36-azahar.mdx#video
+[r312-dual]: ../../../research/topics/hosts/R3-12-other-hosts.mdx#dual-screens-and-layout
+[req179]: ../accessories/REQ-0179-take-a-touch-on-an-emulated-screen.mdx
+[req213]: ../../platforms/showing-the-picture/REQ-0213-let-the-player-arrange-two-screens.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
+[req388]: REQ-0388-turn-the-dss-screens-for-a-game-held-sideways.mdx
+[req4]: ../consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx
