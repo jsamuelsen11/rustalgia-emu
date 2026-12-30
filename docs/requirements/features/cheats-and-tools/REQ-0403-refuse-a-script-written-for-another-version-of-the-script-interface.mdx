@@ -28,7 +28,7 @@ What Rustalgia offers a script is the set of things a script can ask of it, with
 - A script run against something other than what it was written for fails part of the way through,
   or does something its writer did not mean.
   Refusing it at the start, with the reason, is the failure a player can act on (the project's judgement).
-- Source: [`REQ-0356`][req356]; [`R2-14`][r214-script]; [`R2-14`][r214-o4].
+- Source: [`REQ-0356`][req356]; [`R2-14`][r214-script]; [`R2-14`][r214-o4]; for the refusal, the project's judgement.
 
 ## Acceptance criteria
 
@@ -37,7 +37,7 @@ What Rustalgia offers a script is the set of things a script can ask of it, with
 - Given a script that says it needs the version the build offers, when the player runs it, then it runs.
 - Given a script that says it needs a version the build does not offer, when the player runs it,
   then Rustalgia runs none of it, names the version asked for and the version offered, and the game goes on.
-- Given two builds whose published descriptions of what a script is offered differ in the meaning of anything,
+- Given two builds whose published descriptions of what a script is offered differ in any entry,
   when their versions are compared, then they differ.
 - Given a build that runs a script written for a version it does not offer until the script first fails,
   when the third check runs, then the check fails.

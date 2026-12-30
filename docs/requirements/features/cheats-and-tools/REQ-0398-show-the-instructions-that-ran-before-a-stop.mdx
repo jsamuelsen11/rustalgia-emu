@@ -21,13 +21,15 @@ each with the registers as they stood when it ran, keeping that record within an
 
 - At a stop a person asks how the program came there, and the registers of one moment do not say
   (inference; this file's).
-- A whole record of a run cannot be kept.
-  One tool's documentation warns that its files can reach "several GBs worth of data in a few seconds",
-  and the research reckons "an unfiltered text trace runs at about 51 MB a second" for an 8-bit console
-  ([`R2-14`][r214-trace]; the second is calculated there from assumed figures).
-- So the studied tools keep the recent past only: one "keeps a ring of 30,000 rows per processor of raw state,
+- A whole record of a run is too large to keep for most consoles.
+  One tool's documentation warns that its files can reach "several GBs worth of data in a few seconds".
+  The research reckons that "an unfiltered text trace runs at about 51 MB a second" for an 8-bit console,
+  a sum made there from a clock rate given from memory and two assumed figures,
+  and infers that such records are "practical only for 8-bit systems over short windows" ([`R2-14`][r214-trace]).
+- One studied tool keeps the recent past only: it "keeps a ring of 30,000 rows per processor of raw state,
   formats text only when shown or written" ([`R2-14`][r214-trace]).
-- Source: [`REQ-0355`][req355]; [`R2-14`][r214-trace].
+- Source: [`REQ-0355`][req355]; [`R2-14`][r214-trace]; for the figure of 1,000, no research note;
+  the project's judgement.
 
 ## Acceptance criteria
 
@@ -63,18 +65,17 @@ each with the registers as they stood when it ran, keeping that record within an
 - **Legal risk:** "a trace that prints instruction bytes" copies part of the game
   (an inference of [`R2-14`][r214-legal]).
   This record is shown on the screen and kept in memory; [`REQ-0401`][req401] bars writing it out.
-- What the keeping costs in speed is not measured: the research found "No published figure" ([`R2-14`][r214-open]).
-  No floor of speed is set here for a game played with the record kept.
+- What keeping the record costs in speed is in no research note
+  (this file's reading), so no floor of speed is set here for a game played with the record kept.
 - Leaving out the passes of a tight loop, and showing only instructions run for the first time,
-  are filters that three studied tools share ([`R2-14`][r214-trace]); they are design.
+  are filters on which the research infers that three studied tools converge ([`R2-14`][r214-trace]); they are design.
 
 ## Change log
 
 - 2026-12-29: first version.
 
 [r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
-[r214-open]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#open-questions
 [r214-trace]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#trace-logs-event-views-code-data-logs-and-profilers
 [req196]: ../../project-and-engineering/tracing-and-profiling/REQ-0196-record-a-processors-run-and-find-where-it-differs.mdx
 [req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
-[req401]: REQ-0401-write-out-no-part-of-a-game.mdx
+[req401]: ../../legal-privacy-and-security/legal-limits/REQ-0401-write-out-no-part-of-a-game.mdx

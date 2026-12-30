@@ -21,7 +21,7 @@ so that the game stops there only when the condition holds, with the checking of
 
 - An instruction of interest may run thousands of times before the one run that matters;
   a stop at every one of them is of no use to a person (inference; this file's).
-- The studied tools all carry conditions.
+- Two studied tools carry conditions.
   One "compiles each condition once when breakpoints are set",
   and another's "breakpoints and memory checks carry an optional condition" ([`R2-14`][r214-bp]).
 - A condition reads the machine each time the point is reached, so its looking must not disturb.
@@ -68,4 +68,4 @@ so that the game stops there only when the condition holds, with the checking of
 [r214-bp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#breakpoints-conditions-and-side-effect-free-access
 [req133]: ../../emulation/processors-memory-and-timing/REQ-0133-read-a-machines-memory-without-disturbing-it.mdx
 [req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
-[req401]: REQ-0401-write-out-no-part-of-a-game.mdx
+[req401]: ../../legal-privacy-and-security/legal-limits/REQ-0401-write-out-no-part-of-a-game.mdx

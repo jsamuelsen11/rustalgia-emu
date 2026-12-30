@@ -1,8 +1,8 @@
 ---
 id: REQ-0401
 title: Write out no part of a game
-category: features
-subcategory: cheats-and-tools
+category: legal-privacy-and-security
+subcategory: legal-limits
 level: high
 priority: must
 kind: constraint
@@ -14,10 +14,12 @@ date: 2026-12-29
 
 ## Statement
 
-A build of Rustalgia that a player receives must write, from its tools that look into the emulated machine,
-no file that holds a part of a game's code, pictures, or sound: no record of the bytes of instructions,
-no dump of a game's pictures or textures, and no copy of a game cut down to the bytes it used.
-The tools that look into the emulated machine are the debugger, the search of memory, what Rustalgia offers a script,
+A build of Rustalgia that a player receives must offer, among its tools that look into the emulated machine,
+nothing that by itself writes a file holding a part of a game's code or pictures
+(no record of the bytes of instructions, no dump of a game's pictures or textures,
+and no copy of a game cut down to the bytes it used),
+and a script that the player has allowed nothing must write no such file.
+The tools that look into the emulated machine are the debugger, any recorder of a processor's run, the search of memory,
 and the replacing of textures.
 
 ## Rationale
@@ -25,7 +27,7 @@ and the replacing of textures.
 - Such files are copies.
   The research finds that "A code-data log's stripped ROM export, a trace that prints instruction bytes,
   and a graphics dump of a commercial game each copy part of the game" (an inference of [`R2-14`][r214-legal]).
-- They are made to be passed on.
+- A dump of textures is made to be passed on.
   "A texture pack is made by dumping the game's textures while it runs and editing them",
   "so sharing one redistributes edited game art (inference)" ([`R2-05`][r205-legal]).
 - A tool that made such files would make Rustalgia the means of the copying,
@@ -56,29 +58,41 @@ and the replacing of textures.
 
 - Proposed as `provisional`: the design of each tool confirms it,
   since the list that the first check reads comes from those designs.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `must`.
+- RQ2-21 wrote this file, with the detail of the later features.
+  It lives with the legal limits because it is a limit on the whole product, kept by an absence, for a legal reason,
+  and it binds tools of two sub-categories of features.
+- The owner agreed on 2026-12-29 to the list of files for that item, which named this one, as a `must`,
+  and which said of it that Rustalgia offers no texture dump and no trace of instruction bytes to a file.
 - It is a `must` that binds `could` features: it holds of the debugger, scripts,
   and the replacing of textures only where a build has them, as [`REQ-0362`][req362] holds of filters.
 - **What this rules out:** Rustalgia offers no dump of a game's textures, no trace of instruction bytes to a file,
   and no cut-down copy of a game.
   A player cannot begin a set of replacement textures with Rustalgia.
-  The other choice, a dump kept on the player's own device with a warning, was not taken.
-- **Legal risk, answered here:** [`REQ-0355`][req355] and [`REQ-0364`][req364] each record
-  that such a file "copies part of the game" and left to this item whether one is offered.
+  The other choice, a dump kept on the player's own device with a warning, was not in the list the owner agreed to.
+- **Legal risk, answered here:** [`REQ-0364`][req364] records
+  that writing a game's textures out "copies part of the game",
+  and [`REQ-0355`][req355] the same of what a tool writes to a file; each left to RQ2-21 whether such a file is offered.
   It is not.
   The legal study "found no decision on packs"
   (secondary, in [`R2-05`][r205-legal]), so the risk is not measured; this file removes Rustalgia's part in it.
-- **What it does not cover:** a [save state][g-state] and a recording of play are not tools,
-  and each may hold a game's memory; the notes of [`REQ-0117`][req117] and [`REQ-0120`][req120] record that risk.
+- **Legal risk, a gap that stays:** a script that the player has allowed to reach files can read a game's memory
+  and write it out.
+  [`REQ-0094`][req94] lets the player allow that, script by script, and nothing is allowed until they do.
+  What such a script writes is the act of the player who allowed it; this file does not stop it,
+  and the risk is recorded here.
+- The recorder of a processor's run that [`REQ-0196`][req196] asks for is one of the tools.
+  Wherever it is in a build that a player receives, this file binds it: there it writes no instruction bytes to a file.
+  [`REQ-0196`][req196] is unchanged; its own notes record the same risk.
+- **What it does not cover:** a [save state][g-state] is not a tool, and it may hold a game's memory;
+  the notes of [`REQ-0117`][req117] and [`REQ-0120`][req120] record that risk.
   A picture of the screen as the player saw it is not a dump of a game's pictures.
-  A script that the player has allowed to reach files is the player's own program,
-  and what it writes is the player's act; [`REQ-0094`][req94] holds that nothing is allowed until the player allows it.
-- A developer's record of a processor's run is [`REQ-0196`][req196]'s.
-  It is made in a developer's build from the project's own test programs, and this file does not bind it.
+- A game's sound is not named.
+  The research's finding covers a cut-down game, instruction bytes, and a dump of graphics;
+  no tool that writes a game's sound out is proposed.
 - Every check runs on the reference computer, which is owned,
   with the project's own test programs and pictures that the tests make up.
 - The 32 bytes and the 600 frames are the project's own figures.
-- It is `high` because it is a limit on the whole product, kept by an absence, and serves no single feature.
+- It is `high` because it serves no single feature.
 
 ## Change log
 
@@ -89,10 +103,10 @@ and the replacing of textures.
 [r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
 [r214-legal]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#legal-and-provenance-findings
 [r214-trace]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#trace-logs-event-views-code-data-logs-and-profilers
-[req94]: ../../legal-privacy-and-security/security/REQ-0094-keep-a-script-inside-the-game.mdx
+[req94]: ../security/REQ-0094-keep-a-script-inside-the-game.mdx
 [req117]: ../../data-and-storage/backup-and-moving-data/REQ-0117-make-one-backup-of-everything.mdx
 [req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
 [req196]: ../../project-and-engineering/tracing-and-profiling/REQ-0196-record-a-processors-run-and-find-where-it-differs.mdx
-[req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
-[req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
-[req364]: ../picture-enhancements/REQ-0364-replace-a-games-textures-with-the-players-own-files.mdx
+[req355]: ../../features/cheats-and-tools/REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req362]: ../../features/picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
+[req364]: ../../features/picture-enhancements/REQ-0364-replace-a-games-textures-with-the-players-own-files.mdx

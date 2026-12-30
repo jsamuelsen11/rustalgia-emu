@@ -26,15 +26,17 @@ hand it to the service when the service can next be reached, and show until then
   yet left the device" ([`REQ-0122`][req122]).
 - The service's library sends nothing itself:
   the emulator supplies what "sends an HTTP request and hands back the reply" ([`R2-14`][r214-ach]).
-  So what happens when a request fails is the emulator's to settle (inference; this file's).
+  The research does not say what the library does when a request fails.
+  Whatever it does, the need is the same: the award is kept, and the player sees where it stands
+  (inference; this file's).
 - Source: no research note says what is done with an award while the service cannot be reached; the project's judgement;
   [`REQ-0357`][req357]; [`REQ-0122`][req122]; [`R2-14`][r214-ach].
 
 ## Acceptance criteria
 
 - Given a stand-in for the service that the test runs, a player signed in, and the stand-in then stopped,
-  when a test program meets an achievement's condition, then Rustalgia shows the award,
-  and shows that it has not been handed to the service.
+  when a test program meets an achievement's condition, then Rustalgia says that achievements are not available,
+  and lists the award as met and not yet handed over.
 - Given that, when the stand-in is started again, then Rustalgia tells it of the award once, within one minute,
   and no longer shows the award as waiting.
 - Given an award that waits, when Rustalgia is closed and opened again with the stand-in still stopped,
@@ -60,12 +62,14 @@ hand it to the service when the service can next be reached, and show until then
   "what is done with an award that is met while the service cannot be reached".
 - **Risk:** whether the service takes an award that is handed over late, and what it asks of one,
   is in no research note.
-  That its library keeps such awards for later by itself is from memory.
-  The fourth check holds the case of a service that will not take one; the design reads the service's rules.
+  That its library keeps such awards for later by itself is from memory, and is not relied on:
+  the checks pass or fail by what Rustalgia does, whichever part of it does the keeping.
+  The fourth check holds the case of a service that will not take one.
 - **Risk:** an award that waits is kept in a file on the device, where a player could alter it.
   What the service does about that is the service's; the file holds no sign-in, which [`REQ-0092`][req92] keeps apart.
-- [`REQ-0357`][req357]'s fifth check has the game go on, with a message, when the service stops.
-  This file adds what becomes of an award met in that time.
+- [`REQ-0357`][req357]'s fifth check has the game go on, with the message that achievements are not available,
+  when the service stops.
+  The first check here keeps that message and adds what becomes of an award met in that time.
 - Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
   with the project's own test programs.
 

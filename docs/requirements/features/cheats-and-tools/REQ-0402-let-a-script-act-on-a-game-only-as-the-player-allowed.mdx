@@ -72,6 +72,9 @@ each only where the player has allowed that script to.
   That is within the game, where the player let it in; it reaches nothing else.
 - An achievements service's strict mode bars scripts; [`REQ-0404`][req404] holds the list.
 - What a script draws is not part of the emulated result, so a state or a recording does not hold it.
+- A script acts between frames, as [`REQ-0356`][req356] has it read "at each frame",
+  so what it changes can be kept as input; ADR 0010 also holds that input enters at a frame boundary.
+  A change made at a stop inside a frame is another matter, and [`REQ-0400`][req400] holds it.
 
 ## Change log
 
@@ -85,4 +88,5 @@ each only where the player has allowed that script to.
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req352]: ../rewind-run-ahead-and-replay/REQ-0352-record-play-and-play-it-back.mdx
 [req356]: REQ-0356-run-the-players-scripts-on-a-game.mdx
+[req400]: REQ-0400-change-a-register-or-memory-at-a-stop.mdx
 [req404]: ../achievements/REQ-0404-refuse-each-barred-aid-under-strict-mode-and-leave-faster-play.mdx
