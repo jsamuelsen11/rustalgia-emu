@@ -1,0 +1,122 @@
+---
+id: REQ-0493
+title: Test every part by each kind of test that applies to it
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Test every part by each kind of test that applies to it
+
+## Statement
+
+Every part of Rustalgia's own code must have, for each of five kinds of test, unit, component, dependency, contract,
+and performance, at least one test of that kind that counts for the build, or a recorded reason, from a closed list,
+why that kind does not apply to the part.
+A part is each unit of Rustalgia's own code that is built apart from the others, as the build itself lists them;
+a unit test runs one part with nothing else of Rustalgia but stand-ins the test supplies,
+a component test runs several parts together with a stand-in for what lies beyond them,
+a dependency test runs a part against a real thing outside Rustalgia that it uses,
+a contract test shows that the two sides of an interface, or a real thing and its stand-in, answer alike,
+and a performance test measures the time, the memory, or the work of the device's processor that a part takes.
+
+## Rationale
+
+- Each kind finds what the others cannot.
+  A test of one part alone says which part is at fault; a test of parts together finds what goes wrong between them;
+  only the real system, graphics chip, or service shows that Rustalgia uses it rightly;
+  a stand-in that no longer answers as the real thing does makes every test that uses it worthless;
+  and none of these shows that a game runs at speed (the project's judgement).
+- A kind that is asked for only in general is left out where it is hardest.
+  The research found that "in most studied emulators tests do not block a merge" ([`R4-10`][r410-sum]),
+  and that "the harnesses of jgenesis, rustboyadvance-ng, and MartyPC are run by hand" ([`R1-91`][r191-tests]).
+  A rule for every part, with a closed list of reasons, leaves no part untested by silence.
+- The roadmap names the kinds as the need the owner raised on 2026-12-22: "unit tests; component tests",
+  "tests against a live dependency; and performance tests", with contract tests to be settled ([RQ4-01][roadmap]).
+- Source: the owner's decision of 2026-12-30 that requirements are written for the kinds of test Rustalgia requires,
+  named "unit/component/dependency/contract/performance"; [RQ4-01][roadmap]; [`R4-10`][r410-sum]; [`R1-91`][r191-tests].
+  No research note studies these kinds of test as kinds; the project's judgement for what each kind is,
+  for what a part is, and for the list of reasons.
+
+## Acceptance criteria
+
+- Given the parts that a build lists and the record of its tests, when the two are compared, then every part has,
+  for each of the five kinds, at least one test of that kind that counts as passed for the build or is recorded
+  as not run as [`REQ-0366`][req366] allows, or has a reason for that kind from this list: for a dependency test,
+  that the part uses nothing outside Rustalgia,
+  or that the only thing outside Rustalgia it uses is a service the project does not run; for a contract test,
+  that no test puts a stand-in in the part's place and the part is given no stand-in in any test;
+  for a performance test, that no code of the part runs while Rustalgia starts or while a game starts or plays.
+- Given a part that has, for one kind, neither such a test nor such a reason, when the build's result is read,
+  then the build counts as failing, and the result names the part and the kind.
+- Given a part recorded with a reason that is not in the list, or with a reason for a unit test or a component test,
+  when the record is checked, then the check fails.
+- Given a part recorded as using nothing outside Rustalgia,
+  when it is built as the first check of [`REQ-0185`][req185] builds the code that emulates a machine, then it builds.
+- Given the record of tests, when it is read,
+  then every test is recorded with one of the five kinds and with the parts it is a test of.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build, and when it is recorded as not run.
+- Needs [`REQ-0189`][req189]: what outside code is, which is not Rustalgia's own.
+
+## Notes
+
+- The owner decided on 2026-12-30 that requirements are written
+  for "the types of tests we'll require (unit/component/dependency/contract/performance)".
+  That one file asks all five of every part, with reasons where a kind does not apply, is the project's shaping,
+  as are the words that say what each kind is; the pull request lists both for the owner.
+- The statement is one need: no part is left without a kind of test that applies to it.
+  Its second sentence defines its terms.
+- What a "part" is follows the build, so that a machine can list the parts and no design is fixed here.
+  ADR 0021's modules and their crates are the design that gives the parts today.
+- The other files of this folder say what each kind must cover.
+  The unit kind is [`REQ-0495`][req495]; the component kind is [`REQ-0496`][req496] and [`REQ-0497`][req497];
+  the contract kind is [`REQ-0498`][req498]; the performance kind is [`REQ-0500`][req500].
+  The dependency kind is held, for a device's own system, graphics chip, and sound device, by [`REQ-0369`][req369],
+  [`REQ-0370`][req370], and [`REQ-0373`][req373], and for a service the project does not run by [`REQ-0499`][req499].
+- [`REQ-0499`][req499] is a `should`, so this file does not ask for a dependency test against such a service:
+  the second reason in the list covers it, and a `must` then rests on no `should`.
+- An accuracy test, a check of determinism, and a test with generated input are each of one of the five kinds,
+  by what they run: a processor against its vectors alone is a unit test,
+  and a test program on a whole console is a component test.
+  [`REQ-0289`][req289] to [`REQ-0299`][req299], and [`REQ-0374`][req374], hold what those tests must do.
+- This file asks that the tests exist and count; how many there are of each kind has no requirement.
+- A test is a test of every part that its record names,
+  so one measurement of a whole console is the performance test of each part it names,
+  and one component test serves each part it runs.
+- A dependency test needs a device, so [`REQ-0367`][req367] lets it bind only a release,
+  and it is recorded as not run while its device is awaited or not at hand.
+- Proposed as `provisional`: the first parts built show that a build lists its parts in a form a check can read,
+  and that the list of reasons is enough; either may change this file.
+- Every check here reads the build's list and the record of tests on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r191-tests]: ../../../research/topics/synthesis/R1-91-development-patterns.mdx#tests-rarely-gate-merges-and-oracles-are-often-other-emulators
+[r410-sum]: ../../../research/topics/rust-stack/R4-10-testing.mdx#summary
+[req185]: ../../project-and-engineering/code-rules/REQ-0185-keep-emulation-code-away-from-the-device.mdx
+[req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req299]: ../determinism-checks/REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req369]: ../device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req370]: ../device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req373]: ../device-coverage/REQ-0373-run-the-checks-on-a-device-with-no-person-at-it.mdx
+[req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
+[req495]: REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
+[req496]: REQ-0496-test-the-interface-and-every-shared-feature-on-a-stand-in-console.mdx
+[req497]: REQ-0497-let-a-test-work-everything-a-player-can-work.mdx
+[req498]: REQ-0498-hold-every-stand-in-to-the-tests-of-what-it-stands-for.mdx
+[req499]: REQ-0499-show-each-stand-in-for-another-service-against-the-service-itself.mdx
+[req500]: REQ-0500-measure-every-consoles-speed-start-up-and-memory-at-the-start-and-the-end-of-a-long-session.mdx
+[roadmap]: ../../../roadmap/requirements.mdx

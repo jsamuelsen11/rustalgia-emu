@@ -1,0 +1,110 @@
+---
+id: REQ-0502
+title: Run at least 90 percent of the lines of Rustalgia's own code under test
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run at least 90 percent of the lines of Rustalgia's own code under test
+
+## Statement
+
+On every build of Rustalgia, the tests that count as passed for
+that build must together run at least 90 percent of the lines of Rustalgia's own code.
+Rustalgia's own code is the code the project wrote that is built into a build offered to players: not outside code,
+not code that a program wrote, not code that exists only for tests,
+and not code built only for a [host][g-host] on which no test could run because its device is awaited or not at hand.
+
+## Rationale
+
+- Code that no test runs can be wrong for any length of time without a check failing.
+  A floor on the share of lines run makes untested code visible as a failing build, on the change that added it.
+- The research advises otherwise, and the owner decided knowing it.
+  It found that "No studied emulator measures line coverage" ([`R4-10`][r410-cov]),
+  and it has the project's statement of its quality targets treat "line coverage and mutation results as signals,
+  not targets" ([`R4-10`][r410-impl]).
+- Its reason is that a line that ran is not a line that was checked:
+  "Line coverage of a decoder can be complete while an opcode's flags or cycles are wrong;
+  a per-opcode pass table from the vector sets is the instruction coverage that matters"
+  (an inference of [`R4-10`][r410-cov]).
+  The owner's decision answers this by asking for both: this floor, and a passing test of every instruction,
+  which [`REQ-0503`][req503] holds.
+- Source: the owner's decision of 2026-12-30 that Rustalgia has a minimum test coverage, of "90% of lines,
+  plus every instruction"; [`R4-10`][r410-cov]; [`R4-10`][r410-impl].
+  No research note supports a floor or the figure; the note cited advises against one.
+
+## Acceptance criteria
+
+- Given a build and the record of which lines each test ran, when the share is worked out,
+  as the lines of Rustalgia's own code that at least one test which counts as passed for the build ran,
+  over all the lines of Rustalgia's own code that can run, then the share is at least 90 percent.
+- Given a build for which the share is under 90 percent, when the build's result is read,
+  then the build counts as failing, and the result states the share.
+- Given a line that only tests which failed, or which gave no result, ran, when the share is worked out,
+  then the line counts as not run.
+- Given the code left out of the measure, when the record is read,
+  then each file or part left out has one of the four reasons of the statement with it,
+  and code left out with no reason, or with another, fails the check of the record.
+- Given code left out because the device of its host was awaited or not at hand,
+  when a device of that host is at hand and a test can run on it, then the code is in the measure of the next build.
+- Given a build offered to players, when its code is compared with the code that was measured,
+  then every line of the project's own that the build holds was either measured or left out with a reason.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+- Needs [`REQ-0189`][req189]: what outside code is.
+- Needs [`REQ-0503`][req503]: the other half of the owner's minimum.
+
+## Notes
+
+- The owner decided on 2026-12-30 that Rustalgia has a minimum test coverage, and, asked which, chose "90% of lines,
+  plus every instruction": a build fails if tests run under 90 percent of the lines of Rustalgia's own code,
+  or if any instruction of an emulated processor has no passing test.
+  This departs from the research note R4-10, which advises "signals, not targets"; the rationale quotes it.
+  The two halves are two needs, so this file holds the lines and [`REQ-0503`][req503] the instructions;
+  that split is the project's, listed for the owner.
+- What counts as Rustalgia's own code, and what is left out, is the project's judgement, listed for the owner.
+  Outside code is as [`REQ-0189`][req189] defines it.
+  Code that exists only for tests, a stand-in among it, is not in a player's build, so it is not measured.
+- **Code for a host with no device at hand is left out, and that makes the floor easier than its figure reads.**
+  The owner has the reference computer, which runs Linux.
+  Until a device of another host is at hand, the code that only that host builds is not in the measure,
+  so the floor then binds only the code that the reference computer,
+  and whatever [`REQ-0370`][req370] lets stand for a host, can run.
+  Without this the floor could not be met on any build, since no test can run such code.
+  The fifth criterion brings the code in when its device comes; the floor may then fail until tests are written.
+- The floor is for all of Rustalgia's own code together, and not for each part.
+  A part with few lines run can hide behind a large part with many;
+  [`REQ-0493`][req493] asks each part for tests of each kind.
+- The measure counts lines, and not the branches within a line:
+  the research records of the build tools that "branch levels are unstable" ([`R4-10`][r410-cov]).
+  It also records that the counts are written "at program termination", "so a test killed by the harness leaves no data"
+  (the second part is an inference of [`R4-10`][r410-cov]);
+  a test that is ended for running too long adds no lines, which the third criterion matches.
+- Which tool measures is a development decision.
+- A mutation score is not asked for; the research's advice stands for that.
+- No seed holds this.
+- Proposed as `provisional`: the first measurement of real code confirms that the figure can be held,
+  and that the measure can be made on the build of each host.
+  The owner chose the figure knowing it had not been measured.
+- The measure is made on the reference computer, which the owner has, and on each device a test runs on.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r410-cov]: ../../../research/topics/rust-stack/R4-10-testing.mdx#coverage-mutation-testing-miri-and-sanitisers
+[r410-impl]: ../../../research/topics/rust-stack/R4-10-testing.mdx#implications-for-rustalgia
+[req189]: ../../project-and-engineering/dependencies-and-toolchain/REQ-0189-build-each-version-from-recorded-inputs.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req370]: ../device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req503]: REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx

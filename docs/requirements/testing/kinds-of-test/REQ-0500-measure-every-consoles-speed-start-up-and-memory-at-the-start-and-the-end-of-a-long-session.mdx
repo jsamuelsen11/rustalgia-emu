@@ -1,0 +1,109 @@
+---
+id: REQ-0500
+title: Measure every console's speed, start-up, and memory at the start and the end of a long session
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-30
+---
+
+# Measure every console's speed, start-up, and memory at the start and the end of a long session
+
+## Statement
+
+For every console on every [host][g-host], Rustalgia's performance tests must measure the speed of emulation,
+the time from starting a game to its first frame, and the most memory taken,
+at the start of a session and again after at least one hour of play in the same session.
+
+## Rationale
+
+- A floor on speed or memory is only as good as the measurement behind it, and a figure that nobody measures drifts.
+  The research has the measuring harness report "milliseconds a frame
+  and emulated cycles per host second" ([`R4-09`][r409-rec]), and notes that "Frame time maps onto the 16.6 ms budget"
+  (an inference of [`R4-09`][r409-units]).
+- Start-up time and memory are what a device's own test service adds to a result:
+  "Physical-device results add start-up time, CPU, memory, and frames per second" ([`R4-11`][r411-farm]).
+- A measurement of the first minute misses what a player meets later: memory that grows a little with every frame,
+  and a device that slows itself as it warms.
+  That these show only in a long session is from memory; no research note measures a long session.
+- Source: [`R4-09`][r409-rec]; [`R4-09`][r409-units]; [`R4-11`][r411-farm]; [`REQ-0301`][req301];
+  the owner's decision of 2026-12-30 that performance tests are among the kinds Rustalgia requires.
+  No research note gives the length of a session; the hour is the project's judgement.
+
+## Acceptance criteria
+
+- Given a console and a host, when the performance tests run on a program of that console's [benchmark set][g-bench],
+  played from a recording of input, then they record the time from the request to start the program to its first frame,
+  and, over the first minute of play, the time each frame took and the most memory Rustalgia held.
+- Given the same session, when at least one hour of play has passed with no restart, then the tests record,
+  over one further minute, the time each frame took and the most memory Rustalgia held,
+  and the length of play before it.
+- Given the two records of a session, when a program reads them, then it finds each figure with the console, the host,
+  and the moment in the session it belongs to, recorded as [`REQ-0303`][req303] has every measurement recorded.
+- Given a console on a host for which one of the three figures is missing at either moment,
+  when the release's results are read, then the performance test of that console on that host counts as failed.
+- Given a session that ended before its hour, when the results are read, then its second record does not count,
+  and the test counts as failed.
+- Given a host for which the project has no device, when the release's results are read,
+  then the performance tests of that host are recorded as not run, with that reason.
+
+## Dependencies
+
+- Needs [`REQ-0493`][req493]: what a performance test is.
+- Needs [`REQ-0379`][req379]: the programs a console is measured on.
+- Needs [`REQ-0301`][req301] and [`REQ-0302`][req302]: on what machine and what build a measurement of speed counts.
+- Needs [`REQ-0303`][req303]: what is recorded with every measurement.
+- Needs [`REQ-0366`][req366]: when a check counts as failed, and when as not run.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  This is the performance kind of [`REQ-0493`][req493].
+- The statement is one need: what the performance tests measure, and when in a session.
+- This file sets no floor.
+  How fast a console must run is for the speed floors, from [`REQ-0042`][req42] on;
+  how much memory Rustalgia may take is for the memory floors; how a measurement is made, and when it counts,
+  is for [`REQ-0300`][req300] to [`REQ-0304`][req304].
+  No requirement yet sets a floor on the time to a first frame or on the growth of memory in a session;
+  this file has both measured, so that a floor can be set from figures.
+- An hour for each console on each host is long:
+  [`REQ-0367`][req367] lets a check bind only a release where it needs "more than a stated length of machine time",
+  and this one is recorded so.
+  The hour, the minute over which each record is taken,
+  and binding the check to a release alone are the project's judgement, listed for the owner.
+- A game is played from a recording of input, so that no person plays for an hour.
+- Hardware, by host.
+  Linux on the reference computer, which the owner has,
+  and on which alone a measurement of speed counts for a floor that names it.
+  For every other host the tests are recorded as not run until a device of that host is at hand: the test phones,
+  an iPhone, a Mac, and the Arm board are agreed and not yet owned; a Windows computer, a handheld, an iPad,
+  and an Apple television are not owned, and no purchase is planned.
+  By [`REQ-0370`][req370] no rented computer and no emulator of a phone counts for heat.
+- No seed holds this.
+- Proposed as `provisional`: the first measured session fixes the length,
+  and shows that the three figures can be read on each host.
+- No check needs a game, a firmware file, or a key: the programs are those [`REQ-0379`][req379] allows.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[g-host]: ../../../glossary/terms.mdx#host
+[r409-rec]: ../../../research/topics/rust-stack/R4-09-performance.mdx#recommendation
+[r409-units]: ../../../research/topics/rust-stack/R4-09-performance.mdx#benchmark-content-and-units
+[r411-farm]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#device-farms-and-their-churn
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req300]: ../performance-measurement/REQ-0300-keep-each-benchmarks-instruction-count-within-2-percent.mdx
+[req301]: ../performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
+[req303]: ../performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req304]: ../performance-measurement/REQ-0304-judge-a-computer-of-equal-speed-by-a-stated-run.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req370]: ../device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req379]: ../test-content/REQ-0379-make-each-benchmark-set-of-several-programs-the-project-may-keep.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx

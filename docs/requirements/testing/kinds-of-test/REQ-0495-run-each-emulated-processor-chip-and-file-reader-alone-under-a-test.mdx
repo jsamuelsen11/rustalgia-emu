@@ -1,0 +1,84 @@
+---
+id: REQ-0495
+title: Run each emulated processor, chip, and file reader alone under a test
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Run each emulated processor, chip, and file reader alone under a test
+
+## Statement
+
+Every emulated processor, every emulated chip, and every reader of a file format must have unit tests,
+which run it with nothing else of Rustalgia but stand-ins the test supplies.
+
+## Rationale
+
+- A fault found by running a whole console may lie in any of its parts.
+  A test of one processor alone names the processor.
+- The research shows it can be done.
+  One studied emulator's processor tests run the processor "against a flat test machine with no video, audio,
+  or cartridge", "so the context pattern also gives test doubles" ([`R2-02`][r202-own]).
+  With one part to a console, and processors and chips shared between consoles,
+  "each system crate can run alone in tests" (an inference of [`R4-01`][r401-one]).
+- Sets of test vectors for a processor are made for such a test:
+  one gives "initial and final state and a bus sample per M-cycle, on 64 KiB of flat RAM" ([`R4-10`][r410-content]).
+- A reader of files is tested alone for the same reason, and so that generated input reaches it directly.
+- Source: [`R2-02`][r202-own]; [`R4-01`][r401-one]; [`R4-10`][r410-content];
+  the owner's agreement of 2026-12-30 to the list of files.
+
+## Acceptance criteria
+
+- Given the emulated processors, the emulated chips, and the readers of file formats that a build holds,
+  when the record of tests is read, then each has at least one unit test that counts as passed for the build.
+- Given such a test, when the program that runs it is built, then it holds, of Rustalgia's own code, only the processor,
+  chip, or reader under test, what that one is itself built from, and stand-ins the test supplies.
+- Given a processor under such a test, when the test runs,
+  then the processor reads and writes memory only through a stand-in the test supplies,
+  and the test reads the processor's state and its emulated time.
+- Given a build that holds a processor, a chip, or a reader with no unit test, when the build's result is read,
+  then the build counts as failing, and the result names what has none.
+- Given a test recorded as a unit test of a chip that passes only when another chip of Rustalgia's is present,
+  when the record is checked, then the test does not count as a unit test.
+
+## Dependencies
+
+- Needs [`REQ-0493`][req493]: what a unit test is.
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  This is the unit kind of [`REQ-0493`][req493], asked at a finer grain than a part: one part may hold several chips,
+  and each is tested alone.
+- A chip is anything the emulation of a console is made of that a real console had as a separate device: a sound chip,
+  a picture chip, a controller for a disc drive, the hardware in a cartridge.
+- Which tests a processor or a console must pass is for RQ4-02, and this file names no set of vectors.
+  That every instruction of a processor has a passing test is [`REQ-0503`][req503]'s.
+- The readers of file formats are the parts that [`REQ-0374`][req374] lists; this file adds that each is tested alone.
+- "What that one is itself built from" covers code that the processor, chip, or reader cannot be built without,
+  such as the type that counts emulated time.
+- No seed holds this.
+- Proposed as `provisional`: the first console built shows that the processors, chips,
+  and readers of a build can be listed by a check.
+- Every check runs on the reference computer, which the owner has.
+  The test content is what [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game, a firmware file,
+  or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r202-own]: ../../../research/topics/techniques/R2-02-memory.mdx#ownership-in-rust
+[r401-one]: ../../../research/topics/rust-stack/R4-01-rust-core-architecture.mdx#1-one-crate-per-system-with-shared-processor-and-chip-crates
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req503]: REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx

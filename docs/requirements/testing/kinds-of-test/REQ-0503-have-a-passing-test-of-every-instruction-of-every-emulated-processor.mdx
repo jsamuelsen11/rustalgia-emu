@@ -1,0 +1,97 @@
+---
+id: REQ-0503
+title: Have a passing test of every instruction of every emulated processor
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: quality
+status: draft
+date: 2026-12-30
+---
+
+# Have a passing test of every instruction of every emulated processor
+
+## Statement
+
+Every instruction of every emulated processor must have, on every build of Rustalgia,
+at least one test of that instruction that counts as passed.
+An instruction is each operation that the emulation of a processor can carry out, as the emulation itself lists them.
+
+## Rationale
+
+- A game uses whichever instructions its makers chose,
+  and one wrong instruction can break one game in a way that no other test meets.
+- Running a line is not checking it: "Line coverage of a decoder can be complete while an opcode's flags
+  or cycles are wrong; a per-opcode pass table from the vector sets is the instruction coverage that matters"
+  (an inference of [`R4-10`][r410-cov]).
+  So the floor on lines, in [`REQ-0502`][req502], does not show this, and the owner asked for both.
+- Published sets of test vectors are made for one instruction at a time: one "has one file per opcode,
+  1,000 tests each" ([`R4-10`][r410-content]).
+  They do not exist for every processor: "Only the Game Boy, NES,
+  and SNES have both a hardware-oracle ROM suite and a full processor vector set that may be vendored",
+  and "PSP has no open suite at all" (an inference of [`R4-10`][r410-content]).
+  So this file asks for a passing test, and not for a named set.
+- Source: the owner's decision of 2026-12-30 that Rustalgia has a minimum test coverage, of "90% of lines,
+  plus every instruction"; [`R4-10`][r410-cov]; [`R4-10`][r410-content].
+
+## Acceptance criteria
+
+- Given an emulated processor and the instructions its emulation lists, when the record of tests is read,
+  then every instruction has at least one test, recorded as a test of that instruction,
+  that counts as passed for the build.
+- Given an instruction with no test, or with tests none of which counts as passed, when the build's result is read,
+  then the build counts as failing, and the result names the processor and the instruction.
+- Given a test recorded as a test of one instruction,
+  when it runs on a build in which that instruction alone is made to do nothing, then the test fails.
+- Given a test that counts here, when its record is read,
+  then its expected result was not taken from Rustalgia's own output, as [`REQ-0501`][req501] marks such tests.
+- Given an operation that the emulation can carry out and that is missing from the list it gives,
+  when the list is compared with what the emulation accepts, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+- Needs [`REQ-0495`][req495]: each processor runs alone under a test.
+- Needs [`REQ-0501`][req501]: a comparison with Rustalgia's own output shows only change.
+
+## Notes
+
+- The owner decided on 2026-12-30 that Rustalgia has a minimum test coverage, and, asked which, chose "90% of lines,
+  plus every instruction".
+  This file is the second half; [`REQ-0502`][req502] is the first.
+  Writing them as two files is the project's shaping, listed for the owner.
+- **This asks for one passing test of each instruction, and not that every test of it passes.**
+  An accuracy test may be recorded as an expected failure, with its reason, as [`REQ-0292`][req292] has it;
+  which tests of its processors a console must pass is for RQ4-02.
+- The list of instructions comes from the emulation, so that it holds every operation Rustalgia carries out,
+  an operation the processor's maker never documented among them, where the emulation carries it out.
+- The third criterion shows that a test recorded as a test of an instruction does test it.
+  It needs one build for each instruction, which is long;
+  [`REQ-0367`][req367] lets such a check bind only a release where it needs "more than a stated length of machine time".
+  That a build can be made with one instruction doing nothing is the project's judgement; no research note tries it.
+- Where no published set of vectors exists for a processor, the tests are the project's own,
+  with expected results taken from a published description of the processor and not from Rustalgia's output.
+- Where Rustalgia can run a processor in more than one way, this file binds the way a player's build uses by default;
+  [`REQ-0299`][req299] holds every other way to the same results.
+- No seed holds this.
+- Proposed as `provisional`: the first processor built shows that its emulation can list its instructions for a check,
+  and the first processor with no published vectors shows that tests can be written for every one of its instructions.
+- Every check runs on the reference computer, which the owner has.
+  The vectors are test content that [`REQ-0376`][req376] lets the project keep or fetch; no check needs a game,
+  a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-cov]: ../../../research/topics/rust-stack/R4-10-testing.mdx#coverage-mutation-testing-miri-and-sanitisers
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req299]: ../determinism-checks/REQ-0299-compare-the-ways-of-running-a-processor-on-generated-code.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
+[req495]: REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
+[req501]: REQ-0501-count-a-comparison-with-rustalgias-own-earlier-output-only-as-a-sign-of-change.mdx
+[req502]: REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx

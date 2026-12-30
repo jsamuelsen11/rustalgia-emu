@@ -1,0 +1,87 @@
+---
+id: REQ-0501
+title: Count a comparison with Rustalgia's own earlier output only as a sign of change
+category: testing
+subcategory: kinds-of-test
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-30
+---
+
+# Count a comparison with Rustalgia's own earlier output only as a sign of change
+
+## Statement
+
+A test whose expected result was taken from Rustalgia's own output must count only toward a requirement that asks
+that a result not change, and its expected result must change only together with a recorded reason.
+
+## Rationale
+
+- A test that compares today's output with yesterday's shows that something changed, not that either was right.
+  The research found six studied emulators that "compare with the emulator's own earlier output,
+  which catches change and not error"
+  ([`R1-91`][r191-tests]; for two of the six an inference of the note),
+  and one that calls such a test of its sound "a change detector, not a correctness oracle" ([`R4-10`][r410-frame]).
+- The danger is in renewing the expected result.
+  That emulator has a switch that "rewrites hashes and profiles in place",
+  and keeps the verdicts of test programs out of its reach: "a wrong result here is a bug to fix,
+  not a snapshot to bless." ([`R4-10`][r410-how]).
+- The research recommends kept pictures and sounds as expectations "updated only by a switch
+  and a person's review" ([`R4-10`][r410-opt3]).
+  A recorded reason is what a machine can check of that.
+- Source: [`R1-91`][r191-tests]; [`R4-10`][r410-frame]; [`R4-10`][r410-how]; [`R4-10`][r410-opt3]; [`REQ-0292`][req292];
+  the owner's agreement of 2026-12-30 to the list of files.
+
+## Acceptance criteria
+
+- Given the record of tests, when it is read, then every test records what its expected result was taken from,
+  and each whose expected result was taken from Rustalgia's own output is marked as such.
+- Given a requirement whose check is a test so marked, when the record is checked,
+  then the requirement is one that asks that a result not change, or the check does not count toward it.
+- Given a change that alters the expected result of a test so marked, when the change is checked,
+  then a reason is recorded with it that names the test and says why the result changed;
+  a change of an expected result with no such reason fails the check.
+- Given a test whose expected result was taken from Rustalgia's own output and is not marked as such,
+  when the record is checked against the history of the expected result, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0366`][req366]: a check counts as passed only when it ran and passed, and this file says for what.
+- Needs [`REQ-0292`][req292]: the same record, for accuracy tests.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+- The statement is one need: such a comparison is evidence of change and of nothing else.
+  Its second half keeps the first from being emptied by renewing the expected result whenever a test fails.
+- [`REQ-0292`][req292] already has every accuracy test record "what its expected result was taken from".
+  This file asks the same of every test, and says what follows from the answer.
+- Requirements that ask that a result not change are such as [`REQ-0289`][req289],
+  which keeps each accuracy test at its recorded outcome, and [`REQ-0300`][req300],
+  which keeps a count of instructions within a bound of the one recorded.
+  [`REQ-0291`][req291] has a console with no test checked against hardware state the result it must reach,
+  "set from a measurement of Rustalgia's own build"; that too is a result held from falling,
+  and this file leaves it as it is.
+- A picture that a person has looked at and judged right is no longer only Rustalgia's own output.
+  The owner does no checking by hand, so the project's tests cannot rest on that;
+  an expected result checked against a real console, or against a published picture, is what counts as more.
+- How a changed expected result is approved, and by whom, is a development decision; this file asks for the reason.
+- No seed holds this.
+- Every check reads records and the history of the repository on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r191-tests]: ../../../research/topics/synthesis/R1-91-development-patterns.mdx#tests-rarely-gate-merges-and-oracles-are-often-other-emulators
+[r410-frame]: ../../../research/topics/rust-stack/R4-10-testing.mdx#frame-and-audio-comparison
+[r410-how]: ../../../research/topics/rust-stack/R4-10-testing.mdx#how-the-rust-emulators-run-their-tests
+[r410-opt3]: ../../../research/topics/rust-stack/R4-10-testing.mdx#3-frame-and-audio-snapshots-against-hand-checked-goldens
+[req289]: ../accuracy-gate/REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req291]: ../accuracy-gate/REQ-0291-state-the-accuracy-of-a-console-no-test-checks-against-hardware.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req300]: ../performance-measurement/REQ-0300-keep-each-benchmarks-instruction-count-within-2-percent.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx

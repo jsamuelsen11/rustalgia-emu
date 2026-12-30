@@ -1,0 +1,91 @@
+---
+id: REQ-0496
+title: Test the interface and every shared feature on a stand-in console
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-30
+---
+
+# Test the interface and every shared feature on a stand-in console
+
+## Statement
+
+Rustalgia must have, for its tests alone, a stand-in console that needs no game, no firmware, and no graphics chip,
+on which component tests work the interface and every feature that serves every console.
+
+## Rationale
+
+- The interface and the shared features, such as save states, rewind, and online play, must be tested on every change.
+  A real console's emulation needs a program to run, and many need firmware that the project may not hold;
+  a test that needs either cannot run where the project's checks run.
+- The largest studied frontend tests itself this way: "Every test is of the frontend, with fake cores"
+  (an inference of [`R1-63`][r163-tests]),
+  and one of its suites says "No games, BIOS, graphics driver or display server are needed."
+  Its online play is tested from end to end by "a test core
+  that logs a checksum of its memory each frame" ([`R1-63`][r163-tests]).
+- A stand-in can also do what no real console will do on request: fail at a chosen moment, run slowly,
+  or use every capability a console can declare, so that each feature is worked.
+- Source: [`R1-63`][r163-tests]; [`REQ-0184`][req184]; [`REQ-0136`][req136];
+  the owner's agreement of 2026-12-30 to the list of files.
+
+## Acceptance criteria
+
+- Given a computer with no graphics chip and no display, and no game or firmware file on it,
+  when the tests that use the stand-in console run, then they run to their end and give their verdicts.
+- Given the features that serve every console, when the record of tests is read,
+  then each has at least one component test that works it on the stand-in console and counts as passed for the build.
+- Given the interface, when the record of tests is read,
+  then at least one component test starts the stand-in console's program through the interface, plays it, and ends it,
+  and counts as passed for the build.
+- Given a feature that serves every console and has no test on the stand-in console, when the build's result is read,
+  then the build counts as failing, and the result names the feature.
+- Given the stand-in console made to fail while it runs, when a test that asks for this runs,
+  then Rustalgia treats the failure as it treats the failure of any console, and the test reads that it did.
+- Given a build that is offered to players, when the consoles it offers are listed and its files are read,
+  then the stand-in console is not among them.
+
+## Dependencies
+
+- Needs [`REQ-0493`][req493]: what a component test is.
+- Needs [`REQ-0184`][req184]: what serves every console, which the stand-in console is used through without change.
+- Needs [`REQ-0136`][req136]: every feature is offered with every console, so each can be worked on the stand-in.
+- Needs [`REQ-0366`][req366]: when a test counts as passed for a build.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+  The list had "and which no build offered to players holds" in the statement; here "for its tests alone" says it,
+  and the last criterion checks it.
+- This is the component kind of [`REQ-0493`][req493], for the interface against a stand-in for the code behind it.
+  The other direction, the emulation and its features run with a stand-in for the interface and the device,
+  is what [`REQ-0185`][req185] makes possible, and it has no file of its own here.
+- The stand-in console is code and not test content, so [`REQ-0378`][req378]'s list does not name it;
+  the last criterion keeps it out of a player's build all the same.
+- A stand-in is held to the tests of what it stands for by [`REQ-0498`][req498].
+- "The features that serve every console" are those that [`REQ-0184`][req184] and [`REQ-0136`][req136] speak of.
+  A feature that only some consoles can have is worked on the stand-in too,
+  by its declaring what such a console declares.
+- The tests here show that the interface and the features work; they show nothing of any real console.
+  ADR 0009 also holds that "a core runs headless in a test with do-nothing services".
+- No seed holds this.
+- Proposed as `provisional`: the first build with a feature that serves every console shows
+  that the stand-in can work it.
+- Every check runs on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r163-tests]: ../../../research/emulators/multi-system/R1-63-retroarch-and-libretro.mdx#tests-and-published-results
+[req136]: ../../emulation/processors-memory-and-timing/REQ-0136-offer-every-feature-with-every-console.mdx
+[req184]: ../../project-and-engineering/code-rules/REQ-0184-add-a-console-without-changing-shared-features.mdx
+[req185]: ../../project-and-engineering/code-rules/REQ-0185-keep-emulation-code-away-from-the-device.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req498]: REQ-0498-hold-every-stand-in-to-the-tests-of-what-it-stands-for.mdx

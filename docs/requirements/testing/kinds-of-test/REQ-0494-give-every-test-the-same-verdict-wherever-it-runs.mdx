@@ -1,0 +1,92 @@
+---
+id: REQ-0494
+title: Give every test the same verdict wherever it runs
+category: testing
+subcategory: kinds-of-test
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-30
+---
+
+# Give every test the same verdict wherever it runs
+
+## Statement
+
+A test of Rustalgia must reach nothing but its build and the content its record names,
+unless it is recorded as needing a device or a live service.
+Reaching covers the network, the clock of the device, a file the test did not itself make,
+and a case generated from a seed that is not recorded.
+
+## Rationale
+
+- A test whose verdict changes with the machine, the day, or the network shows nothing about the build.
+  The research says of a result that comes and goes: "for a deterministic core a flaky result is itself a bug"
+  (an inference of [`R4-10`][r410-run]).
+- The device's clock is one such way in.
+  One studied emulator guards its tests against a hang with "120 seconds of host time",
+  "which varies with runner speed and load, where a budget in emulated time does not"
+  (the second part is an inference of [`R4-10`][r410-how]).
+- Generated cases are another: "seeded fuzzing inside ordinary tests makes each find a reproducible test"
+  (an inference of [`R4-10`][r410-fuzz]).
+  Without the seed, a failure is seen once and cannot be shown again.
+- [`REQ-0366`][req366] counts as failed a check that gives two results on one build.
+  This file removes the causes, so that such a failure points at the build and not at the place the test ran.
+- Source: [`R4-10`][r410-run]; [`R4-10`][r410-how]; [`R4-10`][r410-fuzz]; [`REQ-0366`][req366];
+  the owner's agreement of 2026-12-30 to the list of files.
+
+## Acceptance criteria
+
+- Given the tests not recorded as needing a device or a live service,
+  when they run on a computer with no network at all, then each gives the verdict it gives with a network.
+- Given the same tests, when they run with the computer's clock set to another day and another time zone,
+  then each gives the same verdict.
+- Given the same tests, when they run from another folder, as another user of the computer,
+  with none of that user's settings present, then each gives the same verdict.
+- Given a test that makes its cases from a seed, when it runs twice from the seed its record holds,
+  then it makes the same cases and gives the same verdict;
+  a test whose cases come from a seed that is not recorded fails the check of the record.
+- Given a test that opens a network address, reads the device's clock,
+  or reads a file it did not make and its record does not name,
+  and that is not recorded as needing a device or a live service,
+  when the tests run under a tool that reports such a reach, then that test counts as failed, and the result names it.
+- Given the record of tests, when it is read,
+  then each test recorded as needing a device or a live service names the device or the service it needs.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: two results on one build count as failed.
+- Needs [`REQ-0377`][req377]: a test runs on exactly the content its record names.
+
+## Notes
+
+- The owner agreed on 2026-12-30 to the list of files for this item, which named this one.
+- The statement is one need: a test's verdict depends on nothing but what is recorded.
+  Its second sentence defines "reaching".
+- A measurement of speed reads a clock, and counts only on the machine a floor names, as [`REQ-0301`][req301] has it;
+  such a test is recorded as needing that machine.
+  A limit of host time that only ends a test which never finishes is not a reach by the test,
+  but a test ended by it has given no result, and [`REQ-0366`][req366] counts that as failed.
+- A test that is recorded as needing a device or a live service is a dependency test,
+  in the words of [`REQ-0493`][req493].
+- This file does not say again that a failing generated input is kept; [`REQ-0374`][req374] holds that.
+- That a tool can report each reach of a test to the network, the clock, and a file is from memory;
+  no research note names one.
+  The first three criteria need no such tool.
+- No seed holds this.
+- Every check runs on the reference computer, which the owner has.
+  No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-30: first version.
+
+[r410-fuzz]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-emulators-fuzz-and-with-what-oracle
+[r410-how]: ../../../research/topics/rust-stack/R4-10-testing.mdx#how-the-rust-emulators-run-their-tests
+[r410-run]: ../../../research/topics/rust-stack/R4-10-testing.mdx#running-tests-in-rust-libtest-nextest-and-data-driven-harnesses
+[req301]: ../performance-measurement/REQ-0301-count-a-speed-measurement-only-when-it-repeats.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
+[req374]: ../hostile-input/REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
+[req377]: ../test-content/REQ-0377-run-each-test-on-exactly-the-content-its-record-names.mdx
+[req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
