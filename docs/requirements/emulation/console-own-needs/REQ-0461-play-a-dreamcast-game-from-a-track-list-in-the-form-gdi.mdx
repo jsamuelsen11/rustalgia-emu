@@ -1,0 +1,90 @@
+---
+id: REQ-0461
+title: Play a Dreamcast game from a track list in the form GDI
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a Dreamcast game from a track list in the form GDI
+
+## Statement
+
+Rustalgia must play a Dreamcast game from an image of its disc held as a track list in the Dreamcast's own form (GDI),
+with the files that the list names.
+
+## Rationale
+
+- The console's images have forms of their own: "GDI is a text track list and CDI is DiscJuggler's format;
+  no published specification of either is known"
+  ([`R2-11`][r211-disc]; from memory in that note, which adds "none was sought").
+- The studied emulator of the console reads it: its libretro core "loads CDI, GDI, CHD,
+  and CUE with BIN images" ([`R1-52`][r152-disc]).
+- That GDI is the form in which a copy of a Dreamcast disc is most often kept is from memory.
+  A player who holds one cannot otherwise play it, since Rustalgia converts no file (inference; this file's).
+- The research places GDI among the forms read "Later, with its systems" ([`R2-11`][r211-rec]),
+  under a recommendation that the owner decides.
+- [`REQ-0137`][req137] holds the plain forms and leaves here "A form of image that only one console uses,
+  such as the Dreamcast's own track lists".
+- Source: [`R2-11`][r211-disc]; [`R2-11`][r211-rec]; [`R1-52`][r152-disc]; [`REQ-0137`][req137];
+  the owner's agreement of 2026-12-29 to this form as a `must`.
+
+## Acceptance criteria
+
+- Given a disc image of the project's own that holds a test program, held as a GDI track list with its files,
+  when the player opens the list, then the program starts and reports the same result
+  as from the same disc held in a form that [`REQ-0137`][req137] names.
+- Given such a list with a sound track, when the test program plays that track, then the sound Rustalgia gives holds it.
+- Given a disc image built with a stated number of tracks, and a test program that counts its disc's tracks,
+  when it runs from such a list, then it reports that number.
+- Given a list that names a file which is absent, when the player opens it,
+  then no game starts and the message names the absent file.
+- Given a list filled with random text, when it is opened, then it is refused with a message,
+  and Rustalgia goes on running.
+- Given a build that reads only the forms of [`REQ-0137`][req137] and [`REQ-0138`][req138], when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: a disc game plays from the player's image of its disc; this is one form of image.
+- Needs [`REQ-0021`][req21]: the Dreamcast is emulated.
+- Needs [`REQ-0090`][req90]: a file that asks for more memory or storage than it may is refused.
+- Needs [`REQ-0140`][req140]: the discs of one game are kept together, whatever form each is in.
+
+## Notes
+
+- Proposed as `provisional`: a description of the form, read in a source that the source register opens, confirms it,
+  since the research knows of no published specification; the design of the Dreamcast fixes the rest.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
+  with the form CDI as a `should`.
+  A statement has one priority, so CDI has [`REQ-0466`][req466]; it is listed for the owner.
+- **Risk:** with no published specification, the reader is written from public descriptions of the form,
+  or from code in the open tier that is read and never copied, as ADR 0006 allows.
+  The test images are made by a tool of the project's own from the same description,
+  so a fault in the description is in both; a published test image, where one exists, closes that gap.
+- A program on a Dreamcast disc that is scrambled is [`REQ-0058`][req58]'s.
+- That the player's files are the same in every byte after play is the first check of [`REQ-0143`][req143].
+- Every check runs on the reference computer, which is owned, with images that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r152-disc]: ../../../research/emulators/sega/R1-52-flycast.mdx#discs-persistence-peripherals-and-networking
+[r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req137]: ../game-files-and-firmware/REQ-0137-play-a-disc-game-from-a-plain-image.mdx
+[req138]: ../game-files-and-firmware/REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
+[req140]: ../game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
+[req143]: ../game-files-and-firmware/REQ-0143-never-change-a-file-the-player-supplied.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req466]: REQ-0466-play-a-dreamcast-game-from-an-image-in-the-form-cdi.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
