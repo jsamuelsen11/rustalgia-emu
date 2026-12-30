@@ -1,0 +1,76 @@
+---
+id: REQ-0419
+title: Play on, and join by address, when the project's service is gone
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play on, and join by address, when the project's service is gone
+
+## Statement
+
+When the service that brings players together is gone,
+Rustalgia could keep an online session under way between players who reach each other directly,
+and could still let a player join another by that player's address.
+
+## Rationale
+
+- A service that the project runs may end, for want of money or of people.
+  [`REQ-0199`][req199] has Rustalgia then "go on working, apart from any feature that needs it",
+  and its notes left to this file what a session does.
+- A session needs the service only to begin, where its players can then reach each other.
+  One studied emulator moved to that shape and said
+  that inputs "no longer go through the server" ([`R2-09`][r209-desync]).
+- Play without any service is in the programs studied: one finds a session by "LAN broadcast" ([`R2-09`][r209-net]).
+  A player who knows the other's address needs no meeting place (inference; this file's).
+- Source: [`REQ-0199`][req199], whose notes left this to this file; [`REQ-0358`][req358]; [`R2-09`][r209-desync];
+  [`R2-09`][r209-net].
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia that can reach each other directly,
+  in a session begun through a stand-in for the project's service, when the stand-in is ended, then the session goes on,
+  and both report the same result at every frame for the ten minutes that follow.
+- Given the stand-in ended, when the first copy starts a session and the second joins it by the first's address,
+  then the two are in one session and report the same result at every frame.
+- Given the stand-in ended, when a player asks to join by a code,
+  then Rustalgia says that joining by a code is unavailable and that joining by address still works.
+- Given two copies whose session passes through the stand-in because they cannot reach each other directly,
+  when the stand-in is ended, then within 10 seconds each has ended the session and said why, and each goes on working.
+- Given a build whose directly joined session ends when the stand-in does, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, here without the project's service.
+- Needs [`REQ-0199`][req199]: only the feature that needs a service is lost when the service is gone.
+- Needs [`REQ-0097`][req97]: a player who joins by address is still one that the starter accepted.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, with the service, which does not exist yet.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0199`][req199]:
+  "What a session of online play does once it has lost its service is for RQ2-21".
+- Joining by address works for players on one local network,
+  and for those who can open a way through their own equipment; it does not work for everyone,
+  as the rationale of [`REQ-0418`][req418] records.
+- Whether a session that passes through the service can move to a direct path while it runs is design.
+- Every check runs on the reference computer, which is owned, as processes and a stand-in service that the tests start.
+- The ten minutes and the 10 seconds of the checks are the project's own figures.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-net]: ../../../research/topics/techniques/R2-09-netplay.mdx#transport-discovery-and-nat
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req199]: ../../project-and-engineering/money-hosting-and-takedowns/REQ-0199-lose-only-the-feature-when-a-service-ends.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req418]: REQ-0418-join-a-session-by-a-short-code.mdx

@@ -1,0 +1,79 @@
+---
+id: REQ-0416
+title: Let others watch a session
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Let others watch a session
+
+## Statement
+
+Rustalgia could let a person whom the player who started an online session has accepted watch it,
+seeing the same result at every frame as the players and sending no input.
+
+## Rationale
+
+- People watch games as well as play them, and a session already sends what a watcher needs (inference; this file's).
+  The research finds it cheap: "Spectators are cheap wherever they exist,
+  because they consume only confirmed inputs" ([`R2-09`][r209-desync]).
+- Three of the programs and libraries studied have it.
+  In one a watcher "receives all the same data but sends none", in another watching is treated "as a port",
+  and a third has a session for watchers "that catches up when more than 10 frames behind" ([`R2-09`][r209-desync]).
+- A watcher is a stranger to the game like any other peer.
+  One studied program "refuses a state from a client or spectator" ([`R2-09`][r209-peer]).
+- Source: [`REQ-0358`][req358], whose notes left watching to this file; [`R2-09`][r209-desync]; [`R2-09`][r209-peer].
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia in a session and a third that its starter has accepted as a watcher,
+  each with the same test program, when the two play for ten minutes,
+  then the third reports the same result at every frame as the two.
+- Given the same two copies given the same recorded input in a session with no watcher, when the runs are compared,
+  then the two report the same result at every frame with the watcher as without.
+- Given the third copy ended without warning, when ten seconds have passed, then the two have not stood still for it,
+  and both report the same result at every frame.
+- Given a build in which the third copy's result differs from the two's at any frame, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, here with people who only watch.
+- Needs [`REQ-0097`][req97]: nobody watches unless the player who started the session accepted them.
+- Needs [`REQ-0098`][req98]: a state is sent only to someone who has every game it holds.
+- Needs [`REQ-0096`][req96]: what a watcher sends is refused where the watcher has no right to send it.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0358`][req358], whose notes name "watching a session" as detail.
+- Whether a watcher runs the game on their own device from the players' input, or is sent a picture and sound,
+  is design; the research's summary favours "sending only inputs" ([`R2-09`][r209-sum]).
+  [`REQ-0095`][req95] and [`REQ-0098`][req98] bind either choice.
+- That a watcher's input is refused, that only an accepted person watches,
+  and that no state goes to a watcher without the game, are checked by [`REQ-0096`][req96], [`REQ-0097`][req97],
+  and [`REQ-0098`][req98]; they are not checked again here.
+- How far behind the players a watcher may be, and how many may watch, are design.
+- A watcher whose messages are refused again and again is dropped as [`REQ-0420`][req420] has it.
+- The checks run as three processes on the reference computer, which is owned, with the project's own test programs.
+- The ten minutes and the ten seconds of the checks are the project's own figures.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r209-desync]: ../../../research/topics/techniques/R2-09-netplay.mdx#desyncs-handshakes-and-spectators
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[r209-sum]: ../../../research/topics/techniques/R2-09-netplay.mdx#summary
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req420]: REQ-0420-drop-a-player-whose-messages-are-refused-and-keep-the-session.mdx

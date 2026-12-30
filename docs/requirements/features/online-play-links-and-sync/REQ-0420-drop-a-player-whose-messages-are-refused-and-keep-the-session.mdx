@@ -1,0 +1,81 @@
+---
+id: REQ-0420
+title: Drop a player whose messages are refused, and keep the session
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: could
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Drop a player whose messages are refused, and keep the session
+
+## Statement
+
+In an online session Rustalgia could drop a player or a watcher from whom it has refused 10 messages within one minute,
+showing the reason to everyone and going on for the rest.
+
+## Rationale
+
+- [`REQ-0096`][req96] has Rustalgia refuse what a sender has no right to send, and left open what the session then does.
+- The programs studied answer a bad message by ending the connection.
+  One "disconnects a sender that does not own that pad" ([`R2-09`][r209-lock]),
+  and another "closes a connection whose declared length exceeds its 1,500,000-byte buffer" ([`R2-09`][r209-peer]).
+- Where nothing is checked, one player can act as another: in one program "a member could forge a sender"
+  (an inference of the note, [`R2-09`][r209-peer]).
+- A single bad message may be damage on the way and not ill will, so one alone drops nobody;
+  a sender who keeps on is dropped, so that the others are not held up by it (the project's judgement).
+- Source: [`REQ-0096`][req96], whose notes left this to this file; [`REQ-0358`][req358]; [`R2-09`][r209-lock];
+  [`R2-09`][r209-peer].
+  No research note gives a count; the 10 messages and the minute are the project's first figures.
+
+## Acceptance criteria
+
+- Given three copies of Rustalgia in a session,
+  when the test has the third send one message that carries input for a controller it does not own,
+  then the third is not dropped, and the session goes on for all three.
+- Given that session, when the third sends 10 such messages within one minute,
+  then within 5 seconds the third is out of the session, each of the three says that it was dropped and why,
+  and the other two report the same result at every frame for the minute that follows.
+- Given that session, when the third sends 9 such messages in one minute and none in the next, then it is not dropped.
+- Given two copies in a session and a watcher, when the watcher sends 10 messages that are refused within one minute,
+  then the watcher is dropped, and the two play on.
+- Given a session of two in which the second is dropped, when 5 seconds have passed,
+  then the first has said why and goes on working.
+- Given a build in which the third copy is still in the session a minute after its tenth refused message,
+  when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: an online session, here with a peer that sends what it should not.
+- Needs [`REQ-0096`][req96]: what is refused, and that nothing which arrives is trusted.
+- Needs [`REQ-0342`][req342]: saying what happened and why.
+
+## Notes
+
+- Proposed as `provisional`: the 10 messages and the minute are first figures, which the design confirms or replaces.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `could`.
+- This takes the hand-over of [`REQ-0096`][req96]: "Whether a session goes on after a refused message is for RQ2-21".
+- That a refused message changes nothing in the game is [`REQ-0096`][req96]'s, and is not said again here.
+- A message that is only late or lost is not a refused message;
+  the first check of [`REQ-0358`][req358] has a session play on through loss.
+- Whether a dropped player may ask to join again is design; [`REQ-0097`][req97] has the starter accept them again.
+- What the game does once a player is dropped follows [`REQ-0414`][req414]: the controller stays plugged in, untouched,
+  or the session ends with its reason.
+- The checks run as up to three processes on the reference computer, which is owned,
+  with the project's own test programs.
+- The 5 seconds, the 9 messages, and the minute that follows are the project's own figures.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r209-lock]: ../../../research/topics/techniques/R2-09-netplay.mdx#lockstep-and-host-authoritative-input
+[r209-peer]: ../../../research/topics/techniques/R2-09-netplay.mdx#untrusted-input-from-peers
+[req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
+[req97]: ../../legal-privacy-and-security/network-features/REQ-0097-let-in-only-whom-the-host-accepted.mdx
+[req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req414]: REQ-0414-tell-every-player-when-one-cannot-go-on-and-wait-at-most-30-seconds.mdx

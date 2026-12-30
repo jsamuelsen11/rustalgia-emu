@@ -1,0 +1,88 @@
+---
+id: REQ-0412
+title: Leave the player's save data alone when a recording plays
+category: features
+subcategory: rewind-run-ahead-and-replay
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Leave the player's save data alone when a recording plays
+
+## Statement
+
+Rustalgia must leave the player's own [save data][g-save] for a game as it was before a recording of
+that game was played back.
+
+## Rationale
+
+- A recording's result depends on what the game found in its save memory at the start.
+  [`REQ-0128`][req128] lists "the starting contents" among what a recording carries or names,
+  and the studied emulator made for recordings lets one start "from saved cartridge memory" ([`R1-64`][r164-movie]).
+  A playback that started from the player's own save would give another result (inference; this file's).
+- A game that is played back saves when the recorded play saved.
+  Written to the player's own save, that would put the recording's progress over the player's,
+  and watching a recording would cost a player their game (inference; this file's).
+- Source: [`REQ-0352`][req352], whose notes left this to this file; [`REQ-0128`][req128]; [`R1-64`][r164-movie].
+  No research note says what a playback does with a player's save; that it is left alone is the project's judgement.
+
+## Acceptance criteria
+
+- Given a test program for which the player has save data P,
+  and a recording made from empty save memory in which the program saves Q,
+  when the recording is played back to its end, then the player's save data in storage is P, byte for byte.
+- Given the first playback stopped by the player half-way, when the game is next started from its file,
+  then the program finds P.
+- Given Rustalgia ended without warning in the middle of the first playback,
+  when it is started again and the game is started from its file, then the program finds P.
+- Given the same cases on a console that saved to a memory card, and on one that kept saves in storage of its own,
+  when the recording is played back, then the same holds for the card and for the storage.
+- Given a build in which Q is in the player's save data after the first playback, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0352`][req352]: playing a recording back, whose effect on save data this file settles.
+- Needs [`REQ-0128`][req128]: the starting contents that a recording carries or names.
+
+## Notes
+
+- That a playback starts from the contents its recording carries or names, and gives the recorded result,
+  is asked by [`REQ-0128`][req128] with [`REQ-0352`][req352]; this file adds only what happens to the player's own save.
+- [`REQ-0239`][req239] has a game's save data in storage within five seconds of the game writing it.
+  This file reads that as binding the player's save data in play of their own,
+  and not what a game writes while a recording of it is played back, which is given up.
+- Not proposed as `provisional`: every check runs on the reference computer, which is owned,
+  with the project's own test programs.
+- The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `must`.
+- It is a `must` that serves a `could`: it binds any build that plays a recording back,
+  as [`REQ-0362`][req362] binds any build that loads a filter.
+  The pairing is listed for the review item RQ3-01.
+- This takes the hand-over of [`REQ-0352`][req352], which named "what a playback does with the game's own save data".
+- What the game saves during a playback is given up when the playback ends; where it is held meanwhile is design.
+- Whether the saves of a recording that is being made become the player's own is design.
+  A recording made from the player's own save carries or names that save as its starting contents,
+  as [`REQ-0128`][req128] asks.
+- A recording that names starting contents which are missing is refused, as [`REQ-0352`][req352] has it.
+- A [save state][g-state] that the player loads and an online session are other cases;
+  [`REQ-0238`][req238] holds the first.
+- ADR 0011 keeps a game's save data out of a state's file.
+- ADR 0017 has the battery save flushed to its own file when Rustalgia ends at a failure.
+  The third check of this file holds only if that flush does not write a playback's save over the player's;
+  the ADR names no such exception, and the point is listed for the review of the ADRs.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[g-state]: ../../../glossary/terms.mdx#save-state
+[r164-movie]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#input-movies-and-determinism
+[req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
+[req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
+[req352]: REQ-0352-record-play-and-play-it-back.mdx
+[req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
