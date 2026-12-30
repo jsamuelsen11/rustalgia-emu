@@ -16,7 +16,8 @@ date: 2026-12-29
 
 For the Game Boy and the Game Boy Color,
 Rustalgia must emulate every kind of memory controller that a cartridge's header can name, with the save memory,
-the clock, the rumble motor, the tilt sensor, and the camera that those controllers carried.
+the clock, the rumble motor, the tilt sensor, and the camera that those controllers carried,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
 
 ## Rationale
 
@@ -50,13 +51,13 @@ the clock, the rumble motor, the tilt sensor, and the camera that those controll
   and it reads the value, then it reads what it wrote.
 - Given a test program for a kind with a clock, when it reads the clock twice with a stated emulated time between,
   then the two readings differ by that time.
-- Given a test program for the kind with a motor, and one for the kind with a tilt sensor fed a recorded movement,
-  when each runs, then the first reports the motor started and stopped as on the real cartridge,
-  and the second reads the values recorded for that movement.
-- Given a test program for the camera's cartridge, and a picture given as the camera's source,
-  when the program takes a picture twice from that source, then it reads the same recorded bytes both times.
-- Given the same program on a device with no camera, when it takes a picture,
-  then a stated substitute picture feeds it and the program goes on.
+- Given each kind that carries a sensor, the tilt sensor and the camera,
+  and a test program for it fed a recorded source, when the program reads the sensor twice from that source,
+  then it reads the values recorded for the source both times.
+- Given a test program for the kind with a motor, when it starts the motor and then stops it,
+  then the command to start and the command to stop are sent, in that order.
+- Given a build that answers a program for one kind of controller as another kind would, when the second check runs,
+  then the check fails.
 
 ## Dependencies
 
@@ -78,7 +79,8 @@ the clock, the rumble motor, the tilt sensor, and the camera that those controll
   because [`REQ-0177`][req177] allows only two reasons to leave a cartridge's hardware out,
   and a lower priority is neither.
   The list the owner agreed to had it as a `should` with the printer; it is moved here and listed for the owner.
-  It is fed at least from a substitute picture; a live feed from the device's camera is [`REQ-0181`][req181]'s.
+  It is fed at least from a substitute picture, as the fourth check of [`REQ-0177`][req177] asks of a sensor;
+  a live feed from the device's camera is [`REQ-0181`][req181]'s.
 - Some controllers carry an infrared light of their own;
   the research records one emulator "linking with a Color cartridge's infrared" ([`R1-31`][r131-offer]).
   It is part of its controller here, so a game finds it; light passing between two consoles is a link,
