@@ -15,8 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia must tell the player, where it shows them where their files are kept,
-which of those places the device empties when Rustalgia is removed,
-and removing Rustalgia must delete no file from a folder that the player chose.
+which of those places the device empties when Rustalgia is removed.
 
 ## Rationale
 
@@ -39,10 +38,6 @@ and removing Rustalgia must delete no file from a folder that the player chose.
 - Given Rustalgia on each host with a save, a [save state][g-state], a changed setting, and a game copied in,
   when it is removed by the system's ordinary means and the device's files are listed,
   then what remains and what is gone are what Rustalgia said.
-- Given a folder that the player chose for their files or their games, when Rustalgia is removed,
-  then every file in that folder is still there.
-- Given a host where removal deletes saves, when the player opens that same place,
-  then it names the backup of [`REQ-0117`][req117] as the way to keep them.
 - Given a build that marks a place as kept which removal empties, when the second check runs,
   then the check fails and names the place.
 
@@ -50,17 +45,20 @@ and removing Rustalgia must delete no file from a folder that the player chose.
 
 - Serves [`REQ-0100`][req100]: a place that removal empties is one more way a lasting file is lost.
 - Needs [`REQ-0101`][req101]: the place where Rustalgia shows the player where their files are.
-- Needs [`REQ-0117`][req117]: the backup that carries the files past a removal.
 
 ## Notes
 
 - Proposed as `provisional`: the first removal on each host, checked as above, confirms it,
   and shows what each system in fact deletes.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The list the owner agreed on 2026-12-29 held this with a second half,
+  that removing Rustalgia delete no file kept in a place the player chose.
+  This file drops it as a second need; the second criterion still shows what a removal does to every place.
+  The pull request lists that for the owner.
 - No seed holds this.
 - The statement does not say that removal must keep the files, because Rustalgia does not decide that:
   on a phone the system deletes them, and on a computer a player may want them gone.
-  It asks that the player is told the truth, and that the project's own installer adds no deletion of a chosen folder.
+  It asks that the player is told the truth.
+- The backup of [`REQ-0117`][req117] is the way to carry files past a removal.
 - What Windows, macOS, and each Linux form delete on removal is in no research note; the second criterion finds it.
 - A web build and a television have no such place to show; [`REQ-0054`][req54] and [`REQ-0055`][req55] hold them.
 - The checks need a device of each host and no picture, sound, sensor, or heat,

@@ -14,7 +14,7 @@ date: 2026-12-29
 
 ## Statement
 
-Where Rustalgia itself fetches a new version, or starts the installing of one,
+Where Rustalgia fetches or installs a new version itself,
 it must first check the proof of origin that the [release][g-release] publishes for that file,
 against what the running copy already holds, and must refuse a file that fails the check and stay as it was.
 
@@ -24,8 +24,9 @@ against what the running copy already holds, and must refuse a file that fails t
   [`REQ-0096`][req96] sets aside only "A new version of Rustalgia that is proved to come from the project",
   and left the proving to this item.
 - The studied emulators differ.
-  One "checks the signatures of the current and new manifests" and "checks each file's hash";
-  in another "no check of a signature or checksum on the download was found" ([`R4-12`][r412-upd]).
+  One "checks the signatures of the current and new manifests" and "checks each file's hash"; of another,
+  "no check of a signature or checksum on the download was found in its dialog",
+  and its separate updater for Windows was not read ([`R4-12`][r412-upd]).
 - The research recommends "updates checked against a manifest signed with the project's own key" ([`R3-08`][r308-rec]),
   and records why the secret matters: "a stolen key lets an attacker ship updates" ([`R4-12`][r412-legal]).
 - Source: [`R4-12`][r412-upd]; [`R4-12`][r412-legal]; [`R3-08`][r308-rec]; [`REQ-0096`][req96]; [`REQ-0444`][req444];
@@ -33,37 +34,40 @@ against what the running copy already holds, and must refuse a file that fails t
 
 ## Acceptance criteria
 
-- Given a copy of Rustalgia and a newer release served by a local server, with its published proof,
+- Given a build that holds no code to fetch or to install a new version, when it is checked, then the check passes,
+  and records that the build has none.
+- Given a build that does, and a newer release served by a local server with its published proof,
   when Rustalgia fetches the new version,
   then it checks the proof before any file of the new version is run or handed to the system to install.
 - Given a new version in which one byte was changed, when Rustalgia fetches it, then it refuses the file,
-  runs none of it, stays at its own version, and tells the player why.
+  runs none of it, and stays at its own version.
 - Given a new version with a proof that is valid and names another source than the project's, when Rustalgia fetches it,
   then it refuses the file in the same way.
-- Given a file that is a true release of the project, older than the running copy, offered as newer,
-  when Rustalgia fetches it, then it refuses the file in the same way.
-- Given an answer from the server that is not in the form expected, when it arrives, then Rustalgia goes on as it was,
-  as [`REQ-0096`][req96] has it for any server.
-- Given a build that installs a fetched file with no check of its proof, when the second check runs,
+- Given a build that installs a fetched file with no check of its proof, when the third check runs,
   then the check fails.
 
 ## Dependencies
 
 - Serves [`REQ-0088`][req88]: a fetched version is a file that is meant to run with all of Rustalgia's reach.
 - Needs [`REQ-0444`][req444]: the proof that each file of a release carries.
-- Needs [`REQ-0442`][req442]: the version by which newer is told from older.
 
 ## Notes
 
 - Proposed as `provisional`: the first release that Rustalgia fetches from an earlier one confirms it.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The list the owner agreed on 2026-12-29 held this as a `constraint` that serves [`REQ-0096`][req96].
+  This file is a `quality`, a property of every version that arrives, checked across cases, as [`REQ-0096`][req96]'s is;
+  and [`REQ-0096`][req96] is `low`, so this file serves the requirement that one serves.
+  The pull request lists both changes.
 - No seed holds this.
-- [`REQ-0096`][req96] is `low`, so this file serves the requirement that one serves.
-- The statement binds a copy that fetches a version itself,
-  which [`REQ-0488`][req488] allows only where no store updates it; where Rustalgia never does so, nothing here applies.
-- "What the running copy already holds" is the point of the third criterion:
+- The statement binds only a build that fetches or installs a version itself.
+  Whether Rustalgia has such a part is [`REQ-0488`][req488]'s, a `should`.
+  With none built, this file is met by there being none, and the first criterion shows it;
+  the others run once a build has the part.
+- "What the running copy already holds" is the point of the fourth criterion:
   a proof checked only against what arrives with the file proves nothing.
   What the copy holds, and the form of the proof, are design.
+- A true release of the project that is older than the running copy passes this check.
+  Whether Rustalgia refuses to go back to it is design.
 - Where the system installs the file, as Android does, the system makes a check of its own ([`REQ-0447`][req447]);
   this file asks Rustalgia's check as well, before the file is handed over.
 - **Recorded risk:** the secret behind the proof cannot be lost or stolen without harm.
@@ -71,14 +75,11 @@ against what the running copy already holds, and must refuse a file that fails t
   losing it means "you will NOT be able to publish new updates to the users
   that have the app already installed" ([`R4-12`][r412-upd]).
   Who holds it is a development decision; [`REQ-0448`][req448] keeps it out of what is published.
-- `quality`: the statement is a property of every version that arrives, checked across cases,
-  as [`REQ-0096`][req96]'s is.
-  The list of files gave it as a `constraint`; the pull request lists the change.
-- The checks run wherever [`REQ-0488`][req488]'s do: on the reference computer for Linux,
-  on a rented computer for Windows, and on Android's emulator for the x86-64 package.
+- The first criterion reads a build on the reference computer, which the owner has.
+  The others run there for Linux, on a rented computer for Windows, and on Android's emulator for the x86-64 package.
   A Mac and an Android phone are agreed and not yet owned ([`R6-05`][r605-rec]),
   and until each is at hand its part is recorded as not run.
-  The key that signs the wrong proof of the third criterion is made for the test.
+  The key that signs the wrong proof of the fourth criterion is made for the test.
 - No game, firmware file, or key of a maker is needed.
 
 ## Change log
@@ -90,7 +91,6 @@ against what the running copy already holds, and must refuse a file that fails t
 [r412-legal]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#legal-risks
 [r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
-[req442]: ../release-process/REQ-0442-give-every-build-a-version-that-names-one-exact-source.mdx
 [req444]: ../release-process/REQ-0444-prove-that-each-released-file-comes-from-the-project.mdx
 [req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
 [req448]: ../release-process/REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx

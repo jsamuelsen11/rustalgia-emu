@@ -14,8 +14,8 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia must be offered for Android only by routes whose package, as a player receives it,
-is signed by the project's own signing identity, the same one on every route.
+Rustalgia must be offered for Android only by routes that hand a player the package
+that the project's own signing identity signed, the same one on every route.
 A signing identity is what [`REQ-0447`][req447] defines.
 
 ## Rationale
@@ -34,15 +34,13 @@ A signing identity is what [`REQ-0447`][req447] defines.
 
 ## Acceptance criteria
 
-- Given a [release][g-release] and each route that offers it for Android,
-  when the package that the route hands to a player is fetched and its signing identity is read from the package,
-  then the identity is the project's, and the same on every route.
-- Given a route that hands out a package signed by any other identity, when the routes of a release are checked,
-  then the check fails until Rustalgia is no longer offered by that route.
-- Given a store's copy that holds code which the project did not build, added by the store on the project's behalf,
-  when it is compared with the project's own package, then the check fails.
-- Given a route whose package cannot be fetched because the project has no account or listing there yet,
-  when the release is checked, then that route's check is recorded as not run, with that reason.
+- Given a [release][g-release] and, for each route that it names for Android,
+  the package that the project publishes there or hands to that route's store,
+  when the signing identity is read from each package, then it is the project's, and the same in all of them.
+- Given each route that a release names for Android, when the project's record of that route is read,
+  then it says that the route hands players the package the project signed, and no other.
+- Given a route with no such record, or one recorded as handing out a package that another identity signed,
+  when the routes of a release are checked, then the check fails.
 
 ## Dependencies
 
@@ -51,15 +49,19 @@ A signing identity is what [`REQ-0447`][req447] defines.
 
 ## Notes
 
-- Proposed as `provisional`: the first Android package offered by two routes, fetched from each and compared,
-  confirms it.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- Proposed as `provisional`: the first Android release offered by two routes confirms it.
+- The list the owner agreed on 2026-12-29 held this as serving [`REQ-0447`][req447].
+  That file is `low`, so this one serves the `high` requirement beside it that it exists for;
+  the pull request lists the change.
 - No seed holds this; [`REQ-0447`][req447] left to this item "whether one key serves every place
   that a package is offered" and "a store's own signing".
-- [`REQ-0447`][req447] is `low`, so this file serves the `high` requirement beside it that it exists for.
+- No check here reads a store's own copy, which only an account in that store could fetch.
+  The checks read what the project publishes and hands over, and its record of what each route does with it.
+  The record is the project's word; anyone with a copy from a route can read its signer.
 - A route that signs its own copy is one that Rustalgia is not offered by, and that is all this file asks.
-  One collection of free software publishes a developer's own signed package only "once its rebuild matches the
-  developer's byte for byte apart from the signature" ([`R3-06`][r306-fd]).
+  One collection of free software "can publish the developer-signed APK, alone or beside its own,
+  once its rebuild matches the developer's byte for byte apart from the signature" ([`R3-06`][r306-fd]).
+  Beside its own, it still hands out a copy that it signed, so only "alone" meets this file.
   Whether Rustalgia's build can be made again so is [`REQ-0450`][req450]'s, a `should`; until it can,
   this file is met by not being offered there, and it does not lean on that file.
 - **Recorded risk:** Google's store signs for the developer.
@@ -69,9 +71,8 @@ A signing identity is what [`REQ-0447`][req447] defines.
 - **Legal risk:** Google's store offers to "create modified APKs and sign them on your behalf".
   Turned on for Rustalgia it "would add code with no Corresponding Source and stop modified copies running,
   a further restriction under section 10" of the licence (inference, in [`R3-06`][r306-keys]).
-  The third criterion fails a copy so changed, and [`REQ-0077`][req77] holds the limit itself.
-- The checks read packages on the reference computer, which the owner has; no phone is needed.
-  Fetching a store's copy needs an account and a listing in that store, which the project does not have yet.
+  Turning it on would be the project's own act; [`REQ-0077`][req77] holds the limit, and no criterion here tests it.
+- The checks run on the reference computer, which the owner has; no phone is needed.
 - `constraint`: the statement binds where the project offers Rustalgia, and is kept by a rule the project follows.
 - No game, firmware file, or key of a maker is needed.
 

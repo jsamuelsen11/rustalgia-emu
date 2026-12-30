@@ -53,16 +53,16 @@ that the system installs and removes, and in a form that runs from where the pla
 ## Notes
 
 - Proposed as `provisional`: the first release for each of the two systems confirms it.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The list the owner agreed on 2026-12-29 held this file as also settling the list of Linux channels
+  that [`REQ-0191`][req191] asks about.
+  This file names no package format and no store, and settles no such list; the pull request lists that for the owner.
 - No seed holds this; [`REQ-0027`][req27] and [`REQ-0028`][req28] left to this item how Rustalgia is installed
   and packaged.
-- The statement names no package format and no store.
-  Which ones are used is a development decision,
+- Which package formats and stores are used is a development decision,
   which the research leaves to an ADR on distribution that does not exist yet.
-  So this item writes no list of the Linux channels that [`REQ-0191`][req191] asks about: that list is the ADR's,
-  and the pull request says so.
-- A Mac is left out: a Mac build comes as one notarised file ([`REQ-0445`][req445]),
-  and the research offers no second form for it.
+- A Mac is left out: a Mac build comes as a notarised build ([`REQ-0445`][req445]),
+  and this item read no note that gives a second form for it.
+  The research's note on the Mac was read for its lines on signing only.
 - The research records limits of each Linux form that the first build has to meet:
   a single file of one kind "needs FUSE on the host",
   and a form that runs shut off from the computer is handed files one by one ([`R3-07`][r307-app]; [`R3-07`][r307-o1]).

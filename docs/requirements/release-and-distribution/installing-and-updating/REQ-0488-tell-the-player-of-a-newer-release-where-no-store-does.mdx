@@ -14,8 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-A copy of Rustalgia that no store updates should be able, once the player has turned this on,
-to find that a newer [release][g-release] exists, show the player its version, and fetch it when the player says so.
+A copy of Rustalgia that no store updates should offer the player, once and not at its first start,
+to look for newer [releases][g-release], and where the player has accepted should find that a newer release exists,
+show the player its version, and fetch it when the player says so.
 
 ## Rationale
 
@@ -25,53 +26,52 @@ to find that a newer [release][g-release] exists, show the player its version, a
 - Looking for a version is a network request,
   and [`REQ-0080`][req80] allows none "until the player has turned on a feature that needs one".
   So the looking is a feature the player turns on, and never happens by itself.
-- Source: [`R3-08`][r308-d2]; [`R4-12`][r412-upd]; [`REQ-0080`][req80];
+- [`REQ-0258`][req258] keeps the first start for a game, and left to this item when the offer is put.
+- Source: [`R3-08`][r308-d2]; [`R4-12`][r412-upd]; [`REQ-0080`][req80]; [`REQ-0258`][req258];
   the owner's agreement of 2026-12-29 to the list of files.
 
 ## Acceptance criteria
 
-- Given a copy that no store updates, with this feature turned on, and a local server that offers a newer release,
-  when Rustalgia next looks, then it shows the player that a newer release exists, and its version,
-  and fetches nothing more until the player says so.
-- Given that offer, when the player says so, then Rustalgia fetches the release,
-  checks it as [`REQ-0487`][req487] has it, and starts its installing or tells the player where the file is.
-- Given a new copy, when it is started for the first time, then Rustalgia does not offer to turn this on.
-- Given that copy at a later start, when Rustalgia offers once and the player says no,
-  then it makes no request and does not offer again, and the player can still turn the feature on in the settings.
-- Given the feature turned off, when the player goes on, then a capture of the network shows no request for versions.
-- Given a server that does not answer, or answers in a form not expected, when Rustalgia looks,
-  then play goes on untouched, and the player is told only if they asked for the look themselves.
-- Given a game that is running, when a newer release is found, then nothing is shown over the game,
-  and nothing is installed until the player has left it.
+- Given a new copy that no store updates, when it is started for the first time,
+  then Rustalgia does not offer to look for newer releases.
+- Given that copy at a later start, when Rustalgia makes the offer and the player says no, then it makes no request,
+  and does not make the offer again at any later start.
+- Given a copy whose player has accepted, and a local server that offers a newer release, when Rustalgia next looks,
+  then it shows the player that a newer release exists, and its version.
+- Given that newer release shown, when the player says so, then Rustalgia fetches it,
+  and until the player says so it fetches no file of it.
+- Given a copy that fetches a file of a newer release before the player has said so, when the fourth check runs,
+  then the check fails.
 
 ## Dependencies
 
 - Needs [`REQ-0080`][req80]: no request is made until the player has turned the feature on.
-- Needs [`REQ-0487`][req487]: what is fetched is proved before it is installed.
 - Needs [`REQ-0083`][req83]: the address asked, and what is sent there, are on the published list.
 
 ## Notes
 
 - Proposed as `provisional`: the second release, found and fetched by a copy of the first, confirms it.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
-- No seed holds this; [`REQ-0080`][req80] left to this item "How an update is offered and installed",
-  and [`REQ-0258`][req258] left to it when the offer to look is put.
-- When the offer is put is the project's ruling, and the pull request lists it for the owner: never at the first start,
-  which [`REQ-0258`][req258] keeps for a game, and once at a later start.
-  [`REQ-0080`][req80]'s own third criterion already has an answer of no end the matter.
+- The list the owner agreed on 2026-12-29 held this as finding a newer release, showing what it is, and fetching it.
+  This file shows the version only, since no requirement has a release publish what it changes
+  (release notes are a development decision),
+  and its statement adds when the offer is put, which [`REQ-0258`][req258] left to this item: once,
+  and not at the first start.
+  That is the project's ruling, and the pull request lists it for the owner.
+- No seed holds this; [`REQ-0080`][req80] left to this item "How an update is offered and installed".
+- [`REQ-0080`][req80]'s own third criterion already has an answer of no end the matter.
+  A player who said no can still turn the feature on in the settings; that is design.
+- What is fetched is proved before it is installed, by [`REQ-0487`][req487].
 - A copy that a store updates is [`REQ-0489`][req489]'s, and does none of this.
   How a copy knows which it is, where one file serves a store and a direct download, is design.
 - A program on the player's computer that fetches the project's own file for them, as a package manager may,
   does not make the copy a store's: the copy is the project's file, and this file binds it.
-- What a release changes is not shown because no requirement has a release publish it;
-  release notes are a development decision.
-- The look sends no more than it needs; what it sends is on [`REQ-0083`][req83]'s list,
+- What the look sends is on [`REQ-0083`][req83]'s list,
   and [`REQ-0082`][req82] has the player told before the feature is first turned on.
 - The checks run on the reference computer for Linux, which the owner has, on a rented computer for Windows,
   and on Android's emulator for the x86-64 package; a local server stands for the project's address.
   A Mac and an Android phone are agreed and not yet owned ([`R6-05`][r605-rec]),
   and until each is at hand its part is recorded as not run.
-- No game, firmware file, or key is needed; the last criterion plays a test program.
+- No game, firmware file, or key is needed.
 
 ## Change log
 

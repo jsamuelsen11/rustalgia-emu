@@ -5,7 +5,7 @@ category: release-and-distribution
 subcategory: store-builds
 level: low
 priority: should
-kind: quality
+kind: functional
 status: draft
 date: 2026-12-29
 ---
@@ -17,6 +17,7 @@ date: 2026-12-29
 Where a store hands players a file other than the one the project gave it,
 each [release][g-release] of Rustalgia should publish what lets anyone check, with a publicly available tool,
 that the store's copy holds exactly the code that the project built.
+A store's copy is the file that a store hands a player.
 
 ## Rationale
 
@@ -33,13 +34,14 @@ that the store's copy holds exactly the code that the project built.
 
 ## Acceptance criteria
 
-- Given a release and each store that hands players a file other than the project's,
+- Given a release and each store that it names as handing players a file other than the project's,
   when what the release publishes is read, then it holds what the check of that store's copy needs,
   or says that the store gives no means to make one.
-- Given a copy fetched from such a store, when a publicly available tool checks it against what the release publishes,
+- Given the file that the project handed such a store,
+  when a publicly available tool checks it against what the release publishes,
   on a computer that holds no secret of the project, then the check passes.
-- Given such a copy in which one byte of code was changed, when the same check runs, then it fails.
-- Given a store that changes the file and a release that publishes nothing for it and says nothing of it,
+- Given that file with one byte of its code changed, when the same check runs, then it fails.
+- Given a release that names such a store, publishes nothing for it, and says nothing of it,
   when the release is checked, then the check fails.
 
 ## Dependencies
@@ -49,22 +51,25 @@ that the store's copy holds exactly the code that the project built.
 
 ## Notes
 
-- Proposed as `provisional`: the first copy fetched from a store that changes the file confirms it,
+- Proposed as `provisional`: the first release offered through a store that changes the file confirms it,
   and shows whether the means the research names works for Rustalgia's package.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- The list the owner agreed on 2026-12-29 held this as a `quality`.
+  This file is `functional`: its statement names an output, something published; the pull request lists the change.
 - No seed holds this; [`REQ-0441`][req441] left "A copy that a store signs again and hands to players" to this item.
-- A store's changed copy is not a file of the release, as the glossary's entry for "release" says;
-  the file the project hands the store is, and the requirements on a release's files bind that one.
+- No check here reads a store's copy, which only an account in that store could fetch.
+  The checks show that what the release publishes fits the file the project handed over, and fails a changed one;
+  anyone who holds a store's copy can then make the check that the statement is for.
+- A store's copy that differs from the project's file is not a file of the release, in the glossary's sense:
+  the project does not publish it.
+  The requirements on a release's files bind the file that the project made.
 - Android does not make this check itself when it installs ([`R3-06`][r306-keys]); it is for whoever wants to make it.
 - That Apple's store gives no such means for the copies it hands out is from memory; no note says either way.
   The first criterion lets the release say so.
-- On Android, [`REQ-0482`][req482] already keeps Rustalgia off a route whose package another party signed;
+- On Android, [`REQ-0482`][req482] already keeps Rustalgia off a route whose package another identity signed;
   this file is for a store that keeps the project's signature and still hands out a different file,
   and for the systems where a store always signs.
-- The first, third, and fourth criteria run on the reference computer, which the owner has.
-  The second needs a copy from the store, and so an account and a listing there;
-  until the project has them it is recorded as not run.
-- No game, firmware file, or key of a maker is needed.
+- Every check runs on the reference computer, which the owner has.
+  No game, firmware file, or key of a maker is needed.
 
 ## Change log
 

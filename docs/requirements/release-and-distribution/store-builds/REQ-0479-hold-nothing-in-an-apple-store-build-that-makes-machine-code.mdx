@@ -21,62 +21,64 @@ and must ask the system for no memory that it can run code from.
 
 ## Rationale
 
-- Apple gives no emulator the means: "on iOS Apple grants executable memory to no emulator on any distribution channel"
-  ([`R3-01`][r301-rec]).
+- The research found no way for such a build to make code:
+  "on iOS Apple grants executable memory to no emulator on any distribution channel" ([`R3-01`][r301-rec]).
+  That is an inference for the iPhone and the iPad, and a search for the Apple television,
+  as [`REQ-0039`][req39] records from [`R3-01`][r301-mem].
 - Code that is present and unused is a danger of its own.
-  Apple's guideline 2.5.19 bars hidden, dormant, or undocumented features, and names the penalty:
-  "grounds for removal of your app from the App Store
-  and termination of your developer account" ([`R3-03`][r303-guide]).
+  Apple's guideline 2.5.19 bars hidden, dormant, or undocumented features, and says:
+  "Attempting to hide undocumented features in your app binary, such as through code obfuscation or other methods,
+  is grounds for removal of your app from the App Store
+  and termination of your developer account." ([`R3-03`][r303-guide]).
   So "2.5.19 makes a dormant recompiler a review risk" ([`R3-01`][r301-rec]).
 - The research has such code kept "behind a build feature that store builds never enable" ([`R6-03`][r603-c5]).
-- Source: [`R6-03`][r603-c5]; [`R3-01`][r301-rec]; [`R3-03`][r303-guide];
-  the owner's decision of 2026-12-29 on what the seed forbids.
+- Source: [`R6-03`][r603-c5]; [`R3-01`][r301-rec]; [`R3-01`][r301-mem]; [`R3-03`][r303-guide];
+  the owner's decision of 2026-12-29 on the one case of issue 264.
 
 ## Acceptance criteria
 
-- Given a build for Apple's store, when the list of the parts built into it is read from the build itself,
-  as [`REQ-0451`][req451] has it carried,
-  then no part is one that the project's record marks as making machine code or as handing out memory to run code from.
-- Given the same build, when the permissions it asks of the system are read from its file,
-  then none is a permission to make or run code written while it runs.
-- Given that build on an iPhone, when a test program of each console it offers plays for one minute under a tool
-  that records every request to make memory runnable, then the tool records none.
-- Given a build for Apple's store into which a part that makes machine code was built, when it is checked,
-  then the check fails and names the part.
-- Given a build for another route that holds such a part, when it is checked, then this check passes.
-
-## Dependencies
-
-- Needs [`REQ-0451`][req451]: the list of parts that the first criterion reads from the build.
+- Given a build for Apple's store, when the permissions that it asks of the system are read from its file,
+  then none lets it run memory that it wrote.
+- Given the record of how that build was made, when the options it was built with are read,
+  then none turns on code that makes machine code or that hands out memory to run code from.
+- Given a build for Apple's store that was made with such an option turned on, when it is checked,
+  then the check fails and names the option.
+- Given a build for another route that was made with such an option turned on, when it is checked,
+  then this check passes.
 
 ## Notes
 
-- Proposed as `provisional`: the first build for Apple's store, read and run as above, confirms it.
+- Proposed as `provisional`: the first build for Apple's store, checked as above, confirms it,
+  and shows whether the two readings are enough to tell that the code is absent.
+  That a build's permissions can be read from its file by a tool is from memory.
 - This rewrites seed A-20, "Rustalgia's iPhone store builds must contain no recompiler", as what the build may hold,
   and names no module.
-  The seed is widened to the iPad and the Apple television,
-  where the research found no way either ([`R3-01`][r301-mem]); the pull request lists that for the owner.
-- The owner decided on 2026-12-29, on the one case of issue 264, that the seed and ADR 0013 do not disagree:
-  both forbid code that makes machine code, and an interpreter of any form stays allowed,
-  one that first turns a game's code into an intermediate form included.
-  ADR 0013 also holds the rule, as "An iPhone store build therefore holds no crate from Engines", and stands.
+- The list the owner agreed on 2026-12-29 held this as a need of an iPhone store build;
+  this file binds a build for the iPad and for the Apple television as well.
+  That is the project's judgement, and the pull request lists it for the owner.
+- The owner decided on 2026-12-29, on the one case of issue 264, that the seed and ADR 0013 do not disagree,
+  and that the ADR stands.
+  ADR 0013 holds the rule as "An iPhone store build therefore holds no crate from Engines",
+  and holds that "A cached or intermediate-form interpreter makes no host code",
+  so an interpreter of any form stays allowed.
+- The criteria read the build's file and the record of its making,
+  and not the list that [`REQ-0451`][req451] has a build carry: that list holds outside code only,
+  and the code this file forbids would be the project's own.
+  The seed's check read "the store build's feature list and binary".
 - Which consoles such a build then offers is [`REQ-0480`][req480]'s.
-- The first, second, fourth, and fifth criteria read a build's file.
-  Making that build needs a Mac, which the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]);
-  the third needs an iPhone as well, agreed in the same place.
-  Until each is at hand its checks are recorded as not run.
-  That a build's permissions can be read from its file by a tool is from memory.
-- The build also needs Apple's developer membership,
-  which the owner decided on 2026-12-29 is paid for when the first Mac or iPhone build is made, and not
-  before ([`REQ-0445`][req445]).
-- A marketplace in the European Union, Japan, or Brazil is held to the same rule by Apple's own check
-  ("The code rules for review and notarization are the same", [`R3-03`][r303-rec]).
-  Whether Rustalgia is offered there is a development decision; a build for one would be bound by this need,
-  and the statement is widened when one is made.
+- Making the build needs a Mac, which the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]).
+  Until it is at hand the checks are recorded as not run.
+- The build also needs Apple's developer membership.
+  [`REQ-0445`][req445] records the owner's decision of 2026-12-29 that a Mac build is notarised,
+  and that this implies paying for the membership when the first Mac or iPhone build is made, and not before.
+- A marketplace in the European Union, Japan, or Brazil is held to the same rule by Apple's own check:
+  "The code rules for review and notarization are the same" (inference, in [`R3-03`][r303-rec]).
+  Whether Rustalgia is offered there is a development decision.
+  A build for one is not bound by this statement as it stands; the statement is widened before one is made.
 - A build for a Mac is not bound: the statement names the three systems where the research found no way.
 - **Legal risk:** Apple may refuse or remove an emulator at its discretion, whatever the build holds.
   ADR 0019 records one such refusal, of another emulator, as a risk.
-- No game, firmware file, or key is needed; the third criterion plays test programs.
+- No device, game, firmware file, or key is needed.
 
 ## Change log
 
@@ -88,6 +90,7 @@ and must ask the system for no memory that it can run code from.
 [r303-rec]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#recommendation
 [r603-c5]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-5-the-execution-engines-seam
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx
 [req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
 [req451]: ../release-process/REQ-0451-carry-in-every-build-the-list-of-what-it-was-built-from.mdx
 [req480]: REQ-0480-offer-in-an-apple-store-build-every-console-that-plays-without-making-machine-code.mdx

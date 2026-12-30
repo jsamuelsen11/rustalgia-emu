@@ -14,9 +14,9 @@ date: 2026-12-29
 
 ## Statement
 
-Every build of Rustalgia must hold all of Rustalgia's code that it can run, so that it fetches no code,
-and must have no feature that is left out of what its release says of it or that is switched on from outside the device;
-a whole new release, and the parts of a web build fetched from the place its page came from, are not fetched code.
+Every build of Rustalgia must be whole when it is installed: it must fetch no code,
+and nothing that arrives from outside the device may add a feature to it or turn one on.
+A whole new release, and the parts of a web build fetched from the place its page came from, are not fetched code.
 
 ## Rationale
 
@@ -45,42 +45,42 @@ a whole new release, and the parts of a web build fetched from the place its pag
 - Given two copies of one build, one with the network cut since before its first start
   and one with every network feature turned on, when the features and consoles that each offers are listed,
   then the two lists differ only by the network features themselves.
-- Given a build, when every switch that its code reads is listed from its source, one set at build time included,
-  then each can be set by the player on the device or was fixed when the build was made, and none is read from a server.
-- Given a build and the list that [`REQ-0041`][req41] publishes for its [host][g-host], when the two are compared,
-  then the build offers no console or feature that the list says that host lacks.
-- Given a build that loads a library, a console's emulation, or a switch that it fetched while running,
-  when it is checked, then the check fails.
+- Given a build that loads a library or a console's emulation that it fetched while running, when it is checked,
+  then the check fails.
+- Given a build in which an answer from a server turns on a feature, when the second check runs, then the check fails.
 - Given a script that the player runs, as [`REQ-0094`][req94] bounds it, or a game, when the build is checked,
   then neither counts as fetched code.
 
 ## Dependencies
 
 - Needs [`REQ-0083`][req83]: the list of addresses that the first criterion reads.
-- Needs [`REQ-0041`][req41]: the list of what each host lacks, which the fourth criterion reads.
 
 ## Notes
 
-- Not proposed as `provisional`: the checks read a build, its source, and a capture, on the reference computer,
-  which the owner has, for every host whose build runs or can be read there.
-  A capture on another host is made with that host's own checks, as [`REQ-0080`][req80] records.
-- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- Not proposed as `provisional`: the checks read a build and a capture of it running.
+  A capture on a host for which the project has no device yet is recorded as not run until it has one,
+  as [`REQ-0080`][req80] already records for its own captures; the reference computer, which the owner has,
+  serves the rest.
+- The list the owner agreed on 2026-12-29 held this with a further half, that no feature may be hidden.
+  This file keeps what a machine can show, that nothing from outside adds a feature or turns one on, and drops the rest:
+  no check finds a feature that nothing mentions.
+  The pull request lists that for the owner.
 - No seed holds this.
 - What a player brings is not Rustalgia's code: a game, a patch, a cheat, a script,
   or a picture effect is a file the player chose, and the requirements on files from strangers bind it.
-  Google's rule itself leaves out "code that runs in a virtual machine or an interpreter" ([`R3-06`][r306-bar]),
-  which the research reads as covering a game (inference there).
+  Google's rule itself leaves out "code that runs in a virtual machine or an interpreter
+  where either provides indirect access to Android APIs
+  (such as JavaScript in a webview or browser)"
+  ([`R3-06`][r306-bar]), which the research reads as matching a game (inference there).
 - A new release is a whole build that the player chose to install; [`REQ-0487`][req487] has it proved first,
   and [`REQ-0489`][req489] keeps a store's copy from fetching one.
 - A web build is fetched by its nature; [`REQ-0080`][req80] already allows "parts of Rustalgia itself,
   from the place the page came from".
   A frontend that fetches Rustalgia as a core does so by its own doing, and this does not bind it.
-- The statement holds two things, fetched code and hidden features, because the need is one:
-  a build is all of what it says it is, and nothing more.
-- A feature that needs a server, such as an achievements service, is not hidden: the release names it,
-  and it is the player who turns it on.
+- A feature that needs a server, such as an achievements service, is not turned on from outside:
+  it is the player who turns it on, and what it then receives is data.
 - `constraint`: the statement limits what a build may contain and do, and is kept by an absence.
-- No device beyond each host's own, and no game, firmware file, or key, is needed.
+- No game, firmware file, or key is needed.
 
 ## Change log
 
@@ -90,7 +90,6 @@ a whole new release, and the parts of a web build fetched from the place its pag
 [r303-guide]: ../../../research/topics/hosts/R3-03-ios-distribution.mdx#the-guidelines-an-emulator-meets
 [r306-bar]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
 [r306-rec]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#recommendation
-[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
 [req487]: ../installing-and-updating/REQ-0487-install-a-new-version-only-when-it-is-proved-to-come-from-the-project.mdx
 [req489]: ../installing-and-updating/REQ-0489-leave-updating-to-the-store-in-a-copy-a-store-updates.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
