@@ -1,0 +1,78 @@
+---
+id: REQ-0466
+title: Play a Dreamcast game from an image in the form CDI
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a Dreamcast game from an image in the form CDI
+
+## Statement
+
+Rustalgia should play a Dreamcast game from an image of its disc in the form CDI.
+
+## Rationale
+
+- It is one of the two forms of image that the console's games are kept in:
+  "GDI is a text track list and CDI is DiscJuggler's format; no published specification of either is known"
+  ([`R2-11`][r211-disc]; from memory in that note, which adds "none was sought").
+- The studied emulator of the console reads it: its libretro core "loads CDI, GDI, CHD,
+  and CUE with BIN images" ([`R1-52`][r152-disc]).
+- A player who holds a game only in this form cannot otherwise play it, since Rustalgia converts no file;
+  the other forms keep every game playable, so a release can ship without this one (inference; this file's).
+- [`REQ-0137`][req137] leaves a form of image that only one console uses here.
+- Source: [`R2-11`][r211-disc]; [`R1-52`][r152-disc]; [`REQ-0137`][req137].
+
+## Acceptance criteria
+
+- Given a disc image of the project's own that holds a test program, held in the form CDI, when the player opens it,
+  then the program starts and reports the same result as from the same disc held in a form
+  that [`REQ-0137`][req137] names.
+- Given such an image with a sound track, when the test program plays that track,
+  then the sound Rustalgia gives holds it.
+- Given a CDI file that is cut short, or whose head states sizes that its contents do not bear out,
+  when the player opens it, then no game starts and the message says the file is damaged.
+- Given a build that does not read the form, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: a disc game plays from the player's image of its disc; this is one form of image.
+- Needs [`REQ-0021`][req21]: the Dreamcast is emulated.
+- Needs [`REQ-0090`][req90]: a file that asks for more memory or storage than it may is refused.
+- Needs [`REQ-0145`][req145]: Rustalgia says why a file it recognises is not played.
+
+## Notes
+
+- Proposed as `provisional`: a description of the form, read in a source that the source register opens, confirms it,
+  since the research knows of no published specification.
+- The owner agreed on 2026-12-29 to the list of files for this item,
+  which had this form as a `should` inside the file that is now [`REQ-0461`][req461].
+  A statement has one priority, so it has this file; it is listed for the owner.
+- **Risk:** the form is another program's own, with no published specification known.
+  The reader is written from public descriptions of the form,
+  or from code in the open tier that is read and never copied, as ADR 0006 allows;
+  the program that made the form is never obtained or read.
+  The test images are made by a tool of the project's own from the same description.
+- A program on a Dreamcast disc that is scrambled is [`REQ-0058`][req58]'s.
+- Every check runs on the reference computer, which is owned, with images that the project builds.
+  No commercial game, program, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r152-disc]: ../../../research/emulators/sega/R1-52-flycast.mdx#discs-persistence-peripherals-and-networking
+[r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
+[req137]: ../game-files-and-firmware/REQ-0137-play-a-disc-game-from-a-plain-image.mdx
+[req145]: ../game-files-and-firmware/REQ-0145-say-why-a-recognised-file-is-not-played.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req461]: REQ-0461-play-a-dreamcast-game-from-a-track-list-in-the-form-gdi.mdx
+[req58]: ../../legal-privacy-and-security/legal-limits/REQ-0058-contain-no-decryption-code.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx

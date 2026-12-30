@@ -1,0 +1,94 @@
+---
+id: REQ-0456
+title: Emulate the hardware of Genesis cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the hardware of Genesis cartridges
+
+## Statement
+
+For the Genesis, Rustalgia must emulate the save memory of its cartridges,
+both the battery-backed kind and the serial kind, the extra processor of the cartridge that had one
+(the SVP),
+and a cartridge that takes a second cartridge, except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- Genesis games keep their saves in the cartridge, in two ways:
+  "Saves use battery RAM on odd bytes" or "a serial EEPROM in a few games"
+  ([`R1-01`][r101-mem]; each rests on a lead there).
+- One game needs a processor in its cartridge:
+  a list of games that need specific behaviour has "Virtua Racing on the SVP" ([`R1-22`][r122-hard]),
+  and one emulator's README says "PicoDrive was the first software to properly emulate Virtua Racing
+  and its SVP chip" ([`R1-22`][r122-gpgx]).
+- One emulator lists "lock-on cartridge images" among its optional files ([`R1-22`][r122-gpgx]).
+  That such a cartridge has a slot of its own, and plays joined to the cartridge put in it, is from memory.
+- A game does not play, or loses its saves, without what its cartridge carried (inference; this file's).
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here,
+  and [`REQ-0014`][req14] left the chip inside one cartridge to this item.
+- Source: [`R1-01`][r101-mem]; [`R1-22`][r122-hard]; [`R1-22`][r122-gpgx]; [`REQ-0177`][req177]; [`REQ-0014`][req14];
+  no research note for what a cartridge that takes a second one does; the project's judgement.
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the Genesis is read,
+  then it states the sources it was drawn from, and each kind of hardware that those sources give is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given a test program for a cartridge with battery-backed save memory, when it writes a value,
+  the game is closed and opened again, and it reads the value, then it reads what it wrote;
+  and a program for a cartridge with none reads there what the console gives with nothing fitted.
+- Given a test program for a cartridge with serial save memory, when it writes a value through the memory's own lines,
+  the game is closed and opened again, and it reads the value, then it reads what it wrote.
+- Given a test program for the cartridge with the extra processor, when it gives that processor a stated task,
+  then it reports the result recorded for the real cartridge.
+- Given a test program for a cartridge that takes a second cartridge,
+  and a second test program that the player chose as the cartridge put in it, when the first runs,
+  then it reads a mark from the second; with none chosen,
+  it reads what the published description states for an empty slot.
+- Given a build with no serial save memory, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the Genesis's list.
+  Its seventh check holds the message for hardware that is not emulated.
+- Needs [`REQ-0202`][req202]: what a game's cartridge carried is told without asking the player.
+- Needs [`REQ-0014`][req14]: the Genesis is emulated.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Genesis confirms it, by fixing the list and its sources.
+  The result recorded for the extra processor comes from published tests and measurements:
+  the project buys nothing and measures no cartridge it does not have,
+  as the owner already decided that no console is bought for measurement.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- **Legal risk:** whether the extra processor holds a program of its own that is not in the game's file is in no note.
+  If it does, that program is a maker's code.
+  Rustalgia's version of it would then be written from public descriptions of what the chip does and from tests,
+  and [`REQ-0060`][req60] binds what Rustalgia ships.
+  ADR 0006 closes another project's replacement for a coprocessor's program, in every tier.
+- Hardware found only in cartridges that no maker licensed, and memory switching in a Genesis cartridge,
+  which is from memory, stay under [`REQ-0177`][req177] itself.
+  This file adds no third reason to leave hardware out.
+- How the player chooses the second cartridge is design; the second cartridge is a game file of the player's own.
+- The second and third checks are cases of the third check of [`REQ-0177`][req177] for this console's save memory.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#sega-memory
+[r122-gpgx]: ../../../research/topics/systems/sega/R1-22-sega-8-and-16-bit-family.mdx#genesis-plus-gx-and-picodrive
+[r122-hard]: ../../../research/topics/systems/sega/R1-22-sega-8-and-16-bit-family.mdx#how-hard-the-family-is-to-emulate
+[req14]: ../consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx

@@ -1,0 +1,93 @@
+---
+id: REQ-0463
+title: Emulate the accessories of the Dreamcast
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the accessories of the Dreamcast
+
+## Statement
+
+Rustalgia should emulate the Dreamcast's rumble pack, keyboard, mouse, light gun, microphone, fishing controller,
+and arcade stick.
+
+## Rationale
+
+- The console's devices share one kind of port: "Dreamcast peripherals sit on four Maple buses"
+  ([`R1-03`][r103-in]; a lead there).
+- The studied emulator of the console has several: its "Release notes name pads, memory units, light guns, a microphone,
+  and adapters for real controllers" ([`R1-52`][r152-disc]).
+- The microphone is not a port's device but a controller's:
+  "a Dreamcast microphone plugged into a controller as a sub-peripheral" ([`R2-13`][r213-out]; a lead there).
+- That the console had a rumble pack, a keyboard, a mouse, a fishing controller, and an arcade stick,
+  and games made for each, is from memory; no note names them.
+- A game made for one of these plays poorly or not at all without it, but every other game plays,
+  so a release can ship without them (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here, [`REQ-0180`][req180] its guns,
+  [`REQ-0181`][req181] its sensors, and [`REQ-0182`][req182] its outputs.
+- Source: [`R1-03`][r103-in]; [`R1-52`][r152-disc]; [`R2-13`][r213-out]; [`REQ-0175`][req175]; [`REQ-0180`][req180];
+  [`REQ-0181`][req181]; [`REQ-0182`][req182]; no research note for the rumble pack, the keyboard, the mouse,
+  the fishing controller, and the arcade stick; the project's judgement.
+
+## Acceptance criteria
+
+- Given each of the keyboard, the mouse, the fishing controller, and the arcade stick plugged in,
+  and a test program for it, when the recorded input uses each control of the device in turn,
+  then the program reads a different value for each control, and the resting value with none used.
+- Given a test program that draws a white target for one frame, and the gun aimed at it, when the trigger is pulled,
+  then the program reads the trigger and a position inside the target; aimed away from the picture,
+  it reads the trigger and no position.
+- Given the microphone in a controller's slot, a test program that reads it, and a tone given as its source,
+  when it runs, then it reads a level above silence, and with no source it reads the stated substitute.
+- Given the rumble pack in a controller's slot, and a test program that starts and then stops a rumble, when it runs,
+  then each command reaches the place where Rustalgia hands rumble to the device, in order;
+  on a device with no means of rumble the program goes on as on the console.
+- Given a standard pad in the keyboard's place, when the keyboard's recorded input is given,
+  then the keyboard's program reads no key.
+
+## Dependencies
+
+- Needs [`REQ-0021`][req21]: the Dreamcast is emulated.
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0180`][req180]: how the player aims a gun at the picture.
+- Needs [`REQ-0181`][req181]: what feeds a microphone, and its substitute.
+- Needs [`REQ-0182`][req182]: how a rumble reaches the player.
+- Needs [`REQ-0087`][req87]: the device's microphone is used only while a game uses it.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Dreamcast confirms it, by fixing the list of accessories.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- What each device answers at a read is in no note;
+  the checks are confirmed against a description that the source register opens before they are relied on.
+- The memory card is [`REQ-0462`][req462]'s.
+  The console's modem and its link to other consoles are not accessories of this list;
+  the requirements on online play and links hold what Rustalgia does there.
+- Any other device of the console is left out, as the project's judgement; the design of the Dreamcast may add one.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The controls and the aim are given as recorded input.
+  The phone half of a live microphone is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
+  That a motor is felt needs a controller with a motor, which the owner is not known to own;
+  that half is [`REQ-0182`][req182]'s, and no check here needs one.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r103-in]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#input
+[r152-disc]: ../../../research/emulators/sega/R1-52-flycast.mdx#discs-persistence-peripherals-and-networking
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req180]: ../accessories/REQ-0180-aim-a-light-gun-at-the-picture.mdx
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req462]: REQ-0462-give-a-dreamcast-game-its-memory-card-as-a-card-a-screen-and-a-clock.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx

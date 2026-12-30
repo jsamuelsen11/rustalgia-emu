@@ -1,0 +1,94 @@
+---
+id: REQ-0454
+title: Emulate the hardware of Master System, Game Gear and SG-1000 cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the hardware of Master System, Game Gear and SG-1000 cartridges
+
+## Statement
+
+For the Master System, the Game Gear, and the SG-1000,
+Rustalgia must emulate every memory switching scheme used by a game that the console's maker sold or licensed,
+with the save memory that such a cartridge carried,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- One scheme covers most games: Sega's 8-bit mapper, "used in 99% of software",
+  "switches 16 KiB slots by writes that also land in RAM" ([`R1-01`][r101-mem]).
+- The rest matter because nothing in a file names them: "other mappers exist", "the header has no field for them",
+  and so "detection needs a catalogue" ([`R1-01`][r101-mem]; the last is that note's inference).
+  A game on another scheme does not run on the common one (inference; this file's).
+- A studied emulator of the family covers "the YM2413, many mappers, link cables, the Light Phaser
+  and Paddle" ([`R1-22`][r122-sms]).
+- That some of these cartridges carried save memory is from memory; no note records it.
+- [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here.
+- Source: [`R1-01`][r101-mem]; [`R1-22`][r122-sms]; [`REQ-0177`][req177];
+  no research note for the save memory of these cartridges; the project's judgement.
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for these three consoles is read,
+  then it states the sources it was drawn from,
+  and every scheme that those sources give as used by a game the maker sold or licensed is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given each scheme named as emulated, and a test program that Rustalgia takes to be on that scheme,
+  when the program switches through every bank of its memory and reads a mark in each,
+  then it reports the marks recorded for the real cartridge.
+- Given a test program on the common scheme, when it switches a slot and then reads the memory it wrote to,
+  then it finds the slot switched and reads back from memory the value it wrote.
+- Given a test program for a cartridge with save memory, when it writes a value, the game is closed and opened again,
+  and it reads the value, then it reads what it wrote.
+- Given a build that answers a program for one scheme as another scheme would, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the list of three consoles.
+  Its seventh check holds the message for a scheme that is not emulated.
+- Needs [`REQ-0202`][req202]: which scheme a game's cartridge had is told without asking the player.
+- Needs [`REQ-0009`][req9], [`REQ-0010`][req10], and [`REQ-0011`][req11]: the three consoles are emulated.
+
+## Notes
+
+- Proposed as `provisional`: the designs of the three consoles confirm it,
+  by fixing the list of schemes and its sources.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
+  together with two accessories as a `should`.
+  A statement has one priority, so the accessories have [`REQ-0464`][req464]; it is listed for the owner.
+- A scheme found only in cartridges that no maker licensed stays under [`REQ-0177`][req177] itself:
+  the published description names it as emulated, or as not emulated for one of that file's two reasons.
+  This file adds no third reason; it holds the checks for the schemes of the maker's and its licensees' games.
+- **Risk to the list's completeness:** no open catalogue of the schemes
+  that licensed games used is known to the project.
+  The list is drawn from sources that the source register opens, so it may miss a scheme;
+  the first check of [`REQ-0177`][req177] still binds every scheme, whatever this list holds.
+- Since no file names its scheme, a list of games is needed to tell it;
+  [`REQ-0204`][req204] allows such a list to hold the hardware in a game's cartridge, and [`REQ-0202`][req202] uses it.
+- The console's own switching of its slots, "BIOS, card, cartridge,
+  and expansion slots into one range" ([`R1-01`][r101-mem]), is part of the console that [`REQ-0010`][req10] asks for.
+- The FM chip is [`REQ-0453`][req453]'s.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-mem]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#sega-memory
+[r122-sms]: ../../../research/topics/systems/sega/R1-22-sega-8-and-16-bit-family.mdx#master-system-game-gear-and-sg-1000-emulators
+[req10]: ../consoles-and-models/REQ-0010-emulate-the-master-system.mdx
+[req11]: ../consoles-and-models/REQ-0011-emulate-the-game-gear.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
+[req453]: REQ-0453-play-the-fm-sound-of-a-master-system-game.mdx
+[req464]: REQ-0464-emulate-the-accessories-of-the-master-system.mdx
+[req9]: ../consoles-and-models/REQ-0009-emulate-the-sg-1000.mdx

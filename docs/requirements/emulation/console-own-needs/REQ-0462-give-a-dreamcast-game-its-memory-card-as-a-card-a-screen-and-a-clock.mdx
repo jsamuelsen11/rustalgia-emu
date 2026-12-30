@@ -1,0 +1,84 @@
+---
+id: REQ-0462
+title: Give a Dreamcast game its memory card as a card, a screen and a clock
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give a Dreamcast game its memory card as a card, a screen and a clock
+
+## Statement
+
+Rustalgia must give a Dreamcast game the console's memory card as one device that is at once a memory card, a screen,
+and a clock.
+
+## Rationale
+
+- The card is more than storage: "On the Dreamcast one Maple device can offer several functions,
+  as a VMU is memory card, screen, and clock at once" ([`R2-13`][r213-range]; "a lead, not relied on alone", there).
+- It is a machine of its own: "The memory card, the VMU,
+  is itself a small computer with an 8-bit Sanyo CPU and flash memory" ([`R1-03`][r103-mem]).
+- A game that draws on the card's screen, or asks the card what it is, was written for that one device;
+  a card that is storage alone gives such a game an answer its console never gave (inference; this file's).
+- How much of the card is emulated is open: "Emulating saves fully means emulating a second machine;
+  a high-level card is the alternative" ([`R1-03`][r103-mem]; that note's inference).
+  This file asks for what the game meets, and not for the card's own processor.
+- [`REQ-0178`][req178] gives every console its card and leaves this one's nature here,
+  as [`REQ-0021`][req21] and [`REQ-0208`][req208] do.
+- Source: [`R2-13`][r213-range]; [`R1-03`][r103-mem]; [`REQ-0178`][req178]; [`REQ-0021`][req21]; [`REQ-0208`][req208].
+
+## Acceptance criteria
+
+- Given settings at their defaults, and a test program that asks the device in a controller's first slot what it is,
+  when it runs, then the answer names a memory card, a screen, and a clock, in one device.
+- Given a test program that draws a pattern on the card's screen, when it runs,
+  then the picture that Rustalgia holds for that screen is the pattern.
+- Given a test program that reads the card's clock as a game starts, when it runs,
+  then it reads what [`REQ-0183`][req183] asks of a clock.
+- Given the card taken out of its slot during play, when the program of the first check asks again,
+  then it finds no device in that slot.
+- Given a build whose card answers as a memory card alone, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0021`][req21]: the Dreamcast is emulated.
+- Needs [`REQ-0178`][req178]: a card is there by default, of the standard size, ready to save to.
+- Needs [`REQ-0183`][req183]: what the card's clock shows when a game starts.
+- Needs [`REQ-0175`][req175]: the card is put in or taken out like any other accessory.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Dreamcast confirms it.
+  What the device answers rests on one lead,
+  so the first check is confirmed against a description that the source register opens before it is relied on.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- Showing the player the picture on the card's screen is [`REQ-0182`][req182]'s, a `should`;
+  the second check here reads the picture that Rustalgia holds, whether or not it is shown.
+- Whether the card's own processor is emulated or stood in for is design.
+- The card "runs small games" of its own ([`R1-05`][r105-bound]); those games, played away from the console,
+  wait for the owner (W-01).
+- **Legal risk:** whatever software the card carries is a maker's
+  (that it carries any is from memory), and [`REQ-0060`][req60] has Rustalgia ship none of it.
+- How many cards a controller holds, and whether games share one, are for the design and for [`REQ-0208`][req208].
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r103-mem]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#dreamcast-1
+[r105-bound]: ../../../research/topics/systems/overview/R1-05-catalogue-8-and-16-bit.mdx#boundary-cases
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
+[req208]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0208-show-copy-and-delete-the-saves-on-a-card.mdx
+[req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx

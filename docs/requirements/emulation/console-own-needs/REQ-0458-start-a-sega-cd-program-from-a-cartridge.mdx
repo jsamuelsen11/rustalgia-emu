@@ -1,0 +1,77 @@
+---
+id: REQ-0458
+title: Start a Sega CD program from a cartridge
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Start a Sega CD program from a cartridge
+
+## Statement
+
+Rustalgia should start a program held on a Genesis cartridge that uses the Sega CD,
+whether or not a disc is in the drive.
+
+## Rationale
+
+- The add-on starts a program in two ways: it "boots from cartridge (Mode 1) or disc (Mode 2)" ([`R1-22`][r122-hard]).
+- A cartridge can use the add-on without its start-up program:
+  "The Sega CD has a BIOS but a cartridge can drive its CPU directly" ([`R1-01`][r101-fw]; partly a lead there).
+- One studied emulator added "Mode 1" in a release of its own ([`R1-22`][r122-acc]).
+- [`REQ-0018`][req18] has a Sega CD game play, and its checks open a disc; none starts from a cartridge.
+- The games the maker sold for the add-on start from a disc
+  (from memory), so a release can ship without this way of starting (inference; this file's).
+- Source: [`R1-22`][r122-hard]; [`R1-22`][r122-acc]; [`R1-01`][r101-fw]; [`REQ-0018`][req18].
+
+## Acceptance criteria
+
+- Given the Sega CD joined to the Genesis with no disc chosen,
+  and a test program on a cartridge that gives the add-on's processor a task and reads its answer,
+  when the program is opened, then it starts and reports the answer.
+- Given the same program, and a disc image of the project's own with a sound track chosen as the disc,
+  when the program plays that track, then the sound Rustalgia gives holds it.
+- Given the same program with the Sega CD not joined, when it is opened, then it starts and reads no Sega CD,
+  as on the console alone.
+- Given a build in which the add-on's processor runs only after a disc has started, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0018`][req18]: the Sega CD is emulated, joined to the Genesis.
+- Needs [`REQ-0002`][req2]: a console uses an add-on wherever the hardware joined the two.
+- Needs [`REQ-0014`][req14]: the cartridge's program runs on the Genesis.
+
+## Notes
+
+- Proposed as `provisional`: the design of the Sega CD confirms it,
+  by fixing what a cartridge's program finds in the add-on when it starts.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
+- Whether the add-on is joined for a cartridge with no set-up by the player is design, and [`REQ-0001`][req1] binds it.
+- **Legal risk:** a program started this way may copy the add-on's start-up software and run it (from memory).
+  That software is a maker's, which [`REQ-0060`][req60] has Rustalgia never ship,
+  so such a program finds Rustalgia's own start-up software there,
+  or the player's file where they chose one under [`REQ-0147`][req147].
+  Whether a program that expects the maker's software runs on Rustalgia's own is not known until one is tried.
+- ADR 0015 classes the Sega CD among consoles whose start-up software must be the player's;
+  [`REQ-0018`][req18] records the owner's later decision that no file may be needed.
+- Every check runs on the reference computer, which is owned, with the project's own test programs and images.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r101-fw]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#boot-roms-and-firmware
+[r122-acc]: ../../../research/topics/systems/sega/R1-22-sega-8-and-16-bit-family.mdx#accuracy-focused-genesis-emulators
+[r122-hard]: ../../../research/topics/systems/sega/R1-22-sega-8-and-16-bit-family.mdx#how-hard-the-family-is-to-emulate
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req14]: ../consoles-and-models/REQ-0014-emulate-the-genesis.mdx
+[req147]: ../game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req18]: ../consoles-and-models/REQ-0018-emulate-the-sega-cd.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
