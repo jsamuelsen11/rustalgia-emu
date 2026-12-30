@@ -39,18 +39,21 @@ and must ask the system for no memory that it can run code from.
 
 - Given a build for Apple's store, when the permissions that it asks of the system are read from its file,
   then none lets it run memory that it wrote.
-- Given the record of how that build was made, when the options it was built with are read,
-  then none turns on code that makes machine code or that hands out memory to run code from.
-- Given a build for Apple's store that was made with such an option turned on, when it is checked,
-  then the check fails and names the option.
-- Given a build for another route that was made with such an option turned on, when it is checked,
+- Given the list of that build's settings, when it is read,
+  then no setting chooses a way of running a game's code that makes machine code.
+- Given a build for Apple's store that asks such a permission or has such a setting, when it is checked,
+  then the check fails and names which.
+- Given a build for another route that asks such a permission or has such a setting, when it is checked,
   then this check passes.
 
 ## Notes
 
-- Proposed as `provisional`: the first build for Apple's store, checked as above, confirms it,
-  and shows whether the two readings are enough to tell that the code is absent.
+- Proposed as `provisional`: the first build for Apple's store, checked as above, confirms it.
   That a build's permissions can be read from its file by a tool is from memory.
+- **A limit of the checks:** they show that the build cannot make machine code run and offers no way to choose it.
+  They do not show that code which makes machine code, built in and never reached, is absent.
+  No finished requirement has a build carry or publish a list of the project's own parts that would show it,
+  and what would is left to design; the pull request lists this for the owner.
 - This rewrites seed A-20, "Rustalgia's iPhone store builds must contain no recompiler", as what the build may hold,
   and names no module.
 - The list the owner agreed on 2026-12-29 held this as a need of an iPhone store build;
@@ -61,9 +64,8 @@ and must ask the system for no memory that it can run code from.
   ADR 0013 holds the rule as "An iPhone store build therefore holds no crate from Engines",
   and holds that "A cached or intermediate-form interpreter makes no host code",
   so an interpreter of any form stays allowed.
-- The criteria read the build's file and the record of its making,
-  and not the list that [`REQ-0451`][req451] has a build carry: that list holds outside code only,
-  and the code this file forbids would be the project's own.
+- The criteria read the build's file and its settings, and not the list that [`REQ-0451`][req451] has a build carry:
+  that list holds outside code only, and the code this file forbids would be the project's own.
   The seed's check read "the store build's feature list and binary".
 - Which consoles such a build then offers is [`REQ-0480`][req480]'s.
 - Making the build needs a Mac, which the owner has agreed to obtain with the first phone build ([`R6-05`][r605-rec]).
@@ -78,7 +80,7 @@ and must ask the system for no memory that it can run code from.
 - A build for a Mac is not bound: the statement names the three systems where the research found no way.
 - **Legal risk:** Apple may refuse or remove an emulator at its discretion, whatever the build holds.
   ADR 0019 records one such refusal, of another emulator, as a risk.
-- No device, game, firmware file, or key is needed.
+- No phone, game, firmware file, or key is needed.
 
 ## Change log
 

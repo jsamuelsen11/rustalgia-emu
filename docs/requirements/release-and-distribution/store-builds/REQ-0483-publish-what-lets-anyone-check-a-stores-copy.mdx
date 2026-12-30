@@ -21,9 +21,9 @@ A store's copy is the file that a store hands a player.
 
 ## Rationale
 
-- [`REQ-0444`][req444] proves where each file of a release comes from,
-  and [`REQ-0441`][req441] checks each file as offered; both stop at the file the project hands over.
-  A store that packs or signs it again hands players a file that neither covers.
+- [`REQ-0444`][req444] proves where each file that a release offers comes from,
+  and [`REQ-0441`][req441] checks each file as offered.
+  A file that a store has packed or signed again is the store's, and neither covers it.
 - A means exists for Google's store: "a signed file listing hashes of DEX
   and native code under a key only the developer holds,
   so anyone can check that Play delivered what the developer built" ([`R3-06`][r306-keys]).
@@ -59,9 +59,9 @@ A store's copy is the file that a store hands a player.
 - No check here reads a store's copy, which only an account in that store could fetch.
   The checks show that what the release publishes fits the file the project handed over, and fails a changed one;
   anyone who holds a store's copy can then make the check that the statement is for.
-- A store's copy that differs from the project's file is not a file of the release, in the glossary's sense:
-  the project does not publish it.
-  The requirements on a release's files bind the file that the project made.
+- The file that the second and third criteria read is the one the project gave the store.
+  Whether the requirements on what a release offers reach that file, where the project does not also publish it,
+  is not settled by this file.
 - Android does not make this check itself when it installs ([`R3-06`][r306-keys]); it is for whoever wants to make it.
 - That Apple's store gives no such means for the copies it hands out is from memory; no note says either way.
   The first criterion lets the release say so.

@@ -43,11 +43,14 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
 
 ## Notes
 
-- Not proposed as `provisional`: the checks read a copy's settings and lists,
-  and a capture of it running as a store installs it, and need no store account.
+- Proposed as `provisional`: the first copy installed as a store installs it, and captured, confirms it.
+  That a test can install a file on a device the way a store does, with no account in the store, is from memory;
+  no note holds it.
+  If it cannot, the first criterion has no run, and the second and third, which read lists, carry the file.
   They bind a copy only for a store that the release is offered through.
   A capture on a host for which the project has no device yet is recorded as not run until it has one,
-  as [`REQ-0080`][req80] already records for its own captures.
+  as [`REQ-0080`][req80] already records for its own captures; an iPhone, and the Mac that makes its build,
+  are agreed and not yet owned ([`R6-05`][r605-rec]).
 - The list the owner agreed on 2026-12-29 held this with a second half, that such a copy name no other route.
   This file drops it: it was a second need, the research gives it for Apple's store alone,
   as an inference ([`R3-03`][r303-guide]),
@@ -58,7 +61,6 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
   This file binds a copy that one of them installs and then brings later versions to, without the copy's doing.
   A program that only fetches the project's own file for the player is not one; [`REQ-0488`][req488] says so.
 - How a copy knows that a store installed it, where one file serves a store and a direct download, is design.
-  The first criterion installs the file the way the store does and reads what happens.
 - The research found for one Linux store "No rule on in-app updaters" ([`R3-07`][r307-flat]);
   this file binds a copy from it all the same: the store brings the versions, and two updaters are one too many
   (the project's judgement).
@@ -74,6 +76,7 @@ A copy of Rustalgia that a store installs and updates must never look for, fetch
 [r306-bar]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#google-play-what-the-policies-bar
 [r307-flat]: ../../../research/topics/hosts/R3-07-linux-platform.mdx#flathubs-rules-and-the-flatpak-sandbox
 [r412-upd]: ../../../research/topics/rust-stack/R4-12-workspace-and-releases.mdx#updaters-by-host
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req478]: ../store-builds/REQ-0478-offer-every-release-by-a-route-that-no-store-controls.mdx
 [req488]: REQ-0488-tell-the-player-of-a-newer-release-where-no-store-does.mdx
 [req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx

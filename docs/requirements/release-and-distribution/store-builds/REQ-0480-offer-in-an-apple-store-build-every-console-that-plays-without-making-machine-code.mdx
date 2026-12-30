@@ -47,7 +47,7 @@ while a game runs.
 
 ## Dependencies
 
-- Serves [`REQ-0039`][req39]: this is the requirement that leaves a console out of one host's build.
+- Serves [`REQ-0039`][req39]: this is the requirement by which one host's build may go without a console.
 - Needs [`REQ-0479`][req479]: the build makes no machine code, which is why a console can fail to reach speed there.
 - Needs [`REQ-0041`][req41]: where each exception is published.
 
@@ -66,7 +66,7 @@ while a game runs.
 - This file stands beside [`REQ-0044`][req44], which asks full speed of the 3DS, the PSP,
   and the Dreamcast "on a flagship phone that offers them".
   If a run shows that one of the three cannot reach full speed on an iPhone without machine code,
-  this file leaves it out of the build, it is then not offered on that phone,
+  this file lets the build go without it, it is then not offered on that phone,
   and [`REQ-0044`][req44]'s floor binds the phones that do offer it.
   Neither statement changes.
 - By the calculation, the consoles left out today would be the GameCube and the PS2,

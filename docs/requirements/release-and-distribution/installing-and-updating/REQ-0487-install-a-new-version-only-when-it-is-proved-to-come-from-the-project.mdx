@@ -34,9 +34,9 @@ against what the running copy already holds, and must refuse a file that fails t
 
 ## Acceptance criteria
 
-- Given a build that holds no code to fetch or to install a new version, when it is checked, then the check passes,
-  and records that the build has none.
-- Given a build that does, and a newer release served by a local server with its published proof,
+- Given a build for which the list that [`REQ-0083`][req83] publishes names no address for new versions,
+  when it is checked, then this requirement counts as met for that build.
+- Given a build for which that list names one, and a newer release served by a local server with its published proof,
   when Rustalgia fetches the new version,
   then it checks the proof before any file of the new version is run or handed to the system to install.
 - Given a new version in which one byte was changed, when Rustalgia fetches it, then it refuses the file,
@@ -50,6 +50,7 @@ against what the running copy already holds, and must refuse a file that fails t
 
 - Serves [`REQ-0088`][req88]: a fetched version is a file that is meant to run with all of Rustalgia's reach.
 - Needs [`REQ-0444`][req444]: the proof that each file of a release carries.
+- Needs [`REQ-0083`][req83]: the list that shows whether a build asks for new versions at all.
 
 ## Notes
 
@@ -75,7 +76,7 @@ against what the running copy already holds, and must refuse a file that fails t
   losing it means "you will NOT be able to publish new updates to the users
   that have the app already installed" ([`R4-12`][r412-upd]).
   Who holds it is a development decision; [`REQ-0448`][req448] keeps it out of what is published.
-- The first criterion reads a build on the reference computer, which the owner has.
+- The first criterion reads a published list, on any computer.
   The others run there for Linux, on a rented computer for Windows, and on Android's emulator for the x86-64 package.
   A Mac and an Android phone are agreed and not yet owned ([`R6-05`][r605-rec]),
   and until each is at hand its part is recorded as not run.
@@ -95,5 +96,6 @@ against what the running copy already holds, and must refuse a file that fails t
 [req447]: ../release-process/REQ-0447-keep-one-signing-identity-from-one-release-to-the-next.mdx
 [req448]: ../release-process/REQ-0448-keep-every-signing-secret-out-of-the-source-and-out-of-every-build.mdx
 [req488]: REQ-0488-tell-the-player-of-a-newer-release-where-no-store-does.mdx
+[req83]: ../../legal-privacy-and-security/privacy/REQ-0083-publish-every-address-and-what-is-sent.mdx
 [req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
 [req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
