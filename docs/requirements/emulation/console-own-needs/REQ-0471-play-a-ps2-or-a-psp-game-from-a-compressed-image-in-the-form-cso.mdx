@@ -23,15 +23,15 @@ without needing to unpack it to storage or to hold all of it in memory.
   The studied emulator of each reads it: one of the PS2 accepts "ISO, MDS, ISZ, CSO, CUE,
   and CHD files" ([`R1-43`][r143-state]), and one of the PSP reads "PBP, ELF, ISO, CSO, discs in zip or 7z"
   ([`R2-11`][r211-read]; observed there).
-- It is made to be read in place: the PSP's emulator "reads in fixed 2,048-byte blocks;
+- It can be read in place (inference; this file's): the PSP's emulator "reads in fixed 2,048-byte blocks;
   CSO is a compressed block format" ([`R2-11`][r211-cont]).
-- The research's table of forms lists CSO among the disc forms to be read "Later, with its systems"
-  ([`R2-11`][r211-rec]).
+- The research's table of forms lists CSO to be read with the form's consoles ([`R2-11`][r211-rec]).
 - A plain image already plays, by [`REQ-0003`][req3] and [`REQ-0137`][req137], so a release can ship without this form;
   the player then has to unpack their file with another tool first (inference; this file's).
-- [`REQ-0138`][req138] left this here: "CSO is not asked for here".
+- [`REQ-0138`][req138] does not ask for it: "CSO is not asked for here";
+  the list that the owner agreed to on 2026-12-29 put it here.
 - Source: [`R1-43`][r143-state]; [`R2-11`][r211-read]; [`R2-11`][r211-cont]; [`R2-11`][r211-rec]; [`REQ-0003`][req3];
-  [`REQ-0137`][req137]; [`REQ-0138`][req138].
+  [`REQ-0137`][req137]; [`REQ-0138`][req138]; the owner's decision of 2026-12-29.
 
 ## Acceptance criteria
 
@@ -45,8 +45,7 @@ without needing to unpack it to storage or to hold all of it in memory.
   and the memory it holds for the image stays below the stated share of the image's size.
 - Given a CSO file whose head claims more than the largest disc of its console holds,
   when the first check of [`REQ-0090`][req90] runs with it, then it passes.
-- Given a CSO file that is cut short, when the player opens it,
-  then no game starts and the message says the file is incomplete.
+- Given a CSO file that is cut short, when the fifth check of [`REQ-0003`][req3] runs with it, then it passes.
 - Given a build that reads only plain images, when the first check runs, then the check fails.
 
 ## Dependencies

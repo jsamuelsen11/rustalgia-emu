@@ -14,7 +14,7 @@ date: 2026-12-29
 
 ## Statement
 
-Rustalgia should start a PSP program that its maker did not make from the package (PBP) or the program file (ELF)
+Rustalgia should start a PSP program not made by the console's maker from the package (PBP) or the program file (ELF)
 that such programs are kept in, only where every part it would run is plain.
 
 ## Rationale
@@ -38,8 +38,9 @@ that such programs are kept in, only where every part it would run is plain.
 
 - Given one test program of the project's own, held plain as a package, as a program file, and on a disc image,
   when each is opened, then the program starts and reports the same result from all three.
-- Given a package in which any part that would run is marked as encrypted, when the player opens it,
-  then nothing of it runs and the message says the file is encrypted, as [`REQ-0144`][req144] says.
+- Given a package and a program file in each of which a part that would run is marked as encrypted,
+  when the player opens each, then nothing of it runs and the message says the file is encrypted,
+  as [`REQ-0144`][req144] says.
 - Given a package and a program file that are cut short, when the player opens each,
   then no program starts and the message says the file is incomplete.
 - Given a build that starts a PSP program only from a disc image, when the first check runs, then the check fails.
@@ -57,7 +58,10 @@ that such programs are kept in, only where every part it would run is plain.
   A plain image of a disc is [`REQ-0137`][req137]'s, and the compressed form is [`REQ-0471`][req471]'s.
 - **Provenance risk:** the research records that one emulator reads these two forms, and not how either is laid out.
   Each reader is written from a description that the source register opens; none has been evaluated for this yet.
-- **Legal risk:** a game sold in a package is encrypted and signed (from memory).
+- **Legal risk:** for the PSP "the gate is signed and encrypted code"
+  (a lead, in [`R1-20`][r120-legal]),
+  and a package can hold "encrypted PBP content" ([`R2-11`][r211-scope]);
+  that games were sold in packages is from memory.
   Rustalgia reads past what proves a package genuine and proves nothing with it, since proving would need a key,
   and [`REQ-0059`][req59] forbids one; such a game is refused by the second check.
 - A PS1 game sold in a package for the PSP is not played:
@@ -72,6 +76,7 @@ that such programs are kept in, only where every part it would run is plain.
 
 - 2026-12-29: first version.
 
+[r120-legal]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#legal-exposure
 [r120-ppsspp]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#ppsspp
 [r120-rec]: ../../../research/topics/systems/sony/R1-20-psp-and-vita-family.mdx#recommendation
 [r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read

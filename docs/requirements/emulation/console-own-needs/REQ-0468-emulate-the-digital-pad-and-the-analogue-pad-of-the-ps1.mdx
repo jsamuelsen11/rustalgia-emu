@@ -23,18 +23,20 @@ its switch between digital and analogue answers, and its two motors.
   An open emulator of the PS1 models, by its folders, "PlayStation digital pad, DualShock, and memory card"
   ([`R2-13`][r213-range]; observed there from listings).
 - The two do not answer alike.
-  The family's later pad keeps "a choice of digital, analogue, or pressure replies",
-  and "in PS1 mode a digital pad stops acknowledging earlier" ([`R2-13`][r213-present]),
-  so a game can tell which pad it has and in which mode (inference; this file's).
+  One emulator of the family's later console keeps, in its code for that console's pad, "a choice of digital, analogue,
+  or pressure replies", and there "in PS1 mode a digital pad stops acknowledging earlier" ([`R2-13`][r213-present]).
+  That a PS1 game can tell in the same way which of its own pads it has, and in which mode, is from memory.
 - Games made before the analogue pad expect the digital one, and later games read the sticks
   (from memory), so a game cannot be played as made without the pad it expects (inference; this file's).
   It is a `must` under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
 - A game drives the pad's motors by commands of its own.
-  Of the family's later pad the research records that the "small motor is on or off
-  and the large one variable" ([`R2-13`][r213-out]); that the PS1's analogue pad has the same two motors is from memory.
+  Of the family's later pad the research records, by one emulator's code,
+  that the "small motor is on or off and the large one variable" ([`R2-13`][r213-out]);
+  that the PS1's analogue pad has the same two motors is from memory.
 - [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
 - Source: [`R2-13`][r213-range]; [`R2-13`][r213-present]; [`R2-13`][r213-out]; [`REQ-0175`][req175];
-  the owner's decision of 2026-12-27.
+  the owner's decision of 2026-12-27; no research note for the analogue pad's sticks, switch, and motors;
+  the project's judgement.
 
 ## Acceptance criteria
 
@@ -54,7 +56,6 @@ its switch between digital and analogue answers, and its two motors.
 - Needs [`REQ-0017`][req17]: the PS1 is emulated.
 - Needs [`REQ-0175`][req175]: a pad is plugged in or taken out, and the game sees it as on the console.
 - Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
-- Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
 
 ## Notes
 
