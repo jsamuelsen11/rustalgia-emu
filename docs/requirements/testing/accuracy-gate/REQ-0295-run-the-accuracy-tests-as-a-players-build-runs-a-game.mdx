@@ -15,8 +15,8 @@ date: 2026-12-28
 ## Statement
 
 The result that Rustalgia counts for an [accuracy test][g-acc] must be the one given,
-with every setting that can change an emulated result at its default,
-a default that follows the device being fixed at a value recorded with the test,
+with every setting that can change an emulated result at its default, a default that follows the device,
+and the timing of its console where the test's record names one, being fixed at the value recorded with the test,
 by a build made as a release is made or by a build that [`REQ-0188`][req188] shows to give the same emulated result,
 and Rustalgia must behave no differently because the program it runs is a test.
 
@@ -44,13 +44,17 @@ and Rustalgia must behave no differently because the program it runs is a test.
 - Given an accuracy test whose console has a default that follows the device, such as its language,
   when the test runs on two machines whose systems are set to different languages and regions,
   then both runs use the value recorded with the test, and their results are the same.
+- Given an accuracy test whose record names a timing of its console, as [`REQ-0509`][req509] has it named,
+  when the test runs, then it runs at that timing,
+  whatever timing the console would take by default for the test's program,
+  and its result at that timing is the one counted.
 - Given an accuracy test and a copy that differs only in its file name and in one byte that the test never reads,
   when both run, then both give the same verdict at the same emulated time,
   apart from a test whose program is told by an entry of [`REQ-0204`][req204]'s data what its cartridge carried.
 - Given a setting switched to a choice that [`REQ-0247`][req247] lists as a departure from the real console,
   when an accuracy test runs, then its result is not counted.
-- Given a build whose result for a test at the defaults differs from the result counted for it, when the check runs,
-  then the check fails.
+- Given a build whose result for a test at the defaults, and at the timing its record names where it names one,
+  differs from the result counted for it, when the check runs, then the check fails.
 
 ## Dependencies
 
@@ -73,6 +77,14 @@ and Rustalgia must behave no differently because the program it runs is a test.
   as the language Rustalgia is shown in.
   Where it does, the value a test runs with is fixed and recorded with the test, as the statement says.
   That reading is the project's, and the pull request lists it.
+- The owner decided on 2026-12-30 to widen the statement's exception to the timing a console runs at.
+  The region a game runs in is a setting:
+  [`REQ-0247`][req247]'s notes list "the region
+  and the console a game runs on" among the settings whose every choice was a real console's.
+  Its default follows the game's file and not the device, so the first wording let no test fix it.
+  [`REQ-0509`][req509] has a console's tests run at each of its timings, each counted as a test of its own,
+  and a fault that shows at one timing only can then fail a build.
+  A test whose record names no timing is counted at the default, as before.
 - `REQ-0247` left "Running the accuracy tests at the defaults" to this item, and this file takes it.
 - `REQ-0204` left to this item how its fourth check is run and which tests count as tests of accuracy.
   The check runs as this file says, and the tests are the [accuracy tests][g-acc] of the glossary.
@@ -86,6 +98,8 @@ and Rustalgia must behave no differently because the program it runs is a test.
 
 ## Change log
 
+- 2026-12-30: the statement lets a test's record fix the timing of its console,
+  with a fourth criterion for it and the last criterion worded to match (the owner's decision of that day).
 - 2026-12-28: first version.
 
 [g-acc]: ../../../glossary/terms.mdx#accuracy-test
@@ -99,3 +113,4 @@ and Rustalgia must behave no differently because the program it runs is a test.
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req509]: ../console-tests/REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx

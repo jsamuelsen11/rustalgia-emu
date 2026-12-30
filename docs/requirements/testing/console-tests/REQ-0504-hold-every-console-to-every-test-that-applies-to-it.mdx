@@ -14,14 +14,15 @@ date: 2026-12-30
 
 ## Statement
 
-Every check that a `must` requirement asks of every console, or of a console with a property,
-must be run for every console that Rustalgia emulates and that the check applies to,
-a check asked of a console with a property applying to each console whose emulation declares that property.
+Every check that a `must` requirement asks must state whether it applies to every console,
+to each console with a named property, or to no console,
+and must be run for every console that Rustalgia emulates and that it applies to,
+a check that names a property applying to each console whose emulation declares that property.
 A property is a fact of a console's hardware, such as taking discs or having more than one screen.
 
 ## Rationale
 
-- Many finished files ask a check "for every console", and others ask one only of a console that takes discs,
+- Many finished files ask a check for every console, and others ask one only of a console that takes discs,
   has more than one screen, or runs inside another.
   Each was written when few consoles were in view.
   Nothing says that a console added later gets every one of them,
@@ -44,12 +45,14 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 
 - Given a build, when the emulation of each console in it is asked which properties it declares,
   then it gives them in a form a program can read.
-- Given a console in a build, and a check of a `must` requirement that is recorded as asked of every console,
+- Given the record of the checks that requirements name, which [`REQ-0367`][req367] has kept, when it is read,
+  then each check of a `must` requirement in it states one of the three: every console, a named property, or no console;
+  a check that states none of the three fails the check of the record, and the result names it.
+- Given a console in a build, and a check of a `must` requirement that states every console,
   when the build's result is read, then the check has, for that console, one of these: an outcome on that build;
   a record as binding only a release, as [`REQ-0367`][req367] allows; or a record as not run,
   as [`REQ-0366`][req366] allows.
-- Given a console whose emulation declares a property,
-  and a check of a `must` requirement that is recorded as asked of a console with that property,
+- Given a console whose emulation declares a property, and a check of a `must` requirement that states that property,
   when the build's result is read, then the check has, for that console, one of those three.
 - Given a console and a check that applies to it, for which the check has none of those three,
   when the build's result is read, then the build counts as failing, and the result names the console and the check.
@@ -71,9 +74,8 @@ A property is a fact of a console's hardware, such as taking discs or having mor
   and it sets no time of its own.
 - **This file binds only checks that a `must` requirement asks.**
   A check that a `should` or a `could` requirement asks is outside it.
-  That check's own requirement holds it,
-  and [`REQ-0366`][req366] and [`REQ-0367`][req367] say what follows when it fails: "the release is not failed for it,
-  and the release states the failure."
+  That check's own requirement holds it, and [`REQ-0367`][req367] says what follows when it fails:
+  "the release is not failed for it, and the release states the failure."
 - **What this adds to those two files.**
   [`REQ-0367`][req367] already has every build pass "every check that a `must` requirement names",
   and [`REQ-0366`][req366] already counts as failed a check that did not run.
@@ -83,18 +85,22 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 - **A check that binds only a release** is met on an ordinary build by being recorded so.
   [`REQ-0367`][req367] excepts "a check recorded, with its reason, as binding only a release",
   and [`REQ-0366`][req366] says that such a check "has not been skipped on a build it does not bind".
-  The second and third criteria take the form of the first criterion of [`REQ-0493`][req493] for that reason.
+  The third and fourth criteria take the form of the first criterion of [`REQ-0493`][req493] for that reason.
 - **"the test requirements that apply to" a console**, which [`REQ-0001`][req1] and each console's own file name,
   are the `must` requirements of this folder, each read with what it binds: this file, [`REQ-0505`][req505],
   [`REQ-0506`][req506], [`REQ-0507`][req507], [`REQ-0508`][req508], and [`REQ-0509`][req509].
   All six are `must`, so no console file rests on a `should` through that phrase.
   A console meets this file when every check that applies to it has been run for it, as the criteria have it.
-- **Whom a check is asked of is the check's own record, taken at its word.**
-  The criteria read, for each check, whether it is recorded as asked of every console or of a console with a property.
-  No finished requirement has that kept, and no machine reads a requirement's words to confirm it:
-  a check recorded as asked of fewer consoles than its requirement means is not caught here.
+- **Whom a check applies to is stated by the check, and that statement is taken at its word.**
+  [`REQ-0367`][req367]'s first criterion already reads a record of "the checks that requirements name",
+  each "recorded as binding every build or as binding only a release".
+  The statement here has each check of a `must` requirement also state whom it applies to,
+  and the second criterion fails one that states nothing, so a check cannot escape by saying nothing.
+  No machine reads a requirement's words to confirm what a check states:
+  a check that states fewer consoles than its requirement means, or no console where it means some, is not caught here.
   [`REQ-0495`][req495] has the same limit, where its "checks read what each test records of itself".
-  That the record exists is the project's judgement.
+  That the statement carries this means with its need is the project's judgement,
+  and the pull request lists it for the owner.
 - No finished requirement has a console's emulation declare its properties either; the statement asks for it.
   ADR 0009 holds that "a test checks that each capability a core declares works" and lists no properties,
   and the pull request names that for the review of the ADRs.
@@ -102,9 +108,9 @@ A property is a fact of a console's hardware, such as taking discs or having mor
   Properties that finished `must` files tie a check to are, among them, taking discs ([`REQ-0003`][req3]),
   having more than one screen ([`REQ-0004`][req4]), running inside another console ([`REQ-0132`][req132]),
   and running at more than one timing ([`REQ-0509`][req509]).
-  These are examples; the checks' own records are what the criteria read.
+  These are examples; what each check states is what the criteria read.
 - A check of a processor or of a chip alone, such as those of [`REQ-0495`][req495] and [`REQ-0503`][req503],
-  is asked of the processor or chip and not of a console, and this file does not reach it.
+  is asked of the processor or chip and not of a console: it states "no console", and this file asks no more of it.
 - **A limit of the checks:** a console whose emulation does not declare a property it has escapes
   that property's checks, and nothing here catches it.
   The checks of the console's own file meet most such cases:
@@ -112,6 +118,12 @@ A property is a fact of a console's hardware, such as taking discs or having mor
   Nor is a check recorded against a property that no console declares, by a slip of its name: it applies to no console,
   and fails nothing.
 - The statement and the criteria bind no named console.
+- [`REQ-0294`][req294] left to this item "A test of how Rustalgia treats firmware that a player supplies".
+  No file of this folder is written for it.
+  [`REQ-0147`][req147] to [`REQ-0151`][req151] hold those checks, in the category of emulation.
+  Those of the three `must` files among them, [`REQ-0149`][req149], [`REQ-0150`][req150], and [`REQ-0151`][req151],
+  are bound by this file for each console they state; those of the two `should` files are outside it,
+  as the first note says.
 - No seed holds this.
 - Proposed as `provisional`: the first two consoles built show that what a console's emulation declares,
   and what each check records, are enough for a program to work out which checks apply to which console.
@@ -138,3 +150,8 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 [req507]: REQ-0507-run-every-collection-of-tests-the-project-may-run-for-a-console.mdx
 [req508]: REQ-0508-run-the-whole-set-of-vectors-for-a-processor-that-has-one.mdx
 [req509]: REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx
+[req294]: ../accuracy-gate/REQ-0294-need-no-firmware-and-no-game-for-any-accuracy-test.mdx
+[req147]: ../../emulation/game-files-and-firmware/REQ-0147-start-a-console-from-the-players-firmware.mdx
+[req149]: ../../emulation/game-files-and-firmware/REQ-0149-never-start-on-other-start-up-software.mdx
+[req150]: ../../emulation/game-files-and-firmware/REQ-0150-never-take-firmware-out-of-another-file.mdx
+[req151]: ../../emulation/game-files-and-firmware/REQ-0151-never-copy-firmware-into-a-state.mdx

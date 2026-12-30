@@ -59,6 +59,9 @@ A set of vectors is a collection of test vectors made for one processor.
 - Given a set with a vector whose outcome is a failure and which the set's record does not hold
   as an expected failure with its reason, when the set's outcome as an accuracy test is read,
   then that outcome is a failure.
+- Given a set with a vector that its record holds as an expected failure and whose outcome on a build is a pass,
+  when the set's outcome is read, then that outcome is a failure, and the result names the vector,
+  until the set's record no longer holds the vector as an expected failure.
 
 ## Dependencies
 
@@ -77,12 +80,19 @@ A set of vectors is a collection of test vectors made for one processor.
   The glossary makes an accuracy test "A test ROM or a set of test vectors", so the set is one test.
   Its record under [`REQ-0292`][req292] is one record, with "the reason for each failure that is expected":
   the vectors expected to fail are named there, each with its reason.
-  The set's outcome is a pass when every vector gives the outcome kept for it, as the last criterion has it,
+  The set's outcome is a pass when every vector gives the outcome kept for it, as the last two criteria have it,
   and [`REQ-0289`][req289] then holds that outcome:
   a vector that passed in an earlier release and fails now fails the set, so no vector is traded for another.
+  A vector kept as an expected failure that now passes fails the set too, until its record is brought up to date,
+  as [`REQ-0289`][req289] has a test recorded as failing that passes fail the check "until the record says
+  that the test passes".
   [`REQ-0293`][req293] sets one limit of emulated time for the set and asks one verdict of it,
   and [`REQ-0296`][req296] publishes the set's result, not a line for each of half a million vectors.
-  That reading of the four files is the project's judgement.
+  **So a set with vectors kept as expected failures counts as passed, and is published as passed:** [`REQ-0296`][req296]
+  asks that every accuracy test "has an entry with its result", and the set's entry does not itself show how many of its
+  vectors fail.
+  The set's record under [`REQ-0292`][req292] does.
+  That reading of the four files is the project's judgement, and the pull request lists it for the owner.
 - **Which processors have a set.**
   The research lists sets for these: "SingleStepTests sm83, 65x02, spc700, z80, r3000" and "SingleStepTests arm7tdmi,
   m68000, 8088 (also JSON)" ([`R4-10`][r410-content]).
@@ -94,7 +104,8 @@ A set of vectors is a collection of test vectors made for one processor.
   and another set "caps some instructions' counts for size" ([`R4-10`][r410-content]).
   The instructions a set leaves out are [`REQ-0503`][req503]'s still.
 - The spike's bus comparison covered 498,000 of the 500,000 vectors,
-  and its report says the matches "show agreement with that convention, not with hardware" ([`R5-03`][r503-res]).
+  and its report says the matches "show agreement with that convention, not with hardware" ([`R5-03`][r503-res]),
+  the convention being the address the vectors give for a cycle in which the processor makes no access.
   Vectors whose bus record cannot be compared are expected failures with that reason, or are compared as far as they go;
   the set's record says which.
 - [`REQ-0495`][req495] and [`REQ-0503`][req503] left to this item which sets of vectors a processor must pass.
@@ -110,8 +121,10 @@ A set of vectors is a collection of test vectors made for one processor.
   That licence lets the files be copied on the condition that "The above copyright notice
   and this permission notice shall be included in all copies
   or substantial portions of the Software." ([`R4-10`][r410-content]).
-  Not every set of that publisher is usable: the source register holds two of its sets as closed, with no licence found,
-  and three as walled, with a licence that is unclear.
+  Not every entry of that publisher is usable.
+  The source register holds three as closed: two sets with no licence found,
+  and the archived parent of the per-processor sets, with none.
+  It holds three as walled, with a licence that is unclear: one set, and two generators of sets.
   A set is held as usable only where the register and the record of test content say so.
 - Comparing two ways of running one processor with each other is [`REQ-0299`][req299]'s.
 - No seed holds this.

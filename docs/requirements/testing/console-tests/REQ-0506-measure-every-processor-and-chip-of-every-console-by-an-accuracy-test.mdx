@@ -78,9 +78,9 @@ and whose expected result was not taken from Rustalgia's own earlier output.
   For a processor, a set of vectors run on the processor alone counts,
   where the record of accuracy tests holds it for the console;
   such a run is also the processor's unit test under [`REQ-0495`][req495].
-  For a chip, the test is a test program run on the whole console,
-  a component test in the terms of [`REQ-0493`][req493]; it is not the chip's unit test,
-  which [`REQ-0495`][req495] asks for besides.
+  For a chip, the test is usually a test program run on the whole console,
+  a component test in the terms of [`REQ-0493`][req493]; any accuracy test recorded as measuring the chip counts.
+  It is not the chip's unit test, which [`REQ-0495`][req495] asks for besides.
 - This asks that a test exists and is recorded, and not that it passes.
   A test may be an expected failure with its reason; [`REQ-0289`][req289] holds its outcome.
 - A test's record is taken at its word for what it measures.

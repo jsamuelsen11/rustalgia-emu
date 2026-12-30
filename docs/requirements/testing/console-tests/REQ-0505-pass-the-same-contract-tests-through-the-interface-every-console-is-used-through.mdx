@@ -73,6 +73,9 @@ no graphics chip, and no service of the device.
   The set here is the one it holds the stand-in console to.
   The second and third criteria make it one set,
   since a set that differed between consoles would hold the stand-in to none.
+- **An empty set is failed by [`REQ-0498`][req498], not here.**
+  Its fourth criterion has "such a stand-in with no contract test" fail the check,
+  and the stand-in console is such a stand-in, so the one set that both files speak of cannot be empty.
 - "No service of the device" means that the tests reach no screen, sound device, input device, file,
   or clock of the machine they run on.
   Whatever the console asks for through the interface, the tests supply.

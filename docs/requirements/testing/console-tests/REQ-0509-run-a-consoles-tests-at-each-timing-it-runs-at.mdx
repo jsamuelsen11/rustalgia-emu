@@ -34,7 +34,8 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   such as a wrong count of lines in a frame, would be found by players.
   And a test made for one timing, run at the other, would fail for no fault of the emulation, or pass by chance.
 - Source: [`R1-01`][r101-time]; [`R2-15`][r215-oracle]; [`R4-10`][r410-content]; [`REQ-0380`][req380];
-  the owner's agreement of 2026-12-30 to the list of files for this item.
+  the owner's agreement of 2026-12-30 to the list of files for this item,
+  and the owner's decision of that day that a test's record may fix the timing of its console.
   No research note says that a console's tests are run at each timing; that is the project's judgement.
 
 ## Acceptance criteria
@@ -57,6 +58,7 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 - Serves [`REQ-0504`][req504]: the checks run for a console, here at each of its timings.
 - Needs [`REQ-0380`][req380]: every console is named as having one timing or several.
 - Needs [`REQ-0292`][req292]: the record of each accuracy test, to which this file adds the timing a test is for.
+- Needs [`REQ-0295`][req295]: a test's record may fix the timing of its console.
 
 ## Notes
 
@@ -64,19 +66,25 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   The list said "runs from more than one clock"; the statement says "timing", as [`REQ-0380`][req380] does,
   and the list's "pass the tests" became "run",
   since [`REQ-0504`][req504] asks that a check is run and the check's own requirement asks that it passes.
-- **A timing is part of a test, not a setting a player chose.**
-  [`REQ-0295`][req295] counts for an accuracy test only the result given "with every setting
-  that can change an emulated result at its default",
+- **The region is a setting, and a test's record fixes it.**
+  [`REQ-0247`][req247]'s notes list "the region
+  and the console a game runs on" among the settings whose every choice was a real console's,
   and by default a game runs at the timing of the region it is taken to be for ([`REQ-0380`][req380]).
-  A test here is tied to its timing as it is already tied to "the console model
-  that result holds for" in [`REQ-0292`][req292]: which machine the test is run on is what the test is,
-  and its record says so, as the record says what a test fixes of the starting contents and the clock.
-  So a test whose record names no timing, run at each timing of its console, is counted as one test for each timing.
+  [`REQ-0295`][req295] counts for an accuracy test only the result given "with every setting
+  that can change an emulated result at its default", and as first written it let no test leave that default.
+  The owner decided on 2026-12-30 to widen its exception:
+  its statement now has "the timing of its console
+  where the test's record names one" fixed at the value recorded with the test,
+  and the same change that brings this file makes that change to it.
+- **A test with no named timing is counted as one test for each timing.**
+  The record of accuracy tests holds it once for each timing of its console, each entry naming its timing,
+  as the third criterion has it.
   Each of those has one expected result and one outcome, and the three files hold for each alone:
-  [`REQ-0295`][req295] counts its result with every setting at its default,
+  [`REQ-0295`][req295] counts its result at the timing its record names,
   [`REQ-0289`][req289] keeps its one recorded outcome,
   and [`REQ-0293`][req293] counts as failed one of them that gives two verdicts, not two of them that differ.
-  That reading is the project's judgement, and the pull request lists it for the owner.
+  That such a test is entered once for each timing is the project's judgement,
+  and the pull request lists it for the owner.
 - [`REQ-0292`][req292] has each test record "the console model that result holds for".
   A timing is not a model in the console files:
   the Genesis is emulated "as one model" and plays a game "in any region" ([`REQ-0014`][req14]).
@@ -120,3 +128,4 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 [req500]: ../kinds-of-test/REQ-0500-measure-every-consoles-speed-start-up-and-memory-at-the-start-and-the-end-of-a-long-session.mdx
 [req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
 [req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
+[req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
