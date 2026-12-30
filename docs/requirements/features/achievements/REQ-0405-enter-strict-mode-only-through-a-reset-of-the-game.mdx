@@ -15,8 +15,8 @@ date: 2026-12-29
 ## Statement
 
 When the player turns an achievements service's strict mode on while a game runs,
-Rustalgia could treat strict mode as holding only from the next reset of that game by turning its power off and on,
-telling the service of no award under strict mode before then, and could say so.
+Rustalgia could tell the service of no award under strict mode until
+that game has next been reset by turning its power off and on, and could say so.
 
 ## Rationale
 
@@ -34,7 +34,7 @@ telling the service of no award under strict mode before then, and could say so.
 
 - Given a stand-in for the service that the test runs, with strict mode off, and a test program running,
   when the player turns strict mode on, then Rustalgia says that the game must be reset, by its power,
-  before strict mode holds.
+  before an award counts under strict mode.
 - Given that, when the program meets an achievement's condition before any reset,
   then Rustalgia tells the stand-in of no award under strict mode.
 - Given that, when the player resets the game by turning its power off and on and the program then meets the condition,
@@ -45,7 +45,7 @@ telling the service of no award under strict mode before then, and could say so.
   when the player presses the console's reset button and the program then meets the condition,
   then no award is told under strict mode.
 - Given strict mode on, when the player turns it off, loads a [save state][g-state], and turns it on again,
-  then no award is told under strict mode until the game has been reset.
+  then no award is told under strict mode until the game has been reset by its power.
 - Given a build that tells an award under strict mode with no reset since the mode was turned on,
   when the second check runs, then the check fails.
 

@@ -22,8 +22,8 @@ and could also refuse black frames between frames, while playing faster than nor
 ## Rationale
 
 - The service names what it bars, and [`REQ-0357`][req357] gives its words.
-  A second note records the same list: the mode "blocks state loading, rewind, slow motion, frame advance, and cheats,
-  requires a full reset to enter, and prohibits memory editors, debuggers,
+  A second note records most of the list, without scripts: the mode "blocks state loading, rewind, slow motion,
+  frame advance, and cheats, requires a full reset to enter, and prohibits memory editors, debuggers,
   and recorded input playback" ([`R2-10`][r210-modes]).
 - The research would have one mode that "gates states, rewind, slow motion, frame advance, cheats, debuggers, scripts,
   replays, and remote control together, every tool RetroAchievements names" ([`R2-14`][r214-imp]).
@@ -34,10 +34,10 @@ and could also refuse black frames between frames, while playing faster than nor
 - Black frames are another matter: the research does not record that the service bars them.
   It records one studied frontend, which "pauses hardcore for any manual frame delay, black-frame insertion,
   or a core option the library lists as disallowed" ([`R2-14`][r214-hc]).
-  So that frontend does not let the two run together, and this file follows it another way: the black frames give way
-  (this file's reading).
+  So that frontend does not let the two run together, and this file follows it another way: the black frames give way,
+  as the list of files that the owner agreed to has it.
 - Source: [`REQ-0357`][req357]; [`R2-14`][r214-hc]; [`R2-14`][r214-imp]; [`R2-10`][r210-modes]; for black frames,
-  the project's judgement, in the list the owner agreed to on 2026-12-29.
+  the owner's agreement of 2026-12-29 to the list of files, which named black frames as refused under strict mode.
 
 ## Acceptance criteria
 
@@ -69,9 +69,9 @@ and could also refuse black frames between frames, while playing faster than nor
   (black frames under strict mode),
   of [`REQ-0263`][req263] and [`REQ-0276`][req276]
   (limits on faster play and on a button pressed over and over), and of [`REQ-0260`][req260] (a reset).
-- **Black frames:** that they are refused under strict mode is this file's reading,
-  and not a rule of the service that the research records.
-  The list the owner agreed to on 2026-12-29 said that black frames are refused.
+- **Black frames:** that they are refused under strict mode is not a rule of the service that the research records.
+  It rests on the owner's agreement of 2026-12-29 to the list of files,
+  which named black frames as refused under strict mode.
   The two other choices are to pause strict mode while black frames are on, as the studied frontend does,
   and to allow both together.
   If the service's page shows that it allows both, this file is changed in place.

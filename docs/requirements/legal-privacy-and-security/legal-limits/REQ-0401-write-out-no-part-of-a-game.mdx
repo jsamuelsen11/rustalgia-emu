@@ -15,10 +15,8 @@ date: 2026-12-29
 ## Statement
 
 A build of Rustalgia that a player receives must offer, among its tools that look into the emulated machine,
-nothing that by itself writes a file holding a part of a game's code or pictures
-(no record of the bytes of instructions, no dump of a game's pictures or textures,
-and no copy of a game cut down to the bytes it used),
-and a script that the player has allowed nothing must write no such file.
+no function that writes a file holding a part of a game's code or pictures: no record of the bytes of instructions,
+no dump of a game's pictures or textures, and no copy of a game cut down to the bytes it used.
 The tools that look into the emulated machine are the debugger, any recorder of a processor's run, the search of memory,
 and the replacing of textures.
 
@@ -52,7 +50,8 @@ and the replacing of textures.
 
 ## Dependencies
 
-- Needs [`REQ-0094`][req94]: a script reaches no file unless the player allowed that script to.
+- Needs [`REQ-0094`][req94]: a script reaches no file unless the player allowed that script to,
+  which the fourth check here leans on.
 
 ## Notes
 

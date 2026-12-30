@@ -49,7 +49,7 @@ each with the registers as they stood when it ran, keeping that record within an
 ## Dependencies
 
 - Serves [`REQ-0355`][req355]: what the player sees of the machine at a stop.
-- Needs [`REQ-0401`][req401]: the record is shown and is not written to a file.
+- Needs [`REQ-0401`][req401]: no tool writes the bytes of instructions to a file.
 
 ## Notes
 
@@ -64,7 +64,9 @@ each with the registers as they stood when it ran, keeping that record within an
 - The ten minutes are the project's own figure.
 - **Legal risk:** "a trace that prints instruction bytes" copies part of the game
   (an inference of [`R2-14`][r214-legal]).
-  This record is shown on the screen and kept in memory; [`REQ-0401`][req401] bars writing it out.
+  This record is shown on the screen and kept in memory.
+  The fifth check keeps the whole of it out of files,
+  and [`REQ-0401`][req401] bars any record of instruction bytes in a file.
 - What keeping the record costs in speed is in no research note
   (this file's reading), so no floor of speed is set here for a game played with the record kept.
 - Leaving out the passes of a tight loop, and showing only instructions run for the first time,

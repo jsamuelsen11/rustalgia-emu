@@ -78,9 +78,9 @@ with its compare value where the code has one, or a value written once a frame.
   The design of a console confirms, for each form, which effect its device gave, and the list states that effect.
 - How the checks sit with [`REQ-0353`][req353]'s first check,
   in which the program "reads that value there in every frame":
-  that check's test program reads the place before it writes there itself.
+  this file reads that check as run with a test program that reads the place before it writes there itself.
   The fourth check here uses a program that writes and then reads within one frame.
-  The same holds of the third check of [`REQ-0395`][req395].
+  It reads the third check of [`REQ-0395`][req395] the same way.
 - The two effects that the statement names are examples.
   The research records forms that apply "at boot, on every vertical sync, or both",
   and forms that are "small languages", with "masked conditions, a loop, registers, arithmetic,
