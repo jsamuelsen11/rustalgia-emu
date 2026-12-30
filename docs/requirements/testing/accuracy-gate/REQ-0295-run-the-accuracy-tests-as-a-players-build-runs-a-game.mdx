@@ -17,7 +17,7 @@ date: 2026-12-30
 The result that Rustalgia counts for an [accuracy test][g-acc] must be the one given with every setting
 that can change an emulated result at its default,
 except that a default that follows the device is fixed at the value recorded with the test,
-and the timing of the test's console at the value recorded with the test or with the run,
+and the timing of the test's console at the value recorded with the test or, where its record names none, with the run,
 by a build made as a release is made or by a build that [`REQ-0188`][req188] shows to give the same emulated result,
 and Rustalgia must behave no differently because the program it runs is a test.
 
@@ -66,6 +66,7 @@ and Rustalgia must behave no differently because the program it runs is a test.
 - Needs [`REQ-0247`][req247]: the defaults are the console as it was.
 - Needs [`REQ-0188`][req188]: a build made for testing gives the same emulated result as a release build.
 - Needs [`REQ-0127`][req127]: which settings can change an emulated result.
+- Needs [`REQ-0380`][req380]: the timings a console runs at.
 
 ## Notes
 
@@ -93,7 +94,7 @@ and Rustalgia must behave no differently because the program it runs is a test.
   and each run is counted as a test of its own, with the timing recorded with that run.
   A fault that shows at one timing only can then fail a build.
   For a console with one timing nothing changes: the timing is the default, and the test is counted once.
-  `REQ-0380` has every console "named as having one timing, or several with the regions of each".
+  [`REQ-0380`][req380] has every console "named as having one timing, or several with the regions of each".
   That a test with no named timing is run and counted at each is the project's reading of the owner's decision.
 - `REQ-0247` left "Running the accuracy tests at the defaults" to this item, and this file takes it.
 - `REQ-0204` left to this item which tests count as tests of accuracy,
@@ -123,4 +124,5 @@ and Rustalgia must behave no differently because the program it runs is a test.
 [req188]: ../../project-and-engineering/code-rules/REQ-0188-give-the-same-result-whatever-a-build-contains.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req380]: ../../emulation/console-own-needs/REQ-0380-run-a-game-at-the-timing-of-its-region.mdx
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx

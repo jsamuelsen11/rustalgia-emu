@@ -91,7 +91,9 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 - **Each such run is a test of its own in the three files that count tests:** [`REQ-0295`][req295] counts its result at
   the timing recorded with the run, [`REQ-0289`][req289] keeps its one recorded outcome, and [`REQ-0293`][req293] counts
   as failed one of them that gives two verdicts, not two of them that differ.
-  Where the expected result differs between timings, the test's record holds one for each under [`REQ-0292`][req292].
+  [`REQ-0292`][req292] has a test's record hold one expected result.
+  A test whose expected result differs between timings is therefore entered once for each timing, naming it;
+  one entered with no timing has the same expected result at each.
   That a test with no named timing is run and counted at each is the project's reading of the owner's decision,
   and the pull request lists it for the owner.
 - [`REQ-0292`][req292] has each test record "the console model that result holds for".
