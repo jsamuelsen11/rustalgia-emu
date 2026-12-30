@@ -1,0 +1,87 @@
+---
+id: REQ-0393
+title: Give a 3DS game its motion sensors, microphone and cameras
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give a 3DS game its motion sensors, microphone and cameras
+
+## Statement
+
+Rustalgia should give a 3DS game the console's motion sensors, its microphone, and each of its cameras.
+
+## Rationale
+
+- The 3DS has these built in (the microphone and the cameras from memory), and games read them as they read buttons:
+  on the console "a system module writes buttons, Circle Pad, touch,
+  and motion into shared-memory ring buffers" ([`R1-03`][r103-input]).
+- The studied emulators supply them.
+  One builds "buttons, sticks, motion, and touch devices" for its core to poll ([`R1-36`][r136-core]),
+  and another added "camera and microphone support" ([`R1-13`][r113-other]).
+- A game that aims by tilting, listens for a blow, or shows the room behind the console plays poorly without them,
+  but most games play, so a release can ship without this (inference; this file's).
+- [`REQ-0181`][req181] holds what feeds a sensor on each device,
+  and leaves which sensors are emulated to "each console's list";
+  [`REQ-0016`][req16] left the cameras and the motion sensors here.
+- Source: [`R1-03`][r103-input]; [`R1-36`][r136-core]; [`R1-13`][r113-other]; [`REQ-0181`][req181]; [`REQ-0016`][req16].
+
+## Acceptance criteria
+
+- Given a 3DS test program that reads the motion sensors, on a device with none,
+  when the player uses the stated substitute,
+  then the program reads both a resting and a moved value for tilt and for turning.
+- Given a test program that reads the microphone, and a tone given as its source, when it runs,
+  then it reads a level above silence.
+- Given a test program that takes a picture from each camera of the console, and a picture given as each one's source,
+  when it runs, then it reads that picture from each, and reports as many cameras as the console has.
+- Given a device with no camera, when the same program runs, then the stated substitute feeds it and it goes on.
+- Given a replay made while a sensor, the microphone, or a camera fed a test program,
+  when it is played on a device with none of them, then the result is the same at every frame as when made.
+- Given a build that gives a game fewer cameras than the console has, when the third check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0181`][req181]: what feeds each sensor, the microphone, and a camera, and the substitute for each.
+- Needs [`REQ-0087`][req87]: the device's microphone and camera are used only while a game uses them.
+
+## Notes
+
+- Proposed as `provisional`: the design of the 3DS confirms it, by fixing the list.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  That list had one file for the 3DS's controls, sensors, and cameras, to be split in two if it held two priorities;
+  this is the `should` half, and [`REQ-0392`][req392] the `must` half.
+- A sensor of the console itself that a game cannot be played without stays under this `should`,
+  as [`REQ-0181`][req181] records and lists for the owner.
+- The figures that the New 3DS reads by radio are not part of this file, and are not emulated.
+  Their data is encrypted with a maker's keys
+  (from memory),
+  and [`REQ-0059`][req59] forbids any key;
+  the research records that one emulator finds it "impossible to use some features such as multiplayer,
+  amiibo" without the keys built into it ([`R1-36`][r136-keys]).
+- How many cameras the console has, two facing out and one facing the player, is from memory;
+  the design of the 3DS confirms it.
+- **Privacy:** what the microphone and a camera give is the player's voice and picture; [`REQ-0087`][req87] binds both.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  The phone half of a live sensor, microphone, or camera is [`REQ-0181`][req181]'s, on the test phones,
+  which are agreed.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r103-input]: ../../../research/topics/systems/overview/R1-03-primer-sixth-generation.mdx#input
+[r113-other]: ../../../research/topics/systems/nintendo/R1-13-nintendo-3ds-family.mdx#other-high-level-emulators
+[r136-core]: ../../../research/emulators/nintendo/R1-36-azahar.mdx#core-and-frontend
+[r136-keys]: ../../../research/emulators/nintendo/R1-36-azahar.mdx#content-keys-and-project
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
+[req392]: REQ-0392-give-a-3ds-game-the-consoles-own-controls.mdx
+[req59]: ../../legal-privacy-and-security/legal-limits/REQ-0059-contain-no-key.mdx
+[req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
