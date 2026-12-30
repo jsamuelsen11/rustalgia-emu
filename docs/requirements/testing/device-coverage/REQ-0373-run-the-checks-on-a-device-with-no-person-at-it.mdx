@@ -1,0 +1,80 @@
+---
+id: REQ-0373
+title: Run the checks on a device with no person at it
+category: testing
+subcategory: device-coverage
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Run the checks on a device with no person at it
+
+## Statement
+
+Rustalgia must be able to run, on a device of every [host][g-host], every check that needs no instrument,
+from one start and with no person working the device, give each check's result in a form a program can read,
+and need no service of another party to do so.
+
+## Rationale
+
+- The owner checks nothing by hand, so a check that needs a person at the device is a check that is not made.
+  The studied projects show what follows from leaving it to people: none of four "runs automated tests on a phone,
+  and all rely on people for device coverage" (an inference of [`R4-11`][r411-how]).
+- The research asks for one way in that runs anywhere:
+  the test runner "built as a plain native test executable and as an in-app scenario mode",
+  "so the same tests run under QEMU, on Test Lab, on Device Run, or on an owned phone" ([`R4-11`][r411-impl]).
+- A service can end.
+  The one that earlier notes priced answers: "Yes, you won't be able to run any workflows
+  after September 30, 2027." ([`R4-11`][r411-farm]), "so device tests must not be tied to it" ([`R4-11`][r411-sum]).
+- Source: [`R4-11`][r411-how]; [`R4-11`][r411-impl]; [`R4-11`][r411-farm]; [`R4-11`][r411-sum];
+  the owner's instruction of 2026-12-29 that no check is made by hand.
+
+## Acceptance criteria
+
+- Given a build for a host and a device of that host, when the checks are started once,
+  then every check that needs no instrument runs to its end with nothing touched on the device.
+- Given the run's end, when a program reads the results, then it finds a pass or a failure for each check,
+  by the check's name.
+- Given a check that fails or never ends, when the run goes on, then the remaining checks still run,
+  and the failed one is reported as failed.
+- Given a device with no connection to any network beyond the computer that starts the run, when the checks run,
+  then they run as before.
+- Given a check that needs something of the player, such as a press on the screen or a tilt of the device, when it runs,
+  then Rustalgia is given that input by the run itself, and no person gives it.
+
+## Dependencies
+
+- Needs [`REQ-0366`][req366]: a check with no result counts as failed.
+
+## Notes
+
+- Proposed as `provisional`: the first run on an Android phone and on an iPhone with no person at them confirms it.
+  The test phones, the Mac, and the iPhone are agreed for the first phone build; nothing more is bought.
+  On the reference computer, which the owner has, the checks for Windows, Linux, and a web browser confirm it now.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- An instrument is a thing outside the device that measures it, such as the latency rig.
+  A check that needs one, [`REQ-0326`][req326]'s among them, is outside this file.
+- A person still connects the device and starts the run; "from one start" allows that and no more.
+- A rented device may be used; this file asks only that the checks do not depend on one.
+- This file is `functional`: it names something a build can do.
+  Whether a player's build carries the ability, or only a build made for testing, is design,
+  under [`REQ-0295`][req295] and [`REQ-0378`][req378].
+- Whether Apple lets a build made for testing run so on an iPhone was not checked; the first run shows it.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r411-farm]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#device-farms-and-their-churn
+[r411-how]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#how-the-studied-projects-test-on-devices
+[r411-impl]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#implications-for-rustalgia
+[r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
+[req326]: ../../player-experience/responsiveness/REQ-0326-add-at-most-two-frames-between-a-press-and-the-picture.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx

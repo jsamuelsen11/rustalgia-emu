@@ -1,0 +1,75 @@
+---
+id: REQ-0375
+title: Withstand an hour of generated input on every reader before a release
+category: testing
+subcategory: hostile-input
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Withstand an hour of generated input on every reader before a release
+
+## Statement
+
+Each part of Rustalgia that [`REQ-0374`][req374] binds must, on the code of a release,
+have taken at least one hour of machine time of newly generated input with no failure.
+
+## Rationale
+
+- Input that found yesterday's faults says nothing of the faults a change brought in today; only new input does.
+- An hour is enough to matter.
+  One hour on one reader "found six faults in opening a file, the first in 3 seconds", and the last of its kinds,
+  a decode that ran a minute, only after 3,367 seconds ([`R5-11`][s511-sum]; [`R5-11`][s511-res]).
+  The spike concludes that "Fuzzing every format reader before release" "is justified" ([`R5-11`][s511-imp]).
+- It is too long for every build: the research has the same tests replay what is known on each change and be "fuzzed
+  for a time box" apart from that ([`R4-10`][r410-opt5]).
+- Tests of this kind that are not run regularly "may quickly bitrot", as one service warns ([`R4-10`][r410-fuzz]).
+- Source: [`R5-11`][s511-sum]; [`R5-11`][s511-res]; [`R5-11`][s511-imp]; [`R4-10`][r410-opt5]; [`R4-10`][r410-fuzz].
+
+## Acceptance criteria
+
+- Given a release and the parts that [`REQ-0374`][req374] binds, when the record is read,
+  then each part has a run of at least one hour of machine time, on the code released,
+  of input generated during that run, with no failure.
+- Given a part whose run found a failure, when the release is checked, then the release fails,
+  until the failure is mended and a new run of an hour finds none.
+- Given a part whose run lasted 59 minutes, when the release is checked, then the release fails.
+- Given a run made on code that differs from the code released in the part that was fed, or in anything that part uses,
+  when the release is checked, then that run does not count.
+- Given a run that only fed inputs kept from earlier runs, when the release is checked, then it does not count.
+
+## Dependencies
+
+- Serves [`REQ-0088`][req88]: a file must not harm the program that opens it.
+- Needs [`REQ-0374`][req374]: the tests, and what counts as a failure.
+- Needs [`REQ-0367`][req367]: this check binds only a release, for its length.
+
+## Notes
+
+- Proposed as `provisional`: the hour is a first figure, from one reader, one run, and one computer.
+  The runs before the first release confirm it or replace it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- An hour of machine time is an hour of one processor core's work; runs on several cores add up.
+  The spike's hour fed 986,135 inputs on the kind of computer the owner has ([`R5-11`][s511-res]).
+- With a dozen kinds of reader this is a dozen hours of machine time for each release.
+  It runs on the reference computer, which the owner has, with no person at it; nothing is bought.
+- The fourth criterion lets a run stand for a later release where the part and what it uses have not changed.
+  Whether to allow that is this file's choice, and the pull request lists it.
+- No check needs a game, a firmware file, or a key.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r410-fuzz]: ../../../research/topics/rust-stack/R4-10-testing.mdx#what-the-emulators-fuzz-and-with-what-oracle
+[r410-opt5]: ../../../research/topics/rust-stack/R4-10-testing.mdx#5-fuzzing-in-rustalgias-own-ci-and-on-local-machines
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req374]: REQ-0374-test-every-reader-of-outside-data-with-generated-input.mdx
+[s511-imp]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#implications-for-rustalgia
+[s511-res]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#results
+[s511-sum]: ../../../research/spikes/R5-11-fuzzing-a-file-parser.mdx#summary

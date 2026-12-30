@@ -1,0 +1,75 @@
+---
+id: REQ-0368
+title: Build for every supported host from each version of the source
+category: testing
+subcategory: what-runs-when
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Build for every supported host from each version of the source
+
+## Statement
+
+Every version of Rustalgia's source from which a build is made must build for every [host][g-host]
+that Rustalgia supports.
+
+## Rationale
+
+- A change made and tested on a computer can break the phone build without any test on the computer showing it.
+  The research has "every mobile and web target built" on each change ([`R4-11`][r411-sum]).
+- For the phone, television, and web targets nobody else tests the compiler's output for Rustalgia:
+  those targets are of a tier that is "guaranteed to build" while "Automated tests are not always run",
+  so "Rustalgia's CI is the only test of its code" (the last is an inference of [`R4-11`][r411-rust]).
+- A break found at once costs one change; a break found at a release hides among many (the project's judgement).
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-rust]; [`R4-11`][r411-rec].
+
+## Acceptance criteria
+
+- Given a version of the source and the list of hosts Rustalgia supports, when a build is made for each host,
+  then every build is made with no error.
+- Given a version of the source in which a part used only on one host no longer compiles, when the check runs,
+  then it fails and names the host.
+- Given a host for which no build was tried, when the result for that version is read,
+  then the version counts as failing.
+- Given the list of hosts in [`REQ-0041`][req41]'s published table, when it is compared with the hosts built for,
+  then no supported host is missing.
+
+## Dependencies
+
+- Serves [`REQ-0367`][req367]: a build must exist before any check can pass on it.
+- Needs [`REQ-0366`][req366]: a build that was not tried counts as failed.
+
+## Notes
+
+- Proposed as `provisional`: the first build for each host confirms it,
+  the same later work that confirms [`REQ-0025`][req25] to [`REQ-0032`][req32].
+  Until a host has its first build there is nothing for the check to build.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- **Legal risk:** a build for an Apple host is made only on an Apple computer.
+  Apple's agreement forbids running its software "on any non-Apple-branded computer or device",
+  and a copy of Apple's kit on another machine "breaches it" (an inference of [`R4-11`][r411-rust]).
+  So this check needs a Mac, or a hosted one; that the hosted machines are Apple's hardware is from memory in the note.
+  The owner has agreed to obtain a Mac with the first phone build ([`R6-05`][r605-rec]); nothing more is bought.
+- The other hosts build on the reference computer, which the owner has.
+- "Builds" means that a build is made; that the build then works is for the other checks.
+- Which targets of the compiler stand for a host is design.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r411-rec]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#recommendation
+[r411-rust]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#rust-targets-cross-compilation-and-the-apple-sdk-terms
+[r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req25]: ../../platforms/supported-devices/REQ-0025-run-on-iphone-and-ipad.mdx
+[req32]: ../../platforms/supported-devices/REQ-0032-run-in-a-web-browser.mdx
+[req41]: ../../platforms/supported-devices/REQ-0041-publish-what-each-host-supports.mdx
+[req366]: REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req367]: REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx

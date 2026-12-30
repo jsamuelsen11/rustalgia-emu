@@ -1,0 +1,67 @@
+---
+id: REQ-0378
+title: Keep test content out of every build a player receives
+category: testing
+subcategory: test-content
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Keep test content out of every build a player receives
+
+## Statement
+
+A build of Rustalgia that is offered to players must hold no test program, no set of test vectors, no recording of play,
+and no generated input.
+
+## Rationale
+
+- [`REQ-0063`][req63] has Rustalgia ship no game, sold or free, and some test content is a free game;
+  its note left to this item that test programs "do not reach a player".
+- Test content comes under many licences, each with terms for whoever passes it on: a notice to carry,
+  or the same licence on what is made from it ([`R4-10`][r410-content]).
+  A build that holds none owes none of them (the project's judgement).
+- Test content makes a build larger for nothing a player uses,
+  and a recording or a generated input can hold bytes of a program it was made from
+  (an inference of [`R4-10`][r410-legal]).
+- Source: [`REQ-0063`][req63]; [`R4-10`][r410-content]; [`R4-10`][r410-legal].
+
+## Acceptance criteria
+
+- Given a build offered to players and the record of test content, when every file in the build,
+  and every run of bytes inside its programs as long as the shortest item of test content, is compared with each item,
+  then none matches.
+- Given a build into which one test program was put, when the check runs, then it fails and names the program.
+- Given a build offered to players, when the list of what it is made from is read,
+  then no part of it comes from where test content is kept.
+- Given a build made for testing, when it is offered to players, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0063`][req63]: Rustalgia ships no game.
+- Needs [`REQ-0376`][req376]: the record of test content.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- A build made for testing may hold test content; [`REQ-0373`][req373] may need one on a device.
+  Such a build is not offered to players, and the last criterion holds that.
+- A program that Rustalgia itself shows a player, such as a pattern for setting up a screen, is not test content;
+  it is part of Rustalgia and is the project's own.
+- The first criterion compares bytes, so content that was packed or changed on the way in would escape it;
+  the third criterion covers that case from the other side.
+- Every check runs on the reference computer, which the owner has; no device is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-legal]: ../../../research/topics/rust-stack/R4-10-testing.mdx#legal-and-provenance-findings
+[req63]: ../../legal-privacy-and-security/legal-limits/REQ-0063-ship-no-game.mdx
+[req373]: ../device-coverage/REQ-0373-run-the-checks-on-a-device-with-no-person-at-it.mdx
+[req376]: REQ-0376-keep-only-test-content-the-project-may-keep.mdx

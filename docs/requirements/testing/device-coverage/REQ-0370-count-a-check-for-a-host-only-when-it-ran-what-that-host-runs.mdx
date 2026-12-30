@@ -1,0 +1,84 @@
+---
+id: REQ-0370
+title: Count a check for a host only when it ran what that host runs
+category: testing
+subcategory: device-coverage
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Count a check for a host only when it ran what that host runs
+
+## Statement
+
+A run of a check must count for a [host][g-host] only when it ran that host's build on that host's system
+and kind of processor, and a check of what a graphics chip draws, of sound, of sensors,
+or of heat must count only when it ran on a physical device and not on a simulator or an emulator of one.
+
+## Rationale
+
+- A simulator or an emulator of a phone, on a computer, runs most checks truly and at no cost,
+  and the research uses one for them: "the Android Emulator runs validation and glue tests on every change,
+  physical devices the vendor bugs" ([`R3-05`][r305-impl]).
+- It does not run the phone's graphics driver.
+  The Android Emulator draws "never through a phone vendor's driver, so it tests glue and API use, not vendor bugs"
+  (an inference of [`R3-05`][r305-test]).
+  Apple says its Simulator "doesn't try to exactly simulate the GPU", and advises:
+  "Don't use Simulator to design your iOS, tvOS, or visionOS rendering engine" ([`R4-11`][r411-can]).
+- It may not run the phone's code either.
+  A computer with an x64 processor "tests Rustalgia's x86_64 Android build, not the arm64 build phones run,
+  recompiler included" (an inference of [`R4-11`][r411-can]).
+- Sound devices, sensors, and heat are properties of a real device that a stand-in on a computer does not have
+  (the project's judgement; no note measures them on a simulator).
+- Source: [`R3-05`][r305-test]; [`R3-05`][r305-impl]; [`R4-11`][r411-can];
+  the owner's question of 2026-12-29 on whether emulators may be used for testing.
+
+## Acceptance criteria
+
+- Given a run of a check on an Android emulator that runs the arm64 build on an arm64 computer,
+  and a check of something other than the four kinds named, when the run is judged for Android phones, then it counts.
+- Given a run on an Android emulator that runs the x86_64 build, when it is judged for phones with an arm64 processor,
+  then it does not count.
+- Given a run of a check of the picture a graphics chip draws, made on an emulator or a simulator,
+  when it is judged for the host, then it does not count.
+- Given a run of the same check on a physical device of the host, when it is judged, then it counts.
+- Given a run whose record does not say what it ran on, when it is judged, then it does not count.
+- Given the checks that requirements name, when the record is read,
+  then each check is recorded as one of the four kinds or as none of them.
+
+## Dependencies
+
+- Serves [`REQ-0369`][req369]: a release is checked on every host it is offered for.
+- Needs [`REQ-0372`][req372]: the record of what each run was made on.
+
+## Notes
+
+- The owner asked on 2026-12-29 whether emulators can be used for testing.
+  They can, for every check but the four kinds this file names;
+  those are the checks whose answer depends on the device's own parts.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+- A check of what Rustalgia hands to the display, read before any graphics chip draws it,
+  is not a check of what a graphics chip draws, and an emulator's run of it counts.
+- A graphics driver that uses no chip, on a computer, counts for that computer as the driver it is;
+  it stands for no phone's chip.
+- Speed is not among the four kinds because the speed floors name their own machines:
+  [`REQ-0042`][req42] and its neighbours measure on the reference board, the reference computer, and named phones.
+- "Kind of processor" is the family a build is made for, such as arm64; one model within a family stands for it.
+- Every check here reads records, on any computer.
+  The runs it judges need the devices that [`REQ-0369`][req369] lists; this file adds none.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r305-impl]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#implications-for-rustalgia
+[r305-test]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#what-conformance-and-testing-tools-cover
+[r411-can]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#what-hosted-runners-can-and-cannot-test
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
+[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx

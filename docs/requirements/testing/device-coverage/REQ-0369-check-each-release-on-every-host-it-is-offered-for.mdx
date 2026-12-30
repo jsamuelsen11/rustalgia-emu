@@ -1,0 +1,91 @@
+---
+id: REQ-0369
+title: Check each release on every host it is offered for
+category: testing
+subcategory: device-coverage
+level: high
+priority: must
+kind: quality
+status: draft
+date: 2026-12-29
+---
+
+# Check each release on every host it is offered for
+
+## Statement
+
+A release of Rustalgia must be offered for a [host][g-host] only when every check
+that binds a release has passed on a device of that host, on the build that is offered.
+
+## Rationale
+
+- A build that was never run where it is offered is a guess.
+  The research found that "CI proves the core and the glue but never a phone's driver,
+  and on x64 runners not the arm64 Android code" ([`R4-11`][r411-sum]).
+- The studied projects leave this to people.
+  Three of them "build for mobile in CI; none of the four runs automated tests on a phone,
+  and all rely on people for device coverage" (an inference of [`R4-11`][r411-how]).
+  The owner checks nothing by hand, so the checks themselves must reach each host.
+- The owner has decided what hardware the project obtains, and when:
+  "the phone and iPhone runs" return "with the first phone build, with a Mac and test phones",
+  and for televisions "an emulator at 1 GB first, a real device before a television build ships" ([`R6-05`][r605-rec]).
+- Source: [`R4-11`][r411-sum]; [`R4-11`][r411-how]; [`R6-05`][r605-rec];
+  the owner's instruction of 2026-12-29 that no check is made by hand.
+
+## Acceptance criteria
+
+- Given a release and the hosts it is offered for, when the record of its checks is read,
+  then for each host every check that binds a release has a pass, from a run that counts for that host.
+- Given a release whose record lacks a pass of one such check for one host, when the release is checked,
+  then the check fails and names the host and the check.
+- Given a pass recorded for a build other than the one offered for that host, when the release is checked,
+  then that pass does not count.
+- Given a host for which the project has no device, when a release is made,
+  then the release is not offered for that host.
+- Given a check that does not apply to a host, such as a check of touch on a television, when the record is read,
+  then the record says that it does not apply, with the reason, and the release is not failed for it.
+
+## Dependencies
+
+- Needs [`REQ-0367`][req367]: which checks bind a release.
+- Needs [`REQ-0366`][req366]: a check that did not run counts as failed.
+- Needs [`REQ-0370`][req370]: which runs count for a host.
+
+## Notes
+
+- Proposed as `provisional`: the first build for each host confirms it, on the device the project then has.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+  [`REQ-0214`][req214] and the guides of four sub-categories of `platforms` left to this item
+  which devices the checks cover.
+- The hardware this file needs, and whether the owner has it:
+  - Windows and Linux: the reference computer, which the owner has.
+  - macOS, iPhone, and iPad: a Mac and an iPhone, which the owner has agreed to obtain with the first phone build.
+  - Android: the test phones, agreed for the same time.
+  - A television: a real device before a television build is offered, as the owner decided on 2026-12-15.
+  - A web browser: the reference computer.
+  - A handheld gaming device: none is needed.
+    A handheld is a device of its system, Linux or Windows, and this file is met for it by that system's checks;
+    [`REQ-0030`][req30] holds what is checked on a handheld and whether one is at hand.
+  No purchase follows from this file beyond what the owner has agreed to.
+- One device of a host is enough for this file.
+  [`REQ-0371`][req371] asks for more among Android phones,
+  and [`REQ-0372`][req372] has each release say which devices were used.
+- A release may be offered for some hosts and not others; this file never holds one host back for another.
+- How a release shows its record is for RQ2-10.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-host]: ../../../glossary/terms.mdx#host
+[r411-how]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#how-the-studied-projects-test-on-devices
+[r411-sum]: ../../../research/topics/rust-stack/R4-11-devices-and-ci.mdx#summary
+[r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req30]: ../../platforms/supported-devices/REQ-0030-run-on-handheld-gaming-devices.mdx
+[req214]: ../../platforms/showing-the-picture/REQ-0214-use-a-second-display.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-that-did-not-run-as-failed.mdx
+[req367]: ../what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx
+[req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req371]: REQ-0371-check-each-release-on-every-family-of-phone-graphics-chip.mdx
+[req372]: REQ-0372-state-what-each-release-was-checked-on.mdx

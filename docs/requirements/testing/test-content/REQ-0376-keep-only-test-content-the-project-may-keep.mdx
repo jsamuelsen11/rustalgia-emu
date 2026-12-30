@@ -1,0 +1,104 @@
+---
+id: REQ-0376
+title: Keep only test content the project may keep
+category: testing
+subcategory: test-content
+level: high
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Keep only test content the project may keep
+
+## Statement
+
+Everything the project keeps or publishes for testing Rustalgia, such as a test program, a set of test vectors,
+a picture, a recording of play, or a generated input,
+must be the project's own or under a stated licence that lets it be kept and copied,
+with the notice that licence asks for beside it; any other test content must only be fetched when a test runs,
+from a place recorded with its licence, and never from a source the project has closed.
+
+## Rationale
+
+- Keeping a file in a public repository copies it to everyone who takes the repository.
+  "A suite with no licence grants no right to copy",
+  so several well-known sets of test programs "cannot be vendored or rehosted"
+  (an inference of [`R4-10`][r410-content]).
+- A licence that allows copying still asks for something.
+  The most common one asks that its notice "shall be included in all copies or substantial portions of the Software",
+  so "a vendored MIT suite keeps its licence file beside it"
+  ([`R4-10`][r410-content]; the second part is an inference of the note).
+- A whole collection is not as clean as its licence file: "Open repositories hold mixed content,
+  so a whole-repository copy imports it" (an inference of [`R4-10`][r410-content]).
+  Some test programs are built with a kit whose licence the project cannot accept,
+  "so vendoring them would put walled library code in a GPL tree, while fetching them at test time would not"
+  (an inference of the same section).
+- Test content that the tests make can copy a game.
+  "Seed corpora and crash artefacts are copies of input files", and "a state holds guest RAM"
+  (an inference of [`R4-10`][r410-legal]);
+  a recording "that starts from a state or save memory carries bytes from the game's run"
+  (an inference of [`R2-15`][r215-store]).
+- Source: [`R4-10`][r410-content]; [`R4-10`][r410-legal]; [`R2-15`][r215-store]; [`R2-15`][r215-legal].
+
+## Acceptance criteria
+
+- Given everything kept for testing, when each item is read against the record of test content,
+  then each is recorded as the project's own or with its licence, and the notice a licence asks for is beside it.
+- Given an item kept with no record, or with a licence that does not let it be kept and copied, when the check runs,
+  then it fails and names the item.
+- Given test content that is fetched when a test runs, when the record is read, then it names the place and the licence,
+  and the place is not one the source register closes.
+- Given a recording of play or a generated input that is kept, when its record is read,
+  then it says what the item was made from, and that is a program the project may keep.
+- Given a kept item made from a game the project may not keep, or from a firmware file, when the check runs,
+  then it fails.
+- Given everything kept for testing, when it is searched, then it holds no commercial game, no firmware file,
+  and no key.
+
+## Dependencies
+
+- Needs [`REQ-0157`][req157]: the recorded judgement of each source.
+- Needs [`REQ-0158`][req158]: no game, firmware, or key is held.
+
+## Notes
+
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+  [`REQ-0158`][req158] left to this item where test programs come from and under which licences,
+  and [`REQ-0192`][req192] the licences of test programs.
+- **Legal risk:** a set of test programs with no licence may be run and its results cited, but not kept.
+  The glossary's [accuracy test][g-acc] and [`REQ-0292`][req292] already ask for a stated licence before a test counts;
+  this file adds what may be kept.
+- **Legal risk:** a test program built with a kit the project's licence cannot take in carries that kit's code.
+  It is fetched and run, never kept; the research names two such sets ([`R2-15`][r215-legal]).
+- **Legal risk:** a free game can carry a condition beyond its licence.
+  One states "Do not involve this game with AI-assisted projects", and Rustalgia is written with such help,
+  so that game is not used at all ([`R2-15`][r215-store]).
+  A game's pictures and music can be under other licences than its code; the record is for each part.
+- **Legal risk:** content under a licence that asks
+  for the same licence on what is made from it is kept apart from Rustalgia's code, and stays out of every build,
+  as [`REQ-0378`][req378] asks.
+- "Keeps" covers the repository, a release's files, and any store the project runs.
+  A copy that a test fetches and then deletes is not kept; where fetched content waits between runs is design.
+- A picture used as an expected result is test content.
+  A picture of a commercial game's output is not the project's own and is not kept.
+- [`REQ-0089`][req89]'s collection of bad files is test content, and this file binds it.
+- Every check reads the kept files and their record, on any computer; no device is needed.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-acc]: ../../../glossary/terms.mdx#accuracy-test
+[r215-legal]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#legal-and-provenance-risks
+[r215-store]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#test-content-that-may-be-stored-and-run
+[r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
+[r410-legal]: ../../../research/topics/rust-stack/R4-10-testing.mdx#legal-and-provenance-findings
+[req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req157]: ../../project-and-engineering/what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req158]: ../../project-and-engineering/what-may-be-read/REQ-0158-open-no-page-that-offers-games-firmware-or-keys.mdx
+[req192]: ../../project-and-engineering/licences-and-copied-code/REQ-0192-build-in-only-code-whose-licence-allows-it.mdx
+[req292]: ../accuracy-gate/REQ-0292-record-what-each-accuracy-test-is-measured-against.mdx
+[req378]: REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx

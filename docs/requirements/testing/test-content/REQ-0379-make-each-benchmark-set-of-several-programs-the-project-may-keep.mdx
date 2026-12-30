@@ -1,0 +1,86 @@
+---
+id: REQ-0379
+title: Make each benchmark set of several programs the project may keep
+category: testing
+subcategory: test-content
+level: low
+priority: must
+kind: constraint
+status: draft
+date: 2026-12-29
+---
+
+# Make each benchmark set of several programs the project may keep
+
+## Statement
+
+Each console's [benchmark set][g-bench] must hold at least three programs,
+each of which [`REQ-0376`][req376] lets the project keep, and at least one of them must be played as a game is played,
+from a recording of input.
+
+## Rationale
+
+- The speed floors are measured on the slowest program of each console's benchmark set ([`REQ-0042`][req42]),
+  so a set of one easy program makes any floor easy to meet.
+- One program does not show where a console's emulation is slow.
+  In one studied project a fault "cost a game 20 % of its frame, seen only across a seven-game corpus";
+  its author's words are "The corpus is the point." ([`R4-09`][r409-time]).
+  The research sets its budgets "for the slowest game of the corpus" ([`R6-02`][r602-speed]).
+- The set cannot be made of games that are sold: "a corpus of commercial games,
+  as TetaNES uses, cannot be held" ([`R4-09`][r409-legal]).
+- A program that only exercises a processor is not play.
+  The studied benchmarks run a demo for a fixed count of frames, or a processor "with no ROM" ([`R4-09`][r409-bench]);
+  a recording of input played through a free game does what a player does (the project's judgement).
+- Source: [`R4-09`][r409-time]; [`R4-09`][r409-bench]; [`R4-09`][r409-legal]; [`R6-02`][r602-speed];
+  [`R2-15`][r215-store]; [`REQ-0042`][req42].
+  No research note gives the count of three; the project's judgement.
+
+## Acceptance criteria
+
+- Given a console that has a speed floor, when its benchmark set is read, then it holds at least three programs.
+- Given each program of a set, when the record of test content is read,
+  then [`REQ-0376`][req376] lets the project keep it.
+- Given a set, when its programs are read, then at least one is a program a person can play,
+  and it is run from a recording of input that lasts as long as the measurement.
+- Given a set of two programs, or a set in which no program is played from a recording, when the check runs,
+  then it fails.
+- Given a set that holds a commercial game, or a program that needs a firmware file to run, when the check runs,
+  then it fails.
+- Given a floor measured on a set that fails this file, when the floor is judged, then the measurement does not count.
+
+## Dependencies
+
+- Serves [`REQ-0042`][req42]: its floor is measured on the slowest program of a benchmark set.
+- Needs [`REQ-0376`][req376]: what test content the project may keep.
+
+## Notes
+
+- Proposed as `provisional`: "three" is a first figure with no research note behind it.
+  The first console's set, and the spread between its programs' speeds, confirm it or replace it.
+- The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
+- No seed holds this.
+  [`REQ-0042`][req42] to [`REQ-0045`][req45] and [`REQ-0300`][req300] left to this item what a benchmark set holds.
+- The research found free games that may be kept for the Game Boy and the NES,
+  and "no candidate was found for a disc system" ([`R2-15`][r215-store]).
+  Where no free game exists for a console, the project writes the program that is played;
+  that is why this file is provisional for more than its figure.
+- The recording of input is test content too, made from a program the project may keep,
+  so [`REQ-0376`][req376] lets it be kept.
+- A set serves the speed floors and [`REQ-0300`][req300]'s counts alike.
+- The glossary's entry says that a set "holds no commercial game"; this file adds the count and the played program.
+- Every check reads the sets and their record on the reference computer, which the owner has.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[g-bench]: ../../../glossary/terms.mdx#benchmark-set
+[r215-store]: ../../../research/topics/techniques/R2-15-verifying-accuracy.mdx#test-content-that-may-be-stored-and-run
+[r409-bench]: ../../../research/topics/rust-stack/R4-09-performance.mdx#benchmark-content-and-units
+[r409-legal]: ../../../research/topics/rust-stack/R4-09-performance.mdx#legal-and-provenance-findings
+[r409-time]: ../../../research/topics/rust-stack/R4-09-performance.mdx#where-emulators-spend-time
+[r602-speed]: ../../../research/topics/synthesis/R6-02-quality-targets.mdx#speed
+[req42]: ../../platforms/speed-floors/REQ-0042-run-the-8-and-16-bit-consoles-in-a-quarter-of-a-frame.mdx
+[req45]: ../../platforms/speed-floors/REQ-0045-run-the-gamecube-and-ps2-with-a-fifth-of-a-frame-spare.mdx
+[req300]: ../performance-measurement/REQ-0300-keep-each-benchmarks-instruction-count-within-2-percent.mdx
+[req376]: REQ-0376-keep-only-test-content-the-project-may-keep.mdx
