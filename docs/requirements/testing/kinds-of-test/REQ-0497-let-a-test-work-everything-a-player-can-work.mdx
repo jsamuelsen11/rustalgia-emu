@@ -39,8 +39,9 @@ and to read what the control did, with no person acting.
 - Given each control that Rustalgia gives the screen reader on each screen,
   as the first check of [`REQ-0305`][req305] reads them, on a host that has a screen reader,
   when the test works the control by the host's own means of input for a player,
-  as [`REQ-0335`][req335] names them for that host, then the state Rustalgia gives for that control,
-  or the screen it shows, becomes the one the test's record names for that control.
+  as [`REQ-0335`][req335] names them for that host, or the host's own means where it names none,
+  then the state Rustalgia gives for that control, or the screen it shows,
+  becomes the one the test's record names for that control.
 - Given such a control that the test cannot work by those means, or whose result the test cannot read,
   when the tests run, then the build counts as failing for that host, and the result names the screen and the control.
 - Given the stand-in console of [`REQ-0496`][req496], when a test uses only the interface,

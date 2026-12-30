@@ -39,7 +39,7 @@ Rustalgia's own code is as [`REQ-0493`][req493] defines it.
 ## Acceptance criteria
 
 - Given a version, a build of it made for measuring, and the [hosts][g-host] that have a device or an emulator at hand,
-  when the tests that run on every change have run, and the share is worked out,
+  when the tests that bind every build have run, and the share is worked out,
   as the lines that at least one test which counts as passed reached on any of those hosts,
   over all the lines of Rustalgia's own code built for those hosts that can run, then the share is at least 90 percent.
 - Given a version for which the share is under 90 percent, when its result is read, then the version counts as failing,
@@ -58,8 +58,7 @@ Rustalgia's own code is as [`REQ-0493`][req493] defines it.
 ## Dependencies
 
 - Needs [`REQ-0366`][req366]: when a test counts as passed, and on what build.
-- Needs [`REQ-0367`][req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx [req367]:
-  which tests bind only a release.
+- Needs [`REQ-0367`][req367]: which tests bind only a release.
 - Needs [`REQ-0372`][req372]: a release states what was not run.
 - Needs [`REQ-0493`][req493]: what Rustalgia's own code is.
 
@@ -90,7 +89,7 @@ Rustalgia's own code is as [`REQ-0493`][req493] defines it.
   and [`REQ-0372`][req372] has each release state "each check recorded as not run, with its reason".
   [`REQ-0369`][req369] has no release offered for such a host.
 - **The floor holds twice.**
-  On an ordinary change the measure uses the tests that run on every change;
+  On an ordinary change the measure uses the tests that bind every build, as [`REQ-0367`][req367] has it;
   [`REQ-0367`][req367] lets a test that needs a device, or long machine time, bind only a release,
   so before a release the measure also uses those.
   On an ordinary change the lines that only a release's tests reach count as not reached,
