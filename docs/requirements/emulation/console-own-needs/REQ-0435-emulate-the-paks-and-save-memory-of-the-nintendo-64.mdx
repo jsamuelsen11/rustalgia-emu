@@ -66,10 +66,18 @@ and each kind of save memory that the console's cartridges carried (EEPROM, SRAM
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
   under the title "Emulate the accessories and save memory of the Nintendo 64".
   The list also had the mouse, as a `should`.
-  A statement has one priority, so the mouse is left to the design of the console with the other devices below,
-  and the title names what is left; it is listed for the owner.
-- The other devices the research lists on the controller's line, "a mouse, train and fishing controllers",
-  the "Bio Sensor" Pak, "a voice unit, and a keyboard" ([`R2-13`][r213-range]), are not asked for here.
+  A statement has one priority, so the mouse is [`REQ-0439`][req439]'s, as a `should`, and the title names what is left;
+  it is listed for the owner.
+- The file is `high` and not a part of [`REQ-0177`][req177] alone,
+  because the Paks are accessories of the controller and the save memory is the cartridge's;
+  a game saves to one or the other, so they are held together.
+- The other devices the research lists on the controller's line, "train and fishing controllers", the "Bio Sensor" Pak,
+  "a voice unit, and a keyboard" ([`R2-13`][r213-range]), are not asked for here.
+- The notes record a clock on a cartridge only as a field of the header that programs not made by the maker use,
+  which declares "save type, real-time clock, and controllers" ([`R2-11`][r211-cart]).
+  A cartridge with a clock stays under [`REQ-0177`][req177] and [`REQ-0183`][req183];
+  the design of the console adds it to this list if a cartridge had one.
+- The fourth check reads the commands where Rustalgia hands them to the device, so it needs no controller with a motor.
 - The Transfer Pak is [`REQ-0002`][req2]'s, and the Expansion Pak [`REQ-0434`][req434]'s.
 - Paks of other makers, which the research records as larger ones that "switch banks" ([`R1-16`][r116-hard]),
   are not asked for.
@@ -86,13 +94,16 @@ and each kind of save memory that the console's cartridges carried (EEPROM, SRAM
 [r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
 [r116-hard]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#how-hard-the-family-is-to-emulate
 [r116-tech]: ../../../research/topics/systems/nintendo/R1-16-nintendo-64-family.mdx#techniques-across-the-family
+[r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
 [r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
 [r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
 [req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
 [req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
 [req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
-[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req183]: ../accessories/REQ-0183-start-a-games-clock-from-the-devices-time.mdx
 [req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
 [req204]: ../../data-and-storage/game-data/REQ-0204-ship-only-hardware-facts-about-particular-games.mdx
-[req434]: REQ-0434-give-a-nintendo-64-game-the-expansion-pak.mdx
+[req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req434]: REQ-0434-let-the-player-take-the-expansion-pak-out-of-the-nintendo-64.mdx
+[req439]: REQ-0439-emulate-the-mouse-of-the-nintendo-64.mdx

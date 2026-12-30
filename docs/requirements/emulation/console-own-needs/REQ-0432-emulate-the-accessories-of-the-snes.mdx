@@ -47,7 +47,7 @@ Rustalgia should emulate the SNES's mouse, its five-player adapter, and the Supe
   then the place the program reads is within the stated distance of the mark; aimed off the picture,
   it reports that the gun sees no picture.
 - Given nothing but one standard pad plugged in, when the programs of the first and fourth checks run,
-  then each reports that its device is absent.
+  then the first reads no movement and no button of a mouse, and the fourth reads no trigger of a gun.
 
 ## Dependencies
 
@@ -63,7 +63,9 @@ Rustalgia should emulate the SNES's mouse, its five-player adapter, and the Supe
 - The Justifier, the keypad, the rumble pad, and the Twin Tap that the same lists name are left out,
   as the project's judgement; the design of the SNES may add any of them.
 - The description of the adapter rests on a source whose "section does not state its origin" ([`R1-01`][r101-in]),
-  so the second and third checks are confirmed against a test program that runs on a console before they are relied on.
+  so the second and third checks are confirmed, before they are relied on,
+  against a published test program whose results on a console are recorded.
+  The project measures no console or adapter for it.
 - The Super Game Boy is [`REQ-0002`][req2]'s.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   The aim and the mouse's movement are given as recorded input, so no check needs a pointing device.

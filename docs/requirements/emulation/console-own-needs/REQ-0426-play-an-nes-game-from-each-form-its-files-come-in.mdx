@@ -20,9 +20,10 @@ and must never take a cartridge's board from header bytes that an old tool wrote
 
 ## Rationale
 
-- An NES cartridge has no header of its own, so a file needs one to say what the cartridge held:
-  "iNES is the de facto `.nes` format: a 16-byte header, an optional 512-byte trainer, then program
-  and character ROM" ([`R2-11`][r211-cart]).
+- An NES cartridge has no header of its own
+  ([`R1-01`][r101-cart]; that note's inference),
+  so a file needs one to say what the cartridge held: "iNES is the de facto `.nes` format: a 16-byte header,
+  an optional 512-byte trainer, then program and character ROM" ([`R2-11`][r211-cart]).
 - The later form says more, and both are in use: NES 2.0 "stays loadable by iNES-only emulators",
   and it was made to remove "the need to use ROM checksums,
   or other information outside the header" ([`R2-11`][r211-cart]).
@@ -33,16 +34,16 @@ and must never take a cartridge's board from header bytes that an old tool wrote
 - A disk game's file is not a copy of the disk's surface:
   "The common disk file omits the gaps and checksums of real disks" ([`R1-01`][r101-fw]).
   That some disk files carry a header before the disk's data and some do not is from memory.
-- The research's first set of forms to read names "iNES, NES 2.0" ([`R2-11`][r211-rec]).
+- The note's recommendation of forms to read names "iNES, NES 2.0" ([`R2-11`][r211-rec]).
 - [`REQ-0202`][req202] left this here: "The headers and byte orders of one console's files are for RQ2-20".
-- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`R1-01`][r101-fw]; [`REQ-0202`][req202].
+- Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`R1-01`][r101-cart]; [`R1-01`][r101-fw]; [`REQ-0202`][req202].
 
 ## Acceptance criteria
 
 - Given one test program of the project's own, held in the iNES form and in the NES 2.0 form, when each file is opened,
   then the program starts and reports the same result from both.
 - Given a file in either form with a trainer of 512 bytes before the program, when it is opened,
-  then the program starts, and it finds the trainer's bytes where the console's cartridges put them.
+  then the program starts and reports the same result as from the file without the trainer.
 - Given a disk file that holds a test program, with the header before the disk's data and without it,
   when each file is opened, then the program starts and reports the same result from both.
 - Given a file in the iNES form whose unused header bytes are not zero, when the player opens it,
@@ -66,7 +67,9 @@ and must never take a cartridge's board from header bytes that an old tool wrote
 - The list had Rustalgia refuse a file with a spoiled header.
   The research allows masking as well, and a game that plays serves the player better than one refused,
   so the statement forbids only the wrong board; it is listed for the owner.
-- Where the trainer's bytes go is from memory.
+- A refusal under the fourth check rests on the sixth check of [`REQ-0202`][req202],
+  which lets Rustalgia say what it could not tell of a file whose header names what no cartridge had.
+- What a game does with a trainer's bytes is not asked for; no note says where they go.
 - A game in a zip archive is [`REQ-0141`][req141]'s; this file holds only the NES's own forms.
 - What a Famicom Disk System game writes to its disk is [`REQ-0428`][req428]'s.
 - Every check runs on the reference computer, which is owned, with files that the project builds.
@@ -77,11 +80,12 @@ and must never take a cartridge's board from header bytes that an old tool wrote
 
 - 2026-12-29: first version.
 
+[r101-cart]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#nes-cartridges
 [r101-fw]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#boot-roms-and-firmware
 [r211-cart]: ../../../research/topics/techniques/R2-11-media-formats.mdx#cartridge-images-and-their-headers
 [r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
 [req141]: ../game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
 [req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
 [req428]: REQ-0428-keep-what-a-famicom-disk-system-game-writes-to-its-disk.mdx
-[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx

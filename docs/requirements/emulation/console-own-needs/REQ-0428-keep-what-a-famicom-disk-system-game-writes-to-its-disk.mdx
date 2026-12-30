@@ -28,17 +28,16 @@ apart from the player's disk file, and give the game the disk as it left it at e
   [`REQ-0143`][req143] has Rustalgia never change a file the player supplied.
   What was written is therefore kept beside it, as a save (inference; this file's).
 - The disk file leaves out parts of the real disk: "The common disk file omits the gaps and checksums of real disks",
-  "which an emulator then synthesises" ([`R1-01`][r101-fw]).
+  "which an emulator then synthesises" ([`R1-01`][r101-fw]; that note's inference).
   So what is kept is the data a game wrote, not a picture of a surface.
 - [`REQ-0008`][req8] left this here: "the rest of how disks behave is for RQ2-20".
-- Source: [`R1-15`][r115-fw]; [`R1-01`][r101-fw]; [`REQ-0143`][req143]; [`REQ-0008`][req8].
+- Source: [`R1-15`][r115-fw]; [`R1-01`][r101-fw]; [`REQ-0143`][req143]; [`REQ-0008`][req8];
+  no research note says that a disk game saves to its disk; the project's judgement.
 
 ## Acceptance criteria
 
 - Given a disk file that holds a test program, when the program writes a value to the disk,
   the game is closed and opened again, and the program reads the value, then it reads what it wrote.
-- Given the same run, when the player's disk file is compared with a copy made before it,
-  then the two are the same in every byte.
 - Given a test program on a two-sided disk, when it writes to the second side and reads it after a new start,
   then it reads what it wrote.
 - Given a game with kept writes, when the player removes that game's save,
@@ -58,6 +57,8 @@ apart from the player's disk file, and give the game the disk as it left it at e
   under the title "Write to a Famicom Disk System disk as the drive did".
   The title now says what the statement asks.
 - What is kept is a save, so the requirements on saves bind it.
+- That the player's disk file is the same in every byte after play is the first check of [`REQ-0143`][req143],
+  and is not checked again here.
 - Writing a changed disk out as a new disk file is not asked for.
 - How long the drive took, and the sound it made, are not asked for; the accuracy tests bind what a game can see.
 - Every check runs on the reference computer, which is owned, with disk files that the project builds.

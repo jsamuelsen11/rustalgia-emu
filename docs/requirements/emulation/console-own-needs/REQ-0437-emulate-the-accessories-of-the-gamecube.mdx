@@ -29,18 +29,17 @@ bongo controller, and microphone.
 - A game made for one of these plays poorly or not at all without it, but every other game plays,
   so a release can ship without them (inference; this file's).
 - [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0181`][req181] its sensors.
-- Source: [`R2-13`][r213-range]; [`R2-13`][r213-out]; [`REQ-0175`][req175]; [`REQ-0181`][req181].
+- Source: [`R2-13`][r213-range]; [`R2-13`][r213-out]; [`REQ-0175`][req175]; [`REQ-0181`][req181];
+  no research note for the bongo controller and the microphone; the project's judgement.
 
 ## Acceptance criteria
 
 - Given a test program that sends each of the three rumble commands to the pad, when it runs,
-  then each command is passed on as sent, in order;
+  then each command reaches the place where Rustalgia hands rumble to the device, as sent and in order;
   on a device with no means of rumble the program goes on as on the console.
-- Given each of the wheel, the mat, the keyboard, and the bongo controller,
-  and a test program that asks what is in the port, when the device is plugged in, then the program reports that device,
-  and with nothing plugged in it reports an empty port.
-- Given a test program for each of those four devices, when the recorded input uses each control of the device,
-  then the program reports that control, and for the wheel the amount it was turned.
+- Given a test program for each of the wheel, the mat, the keyboard, and the bongo controller,
+  when the recorded input uses each control of the device, then the program reads that control,
+  and for the wheel the amount it was turned.
 - Given a test program that reads the microphone, and a tone given as the microphone's source, when it runs,
   then it reads a level above silence, and with no source it reads the stated substitute.
 - Given a test program for the bongo controller, and a clap given as the source of its sound sensor, when it runs,
@@ -58,11 +57,13 @@ bongo controller, and microphone.
 - Proposed as `provisional`: the design of the GameCube confirms it, by fixing the list of accessories.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `should`.
   The list also named the pad's analogue triggers.
-  The pad is part of the console, and [`REQ-0176`][req176] has a game given what the real pad would answer,
-  triggers included, so they are not repeated here.
-- That the bongo controller has a sound sensor, and where the microphone plugs in, are from memory;
-  the fourth and fifth checks are confirmed against a description that the source register opens
-  before they are relied on.
+  The pad is part of the console: [`REQ-0176`][req176] has a game given what the real pad would answer,
+  and the fourth check of [`REQ-0001`][req1] has each control of the standard controller reach the game,
+  so they are not repeated here.
+  Neither reads an amount between released and fully pressed; the design's tests of the pad hold that.
+- That the bongo controller has a sound sensor, where the microphone plugs in,
+  and what each of the four devices of the second check answers, are from memory or in no note; the second, third,
+  and fourth checks are confirmed against a description that the source register opens before they are relied on.
 - A linked Game Boy Advance is [`REQ-0002`][req2]'s, and the memory card [`REQ-0178`][req178]'s.
   The arcade board built on the GameCube waits (W-01).
 - A pass-through for a real adapter is a matter of the device's own controllers, not of an emulated accessory.
@@ -83,5 +84,6 @@ bongo controller, and microphone.
 [req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
 [req181]: ../accessories/REQ-0181-feed-a-sensor-from-the-device-or-a-substitute.mdx
 [req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
 [req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx

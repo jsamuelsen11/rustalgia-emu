@@ -34,16 +34,17 @@ except a kind left out for a reason that [`REQ-0177`][req177] allows.
 - The whole catalogue is far wider than the maker's games:
   it "documents 526 of 768 numbers in the first three NES 2.0 planes, many of them bootleg boards"
   ([`R1-15`][r115-tests]).
-  A list bounded by the maker's and its licensees' games can be counted and checked; the whole catalogue cannot
-  (inference; this file's).
+  The boards of the maker's and its licensees' games are the ones a player expects to play, so this file names them;
+  every other board stays under [`REQ-0177`][req177] itself (inference; this file's).
 - [`REQ-0177`][req177] holds the rule for every console and leaves each console's list here.
 - Source: [`R1-01`][r101-cart]; [`R1-01`][r101-audio]; [`R1-15`][r115-tests]; [`REQ-0177`][req177].
 
 ## Acceptance criteria
 
 - Given the published description of what Rustalgia emulates, when its list for the NES is read,
-  then every board that its stated public catalogue gives as used by a game the maker sold or licensed is there,
-  as emulated, or as not emulated with a reason that [`REQ-0177`][req177] allows.
+  then it states the sources it was drawn from,
+  and every board that those sources give as used by a game the maker sold or licensed is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
 - Given each board named as emulated, and a test program whose header names that board,
   when the program switches through every bank of its memory and reads a mark in each,
   then it reports the marks recorded for the real board.
@@ -66,15 +67,18 @@ except a kind left out for a reason that [`REQ-0177`][req177] allows.
 
 ## Notes
 
-- Proposed as `provisional`: the design of the NES confirms it, by fixing the list of boards and its catalogue.
+- Proposed as `provisional`: the design of the NES confirms it, by fixing the list of boards and its sources.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
-- A board found only in cartridges that no maker licensed is not asked for here;
-  the published description may name one as emulated.
-- That a public catalogue says which boards the licensed games used is from memory; the design names the catalogue,
-  and the first check reads it.
-- Which revision of a board is emulated, where revisions differ, is design;
-  [`REQ-0126`][req126] has Rustalgia state one behaviour.
-- The Famicom Disk System's own sound is part of the console that [`REQ-0008`][req8] asks for (from memory).
+- A board found only in cartridges that no maker licensed stays under [`REQ-0177`][req177] itself:
+  the published description names it as emulated, or as not emulated for one of that file's two reasons.
+  This file adds no third reason; it holds the checks for the boards of the maker's and its licensees' games.
+- **Risk to the list's completeness:** no open catalogue of the boards that licensed games used is known.
+  The one catalogue of games that the research names is closed in the source register, and is never read.
+  The list is drawn from sources that the register opens, so it may miss a board;
+  the first check of [`REQ-0177`][req177] still binds every board, whatever this list holds.
+- Which revision of a board is emulated, where revisions differ, is design; the published description names it.
+- The Famicom Disk System's own sound, its "wavetable channel" ([`R1-05`][r105-addon]),
+  is part of the console that [`REQ-0008`][req8] asks for.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
 - No seed holds this.
 
@@ -84,8 +88,8 @@ except a kind left out for a reason that [`REQ-0177`][req177] allows.
 
 [r101-audio]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#nes-1
 [r101-cart]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#nes-cartridges
+[r105-addon]: ../../../research/topics/systems/overview/R1-05-catalogue-8-and-16-bit.mdx#add-ons-that-act-as-systems
 [r115-tests]: ../../../research/topics/systems/nintendo/R1-15-nes-and-snes-family.mdx#difficulty-and-tests
-[req126]: ../processors-memory-and-timing/REQ-0126-give-one-stated-behaviour-where-hardware-varies.mdx
 [req172]: ../sound/REQ-0172-play-all-sound-sources-as-one-sound.mdx
 [req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
 [req426]: REQ-0426-play-an-nes-game-from-each-form-its-files-come-in.mdx

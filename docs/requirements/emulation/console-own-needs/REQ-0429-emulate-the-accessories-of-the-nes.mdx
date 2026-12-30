@@ -22,15 +22,16 @@ and the microphone of the Famicom's second controller.
 - The console had a long list of devices: the public list has "23 controller entries,
   from the standard pad to the Power Pad, Oeka Kids tablet,
   and Power Glove, plus 16 other I/O devices" ([`R2-13`][r213-range]).
-  The studied emulators model "the standard pad first and a subset of the rest" ([`R2-13`][r213-range]),
-  and this file names the subset asked of Rustalgia.
+  The studied emulators model "the standard pad first and a subset of the rest"
+  ([`R2-13`][r213-range]; that note's inference), and this file names the subset asked of Rustalgia.
 - The gun is the one device with many games of its own (from memory).
   It "reports light and trigger on two bits", and games "blank the screen and draw targets
   for a frame each" ([`R2-13`][r213-gun]), so it works only when the emulated picture and the aim are joined.
 - Games for four players need an adapter, and there are two:
   "The NES Four Score and the Famicom four-player adapter are wired differently,
-  so a game written for one does not see the other" ([`R2-13`][r213-out]).
-  They "identify themselves by a signature in four-player mode" ([`R1-01`][r101-in]).
+  so a game written for one does not see the other" ([`R2-13`][r213-out]). "the Four Score
+  and the Hori adapter identify themselves by a signature in four-player mode" ([`R1-01`][r101-in]);
+  that the Hori adapter is the Famicom's is from memory.
 - The Famicom's second pad has a microphone, read as "a 1-bit level" ([`R2-13`][r213-out]),
   and a few games listen for it (from memory).
 - A game made for one of these plays poorly or not at all without it, but every other game plays,
@@ -51,9 +52,9 @@ and the microphone of the Famicom's second controller.
 - Given the program of the second check with the Famicom's adapter plugged in, when it runs,
   then it reports no Four Score, as on the console.
 - Given a test program that reads the microphone, and a tone given as the microphone's source, when it runs,
-  then it reads the level as set, and with no source it reads the stated substitute.
+  then it reads the level as set.
 - Given nothing but one standard pad plugged in, when the programs of the first and second checks run,
-  then each reports that its device is absent.
+  then the first reads no light and no trigger, and the second reads no adapter's signature.
 
 ## Dependencies
 
@@ -69,6 +70,8 @@ and the microphone of the Famicom's second controller.
 - The other devices of the public list, such as the Power Pad, the tablet, the Power Glove, the data recorder,
   and R.O.B., are left out, as the project's judgement; the design of the NES may add any of them.
 - A sound chip in a cartridge is [`REQ-0427`][req427]'s.
+- The first check is the case of [`REQ-0180`][req180]'s checks for this console's gun,
+  with the frame for which a game draws its target; what a microphone reads with no source is [`REQ-0181`][req181]'s.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   The first check gives the aim as recorded input, so it needs no pointing device.
   The phone half of a live microphone is [`REQ-0181`][req181]'s, on the test phones, which are agreed.

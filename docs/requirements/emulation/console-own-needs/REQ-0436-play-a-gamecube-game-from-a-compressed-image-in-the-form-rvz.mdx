@@ -3,7 +3,7 @@ id: REQ-0436
 title: Play a GameCube game from a compressed image in the form RVZ
 category: emulation
 subcategory: console-own-needs
-level: high
+level: low
 priority: should
 kind: functional
 status: draft
@@ -19,7 +19,7 @@ without needing to unpack it to storage or to hold all of it in memory.
 
 ## Rationale
 
-- GameCube games are large, and players keep them compressed.
+- GameCube games are large, and players keep them compressed (from memory).
   The family's main emulator reads "GCM and ISO, GCZ, CISO, WBFS, WIA, RVZ" ([`R1-17`][r117-dol]),
   and RVZ is that emulator's own form
   (from memory), so it is the compressed form a player is most likely to hold (inference).
@@ -31,11 +31,11 @@ without needing to unpack it to storage or to hold all of it in memory.
   as an input format" ([`R1-53`][r153-impl]),
   and its table of forms lists RVZ to be read with the form's consoles ([`R2-11`][r211-rec]).
   One studied emulator "reads RVZ, Dolphin's format, though not through Dolphin's code" ([`R1-53`][r153-laz]).
-- A plain image already plays, by [`REQ-0003`][req3], so a release can ship without this form;
+- A plain image already plays, by [`REQ-0003`][req3] and [`REQ-0137`][req137], so a release can ship without this form;
   the player then has to unpack their file with another tool first (inference; this file's).
 - [`REQ-0138`][req138] left this here: a compressed form that only one console uses.
 - Source: [`R1-17`][r117-dol]; [`R2-11`][r211-disc]; [`R2-11`][r211-rec]; [`R1-53`][r153-impl]; [`R1-53`][r153-laz];
-  [`REQ-0003`][req3]; [`REQ-0138`][req138].
+  [`REQ-0003`][req3]; [`REQ-0137`][req137]; [`REQ-0138`][req138].
 
 ## Acceptance criteria
 
@@ -55,8 +55,8 @@ without needing to unpack it to storage or to hold all of it in memory.
 
 ## Dependencies
 
+- Serves [`REQ-0003`][req3]: a disc game plays from the player's image of its disc; this is one form of image.
 - Needs [`REQ-0023`][req23]: the GameCube is emulated.
-- Needs [`REQ-0003`][req3]: a disc game plays from the player's image of its disc.
 - Needs [`REQ-0090`][req90]: a file that asks for more memory or storage than it may is refused.
 - Needs [`REQ-0145`][req145]: Rustalgia says why a file it recognises is not played.
 
@@ -67,7 +67,7 @@ without needing to unpack it to storage or to hold all of it in memory.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one,
   under the title "Play a GameCube game from each form its files come in",
   as a `must` for a plain image with RVZ as a `should` inside it.
-  A statement has one priority, and [`REQ-0003`][req3] already holds the plain image as a `must`,
+  A statement has one priority, and [`REQ-0137`][req137] already holds the plain image as a `must`,
   so this file holds RVZ alone, as a `should`; it is listed for the owner.
 - **Provenance risk:** the study that read the form's description records that "its padding generator
   and partition handling were skipped here and need their own source review" ([`R1-53`][r153-impl]).
@@ -76,7 +76,10 @@ without needing to unpack it to storage or to hold all of it in memory.
   The same form holds discs of a later console, and such a file "carries a title key in clear" ([`R1-17`][r117-legal]);
   that console is not emulated, and the fifth check has such a file refused, so no key in a file is ever used.
 - The other compressed forms that the same emulator reads are not asked for.
-  The form's test files are made with a tool that is not Rustalgia's; Rustalgia converts no image.
+  The form's test files are made with a free tool that is not Rustalgia's,
+  such as the converter that the family's main emulator ships, "`dolphin-tool`" ([`R1-17`][r117-dol]); the tool is run,
+  and its code is not read.
+  Rustalgia converts no image.
 - That the two names of a plain image are one form is from memory.
 - Every check runs on the reference computer, which is owned, with disc images that the project builds.
   No commercial game, firmware, or key is used.
@@ -92,6 +95,7 @@ without needing to unpack it to storage or to hold all of it in memory.
 [r153-laz]: ../../../research/emulators/nintendo/R1-53-dolphin.mdx#comparison-lazuli
 [r211-disc]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
 [r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req137]: ../game-files-and-firmware/REQ-0137-play-a-disc-game-from-a-plain-image.mdx
 [req138]: ../game-files-and-firmware/REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
 [req145]: ../game-files-and-firmware/REQ-0145-say-why-a-recognised-file-is-not-played.mdx
 [req23]: ../consoles-and-models/REQ-0023-emulate-the-gamecube.mdx

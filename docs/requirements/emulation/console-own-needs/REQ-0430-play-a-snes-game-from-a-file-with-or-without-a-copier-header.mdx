@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia must play a SNES game from a file with or without the 512 bytes that a copier put before the game,
-and must find from the file alone which of the console's three cartridge layouts the game uses.
+and must take from the file alone, never from the player, which of the console's three cartridge layouts the game uses.
 
 ## Rationale
 
@@ -23,13 +23,13 @@ and must find from the file alone which of the console's three cartridge layouts
   detected by file size modulo 1024 being 512
   or by finding the internal header only at a 512-byte offset' ([`R2-11`][r211-cart]).
   Both circulate, so both must open (inference).
-- Nothing in the file says outright how the cartridge laid out its memory.
+- Nothing at a fixed place in the file says how the cartridge laid out its memory.
   "Cartridges use LoROM, HiROM, or ExHiROM layouts, and the internal header's place varies with the layout";
   that header "is not needed by the SNES hardware", and emulators find it "by checking each candidate's checksum,
   with scoring heuristics when no checksum is valid" ([`R1-01`][r101-snes]).
 - A game opened with the wrong layout does not start, and a player cannot be asked which it is,
   since a game plays with no set-up ([`REQ-0001`][req1]).
-- The research's first set of forms to read names "SNES copier headers" ([`R2-11`][r211-rec]).
+- The note's recommendation of forms to read names "SNES copier headers" ([`R2-11`][r211-rec]).
 - [`REQ-0202`][req202] left this here: "The headers and byte orders of one console's files are for RQ2-20".
 - Source: [`R2-11`][r211-cart]; [`R2-11`][r211-rec]; [`R1-01`][r101-snes]; [`REQ-0001`][req1]; [`REQ-0202`][req202].
 
