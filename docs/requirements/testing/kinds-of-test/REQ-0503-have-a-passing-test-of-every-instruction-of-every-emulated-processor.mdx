@@ -67,7 +67,7 @@ The instructions are those in a list that the emulation of each processor itself
   Writing them as two files is the project's shaping, listed for the owner.
 - **This asks for one passing test of each instruction, and not that every test of it passes.**
   An accuracy test may be recorded as an expected failure, with its reason, as [`REQ-0292`][req292] has it;
-  which tests of its processors a console must pass is for RQ4-02.
+  [`REQ-0508`][req508] has a processor run on the whole of a set of vectors where the project may use one.
 - **The list comes from the emulation, and that is the project's judgement.**
   The owner asked for "every instruction"; something must say what they are,
   and no note names a source for every processor.
@@ -100,6 +100,7 @@ The instructions are those in a list that the emulation of each processor itself
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0508 for a processor's set of vectors.
 - 2026-12-30: first version.
 
 [r410-content]: ../../../research/topics/rust-stack/R4-10-testing.mdx#test-content-licences-formats-and-what-may-be-vendored
@@ -112,3 +113,4 @@ The instructions are those in a list that the emulation of each processor itself
 [req495]: REQ-0495-run-each-emulated-processor-chip-and-file-reader-alone-under-a-test.mdx
 [req501]: REQ-0501-count-a-comparison-with-rustalgias-own-earlier-output-only-as-a-sign-of-change.mdx
 [req502]: REQ-0502-run-at-least-90-percent-of-the-lines-of-rustalgias-own-code-under-test.mdx
+[req508]: ../console-tests/REQ-0508-run-the-whole-set-of-vectors-for-a-processor-that-has-one.mdx

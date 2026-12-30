@@ -62,7 +62,8 @@ An emulated chip is each device that the emulation of a console names among what
 - Which devices a console is made of is for its emulation to name: a sound chip, a picture chip,
   a controller for a disc drive, the hardware in a cartridge.
   The first console built shows whether that naming gives a list a check can read.
-- Which tests a processor or a console must pass is for RQ4-02, and this file names no set of vectors.
+- Which tests a console is held to is [`REQ-0504`][req504]'s to [`REQ-0509`][req509]'s.
+  [`REQ-0508`][req508] has a processor run on the whole of a set of vectors, and this file names none.
   That every instruction of a processor has a passing test is [`REQ-0503`][req503]'s.
 - The readers of file formats are those, among the parts that [`REQ-0374`][req374] lists, that read a file.
 - "What it is itself built from" covers code that the processor, chip, or reader cannot be built without,
@@ -77,6 +78,7 @@ An emulated chip is each device that the emulation of a console names among what
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0504 to REQ-0509 for the tests a console is held to.
 - 2026-12-30: first version.
 
 [r202-own]: ../../../research/topics/techniques/R2-02-memory.mdx#ownership-in-rust
@@ -87,3 +89,6 @@ An emulated chip is each device that the emulation of a console names among what
 [req376]: ../test-content/REQ-0376-keep-only-test-content-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
 [req503]: REQ-0503-have-a-passing-test-of-every-instruction-of-every-emulated-processor.mdx
+[req504]: ../console-tests/REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
+[req508]: ../console-tests/REQ-0508-run-the-whole-set-of-vectors-for-a-processor-that-has-one.mdx
+[req509]: ../console-tests/REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx
