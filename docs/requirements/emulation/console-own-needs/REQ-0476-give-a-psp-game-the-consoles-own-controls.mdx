@@ -1,0 +1,67 @@
+---
+id: REQ-0476
+title: Give a PSP game the console's own controls
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Give a PSP game the console's own controls
+
+## Statement
+
+Rustalgia must give a PSP game every control of the console itself: its buttons and its analogue stick.
+
+## Rationale
+
+- The PSP's controls are built into the console, so there is no standard pad to plug in:
+  what the console has is the whole list.
+  That list is its buttons and one analogue stick (from memory; no note gives it).
+- A game cannot be played without its controls, so this is a `must`,
+  under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
+- [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
+- Source: [`REQ-0175`][req175]; the owner's decision of 2026-12-27; no research note for the console's list of controls;
+  the project's judgement.
+
+## Acceptance criteria
+
+- Given a PSP test program that reports every control it reads,
+  when each button that a game can read is pressed and let go in turn,
+  then the program reports each press and each release, and no other.
+- Given the same program, when the stick is held at rest, fully to each of eight directions, and half way to one,
+  then the program reports the centre, the full value of each direction, and a value between for the half.
+- Given a replay in which every control was used, when it is played,
+  then the result is the same at every frame as when made.
+- Given a build that gives a game no analogue stick, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0022`][req22]: the PSP is emulated.
+- Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PSP confirms it, by fixing the list of controls.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The console's microphone and camera are [`REQ-0477`][req477]'s, as a `could`.
+- Which buttons a game can read, and which the console keeps for its own menu, its sound, and its screen,
+  and what the stick answers, are in no note:
+  the first two checks are confirmed against a description that the source register opens before they are relied on.
+  The buttons the console keeps for itself are not asked for; Rustalgia's own system software has no such menu.
+- How a player's controller, keyboard, or touch reaches these controls is for the controls requirements;
+  this file is what the game is given.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req477]: REQ-0477-emulate-the-microphone-and-the-camera-of-the-psp.mdx

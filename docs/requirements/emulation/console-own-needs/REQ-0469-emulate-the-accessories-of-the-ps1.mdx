@@ -1,0 +1,82 @@
+---
+id: REQ-0469
+title: Emulate the accessories of the PS1
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the accessories of the PS1
+
+## Statement
+
+Rustalgia should emulate the PS1's adapter for more players, its mouse, its light gun, and its twisting controller.
+
+## Rationale
+
+- Beside its two pads the console had devices that some games were made for:
+  an adapter that takes four pads in one port, a mouse, a light gun, and a controller that is twisted to steer
+  (all four from memory).
+  No note lists them for the PS1; one emulator of the PS2 lists a pad type by the maker's name of the twisting
+  controller ([`R2-13`][r213-range]), and that the name is that device is from memory.
+- The studied emulators do the pads first:
+  "Every multi-system emulator studied models the standard pad first and a subset of the rest"
+  (inference, in [`R2-13`][r213-range]),
+  and the one open emulator of the PS1 that the research lists models "PlayStation digital pad, DualShock,
+  and memory card" (same; observed there from listings) and none of these four.
+- A game made for one of these plays poorly or not at all without it, but every other game plays,
+  so a release can ship without them (inference; this file's).
+- [`REQ-0175`][req175] leaves each console's list of accessories here, and [`REQ-0180`][req180] says how a gun is aimed.
+- Source: [`R2-13`][r213-range]; [`REQ-0175`][req175]; [`REQ-0180`][req180]; no research note for the four devices;
+  the project's judgement.
+
+## Acceptance criteria
+
+- Given the PS1's adapter in a port with four pads, when the third check of [`REQ-0175`][req175] runs for the PS1,
+  then it passes.
+- Given a PS1 test program that reads the mouse, when the recorded input moves it right, then down,
+  and presses each of its buttons, then the program reads each movement in its direction and each press.
+- Given the PS1's light gun in a port, when the first three checks of [`REQ-0180`][req180] run for the PS1,
+  then each passes.
+- Given a PS1 test program that reads the twisting controller, when it is held at rest, twisted fully each way,
+  and twisted half way, then the program reads the centre, the full value each way, and a value between for the half.
+- Given a pad in the mouse's place, when the mouse's recorded input is given,
+  then the mouse's program reads no movement.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: an accessory is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0180`][req180]: how a light gun is aimed at the picture.
+- Needs [`REQ-0468`][req468]: the pads that the adapter takes.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PS1 confirms it, by fixing the list of accessories.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The pads are [`REQ-0468`][req468]'s, as a `must`.
+- What each of the four devices answers is in no note:
+  every check is confirmed against a description that the source register opens before it is relied on.
+  The console's pads and memory cards "share one serial bus with a select line per port"
+  (an older document's account, in [`R1-02`][r102-input]); how the adapter shares it is not recorded.
+- That more than one kind of light gun was made for the console is from memory; which is emulated is design.
+- The memory card is [`REQ-0178`][req178]'s.
+  The memory card that plays small games of its own waits (W-01), as [`REQ-0017`][req17] records.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No check here needs a device the owner is not known to own.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r102-input]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#input-and-peripherals
+[r213-range]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#device-range-a-long-tail-behind-one-standard-pad
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req17]: ../consoles-and-models/REQ-0017-emulate-the-ps1.mdx
+[req180]: ../accessories/REQ-0180-aim-a-light-gun-at-the-picture.mdx
+[req468]: REQ-0468-emulate-the-digital-pad-and-the-analogue-pad-of-the-ps1.mdx

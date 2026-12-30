@@ -1,0 +1,84 @@
+---
+id: REQ-0472
+title: Emulate the analogue pad of the PS2 with the pressure on its buttons
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Emulate the analogue pad of the PS2 with the pressure on its buttons
+
+## Statement
+
+Rustalgia must emulate the PS2's analogue pad, with its two sticks and the pressure on its buttons.
+
+## Rationale
+
+- The console's pad reports more than pressed and released.
+  The family's main emulator keeps, for this pad, "an analogue-light state, a lock flag, a motor mapping,
+  and a choice of digital, analogue, or pressure replies" ([`R2-13`][r213-present]).
+- A game that asks for pressure reads how hard a button is held, and some games steer or speed up by it (from memory).
+- A game cannot be played as made without its pad, so this is a `must`,
+  under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
+- [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
+- Source: [`R2-13`][r213-present]; [`REQ-0175`][req175]; the owner's decision of 2026-12-27;
+  no research note for the pad's two sticks; the project's judgement.
+
+## Acceptance criteria
+
+- Given a PS2 test program that reads the pad's sticks, when each stick is held at rest,
+  fully to each of eight directions, and half way to one, then the program reads the centre,
+  the full value of each direction, and a value between for the half.
+- Given a test program that asks the pad for pressure and reports it for each button that has it,
+  when the recorded input holds each such button lightly, half way, and fully, and then lets it go,
+  then the program reads a value that rises from the first to the third, and none once the button is let go.
+- Given a test program that never asks for pressure, when a button is held at any pressure,
+  then the program reads it as pressed.
+- Given a build that answers every held button with the full pressure, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0024`][req24]: the PS2 is emulated.
+- Needs [`REQ-0175`][req175]: a pad is plugged in or taken out, and the game sees it as on the console.
+- Needs [`REQ-0176`][req176]: a game receives its controls as they stand when it reads them.
+
+## Notes
+
+- Proposed as `provisional`: the design of the PS2 confirms it, by fixing what the pad answers in each of its modes.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  The pad's two motors and the other accessories of the PS2 are [`REQ-0473`][req473]'s, as a `should`:
+  the agreed list put only the pad and its pressure in the `must`.
+- That the pad has two sticks is from memory; the research has only one emulator's "circular stick dead zone"
+  ([`R2-13`][r213-guns]).
+- How a player's controller, keyboard, or touch gives an amount of pressure is for the controls requirements;
+  this file is what the game is given.
+  The research records that one emulator has "a modifier that scales face-button pressure" ([`R2-13`][r213-guns]),
+  and of a player's own controller that "A standard layout does not carry per-button pressure"
+  (inference, in [`R2-13`][r213-map]).
+- **Provenance risk:** the console's port for pads is poorly described:
+  of it one open description says its behaviour "has to be inferred from how programs use it" ([`R1-19`][r119-hard]).
+  What the pad answers is written from descriptions that the source register opens,
+  and the first three checks are confirmed against one before they are relied on.
+- The memory card is [`REQ-0178`][req178]'s.
+  The research records that "Memory cards larger than 8 MB break some games" ([`R1-19`][r119-hard]).
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+  No check here needs a device the owner is not known to own.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r119-hard]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#how-hard-the-family-is-to-emulate
+[r213-guns]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
+[r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
+[req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
+[req24]: ../consoles-and-models/REQ-0024-emulate-the-ps2.mdx
+[req473]: REQ-0473-emulate-the-pads-motors-and-the-accessories-of-the-ps2.mdx

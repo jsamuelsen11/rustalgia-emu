@@ -1,0 +1,98 @@
+---
+id: REQ-0471
+title: Play a PS2 or a PSP game from a compressed image in the form CSO
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: should
+kind: functional
+status: draft
+date: 2026-12-29
+---
+
+# Play a PS2 or a PSP game from a compressed image in the form CSO
+
+## Statement
+
+Rustalgia should play a PS2 game and a PSP game from an image of its disc in the compressed form CSO,
+without needing to unpack it to storage or to hold all of it in memory.
+
+## Rationale
+
+- Players keep the discs of these two consoles compressed in this form (from memory).
+  The studied emulator of each reads it: one of the PS2 accepts "ISO, MDS, ISZ, CSO, CUE,
+  and CHD files" ([`R1-43`][r143-state]), and one of the PSP reads "PBP, ELF, ISO, CSO, discs in zip or 7z"
+  ([`R2-11`][r211-read]; observed there).
+- It can be read in place (inference; this file's): the PSP's emulator "reads in fixed 2,048-byte blocks;
+  CSO is a compressed block format" ([`R2-11`][r211-cont]).
+- The research's table of forms lists CSO to be read with the form's consoles ([`R2-11`][r211-rec]).
+- A plain image already plays, by [`REQ-0003`][req3] and [`REQ-0137`][req137], so a release can ship without this form;
+  the player then has to unpack their file with another tool first (inference; this file's).
+- [`REQ-0138`][req138] does not ask for it: "CSO is not asked for here";
+  the list that the owner agreed to on 2026-12-29 put it here.
+- Source: [`R1-43`][r143-state]; [`R2-11`][r211-read]; [`R2-11`][r211-cont]; [`R2-11`][r211-rec]; [`REQ-0003`][req3];
+  [`REQ-0137`][req137]; [`REQ-0138`][req138]; the owner's decision of 2026-12-29.
+
+## Acceptance criteria
+
+- Given, for each of the two consoles, a disc image of the project's own that holds a test program,
+  and a CSO file made from it, when the CSO file is opened,
+  then the program starts and reports the same result as from the plain image.
+- Given a test program that reads every part of its disc from a CSO file, when it runs,
+  then every byte it reads is the same as from the plain image.
+- Given a CSO file of a stated size, when its game is played to the end of the second check,
+  then Rustalgia has written no unpacked copy to storage,
+  and the memory it holds for the image stays below the stated share of the image's size.
+- Given a CSO file whose head claims more than the largest disc of its console holds,
+  when the first check of [`REQ-0090`][req90] runs with it, then it passes.
+- Given a CSO file that is cut short, when the fifth check of [`REQ-0003`][req3] runs with it, then it passes.
+- Given a build that reads only plain images, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0003`][req3]: a disc game plays from the player's image of its disc; this is one form of image.
+- Needs [`REQ-0024`][req24]: the PS2 is emulated.
+- Needs [`REQ-0022`][req22]: the PSP is emulated, from a copy that is not encrypted.
+- Needs [`REQ-0090`][req90]: a file that asks for more memory or storage than it may is refused.
+
+## Notes
+
+- Proposed as `provisional`: the designs of the PS2 and of the PSP confirm it,
+  by fixing the share of memory in the third check,
+  and a description of the form that the source register opens confirms that the reader can be written.
+- The owner agreed on 2026-12-29 to the list of files for this item.
+  [`REQ-0137`][req137] already holds the plain image of each console's disc as a `must`,
+  so this file holds the compressed form alone, once for the two consoles that use it.
+- **Provenance risk:** "No published CSO specification is known (from memory; none was sought)" ([`R2-11`][r211-cont]).
+  The reader is written from a description that the source register opens, and from no emulator's code.
+- The form's head is not to be trusted: one reader's own words are "A CSO header can claim any size,
+  independent of how big the file is", and it "caps images at 8 GiB" ([`R2-11`][r211-cont]).
+  The fourth check holds that for this form.
+- Compressing is not encrypting.
+  A PSP image in this form whose program is still encrypted is refused as any other,
+  by the third check of [`REQ-0022`][req22].
+- The form's test files are made with a free tool that is not Rustalgia's.
+  The research names none; choosing one is part of confirming this file.
+  The tool is run, and its code is not read.
+  Rustalgia converts no image.
+- The other forms that the same two emulators read are not asked for.
+  How an image of a disc with two layers is told from one with one is design;
+  the PS2's emulator does it by "a heuristic that its comments call imperfect" ([`R1-43`][r143-state]).
+- Every check runs on the reference computer, which is owned, with disc images that the project builds.
+  No commercial game, firmware, or key is used.
+- No seed holds this.
+
+## Change log
+
+- 2026-12-29: first version.
+
+[r143-state]: ../../../research/emulators/sony/R1-43-play.mdx#state-saves-and-media
+[r211-cont]: ../../../research/topics/techniques/R2-11-media-formats.mdx#gamecube-wii-and-psp-containers
+[r211-read]: ../../../research/topics/techniques/R2-11-media-formats.mdx#formats-the-studied-emulators-read
+[r211-rec]: ../../../research/topics/techniques/R2-11-media-formats.mdx#recommendation
+[req137]: ../game-files-and-firmware/REQ-0137-play-a-disc-game-from-a-plain-image.mdx
+[req138]: ../game-files-and-firmware/REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
+[req22]: ../consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req24]: ../consoles-and-models/REQ-0024-emulate-the-ps2.mdx
+[req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
+[req90]: ../../legal-privacy-and-security/security/REQ-0090-limit-what-a-file-can-take.mdx
