@@ -7,7 +7,7 @@ level: high
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2026-12-30
 ---
 
 # Emulate the accessories of the GameCube
@@ -67,7 +67,9 @@ bongo controller, and microphone.
   and what each of the four devices of the second check answers, are from memory or in no note;
   the second to fifth checks are confirmed against a description that the source register opens
   before they are relied on.
-- A linked Game Boy Advance is [`REQ-0002`][req2]'s, and the memory card [`REQ-0178`][req178]'s.
+- A linked Game Boy Advance is [`REQ-0002`][req2]'s where the GameCube uses the handheld's game or uses the handheld
+  as an add-on, and [`REQ-0359`][req359]'s and [`REQ-0421`][req421]'s where each console runs its own game.
+  The memory card is [`REQ-0178`][req178]'s.
   The arcade board built on the GameCube waits (W-01).
 - A pass-through for a real adapter is a matter of the device's own controllers, not of an emulated accessory.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
@@ -78,6 +80,8 @@ bongo controller, and microphone.
 
 ## Change log
 
+- 2026-12-30: the notes gave every linked Game Boy Advance to REQ-0002;
+  they now give it one only where a console uses the other's game or add-on, as REQ-0002 and REQ-0421 say.
 - 2026-12-29: first version.
 
 [r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
@@ -90,3 +94,5 @@ bongo controller, and microphone.
 [req1]: ../consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
 [req87]: ../../legal-privacy-and-security/privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
+[req359]: ../../features/online-play-links-and-sync/REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
+[req421]: ../../features/online-play-links-and-sync/REQ-0421-join-as-many-consoles-by-each-link-as-the-real-link-did.mdx

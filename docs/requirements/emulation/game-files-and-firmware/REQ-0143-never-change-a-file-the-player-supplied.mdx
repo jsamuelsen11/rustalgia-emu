@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Never change a file the player supplied
@@ -46,12 +46,14 @@ Rustalgia must never change, convert, rename, or delete a game or [firmware][g-f
   The file the player supplied is never touched.
 - [`REQ-0069`][req69] bars one kind of change, to pass a console's check; this file bars every kind.
 - [`REQ-0103`][req103] checks the same for a large game played in place.
-- Where a console's writes to its firmware are kept is for [`REQ-0100`][req100].
+- No requirement names where a console's writes to its firmware are kept: the second check asks only that they last,
+  and the place is design.
 - The project may hold no maker's firmware, so the check uses a stand-in file of its own.
 - ADR 0015 also holds that the player's firmware is run as supplied and never altered.
 
 ## Change log
 
+- 2026-12-30: the note said REQ-0100 holds where a console's writes to its firmware are kept, which it does not.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware

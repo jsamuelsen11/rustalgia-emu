@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2026-12-30
 ---
 
 # Emulate the hardware of Game Boy Advance cartridges
@@ -48,7 +48,7 @@ and the rumble motor that Game Boy Advance cartridges carried, and each kind of 
   Its fourth, fifth, and sixth checks hold a sensor's substitute, a motor on a device with no rumble,
   and two kinds of hardware used at once.
 - Needs [`REQ-0183`][req183]: what a cartridge's clock shows when a game starts.
-- Needs [`REQ-0181`][req181]: what feeds a sensor, and its substitute.
+- Needs [`REQ-0181`][req181]: what feeds a sensor.
 - Needs [`REQ-0182`][req182]: how a motor's rumble reaches the player.
 
 ## Notes
@@ -67,6 +67,7 @@ and the rumble motor that Game Boy Advance cartridges carried, and each kind of 
 
 ## Change log
 
+- 2026-12-30: the line on REQ-0181 no longer names a substitute, which that file gives to REQ-0177 for these sensors.
 - 2026-12-29: first version.
 
 [r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media

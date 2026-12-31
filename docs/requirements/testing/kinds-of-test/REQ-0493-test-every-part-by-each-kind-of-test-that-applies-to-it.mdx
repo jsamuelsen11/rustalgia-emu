@@ -95,7 +95,7 @@ that no code of the part runs while a game starts or plays.
   as those records name the things; the first parts built show whether the records can name the uses as well.
 - **This file defines the terms that the files of this folder share:** Rustalgia's own code, a part, a stand-in,
   and the five kinds of test.
-  The requirements guide has a term used by several files go in the glossary; these are owed to it.
+  The requirements guide has a term used by several files go in the glossary; the glossary holds these.
 - What a part is follows the build, so that a machine can list the parts and no design is fixed here.
   ADR 0021's modules and their crates are the design that gives the parts today.
   A crate there may be built from others,
@@ -108,7 +108,8 @@ that no code of the part runs while a game starts or plays.
   the contract test is owed for the thing a stand-in stands for.
 - A test that binds only a release meets this file on every other build by being recorded as such.
   It must then count as passed for the release, or be recorded as not run, as [`REQ-0367`][req367] has it.
-  A dependency test needs a device, and a performance test of a long session needs long machine time, so both bind so.
+  A dependency test against a device needs that device,
+  and a performance test of a long session needs long machine time, so both bind so.
 - The other files of this folder say more of what the unit, component, contract, and performance kinds must cover;
   the folder's guide lists them.
   For the dependency kind this file says it.
@@ -131,6 +132,8 @@ that no code of the part runs while a game starts or plays.
 
 ## Change log
 
+- 2026-12-30: the notes say the glossary holds the terms,
+  and that only a dependency test against a device binds a release alone, as REQ-0499 has it for a service.
 - 2026-12-30: first version.
 
 [r191-tests]: ../../../research/topics/synthesis/R1-91-development-patterns.mdx#tests-rarely-gate-merges-and-oracles-are-often-other-emulators

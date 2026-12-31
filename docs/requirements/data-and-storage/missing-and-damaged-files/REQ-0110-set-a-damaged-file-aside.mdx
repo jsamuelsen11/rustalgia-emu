@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Set a damaged save or settings file aside, and never overwrite it
@@ -44,15 +44,18 @@ it must set the file aside, tell the player, and go on without it.
   Only what can be seen is covered, such as a wrong length or a mark that does not fit.
 - What a damaged [save state][g-state] does is for RQ2-03, and resetting settings for RQ2-11.
 - A settings file that can be read, with one value that is not allowed, is not damaged;
-  ADR 0012 resets that value alone.
+  [`REQ-0251`][req251] holds what Rustalgia does with that value.
 - Going back to an earlier copy of a save is for the requirements on backup.
 - What can be made again is not covered: a damaged one is thrown away.
 
 ## Change log
 
+- 2026-12-30: the note said an ADR resets a value that is not allowed; REQ-0251 now holds the case,
+  and leaves the stored value as it was.
 - 2026-12-27: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
 [g-state]: ../../../glossary/terms.mdx#save-state
 [r211-save]: ../../../research/topics/techniques/R2-11-media-formats.mdx#save-data
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req251]: ../settings-defaults/REQ-0251-fall-back-for-one-unusable-value-alone.mdx

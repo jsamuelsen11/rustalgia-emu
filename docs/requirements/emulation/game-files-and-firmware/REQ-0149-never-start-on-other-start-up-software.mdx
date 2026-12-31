@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: functional
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Never start a game on other start-up software than the player chose
@@ -28,7 +28,8 @@ or is marked as encrypted.
 - A game that starts on other start-up software than the player chose may behave differently:
   a start that moved broke one emulator's older recordings ([`R2-12`][r212-imp]).
 - The research has the start state and the firmware's identity go into every [save state][g-state]
-  ([`R2-12`][r212-imp]), so a state made on one start-up software may not load on the other (inference).
+  ([`R2-12`][r212-imp]), and a state made on the player's file is refused while that file is missing
+  ([`REQ-0232`][req232]).
   The player decides, knowing what it means.
 - Source: [`R2-12`][r212-imp]; [`R1-61`][r161-imp]; the owner's decision of 2026-12-27.
 
@@ -51,6 +52,7 @@ or is marked as encrypted.
 
 ## Notes
 
+- It is a `must` that serves a `should`: it binds any build that offers the choice of [`REQ-0147`][req147].
 - This rewrites seed P-12, "Rustalgia must refuse to start a system whose required firmware is missing,
   with a message naming the file".
   No console requires firmware ([`REQ-0001`][req1]), so the one case left is a file the player chose.
@@ -70,6 +72,9 @@ or is marked as encrypted.
 
 ## Change log
 
+- 2026-12-30: the rationale inferred that a state may not load on other start-up software,
+  which the owner's decision of 2026-12-28 in REQ-0231 overtook; it now gives the case that stands.
+  The notes say which builds this binds.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware
@@ -84,3 +89,4 @@ or is marked as encrypted.
 [req147]: REQ-0147-start-a-console-from-the-players-firmware.mdx
 [req148]: REQ-0148-say-what-a-firmware-file-is.mdx
 [req56]: ../../platforms/optional-hosts/REQ-0056-say-when-a-television-has-deleted-a-file.mdx
+[req232]: ../../features/states-and-saves/REQ-0232-refuse-a-state-that-cannot-be-continued.mdx

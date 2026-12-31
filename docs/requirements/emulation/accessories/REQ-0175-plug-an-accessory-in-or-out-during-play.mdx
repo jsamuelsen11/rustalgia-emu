@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Plug an accessory in or take it out during play
@@ -66,6 +66,9 @@ an adapter for more players, or a device for a controller's own slot.
   Five console files left "accessories" to this item by that word: [`REQ-0005`][req5], [`REQ-0008`][req8],
   [`REQ-0010`][req10], [`REQ-0014`][req14], and [`REQ-0021`][req21],
   the last naming a memory card with a screen of its own.
+- The owner decided on 2026-12-29 that the Nintendo 64's Expansion Pak is changed only at a game's start:
+  it counts as memory fitted in the console, not as something plugged into a port,
+  so "during play" here does not reach it ([`REQ-0434`][req434]).
 - How the player chooses an accessory is for RQ2-11, and mapping a host's controls to one is for RQ2-04.
   A link between two machines is a feature, for RQ2-05.
 - What a [save state][g-state] does with an accessory that has since been changed is for RQ2-03.
@@ -75,6 +78,7 @@ an adapter for more players, or a device for a controller's own slot.
 
 ## Change log
 
+- 2026-12-30: the notes record the owner's decision of 2026-12-29 on the Expansion Pak, which only REQ-0434 held.
 - 2026-12-27: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -90,3 +94,4 @@ an adapter for more players, or a device for a controller's own slot.
 [req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
 [req5]: ../consoles-and-models/REQ-0005-emulate-the-game-boy.mdx
 [req8]: ../consoles-and-models/REQ-0008-emulate-the-nes.mdx
+[req434]: ../console-own-needs/REQ-0434-let-the-player-take-the-expansion-pak-out-of-the-nintendo-64.mdx

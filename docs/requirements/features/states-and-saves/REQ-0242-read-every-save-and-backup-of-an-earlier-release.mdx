@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: approved
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Read every save and backup written by an earlier release
@@ -54,7 +54,8 @@ whatever has changed since in how [save states][g-state] are kept.
 - Not proposed as `provisional`: the checks need only a computer and test programs.
   The checks have nothing to read until a second release exists.
 - "Any earlier release" is defined in [`REQ-0230`][req230], by the owner's decision of 2026-12-28.
-- This rewrites seed A-16, "Battery saves must carry a version of their own, apart from states".
+- This rewrites seed A-16, "Battery saves must carry a version of their own, apart from states",
+  and raises it from `low` to `high`; the first version did not say so.
   A version of their own is a way of building it, which ADR 0011 holds; this file states the need behind it.
 - The owner agreed by name on 2026-12-28 to the half of this file on backups, knowing that no note supports it.
   It answers what [`REQ-0117`][req117] left to RQ2-03.
@@ -65,6 +66,7 @@ whatever has changed since in how [save states][g-state] are kept.
 
 ## Change log
 
+- 2026-12-30: the notes say the seed was raised from `low` to `high`.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data

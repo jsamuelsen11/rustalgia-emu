@@ -7,7 +7,7 @@ level: high
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Pass an accessory's output on to the player
@@ -51,11 +51,13 @@ no later than the picture of the same frame, and go on playing without it where 
 
 ## Notes
 
+- With [`REQ-0271`][req271] a game pauses when a controller in use is pulled out.
+  The sixth check resumes the game before the rumble, or pulls out a controller that nobody is playing with,
+  as that file's notes say.
 - Proposed as `provisional`: the frame is a first figure, with no note behind it.
   The checks read the commands sent to the device and their times, not the motor itself.
   The first check needs a controller with a motor.
-  If the owner has none, it waits for the test phones of the first phone build, whose own motors serve;
-  no controller is to be bought for it.
+  If the owner has none, it waits for the test phones, whose own motors serve; no controller is to be bought for it.
   Passing there confirms this file or changes its figure.
 - This file is a `should` under the owner's rule of 2026-12-27 that what games cannot run without is `must`.
 - No seed holds this.
@@ -72,6 +74,9 @@ no later than the picture of the same frame, and go on playing without it where 
 
 ## Change log
 
+- 2026-12-30: the notes say how the sixth check runs with REQ-0271,
+  and name the test phones without a point in the order of releases.
+- 2026-12-29: the notes say that the card's own games, played away from the console, wait under W-01.
 - 2026-12-28: the note left a touch control's click or buzz to RQ2-04 and RQ2-06; it now says what each wrote.
 - 2026-12-27: first version.
 
@@ -83,3 +88,4 @@ no later than the picture of the same frame, and go on playing without it where 
 [req21]: ../consoles-and-models/REQ-0021-emulate-the-dreamcast.mdx
 [req40]: ../../platforms/same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
 [req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req271]: ../../features/controls/REQ-0271-carry-on-when-controllers-come-and-go.mdx

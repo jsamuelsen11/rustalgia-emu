@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Give a console's own settings ready values with no set-up
@@ -66,6 +66,9 @@ and must take none of them from anything that identifies the player or the devic
 - Proposed as `provisional`: the design of each console that kept such settings confirms which they are,
   by these checks, which need only a computer and test programs.
 - The owner agreed to this file by name on 2026-12-28, as a `must`, knowing that no note gives the defaults.
+- Since a console's language starts as the language Rustalgia is shown in,
+  that language ([`REQ-0320`][req320]) can change an emulated result,
+  and [`REQ-0127`][req127] has it stated as a setting that can.
 - The owner decided on 2026-12-28 that an emulated console's language starts
   as the language Rustalgia itself is shown in, where the console had that language,
   and that the value used is recorded with each run.
@@ -82,6 +85,7 @@ and must take none of them from anything that identifies the player or the devic
 
 ## Change log
 
+- 2026-12-30: the notes name the consequence for REQ-0127 of a console's language following the language of Rustalgia.
 - 2026-12-28: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -97,3 +101,5 @@ and must take none of them from anything that identifies the player or the devic
 [req205]: ../memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
 [req207]: ../memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
 [req254]: REQ-0254-let-the-player-change-a-consoles-own-settings.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx
+[req320]: ../../player-experience/language/REQ-0320-show-itself-in-the-devices-language.mdx

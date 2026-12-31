@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Keep the save and a moment from before the fault when Rustalgia fails
@@ -65,6 +65,8 @@ and it must let nothing made after the fault reach the player's files.
   The first pass of the checks on an Android phone and an iPhone confirms the file; a web build, where one is made,
   is checked the same way and does not hold the confirmation up.
   The phones and the Mac are planned and not yet owned; the checks run on the reference computer, which is owned, now.
+- What a game writes while a recording of it is played back is not the player's save data, and is not stored as it;
+  [`REQ-0412`][req412] holds that.
 - The seed has both the save and the kept state "marked as from a failed session".
   Here only the kept state is shown as kept at a failure, which [`REQ-0340`][req340] holds,
   and the save is stored with the copy it replaces kept.
@@ -92,6 +94,8 @@ and it must let nothing made after the fault reach the player's files.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0412: at a fault during the playback of a recording,
+  the save stored is the player's own.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -107,3 +111,4 @@ and it must let nothing made after the fault reach the player's files.
 [req340]: REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx
 [req341]: ../errors-and-recovery/REQ-0341-never-go-on-with-a-game-after-a-fault-of-rustalgias-own.mdx
 [s501-imp]: ../../../research/spikes/R5-01-mobile-shells.mdx#implications-for-rustalgia
+[req412]: ../../features/rewind-run-ahead-and-replay/REQ-0412-leave-the-players-save-data-alone-when-a-recording-plays.mdx

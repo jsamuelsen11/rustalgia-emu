@@ -86,8 +86,9 @@ after at least one hour of play.
   How fast a console must run is for the speed floors, from [`REQ-0042`][req42] on;
   how much memory Rustalgia may take is for the memory floors; how a measurement is made, and when it counts,
   is for [`REQ-0300`][req300] to [`REQ-0304`][req304].
-  No requirement yet sets a floor on the time to a first frame or on the growth of memory in a session;
-  this file has both measured, so that a floor can be set from figures.
+  [`REQ-0333`][req333] sets a figure for the time to a game's first frame, as a `should`;
+  no requirement sets one for the growth of memory in a session.
+  This file has both measured, so that a floor can be set or held from figures.
 - An hour for each console on each host is long:
   [`REQ-0367`][req367] lets a check bind only a release where it needs "more than a stated length of machine time",
   and this one is recorded so.
@@ -106,7 +107,8 @@ after at least one hour of play.
   For every other host the tests are recorded as not run until a device of that host is at hand: the test phones,
   an iPhone, a Mac, the Arm board, and a television device are agreed and not yet owned; a Windows computer, a handheld,
   an iPad, and an Apple television are not owned, and no purchase is planned.
-  By [`REQ-0370`][req370] no rented computer and no emulator of a phone counts for heat.
+  The tests are recorded as checks of heat, one of the four kinds of [`REQ-0370`][req370],
+  by which no rented computer and no emulator of a phone counts.
 - No seed holds this.
 - Proposed as `provisional`: the first measured session fixes the length,
   and shows that the three figures can be read on each host.
@@ -114,6 +116,8 @@ after at least one hour of play.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0333, which sets a time to a game's first frame,
+  and say that the tests are recorded as checks of heat under REQ-0370.
 - 2026-12-30: first version.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set
@@ -134,3 +138,4 @@ after at least one hour of play.
 [req373]: ../device-coverage/REQ-0373-run-the-checks-on-a-device-with-no-person-at-it.mdx
 [req379]: ../test-content/REQ-0379-make-each-benchmark-set-of-several-programs-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
+[req333]: ../../player-experience/getting-into-a-game/REQ-0333-show-a-games-first-frame-within-three-seconds-of-choosing-it.mdx

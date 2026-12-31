@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Show the first picture within five seconds of a cold start
@@ -51,7 +51,7 @@ and a hot start a return to a program that is still running.
 
 ## Dependencies
 
-- Needs [`REQ-0266`][req266]: the player never waits for the list of games before the screen is shown.
+- Needs [`REQ-0266`][req266]: the player never waits for the list of games before playing a game that is already on it.
 - Needs [`REQ-0114`][req114]: what can be made again is kept apart, so an empty cache delays no start beyond this.
 
 ## Notes
@@ -71,6 +71,7 @@ and a hot start a return to a program that is still running.
 
 ## Change log
 
+- 2026-12-30: the line on REQ-0266 said more than that file does; it now gives that file's own promise.
 - 2026-12-28: first version.
 
 [g-comp]: ../../../glossary/terms.mdx#reference-computer

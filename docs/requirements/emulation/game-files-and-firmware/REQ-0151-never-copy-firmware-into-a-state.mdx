@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Never copy a firmware file into a state or a recording
@@ -42,6 +42,8 @@ Rustalgia must never copy a [firmware][g-fw] file into a [save state][g-state] o
 
 ## Notes
 
+- The checks use a firmware file that the player chose,
+  so they bind any build that offers the choice of [`REQ-0147`][req147].
 - **Legal risk:** what the firmware wrote into the console's memory is part of the console's state like any other,
   so a state may still hold parts of a firmware that copies itself into memory.
   That some do is from memory.
@@ -52,6 +54,7 @@ Rustalgia must never copy a [firmware][g-fw] file into a [save state][g-state] o
 
 ## Change log
 
+- 2026-12-30: the notes say which builds the checks bind.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware
@@ -62,3 +65,4 @@ Rustalgia must never copy a [firmware][g-fw] file into a [save state][g-state] o
 [req71]: ../../legal-privacy-and-security/legal-limits/REQ-0071-never-sync-a-game-or-firmware.mdx
 [req85]: ../../legal-privacy-and-security/privacy/REQ-0085-keep-game-content-out-of-a-crash-record.mdx
 [req98]: ../../legal-privacy-and-security/network-features/REQ-0098-send-a-state-only-to-a-player-with-the-game.mdx
+[req147]: REQ-0147-start-a-console-from-the-players-firmware.mdx
