@@ -46,14 +46,16 @@ Rustalgia must never change, convert, rename, or delete a game or [firmware][g-f
   The file the player supplied is never touched.
 - [`REQ-0069`][req69] bars one kind of change, to pass a console's check; this file bars every kind.
 - [`REQ-0103`][req103] checks the same for a large game played in place.
-- No requirement names where a console's writes to its firmware are kept: the second check asks only that they last,
-  and the place is design.
+- [`REQ-0100`][req100] does not name a console's writes to its firmware.
+  The settings a console keeps there are kept as [`REQ-0100`][req100] has settings ([`REQ-0253`][req253]);
+  for any other write the second check asks only that it lasts.
 - The project may hold no maker's firmware, so the check uses a stand-in file of its own.
 - ADR 0015 also holds that the player's firmware is run as supplied and never altered.
 
 ## Change log
 
-- 2026-12-30: the note said REQ-0100 holds where a console's writes to its firmware are kept, which it does not.
+- 2026-12-30: the note said REQ-0100 holds where a console's writes to its firmware are kept; it names none,
+  and REQ-0253 has the settings a console keeps there kept as settings.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware
@@ -65,3 +67,4 @@ Rustalgia must never change, convert, rename, or delete a game or [firmware][g-f
 [req103]: ../../data-and-storage/reaching-the-players-files/REQ-0103-play-a-game-where-it-is.mdx
 [req107]: ../../data-and-storage/reaching-the-players-files/REQ-0107-offer-a-copy-when-needed.mdx
 [req69]: ../../legal-privacy-and-security/legal-limits/REQ-0069-never-alter-a-file-to-pass-a-check.mdx
+[req253]: ../../data-and-storage/console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx

@@ -108,11 +108,11 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | Test phones, and a Mac for the iPhone build | F-11, Q-06, Q-07, Q-15 to Q-17, A-20 | First phone build |
 | The same | A-23, A-24, I-02, I-05 | First phone build |
 | The same, for the phone half of a check | I-01, I-03, I-06, P-03 | First phone build |
-| The same; the file is approved, and only its phone check waits | I-04, written as REQ-0308 | First phone build |
 | The same | P-01, P-04; no seed: REQ-0086, REQ-0087, REQ-0092 | First phone build |
 | The same | No seed: REQ-0100, REQ-0101, REQ-0103 to REQ-0108, REQ-0113 | First phone build |
 | The same | No seed: REQ-0116, REQ-0117, REQ-0119 | First phone build |
-| The same | No seed: REQ-0138, REQ-0173, REQ-0174; Q-14 (REQ-0048), for Safari | First phone build |
+| The same | No seed: REQ-0138, REQ-0173, REQ-0174 | First phone build |
+| The same, for Safari | Q-14, written as REQ-0048 | First web build |
 | The same, for the phone half of a check | No seed: REQ-0167, REQ-0179, REQ-0181, REQ-0195; A-26 | First phone build |
 | The same | No seed: REQ-0215, REQ-0219 to REQ-0222, REQ-0225, REQ-0226 | First phone build |
 | The same | No seed: REQ-0257, REQ-0266, REQ-0274, REQ-0275, REQ-0279 | First phone build |
@@ -122,6 +122,7 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | The same | REQ-0328, from Q-10, on the Mac; no seed: REQ-0333, REQ-0335 | First phone build |
 | The same, for the phone half of a check | No seed: REQ-0371, REQ-0373, REQ-0396 | First phone build |
 | The same, for the phone half of a check | No seed: REQ-0414, REQ-0423, REQ-0424 | First phone build |
+| A Mac, for the iPhone half of a check; the file is approved | I-04, written as REQ-0308 | First phone build |
 | A controller with a motor, else the test phones | No seed: REQ-0182 | First phone build |
 | A display with wide colour or HDR, and a test phone | No seed: REQ-0218 | First phone build |
 | The latency rig | Q-08 | First phone build |
@@ -138,7 +139,8 @@ Only the check waits, so each is proposed as `provisional` and names its run, as
 | The same | No seed: REQ-0497, REQ-0500, REQ-0502 | First build for each host |
 
 Four rows name a device that may not be owned.
-An Apple television is not owned and would be a purchase, which arises only if a television build is made.
+An Apple television is not owned and would have to be obtained, with a Mac, only if a television build is made;
+no purchase is planned.
 No handheld with two screens is owned, and none is bought.
 Whether a controller with a motor or a display with wide colour is owned is not recorded, and neither is bought.
 
@@ -461,7 +463,8 @@ The sub-categories of each item, the seeds in each, and what the seeds leave out
   tests against a live dependency; and performance tests.
   The item wrote contract tests in: one set of checks, run against a stand-in and against what it stands for
   (REQ-0493, REQ-0498).
-  The owner raised this need on 2026-12-22, with no research note behind it then; the files cite the notes they rest on.
+  The owner raised this need on 2026-12-22, with no research note behind it then; the files cite the notes they rest on,
+  and two say that none supports them (REQ-0498, REQ-0499).
   On 2026-12-30 the owner added a minimum coverage: 90 percent of lines (REQ-0502),
   and a passing test of every instruction of every emulated processor (REQ-0503).
 - **RQ4-02, tests for every console, and for some.** No seed.
