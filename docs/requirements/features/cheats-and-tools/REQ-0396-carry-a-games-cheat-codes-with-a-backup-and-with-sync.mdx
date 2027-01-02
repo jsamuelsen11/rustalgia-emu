@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Carry a game's cheat codes with a backup and with sync
@@ -22,8 +22,9 @@ each code coming back from a backup on or off as it was left and arriving by syn
 
 - A player who entered codes by hand, some of them long,
   expects to find them after a change of device as they find their settings (the project's judgement).
-- Without this the codes would be the one thing a player set for a game that a backup leaves behind,
-  and the backup would have to say so, since it "must say what the file does not hold" ([`REQ-0117`][req117]).
+- [`REQ-0100`][req100] counts the lists of codes among a player's settings,
+  so [`REQ-0116`][req116] and [`REQ-0117`][req117] have a backup carry them.
+  This file adds whether a code comes back on or off.
 - The codes are small, and they are the player's own entries, so they add no file of a game to what is carried
   (the project's judgement).
 - A code that arrives while a game is in use should not change that game unasked.
@@ -73,8 +74,9 @@ each code coming back from a backup on or off as it was left and arriving by syn
   with a stand-in for the place that sync keeps its data, which the test runs.
 - The owner decided on 2026-12-29 that the codes travel, written as this new file.
   The other choice put was that codes stay on the device.
-  The statements of [`REQ-0116`][req116], [`REQ-0117`][req117], and [`REQ-0120`][req120] are unchanged:
-  each names save data and settings, and this file adds the codes beside them.
+  The codes are settings, as [`REQ-0100`][req100] means the word, so [`REQ-0116`][req116], [`REQ-0117`][req117],
+  and [`REQ-0120`][req120] carry them; this file adds that a code keeps its being on or off in a backup,
+  and arrives by sync turned off.
 - That a code arrives by sync turned off is the project's judgement.
   The other choice was "on or off as it was left" for sync as for a backup.
   A backup is brought back by the player's own act, on a device they are setting up,
@@ -93,6 +95,8 @@ each code coming back from a backup on or off as it was left and arriving by syn
 
 ## Change log
 
+- 2027-01-02: the rationale and the notes no longer set codes beside the settings,
+  since [`REQ-0100`][req100] counts them among the settings.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -103,3 +107,4 @@ each code coming back from a backup on or off as it was left and arriving by syn
 [req120]: ../../data-and-storage/backup-and-moving-data/REQ-0120-carry-saves-states-and-settings.mdx
 [req353]: REQ-0353-let-the-player-enter-cheat-codes.mdx
 [req354]: REQ-0354-read-a-list-of-cheats-that-the-player-supplies.mdx
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx

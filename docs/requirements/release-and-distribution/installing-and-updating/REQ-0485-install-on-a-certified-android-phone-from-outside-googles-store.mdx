@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Install on a certified Android phone from outside Google's store
@@ -41,12 +41,15 @@ A certified phone is one that Google has certified to carry its store and its se
 
 ## Acceptance criteria
 
-- Given the Android package of a release, at the place the project offers it, and a certified test phone,
+- Given the Android package that a release is to offer,
+  put before the release is offered at an address from which a phone downloads it
+  as from the place the project offers it, and a certified test phone,
   when a script drives the phone's own screen through its cable to download the package on the phone and install it
   as a player would, with no person acting, then the install ends with no refusal, Rustalgia starts,
   and no step was met that Google asks only for a developer it has not verified.
 - Given that phone afterwards, left on and connected to a network for one day, when the script reads what is installed,
-  then Rustalgia is still installed and still starts.
+  then Rustalgia is still installed and still starts; and the record of [`REQ-0440`][req440] names, by its digest,
+  the file that was installed.
 - Given a run in which the install was refused, such a step was met, or Rustalgia was removed or disabled,
   when the release is checked, then the check fails.
 - Given a release for which no certified test phone is at hand, when the release is checked,
@@ -56,6 +59,7 @@ A certified phone is one that Google has certified to carry its store and its se
 
 - Needs [`REQ-0445`][req445]: the signature that the package carries.
 - Needs [`REQ-0366`][req366]: what a check that was not run counts as.
+- Needs [`REQ-0440`][req440]: the record of the release's checks.
 
 ## Notes
 
@@ -77,6 +81,9 @@ A certified phone is one that Google has certified to carry its store and its se
   Once Google's check reaches direct downloads, which the research dates only as "During 2027",
   a downloaded install that ends well shows that the registration worked.
   Until then it ends well for an unregistered package too, and shows only that Google's scan let the package through.
+- The check runs before the release is offered,
+  since [`REQ-0369`][req369] lets a release be offered only after its checks have passed
+  and [`REQ-0443`][req443] has nothing in it changed afterwards.
 - The seed's own check had a person install the package before each release; no person acts here.
 - The length of one day in the second criterion is the project's judgement.
   The seed says only that Google's protection "neither blocks nor removes it",
@@ -95,6 +102,8 @@ A certified phone is one that Google has certified to carry its store and its se
 
 ## Change log
 
+- 2027-01-02: the first check runs on the package before the release is offered;
+  as it stood it needed the package on offer before the check that allows the offer.
 - 2026-12-30: first version.
 
 [g-release]: ../../../glossary/terms.mdx#release
@@ -107,3 +116,5 @@ A certified phone is one that Google has certified to carry its store and its se
 [req369]: ../../testing/device-coverage/REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
 [req445]: ../release-process/REQ-0445-sign-the-mac-build-and-the-android-package-so-that-each-system-accepts-it.mdx
 [req478]: ../store-builds/REQ-0478-offer-every-release-by-a-route-that-no-store-controls.mdx
+[req440]: ../verifying-a-release/REQ-0440-publish-with-each-release-the-result-of-every-check-named-for-it.mdx
+[req443]: ../release-process/REQ-0443-never-change-a-release-once-it-is-published.mdx

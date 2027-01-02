@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Emulate the helper chips of SNES cartridges
@@ -16,7 +16,8 @@ date: 2026-12-29
 
 For the SNES, Rustalgia must emulate every helper chip that the console's cartridges carried
 (such as the SA-1, the Super FX, the Cx4, the OBC1, the DSP and ST chips, the decompressing chips, and the clocks),
-needing no chip file from the player.
+needing no chip file from the player, except that the ST011, the ST018,
+and the DSP-3 may each be named as not emulated until a published measurement gives how that chip behaves.
 
 ## Rationale
 
@@ -49,16 +50,16 @@ needing no chip file from the player.
 ## Acceptance criteria
 
 - Given the published description of what Rustalgia emulates, when its list for the SNES is read,
-  then every helper chip that the console's cartridges carried is there, as emulated, the ST011, the ST018,
-  and the DSP-3 among them, and none as not emulated.
-- Given each chip of that list, a test program for it, and no file but the program, when the program runs,
+  then every helper chip that the console's cartridges carried is there as emulated, but for any of the ST011,
+  the ST018, and the DSP-3 that is named as not emulated, with the reason.
+- Given each chip named there as emulated, a test program for it, and no file but the program, when the program runs,
   then it reports the results recorded for the real cartridge.
-- Given a test program for each chip that has a clock of its own,
+- Given a test program for each such chip that has a clock of its own,
   when it counts how much the chip does in a stated emulated time, then it reports the count recorded for the cartridge.
 - Given a test program for a cartridge's clock, when it reads the clock twice with a stated emulated time between,
   then the two readings differ by that time.
-- Given a test program for a cartridge with one of the ST011, the ST018, and the DSP-3, and no file but the program,
-  when the player opens it, then it starts, and no message says that its chip is not emulated.
+- Given a test program for a cartridge with a chip named as not emulated, when the player opens it,
+  then Rustalgia says that the cartridge's chip is not emulated, and names it.
 - Given a build that asks the player for a chip file before a game with a helper chip starts,
   when the second check runs, then the check fails.
 
@@ -78,10 +79,15 @@ needing no chip file from the player.
   the project buys nothing and measures no cartridge it does not have,
   as the owner already decided that no console is bought for measurement.
   If none is ever published for a chip, the question returns to the owner.
+- The owner decided on 2027-01-01 that the three chips may be named as not emulated until they are measured,
+  which softens their decision of 2026-12-29 that there is no exception.
+  Without it every build that holds the SNES would fail [`REQ-0367`][req367], for a time the project does not control.
+  The reason is the second of the two that [`REQ-0177`][req177] allows,
+  and ends for a chip when its measurement is published.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one.
 - The file departs from the research's recommendation, which leaves the three chips to the player's chip files,
   by two decisions of the owner: on 2026-12-22, that no file may be needed, which [`REQ-0013`][req13] records;
-  and on 2026-12-29, that Rustalgia emulates every chip, with no exception.
+  and on 2026-12-29, that Rustalgia emulates every chip, which now has the one exception above.
 - **Legal risk:** a chip's program is a maker's code.
   Rustalgia's version is written from public descriptions of what the chip does and from tests,
   and nobody else's version may be read: "Another project's HLE of a coprocessor ROM is closed" ([`R1-15`][r115-fw]).
@@ -109,6 +115,8 @@ needing no chip file from the player.
 
 ## Change log
 
+- 2027-01-02: the ST011, the ST018, and the DSP-3 may be named as not emulated
+  until a published measurement gives their behaviour, by the owner's decision of 2027-01-01.
 - 2026-12-29: first version.
 
 [r101-snes]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-memory-and-coprocessors
@@ -125,3 +133,4 @@ needing no chip file from the player.
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
 [req430]: REQ-0430-play-a-snes-game-from-a-file-with-or-without-a-copier-header.mdx
 [req60]: ../../legal-privacy-and-security/legal-limits/REQ-0060-ship-no-makers-firmware.mdx
+[req367]: ../../testing/what-runs-when/REQ-0367-pass-on-every-build-each-check-that-needs-no-device.mdx

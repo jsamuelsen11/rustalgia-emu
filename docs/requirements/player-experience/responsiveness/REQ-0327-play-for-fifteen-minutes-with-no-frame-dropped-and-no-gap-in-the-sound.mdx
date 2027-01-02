@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Play for fifteen minutes with no frame dropped and no gap in the sound
@@ -88,6 +88,9 @@ The range that the limit allows is what is left of it once the drift of the devi
 - It binds a device that runs the console at full speed, as the speed floors say; a slower device is outside it.
 - A game's own missed frames, which the console would have shown the same way, are not Rustalgia's and do not count.
 - Play faster or slower than normal speed is outside it; [`REQ-0265`][req265] holds the sound there.
+- A frame made late by a picture filter that the player supplied ([`REQ-0362`][req362]) is outside it,
+  by the owner's decision of 2027-01-02; one made late by a filter shipped with Rustalgia is not.
+- A display that follows the game is a `must` in [`REQ-0217`][req217] too, by the owner's decision of 2027-01-02.
 - The 50 ms of the last check, and the 0.2 and 0.3 percent of the third, are the project's own figures.
 - [`REQ-0301`][req301], [`REQ-0302`][req302], and [`REQ-0303`][req303] bind measurements toward the speed floors,
   not this file.
@@ -96,6 +99,8 @@ The range that the limit allows is what is left of it once the drift of the devi
 
 ## Change log
 
+- 2027-01-02: the notes put a delay caused by the player's own filter outside this file, and name [`REQ-0217`][req217],
+  now a `must`; both by the owner's decisions of 2027-01-02.
 - 2026-12-28: first version.
 
 [g-comp]: ../../../glossary/terms.mdx#reference-computer
@@ -113,3 +118,5 @@ The range that the limit allows is what is left of it once the drift of the devi
 [req302]: ../../testing/performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
 [req303]: ../../testing/performance-measurement/REQ-0303-record-what-every-measurement-was-made-on.mdx
 [req330]: REQ-0330-never-hold-a-frame-back-for-a-tenth-of-a-second.mdx
+[req217]: ../../platforms/showing-the-picture/REQ-0217-show-each-frame-for-the-consoles-frame-time.mdx
+[req362]: ../../features/picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

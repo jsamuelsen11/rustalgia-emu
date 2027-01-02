@@ -1,0 +1,70 @@
+---
+id: REQ-0514
+title: Save a picture of the game
+category: features
+subcategory: starting-and-controlling
+level: high
+priority: could
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Save a picture of the game
+
+## Statement
+
+At the player's request Rustalgia could save a picture of the running game as an image file,
+with every screen of the console in it and nothing that Rustalgia itself draws over the game.
+
+## Rationale
+
+- A player who wants to show or keep a moment of a game can capture the device's whole screen on most systems
+  (from memory),
+  but that picture may hold menus and touch controls, and Rustalgia has no say in what it holds (inference).
+- [`REQ-0086`][req86] already names a screenshot among the files that players share.
+- Source: [`REQ-0086`][req86]; the owner's decision of 2027-01-01; no research note states the need.
+
+## Acceptance criteria
+
+- Given a test program that fills its picture with known colours,
+  touch controls and a message of Rustalgia shown over it, when the player asks for a picture,
+  then the image file holds the program's picture, and neither of the two.
+- Given a test program with two screens, each with a picture of its own, when the player asks for a picture,
+  then the file holds both, each whole.
+- Given a replay, when it is played with a picture asked for at every tenth frame,
+  then the result is the same at every frame as with none.
+- Given a device with no room left, when the player asks for a picture, then Rustalgia says that it was not saved,
+  and the game goes on.
+- Given a test program that runs for a minute with no picture asked for, when the device's files are compared,
+  then no image file was made.
+- Given a build whose picture holds the touch controls, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0004`][req4]: every screen of a console is shown.
+- Needs [`REQ-0086`][req86]: the file holds nothing that identifies the player or their device.
+- Needs [`REQ-0104`][req104]: Rustalgia writes only its own files and those the player picked.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it.
+- The owner decided on 2027-01-01 that this is a `could`; the other choices were a `should`, and no such feature.
+- Whether the picture is saved as the console drew it or as it is shown, with the player's filters, is design,
+  and so are the form of the file and where it goes.
+- The small picture kept with a save state is [`REQ-0234`][req234]'s.
+- **Legal risk:** whether publishing pictures of a game's play is allowed is an open question of the legal research
+  ([`R0-02`][r002]).
+  Rustalgia saves one only when the player asks, and publishes none.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[r002]: ../../../research/topics/policy/R0-02-legal-baseline.mdx#open-questions
+[req4]: ../../emulation/consoles-and-models/REQ-0004-show-every-screen-of-a-console.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req104]: ../../data-and-storage/reaching-the-players-files/REQ-0104-reach-only-what-was-picked.mdx
+[req234]: ../states-and-saves/REQ-0234-show-each-state-with-picture-time-and-name.mdx

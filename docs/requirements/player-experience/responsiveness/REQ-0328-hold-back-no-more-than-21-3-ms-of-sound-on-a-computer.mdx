@@ -4,11 +4,11 @@ title: Hold back no more than 21.3 ms of sound on a computer
 category: player-experience
 subcategory: responsiveness
 seeds: [Q-10]
-level: low
+level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Hold back no more than 21.3 ms of sound on a computer
@@ -40,7 +40,7 @@ beyond what the device itself holds.
 
 ## Dependencies
 
-- Serves [`REQ-0327`][req327]: the sound that plays with no gap is also no later than this.
+- Needs [`REQ-0327`][req327]: the sound still has no gap within this limit.
 - Needs [`REQ-0171`][req171]: the sound that emulated time calls for.
 - Needs [`REQ-0225`][req225]: Rustalgia shares the device's sound output and takes it from no other program.
 
@@ -63,6 +63,7 @@ beyond what the device itself holds.
 
 ## Change log
 
+- 2027-01-02: the file is `high`: [`REQ-0327`][req327] sets nothing on how late the sound is.
 - 2026-12-28: first version.
 
 [g-comp]: ../../../glossary/terms.mdx#reference-computer

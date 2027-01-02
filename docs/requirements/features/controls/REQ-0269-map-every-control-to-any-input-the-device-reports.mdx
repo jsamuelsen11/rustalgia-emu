@@ -8,15 +8,15 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Map every control to any input the device reports
 
 ## Statement
 
-Rustalgia must let the player map every control of every accessory it emulates to any button, key, stick,
-or trigger that the device reports, from a controller or from a keyboard,
+Rustalgia must let the player map every control of every accessory it emulates, and every control built into a console,
+to any button, key, stick, or trigger that the device reports, from a controller or from a keyboard,
 must keep each mapping from one start to the next, and must let the player return to the default.
 
 ## Rationale
@@ -39,14 +39,16 @@ must keep each mapping from one start to the next, and must let the player retur
 ## Acceptance criteria
 
 - Given a virtual controller and a test program that reports its controls,
-  when each control of a console's standard controller is mapped in turn to a different button of the virtual one,
-  then each press registers in the program as the control it was mapped to.
+  when each control of a console's [standard controller][g-std] is mapped in turn to a different button of the virtual
+  one, then each press registers in the program as the control it was mapped to.
 - Given made-up key events, when each control is mapped in turn to a different key,
   then each key registers in the program as its control.
 - Given a direction of the console's controller mapped to half of a stick's travel, and a button mapped to a trigger,
   when the stick is pushed that way and the trigger is pulled, then the program reads the direction and the button.
 - Given a console whose controller has a stick, mapped to a stick of the virtual controller,
-  when that stick is moved from one end to the other, then the program reads the emulated stick's whole range.
+  when that stick is moved from one end to the other, then the program reads the emulated stick's whole range;
+  and given an emulated control that reports an amount, mapped to a trigger,
+  when the trigger is pulled half way and then fully, then the program reads a value between, and then the full value.
 - Given two accessories in two ports, when a button of each is mapped to a different device,
   then each device works its own accessory and not the other.
 - Given mappings the player has made, when Rustalgia is closed and started again, then they are as the player left them;
@@ -81,14 +83,18 @@ must keep each mapping from one start to the next, and must let the player retur
 - ADR 0021 places mapping outside the emulated console; this file does not rest on it.
 - Pointing with a mouse or a finger is not a button, key, stick, or trigger;
   [`REQ-0279`][req279] holds it for a light gun and for a touch screen.
-  A mouse of the device that moves an emulated mouse is held by no file.
+  [`REQ-0511`][req511] holds the means to move an emulated mouse.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
   That Linux lets a test make a virtual controller is from memory.
 
 ## Change log
 
+- 2027-01-02: controls built into a console are named, and the fourth check covers a control that reports an amount,
+  such as [`REQ-0472`][req472]'s buttons.
+- 2027-01-02: the notes name [`REQ-0511`][req511], which holds the moving of an emulated mouse.
 - 2026-12-28: first version.
 
+[g-std]: ../../../glossary/terms.mdx#standard-controller
 [r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
 [r213-apis]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#host-input-apis
 [r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia
@@ -104,3 +110,5 @@ must keep each mapping from one start to the next, and must let the player retur
 [req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
 [req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx
+[req511]: REQ-0511-move-an-emulated-mouse-with-a-mouse-a-finger-or-a-controller.mdx
+[req472]: ../../emulation/console-own-needs/REQ-0472-emulate-the-analogue-pad-of-the-ps2-with-the-pressure-on-its-buttons.mdx

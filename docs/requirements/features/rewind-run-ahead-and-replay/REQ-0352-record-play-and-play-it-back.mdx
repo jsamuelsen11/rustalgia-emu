@@ -8,7 +8,7 @@ level: high
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Record play and play it back
@@ -16,7 +16,7 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia could let the player record a game's input from its start, with every reset made on the way,
-and play the recording back to the same result at every frame,
+and play the recording back to the same result at every frame, but for what [`REQ-0124`][req124] excepts,
 refusing a recording that cannot be repeated with its reason and leaving that recording's file unchanged.
 
 ## Rationale
@@ -46,6 +46,8 @@ refusing a recording that cannot be repeated with its reason and leaving that re
   or a version of Rustalgia whose results this one does not repeat, when the player asks for it to be played,
   then the same holds, and the reason names what is missing.
 - Given a recording whose file is cut short or damaged, when the player asks for it to be played, then the same holds.
+- Given a recording of a test program that takes sound from the device's own player of a patented format,
+  when it is played, then it is not refused for that, and the warning of [`REQ-0124`][req124] is given.
 - Given a build that plays a recording of another game against the game that is open, when the third check runs,
   then the check fails.
 
@@ -75,10 +77,14 @@ refusing a recording that cannot be repeated with its reason and leaving that re
   This file asks only for a recording from the start, which holds no state.
 - The settings that a recording brings are in force only while it plays, as [`REQ-0246`][req246] says.
 - An achievements service's strict mode bars playing a recording back, and [`REQ-0357`][req357] holds that.
+- A game that takes output from the device's own player may play back differently on a device of another kind.
+  Rustalgia warns and plays, by the owner's decision of 2027-01-01; [`REQ-0124`][req124] holds the exception.
 - ADR 0012 has a replay carry each change of a setting.
 
 ## Change log
 
+- 2027-01-02: the exception of [`REQ-0124`][req124], for a patented format on devices of different kinds,
+  holds here too, with a warning and no refusal, by the owner's decision of 2027-01-01.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data

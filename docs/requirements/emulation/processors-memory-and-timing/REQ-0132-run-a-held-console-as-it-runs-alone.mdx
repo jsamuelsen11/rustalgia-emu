@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Run a console held inside another as it runs alone
@@ -32,12 +32,13 @@ A console that Rustalgia runs inside another must give the results that the same
 ## Acceptance criteria
 
 - Given the Game Boy test suites that apply to the Super Game Boy's model,
-  when they run on the SNES with a Super Game Boy, then each gives the result the suite records for that model.
+  when they run on the SNES with a Super Game Boy and when a test runs the same model with no SNES,
+  then each test gives the same result both times.
 - Given a homebrew Game Boy game and its save, when a Nintendo 64 test program reads them through the Transfer Pak,
   then it reads the data that the game's file and the save hold.
 - Given a replay of a test program on a console that holds another, when it is played twice,
   then the results are the same at every frame.
-- Given a held console that fails a test the suite records as passing for its model, when the first check runs,
+- Given a held console that fails a test which the same model passes alone, when the first check runs,
   then the check fails.
 
 ## Dependencies
@@ -48,6 +49,7 @@ A console that Rustalgia runs inside another must give the results that the same
 
 - Not proposed as `provisional`: the checks need only a computer.
   The research expects the SNES, with the Super Game Boy, to test this ([`R6-03`][r603-c2]).
+- How a test runs the held model alone is design.
 - Seed A-13 said "A core that contains another system must run it as a value it owns, through the same contract".
   That is a way of building it, which ADR 0009 holds; this file states the need behind it.
 - The seed's check named "the Game Boy core's own counts".
@@ -58,6 +60,8 @@ A console that Rustalgia runs inside another must give the results that the same
 
 ## Change log
 
+- 2027-01-02: the first check compares the held console with the same model alone, which the statement asks;
+  it asked for a pass of every test, which is a `should` in [`REQ-0290`][req290].
 - 2026-12-30: the rationale and a note no longer say which consoles come first or late.
 - 2026-12-27: first version.
 
@@ -66,3 +70,4 @@ A console that Rustalgia runs inside another must give the results that the same
 [r601-nest]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#systems-inside-systems
 [r603-c2]: ../../../research/topics/synthesis/R6-03-early-decisions.mdx#candidate-2-the-core-boundary
 [req2]: ../consoles-and-models/REQ-0002-join-a-console-to-another.mdx
+[req290]: ../../testing/accuracy-gate/REQ-0290-pass-every-accuracy-test-that-a-real-console-passes.mdx

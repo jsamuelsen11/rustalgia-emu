@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Reach everything for a running game without closing it
@@ -36,7 +36,8 @@ and return to the game where it was.
 ## Acceptance criteria
 
 - Given a running test program, when the player leaves play for what Rustalgia offers there,
-  then each of these can be done without closing the game: pause and resume, both resets, closing the game,
+  then each of these can be done without closing the game: pause and resume,
+  each reset that [`REQ-0260`][req260] gives its console, closing the game,
   and every other action and setting that Rustalgia offers for that game.
 - Given a running test program that counts presses, when the player presses controls to choose among those things,
   then the program counts none of them.
@@ -70,6 +71,8 @@ and return to the game where it was.
 
 ## Change log
 
+- 2027-01-02: the first check asks for the resets a console had,
+  since [`REQ-0260`][req260] gives some consoles only one.
 - 2026-12-28: the note gave the remote control's half to RQ2-06 by mistake; it now names RQ2-07 for it,
   and RQ2-06 for the screen reader's half alone.
 - 2026-12-28: first version.

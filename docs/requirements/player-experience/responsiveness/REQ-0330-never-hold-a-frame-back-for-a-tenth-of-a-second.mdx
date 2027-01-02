@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Never hold a frame back for a tenth of a second
@@ -78,6 +78,8 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
   [`REQ-0221`][req221] gives Rustalgia 5 seconds to show the picture again, and that file holds the case.
 - A frame is due at the end of the console's frame time after the frame before it.
 - A game that itself misses frames, as its console did, is not held back by Rustalgia and does not count.
+- A hold that a picture filter supplied by the player causes ([`REQ-0362`][req362]) is outside it,
+  by the owner's decision of 2027-01-02; one that a filter shipped with Rustalgia causes is not.
 - A hold that the system causes, such as when it takes the display away, is outside it.
 - The 15 minutes, the ten seconds, and the once a second of the checks are the project's own figures;
   the seed's check is "a frame-time record" of no stated length.
@@ -88,6 +90,8 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
 
 ## Change log
 
+- 2027-01-02: the notes put a delay caused by the player's own filter outside this file,
+  by the owner's decision of 2027-01-02.
 - 2026-12-28: first version.
 
 [g-comp]: ../../../glossary/terms.mdx#reference-computer
@@ -110,3 +114,4 @@ such as preparing a way of drawing, filling a cache, or keeping a [state][g-stat
 [req281]: ../../platforms/life-cycle/REQ-0281-pause-a-game-when-rustalgia-is-not-visible.mdx
 [req327]: REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
 [req228]: ../../features/states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
+[req362]: ../../features/picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx

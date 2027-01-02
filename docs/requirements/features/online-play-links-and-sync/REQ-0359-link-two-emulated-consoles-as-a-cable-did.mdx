@@ -8,14 +8,15 @@ level: high
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Link two emulated consoles as a cable did
 
 ## Statement
 
-Rustalgia could let the player join two emulated consoles on one device, each running its own game,
+Rustalgia could let the player join two emulated consoles on one device,
+each running its own game and keeping [save data][g-save] of its own, also where both run the same game,
 so that the games trade and play together as they did over the console's own link.
 
 ## Rationale
@@ -34,9 +35,8 @@ so that the games trade and play together as they did over the console's own lin
 ## Acceptance criteria
 
 - Given two emulated consoles joined on one device, each running the project's link test program,
-  when the programs trade data, then each reports its passing result.
-- Given the same two consoles, each running a different test program, when one sends and the other receives,
-  then the second reports the data the first sent.
+  when the programs trade data, then each reports its passing result; and given each running a different test program,
+  when one sends and the other receives, then the second reports the data the first sent.
 - Given that session played twice with the same recorded input for both consoles, when the runs are compared,
   then the result of each console is the same at every frame.
 - Given a [save state][g-state] made in the middle of a transfer between the two, when it is restored and play goes on,
@@ -44,6 +44,9 @@ so that the games trade and play together as they did over the console's own lin
 - Given the link taken away in the middle of a transfer, when play goes on,
   then each program reports what the project has written down for a cable pulled out, neither console stops,
   and after the link is joined again a new transfer passes.
+- Given two linked consoles that run the same test program, when each saves another value, both are closed,
+  and the two are linked again with the program in the same places, then each console's program finds its own value,
+  and the program started alone finds the first console's.
 - Given two consoles joined but running programs that never use the link, when they play,
   then each gives the result at every frame that it gives alone.
 - Given a build in which data reaches the second console a frame after the first sent it, when the first check runs,
@@ -67,6 +70,11 @@ so that the games trade and play together as they did over the console's own lin
 - Seed F-14 reads "Rustalgia could link two emulated machines, as a link cable does".
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   No check needs a second device.
+- The owner decided on 2027-01-01 that each console keeps save data of its own, also for one game on both.
+  The first console uses the save data that the game has when it is played alone, and the second has its own,
+  kept for the next link.
+  A game is known by its contents ([`REQ-0200`][req200]), so without this the two would write over one another.
+  How the player chooses or names the second is design.
 - This is another thing than [`REQ-0002`][req2], where one console uses another console's game or an add-on.
   Here each console runs its own game.
 - A link between players on two devices is a session of [`REQ-0358`][req358], in which every device runs both consoles.
@@ -79,9 +87,12 @@ so that the games trade and play together as they did over the console's own lin
 
 ## Change log
 
+- 2027-01-02: each linked console keeps save data of its own, also where both run one game,
+  by the owner's decision of 2027-01-01.
 - 2026-12-30: a note gives the owner's rule of 2026-12-15 in the words of R6-04.
 - 2026-12-28: first version.
 
+[g-save]: ../../../glossary/terms.mdx#save-data
 [g-state]: ../../../glossary/terms.mdx#save-state
 [r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
 [r209-hw]: ../../../research/topics/techniques/R2-09-netplay.mdx#link-hardware-and-its-timing
@@ -95,3 +106,4 @@ so that the games trade and play together as they did over the console's own lin
 [req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
 [req12]: ../../emulation/consoles-and-models/REQ-0012-emulate-the-ds.mdx
 [req22]: ../../emulation/consoles-and-models/REQ-0022-emulate-the-psp.mdx
+[req200]: ../../data-and-storage/game-identity/REQ-0200-know-a-game-by-its-contents.mdx

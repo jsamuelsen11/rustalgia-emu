@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Emulate the digital pad and the analogue pad of the PS1
@@ -33,10 +33,12 @@ its switch between digital and analogue answers, and its two motors.
   Of the family's later pad the research records, by one emulator's code,
   that the "small motor is on or off and the large one variable" ([`R2-13`][r213-out]);
   that the PS1's analogue pad has the same two motors is from memory.
+  Games run without them; they are part of this `must` because they are built into the console's standard pad,
+  by the owner's decision of 2027-01-01.
 - [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
 - Source: [`R2-13`][r213-range]; [`R2-13`][r213-present]; [`R2-13`][r213-out]; [`REQ-0175`][req175];
-  the owner's decision of 2026-12-27; no research note for the analogue pad's sticks, switch, and motors;
-  the project's judgement.
+  the owner's decisions of 2026-12-27 and 2027-01-01; no research note for the analogue pad's sticks, switch,
+  and motors; the project's judgement.
 
 ## Acceptance criteria
 
@@ -78,6 +80,8 @@ its switch between digital and analogue answers, and its two motors.
 
 ## Change log
 
+- 2027-01-02: the rationale says why the motors are in a `must`: they are built into the standard pad,
+  by the owner's decision of 2027-01-01.
 - 2026-12-29: first version.
 
 [r102-input]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#input-and-peripherals

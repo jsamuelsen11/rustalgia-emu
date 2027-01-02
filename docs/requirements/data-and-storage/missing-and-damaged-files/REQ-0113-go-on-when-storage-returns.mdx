@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Pause when a game's storage goes away, and go on when it returns
@@ -50,13 +50,14 @@ or its [saves][g-save], during play, and must go on from the same moment when it
   The check on a withdrawn permission needs a phone, which comes with the first phone build ([`R6-05`][r605-rec]).
   Proposed as `provisional` until it has run.
 - A drive pulled out while a save is being written is for RQ2-03, with a failure of power.
-- An online session cannot pause for one player alone; what happens there is for RQ2-21.
+- An online session cannot pause for one player alone; [`REQ-0414`][req414] holds what happens there.
 - What Rustalgia says about the folder when it is next opened is [`REQ-0106`][req106]'s.
 - What a console sees when a game is taken out of it was left to RQ2-20, which writes no file for it:
   play is paused until the file returns, or goes on from memory, as this file says, so a console sees nothing.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0414`][req414], which holds the case of an online session.
 - 2026-12-27: a small game that is wholly in memory need not pause.
 - 2026-12-27: first version.
 
@@ -66,3 +67,4 @@ or its [saves][g-save], during play, and must go on from the same moment when it
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req106]: ../reaching-the-players-files/REQ-0106-say-when-access-is-lost.mdx
 [req112]: REQ-0112-pause-when-a-save-cannot-be-written.mdx
+[req414]: ../../features/online-play-links-and-sync/REQ-0414-tell-every-player-when-one-cannot-go-on-and-wait-at-most-30-seconds.mdx

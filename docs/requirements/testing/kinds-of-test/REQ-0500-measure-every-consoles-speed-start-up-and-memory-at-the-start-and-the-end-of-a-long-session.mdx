@@ -7,14 +7,14 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Measure every console's speed, start-up, and memory at the start and the end of a long session
 
 ## Statement
 
-For every console on every [host][g-host], Rustalgia's performance tests must measure, in one session,
+For every console on every [host][g-host] that offers it, Rustalgia's performance tests must measure, in one session,
 the time from starting a game to its first frame once,
 and the speed of emulation and the most memory taken both at the start of the session and again
 after at least one hour of play.
@@ -39,7 +39,8 @@ after at least one hour of play.
 
 ## Acceptance criteria
 
-- Given a console and a host, when the performance tests run on a program of that console's [benchmark set][g-bench],
+- Given a console and a host that offers it,
+  when the performance tests run on a program of that console's [benchmark set][g-bench],
   played from a recording of input, from a fresh start of Rustalgia and of the program,
   then they record the time from the request to start the program to its first frame, and,
   over the first minute of play, the time each frame took and the most memory Rustalgia held.
@@ -49,7 +50,7 @@ after at least one hour of play.
 - Given the two records of a session, when a program reads them, then it finds each figure with the console, the host,
   and the moment in the session it belongs to,
   and with what [`REQ-0303`][req303] has recorded with a measurement that counts toward a speed floor.
-- Given a console on a host for which the time to a first frame is missing,
+- Given a console on a host that offers it, for which the time to a first frame is missing,
   or the time each frame took or the most memory is missing at either moment, when the release's results are read,
   then the performance test of that console on that host counts as failed.
 - Given a session that ended before its hour, when the results are read, then its second record does not count,
@@ -117,6 +118,7 @@ after at least one hour of play.
 
 ## Change log
 
+- 2027-01-02: a host is asked only for the consoles it offers, since [`REQ-0039`][req39] lets a host leave one out.
 - 2026-12-30: the notes name REQ-0333, which sets a time to a game's first frame,
   and mark as the project's reading that an hour's session is a check of heat under REQ-0370.
 - 2026-12-30: first version.
@@ -140,3 +142,4 @@ after at least one hour of play.
 [req379]: ../test-content/REQ-0379-make-each-benchmark-set-of-several-programs-the-project-may-keep.mdx
 [req493]: REQ-0493-test-every-part-by-each-kind-of-test-that-applies-to-it.mdx
 [req333]: ../../player-experience/getting-into-a-game/REQ-0333-show-a-games-first-frame-within-three-seconds-of-choosing-it.mdx
+[req39]: ../../platforms/same-on-every-host/REQ-0039-offer-every-console-on-every-host.mdx

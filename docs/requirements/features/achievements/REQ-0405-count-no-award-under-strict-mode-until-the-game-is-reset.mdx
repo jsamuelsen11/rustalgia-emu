@@ -7,14 +7,15 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Count no award under strict mode until the game is reset
 
 ## Statement
 
-When the player turns an achievements service's strict mode on while a game runs,
+When the player turns an achievements service's strict mode on while a game runs, or, with the mode on,
+a game goes on from a state that Rustalgia kept by itself or that mended an online session,
 Rustalgia could tell the service of no award under strict mode until
 that game has next been reset by turning its power off and on, and could say so.
 
@@ -38,14 +39,16 @@ that game has next been reset by turning its power off and on, and could say so.
 - Given that, when the program meets an achievement's condition before any reset,
   then Rustalgia tells the stand-in of no award under strict mode.
 - Given that, when the player resets the game by turning its power off and on and the program then meets the condition,
-  then Rustalgia tells the stand-in of the award once, as one earned under strict mode.
+  then Rustalgia tells the stand-in of the award once, as one earned under strict mode;
+  and when the player presses the console's reset button instead, then no award is told under strict mode.
 - Given strict mode turned on while no game runs, when a game is started and its program meets the condition,
   then the award is told as one earned under strict mode, with no further reset.
-- Given strict mode turned on while a game runs,
-  when the player presses the console's reset button and the program then meets the condition,
-  then no award is told under strict mode.
 - Given strict mode on, when the player turns it off, loads a [save state][g-state], and turns it on again,
   then no award is told under strict mode until the game has been reset by its power.
+- Given strict mode on, and a game that Rustalgia has gone back into from a state it kept by itself,
+  when the program meets the condition,
+  then no award is told under strict mode until the game has been reset by its power,
+  and Rustalgia has said so on the return; and the same holds after a state has mended an online session.
 - Given a build that tells an award under strict mode with no reset since the mode was turned on,
   when the second check runs, then the check fails.
 
@@ -61,6 +64,11 @@ that game has next been reset by turning its power off and on, and could say so.
 - The owner agreed on 2026-12-29 to the list of files for this item, which named this one, as a `could`.
 - This takes the hand-over of [`REQ-0357`][req357],
   "the reset that the service asks for when strict mode is turned on during a game".
+- The owner decided on 2027-01-01 that a return to a game from a state Rustalgia kept
+  ([`REQ-0283`][req283], [`REQ-0340`][req340], [`REQ-0236`][req236])
+  is allowed under strict mode, and that awards stop counting under it until a reset by the power.
+  The same rule for a state that mends an online session ([`REQ-0358`][req358]) was put with that question.
+  Whether the service would accept a return with the mode still on is not known; if it does, this is changed in place.
 - Which reset counts is this file's reading.
   The research records that the mode "requires a full reset to enter" ([`R2-10`][r210-modes]),
   and of the two ways [`REQ-0260`][req260] gives, turning the power off and on is the full one.
@@ -70,12 +78,14 @@ that game has next been reset by turning its power off and on, and could say so.
 - Whether an award met between the turning on and the reset is told without strict mode, or not at all, is design;
   the second check asks only that none is told under it.
 - The research gives no account of what the service asks when strict mode is turned off.
-  The sixth check is the project's judgement: turning it off and on again cannot be a way round the reset.
+  The fifth check is the project's judgement: turning it off and on again cannot be a way round the reset.
 - Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
   with the project's own test programs.
 
 ## Change log
 
+- 2027-01-02: a return from a state Rustalgia kept by itself, and a state that mends an online session,
+  also stop awards under strict mode until a reset by the power, by the owner's decision of 2027-01-01.
 - 2026-12-30: the note named the fifth check where it meant the sixth.
 - 2026-12-29: first version.
 
@@ -86,3 +96,7 @@ that game has next been reset by turning its power off and on, and could say so.
 [r214-imp]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#implications-for-rustalgia
 [req260]: ../starting-and-controlling/REQ-0260-reset-a-game-as-its-console-did.mdx
 [req357]: REQ-0357-award-achievements-from-a-games-memory.mdx
+[req236]: ../states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx
+[req283]: ../../platforms/life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
+[req340]: ../../player-experience/never-losing-progress/REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx
+[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx

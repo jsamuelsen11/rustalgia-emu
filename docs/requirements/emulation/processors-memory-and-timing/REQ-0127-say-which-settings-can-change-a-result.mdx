@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Say which settings can change a result
@@ -46,12 +46,16 @@ and a setting stated not to must never change one.
   which said that settings "must be split" and that the first kind "must travel with every state, replay,
   and netplay session".
   How settings are split is design; [`REQ-0128`][req128] holds the second need.
+- The language Rustalgia itself is shown in cannot change a result, by the owner's decision of 2027-01-01.
+  It gives only the value that an emulated console's language starts with in a game started later;
+  the console's language can change a result, and [`REQ-0253`][req253] has it recorded with each run.
 - [`REQ-0037`][req37] rests on this file for which settings must mean the same on every host.
 - ADR 0012 also holds the rule, and has each setting declare its kind.
 - Whether the choices of a picture drawn by the device's graphics chip are of the first kind is for RQ2-02.
 
 ## Change log
 
+- 2027-01-02: the notes say which kind Rustalgia's own language is, by the owner's decision of 2027-01-01.
 - 2026-12-27: first version.
 
 [r208-det]: ../../../research/topics/techniques/R2-08-save-states.mdx#what-breaks-determinism
@@ -61,3 +65,4 @@ and a setting stated not to must never change one.
 [req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req128]: REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
 [req37]: ../../platforms/same-on-every-host/REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
+[req253]: ../../data-and-storage/console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx

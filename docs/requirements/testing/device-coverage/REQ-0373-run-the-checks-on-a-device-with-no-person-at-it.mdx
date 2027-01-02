@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Run the checks on a device with no person at it
@@ -43,7 +43,7 @@ from one start and with no person working the device, and give each check's resu
   and the failed one is reported as failed.
 - Given a device and the computer that starts the run,
   with the test content the checks need already on them and no connection to anything else, when the checks run,
-  then they run as before.
+  other than those whose own requirement needs a network, then they run as before.
 - Given a check that needs something of the player, such as a press on the screen or a tilt of the device, when it runs,
   then Rustalgia is given that input by the run itself, and no person gives it.
 
@@ -81,6 +81,7 @@ from one start and with no person working the device, and give each check's resu
 
 ## Change log
 
+- 2027-01-02: the fourth check leaves out a check whose own requirement needs a network, such as [`REQ-0485`][req485]'s.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -94,3 +95,4 @@ from one start and with no person working the device, and give each check's resu
 [req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req378]: ../test-content/REQ-0378-keep-test-content-out-of-every-build-a-player-receives.mdx
 [req44]: ../../platforms/speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
+[req485]: ../../release-and-distribution/installing-and-updating/REQ-0485-install-on-a-certified-android-phone-from-outside-googles-store.mdx

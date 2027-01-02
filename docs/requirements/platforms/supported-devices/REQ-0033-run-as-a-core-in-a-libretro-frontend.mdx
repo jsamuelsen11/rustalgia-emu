@@ -7,7 +7,7 @@ level: high
 priority: should
 kind: functional
 status: approved
-date: 2026-12-23
+date: 2027-01-02
 ---
 
 # Run as a core in a libretro frontend
@@ -55,11 +55,14 @@ A libretro frontend is another project's program that loads emulators through on
 - Not proposed as `provisional`: the checks need only a computer and a libretro frontend.
 - ADR 0018 also holds that a libretro frontend is another project's host, with its own store of options,
   and ADR 0021 lists the adapter.
-- What a libretro frontend shows, and where it keeps saves, is that frontend's business and not Rustalgia's.
+- What a libretro frontend shows and plays, its pace, its files and settings, its life cycle,
+  and its answers to heat and to short memory are that frontend's business and not Rustalgia's;
+  a requirement on any of them binds Rustalgia's own program.
 - [`REQ-0037`][req37] holds the rule on settings that can change an emulated result.
 
 ## Change log
 
+- 2027-01-02: the notes say the whole of what other files cite this one for.
 - 2026-12-23: first version.
 
 [r210-imp]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#implications-for-rustalgia

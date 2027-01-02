@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Give a console's own settings ready values with no set-up
@@ -72,7 +72,8 @@ and must take none of them from anything that identifies the player or the devic
   The default is therefore one rule on every [host][g-host], not one value;
   a note in [`REQ-0037`][req37] says that "the same default" there means the same rule.
 - The console's language is a setting that can change an emulated result ([`REQ-0127`][req127]).
-  Whether the language Rustalgia is shown in ([`REQ-0320`][req320]) is itself such a setting is settled in no file.
+  The language Rustalgia is shown in ([`REQ-0320`][req320]) cannot, by the owner's decision of 2027-01-01:
+  it gives only the value that a game started later begins with.
 - This answers what [`REQ-0205`][req205] and [`REQ-0207`][req207] left to RQ2-11,
   the settings a console keeps in its own memory.
   They are settings: they are kept, backed up, and moved as [`REQ-0100`][req100] has settings.
@@ -84,6 +85,7 @@ and must take none of them from anything that identifies the player or the devic
 
 ## Change log
 
+- 2027-01-02: the kind of Rustalgia's own language is settled, by the owner's decision of 2027-01-01.
 - 2026-12-30: the notes say that the console's language is a setting of REQ-0127,
   and that no file settles whether the language Rustalgia is shown in is one.
 - 2026-12-28: first version.

@@ -4,17 +4,17 @@ title: Show each frame for the console's frame time on a variable-refresh displa
 category: platforms
 subcategory: showing-the-picture
 level: low
-priority: should
+priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show each frame for the console's frame time on a variable-refresh display
 
 ## Statement
 
-On a display that the system reports as variable-refresh, Rustalgia should show each frame of a game once,
+On a display that the system reports as variable-refresh, Rustalgia must show each frame of a game once,
 for the console's own frame time.
 A variable-refresh display is one that can change how often it redraws to match what it is sent.
 
@@ -31,7 +31,7 @@ A variable-refresh display is one that can change how often it redraws to match 
   Windows gives it only to a program that asks in a stated way ([`R3-08`][r308-pres]),
   and one large Linux desktop turned it on by default in 2026 ([`R3-07`][r307-wayland]).
 - Source: [`R2-07`][r207-bridge]; [`R2-07`][r207-vrr]; [`R2-07`][r207-rec]; [`R3-08`][r308-pres];
-  [`R3-07`][r307-wayland]; the owner's decision of 2026-12-28.
+  [`R3-07`][r307-wayland]; the owner's decisions of 2026-12-28 and 2027-01-02.
 
 ## Acceptance criteria
 
@@ -51,11 +51,15 @@ A variable-refresh display is one that can change how often it redraws to match 
 
 ## Notes
 
-- Proposed as `provisional`, and as a `should`, by the owner's decision of 2026-12-28.
-  The checks need a variable-refresh display.
+- Proposed as `provisional`.
+  The owner decided on 2026-12-28 that this is a `should`, and on 2027-01-02 that it is a `must`,
+  since [`REQ-0327`][req327], a `must`, already plays on such a display in one of its checks.
+  The checks here need a variable-refresh display.
   It is not confirmed that the project has one: the owner was not sure on 2026-12-28.
   No purchase is planned.
   The file stays `provisional` until the checks run on such a display.
+  Until then a release lists them as not run, as [`REQ-0366`][req366] allows for a machine that is not at hand,
+  and the fourth check of [`REQ-0327`][req327] runs on a made-up display.
 - The 0.5 percent of the second check is the project's first figure, taken from [`REQ-0174`][req174].
   With the 60.0988 Hz of the first check, a display held at 60 Hz would repeat or drop a frame every 10.1 seconds
   (calculated, in [`R2-07`][r207-bridge]), so 15 minutes show the fault.
@@ -65,6 +69,7 @@ A variable-refresh display is one that can change how often it redraws to match 
 
 ## Change log
 
+- 2027-01-02: a `must`, where it was a `should`, by the owner's decision of 2027-01-02.
 - 2026-12-28: first version.
 
 [r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate
@@ -74,3 +79,5 @@ A variable-refresh display is one that can change how often it redraws to match 
 [r308-pres]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#presentation-fullscreen-and-timers
 [req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
 [req216]: REQ-0216-play-at-the-consoles-speed-at-any-refresh-rate.mdx
+[req327]: ../../player-experience/responsiveness/REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx

@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Play a SNES game from a file with or without a copier header
@@ -15,7 +15,7 @@ date: 2026-12-29
 ## Statement
 
 Rustalgia must play a SNES game from a file with or without the 512 bytes that a copier put before the game,
-and must take from the file alone, never from the player, which of the console's three cartridge layouts the game uses.
+and must tell, without asking the player, which of the console's three cartridge layouts the game uses.
 
 ## Rationale
 
@@ -62,6 +62,7 @@ and must take from the file alone, never from the player, which of the console's
 - Knowing a game by its contents, with the copier's bytes set aside, is [`REQ-0200`][req200]'s;
   one studied emulator "hashes the ROM after soft patching and after removing any copier header" ([`R2-11`][r211-cart]).
 - Which helper chip a cartridge carried is told by [`REQ-0202`][req202] and emulated by [`REQ-0431`][req431].
+- A layout that Rustalgia tells wrongly can be corrected by the player, as [`REQ-0203`][req203] has it.
 - The player's file is never changed to remove the copier's bytes; [`REQ-0143`][req143] holds that.
 - Every check runs on the reference computer, which is owned, with files that the project builds.
   No commercial game, firmware, or key is used.
@@ -69,6 +70,8 @@ and must take from the file alone, never from the player, which of the console's
 
 ## Change log
 
+- 2027-01-02: the layout is told without asking the player;
+  the old words also barred the correction that [`REQ-0203`][req203] gives the player.
 - 2026-12-29: first version.
 
 [r101-snes]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#snes-memory-and-coprocessors
@@ -82,3 +85,4 @@ and must take from the file alone, never from the player, which of the console's
 [req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
 [req431]: REQ-0431-emulate-the-helper-chips-of-snes-cartridges.mdx
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req203]: ../../data-and-storage/game-identity/REQ-0203-show-and-correct-what-a-cartridge-was-taken-to-be.mdx

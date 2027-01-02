@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Have a passing test of every instruction of every emulated processor
@@ -43,7 +43,8 @@ The instructions are those in a list that the emulation of each processor itself
 - Given an emulated processor in a build, when its emulation is asked for the instructions it decodes,
   then it gives a list of them in a form a program can read.
 - Given that list and the record of tests, when the two are compared,
-  then every entry of the list is named by at least one test that counts as passed for the build.
+  then every entry of the list is named by at least one test that counts as passed for the build;
+  and where that test is a set of vectors, at least one vector of that instruction has passed on the build.
 - Given an entry of the list that no test names, or that only tests which do not count as passed name,
   when the build's result is read, then the build counts as failing,
   and the result names the processor and the instruction.
@@ -68,6 +69,9 @@ The instructions are those in a list that the emulation of each processor itself
 - **This asks for one passing test of each instruction, and not that every test of it passes.**
   An accuracy test may be recorded as an expected failure, with its reason, as [`REQ-0292`][req292] has it;
   [`REQ-0508`][req508] has a processor run on the whole of a set of vectors where the project may use one.
+- A set of vectors is one test, and may count as passed with some vectors kept
+  as expected failures ([`REQ-0508`][req508]).
+  So the second criterion asks for a vector of the instruction itself that passed.
 - **The list comes from the emulation, and that is the project's judgement.**
   The owner asked for "every instruction"; something must say what they are,
   and no note names a source for every processor.
@@ -100,6 +104,8 @@ The instructions are those in a list that the emulation of each processor itself
 
 ## Change log
 
+- 2027-01-02: the second check asks for a passing vector of the instruction itself,
+  since a set can count as passed with every vector of one instruction failing.
 - 2026-12-30: the notes name REQ-0508 for a processor's set of vectors.
 - 2026-12-30: first version.
 

@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Send a save within a minute, and show what has been sent
@@ -16,7 +16,7 @@ date: 2026-12-27
 
 Rustalgia's sync must hand over a new [save][g-save] to be sent within one minute of its being written
 while Rustalgia is open and connected, and otherwise as soon as it is both,
-and must show which saves have not yet left the device.
+must show which saves have not yet left the device, and must not slow a running game.
 
 ## Rationale
 
@@ -57,6 +57,7 @@ and must show which saves have not yet left the device.
 
 ## Change log
 
+- 2027-01-02: the statement holds the limit on speed that the sixth check already tested.
 - 2026-12-27: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data

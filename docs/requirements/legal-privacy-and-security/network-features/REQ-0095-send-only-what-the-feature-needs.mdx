@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Send only what the feature needs
@@ -40,8 +40,8 @@ and the name they chose to show.
   settings that change emulation, what identifies the game, the console model, the firmware, and the versions,
   the contents the emulated machine starts from, what the device can do, checks of the state,
   a state where one is needed, the name the player chose to show,
-  the messages that let a player in and keep the session in time,
-  and sound or a picture only as [`REQ-0087`][req87] allows.
+  the messages that let a player in and keep the session in time, why a player cannot go on,
+  as [`REQ-0414`][req414] has it told, and sound or a picture only as [`REQ-0087`][req87] allows.
 - Given achievements turned on, when what is sent is recorded, then it is what the service's published rules ask for,
   and it concerns the game being played and no other.
 - Given sync turned on, when what is sent is recorded, then it is no more than saves, [states][g-state], settings,
@@ -67,10 +67,14 @@ and the name they chose to show.
   [`REQ-0082`][req82] has the player told so.
 - The name and version of Rustalgia may be sent, as an achievements service asks
   (secondary, in [`R2-14`][r214-hc]); they are the same for every player.
+- Settings are meant as [`REQ-0100`][req100] means them, a player's cheat codes among them.
 - Games and firmware are never sent, as [`REQ-0067`][req67] and [`REQ-0071`][req71] say.
 
 ## Change log
 
+- 2027-01-02: the notes say what settings are, a player's cheat codes among them.
+- 2027-01-02: the list for an online session holds why a player cannot go on,
+  which [`REQ-0414`][req414] has every player told.
 - 2026-12-27: an online session may also send the console model and the contents the emulated machine starts from,
   which [`REQ-0128`][req128] has every recording of play carry (the owner's decision of 2026-12-27).
 - 2026-12-27: first version.
@@ -88,3 +92,5 @@ and the name they chose to show.
 [g-host]: ../../../glossary/terms.mdx#host
 [req87]: ../privacy/REQ-0087-use-the-microphone-only-while-a-game-does.mdx
 [req128]: ../../emulation/processors-memory-and-timing/REQ-0128-carry-in-a-recording-what-its-result-depends-on.mdx
+[req414]: ../../features/online-play-links-and-sync/REQ-0414-tell-every-player-when-one-cannot-go-on-and-wait-at-most-30-seconds.mdx
+[req100]: ../../data-and-storage/where-things-live/REQ-0100-keep-lasting-files-where-nothing-deletes-them.mdx

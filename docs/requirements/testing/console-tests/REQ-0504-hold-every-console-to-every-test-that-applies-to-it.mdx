@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Hold every console to every test that applies to it
@@ -15,7 +15,7 @@ date: 2026-12-30
 ## Statement
 
 Every check that a `must` requirement asks must state whether it applies to every console,
-to each console with a named property, or to no console,
+to each console with a named property, to the consoles that its requirement names, or to no console,
 and must be run for every console that Rustalgia emulates and that it applies to,
 a check that names a property applying to each console whose emulation declares that property.
 A property is a fact of a console's hardware, such as taking discs or having more than one screen.
@@ -46,14 +46,16 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 - Given a build, when the emulation of each console in it is asked which properties it declares,
   then it gives them in a form a program can read.
 - Given the record of the checks that requirements name, which [`REQ-0367`][req367] has kept, when it is read,
-  then each check of a `must` requirement in it states one of the three: every console, a named property, or no console;
-  a check that states none of the three fails the check of the record, and the result names it.
+  then each check of a `must` requirement in it states one of the four: every console, a named property,
+  the consoles its requirement names, or no console; a check that states none of the four fails the check of the record,
+  and the result names it.
 - Given a console in a build, and a check of a `must` requirement that states every console,
   when the build's result is read, then the check has, for that console, one of these: an outcome on that build;
   a record as binding only a release, as [`REQ-0367`][req367] allows; or a record as not run,
   as [`REQ-0366`][req366] allows.
 - Given a console whose emulation declares a property, and a check of a `must` requirement that states that property,
-  when the build's result is read, then the check has, for that console, one of those three.
+  when the build's result is read, then the check has, for that console, one of those three;
+  and the same holds of a console that the check's requirement names.
 - Given a console and a check that applies to it, for which the check has none of those three,
   when the build's result is read, then the build counts as failing, and the result names the console and the check.
 - Given a release, a console in it, and a check that applies to the console and binds only a release,
@@ -122,7 +124,9 @@ A property is a fact of a console's hardware, such as taking discs or having mor
   a console that takes discs and does not declare it still has to play a disc game under its own file.
   Nor is a check recorded against a property that no console declares, by a slip of its name: it applies to no console,
   and fails nothing.
-- The statement and the criteria bind no named console.
+- A check of a console's own file, or of a speed floor for named consoles, states those consoles;
+  before the review RQ3-01 it had no true answer to give.
+  The statement and the criteria themselves name no console.
 - [`REQ-0294`][req294] left to this item "A test of how Rustalgia treats firmware that a player supplies".
   No file of this folder is written for it.
   [`REQ-0147`][req147] to [`REQ-0151`][req151] hold those checks, in the category of emulation.
@@ -137,6 +141,8 @@ A property is a fact of a console's hardware, such as taking discs or having mor
 
 ## Change log
 
+- 2027-01-02: a check can state the consoles that its requirement names;
+  such a check had no true answer among the three.
 - 2026-12-30: first version.
 
 [r601-oracle]: ../../../research/topics/synthesis/R6-01-system-scope.mdx#test-oracles

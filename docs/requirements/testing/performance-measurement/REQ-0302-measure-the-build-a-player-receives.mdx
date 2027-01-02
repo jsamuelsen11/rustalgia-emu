@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Measure the build a player receives
@@ -15,7 +15,8 @@ date: 2026-12-28
 ## Statement
 
 A measurement of speed must count toward a speed floor only when it is of a build made as a release is made,
-started afresh for each run, with every setting at its default,
+started afresh for each run, with every setting at its default but the timing of the console,
+which may be any the console was sold with and is recorded with the run,
 with the machine in no mode that is reached only through a developer's tool or setting, and,
 for a floor of [full speed][g-full], with the picture shown as a player's build shows it.
 
@@ -36,14 +37,15 @@ for a floor of [full speed][g-full], with the picture shown as a player's build 
 ## Acceptance criteria
 
 - Given the record of a measurement that counts toward a floor, when it is read,
-  then it shows a build made as a release is made, a fresh start for each run, every setting at its default,
+  then it shows a build made as a release is made, a fresh start for each run,
+  every setting at its default but the console's timing, that timing,
   and no mode of the machine reached through a developer's tool or setting.
 - Given a run toward a floor of full speed made with no picture shown, when the floor is judged,
   then the run does not count.
 - Given a measurement of a build made with other settings of the compiler, or with a tool for measuring built in,
   when a floor is judged, then it does not count.
-- Given a measurement made with a setting of Rustalgia changed from its default, when a floor is judged,
-  then it does not count.
+- Given a measurement made with a setting of Rustalgia, other than the console's timing, changed from its default,
+  when a floor is judged, then it does not count.
 - Given a measurement made on a phone whose clocks were fixed through a developer's command, when a floor is judged,
   then it does not count.
 - Given a run that began from a game already running, and not from a fresh start of Rustalgia and of the game,
@@ -71,6 +73,9 @@ for a floor of [full speed][g-full], with the picture shown as a player's build 
   [`REQ-0043`][req43], and the third criterion of [`REQ-0046`][req46].
   Toward a floor of full speed it does not, since there the device's graphics chip does part of the work.
   This is the project's reading, and the pull request lists it.
+- The owner decided on 2027-01-01 that a run at any of a console's timings counts,
+  as their decision of 2026-12-30 has it for an accuracy test ([`REQ-0295`][req295]).
+  [`REQ-0509`][req509] has each speed check run at every timing, so a floor holds at each.
 - A default may follow the device, as [`REQ-0037`][req37] allows;
   the value in force is recorded with the measurement under [`REQ-0303`][req303].
 - "A developer's tool or setting" takes in a system's developer options, which a player can switch on.
@@ -80,6 +85,7 @@ for a floor of [full speed][g-full], with the picture shown as a player's build 
 
 ## Change log
 
+- 2027-01-02: a run at any of a console's timings counts toward a floor, by the owner's decision of 2027-01-01.
 - 2026-12-28: first version.
 
 [g-core]: ../../../glossary/terms.mdx#core-time
@@ -96,3 +102,5 @@ for a floor of [full speed][g-full], with the picture shown as a player's build 
 [req195]: ../../project-and-engineering/tracing-and-profiling/REQ-0195-show-where-a-full-speed-build-spends-its-time.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
+[req295]: ../accuracy-gate/REQ-0295-run-the-accuracy-tests-as-a-players-build-runs-a-game.mdx
+[req509]: ../console-tests/REQ-0509-run-a-consoles-tests-at-each-timing-it-runs-at.mdx

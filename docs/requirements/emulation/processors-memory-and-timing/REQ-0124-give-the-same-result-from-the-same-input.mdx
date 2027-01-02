@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Give the same result from the same input
@@ -19,7 +19,7 @@ Rustalgia must give the same result at every frame, on every run and on every [h
 the console model, the firmware, the settings that change emulation, the starting contents,
 the recorded input with its clock time, and the version of Rustalgia are the same,
 except that what a game takes from the device's own player of a patented format need be the same only between devices of
-the same kind.
+the same kind, and Rustalgia must say so wherever a replay or an online session takes such output.
 The result is the emulated machine's state and its sound, and its picture wherever Rustalgia itself computes it,
 each before the host scales, filters, or resamples it.
 
@@ -53,8 +53,11 @@ each before the host scales, filters, or resamples it.
 - Given a test program that takes sound from the device's own player,
   when one replay of it is played on two devices of the same kind,
   then the state and the sound are the same at every frame.
-- Given the same program, when a replay or an online session of it joins two devices of different kinds,
-  then Rustalgia says that the result may differ between them.
+- Given the same program, when a replay of it is played on any device, then,
+  by the time the program first takes that sound,
+  Rustalgia has said that the result may differ on a device of another kind;
+  and when an online session of it joins two devices of different kinds,
+  then by that time Rustalgia has said so to both players.
 - Given a build in which two runs of one replay on one host differ at any frame, when the first check runs,
   then the check fails.
 
@@ -92,6 +95,10 @@ each before the host scales, filters, or resamples it.
   (from memory), and their output may then differ.
   A device that has no player for the format goes on without that sound, as [`REQ-0072`][req72] says,
   so it and a device that has one are of different kinds.
+- The owner decided on 2027-01-01 that Rustalgia warns of such a difference and plays, and does not refuse.
+  A replay does not say which kind of device made it,
+  since [`REQ-0086`][req86] keeps what tells the device out of shared files; so its warning is given on every device.
+  A session can compare the two devices, and warns only when they differ.
 - "Recorded input" takes in every change made to the machine from outside it during play: the controls, the clock time,
   and any change a feature makes, such as a cheat or a tool's write.
   The pull request lists that reading.
@@ -113,6 +120,8 @@ each before the host scales, filters, or resamples it.
 
 ## Change log
 
+- 2027-01-02: the statement now holds the warning that the sixth check asked for,
+  and a replay's warning needs no record of the device, by the owner's decision of 2027-01-01.
 - 2026-12-30: the note on recorded input names the one write that REQ-0400 has end a recording.
 - 2026-12-27: first version.
 
@@ -128,3 +137,4 @@ each before the host scales, filters, or resamples it.
 [req131]: REQ-0131-give-the-same-result-however-a-processor-is-run.mdx
 [req72]: ../../legal-privacy-and-security/legal-limits/REQ-0072-play-a-patented-format-through-the-device.mdx
 [req400]: ../../features/cheats-and-tools/REQ-0400-change-a-register-or-memory-at-a-stop.mdx
+[req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx

@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Let the player keep everything in one backup
@@ -28,8 +28,9 @@ and settings into one backup file, and bring it back on any [host][g-host], and 
 ## Acceptance criteria
 
 - Given a device with saves, states, and changed settings for games of several consoles,
-  when a backup is made and brought back on an emptied device, then every save, state, and setting is the same,
-  but network features, control by other programs, and what a script was allowed are off until the player turns them on.
+  when a backup is made and brought back on an emptied device, then every save, state,
+  and setting that the backup holds is the same, but network features, control by other programs,
+  and what a script was allowed are off until the player turns them on.
 - Given a backup made on a phone, when it is brought back on a computer, and the other way round, then the saves,
   the states of consoles that both offer, and the settings that apply there are the same,
   and Rustalgia names any that do not apply.
@@ -55,12 +56,14 @@ and settings into one backup file, and bring it back on any [host][g-host], and 
 - Settings are meant as [`REQ-0100`][req100] means them.
   One that belongs to a single device, such as the folder of games, is left out,
   as [`REQ-0086`][req86] bars a folder's path.
+  A touch layout is in the backup, though [`REQ-0120`][req120] has sync leave it on its device.
 - A frontend that runs Rustalgia as a core keeps files its own way; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 - A backup made by an older version of Rustalgia is for RQ2-03.
 
 ## Change log
 
+- 2027-01-02: the first check asks only for what the backup holds; the notes say that a touch layout is in it.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -73,3 +76,4 @@ and settings into one backup file, and bring it back on any [host][g-host], and 
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req36]: ../../platforms/same-on-every-host/REQ-0036-load-a-state-on-every-host.mdx
 [req86]: ../../legal-privacy-and-security/privacy/REQ-0086-keep-personal-details-out-of-shared-files.mdx
+[req120]: REQ-0120-carry-saves-states-and-settings.mdx

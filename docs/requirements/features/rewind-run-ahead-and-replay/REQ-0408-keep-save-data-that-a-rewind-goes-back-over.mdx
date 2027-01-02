@@ -7,14 +7,15 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Keep save data that a rewind goes back over
 
 ## Statement
 
-Rustalgia must treat [save data][g-save] that a game wrote in a stretch of play the player then rewinds over
+Rustalgia must treat [save data][g-save] that a game wrote in a stretch of play the player then goes back over,
+by a rewind, by a step back in the debugger, or by a return to an earlier frame of a recording being made,
 as [`REQ-0238`][req238] has it treat save data that is newer than a [save state][g-state] being loaded.
 
 ## Rationale
@@ -40,33 +41,41 @@ as [`REQ-0238`][req238] has it treat save data that is newer than a [save state]
   then nothing is set aside and no message is shown.
 - Given a player who rewinds over B, plays on until the program saves C, and rewinds over C, when both rewinds are done,
   then B and C are each on the device, whole, and each can be brought back.
+- Given a build that steps back in the debugger, and one that records on from an earlier frame,
+  when the player goes back past B by that means and lets play go on, then the first check holds of it.
 - Given a build in which B is on the device nowhere after the rewind, when the first check runs, then the check fails.
 
 ## Dependencies
 
-- Serves [`REQ-0348`][req348]: rewind, whose effect on save data this file settles.
-- Needs [`REQ-0238`][req238]: the rule for a state that the player loads, which this file applies to a rewind.
+- Serves [`REQ-0238`][req238]: no newer save is lost to an older moment;
+  this file is that rule for going back within a run.
+- Needs [`REQ-0348`][req348]: rewind, the first of the ways of going back.
 
 ## Notes
 
 - Not proposed as `provisional`: every check runs on the reference computer, which is owned,
   with the project's own test programs.
 - The owner agreed on 2026-12-29 to the list of files for RQ2-21, which named this one, as a `must`.
-- It is a `must` that serves a `should`: it binds any build that has rewind,
+- It binds any build that has one of the ways of going back,
   as [`REQ-0362`][req362] binds any build that loads a filter.
-  The pairing is listed for the review item RQ3-01.
+  None of the ways is itself a `must`.
 - This takes the hand-over of [`REQ-0348`][req348],
   whose notes say that what a rewind does to save data "is not settled here".
 - The rule, its words, and its cases of a memory card and of a console's own storage are [`REQ-0238`][req238]'s;
-  this file holds only what a rewind adds, which is the second and third checks.
+  this file holds only what going back adds.
 - How often the player is told during one long rewind, and where what was set aside is kept and for how long,
   are design; [`REQ-0238`][req238] leaves the same to design for a loaded state.
 - The ten seconds of the checks are the project's own figure.
-- A step back in the debugger is not a rewind of play, and this file does not bind it.
+- The owner decided on 2027-01-02 that one rule holds however the player goes back.
+  It takes in the step back of [`REQ-0399`][req399] and the return to a frame of [`REQ-0411`][req411],
+  which this file did not bind before.
 - ADR 0011 holds how a machine is captured for rewind.
 
 ## Change log
 
+- 2027-01-02: the rule holds for a step back in the debugger and for a return to a frame of a recording too,
+  by the owner's decision of 2027-01-02; the file serves [`REQ-0238`][req238], whose rule it is,
+  and no longer a `should`.
 - 2026-12-29: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -75,3 +84,5 @@ as [`REQ-0238`][req238] has it treat save data that is newer than a [save state]
 [req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req348]: REQ-0348-rewind-play.mdx
 [req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
+[req399]: ../cheats-and-tools/REQ-0399-go-one-instruction-back.mdx
+[req411]: REQ-0411-go-on-recording-from-an-earlier-moment-of-a-recording.mdx

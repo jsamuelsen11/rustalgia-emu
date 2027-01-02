@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Leave the player's save data alone when a recording plays
@@ -68,7 +68,7 @@ that game was played back.
   as [`REQ-0128`][req128] asks.
 - A recording that names starting contents which are missing is refused, as [`REQ-0352`][req352] has it.
 - A [save state][g-state] that the player loads and an online session are other cases;
-  [`REQ-0238`][req238] holds the first.
+  [`REQ-0238`][req238] holds the first, and [`REQ-0510`][req510] the second.
 - ADR 0011 keeps a game's save data out of a state's file.
 - ADR 0017 has the battery save flushed to its own file when Rustalgia ends at a failure.
   The third check of this file holds only if that flush does not write a playback's save over the player's;
@@ -76,6 +76,7 @@ that game was played back.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0510`][req510], which holds the case of an online session.
 - 2026-12-29: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -86,3 +87,4 @@ that game was played back.
 [req238]: ../states-and-saves/REQ-0238-keep-a-newer-save-when-an-older-state-loads.mdx
 [req352]: REQ-0352-record-play-and-play-it-back.mdx
 [req362]: ../picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
+[req510]: ../online-play-links-and-sync/REQ-0510-leave-each-players-save-data-alone-in-an-online-session.mdx

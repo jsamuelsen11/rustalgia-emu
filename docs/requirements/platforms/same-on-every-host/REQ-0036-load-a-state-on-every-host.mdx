@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-23
+date: 2027-01-02
 ---
 
 # Load a state on every host that offers its console
@@ -16,7 +16,7 @@ date: 2026-12-23
 ## Statement
 
 Rustalgia must load a [save state][g-state] made on any [host][g-host] on every other host
-that offers the state's console and runs the same version of Rustalgia,
+that offers the state's console and runs the same version of Rustalgia, unless [`REQ-0232`][req232] has it refused,
 and continue the game there from the saved moment.
 
 ## Rationale
@@ -54,6 +54,8 @@ and continue the game there from the saved moment.
 
 ## Change log
 
+- 2027-01-02: the statement leaves out a state that [`REQ-0232`][req232] has refused,
+  such as one whose firmware file is not on the device.
 - 2026-12-23: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -64,3 +66,4 @@ and continue the game there from the saved moment.
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req37]: REQ-0037-give-every-emulation-setting-the-same-meaning.mdx
 [req38]: REQ-0038-say-why-a-state-cannot-be-opened.mdx
+[req232]: ../../features/states-and-saves/REQ-0232-refuse-a-state-that-cannot-be-continued.mdx

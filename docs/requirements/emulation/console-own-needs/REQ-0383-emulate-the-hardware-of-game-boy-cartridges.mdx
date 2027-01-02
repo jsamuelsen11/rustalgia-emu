@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Emulate the hardware of Game Boy cartridges
@@ -86,8 +86,8 @@ except a kind left out for a reason that [`REQ-0177`][req177] allows.
   It is part of its controller here, so a game finds it; light passing between two consoles is a link,
   for [`REQ-0359`][req359].
   Which controllers carry one is from memory.
-- A controller found only in cartridges that no maker licensed is not asked for here;
-  the published description may name one as emulated.
+- A controller found only in cartridges that no maker licensed stays under [`REQ-0177`][req177] itself:
+  the published description names it as emulated, or as not emulated for one of that file's two reasons.
   That such cartridges exist is from the note's "many unlicensed mappers" ([`R1-10`][r110-other]).
 - Telling a controller from a file whose header is wrong is [`REQ-0202`][req202]'s,
   within what [`REQ-0204`][req204] lets Rustalgia ship about a game.
@@ -98,6 +98,7 @@ except a kind left out for a reason that [`REQ-0177`][req177] allows.
 
 ## Change log
 
+- 2027-01-02: the notes say that hardware no maker licensed stays under [`REQ-0177`][req177], which asks for it.
 - 2026-12-29: first version.
 
 [r101-gb]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#game-boy-memory

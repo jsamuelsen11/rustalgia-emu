@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: quality
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Check each release on every family of phone graphics chip
@@ -64,8 +64,8 @@ graphics chip: Adreno, Mali, PowerVR, and Xclipse.
   [`REQ-0220`][req220] and [`REQ-0221`][req221] left to this item which chips the checks cover.
 - A check of the picture that fails on a phone at hand is a failure of the requirement the check belongs to,
   such as [`REQ-0220`][req220], and that file's `must` fails the release; this file adds nothing to that.
-- Adreno on a driver the player supplies, such as Turnip, is left out:
-  no requirement asks Rustalgia to load such a driver.
+- Adreno on a driver the player supplies, such as Turnip, is left out: [`REQ-0515`][req515] lets a player supply one,
+  at their own choice and risk, and a release is not checked with each.
 - Apple's hosts are left out.
   That their devices all have Apple's own graphics chips is from memory, and no note was found for it; if it holds,
   a device of the host, as [`REQ-0369`][req369] asks, covers the family.
@@ -75,6 +75,7 @@ graphics chip: Adreno, Mali, PowerVR, and Xclipse.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0515`][req515], which now lets a player supply a driver.
 - 2026-12-29: first version.
 
 [r305-bugs]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-bugs-emulators-work-around
@@ -87,3 +88,4 @@ graphics chip: Adreno, Mali, PowerVR, and Xclipse.
 [req221]: ../../platforms/graphics-by-device/REQ-0221-go-on-playing-when-the-graphics-chip-fails.mdx
 [req369]: REQ-0369-check-each-release-on-every-host-it-is-offered-for.mdx
 [req370]: REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req515]: ../../platforms/graphics-by-device/REQ-0515-use-a-graphics-driver-that-the-player-supplies.mdx

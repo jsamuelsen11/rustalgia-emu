@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show itself in the device's language
@@ -58,11 +58,14 @@ and must let the player choose any other language it is offered in and keep that
 - Where the choice is made, in Rustalgia or in a system's own setting for one program's language, is design.
 - What an emulated console's language is, and that a recording keeps it, are held by [`REQ-0253`][req253];
   this file changes nothing there.
+  The language Rustalgia is shown in is a setting that cannot change an emulated result ([`REQ-0127`][req127]),
+  by the owner's decision of 2027-01-01.
 - A frontend that runs Rustalgia as a core chooses the language itself; [`REQ-0033`][req33] holds that,
   and this does not bind it.
 
 ## Change log
 
+- 2027-01-02: the notes say that Rustalgia's own language cannot change an emulated result.
 - 2026-12-28: first version.
 
 [r310-a11y]: ../../../research/topics/hosts/R3-10-user-interface.mdx#accessibility-text-and-controller-navigation-in-drawn-interfaces
@@ -71,3 +74,4 @@ and must let the player choose any other language it is offered in and keep that
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req253]: ../../data-and-storage/console-settings/REQ-0253-give-a-consoles-own-settings-ready-values.mdx
 [req319]: REQ-0319-make-every-text-translatable.mdx
+[req127]: ../../emulation/processors-memory-and-timing/REQ-0127-say-which-settings-can-change-a-result.mdx

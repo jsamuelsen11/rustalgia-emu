@@ -1,0 +1,68 @@
+---
+id: REQ-0517
+title: Show a game's text in the player's language
+category: player-experience
+subcategory: accessibility
+level: high
+priority: could
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Show a game's text in the player's language
+
+## Statement
+
+At the player's request, Rustalgia could show the text in a game's picture in the player's language,
+on the device itself, saying so when it finds no text, with nothing in the emulated result changed.
+
+## Rationale
+
+- Many games were never published in a player's language, and their text is in the picture (from memory).
+- One studied frontend offers "a live translation of a game" through a service the user sets ([`R3-11`][r311-add]).
+  Where that service is a company's, pictures of the game leave the device.
+- The research recommends, "Later, on request",
+  "a frame-reading speech or translation hook with a local service by default" ([`R3-11`][r311-rec]).
+- Source: [`R3-11`][r311-add]; [`R3-11`][r311-rec]; the owner's decisions of 2026-12-28 and 2027-01-01.
+
+## Acceptance criteria
+
+- Given a test program that shows a line whose expected translation the test holds, and the player's language set,
+  when the player asks for it to be translated, then Rustalgia shows the expected line.
+- Given that request, with every network feature at its default, when it is carried out and all traffic is recorded,
+  then Rustalgia has made no network request.
+- Given a picture with no text in it, when the player asks, then Rustalgia says that it found none.
+- Given a replay recorded without the request, when it is played with the request made at every tenth frame,
+  then the emulated result is the same at every frame.
+- Given a build that sends the picture to a server to be read, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0080`][req80]: no network request is made until the player has turned on a feature that needs one.
+- Needs [`REQ-0167`][req167]: nothing about how the picture is shown changes an emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it, above all whether a device can hold what translates.
+  The checks need only a computer and test programs.
+- This was half of [`REQ-0318`][req318], and is its own file by the owner's decision of 2027-01-01:
+  the two are two needs, and this is likely the harder to build (the project's judgement).
+- A service outside the device, turned on by the player, is not ruled out by this file, and is not asked for.
+- Rustalgia's own texts in the player's language are [`REQ-0319`][req319]'s and [`REQ-0320`][req320]'s.
+- A frontend that runs Rustalgia as a core has its own such service or none; [`REQ-0033`][req33] holds that,
+  and this does not bind it.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[r311-add]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#what-an-emulator-can-add-for-the-game
+[r311-rec]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#recommendation
+[req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
+[req80]: ../../legal-privacy-and-security/privacy/REQ-0080-make-no-request-until-a-player-turns-one-on.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req318]: REQ-0318-read-a-games-text-aloud.mdx
+[req319]: ../language/REQ-0319-make-every-text-translatable.mdx
+[req320]: ../language/REQ-0320-show-itself-in-the-devices-language.mdx

@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Drop a player whose messages are refused, and keep the session
@@ -62,14 +62,15 @@ showing the reason to everyone and going on for the rest.
 - A message that is only late or lost is not a refused message;
   the first check of [`REQ-0358`][req358] has a session play on through loss.
 - Whether a dropped player may ask to join again is design; [`REQ-0097`][req97] has the starter accept them again.
-- What the game does once a player is dropped follows [`REQ-0414`][req414]: the controller stays plugged in, untouched,
-  or the session ends with its reason.
+- What the game does once a player is dropped follows [`REQ-0414`][req414]: the controller stays plugged in, untouched.
+  A session of two, which has nobody left to go on with, ends with its reason.
 - The checks run as up to three processes on the reference computer, which is owned,
   with the project's own test programs.
 - The 5 seconds, the 9 messages, and the minute that follows are the project's own figures.
 
 ## Change log
 
+- 2027-01-02: the notes no longer let a session of three end when one player is dropped, which the second check bars.
 - 2026-12-29: first version.
 
 [r209-lock]: ../../../research/topics/techniques/R2-09-netplay.mdx#lockstep-and-host-authoritative-input

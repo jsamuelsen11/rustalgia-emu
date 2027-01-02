@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Store a game's save within five seconds of the game writing it
@@ -40,6 +40,8 @@ and must write nothing when the save data has not changed.
   then the save data found at the next start is whole, and is no more than five seconds older than the last write.
 - Given a test program that runs for ten minutes and never writes its save data, when the writes to storage are counted,
   then no save data was written.
+- Given a test program that writes the same bytes to its save memory in every frame for ten minutes,
+  when the writes to storage are counted, then the save data was written at most once.
 - Given a console that saved to a memory card, and one that kept saves in storage of its own,
   when the first check is run on each, then the same holds.
 - Given a build that stores save data only when a game is closed, when the first check runs, then the check fails.
@@ -61,6 +63,8 @@ and must write nothing when the save data has not changed.
 - That some games write their save memory in every frame is from memory; the second check covers such a game.
 - What a game writes while a recording of it is played back is not the player's save data, and is not stored as it;
   [`REQ-0412`][req412] holds that.
+- What a game writes in an online session is stored for the player whose save data started it, and for no other;
+  [`REQ-0510`][req510] holds that.
 - That a save is there after the game is closed in the ordinary way is [`REQ-0001`][req1]'s.
 - Risk: the store rule on write cycles may weigh against a short time on a phone.
   It is recorded as a risk, and the measurement above shows how many writes five seconds costs.
@@ -70,6 +74,8 @@ and must write nothing when the save data has not changed.
 
 ## Change log
 
+- 2027-01-02: a check covers a game that writes the same bytes again and again, which no check tested.
+- 2027-01-02: the notes name [`REQ-0510`][req510], which holds save data in an online session.
 - 2026-12-30: the notes name REQ-0412, which reads this file as not binding what a game writes while a recording plays.
 - 2026-12-28: first version.
 
@@ -85,3 +91,4 @@ and must write nothing when the save data has not changed.
 [req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
 [req122]: ../../data-and-storage/backup-and-moving-data/REQ-0122-send-a-save-within-a-minute.mdx
 [req412]: ../rewind-run-ahead-and-replay/REQ-0412-leave-the-players-save-data-alone-when-a-recording-plays.mdx
+[req510]: ../online-play-links-and-sync/REQ-0510-leave-each-players-save-data-alone-in-an-online-session.mdx

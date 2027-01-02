@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Start a game from a file the player chooses
@@ -16,9 +16,8 @@ date: 2026-12-28
 
 Rustalgia must start a game when the player chooses its file,
 in Rustalgia's own list of games or by handing the file to Rustalgia from outside wherever the [host][g-host] lets a
-file be handed to a program, with no step between the choice and play beyond those that [`REQ-0105`][req105],
-[`REQ-0107`][req107], and [`REQ-0108`][req108] ask for, and must leave a running game as it was when the file is
-refused.
+file be handed to a program, with no step between the choice and play beyond one that another requirement asks for in a
+case it names, and must leave a running game as it was when the file is refused.
 
 ## Rationale
 
@@ -35,11 +34,12 @@ refused.
 
 ## Acceptance criteria
 
-- Given a test program listed among the player's games, when the player chooses it in the list, then it is playing,
-  and the choice was the player's only act.
-- Given Rustalgia not running on a computer, when it is started with the path of a test program,
+- Given a test program listed among the player's games,
+  which needs nothing that is missing and of which Rustalgia has kept no moment, when the player chooses it in the list,
+  then it is playing, and the choice was the player's only act.
+- Given Rustalgia not running on a computer, when it is started with the path of such a program,
   then that program is playing with no further step.
-- Given Rustalgia not running on a phone, when the system hands it a test program that the player chose in another app,
+- Given Rustalgia not running on a phone, when the system hands it such a program that the player chose in another app,
   then that program is playing with no further step.
 - Given a running test program that counts frames, when a file that is not a game is handed to Rustalgia,
   then the file is refused with a message, as [`REQ-0089`][req89] has it, and the running program's count goes on.
@@ -60,9 +60,17 @@ refused.
   The other checks need only a computer and test programs.
 - That the player is asked for no console, model, or region is the first check of [`REQ-0001`][req1],
   and is not repeated here.
-- Three files ask for a step in their own cases, and the statement excepts them:
-  a game of several files of which one was picked ([`REQ-0105`][req105]), a game that cannot be played
-  where it is ([`REQ-0107`][req107]), and a file that is not yet on the device ([`REQ-0108`][req108]).
+- The owner decided on 2027-01-01 that a step stays allowed wherever another requirement asks for one in its own case,
+  and that every other start goes straight to play.
+  The cases today are a game of several files of which one was picked ([`REQ-0105`][req105]),
+  a game that cannot be played where it is ([`REQ-0107`][req107]), a file that is not
+  yet on the device ([`REQ-0108`][req108]), an archive of several games ([`REQ-0141`][req141]),
+  a patch found beside a game ([`REQ-0142`][req142]),
+  a firmware file that Rustalgia warns of ([`REQ-0148`][req148]) or cannot use ([`REQ-0149`][req149]),
+  a memory card that is missing or damaged ([`REQ-0205`][req205]), a moment kept
+  when the game was left ([`REQ-0236`][req236]) or at a failure ([`REQ-0340`][req340]),
+  and a plain start after starts that failed ([`REQ-0343`][req343]).
+  The other choice was to start at once and make the offers elsewhere.
 - A web build has no path to be started with; a file the player drops on the page
   or picks in it is the same choice (inference).
 - Which reason is given when a recognised file is not played is [`REQ-0145`][req145]'s.
@@ -75,6 +83,8 @@ refused.
 
 ## Change log
 
+- 2027-01-02: a step is allowed wherever another requirement asks for one in its own case, where three files were named,
+  by the owner's decision of 2027-01-01; the review RQ3-01 found eight more that ask for one.
 - 2026-12-28: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -92,3 +102,10 @@ refused.
 [rq]: ../../../roadmap/requirements.mdx#the-items
 [req236]: ../states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx
 [req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
+[req141]: ../../emulation/game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
+[req142]: ../../emulation/game-files-and-firmware/REQ-0142-play-a-game-with-a-patch-the-player-chose.mdx
+[req148]: ../../emulation/game-files-and-firmware/REQ-0148-say-what-a-firmware-file-is.mdx
+[req149]: ../../emulation/game-files-and-firmware/REQ-0149-never-start-on-other-start-up-software.mdx
+[req205]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0205-keep-each-games-saves-on-a-card-of-its-own.mdx
+[req340]: ../../player-experience/never-losing-progress/REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx
+[req343]: ../../player-experience/errors-and-recovery/REQ-0343-offer-a-plain-start-after-a-start-that-failed.mdx

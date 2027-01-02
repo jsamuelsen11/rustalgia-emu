@@ -7,15 +7,16 @@ level: high
 priority: must
 kind: quality
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Play at the console's speed on a display of any refresh rate
 
 ## Statement
 
-Rustalgia must play a game within 0.5 percent of its console's speed, and show its frames in the order they were made,
-on a display of any refresh rate, whether that rate is fixed or changes during play.
+At normal speed Rustalgia must play a game within 0.5 percent of its console's speed,
+and show its frames in the order they were made, on a display of any refresh rate,
+whether that rate is fixed or changes during play.
 
 ## Rationale
 
@@ -70,6 +71,7 @@ on a display of any refresh rate, whether that rate is fixed or changes during p
 
 ## Change log
 
+- 2027-01-02: the statement says at normal speed; as it stood, [`REQ-0263`][req263] and [`REQ-0264`][req264] broke it.
 - 2026-12-28: first version.
 
 [r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate
@@ -80,3 +82,5 @@ on a display of any refresh rate, whether that rate is fixed or changes during p
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req174]: ../../emulation/sound/REQ-0174-keep-pitch-within-half-a-percent.mdx
 [req217]: REQ-0217-show-each-frame-for-the-consoles-frame-time.mdx
+[req263]: ../../features/speed/REQ-0263-play-faster-than-normal-speed.mdx
+[req264]: ../../features/speed/REQ-0264-play-slower-than-normal-speed.mdx

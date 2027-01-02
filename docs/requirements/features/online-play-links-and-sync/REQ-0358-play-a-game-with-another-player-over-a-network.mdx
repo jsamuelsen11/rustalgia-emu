@@ -8,7 +8,7 @@ level: high
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Play a game with another player over a network
@@ -16,8 +16,9 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia could let two players, each on a device of their own, play one game together over a network,
-each seeing the same result at every frame and the same time on a game's clock,
-refusing with its reason a player whose game or settings would give another result,
+each seeing the same result at every frame, but for what [`REQ-0124`][req124] excepts,
+and the same time on a game's clock, under the settings of the player who starts the session,
+refusing with its reason a player whose copy cannot give that result under them,
 answering a request for a [save state][g-state] with a state or with a refusal and its reason,
 and bringing a session that has fallen out of step back into step or ending it with its reason.
 
@@ -41,18 +42,21 @@ and bringing a session that has fallen out of step back into step or ending it w
 
 ## Acceptance criteria
 
-- Given two copies of Rustalgia joined in a session,
-  each with the same test program for two players and its own recorded input, when they play for ten minutes,
-  and again over a made-up network that delays each message by 100 milliseconds and loses one in a hundred,
-  then both report the same result at every frame.
+- Given two copies of Rustalgia joined in a session, each with the same test program for two players,
+  its own recorded input, and another stored choice of one setting that changes emulation,
+  when they play for ten minutes, and again over a made-up network that delays each message by 100 milliseconds
+  and loses one in a hundred, then both report the same result at every frame,
+  under the choice of the player who started the session.
 - Given a session in which the test changes one place in one copy's emulated memory, when play goes on,
   then within 10 seconds either both copies report the same result at every frame again,
   or both have ended the session and each says why.
 - Given a session in which one copy is ended without warning, when 10 seconds have passed,
   then the other has said that the session ended and why, and goes on working.
-- Given a second copy whose game, console model, firmware, version of Rustalgia,
-  or setting that changes emulation differs from the first's, when it asks to join, then the session does not start,
-  and both are told which differs.
+- Given a second copy whose game or version of Rustalgia differs from the first's,
+  or that lacks the firmware file the session uses, when it asks to join, then the session does not start,
+  and both are told which differs or is missing; and given two copies made to report different kinds of device,
+  and a test program that takes sound from the device's own player of a patented format, when the second asks to join,
+  then it is not refused for that, and the warning of [`REQ-0124`][req124] is given.
 - Given a session of a test program that shows a clock, between two copies whose devices' clocks differ by an hour,
   when it starts, then both show the same time.
 - Given a session, when a player asks for a [save state][g-state],
@@ -79,6 +83,13 @@ and bringing a session that has fallen out of step back into step or ending it w
 - The owner agreed on 2026-12-28 to the list of files for this item, which named this one, as a `could`.
 - Seed F-13 reads "Rustalgia could play online between two hosts".
   Its check, the same result at every frame, is in the statement; falling out of step is added from the research.
+- The owner decided on 2027-01-01 that a session's settings, the console model among them,
+  are those of the player who starts it, and that a joiner whose own differ plays under them and is not refused.
+  [`REQ-0246`][req246] has each player told that they are in force, and their own in force again afterwards.
+  The other choice was to refuse a joiner until every setting matched.
+- Devices of different kinds, and a game that takes output from a device's own player, follow [`REQ-0124`][req124]:
+  Rustalgia warns and plays, and a session that drifts is mended or ended as any other
+  (the owner's decision of 2027-01-01).
 - The checks run now as two processes on the reference computer, which is owned, with test programs.
   The first check across two devices waits for the test phones, which are planned and not yet owned.
   The comparison at every frame is the one that [`REQ-0297`][req297] defines.
@@ -111,6 +122,9 @@ and bringing a session that has fallen out of step back into step or ending it w
 
 ## Change log
 
+- 2027-01-02: a session runs under the settings of the player who starts it,
+  and a joiner whose stored settings differ is no longer refused; the exception of [`REQ-0124`][req124] holds here,
+  with a warning; both by the owner's decisions of 2027-01-01.
 - 2026-12-28: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -137,3 +151,4 @@ and bringing a session that has fallen out of step back into step or ending it w
 [req359]: REQ-0359-link-two-emulated-consoles-as-a-cable-did.mdx
 [req297]: ../../testing/determinism-checks/REQ-0297-compare-whole-results-at-every-frame.mdx
 [req342]: ../../player-experience/errors-and-recovery/REQ-0342-say-what-failed-why-and-what-the-player-can-do.mdx
+[req246]: ../../data-and-storage/settings-layers/REQ-0246-leave-the-players-settings-when-a-state-brings-its-own.mdx

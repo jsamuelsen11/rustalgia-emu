@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Give every emulation setting the same meaning on every host
@@ -38,8 +38,6 @@ that offers the console the setting belongs to, with the same choices, the same 
   when the state is loaded on another host, then that choice is in force there.
 - Given a setting that exists on one host only, when it is changed during a game,
   then the game's emulation does not change.
-- Given a choice that a host cannot carry out, when the player picks it,
-  then the host says so and keeps the earlier choice, and it never applies a different one without saying.
 
 ## Notes
 
@@ -59,6 +57,7 @@ that offers the console the setting belongs to, with the same choices, the same 
 
 ## Change log
 
+- 2027-01-02: the check of a choice that a host cannot carry out is gone: the statement allows no such choice.
 - 2026-12-28: a note says that "the same default" means the same rule,
   after the owner decided that an emulated console's language follows the language Rustalgia is shown in.
 - 2026-12-23: first version.

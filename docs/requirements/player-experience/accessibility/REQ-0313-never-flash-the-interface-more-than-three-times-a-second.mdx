@@ -3,11 +3,11 @@ id: REQ-0313
 title: Never flash the interface more than three times a second
 category: player-experience
 subcategory: accessibility
-level: low
+level: high
 priority: must
 kind: quality
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Never flash the interface more than three times a second
@@ -43,16 +43,13 @@ or falls and rises again, by a tenth or more of the brightest white, other than 
 - Given a build in which a warning that fills a fortieth of the screen blinks five times a second,
   when the first check runs, then the check fails.
 
-## Dependencies
-
-- Serves [`REQ-0312`][req312]: Rustalgia's own movement on the screen does a player no harm.
-
 ## Notes
 
 - The owner decided on 2026-12-28 that this binds Rustalgia's own interface only, as a `must`.
 - A game's own picture is not bound: Rustalgia shows what the game made.
   Playing faster than normal speed makes a game's own flashing faster, and black frames between frames add flashing.
-  Whether Rustalgia warns of that is for RQ2-05, with black frames; playing faster is [`REQ-0263`][req263].
+  Rustalgia warns of each: [`REQ-0263`][req263] holds the warning for faster play,
+  and [`REQ-0365`][req365] the one for black frames.
 - The measure of a flash in the statement is the project's own, from memory of WCAG 2.2's definition; no note gives it.
   It counts one connected area whose brightness, taken as the mean over the area, changes as a whole;
   single dots that each change, as in text that scrolls, are not added up.
@@ -71,10 +68,12 @@ or falls and rises again, by a tenth or more of the brightest white, other than 
 
 ## Change log
 
+- 2027-01-02: the file is `high`: no other file holds a need that it serves.
+- 2027-01-02: the notes name the files that hold the two warnings.
 - 2026-12-28: first version.
 
 [r311-guide]: ../../../research/topics/hosts/R3-11-accessibility-localisation-privacy.mdx#guidelines-store-labels-and-law-on-accessibility
 [req33]: ../../platforms/supported-devices/REQ-0033-run-as-a-core-in-a-libretro-frontend.mdx
 [req263]: ../../features/speed/REQ-0263-play-faster-than-normal-speed.mdx
-[req312]: REQ-0312-stop-animation-when-the-system-asks-for-less-motion.mdx
 [req316]: REQ-0316-show-whatever-is-signalled-by-sound-or-a-pulse.mdx
+[req365]: ../../features/picture-enhancements/REQ-0365-show-a-black-frame-between-frames-on-a-fast-display.mdx

@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Write out no part of a game
@@ -40,11 +40,12 @@ what Rustalgia offers a script, and the replacing of textures.
   then nothing on it writes instructions, a game's pictures or textures, or a cut-down copy of a game to a file.
 - Given a test program, and every file in the device's storage listed before, when the program is stopped, stepped,
   searched, and shown with the instructions that ran, using everything the debugger offers,
-  then no file made or changed since holds 32 bytes in a row of the program's file.
+  then no file made or changed since, other than a save state, holds 32 bytes in a row of the program's file.
 - Given a test program that draws a known texture, with the replacing of textures turned on,
-  when the program has played for 600 frames, then no file made or changed since holds that texture's picture.
+  when the program has played for 600 frames, then no file made or changed since, other than a save state,
+  holds that texture's picture.
 - Given a script that the player has allowed nothing, when it reads the test program's memory for 600 frames,
-  then no file made or changed since holds 32 bytes in a row of the program's file.
+  then no file made or changed since, other than a save state, holds 32 bytes in a row of the program's file.
 - Given a build whose debugger can save its record of instructions, with their bytes, to a file,
   when the first two checks run, then both fail.
 
@@ -97,6 +98,8 @@ what Rustalgia offers a script, and the replacing of textures.
 
 ## Change log
 
+- 2027-01-02: the second, third, and fourth checks leave out a save state, as the notes do,
+  since [`REQ-0338`][req338] has Rustalgia make one unasked.
 - 2026-12-29: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -111,3 +114,4 @@ what Rustalgia offers a script, and the replacing of textures.
 [req355]: ../../features/cheats-and-tools/REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
 [req362]: ../../features/picture-enhancements/REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
 [req364]: ../../features/picture-enhancements/REQ-0364-replace-a-games-textures-with-the-players-own-files.mdx
+[req338]: ../../player-experience/never-losing-progress/REQ-0338-lose-no-more-than-two-minutes-of-play-however-rustalgia-ends.mdx

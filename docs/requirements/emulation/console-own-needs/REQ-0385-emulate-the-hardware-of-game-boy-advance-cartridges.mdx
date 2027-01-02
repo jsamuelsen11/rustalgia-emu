@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Emulate the hardware of Game Boy Advance cartridges
@@ -59,14 +59,16 @@ and the rumble motor that Game Boy Advance cartridges carried, and each kind of 
   as an add-on with games of its own.
 - Which kind of save memory a game has is not in its header ([`R1-02`][r102-save]);
   telling it is [`REQ-0202`][req202]'s, within what [`REQ-0204`][req204] lets Rustalgia ship about a game.
-- Other hardware the studied emulator models, such as cartridges no maker licensed ([`R1-32`][r132-cart]),
-  is not asked for here.
+- Hardware found only in cartridges that no maker licensed,
+  which the studied emulator models too ([`R1-32`][r132-cart]), stays under [`REQ-0177`][req177] itself:
+  the published description names it as emulated, or as not emulated for one of that file's two reasons.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
   The phone half of a live sensor is [`REQ-0181`][req181]'s, on the test phones, which are agreed.
 - No seed holds this.
 
 ## Change log
 
+- 2027-01-02: the notes say that hardware no maker licensed stays under [`REQ-0177`][req177], which asks for it.
 - 2026-12-30: the line on REQ-0181 no longer names a substitute, which that file gives to REQ-0177 for these sensors.
 - 2026-12-29: first version.
 

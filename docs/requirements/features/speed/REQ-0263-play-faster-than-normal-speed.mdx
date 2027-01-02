@@ -8,7 +8,7 @@ level: high
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Play faster than normal speed
@@ -18,7 +18,9 @@ date: 2026-12-28
 Rustalgia should let the player play a game faster than normal speed,
 at a rate they choose or as fast as the device can,
 reaching on the [reference board][g-board] at least 3 times normal speed for the consoles of [`REQ-0042`][req42]
-and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
+and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached, and should say once,
+before faster play is first used, that it makes a game's flashing faster and
+that this can harm a player sensitive to flashing light.
 
 ## Rationale
 
@@ -37,11 +39,13 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
   The speed floors bound them: 4.2 ms of [core time][g-core] in a frame of about 16.7 ms leaves room
   for about 4 times normal speed, and 8.3 ms for about 2 times (calculated);
   the picture and the sound take part of that room (inference).
+- Faster play makes a game's own flashing faster: a game that flashes twice a second passes three flashes a second,
+  the limit that [`REQ-0313`][req313] sets for Rustalgia's own interface, at twice normal speed (calculated).
 - An achievements service allows it where it bars other aids:
   its rules call fast-forward "the only accepted exception" ([`R2-14`][r214-hc]).
 - Source: seed F-08; [`R1-92`][r192-base]; [`R2-07`][r207-imp]; [`R1-65`][r165-cpu]; [`R1-65`][r165-skins];
   [`R1-66`][r166-pace]; [`R2-14`][r214-hc]; [`REQ-0042`][req42]; [`REQ-0043`][req43];
-  the owner's decision of 2026-12-28.
+  the owner's decisions of 2026-12-28 and 2027-01-01.
 
 ## Acceptance criteria
 
@@ -58,6 +62,9 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
   and Rustalgia shows the rate it reaches.
 - Given a console outside those two requirements, when a test program is played as fast as the device can,
   then Rustalgia shows the rate it reaches.
+- Given a player who has never used faster play, when they first ask for it,
+  then Rustalgia names the risk to a player sensitive to flashing light before the game runs faster;
+  and when they ask again, also after Rustalgia was closed and started, then it does not.
 
 ## Dependencies
 
@@ -72,6 +79,8 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
   Its check, that a fast-forwarded run gives the same result as a run at normal speed,
   is already held by [`REQ-0125`][req125] and is not repeated here.
   This file holds what the seed assumed: that the player can play faster, and how fast.
+- The owner decided on 2027-01-01 that the warning is given once.
+  The other choices were to give it every time, and to give none.
 - The five minutes, the one minute, and the 1 percent are the project's own figures.
 - What the sound does meanwhile is [`REQ-0265`][req265]'s.
 - Whether every frame is shown while playing faster is design; every frame is still emulated.
@@ -82,6 +91,8 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
 
 ## Change log
 
+- 2027-01-02: a warning of faster flashing, given once before faster play is first used,
+  by the owner's decision of 2027-01-01.
 - 2026-12-28: first version.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set
@@ -98,3 +109,4 @@ and 1.5 times for those of [`REQ-0043`][req43], and showing the rate reached.
 [req43]: ../../platforms/speed-floors/REQ-0043-run-the-early-32-and-64-bit-consoles-in-half-a-frame.mdx
 [req125]: ../../emulation/processors-memory-and-timing/REQ-0125-let-nothing-of-the-host-change-a-result.mdx
 [req265]: REQ-0265-keep-sound-whole-away-from-normal-speed.mdx
+[req313]: ../../player-experience/accessibility/REQ-0313-never-flash-the-interface-more-than-three-times-a-second.mdx

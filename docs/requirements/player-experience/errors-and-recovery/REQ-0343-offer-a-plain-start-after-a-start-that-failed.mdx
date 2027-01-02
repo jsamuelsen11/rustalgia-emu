@@ -7,7 +7,7 @@ level: high
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Offer a plain start after a start that failed
@@ -52,10 +52,8 @@ its next start should offer to run with every setting at its default and no cach
 
 ## Notes
 
-- Proposed as `provisional`: two failed starts is a first figure.
-  Nothing that can be measured confirms the figure before players have a build.
-  What would is a count of starts that failed twice running, taken from the reports that players choose to send;
-  until there is one, the file stays `provisional`.
+- Not proposed as `provisional`: two failed starts is the project's figure, no planned work would confirm it,
+  and a better figure is an edit, as [`REQ-0309`][req309] has it of its own.
   The checks run on the reference computer, which is owned.
 - The owner agreed on 2026-12-28 to the list of files and to the recommendation put to them,
   that this file is written as a `should`.
@@ -64,6 +62,8 @@ its next start should offer to run with every setting at its default and no cach
   A fault later in play is not counted: the player can reach the settings then.
 - In a plain start the player can return a setting to its default for good, as [`REQ-0248`][req248] offers,
   or clear the caches, as [`REQ-0115`][req115] offers; the plain start itself changes neither.
+- A graphics driver that the player supplied ([`REQ-0515`][req515]) is a setting,
+  so a plain start draws with the device's own.
 - An end that the system forces, such as for want of memory, is not a fault of Rustalgia's own and is not counted,
   as [`REQ-0084`][req84] defines it.
 - A core loaded by another project's frontend has no start of its own; [`REQ-0033`][req33] holds that,
@@ -72,6 +72,8 @@ its next start should offer to run with every setting at its default and no cach
 
 ## Change log
 
+- 2027-01-02: no longer proposed as `provisional`, since no planned work would confirm the figure.
+- 2027-01-02: the notes say that a plain start leaves out a driver the player supplied.
 - 2026-12-28: first version.
 
 [r140-time]: ../../../research/emulators/sony/R1-40-duckstation.mdx#how-time-advances
@@ -82,3 +84,5 @@ its next start should offer to run with every setting at its default and no cach
 [req115]: ../../data-and-storage/lasting-data-and-caches/REQ-0115-let-the-player-clear-the-caches.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx
+[req515]: ../../platforms/graphics-by-device/REQ-0515-use-a-graphics-driver-that-the-player-supplies.mdx
+[req309]: ../accessibility/REQ-0309-give-more-contrast-when-the-system-asks.mdx

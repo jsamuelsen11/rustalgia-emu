@@ -1,0 +1,75 @@
+---
+id: REQ-0512
+title: Emulate the hardware of DS cartridges
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Emulate the hardware of DS cartridges
+
+## Statement
+
+For the DS, Rustalgia must emulate every kind and size of save memory that the console's cartridges used,
+and every other kind of hardware that they carried beside the program,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- "DS cartridges save to an SPI chip on the card's serial bus, EEPROM, flash,
+  or FRAM of several sizes" ([`R1-02`][r102-save]).
+  A game that finds the wrong kind cannot save (inference).
+- The studied emulator models more than one kind of cartridge: its files name "retail, retail with NAND save,
+  with infrared, with Bluetooth" ([`R1-34`][r134-cart]; observed there from a listing).
+- [`REQ-0177`][req177] holds the rule for every console and promises each console's own list; the DS had none.
+- Source: [`R1-02`][r102-save]; [`R1-34`][r134-cart]; [`REQ-0177`][req177]; the owner's decision of 2027-01-01.
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the DS is read,
+  then it states the sources it was drawn from,
+  and every kind of save memory and of other hardware that those sources give is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given a test program for each kind and size of save memory named as emulated,
+  when it writes a value in the first and the last place of it, the game is closed and opened again, and it reads both,
+  then it reads what it wrote.
+- Given a test program for each other kind of hardware named as emulated, when it runs,
+  then it reports the result recorded for the real cartridge.
+- Given a test program for a cartridge with no save memory, when it looks for one,
+  then it reads what the console gives with nothing fitted.
+- Given a build that answers the program for one kind of save memory as another kind would, when the second check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the DS's list.
+  Its seventh check holds the message for hardware that is not emulated.
+- Needs [`REQ-0202`][req202]: what a game's cartridge carried is told without asking the player.
+- Needs [`REQ-0012`][req12]: the DS is emulated.
+
+## Notes
+
+- Proposed as `provisional`: the design of the DS confirms it, by fixing the list and its sources.
+- The owner agreed on 2027-01-01 to this file and to its twin for the 3DS, [`REQ-0513`][req513].
+- The console's second slot, and the devices made for it, are [`REQ-0387`][req387]'s.
+- The results recorded for real cartridges come from published tests and measurements;
+  the project measures no cartridge it does not have.
+- Hardware found only in cartridges that no maker licensed stays under [`REQ-0177`][req177] itself.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[r102-save]: ../../../research/topics/systems/overview/R1-02-primer-32-and-64-bit.mdx#save-media
+[r134-cart]: ../../../research/emulators/nintendo/R1-34-melonds.mdx#memory-map-cartridges-and-dsi
+[req12]: ../consoles-and-models/REQ-0012-emulate-the-ds.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req202]: ../../data-and-storage/game-identity/REQ-0202-tell-a-cartridges-hardware-and-save-memory.mdx
+[req387]: REQ-0387-emulate-the-accessories-of-the-ds.mdx
+[req513]: REQ-0513-emulate-the-hardware-of-3ds-cards.mdx

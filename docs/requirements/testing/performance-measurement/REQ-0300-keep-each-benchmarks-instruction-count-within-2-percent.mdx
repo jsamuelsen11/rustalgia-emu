@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Keep each benchmark's instruction count within 2 percent of its record
@@ -16,8 +16,8 @@ date: 2026-12-28
 ## Statement
 
 Every build of Rustalgia must run each program of every console's [benchmark set][g-bench] in no more than 2 percent
-more instructions of the [host][g-host]'s processor than the count recorded for that program, and a recorded count must
-rise only together with a recorded reason.
+more instructions of the [host][g-host]'s processor than the count recorded for that program on that kind of processor,
+and a recorded count must rise only together with a recorded reason.
 
 ## Rationale
 
@@ -69,7 +69,8 @@ rise only together with a recorded reason.
   "a pull request" and the job are how the work is done, and are turned down as development decisions.
   No ADR records the how of this rule for each change.
   The gap is recorded for P2-01, on the open issue for ADR outcomes.
-- "The count recorded" is one figure for each program, which rises only with a reason, as the statement says.
+- "The count recorded" is one figure for each program and kind of processor, which rises only with a reason,
+  as the statement says.
   So small rises cannot add up unseen: each build is measured against the same record until a reason moves it.
   Whether the record is lowered when a count falls is not asked here.
   The pull request lists that reading of "its record".
@@ -81,6 +82,8 @@ rise only together with a recorded reason.
 
 ## Change log
 
+- 2027-01-02: a count is recorded for each kind of processor,
+  since one program runs a different number of instructions on each.
 - 2026-12-28: first version.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set

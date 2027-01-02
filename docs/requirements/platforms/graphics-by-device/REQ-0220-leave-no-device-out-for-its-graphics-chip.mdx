@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Leave no device out for its graphics chip
@@ -112,12 +112,13 @@ and must show a console that no way of drawing brings to [full speed][g-full] th
   A widely used collection of such drivers gives out a chip maker's programs, taken from devices, with no licence file,
   which carries "the risk of distribution without a licence" (inference, in [`R3-05`][r305-legal]).
   Rustalgia bundles and downloads no driver, which [`REQ-0057`][req57] binds; this file does not ask it to load one.
-  No requirement asks for the loading of a driver the player supplies;
-  whether Rustalgia ever loads one is the owner's to decide, and would need a requirement of its own.
+  The owner decided on 2027-01-01 that an Android player could supply a driver of their own;
+  [`REQ-0515`][req515] holds that, and no device needs one to be supported under this file.
 - Which graphics library draws the picture is design; no ADR decides it yet.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0515`][req515], which holds the loading of a driver the player supplies.
 - 2026-12-28: first version.
 
 [g-bench]: ../../../glossary/terms.mdx#benchmark-set
@@ -137,3 +138,4 @@ and must show a console that no way of drawing brings to [full speed][g-full] th
 [req44]: ../speed-floors/REQ-0044-run-the-3ds-psp-and-dreamcast-at-full-speed-on-a-phone.mdx
 [req46]: ../speed-floors/REQ-0046-run-every-console-at-full-speed-on-a-computer.mdx
 [req57]: ../../legal-privacy-and-security/legal-limits/REQ-0057-ship-only-material-the-project-may-give-away.mdx
+[req515]: REQ-0515-use-a-graphics-driver-that-the-player-supplies.mdx

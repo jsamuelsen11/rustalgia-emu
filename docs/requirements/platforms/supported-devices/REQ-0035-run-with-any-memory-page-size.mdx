@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: approved
-date: 2026-12-23
+date: 2027-01-02
 ---
 
 # Run with any memory page size
@@ -32,8 +32,7 @@ A memory page is the unit in which a system hands memory to a program.
 - Given an Android device or emulator that uses 4 KiB pages, when the player opens the same game, then the game plays.
 - Given Rustalgia's Android package, when the system's own tool checks how its code is laid out for 16 KiB pages,
   then the tool reports no fault.
-- Given a host that uses a page size other than these two, when Rustalgia starts, then a game plays,
-  or Rustalgia stops with a message that names the page size.
+- Given a host that uses a page size other than these two, when the player opens a game, then the game plays.
 
 ## Dependencies
 
@@ -49,6 +48,7 @@ A memory page is the unit in which a system hands memory to a program.
 
 ## Change log
 
+- 2027-01-02: the last check no longer passes a build that refuses to run, which the statement does not allow.
 - 2026-12-23: first version.
 
 [r304-imp]: ../../../research/topics/hosts/R3-04-android-platform.mdx#implications-for-rustalgia

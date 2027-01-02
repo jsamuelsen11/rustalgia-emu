@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Refuse each barred aid under strict mode and leave faster play
@@ -17,7 +17,8 @@ date: 2026-12-29
 Under an achievements service's strict mode Rustalgia could refuse, each with its reason,
 loading a [save state][g-state], rewind, slower play, a step of one frame, cheat codes,
 a search of or a change to memory, the debugger, scripts, playing a recording back, and commands from another program,
-and could also refuse black frames between frames, while playing faster than normal stays allowed.
+and could also refuse black frames between frames, while playing faster than normal stays allowed,
+and so does going on from a moment that Rustalgia kept by itself.
 
 ## Rationale
 
@@ -53,6 +54,9 @@ and could also refuse black frames between frames, while playing faster than nor
   then the command is refused with strict mode as the reason.
 - Given strict mode on, when the player resets the game, pauses it,
   and holds a control set to press a button over and over, then none of the three is refused.
+- Given strict mode on, and a game that the system ended, that ended at a fault, or that the player left,
+  when Rustalgia goes back into it or offers to, as [`REQ-0283`][req283], [`REQ-0340`][req340],
+  and [`REQ-0236`][req236] have it, then the return is not refused.
 - Given a build that leaves a search of memory open under strict mode, when the first check runs, then the check fails.
 
 ## Dependencies
@@ -90,13 +94,21 @@ and could also refuse black frames between frames, while playing faster than nor
 - A reset is allowed, and pause is allowed.
   The service's library has "a pause limit" that "lets a host stop pause spam" ([`R2-14`][r214-ach]),
   and what Rustalgia does with it is design.
-- What an online session does under strict mode is detail of [`REQ-0358`][req358].
+- **Going back into a game:** Rustalgia's own returns load a state, which the player did not ask to load.
+  The owner decided on 2027-01-01 that they stay allowed,
+  and that no award counts under strict mode after one until the game is reset by its power;
+  [`REQ-0405`][req405] holds that.
+  The other choices were to refuse the returns, and to let a return to a game paused unseen keep the mode.
+- A state that mends an online session ([`REQ-0358`][req358]) is not refused either,
+  and has the same effect ([`REQ-0405`][req405]).
 - Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
   with the project's own test programs.
   The real service is not used, for the reason [`REQ-0357`][req357] gives.
 
 ## Change log
 
+- 2027-01-02: going on from a moment that Rustalgia kept by itself is not refused,
+  by the owner's decision of 2027-01-01; what strict mode does in an online session is now said.
 - 2026-12-29: first version.
 
 [g-state]: ../../../glossary/terms.mdx#save-state
@@ -113,3 +125,6 @@ and could also refuse black frames between frames, while playing faster than nor
 [req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx
 [req365]: ../picture-enhancements/REQ-0365-show-a-black-frame-between-frames-on-a-fast-display.mdx
 [req405]: REQ-0405-count-no-award-under-strict-mode-until-the-game-is-reset.mdx
+[req236]: ../states-and-saves/REQ-0236-continue-from-where-the-player-left.mdx
+[req283]: ../../platforms/life-cycle/REQ-0283-lose-nothing-when-the-system-ends-rustalgia-unseen.mdx
+[req340]: ../../player-experience/never-losing-progress/REQ-0340-offer-the-kept-moment-at-the-next-start-and-go-to-it-only-if-the-player-accepts.mdx

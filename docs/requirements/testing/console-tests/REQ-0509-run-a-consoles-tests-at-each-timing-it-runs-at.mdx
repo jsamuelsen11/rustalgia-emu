@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Run a console's tests at each timing it runs at
@@ -104,6 +104,8 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   So the timing is a second thing a test's record names, and this file asks for it.
 - [`REQ-0290`][req290] leaves a test for another model of a console uncounted; this file does the like for a timing.
   It does not lean on that file, which is a `should`.
+- A speed check run at a timing other than the default counts toward its floor too, as [`REQ-0302`][req302] now says
+  (the owner's decision of 2027-01-01).
 - Which consoles have several timings is [`REQ-0380`][req380]'s to name, and the statement names none.
   That file gives the research's figures for five consoles and takes the rest from memory.
 - A test made for one timing whose record names none is run at each, and fails at one.
@@ -124,6 +126,8 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 
 ## Change log
 
+- 2027-01-02: the notes say that a speed check at each timing counts toward its floor,
+  as [`REQ-0302`][req302] now has it.
 - 2026-12-30: the notes say that a run fixes the timing whether or not a build offers the player the choice of REQ-0252.
 - 2026-12-30: first version.
 
@@ -144,3 +148,4 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 [req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req252]: ../../data-and-storage/console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx
+[req302]: ../performance-measurement/REQ-0302-measure-the-build-a-player-receives.mdx
