@@ -8,7 +8,7 @@ level: high
 priority: should
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Let one press hold a button until the next
@@ -16,7 +16,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia should let the player make one press of a control hold an emulated button down until
-that control is pressed again or the game is reset or closed, and should show which buttons are held this way.
+that control is pressed again, its controller goes away, or the game is reset or closed,
+and should show which buttons are held this way.
 
 ## Rationale
 
@@ -37,6 +38,10 @@ that control is pressed again or the game is reset or closed, and should show wh
   then the answer names that button; and when the hold has ended, then it names none.
 - Given that button held, when the game is paused and resumed, then the button is still held.
 - Given that button held, when the game is reset or closed, then the hold is ended.
+- Given that button held by a virtual controller,
+  when the controller is taken away and play is resumed with another control,
+  then the program reads the button as let go, and it stays so when the controller comes back,
+  until its control is pressed again.
 - Given a replay recorded while the button was held, when it is played with no control touched,
   then the result is the same at every frame as when it was made.
 
@@ -50,6 +55,9 @@ that control is pressed again or the game is reset or closed, and should show wh
 - Seed I-13 reads "Rustalgia should let a press toggle a hold of an emulated button"; its check is the first criterion.
   This file adds to the seed, as the project's judgement: held buttons are shown,
   and a reset or a closed game ends a hold.
+- The owner decided on 2027-01-02 that a hold also ends when its controller goes away,
+  which [`REQ-0271`][req271] asks of every button of that controller.
+  The other choice was to keep it where the same controller comes back.
 - A hold stays through a restored save state, as a button held by hand does under [`REQ-0176`][req176].
   It ends at a reset because a reset starts the console afresh, and the statement says so;
   a button held by hand would stay down there.
@@ -63,6 +71,7 @@ that control is pressed again or the game is reset or closed, and should show wh
 
 ## Change log
 
+- 2027-01-02: a hold also ends when its controller goes away, by the owner's decision of 2027-01-02.
 - 2026-12-28: first version.
 
 [r165-skins]: ../../../research/emulators/multi-system/R1-65-delta.mdx#controller-skins-and-input
@@ -72,3 +81,4 @@ that control is pressed again or the game is reset or closed, and should show wh
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req176]: ../../emulation/accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx
+[req271]: REQ-0271-carry-on-when-controllers-come-and-go.mdx

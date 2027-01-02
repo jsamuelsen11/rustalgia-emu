@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Load a picture filter that the player supplies
@@ -80,6 +80,8 @@ A filter is a file that says how the picture of a game is changed on its way to 
   with this risk before it.
 - The second and fourth checks rest on [`REQ-0167`][req167]: a slow filter may make the picture late,
   and never changes the game.
+  The owner decided on 2027-01-02 that [`REQ-0330`][req330] and [`REQ-0327`][req327] do not bind a delay
+  that the player's own filter causes.
 - The one second of the fourth check is the project's own figure.
 - This takes the hand-over of [`REQ-0088`][req88].
 - The owner decided on 2026-12-28, asked by name and shown the words of [`REQ-0088`][req88],
@@ -96,6 +98,7 @@ A filter is a file that says how the picture of a game is changed on its way to 
 
 ## Change log
 
+- 2027-01-02: the notes say that the timing rules do not bind a delay caused by the player's own filter.
 - 2026-12-28: first version.
 
 [r192-class]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#features-common-in-one-class
@@ -104,3 +107,5 @@ A filter is a file that says how the picture of a game is changed on its way to 
 [req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
 [req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
 [req361]: REQ-0361-show-a-game-as-its-kind-of-screen-showed-it.mdx
+[req327]: ../../player-experience/responsiveness/REQ-0327-play-for-fifteen-minutes-with-no-frame-dropped-and-no-gap-in-the-sound.mdx
+[req330]: ../../player-experience/responsiveness/REQ-0330-never-hold-a-frame-back-for-a-tenth-of-a-second.mdx

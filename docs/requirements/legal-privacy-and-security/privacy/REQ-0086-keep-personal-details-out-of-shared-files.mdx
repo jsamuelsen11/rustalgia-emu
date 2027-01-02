@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Keep the player's details out of files made to be shared
@@ -46,11 +46,14 @@ What a game itself took from the player, such as a name typed into it or sound f
   A state or a recording holds it, and Rustalgia cannot tell it apart.
   [`REQ-0087`][req87] has the player told before a recording takes in sound or a picture.
 - The kind of host, and the version of Rustalgia, may be in a crash record; they do not identify a player.
+- A picture of the game that the player saves is [`REQ-0514`][req514]'s, a `could`;
+  this file binds it where it is offered.
 - What a crash record may copy from a game is [`REQ-0085`][req85]'s,
   and how a sign-in is stored is [`REQ-0092`][req92]'s.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0514`][req514], which holds the screenshot.
 - 2026-12-27: proposed as `provisional`, since one check needs an Android phone.
 - 2026-12-27: first version.
 
@@ -59,3 +62,4 @@ What a game itself took from the player, such as a name typed into it or sound f
 [req87]: REQ-0087-use-the-microphone-only-while-a-game-does.mdx
 [req92]: ../security/REQ-0092-keep-a-sign-in-out-of-plain-files.mdx
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
+[req514]: ../../features/starting-and-controlling/REQ-0514-save-a-picture-of-the-game.mdx

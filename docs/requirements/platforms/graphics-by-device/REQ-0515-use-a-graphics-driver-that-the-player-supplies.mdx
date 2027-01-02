@@ -1,0 +1,89 @@
+---
+id: REQ-0515
+title: Use a graphics driver that the player supplies
+category: platforms
+subcategory: graphics-by-device
+level: high
+priority: could
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Use a graphics driver that the player supplies
+
+## Statement
+
+On Android Rustalgia could draw with a graphics driver file that the player picks in a setting made for it,
+off by default, only after saying that the file is a program with the same access as Rustalgia
+and having the player agree, and going back to the device's own driver, and saying so, when the file fails to load.
+
+## Rationale
+
+- The makers' own drivers can be old or faulty, and a newer one may draw right or faster
+  (inference, in [`R3-05`][r305-rec]).
+  Four of the emulators read for that note load such a file ([`R3-05`][r305-drv]).
+- The file is machine code that runs inside Rustalgia, so nothing Rustalgia does limits it once it is loaded
+  (inference; this file's).
+  What can be limited is how it gets in.
+- The research recommends it "as an opt-in for files the user picks, never bundled or downloaded" ([`R3-05`][r305-rec]).
+- Source: [`R3-05`][r305-rec]; [`R3-05`][r305-drv]; the owner's decisions of 2027-01-01.
+
+## Acceptance criteria
+
+- Given a build with every setting at its default, when a game is played, then the device's own driver draws it.
+- Given a file that the player picks in that setting, when it has not been agreed to before,
+  then Rustalgia says that it is a program with the same access as Rustalgia, and loads nothing until the player agrees;
+  and the same file changed by one byte is asked about again.
+- Given the same file opened as a game, a patch, or any other kind of file, or lying beside one,
+  when that file is opened, then no driver is loaded.
+- Given a file that is no driver, is damaged, or does not fit the device's graphics chip,
+  when a game is opened with it set, then the game plays on the device's own driver, and Rustalgia says so and why.
+- Given a driver set, when a backup is made, when the device's own backup is made, and when sync runs,
+  then none holds the file or the choice of it.
+- Given the plain start of [`REQ-0343`][req343], when it is accepted, then the device's own driver draws.
+- Given the files of a release, the texts of Rustalgia, and a recording of all traffic while a driver is set,
+  when they are searched, then there is no driver, no request for one, and no pointer to where one is found.
+
+## Dependencies
+
+- Needs [`REQ-0088`][req88], which leaves a driver file to this one.
+- Needs [`REQ-0220`][req220]: no device needs such a file to be supported.
+- Needs [`REQ-0167`][req167]: how the picture is drawn changes no emulated result.
+
+## Notes
+
+- Proposed as `provisional`: the design of the feature confirms it,
+  with the first phone build and a phone whose chip such a driver fits; the test phones are planned and not yet owned.
+  Whether the graphics library Rustalgia comes to use can take such a driver is not established ([`R3-05`][r305-rec]).
+- The limits in the statement and the checks bind any build that loads a driver, whatever this file's priority,
+  since [`REQ-0088`][req88], a `must`, rests on them.
+- The owner decided on 2027-01-01 to have this feature now, as a `could`, and not to leave it on the waiting list,
+  and agreed to its terms: off by default; a warning first; never supplied by the project; kept on the one device;
+  the device's own driver when it fails;
+  and left out of a build for Google Play unless Google's rules are shown to allow it.
+- **Google Play:** the store "bars native code downloaded from outside Play" ([`R3-06`][r306-sum]).
+  Whether a file the player picks counts is not settled by the research,
+  so a build for that store leaves the feature out until it is.
+  That is a rule of a store, which [`REQ-0040`][req40] allows as an exception.
+- **Security risk, accepted by the owner:** a harmful file can do whatever Rustalgia can,
+  such as read saves or use the network.
+  The warning is the main protection.
+- **Legal risk:** a collection of such drivers
+  that players use gives out a chip maker's programs with no licence ([`R3-05`][r305-legal]).
+  Rustalgia gives out none and points to none.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[r305-drv]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#custom-drivers-turnip-and-libadrenotools
+[r305-legal]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#legal-risks
+[r305-rec]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#recommendation
+[r306-sum]: ../../../research/topics/hosts/R3-06-android-distribution.mdx#summary
+[req40]: ../same-on-every-host/REQ-0040-offer-every-feature-on-every-host.mdx
+[req88]: ../../legal-privacy-and-security/security/REQ-0088-let-no-file-reach-beyond-the-console.mdx
+[req167]: ../../emulation/picture/REQ-0167-let-nothing-about-how-the-picture-is-drawn-change-a-result.mdx
+[req220]: REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx
+[req343]: ../../player-experience/errors-and-recovery/REQ-0343-offer-a-plain-start-after-a-start-that-failed.mdx

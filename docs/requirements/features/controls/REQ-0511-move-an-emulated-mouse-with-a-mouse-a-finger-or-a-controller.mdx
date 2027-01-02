@@ -1,0 +1,79 @@
+---
+id: REQ-0511
+title: Move an emulated mouse with a mouse, a finger, or a controller
+category: features
+subcategory: controls
+level: high
+priority: should
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Move an emulated mouse with a mouse, a finger, or a controller
+
+## Statement
+
+Rustalgia should let the player move an emulated mouse in every direction, and press each of its buttons,
+with a mouse of the device, with a finger, or with a controller alone.
+
+## Rationale
+
+- Six consoles have a mouse that Rustalgia should emulate: [`REQ-0432`][req432], [`REQ-0439`][req439],
+  [`REQ-0460`][req460], [`REQ-0463`][req463], [`REQ-0465`][req465], and [`REQ-0469`][req469].
+  Their checks feed it recorded input, so each can pass while a player has no way to move it.
+- [`REQ-0439`][req439] left the player's own mouse to the requirements on controls,
+  and [`REQ-0269`][req269] maps only a button, a key, a stick, or a trigger.
+- Some hosts have neither a mouse nor a touch screen, such as a television ([`REQ-0031`][req31]),
+  so a game for a mouse needs a controller there (inference).
+- Source: [`REQ-0439`][req439]; [`REQ-0269`][req269]; [`REQ-0279`][req279], which does the same for a light gun;
+  the owner's decision of 2027-01-01; no research note states the need.
+
+## Acceptance criteria
+
+- Given each console with an emulated mouse and a test program that reports the mouse's movement and buttons,
+  when a mouse of the device moves right, then down, and presses each of its buttons,
+  then the program reports movement right, then down, and each button that the emulated mouse has.
+- Given the same program on a device with a touch screen and no mouse,
+  when a finger does the same by the means Rustalgia gives, then the program reports the same.
+- Given the same program and a virtual controller alone, when the player does the same,
+  then the program reports the same.
+- Given a mouse of the device that goes on moving one way for longer than the screen is wide, when the program runs,
+  then it goes on reporting movement that way.
+- Given a game that is paused or closed while the device's mouse moves the emulated one,
+  then the device's own pointer can be used again.
+- Given a replay of that input, when it is played with no mouse, finger, or controller,
+  then the result is the same at every frame as when it was made.
+- Given a build in which the device's mouse moves nothing in the program, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0175`][req175]: the emulated mouse is plugged into a port.
+- Needs [`REQ-0269`][req269]: what works the mouse on a controller is mapped like any other control.
+
+## Notes
+
+- Proposed as `provisional`: the finger of the second check waits for the test phones,
+  which are planned and not yet owned.
+  The other checks need only a computer, a virtual controller, and made-up mouse events.
+  That a test can make both is from memory.
+- The owner decided on 2027-01-01 that all three means are asked for, as [`REQ-0279`][req279] asks them for a light gun.
+  The other choices were the device's own mouse alone, and no requirement.
+- How fast the emulated mouse moves, and how a finger or a controller moves it, are design.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[req31]: ../../platforms/supported-devices/REQ-0031-run-on-televisions.mdx
+[req175]: ../../emulation/accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req269]: REQ-0269-map-every-control-to-any-input-the-device-reports.mdx
+[req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
+[req432]: ../../emulation/console-own-needs/REQ-0432-emulate-the-accessories-of-the-snes.mdx
+[req439]: ../../emulation/console-own-needs/REQ-0439-emulate-the-mouse-of-the-nintendo-64.mdx
+[req460]: ../../emulation/console-own-needs/REQ-0460-emulate-the-accessories-of-the-saturn.mdx
+[req463]: ../../emulation/console-own-needs/REQ-0463-emulate-the-accessories-of-the-dreamcast.mdx
+[req465]: ../../emulation/console-own-needs/REQ-0465-emulate-the-accessories-of-the-genesis.mdx
+[req469]: ../../emulation/console-own-needs/REQ-0469-emulate-the-accessories-of-the-ps1.mdx

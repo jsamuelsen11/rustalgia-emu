@@ -7,7 +7,7 @@ level: high
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show a black frame between frames on a fast display
@@ -78,7 +78,7 @@ with a warning of flicker when it is turned on, and stopping by itself when a fr
   The warning and the stop are the answer.
   [`REQ-0313`][req313] binds Rustalgia's own interface and not a game's picture,
   and it handed to this file whether Rustalgia warns; the fifth check is that warning.
-  A game's own flashing made faster by faster play is another matter, which that file leaves with [`REQ-0263`][req263].
+  A game's own flashing made faster by faster play is another matter, whose warning [`REQ-0263`][req263] holds.
 - A display that changes its rate to match the game is [`REQ-0217`][req217]'s.
 - What an achievements service's strict mode does with this is among the detail that the roadmap gives RQ2-21;
   one studied frontend pauses that mode for it ([`R2-14`][r214-hc]).
@@ -89,6 +89,7 @@ with a warning of flicker when it is turned on, and stopping by itself when a fr
 
 ## Change log
 
+- 2027-01-02: the notes say that [`REQ-0263`][req263] holds the warning for faster play.
 - 2026-12-28: first version.
 
 [r207-bridge]: ../../../research/topics/techniques/R2-07-sync-and-latency.mdx#bridging-a-display-that-runs-at-another-rate

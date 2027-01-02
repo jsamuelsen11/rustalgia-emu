@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Go on recording from an earlier moment of a recording
@@ -65,14 +65,15 @@ the recording then holding only the play that was kept and the number of times t
   An editor that shows every frame's input in a table is not asked.
 - The fifth check keeps a finished recording whole: a recording that is played is never written to.
   Whether Rustalgia then records on into a new recording, or refuses, is design.
-- Save data that the game wrote in the play given up is held by [`REQ-0408`][req408] and [`REQ-0238`][req238],
-  according to how the player went back.
+- Save data that the game wrote in the play given up is held by [`REQ-0408`][req408], however the player went back,
+  and by [`REQ-0238`][req238] where they loaded a state.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
 - The 600, 300, 100, and 700 frames are the project's own figures.
 - An achievements service's strict mode bars the aids this needs; [`REQ-0404`][req404] holds the list.
 
 ## Change log
 
+- 2027-01-02: the notes say that [`REQ-0408`][req408] holds save data for every way of going back.
 - 2026-12-29: first version.
 
 [r164-tas]: ../../../research/emulators/multi-system/R1-64-bizhawk.mdx#rewind-and-tastudio

@@ -1,0 +1,62 @@
+---
+id: REQ-0513
+title: Emulate the hardware of 3DS cards
+category: emulation
+subcategory: console-own-needs
+level: low
+priority: must
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Emulate the hardware of 3DS cards
+
+## Statement
+
+For the 3DS, Rustalgia must emulate every kind of save memory that the console's game cards used,
+and every other kind of hardware that they carried beside the program,
+except a kind left out for a reason that [`REQ-0177`][req177] allows.
+
+## Rationale
+
+- A game on a card keeps its saves there (from memory), and a game that finds none cannot save (inference).
+- [`REQ-0177`][req177] holds the rule for every console and promises each console's own list; the 3DS had none.
+- Source: [`REQ-0177`][req177]; the owner's decision of 2027-01-01;
+  no research note lists the save memory or the other hardware of these cards.
+
+## Acceptance criteria
+
+- Given the published description of what Rustalgia emulates, when its list for the 3DS is read,
+  then it states the sources it was drawn from,
+  and every kind of save memory and of other hardware that those sources give is there, as emulated,
+  or as not emulated with a reason that [`REQ-0177`][req177] allows.
+- Given a test program for each kind of save memory named as emulated, when it writes a value,
+  the game is closed and opened again, and it reads the value, then it reads what it wrote.
+- Given a test program for each other kind of hardware named as emulated, when it runs,
+  then it reports the result recorded for the real card.
+- Given a build that keeps nothing of what the program wrote, when the second check runs, then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0177`][req177]: what a game's cartridge carries is emulated; this file is the 3DS's list.
+  Its seventh check holds the message for hardware that is not emulated.
+- Needs [`REQ-0016`][req16]: the 3DS is emulated.
+
+## Notes
+
+- Proposed as `provisional`: the design of the 3DS confirms it, by finding the sources and fixing the list.
+  The file is thin until then, as the owner was told when they agreed to it on 2027-01-01.
+- What a game keeps in the console's own storage, and not on its card, is [`REQ-0207`][req207]'s.
+- The forms that a game's file comes in are [`REQ-0389`][req389]'s.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[req16]: ../consoles-and-models/REQ-0016-emulate-the-3ds.mdx
+[req177]: ../accessories/REQ-0177-emulate-what-a-cartridge-carries.mdx
+[req207]: ../../data-and-storage/memory-cards-and-console-storage/REQ-0207-give-a-consoles-own-storage-with-no-set-up.mdx
+[req389]: REQ-0389-play-a-3ds-game-from-each-form-its-files-come-in.mdx

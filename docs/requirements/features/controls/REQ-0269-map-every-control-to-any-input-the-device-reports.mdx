@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Map every control to any input the device reports
@@ -81,12 +81,13 @@ must keep each mapping from one start to the next, and must let the player retur
 - ADR 0021 places mapping outside the emulated console; this file does not rest on it.
 - Pointing with a mouse or a finger is not a button, key, stick, or trigger;
   [`REQ-0279`][req279] holds it for a light gun and for a touch screen.
-  A mouse of the device that moves an emulated mouse is held by no file.
+  [`REQ-0511`][req511] holds the means to move an emulated mouse.
 - These checks need only a computer, a virtual controller, made-up key events, and test programs.
   That Linux lets a test make a virtual controller is from memory.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0511`][req511], which holds the moving of an emulated mouse.
 - 2026-12-28: first version.
 
 [r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
@@ -104,3 +105,4 @@ must keep each mapping from one start to the next, and must let the player retur
 [req279]: REQ-0279-aim-a-light-gun-with-a-finger-a-mouse-or-a-controller-and-touch-with-a-controller.mdx
 [req244]: ../../data-and-storage/settings-layers/REQ-0244-let-a-choice-for-one-game-or-console-override.mdx
 [req248]: ../../data-and-storage/settings-defaults/REQ-0248-return-settings-to-their-defaults.mdx
+[req511]: REQ-0511-move-an-emulated-mouse-with-a-mouse-a-finger-or-a-controller.mdx

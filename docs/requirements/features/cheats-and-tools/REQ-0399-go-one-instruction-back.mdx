@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Go one instruction back
@@ -60,19 +60,20 @@ to the emulated machine as it stood before that instruction ran.
   which "only a phase 5 spike can time" ([`R2-14`][r214-open]); a figure can be added once it is measured.
 - How far back a player can go is not fixed here; the fourth check asks only that the limit is said.
 - Going back is within the tool.
-  Save data that a game wrote in the instructions gone back over is treated as it is for a rewind,
-  which is detail of [`REQ-0348`][req348].
+  Save data that a game wrote in the instructions gone back over is treated as it is for a rewind;
+  [`REQ-0408`][req408] holds that.
 - A step back does not go past a change that the player made at a stop; [`REQ-0400`][req400] holds that.
 - The ten instructions and the twenty stops are the project's own figures.
 
 ## Change log
 
+- 2027-01-02: the notes name [`REQ-0408`][req408], which holds save data that a step back goes over.
 - 2026-12-29: first version.
 
 [r214-gdb]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#gdb-stubs-and-debugger-threads
 [r214-open]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#open-questions
 [req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx
 [req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
-[req348]: ../rewind-run-ahead-and-replay/REQ-0348-rewind-play.mdx
 [req400]: REQ-0400-change-a-register-or-memory-at-a-stop.mdx
 [req355]: REQ-0355-stop-a-game-at-a-chosen-point-and-show-the-machine.mdx
+[req408]: ../rewind-run-ahead-and-replay/REQ-0408-keep-save-data-that-a-rewind-goes-back-over.mdx

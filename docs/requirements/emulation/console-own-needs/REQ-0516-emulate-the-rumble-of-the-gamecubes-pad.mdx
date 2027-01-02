@@ -1,0 +1,58 @@
+---
+id: REQ-0516
+title: Emulate the rumble of the GameCube's pad
+category: emulation
+subcategory: console-own-needs
+level: high
+priority: must
+kind: functional
+status: draft
+date: 2027-01-02
+---
+
+# Emulate the rumble of the GameCube's pad
+
+## Statement
+
+Rustalgia must emulate the motor in the GameCube's pad.
+
+## Rationale
+
+- The motor is built into the console's standard controller, and games drive it with more than on and off:
+  "GameCube rumble has stop, rumble, and hard stop" ([`R2-13`][r213-out]).
+- The owner decided on 2027-01-01 that what is built into a console's standard controller is a `must`.
+- Source: [`R2-13`][r213-out]; [`REQ-0175`][req175]; the owner's decision of 2027-01-01.
+
+## Acceptance criteria
+
+- Given a test program that sends each of the three rumble commands to the pad, when it runs,
+  then each command reaches the place where Rustalgia hands rumble to the device, as sent and in order.
+- Given the same program on a device with no means of rumble, when it runs, then it goes on as on the console.
+- Given a build that hands the device a hard stop as a plain stop, when the first check runs, then the check fails.
+
+## Dependencies
+
+- Needs [`REQ-0023`][req23]: the GameCube is emulated.
+- Needs [`REQ-0175`][req175]: a pad is plugged in or taken out, and the game sees it as on the console.
+
+## Notes
+
+- Proposed as `provisional`: the design of the GameCube confirms it.
+- This was part of [`REQ-0437`][req437], a `should`, and is moved here.
+  The PS1's motors are in [`REQ-0468`][req468], and the PS2's in [`REQ-0472`][req472].
+- That a player feels the motor is [`REQ-0182`][req182]'s, a `should`, since it depends on the device;
+  no check here needs one.
+- Every check runs on the reference computer, which is owned, with the project's own test programs.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
+[req23]: ../consoles-and-models/REQ-0023-emulate-the-gamecube.mdx
+[req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx
+[req437]: REQ-0437-emulate-the-accessories-of-the-gamecube.mdx
+[req468]: REQ-0468-emulate-the-digital-pad-and-the-analogue-pad-of-the-ps1.mdx
+[req472]: REQ-0472-emulate-the-analogue-pad-of-the-ps2-with-the-pressure-on-its-buttons.mdx

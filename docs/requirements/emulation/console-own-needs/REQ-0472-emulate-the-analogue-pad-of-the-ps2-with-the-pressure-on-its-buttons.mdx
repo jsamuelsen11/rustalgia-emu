@@ -7,14 +7,14 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Emulate the analogue pad of the PS2 with the pressure on its buttons
 
 ## Statement
 
-Rustalgia must emulate the PS2's analogue pad, with its two sticks and the pressure on its buttons.
+Rustalgia must emulate the PS2's analogue pad, with its two sticks, the pressure on its buttons, and its two motors.
 
 ## Rationale
 
@@ -24,9 +24,14 @@ Rustalgia must emulate the PS2's analogue pad, with its two sticks and the press
 - A game that asks for pressure reads how hard a button is held, and some games steer or speed up by it (from memory).
 - A game cannot be played as made without its pad, so this is a `must`,
   under the owner's rule of 2026-12-27 that what games cannot run without is a `must`.
+- A game drives the pad's motors by commands of its own: by one emulator's code,
+  the "small motor is on or off and the large one variable" ([`R2-13`][r213-out]).
+  The motors are built into the console's standard pad,
+  and the owner decided on 2027-01-01 that what is built into a standard controller is a `must`.
 - [`REQ-0175`][req175] leaves each console's list of controls and accessories here.
-- Source: [`R2-13`][r213-present]; [`REQ-0175`][req175]; the owner's decision of 2026-12-27;
-  no research note for the pad's two sticks; the project's judgement.
+- Source: [`R2-13`][r213-present]; [`R2-13`][r213-out]; [`REQ-0175`][req175];
+  the owner's decisions of 2026-12-27 and 2027-01-01; no research note for the pad's two sticks;
+  the project's judgement.
 
 ## Acceptance criteria
 
@@ -38,6 +43,9 @@ Rustalgia must emulate the PS2's analogue pad, with its two sticks and the press
   then the program reads a value that rises from the first to the third, and none once the button is let go.
 - Given a test program that never asks for pressure, when a button is held at any pressure,
   then the program reads it as pressed.
+- Given a test program that turns the pad's small motor on and off and sets its large motor to each strength it allows,
+  when it runs, then each command reaches the place where Rustalgia hands rumble to the device, as sent and in order;
+  on a device with no means of rumble the program goes on as on the console.
 - Given a build that answers every held button with the full pressure, when the second check runs, then the check fails.
 
 ## Dependencies
@@ -50,8 +58,9 @@ Rustalgia must emulate the PS2's analogue pad, with its two sticks and the press
 
 - Proposed as `provisional`: the design of the PS2 confirms it, by fixing what the pad answers in each of its modes.
 - The owner agreed on 2026-12-29 to the list of files for this item.
-  The pad's two motors and the other accessories of the PS2 are [`REQ-0473`][req473]'s, as a `should`:
-  the agreed list put only the pad and its pressure in the `must`.
+  The other accessories of the PS2 are [`REQ-0473`][req473]'s, as a `should`.
+- That a player feels a motor is [`REQ-0182`][req182]'s, a `should`, since it depends on the device;
+  no check here needs one.
 - That the pad has two sticks is from memory; the research has only one emulator's "circular stick dead zone"
   ([`R2-13`][r213-guns]).
 - How a player's controller, keyboard, or touch gives an amount of pressure is for the controls requirements;
@@ -62,7 +71,7 @@ Rustalgia must emulate the PS2's analogue pad, with its two sticks and the press
 - **Provenance risk:** the console's port for pads is poorly described:
   of it one open description says its behaviour "has to be inferred from how programs use it" ([`R1-19`][r119-hard]).
   What the pad answers is written from descriptions that the source register opens,
-  and the first three checks are confirmed against one before they are relied on.
+  and the first four checks are confirmed against one before they are relied on.
 - The memory card is [`REQ-0178`][req178]'s.
   The research records that "Memory cards larger than 8 MB break some games" ([`R1-19`][r119-hard]).
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
@@ -71,14 +80,18 @@ Rustalgia must emulate the PS2's analogue pad, with its two sticks and the press
 
 ## Change log
 
+- 2027-01-02: the pad's two motors moved here from [`REQ-0473`][req473], since they are built into the standard pad,
+  by the owner's decision of 2027-01-01.
 - 2026-12-29: first version.
 
 [r119-hard]: ../../../research/topics/systems/sony/R1-19-playstation-2-family.mdx#how-hard-the-family-is-to-emulate
 [r213-guns]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#light-guns-pointers-and-motion
 [r213-map]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#mapping-layers-in-the-studied-frontends
+[r213-out]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#outputs-microphones-cameras-and-accessories
 [r213-present]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#what-a-device-presents-to-the-game-and-when
 [req175]: ../accessories/REQ-0175-plug-an-accessory-in-or-out-during-play.mdx
 [req176]: ../accessories/REQ-0176-give-a-game-its-controls-as-read.mdx
 [req178]: ../accessories/REQ-0178-give-a-console-a-memory-card-with-no-set-up.mdx
 [req24]: ../consoles-and-models/REQ-0024-emulate-the-ps2.mdx
-[req473]: REQ-0473-emulate-the-pads-motors-and-the-accessories-of-the-ps2.mdx
+[req473]: REQ-0473-emulate-the-accessories-of-the-ps2.mdx
+[req182]: ../accessories/REQ-0182-pass-an-accessorys-output-to-the-player.mdx

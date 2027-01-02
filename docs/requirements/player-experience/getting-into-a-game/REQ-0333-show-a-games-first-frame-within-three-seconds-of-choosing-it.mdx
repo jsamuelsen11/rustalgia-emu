@@ -7,7 +7,7 @@ level: high
 priority: should
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show a game's first frame within three seconds of choosing it
@@ -15,7 +15,8 @@ date: 2026-12-28
 ## Statement
 
 Rustalgia should show a game's first frame within 3 seconds of the player choosing it,
-for a game on the device's own storage with Rustalgia's caches empty, and,
+for a game on the device's own storage with Rustalgia's caches empty,
+counted from Rustalgia's first picture where the choice also starts Rustalgia, and,
 whenever any start takes longer than 1 second, should show from then until the game's first frame that it is working.
 
 ## Rationale
@@ -36,7 +37,9 @@ whenever any start takes longer than 1 second, should show from then until the g
 - Given the [reference computer][g-comp], the caches of Rustalgia empty,
   and for each console the largest of the project's own test programs, when a test chooses the program,
   then its first frame is on the screen within 3 seconds of the choice.
-- Given the same with the caches filled, when a test chooses the program, then the same holds.
+- Given Rustalgia not running, when a test hands it the program from outside,
+  then the program's first frame is on the screen within 3 seconds of Rustalgia's first picture.
+- Given the same with the caches filled and Rustalgia running, when a test chooses the program, then the same holds.
 - Given a tool that slows the reading of the file so that the start takes 5 seconds, when a test chooses the program,
   then from 1 second after the choice until the first frame Rustalgia shows that it is working.
 - Given each of the test phones, when the first check runs, then it passes.
@@ -50,7 +53,7 @@ whenever any start takes longer than 1 second, should show from then until the g
 
 ## Notes
 
-- Proposed as `provisional`: 3 seconds and 1 second are first figures, and the fourth check needs the test phones,
+- Proposed as `provisional`: 3 seconds and 1 second are first figures, and the fifth check needs the test phones,
   which are planned and not yet owned.
   The first measurement of the first console that plays games from discs,
   on the reference computer and on the test phones, confirms them or replaces them.
@@ -58,6 +61,9 @@ whenever any start takes longer than 1 second, should show from then until the g
   that this file is written as a `should`.
   The owner did not choose the 3 seconds or the 1 second; both are the project's first figures,
   and the pull request lists them.
+- The owner decided on 2027-01-01 that the 3 seconds start at Rustalgia's first picture
+  where choosing a game also starts Rustalgia; [`REQ-0332`][req332] holds the time to that picture.
+  The other choice was 3 seconds in every case.
 - The sign that Rustalgia is working binds every start that takes longer than 1 second,
   also where the 3 seconds do not bind, such as a wait that another file allows.
 - The first frame is the first one the emulated console makes, whatever it shows;
@@ -71,6 +77,8 @@ whenever any start takes longer than 1 second, should show from then until the g
 
 ## Change log
 
+- 2027-01-02: where the choice also starts Rustalgia, the 3 seconds count from its first picture,
+  by the owner's decision of 2027-01-01.
 - 2026-12-28: first version.
 
 [g-comp]: ../../../glossary/terms.mdx#reference-computer
@@ -79,3 +87,4 @@ whenever any start takes longer than 1 second, should show from then until the g
 [req114]: ../../data-and-storage/lasting-data-and-caches/REQ-0114-keep-what-can-be-made-again-apart.mdx
 [req257]: ../../features/starting-and-controlling/REQ-0257-start-a-game-from-a-file-the-player-chooses.mdx
 [req288]: ../../platforms/heat-and-low-memory/REQ-0288-refuse-a-game-the-device-lacks-memory-for.mdx
+[req332]: REQ-0332-show-the-first-picture-within-five-seconds-of-a-cold-start.mdx

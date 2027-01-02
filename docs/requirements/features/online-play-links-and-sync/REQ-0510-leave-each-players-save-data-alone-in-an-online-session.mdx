@@ -1,0 +1,73 @@
+---
+id: REQ-0510
+title: Leave each player's save data alone in an online session
+category: features
+subcategory: online-play-links-and-sync
+level: low
+priority: must
+kind: quality
+status: draft
+date: 2027-01-02
+---
+
+# Leave each player's save data alone in an online session
+
+## Statement
+
+An online session must leave every player's own [save data][g-save] for the game as it was before the session,
+except that of the player whose save data the session started from, which keeps what the game saved.
+
+## Rationale
+
+- A session starts every copy from the same contents ([`REQ-0095`][req95]),
+  so a player who joins plays from another player's save.
+  [`REQ-0239`][req239] has what a game writes in storage within five seconds.
+  Without this file a joiner's own progress in that game would be written over (inference; this file's).
+- The player whose save the session started from expects it to go on as in play alone (the project's judgement).
+- Source: [`REQ-0358`][req358]; [`REQ-0412`][req412], which named an online session as another case;
+  the owner's decision of 2027-01-01; no research note says what a session does to a player's save.
+
+## Acceptance criteria
+
+- Given two copies of Rustalgia, the first with save data A for a test program and the second with save data B,
+  and a session that starts from A, when the program saves C during it and the session ends,
+  then the first copy's save data is C, and the second's is B, byte for byte.
+- Given the same session, when the second copy is ended without warning in the middle of it and started again,
+  then its save data is B.
+- Given the same session, when the first copy is ended without warning more than five seconds after the program saved C,
+  and started again, then its save data is C.
+- Given a second copy with no save data for the program, when the session ends, then it still has none.
+- Given the same cases on a console that saved to a memory card, and on one that kept saves in storage of its own,
+  when the session ends, then the same holds for the card and for the storage.
+- Given a build in which the second copy's save data is C after the session, when the first check runs,
+  then the check fails.
+
+## Dependencies
+
+- Serves [`REQ-0358`][req358]: playing a game with another player, whose effect on save data this file settles.
+- Needs [`REQ-0239`][req239]: save data is in storage within five seconds of the game writing it.
+
+## Notes
+
+- It is a `must` that serves a `could`: it binds any build that offers online play,
+  as [`REQ-0412`][req412] binds one that plays a recording back.
+- The owner decided on 2027-01-01 that only the player whose save started the session keeps the progress.
+  The other choices were to let the others keep a copy beside their own, and to keep nobody's progress.
+  The first can be added later with no change here.
+- A player who only watches ([`REQ-0416`][req416]) is bound in the same way.
+- A [save data][g-save] write in a session by a copy that did not start it is given up when the session ends;
+  where it is held meanwhile is design.
+- Not proposed as `provisional`: the checks run now as two processes on the reference computer, which is owned,
+  with the project's own test programs.
+- No seed holds this; the review RQ3-01 found the need.
+
+## Change log
+
+- 2027-01-02: first version.
+
+[g-save]: ../../../glossary/terms.mdx#save-data
+[req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
+[req239]: ../states-and-saves/REQ-0239-store-a-save-within-five-seconds.mdx
+[req358]: REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req412]: ../rewind-run-ahead-and-replay/REQ-0412-leave-the-players-save-data-alone-when-a-recording-plays.mdx
+[req416]: REQ-0416-let-others-watch-a-session.mdx
