@@ -31,7 +31,8 @@ except that of the player whose save data the session started from, which keeps 
 
 - Given two copies of Rustalgia, the first with save data A for a test program and the second with save data B,
   and a session that starts from A, when the program saves C during it and the session ends,
-  then the first copy's save data is C, and the second's is B, byte for byte.
+  then the first copy's save data is C, and the second's is B, byte for byte;
+  and where the second copy syncs or makes a backup during the session, then that carries B and not C.
 - Given the same session, when the second copy is ended without warning in the middle of it and started again,
   then its save data is B.
 - Given the same session, when the first copy is ended without warning more than five seconds after the program saved C,
@@ -56,7 +57,7 @@ except that of the player whose save data the session started from, which keeps 
   The first can be added later with no change here.
 - A player who only watches ([`REQ-0416`][req416]) is bound in the same way.
 - A [save data][g-save] write in a session by a copy that did not start it is given up when the session ends;
-  where it is held meanwhile is design.
+  it is not the player's save data, so sync and a backup leave it out, and where it is held meanwhile is design.
 - Not proposed as `provisional`: the checks run now as two processes on the reference computer, which is owned,
   with the project's own test programs.
 - No seed holds this; the review RQ3-01 found the need.

@@ -53,8 +53,9 @@ and bringing a session that has fallen out of step back into step or ending it w
 - Given a session in which one copy is ended without warning, when 10 seconds have passed,
   then the other has said that the session ended and why, and goes on working.
 - Given a second copy whose game or version of Rustalgia differs from the first's,
-  or that lacks the firmware file the session uses, when it asks to join, then the session does not start,
-  and both are told which differs or is missing; and given two copies made to report different kinds of device,
+  or that lacks the firmware file the session uses or does not offer its console, when it asks to join,
+  then the session does not start, and both are told which differs or is missing;
+  and given two copies made to report different kinds of device,
   and a test program that takes sound from the device's own player of a patented format, when the second asks to join,
   then it is not refused for that, and the warning of [`REQ-0124`][req124] is given.
 - Given a session of a test program that shows a clock, between two copies whose devices' clocks differ by an hour,

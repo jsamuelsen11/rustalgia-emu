@@ -31,17 +31,20 @@ and having the player agree, and going back to the device's own driver, and sayi
 
 ## Acceptance criteria
 
-- Given a build with every setting at its default, when a game is played, then the device's own driver draws it.
+- Given a build with every setting at its default, when a game is played, then the device's own driver draws it;
+  and given a driver that fits the device's chip, picked and agreed to, then that driver draws the next game opened.
 - Given a file that the player picks in that setting, when it has not been agreed to before,
   then Rustalgia says that it is a program with the same access as Rustalgia, and loads nothing until the player agrees;
-  and the same file changed by one byte is asked about again.
+  and the same file changed by one byte, also between the player's agreeing and its loading, is asked about again.
 - Given the same file opened as a game, a patch, or any other kind of file, or lying beside one,
   when that file is opened, then no driver is loaded.
 - Given a file that is no driver, is damaged, or does not fit the device's graphics chip,
-  when a game is opened with it set, then the game plays on the device's own driver, and Rustalgia says so and why.
+  when a game is opened with it set, then the game plays on the device's own driver, and Rustalgia says so and why;
+  and given the plain start of [`REQ-0343`][req343], when it is accepted, then the device's own driver draws.
 - Given a driver set, when a backup is made, when the device's own backup is made, and when sync runs,
   then none holds the file or the choice of it.
-- Given the plain start of [`REQ-0343`][req343], when it is accepted, then the device's own driver draws.
+- Given a build for Google Play, when its settings are listed, then none takes a driver,
+  unless the project has recorded which of Google's rules allows it.
 - Given the files of a release, the texts of Rustalgia, and a recording of all traffic while a driver is set,
   when they are searched, then there is no driver, no request for one, and no pointer to where one is found.
 
@@ -62,6 +65,8 @@ and having the player agree, and going back to the device's own driver, and sayi
   and agreed to its terms: off by default; a warning first; never supplied by the project; kept on the one device;
   the device's own driver when it fails;
   and left out of a build for Google Play unless Google's rules are shown to allow it.
+- No other host has this: where a system lets its user change the driver, that serves every program on it
+  (from memory), and [`REQ-0040`][req40] has the exception published.
 - **Google Play:** the store "bars native code downloaded from outside Play" ([`R3-06`][r306-sum]).
   Whether a file the player picks counts is not settled by the research,
   so a build for that store leaves the feature out until it is.
