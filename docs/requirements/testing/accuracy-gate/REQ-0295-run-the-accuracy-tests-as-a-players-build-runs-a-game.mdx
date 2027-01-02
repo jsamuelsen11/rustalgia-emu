@@ -89,6 +89,8 @@ and Rustalgia must behave no differently because the program it runs is a test.
   and the console a game runs on" among the settings whose every choice was a real console's.
   Its default follows the game's file and not the device, so the first wording let no test fix it.
   Fixing the timing means choosing that setting: the test runs as a console of the region that has the timing.
+  The run fixes the timing whether or not a build offers the player that choice,
+  which [`REQ-0252`][req252] holds as a `should`.
 - A test's record may name the one timing the test is made for; the test is then run and counted at that timing only.
   A test whose record names none is run at each timing its console runs at, as `REQ-0509` asks,
   and each run is counted as a test of its own, with the timing recorded with that run.
@@ -110,6 +112,7 @@ and Rustalgia must behave no differently because the program it runs is a test.
 
 ## Change log
 
+- 2026-12-30: the notes say that a run fixes the timing whether or not a build offers the player the choice of REQ-0252.
 - 2026-12-30: the statement fixes the timing of a test's console at the value recorded with the test or with the run,
   with two criteria added for it and two worded to match (the owner's decision of that day).
 - 2026-12-28: first version.
@@ -126,3 +129,4 @@ and Rustalgia must behave no differently because the program it runs is a test.
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
 [req380]: ../../emulation/console-own-needs/REQ-0380-run-a-game-at-the-timing-of-its-region.mdx
 [req289]: REQ-0289-keep-every-accuracy-test-passing-once-it-passes.mdx
+[req252]: ../../data-and-storage/console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx

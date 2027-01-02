@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Store a game's save within five seconds of the game writing it
@@ -59,6 +59,8 @@ and must write nothing when the save data has not changed.
   and not so often that storage is written for nothing.
   The two are kept in one file because the first figure trades one against the other.
 - That some games write their save memory in every frame is from memory; the second check covers such a game.
+- What a game writes while a recording of it is played back is not the player's save data, and is not stored as it;
+  [`REQ-0412`][req412] holds that.
 - That a save is there after the game is closed in the ordinary way is [`REQ-0001`][req1]'s.
 - Risk: the store rule on write cycles may weigh against a short time on a phone.
   It is recorded as a risk, and the measurement above shows how many writes five seconds costs.
@@ -68,6 +70,7 @@ and must write nothing when the save data has not changed.
 
 ## Change log
 
+- 2026-12-30: the notes name REQ-0412, which reads this file as not binding what a game writes while a recording plays.
 - 2026-12-28: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -81,3 +84,4 @@ and must write nothing when the save data has not changed.
 [req111]: ../../data-and-storage/missing-and-damaged-files/REQ-0111-never-leave-a-half-written-file.mdx
 [req112]: ../../data-and-storage/missing-and-damaged-files/REQ-0112-pause-when-a-save-cannot-be-written.mdx
 [req122]: ../../data-and-storage/backup-and-moving-data/REQ-0122-send-a-save-within-a-minute.mdx
+[req412]: ../rewind-run-ahead-and-replay/REQ-0412-leave-the-players-save-data-alone-when-a-recording-plays.mdx

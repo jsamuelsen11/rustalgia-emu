@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Give the same result from the same input
@@ -95,6 +95,8 @@ each before the host scales, filters, or resamples it.
 - "Recorded input" takes in every change made to the machine from outside it during play: the controls, the clock time,
   and any change a feature makes, such as a cheat or a tool's write.
   The pull request lists that reading.
+  One write is not kept: a change made at a stop inside a frame ends the recording,
+  by the owner's decision of 2026-12-29 ([`REQ-0400`][req400]).
 - Two runs that differ in one of the listed things, such as the firmware, are not required to match.
 - Risk: a game that reads its picture back from the device's graphics chip takes that chip's output into its state,
   as a game takes a player's output.
@@ -111,6 +113,7 @@ each before the host scales, filters, or resamples it.
 
 ## Change log
 
+- 2026-12-30: the note on recorded input names the one write that REQ-0400 has end a recording.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -124,3 +127,4 @@ each before the host scales, filters, or resamples it.
 [r605-rec]: ../../../research/topics/synthesis/R6-05-exit-review.mdx#recommendation
 [req131]: REQ-0131-give-the-same-result-however-a-processor-is-run.mdx
 [req72]: ../../legal-privacy-and-security/legal-limits/REQ-0072-play-a-patented-format-through-the-device.mdx
+[req400]: ../../features/cheats-and-tools/REQ-0400-change-a-register-or-memory-at-a-stop.mdx

@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Run a console held inside another as it runs alone
@@ -23,7 +23,7 @@ A console that Rustalgia runs inside another must give the results that the same
   the Sega CD and the 32X attach to a Genesis ([`R6-01`][r601-nest]).
 - A second, lesser copy of a console for use inside another would drift from the first,
   and a fault fixed in one would stay in the other.
-- The research finds that what every console shares must let one hold another, even if those consoles come late
+- The research finds that what every console shares must let one hold another
   ([`R6-01`][r601-nest]; [`R1-90`][r190-imp]).
 - One studied emulator that could run only whole frames added a separate entrance
   for the Super Game Boy later ([`R2-10`][r210-call]).
@@ -47,7 +47,7 @@ A console that Rustalgia runs inside another must give the results that the same
 ## Notes
 
 - Not proposed as `provisional`: the checks need only a computer.
-  The research expects the SNES to be the first console to test this ([`R6-03`][r603-c2]).
+  The research expects the SNES, with the Super Game Boy, to test this ([`R6-03`][r603-c2]).
 - Seed A-13 said "A core that contains another system must run it as a value it owns, through the same contract".
   That is a way of building it, which ADR 0009 holds; this file states the need behind it.
 - The seed's check named "the Game Boy core's own counts".
@@ -58,6 +58,7 @@ A console that Rustalgia runs inside another must give the results that the same
 
 ## Change log
 
+- 2026-12-30: the rationale and a note no longer say which consoles come first or late.
 - 2026-12-27: first version.
 
 [r190-imp]: ../../../research/topics/synthesis/R1-90-functional-area-map.mdx#implications-for-rustalgia

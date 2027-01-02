@@ -75,6 +75,8 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
   [`REQ-0247`][req247]'s notes list "the region
   and the console a game runs on" among the settings whose every choice was a real console's,
   and by default a game runs at the timing of the region it is taken to be for ([`REQ-0380`][req380]).
+  The run fixes the timing whether or not a build offers the player that choice,
+  which [`REQ-0252`][req252] holds as a `should`.
   [`REQ-0295`][req295] counts for an accuracy test only the result given "with every setting
   that can change an emulated result at its default", and as first written it let no test leave that default.
   The owner decided on 2026-12-30 to widen its exception:
@@ -122,6 +124,7 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 
 ## Change log
 
+- 2026-12-30: the notes say that a run fixes the timing whether or not a build offers the player the choice of REQ-0252.
 - 2026-12-30: first version.
 
 [r101-time]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#timing-synchronisation-and-input
@@ -140,3 +143,4 @@ A timing is one of the sets of frame rate, lines in a frame, and clock rates tha
 [req504]: REQ-0504-hold-every-console-to-every-test-that-applies-to-it.mdx
 [req506]: REQ-0506-measure-every-processor-and-chip-of-every-console-by-an-accuracy-test.mdx
 [req247]: ../../data-and-storage/settings-defaults/REQ-0247-give-the-console-as-it-was-at-the-defaults.mdx
+[req252]: ../../data-and-storage/console-settings/REQ-0252-show-and-choose-a-games-console-and-region.mdx

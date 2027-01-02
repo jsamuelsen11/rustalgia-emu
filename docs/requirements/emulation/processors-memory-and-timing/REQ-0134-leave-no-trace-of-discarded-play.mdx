@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: functional
 status: approved
-date: 2026-12-27
+date: 2026-12-30
 ---
 
 # Leave no trace of play that is thrown away or run again
@@ -50,8 +50,7 @@ and the play that is kept is the same as if the rest had not happened.
 
 ## Dependencies
 
-- Serves [`REQ-0351`][req351]: running ahead of the shown frame to cut input latency.
-  This file also serves [`REQ-0358`][req358].
+- Serves [`REQ-0124`][req124]: play that is put back and run again gives the same result.
 
 ## Notes
 
@@ -65,6 +64,8 @@ and the play that is kept is the same as if the rest had not happened.
 
 ## Change log
 
+- 2026-12-30: the first line of "Dependencies" named two `could` features; it now names REQ-0124,
+  the `must` this file serves through the determinism checks.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -73,5 +74,4 @@ and the play that is kept is the same as if the rest had not happened.
 [r208-ra]: ../../../research/topics/techniques/R2-08-save-states.mdx#run-ahead
 [r208-rec]: ../../../research/topics/techniques/R2-08-save-states.mdx#recommendation
 [r210-state]: ../../../research/topics/techniques/R2-10-core-and-frontend.mdx#states-memory-regions-and-session-modes
-[req351]: ../../features/rewind-run-ahead-and-replay/REQ-0351-run-ahead-of-the-shown-frame-to-cut-the-delay.mdx
-[req358]: ../../features/online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req124]: REQ-0124-give-the-same-result-from-the-same-input.mdx

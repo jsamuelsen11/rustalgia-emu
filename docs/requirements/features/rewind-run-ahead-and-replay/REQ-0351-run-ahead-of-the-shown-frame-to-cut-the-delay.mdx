@@ -8,7 +8,7 @@ level: high
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Run ahead of the shown frame to cut the delay
@@ -75,13 +75,12 @@ so that the answer to a press is seen that many frames sooner, off by default an
   as [`REQ-0204`][req204] has it.
 - ADR 0009 holds how a frame is marked as kept or thrown away.
 - A frontend that runs Rustalgia as a core runs ahead itself; [`REQ-0033`][req33] holds that, and this does not bind it.
-- [`REQ-0134`][req134] is a `must`, and the files it names as those it serves, this one and [`REQ-0358`][req358],
-  are each a `could`.
-  Its own notes give the reason: the checks of determinism, rewind, and a loaded state need the same ability.
-  The project reads that as no breach, and the reading is listed for the review item RQ3-01.
+- [`REQ-0134`][req134] is a `must`, though this file is a `could`: it serves [`REQ-0124`][req124],
+  since the checks of determinism, rewind, and a loaded state need the same ability.
 
 ## Change log
 
+- 2026-12-30: the note said REQ-0134 names this file as the one it serves; REQ-0134 now names REQ-0124.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -96,4 +95,4 @@ so that the answer to a press is seen that many frames sooner, off by default an
 [req228]: ../states-and-saves/REQ-0228-save-the-whole-state-at-any-moment.mdx
 [req229]: ../states-and-saves/REQ-0229-capture-and-restore-within-a-tenth-of-a-frame.mdx
 [req285]: ../../platforms/heat-and-low-memory/REQ-0285-give-up-enhancements-before-speed-as-a-device-heats.mdx
-[req358]: ../online-play-links-and-sync/REQ-0358-play-a-game-with-another-player-over-a-network.mdx
+[req124]: ../../emulation/processors-memory-and-timing/REQ-0124-give-the-same-result-from-the-same-input.mdx

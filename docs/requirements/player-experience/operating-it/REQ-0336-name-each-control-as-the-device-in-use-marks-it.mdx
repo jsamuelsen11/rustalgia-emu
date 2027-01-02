@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Name each control as the device in use marks it
@@ -56,6 +56,8 @@ and as the player's own mapping stands.
   and the pull request lists it.
   That file's own note is about the buttons of the emulated console, and leaves how they are shown to this item.
   No file here holds how the console's own buttons are named: this one covers the controls of the player's device.
+  [`REQ-0273`][req273] has a touch control show a console's button in plain words or shapes,
+  and [`REQ-0269`][req269] has a control's name follow the same limit.
 - Legal risk: "Console face-button symbols are recognisable maker marks;
   drawing them to label the player's own connected controller is a nominative use"
   (inference, in [`R4-07`][r407-legal], which adds that "no source on glyph fonts' trade-mark status was read").
@@ -65,6 +67,7 @@ and as the player's own mapping stands.
 
 ## Change log
 
+- 2026-12-30: the note names the two files that say how a console's button is shown, after REQ-0074's hand-over.
 - 2026-12-28: first version.
 
 [r310-makers]: ../../../research/topics/hosts/R3-10-user-interface.mdx#what-the-platform-makers-ask
@@ -74,3 +77,4 @@ and as the player's own mapping stands.
 [req272]: ../../features/controls/REQ-0272-give-each-action-in-play-a-shortcut-the-player-can-set.mdx
 [req273]: ../../features/controls/REQ-0273-show-touch-controls-for-every-control-of-the-console.mdx
 [req334]: REQ-0334-reach-and-work-everything-with-a-controller-alone.mdx
+[req269]: ../../features/controls/REQ-0269-map-every-control-to-any-input-the-device-reports.mdx

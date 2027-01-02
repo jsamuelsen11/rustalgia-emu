@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2026-12-30
 ---
 
 # Run a game at the timing of its region
@@ -74,7 +74,9 @@ and the clock rates of the console of the region it took the game to be for.
 - One file holds this for every such console, because the need is the same for each.
 - How close the speed and the pitch must be are [`REQ-0216`][req216]'s and [`REQ-0174`][req174]'s;
   this file asks only that the right console's timing is the one run.
-- Telling a game's region from its file is [`REQ-0252`][req252]'s and the console files'.
+- Telling a game's region from its file is bound by this file's second check,
+  which opens a program with settings at their defaults.
+  [`REQ-0252`][req252] shows the region taken and lets the player choose another.
 - A game made for one region that a console of another region would refuse is not refused:
   the console files have a game of any region play.
 - Every check runs on the reference computer, which is owned, with the project's own test programs.
@@ -82,6 +84,8 @@ and the clock rates of the console of the region it took the game to be for.
 
 ## Change log
 
+- 2026-12-30: the note said REQ-0252 and the console files tell a game's region from its file;
+  it now names the check here that binds it.
 - 2026-12-29: first version.
 
 [r101-68k]: ../../../research/topics/systems/overview/R1-01-primer-8-and-16-bit.mdx#the-68000

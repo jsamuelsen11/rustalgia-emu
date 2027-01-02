@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2026-12-30
 ---
 
 # Fall back for one unusable value alone, and say which
@@ -56,8 +56,8 @@ and leave the stored value as it was until the player chooses again.
 ## Notes
 
 - Not proposed as `provisional`: the checks need only a computer.
-- [`REQ-0110`][req110] notes that such a file "is not damaged", and names ADR 0012 for what happens;
-  this file now holds the need.
+- [`REQ-0110`][req110] notes that such a file "is not damaged", and named ADR 0012 for what happens until 2026-12-30;
+  it now names this file, which holds the need.
 - This is wider than ADR 0012's words, "a value that fails falls back to the default and is reported":
   here a wider choice comes before the default, and the stored value is left in place.
   No seed states either rule.
@@ -67,6 +67,7 @@ and leave the stored value as it was until the player chooses again.
 
 ## Change log
 
+- 2026-12-30: the note follows REQ-0110, which now names this file where it named ADR 0012.
 - 2026-12-28: first version.
 
 [r162-state]: ../../../research/emulators/multi-system/R1-62-jgenesis.mdx#state-rewind-and-saves
