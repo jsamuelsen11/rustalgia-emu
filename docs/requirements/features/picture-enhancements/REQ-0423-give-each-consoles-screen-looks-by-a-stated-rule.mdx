@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: quality
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Give each console's screen looks by a stated rule
@@ -44,8 +44,9 @@ within a tolerance stated for the look where the host's graphics chip applies it
   and the pictures read back are compared, then the two are the same in every dot.
 - Given each look that a graphics chip applies, when those checks are run on every host that a release is offered for,
   then each picture read back is within the look's stated tolerance of the picture read back on the reference computer.
-- Given a console whose entry offers no look, when the player opens the choices for that console's picture,
-  then no look is offered, and none is in force.
+- Given a console whose entry offers no look, when the entry is read,
+  then it gives a reason that [`REQ-0136`][req136] allows;
+  and when the player opens the choices for that console's picture, then no look is offered, and none is in force.
 - Given a build whose look on one host differs from the reference computer's picture by more than its tolerance,
   when the third check runs, then the check fails.
 
@@ -77,10 +78,13 @@ within a tolerance stated for the look where the host's graphics chip applies it
   A rule stated in the project's own words is a look whose origin can be shown.
   ADR 0006 holds what may be read in making one.
 - A look that the player supplies is [`REQ-0362`][req362]'s, and no rule is stated for it.
-- A console's entry may offer no look; this file asks for the statement, not for any count of looks.
+- A console's entry may offer no look only for a reason that [`REQ-0136`][req136] allows;
+  this file asks for no count of looks.
 
 ## Change log
 
+- 2027-01-02: an entry with no look gives a reason that [`REQ-0136`][req136] allows,
+  since that file and [`REQ-0361`][req361] have a feature offered with every console.
 - 2026-12-29: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -92,3 +96,4 @@ within a tolerance stated for the look where the host's graphics chip applies it
 [req362]: REQ-0362-load-a-picture-filter-that-the-player-supplies.mdx
 [req366]: ../../testing/what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx
 [req370]: ../../testing/device-coverage/REQ-0370-count-a-check-for-a-host-only-when-it-ran-what-that-host-runs.mdx
+[req136]: ../../emulation/processors-memory-and-timing/REQ-0136-offer-every-feature-with-every-console.mdx

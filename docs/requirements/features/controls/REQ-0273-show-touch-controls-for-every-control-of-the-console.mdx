@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show touch controls for every control of the console
@@ -16,7 +16,7 @@ date: 2026-12-28
 ## Statement
 
 On a device with a touch screen Rustalgia must show touch controls
-for every control of the running console's standard controller while no controller or keyboard is in use,
+for every control of the running console's [standard controller][g-std] while no controller or keyboard is in use,
 or whenever the player has chosen to show them, must not draw them while one is in use unless the player has so chosen,
 and must register at least four of them pressed at the same moment and a finger that slides from one to the next.
 A controller or a keyboard is in use from its first input until it goes away, and a device's own built-in controls,
@@ -95,8 +95,10 @@ which a keyboard is not, are in use from the start.
 
 ## Change log
 
+- 2027-01-02: the term standard controller links to the glossary, which now takes in controls built into a console.
 - 2026-12-28: first version.
 
+[g-std]: ../../../glossary/terms.mdx#standard-controller
 [r192-imp]: ../../../research/topics/synthesis/R1-92-feature-baseline.mdx#implications-for-rustalgia
 [r213-hap]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#haptics-and-accessibility
 [r213-imp]: ../../../research/topics/techniques/R2-13-input-and-peripherals.mdx#implications-for-rustalgia

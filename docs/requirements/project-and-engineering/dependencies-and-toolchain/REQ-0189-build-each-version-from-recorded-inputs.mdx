@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Build each version from the inputs the repository records
@@ -17,7 +17,9 @@ date: 2026-12-27
 
 Every build of one version of Rustalgia that the project makes or releases must use exactly the outside code
 and the build tools that the repository records for that version and that kind of build,
-each by its exact version and the place it comes from.
+each by its exact version and the place it comes from,
+and the repository must record outside code only from a place it allows,
+and no version published less than 7 days before unless it fixes a published security advisory that affects Rustalgia.
 Outside code is any code of another project that is built into Rustalgia or run while it is built.
 
 ## Rationale
@@ -79,6 +81,8 @@ Outside code is any code of another project that is built into Rustalgia or run 
 
 ## Change log
 
+- 2027-01-02: the statement holds the two limits that the fourth and fifth checks already tested,
+  the owner's 7 days among them.
 - 2026-12-27: first version.
 
 [r167-poor]: ../../../research/emulators/multi-system/R1-67-rust-emulators.mdx#what-works-poorly

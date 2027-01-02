@@ -39,12 +39,10 @@ that game has next been reset by turning its power off and on, and could say so.
 - Given that, when the program meets an achievement's condition before any reset,
   then Rustalgia tells the stand-in of no award under strict mode.
 - Given that, when the player resets the game by turning its power off and on and the program then meets the condition,
-  then Rustalgia tells the stand-in of the award once, as one earned under strict mode.
+  then Rustalgia tells the stand-in of the award once, as one earned under strict mode;
+  and when the player presses the console's reset button instead, then no award is told under strict mode.
 - Given strict mode turned on while no game runs, when a game is started and its program meets the condition,
   then the award is told as one earned under strict mode, with no further reset.
-- Given strict mode turned on while a game runs,
-  when the player presses the console's reset button and the program then meets the condition,
-  then no award is told under strict mode.
 - Given strict mode on, when the player turns it off, loads a [save state][g-state], and turns it on again,
   then no award is told under strict mode until the game has been reset by its power.
 - Given strict mode on, and a game that Rustalgia has gone back into from a state it kept by itself,
@@ -80,7 +78,7 @@ that game has next been reset by turning its power off and on, and could say so.
 - Whether an award met between the turning on and the reset is told without strict mode, or not at all, is design;
   the second check asks only that none is told under it.
 - The research gives no account of what the service asks when strict mode is turned off.
-  The sixth check is the project's judgement: turning it off and on again cannot be a way round the reset.
+  The fifth check is the project's judgement: turning it off and on again cannot be a way round the reset.
 - Every check runs on the reference computer, which is owned, against a stand-in that the test runs,
   with the project's own test programs.
 

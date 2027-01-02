@@ -7,16 +7,16 @@ level: high
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Check every file of a release as it is offered
 
 ## Statement
 
-Every file that a [release][g-release] of Rustalgia offers to players must be shown, as offered,
-after packaging and signing, to hold what a build must hold and nothing that a build must not hold,
-as the requirements named in its criteria ask.
+Every file that a [release][g-release] of Rustalgia offers to players, or that the project hands to a store for it,
+must be shown, as offered or handed over, after packaging and signing,
+to hold what a build must hold and nothing that a build must not hold, as the requirements named in its criteria ask.
 
 ## Rationale
 
@@ -37,7 +37,8 @@ as the requirements named in its criteria ask.
 
 ## Acceptance criteria
 
-- Given each file that a release offers to players, as offered, when it is opened and every file inside it is read,
+- Given each file that a release offers to players or that the project hands to a store for it,
+  as offered or handed over, when it is opened and every file inside it is read,
   then it holds the notices and the licence text that [`REQ-0079`][req79] asks for,
   and the notices that [`REQ-0194`][req194] asks for.
 - Given each such file, when every file inside it is listed and set beside the record of origins,
@@ -45,12 +46,12 @@ as the requirements named in its criteria ask.
   and none is recorded as a maker's firmware ([`REQ-0060`][req60]), a game ([`REQ-0063`][req63]), a cheat list
   ([`REQ-0064`][req64]), or the artwork of a game ([`REQ-0065`][req65]).
 - Given each such file, when the list of what it was built from is read from it,
-  then every item on the list is one whose declared licence [`REQ-0192`][req192] allows,
+  then every piece of code on the list is one whose declared licence [`REQ-0192`][req192] allows,
   and none is a networked instrument ([`REQ-0197`][req197]).
 - Given each such file, when every file inside it is searched,
   then it holds no test content ([`REQ-0378`][req378]) and no key in a form that the scan of [`REQ-0059`][req59] knows.
 - Given the first four checks of a release, when the record of [`REQ-0440`][req440] is read, then each has,
-  for each file offered to players, a run on a file whose digest is that file's digest.
+  for each file offered or handed over, a run on a file whose digest is that file's digest.
 - Given a run of one of these checks on a build of the same version before it was packaged or signed,
   or on a file that was packaged or signed again afterwards, or a package that the check could not open,
   when the release's result is read, then that run does not count for the file offered.
@@ -92,7 +93,9 @@ as the requirements named in its criteria ask.
   The second criterion finds a file of the four named kinds only where the record of origins names it as one;
   a file recorded wrongly passes, and that is a limit of this file.
 - `constraint`: the statement limits what a release may offer, and most of its criteria are kept by an absence.
-- A file that is not offered to players, such as the source archive, the record, or a list, is not bound here.
+- A file handed to a store is bound because a build for a store may exist in no other form.
+- A file that is neither offered to players nor handed to a store, such as the source archive, the record, or a list,
+  is not bound here.
 - A copy that a store signs again and hands to players is for RQ2-14.
 - Each check runs on the reference computer, which the owner has, by opening each host's package there.
   That an Apple package can be opened on a Linux computer is from memory.
@@ -103,6 +106,8 @@ as the requirements named in its criteria ask.
 
 ## Change log
 
+- 2027-01-02: a file that the project hands to a store is bound too, since nothing read what it holds;
+  the third check says code, as [`REQ-0192`][req192] now does.
 - 2026-12-29: first version.
 
 [g-release]: ../../../glossary/terms.mdx#release

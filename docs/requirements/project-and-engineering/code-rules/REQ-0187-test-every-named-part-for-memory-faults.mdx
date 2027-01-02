@@ -8,7 +8,7 @@ level: low
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Test every named part under a tool that reports memory faults
@@ -38,9 +38,9 @@ a part that no tool can run on a change must have its tests run on a device befo
 - Given each listed part that a tool can run, when a change is checked, then the part's tests run under the tool,
   and a fault that the tool reports fails the check.
 - Given a listed part that has no test, when a change is checked, then the check fails.
-- Given a listed part that calls into a phone's system, when a release is prepared,
-  then a record shows that its tests ran on an iPhone and on an Android phone,
-  under a tool that reports memory faults wherever that host has one.
+- Given a listed part that no tool can run on a change, when a release is prepared,
+  then a record shows that its tests ran on a device of each host that the release is offered for
+  and whose system the part calls into, under a tool that reports memory faults wherever that host has one.
 - Given a test that reads past the end of its memory inside a listed part, when the first check runs,
   then the check fails.
 
@@ -63,6 +63,7 @@ a part that no tool can run on a change must have its tests run on a device befo
 
 ## Change log
 
+- 2027-01-02: the third check covers a part that calls into any host's system, where it named phones alone.
 - 2026-12-27: first version.
 
 [r404-check]: ../../../research/topics/rust-stack/R4-04-rust-with-c-and-cpp.mdx#checking-unsafe-code-across-the-boundary

@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Count a speed measurement only when it repeats
@@ -52,13 +52,15 @@ which no frame passes the floor's limit.
 - Given runs made on a machine other than the one the floor names, when the floor is judged,
   then the measurement does not count.
 - Given a release for which a floor has no measurement that counts, when the release is checked,
-  then the check fails for that floor.
+  then the check fails for that floor where the machine it names is at hand, and is recorded as not run,
+  as [`REQ-0366`][req366] has it, where that machine is awaited or not at hand.
 
 ## Dependencies
 
 - Serves [`REQ-0042`][req42]: a floor is met only by a measurement that can be trusted.
   It serves [`REQ-0043`][req43], [`REQ-0044`][req44], [`REQ-0045`][req45], and [`REQ-0046`][req46] in the same way.
 - Needs [`REQ-0303`][req303]: the record that shows which machine a run was made on.
+- Needs [`REQ-0366`][req366]: when a check is recorded as not run.
 - Needs [`REQ-0302`][req302]: the build and the settings a run that counts is made with.
 
 ## Notes
@@ -98,6 +100,8 @@ which no frame passes the floor's limit.
 
 ## Change log
 
+- 2027-01-02: the last check follows [`REQ-0366`][req366] where the machine is not at hand;
+  it failed every release made before the machine arrives.
 - 2026-12-28: first version.
 
 [g-board]: ../../../glossary/terms.mdx#reference-board
@@ -116,3 +120,4 @@ which no frame passes the floor's limit.
 [req302]: REQ-0302-measure-the-build-a-player-receives.mdx
 [req303]: REQ-0303-record-what-every-measurement-was-made-on.mdx
 [req304]: REQ-0304-judge-a-computer-of-equal-speed-by-a-stated-run.mdx
+[req366]: ../what-runs-when/REQ-0366-count-a-check-as-passed-only-when-it-ran-and-passed.mdx

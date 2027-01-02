@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: quality
 status: provisional
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Show the stated colours on a wide-colour or HDR display
@@ -41,7 +41,8 @@ the same colours as on an ordinary display.
 
 - Given a test program that shows every colour its console can make,
   a stated rule that gives its colours in the ordinary colour space, and a surface that declares that space,
-  when the values written to the surface are read, then each is the colour the stated rule gives.
+  when the values written to the surface are read, then each is the colour the stated rule gives,
+  within the tolerance of [`REQ-0168`][req168] where the graphics chip draws the picture.
 - Given the same program and a surface that declares a wider colour space,
   when the values written are converted from the declared space to the ordinary one,
   then each is within one step in 255, in each of red, green, and blue, of the colour the stated rule gives.
@@ -76,6 +77,8 @@ the same colours as on an ordinary display.
 
 ## Change log
 
+- 2027-01-02: the first check allows the tolerance
+  that [`REQ-0168`][req168] allows a picture drawn by the graphics chip.
 - 2026-12-28: first version.
 
 [r305-surface]: ../../../research/topics/hosts/R3-05-android-graphics.mdx#the-surface-rotation-colour-and-caches
@@ -85,3 +88,4 @@ the same colours as on an ordinary display.
 [r308-imp]: ../../../research/topics/hosts/R3-08-windows-platform.mdx#implications-for-rustalgia
 [req170]: ../../emulation/picture/REQ-0170-turn-a-picture-into-colour-by-one-stated-rule.mdx
 [req1]: ../../emulation/consoles-and-models/REQ-0001-play-a-game-with-no-set-up.mdx
+[req168]: ../../emulation/picture/REQ-0168-draw-the-same-picture-whichever-way-it-is-drawn.mdx

@@ -7,7 +7,7 @@ level: low
 priority: could
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Search a game's memory for a place worth a code
@@ -35,7 +35,9 @@ and make a cheat code from a place found.
   when the player searches for the counter's value, then the places found include the counter's.
 - Given that search, when the program raises the counter and the player searches for places that have risen,
   and this is done five times with a search for places that stayed the same in between,
-  then the counter's place is among those found each time, and fewer than ten places are left at the end.
+  then the counter's place is among those found each time, and fewer than ten places are left at the end;
+  and when the program lowers the counter,
+  then a search for places that have fallen and one for places that have changed each find it.
 - Given a place found, when the player makes a code from it with a value and turns it on,
   then the program reads that value there in every frame, as a code entered by hand would have it.
 - Given a replay of the test program, when it is played with twenty searches made on the way,
@@ -63,6 +65,7 @@ and make a cheat code from a place found.
 
 ## Change log
 
+- 2027-01-02: the second check covers the searches for a value that fell and one that changed, which no check tested.
 - 2026-12-29: first version.
 
 [r214-eng]: ../../../research/topics/techniques/R2-14-debugging-and-tools.mdx#cheat-engines-in-emulators

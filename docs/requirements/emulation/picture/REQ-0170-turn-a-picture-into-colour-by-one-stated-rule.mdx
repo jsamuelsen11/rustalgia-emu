@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: quality
 status: approved
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Turn a console's picture into colour by one stated rule
@@ -38,7 +38,8 @@ the same on every [host][g-host].
 - Given each console, when the published description of what Rustalgia emulates is read,
   then it names the rule that turns the console's picture into colours when no setting is changed.
 - Given a test program that shows every colour its console can make, and no setting changed, when it runs,
-  then each colour shown is the one the stated rule gives.
+  then each colour shown is the one the stated rule gives,
+  within the tolerance of [`REQ-0168`][req168] where the graphics chip draws the picture.
 - Given the same program, drawn in the reference way of [`REQ-0168`][req168],
   when it runs on a host with an Arm processor and on a host with an x86 processor,
   then the colours are the same in every dot.
@@ -66,6 +67,8 @@ the same on every [host][g-host].
 
 ## Change log
 
+- 2027-01-02: the second check allows the tolerance
+  that [`REQ-0168`][req168] allows a picture drawn by the graphics chip.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host

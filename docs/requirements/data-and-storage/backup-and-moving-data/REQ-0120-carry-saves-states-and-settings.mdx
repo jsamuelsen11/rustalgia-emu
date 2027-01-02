@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Sync saves, states, and settings
@@ -37,7 +37,8 @@ and settings between their devices, and must let the player leave states out.
   when the player makes a state on one, then it can be loaded on the other after the sync.
 - Given a state that the other device cannot load, when the player opens it there, then Rustalgia says why.
 - Given a setting that changes emulation, when it is changed on one device,
-  then it is the same on the other after the sync.
+  then it is the same on the other after the sync, other than a cheat code, which arrives turned off,
+  as [`REQ-0396`][req396] has it.
 - Given a player who leaves states out, when a state is made, then it is not sent, and saves and settings still are.
 - Given a setting that belongs to one device, such as a touch layout or the folder of games, when it is changed,
   then the other device keeps its own.
@@ -62,6 +63,8 @@ and settings between their devices, and must let the player leave states out.
 
 ## Change log
 
+- 2027-01-02: the fourth check leaves out a cheat code, which [`REQ-0396`][req396] has arrive turned off;
+  the review RQ3-01 found the two at odds.
 - 2026-12-27: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -78,3 +81,4 @@ and settings between their devices, and must let the player leave states out.
 [req95]: ../../legal-privacy-and-security/network-features/REQ-0095-send-only-what-the-feature-needs.mdx
 [req96]: ../../legal-privacy-and-security/network-features/REQ-0096-trust-nothing-that-arrives.mdx
 [req99]: ../../legal-privacy-and-security/network-features/REQ-0099-sync-only-to-the-players-own-storage.mdx
+[req396]: ../../features/cheats-and-tools/REQ-0396-carry-a-games-cheat-codes-with-a-backup-and-with-sync.mdx

@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Bring sound to the device's rate without audible folding
@@ -44,8 +44,8 @@ Folding adds a tone the console did not make, when a tone too high for the outpu
 
 - Given a test program that plays a square tone of 5 kHz,
   when the sound the host plays is measured at 44,100 Hz and at 48,000 Hz,
-  then every part of it below half the output's rate that is not the tone
-  or one of its harmonics lies at least 60 dB below the level the tone has in the emulated sound.
+  then every part of it below half the output's rate
+  that is not in the emulated sound lies at least 60 dB below the level the tone has in the emulated sound.
 - Given the same program on each console that Rustalgia emulates, when the same is measured, then the same holds.
 - Given a test program that plays the highest tone its console's sound chip can make, when the same is measured,
   then the same holds.
@@ -74,6 +74,8 @@ Folding adds a tone the console did not make, when a tone too high for the outpu
 
 ## Change log
 
+- 2027-01-02: the first check counts only what the conversion adds; a console's own folding,
+  which [`REQ-0171`][req171] has kept, failed it.
 - 2026-12-29: the notes say RQ2-20 writes no file for what was left to it here.
 - 2026-12-27: first version.
 

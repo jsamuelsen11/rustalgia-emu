@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Play a GameCube game from a compressed image in the form RVZ
@@ -47,8 +47,10 @@ without needing to unpack it to storage or to hold all of it in memory.
 - Given an RVZ file of a stated size, when its game is played to the end of the second check,
   then Rustalgia has written no unpacked copy to storage,
   and the memory it holds for the image stays below the stated share of the image's size.
-- Given an RVZ file that is cut short, or whose head states sizes that its contents do not bear out,
-  when the player opens it, then no game starts and the message says the file is damaged.
+- Given an RVZ file that is cut short, when the player opens it, then no game starts,
+  and the message says the file is incomplete, as [`REQ-0003`][req3] has it;
+  and given one whose head states sizes that its contents do not bear out, when the player opens it,
+  then no game starts and the message says the file is damaged.
 - Given an RVZ file that says it holds a disc of a console Rustalgia does not emulate, when the player opens it,
   then no game starts, and the message says which console the disc is for.
 - Given a build that reads only plain images, when the first check runs, then the check fails.
@@ -87,6 +89,7 @@ without needing to unpack it to storage or to hold all of it in memory.
 
 ## Change log
 
+- 2027-01-02: a file cut short is called incomplete, as [`REQ-0003`][req3] has it, where this file said damaged.
 - 2026-12-29: first version.
 
 [r117-dol]: ../../../research/topics/systems/nintendo/R1-17-gamecube-wii-wii-u-family.mdx#dolphin

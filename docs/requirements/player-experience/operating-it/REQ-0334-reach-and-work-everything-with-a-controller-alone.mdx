@@ -8,7 +8,7 @@ level: high
 priority: must
 kind: quality
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Reach and work everything with a controller alone
@@ -16,9 +16,9 @@ date: 2026-12-28
 ## Statement
 
 On every [host][g-host] that takes a controller,
-the player must be able to reach and work everything Rustalgia offers with a controller's direction pad
-and two buttons alone, starting from a control that is marked when a screen opens,
-and with the control that will act always marked.
+the player must be able to do everything Rustalgia offers with a controller alone,
+and to reach and work everything on Rustalgia's own screens with its direction pad and two buttons alone,
+starting from a control that is marked when a screen opens, and with the control that will act always marked.
 
 ## Rationale
 
@@ -63,7 +63,9 @@ and with the control that will act always marked.
 - The two buttons are one that acts and one that goes back.
   One maker fixes that pair for every controller on its systems: "A activates, B goes back" ([`R3-10`][r310-makers]).
   That two buttons and the direction pad are enough is the project's reading of the seed, and the pull request lists it;
-  other buttons may be shortcuts, and none may be the only way.
+  on Rustalgia's own screens other buttons may be shortcuts, and none may be the only way.
+  While a game is played its console's controls take the direction pad and the buttons,
+  so leaving play may use another button of the controller.
 - A stick may move the mark as the direction pad does; this file does not ask for it.
 - Where the player has to give text, [`REQ-0280`][req280] holds entering it with a controller,
   and that file is a `should`: this one asks that the place for the text is reached, not that it is filled.
@@ -77,6 +79,8 @@ and with the control that will act always marked.
 
 ## Change log
 
+- 2027-01-02: the direction pad and two buttons bind Rustalgia's own screens, and the controller alone binds the rest;
+  as it stood, leaving a game could use no other button.
 - 2026-12-28: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host

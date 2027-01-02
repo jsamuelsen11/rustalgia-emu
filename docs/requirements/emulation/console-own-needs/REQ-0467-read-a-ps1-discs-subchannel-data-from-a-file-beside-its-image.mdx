@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: functional
 status: provisional
-date: 2026-12-29
+date: 2027-01-02
 ---
 
 # Read a PS1 disc's subchannel data from a file beside its image
@@ -16,7 +16,7 @@ date: 2026-12-29
 
 Rustalgia should give a PS1 game the subchannel data
 that the player holds in a separate file beside the image of its disc (SBI),
-as it gives a game the data that an image itself holds.
+where the player picked that file or the folder that holds it, as it gives a game the data that an image itself holds.
 
 ## Rationale
 
@@ -38,7 +38,7 @@ as it gives a game the data that an image itself holds.
 
 ## Acceptance criteria
 
-- Given a disc image of the project's own that holds no subchannel data,
+- Given a picked folder with a disc image of the project's own that holds no subchannel data,
   a file beside it that the project made with subchannel data of its own for stated sectors,
   and a test program that reads that data, when the program runs,
   then it reports for those sectors the bytes that the file holds.
@@ -77,6 +77,8 @@ as it gives a game the data that an image itself holds.
   and the page that describes the protection also "points to SBI downloads,
   which were not followed" ([`R1-18`][r118-legal]).
   The reader is written from a description that the source register opens, and from no emulator's code.
+- [`REQ-0104`][req104] has Rustalgia read only what the player picked, and no file of the game names this one,
+  so a player who handed over the image alone picks the file as well.
 - Which of the two wins where an image and a file both hold data for one sector is design.
   The file is never changed, as [`REQ-0143`][req143] says.
 - Every check runs on the reference computer, which is owned, with an image and a file that the project builds.
@@ -85,6 +87,7 @@ as it gives a game the data that an image itself holds.
 
 ## Change log
 
+- 2027-01-02: the file is read only where the player picked it or its folder, as [`REQ-0104`][req104] asks.
 - 2026-12-29: first version.
 
 [r118-legal]: ../../../research/topics/systems/sony/R1-18-playstation-1-family.mdx#legal-exposure
@@ -96,3 +99,4 @@ as it gives a game the data that an image itself holds.
 [req17]: ../consoles-and-models/REQ-0017-emulate-the-ps1.mdx
 [req3]: ../consoles-and-models/REQ-0003-play-a-game-from-a-disc.mdx
 [req89]: ../../legal-privacy-and-security/security/REQ-0089-keep-running-whatever-a-file-contains.mdx
+[req104]: ../../data-and-storage/reaching-the-players-files/REQ-0104-reach-only-what-was-picked.mdx

@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Offer every console that fits a 1 GB television
@@ -43,10 +43,11 @@ and must not offer a console whose measured memory is not.
 
 ## Dependencies
 
-- Serves [`REQ-0047`][req47]: which consoles Rustalgia offers while keeping that floor.
+- Serves [`REQ-0039`][req39]: every console is offered on a small television,
+  unless its memory or another reason keeps it out.
+- Needs [`REQ-0047`][req47]: the floor that the measurement is held against.
 - Needs [`REQ-0052`][req52]: the two consoles with a rule of their own.
 - Needs [`REQ-0041`][req41]: where a console left out is published, which is how the player is told.
-- Needs [`REQ-0039`][req39]: the other reasons a console may be left out.
 
 ## Notes
 
@@ -56,11 +57,14 @@ and must not offer a console whose measured memory is not.
   the whole and the core's share.
 - The GameCube and the PS2 fit by memory, but no note measures code made at run time on a television's processor
   (inference, in [`R6-02`][r602-rec]), and no speed floor is written for a television.
-  One would be needed before either console could be left out there for speed.
+  Where a television cannot bring either to full speed, [`REQ-0039`][req39] and [`REQ-0220`][req220] leave it out there,
+  with no floor needed.
 - No seed states this; the roadmap gives it to this item.
 
 ## Change log
 
+- 2027-01-02: the file serves [`REQ-0039`][req39], which asks that a console is offered;
+  the notes no longer say that a speed floor is needed to leave one out.
 - 2026-12-30: the notes say this binds only a television release that is made.
 - 2026-12-23: first version.
 
@@ -72,3 +76,4 @@ and must not offer a console whose measured memory is not.
 [req47]: ../memory-size-and-idle-floors/REQ-0047-keep-to-280-mb-on-a-1-gb-television.mdx
 [req52]: REQ-0052-leave-the-3ds-off-a-1-gb-television.mdx
 [req31]: ../supported-devices/REQ-0031-run-on-televisions.mdx
+[req220]: ../graphics-by-device/REQ-0220-leave-no-device-out-for-its-graphics-chip.mdx

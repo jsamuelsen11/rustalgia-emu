@@ -40,6 +40,8 @@ and must write nothing when the save data has not changed.
   then the save data found at the next start is whole, and is no more than five seconds older than the last write.
 - Given a test program that runs for ten minutes and never writes its save data, when the writes to storage are counted,
   then no save data was written.
+- Given a test program that writes the same bytes to its save memory in every frame for ten minutes,
+  when the writes to storage are counted, then the save data was written at most once.
 - Given a console that saved to a memory card, and one that kept saves in storage of its own,
   when the first check is run on each, then the same holds.
 - Given a build that stores save data only when a game is closed, when the first check runs, then the check fails.
@@ -72,6 +74,7 @@ and must write nothing when the save data has not changed.
 
 ## Change log
 
+- 2027-01-02: a check covers a game that writes the same bytes again and again, which no check tested.
 - 2027-01-02: the notes name [`REQ-0510`][req510], which holds save data in an online session.
 - 2026-12-30: the notes name REQ-0412, which reads this file as not binding what a game writes while a recording plays.
 - 2026-12-28: first version.

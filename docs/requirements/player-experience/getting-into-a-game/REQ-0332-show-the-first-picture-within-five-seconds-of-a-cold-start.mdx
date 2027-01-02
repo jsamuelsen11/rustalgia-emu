@@ -8,15 +8,15 @@ level: high
 priority: must
 kind: quality
 status: provisional
-date: 2026-12-30
+date: 2027-01-02
 ---
 
 # Show the first picture within five seconds of a cold start
 
 ## Statement
 
-Rustalgia must show its first picture within 5 seconds of a cold start, 2 seconds of a warm start,
-and 1.5 seconds of a hot start.
+Rustalgia must show its first picture within 5 seconds of a cold start and, on a phone or a tablet,
+within 2 seconds of a warm start and 1.5 seconds of a hot start.
 A cold start is one with nothing of Rustalgia in memory,
 a warm start one with the program in memory but its screen to be made again,
 and a hot start a return to a program that is still running.
@@ -43,7 +43,8 @@ and a hot start a return to a program that is still running.
 - Given the [reference computer][g-comp] with nothing of Rustalgia in memory or in the system's file cache,
   when Rustalgia is started ten times,
   then the time from the start of its process to its first picture on the screen is under 5 seconds each time.
-- Given an iPhone, when the developer's tool measures ten cold starts, then each is under 5 seconds.
+- Given an iPhone, when the developer's tool measures ten cold starts, then each is under 5 seconds;
+  and when it measures ten returns to Rustalgia while it is still running, then each is under 1.5 seconds.
 - Given a web build and a television build, where each is made, when each is started cold ten times,
   the web build counted from the moment its page has arrived, then each start is under 5 seconds.
 - Given a list of 10,000 games and the caches of Rustalgia empty, when the first and third checks run, then they pass.
@@ -61,6 +62,7 @@ and a hot start a return to a program that is still running.
   The first pass on an Android phone and an iPhone confirms the file.
   The third check runs on the reference computer now, and the television half of the fifth on an emulator.
 - The aim is the first picture within 400 ms ([`R6-02`][r602-rec]); it is not part of the statement.
+- Whether an iPhone has a warm start, apart from a cold one and a hot one, was not established.
 - A computer has no warm or hot start as a phone has; there only the cold figure binds.
   A web build's cold start is counted from the moment the page has arrived, since the network is not Rustalgia's.
   Both are the project's readings, and the pull request lists them.
@@ -71,6 +73,8 @@ and a hot start a return to a program that is still running.
 
 ## Change log
 
+- 2027-01-02: the warm and hot figures name the phones and tablets they bind,
+  and the fourth check covers a hot start on an iPhone.
 - 2026-12-30: the line on REQ-0266 said more than that file does; it now gives that file's own promise.
 - 2026-12-28: first version.
 

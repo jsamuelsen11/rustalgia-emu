@@ -8,14 +8,15 @@ level: high
 priority: must
 kind: constraint
 status: provisional
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Make no network request until the player turns on a feature that needs one
 
 ## Statement
 
-Rustalgia must make no network request until the player has turned on a feature that needs one.
+Rustalgia must make no network request until the player has turned on a feature that needs one,
+other than a web build's for its own parts from the place its page came from.
 A request is anything sent to a server or to another device; looking for a newer version of Rustalgia is one.
 
 ## Rationale
@@ -59,6 +60,8 @@ A request is anything sent to a server or to another device; looking for a newer
 
 ## Change log
 
+- 2027-01-02: the statement holds the exception for a web build that the second check
+  and [`REQ-0481`][req481] already had.
 - 2026-12-27: first version.
 
 [g-host]: ../../../glossary/terms.mdx#host
@@ -71,3 +74,4 @@ A request is anything sent to a server or to another device; looking for a newer
 [req50]: ../../platforms/memory-size-and-idle-floors/REQ-0050-do-no-work-while-idle-in-the-background.mdx
 [req55]: ../../platforms/optional-hosts/REQ-0055-warn-before-a-television-can-delete-a-save.mdx
 [req82]: REQ-0082-say-what-a-network-feature-sends.mdx
+[req481]: ../../release-and-distribution/store-builds/REQ-0481-hold-all-of-rustalgias-code-inside-every-build.mdx

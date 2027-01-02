@@ -7,7 +7,7 @@ level: low
 priority: must
 kind: functional
 status: approved
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Play a cartridge game from inside a zip archive
@@ -16,6 +16,7 @@ date: 2026-12-27
 
 Rustalgia must play a cartridge game from inside a zip archive without the player unpacking it,
 and must leave no unpacked copy among the player's files.
+It must play no disc image from inside an archive and read no RAR archive, and must say so.
 
 ## Rationale
 
@@ -63,6 +64,7 @@ and must leave no unpacked copy among the player's files.
 
 ## Change log
 
+- 2027-01-02: the statement holds the two limits that the fifth and sixth checks already tested.
 - 2026-12-27: first version.
 
 [g-fw]: ../../../glossary/terms.mdx#firmware

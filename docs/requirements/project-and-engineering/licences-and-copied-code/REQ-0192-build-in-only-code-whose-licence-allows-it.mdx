@@ -7,16 +7,16 @@ level: high
 priority: must
 kind: constraint
 status: approved
-date: 2026-12-27
+date: 2027-01-02
 ---
 
 # Build in only code whose licence allows it
 
 ## Statement
 
-Everything built into a build of Rustalgia must be under a licence that lets it be combined with Rustalgia
+All code built into a build of Rustalgia must be under a licence that lets it be combined with Rustalgia
 and given away under Rustalgia's licence.
-The licence of an item is the one that its package declares.
+The licence of a piece of code is the one that its package declares.
 
 ## Rationale
 
@@ -38,7 +38,7 @@ The licence of an item is the one that its package declares.
 
 ## Acceptance criteria
 
-- Given a build, when a tool lists everything built into it and reads the licence that each item's package declares,
+- Given a build, when a tool lists all code built into it and reads the licence that each item's package declares,
   then each licence is among the licences that the project allows.
 - Given the licences that the project allows, when the list of them is read,
   then each lets code be combined with Rustalgia and given away under Rustalgia's licence,
@@ -54,6 +54,9 @@ The licence of an item is the one that its package declares.
 
 ## Notes
 
+- A font, a picture, or data that a build carries is a work of its own beside the code;
+  [`REQ-0057`][req57] holds the right to give it away, and this file does not bind it.
+  Read as "everything", this file barred the font that [`REQ-0324`][req324] may need a build to bring.
 - This answers what [`REQ-0057`][req57], [`REQ-0154`][req154], and [`REQ-0138`][req138] left to RQ2-09.
   Which code reads a compressed disc image is design; its licence is bound here.
 - The owner decided on 2026-12-27 that nobody examines outside code by hand, so every criterion is one a tool can run.
@@ -86,6 +89,8 @@ The licence of an item is the one that its package declares.
 
 ## Change log
 
+- 2027-01-02: the statement and the first check say code, as the title does, where they said everything; a font,
+  a picture, or data is held by [`REQ-0057`][req57].
 - 2026-12-27: first version.
 
 [r003-deps]: ../../../research/topics/policy/R0-03-licence-strategy.mdx#dependency-licences
@@ -99,3 +104,4 @@ The licence of an item is the one that its package declares.
 [req138]: ../../emulation/game-files-and-firmware/REQ-0138-play-a-disc-game-from-a-compressed-image.mdx
 [req154]: ../what-may-be-read/REQ-0154-keep-incompatible-code-from-a-systems-writer.mdx
 [req157]: ../what-may-be-read/REQ-0157-judge-every-source-before-it-is-opened.mdx
+[req324]: ../../player-experience/language/REQ-0324-show-every-character-of-its-languages-and-of-the-players-names.mdx

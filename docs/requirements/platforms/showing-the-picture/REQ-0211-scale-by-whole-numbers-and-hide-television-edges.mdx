@@ -7,7 +7,7 @@ level: low
 priority: should
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Let the player scale by whole numbers and hide the edges a television hid
@@ -45,7 +45,9 @@ the number across is the whole number nearest to the number down times the width
   when the window is captured at a system scale of 100, of 125, and of 200 percent,
   then every dot of the picture is a block of the same width and the same height in screen dots.
 - Given the same choice and a window that fits the picture at twice its size but not at three times,
-  when the window is captured, then every dot of the picture is two screen dots high.
+  when the window is captured, then every dot of the picture is two screen dots high;
+  and given a console whose dots are 8 wide to 7 high, in a window that fits each dot at four screen dots high,
+  then every dot is five screen dots wide.
 - Given the same choice and a window smaller than the picture at its own size, when the window is captured,
   then the whole picture is still in the capture.
 - Given the choice to hide the edges, when the settings for a console's picture are read,
@@ -74,6 +76,7 @@ the number across is the whole number nearest to the number down times the width
 
 ## Change log
 
+- 2027-01-02: the second check covers dots that are not square, whose rule no check tested.
 - 2026-12-28: first version.
 
 [r161-video]: ../../../research/emulators/multi-system/R1-61-mesen.mdx#video

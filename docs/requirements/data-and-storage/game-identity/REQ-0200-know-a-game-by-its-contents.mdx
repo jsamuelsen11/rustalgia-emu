@@ -7,7 +7,7 @@ level: high
 priority: must
 kind: functional
 status: approved
-date: 2026-12-28
+date: 2027-01-02
 ---
 
 # Know a game by its contents
@@ -43,7 +43,10 @@ or packed again, and two different games whose files have one name never share t
 - Given the same program packed in a zip archive, when it is opened from the archive, then it opens with the same save,
   state, and setting.
 - Given a console whose files come with a copier header or in more than one byte order,
-  and the same test program in each such form, when each is opened, then each opens with the same save and state.
+  and the same test program in each such form that Rustalgia plays, when each is opened,
+  then each opens with the same save and state.
+- Given one disc test program held as a plain image and as a compressed one, in each form Rustalgia plays,
+  when each is opened, then each opens with the same save, state, and setting.
 - Given two different test programs whose files have the same name, in two folders, when each is played and saves,
   then each keeps a save of its own and neither finds the other's.
 - Given a second revision of a test program, different in its contents and put in place of the first under its name,
@@ -81,6 +84,8 @@ or packed again, and two different games whose files have one name never share t
 
 ## Change log
 
+- 2027-01-02: the third check asks only for the forms Rustalgia plays, since [`REQ-0438`][req438] is a `should`;
+  a check covers a disc image in another container.
 - 2026-12-28: first version.
 
 [g-save]: ../../../glossary/terms.mdx#save-data
@@ -95,3 +100,4 @@ or packed again, and two different games whose files have one name never share t
 [req140]: ../../emulation/game-files-and-firmware/REQ-0140-keep-the-discs-of-one-game-together.mdx
 [req141]: ../../emulation/game-files-and-firmware/REQ-0141-play-a-cartridge-game-from-a-zip-archive.mdx
 [req201]: REQ-0201-keep-a-patched-games-saves-and-states-apart.mdx
+[req438]: ../../emulation/console-own-needs/REQ-0438-play-a-nintendo-64-game-from-a-file-in-a-swapped-byte-order.mdx
